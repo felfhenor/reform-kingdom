@@ -18,7 +18,7 @@ import {
 } from '@helpers/savefile/savefile-load';
 import { gamestate } from '@helpers/state-game';
 import { getOption, setOption } from '@helpers/state-options';
-import type { ModBundle, ModInstalled } from '@interfaces';
+import type { ModBundle, ModInstalled, ModStoredMeta } from '@interfaces';
 import { clamp } from 'es-toolkit/compat';
 
 // Checked alongside the other New Games mods, since it may use their content or art.
@@ -32,9 +32,9 @@ function modImportApplyErrors(bundle: ModBundle): string[] {
 // Validated before it's stored, so a broken zip never becomes an installed mod.
 export async function modsImportZip(
   data: Blob,
-  modioId?: number,
-  logoUrl?: string,
+  meta: ModStoredMeta = {},
 ): Promise<string[]> {
+  const { modioId } = meta;
   try {
     const files = await modZipFiles(data);
     const parsed = await modLoadFiles('local', 'import', files, modioId);
@@ -50,7 +50,7 @@ export async function modsImportZip(
     if (errors.length > 0) return errors;
 
     const key = modioId === undefined ? parsed.manifest.id : `modio-${modioId}`;
-    await modsStorePut({ key, modioId, logoUrl }, data);
+    await modsStorePut({ ...meta, key }, data);
     analyticsSendDesignEvent('Mods:Import');
     return [];
   } catch (e) {

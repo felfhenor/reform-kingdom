@@ -15,6 +15,8 @@ import { i18nCoverageCheckZip } from '@helpers/i18n/i18n-coverage.ui';
 import { AnimationService } from '@services/animation.service';
 import { Router } from '@angular/router';
 import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { ButtonExternalLinkComponent } from '@components/button-external-link/button-external-link.component';
+import { ButtonMenuComponent } from '@components/button-menu/button-menu.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
 import { IconComponent } from '@components/icon/icon.component';
@@ -51,7 +53,11 @@ import { isDemoBuild } from '@helpers/demo/demo';
 import { localVersion } from '@helpers/engine/version';
 import { languageChoice } from '@helpers/i18n/i18n-language';
 import { languageChoose, languageReload } from '@helpers/mod/mod-language.ui';
-import { modioIsConfigured, modioUnsubscribe } from '@helpers/mod/modio.ui';
+import {
+  MODIO_GAME_URL,
+  modioIsConfigured,
+  modioUnsubscribe,
+} from '@helpers/mod/modio.ui';
 import { savefileLoadStatus } from '@helpers/savefile/savefile-load';
 import { isSetup } from '@helpers/setup';
 import { metaState } from '@helpers/state-game';
@@ -74,7 +80,9 @@ import { sortBy } from 'es-toolkit/compat';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     BlankSlateComponent,
+    ButtonExternalLinkComponent,
     ButtonKingdomBackComponent,
+    ButtonMenuComponent,
     FFButtonComponent,
     FFFocusRowDirective,
     FFPadActionDirective,
@@ -118,6 +126,7 @@ export class ModsComponent {
   ];
 
   public readonly hasModio = modioIsConfigured();
+  public readonly modioGameUrl = MODIO_GAME_URL;
   public readonly isDemo = isDemoBuild();
 
   public readonly sourceLabels: Record<ModSource, string> = {

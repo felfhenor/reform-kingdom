@@ -80,6 +80,8 @@ mods:
   couldNotCheckThat: 'Could not check that translation: {{ errors }}'
   notATranslation: 'That zip is not a translation mod (mod.yml needs kind: i18n).'
   couldNotReadZip: 'Could not read that zip: {{ error }}'
+  actions: Actions
+  viewOnModIo: View on mod.io
 duration:
   shortHours: '{{ count }}h'
   shortMinutes: '{{ count }}m'

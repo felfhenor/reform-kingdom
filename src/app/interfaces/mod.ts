@@ -112,6 +112,7 @@ export type ModInstalled = {
   key: string;
   modioId?: number;
   logoUrl?: string;
+  profileUrl?: string;
 };
 
 export type ModsTab = 'installed' | 'modio';
@@ -120,7 +121,10 @@ export type ModStoredEntry = {
   key: string;
   modioId?: number;
   logoUrl?: string;
+  profileUrl?: string;
 };
+
+export type ModStoredMeta = Omit<ModStoredEntry, 'key'>;
 
 export type ModDiskRead = {
   files?: ModFile[];

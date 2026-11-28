@@ -24,6 +24,8 @@ export const modioAuth = localStorageSignal<ModioAuth | undefined>(
   undefined,
 );
 
+export const MODIO_GAME_URL = environment.modio.siteUrl;
+
 export function modioIsConfigured(): boolean {
   return !!environment.modio.apiKey;
 }
@@ -121,11 +123,11 @@ export async function modioInstall(mod: ModioMod): Promise<string[]> {
   const response = await fetch(fresh.modfile.download.binary_url);
   if (!response.ok) return [`Download failed (${response.status}).`];
 
-  const errors = await modsImportZip(
-    await response.blob(),
-    mod.id,
-    fresh.logo?.thumb_320x180,
-  );
+  const errors = await modsImportZip(await response.blob(), {
+    modioId: mod.id,
+    logoUrl: fresh.logo?.thumb_320x180,
+    profileUrl: fresh.profile_url,
+  });
   if (errors.length === 0 && modioIsSignedIn()) {
     await modioSubscription(mod.id, 'POST').catch(() => undefined);
   }

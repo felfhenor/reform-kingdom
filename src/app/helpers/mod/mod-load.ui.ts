@@ -74,6 +74,7 @@ async function modsStoredLoad(): Promise<ModInstalled[]> {
           entry.modioId,
         )),
         logoUrl: entry.logoUrl,
+        profileUrl: entry.profileUrl,
       })),
     );
   } catch (e) {

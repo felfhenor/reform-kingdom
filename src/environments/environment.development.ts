@@ -5,6 +5,7 @@ export const environment = {
   modio: {
     url: 'https://g-14864.modapi.io/v1',
     gameId: 14864,
+    siteUrl: 'https://mod.io/g/reform-kingdom',
     apiKey: '901ec2e3536140fbcb6331b9f8d681d6',
   },
   gameanalytics: {

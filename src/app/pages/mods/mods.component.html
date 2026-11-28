@@ -10,13 +10,64 @@
 
         <div class="justify-self-end flex gap-2">
           <button
-            class="btn btn-sm btn-neutral"
-            [disabled]="isBusy()"
-            (click)="zipInput.click()"
+            class="btn btn-sm btn-neutral btn-square"
+            [disabled]="modsService.isLoading() || isBusy()"
+            (click)="rescan()"
             ffButton="ui-click"
+            ffHotkey="r"
+            [attr.aria-label]="'mods.reloadMods' | t"
+            [tp]="'mods.reReadsEveryMod' | t"
           >
-            {{ 'mods.importZip' | t }}
+            <app-icon name="tablerRefresh" />
           </button>
+
+          @if (hasModio) {
+            <app-button-external-link
+              [url]="modioGameUrl"
+              [label]="'mods.viewOnModIo' | t"
+              text="mod.io"
+            />
+          }
+
+          <app-button-menu
+            [label]="'mods.actions' | t"
+            [menuAriaLabel]="'mods.actions' | t"
+          >
+            <li>
+              <button
+                type="button"
+                [disabled]="isBusy()"
+                (click)="zipInput.click()"
+                ffButton="ui-click"
+              >
+                {{ 'mods.importZip' | t }}
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                [disabled]="isBusy()"
+                (click)="checkInput.click()"
+                ffButton="ui-click"
+                [tp]="'mods.checkTranslationTip' | t"
+                tpPlacement="left"
+              >
+                {{ 'mods.checkTranslation' | t }}
+              </button>
+            </li>
+            @if (hasModsFolder) {
+              <li>
+                <button
+                  type="button"
+                  (click)="openFolder()"
+                  ffButton="ui-click"
+                >
+                  {{ 'mods.openModsFolder' | t }}
+                </button>
+              </li>
+            }
+          </app-button-menu>
+
           <input
             #zipInput
             type="file"
@@ -24,16 +75,6 @@
             accept=".zip"
             (change)="importZip($event)"
           />
-
-          <button
-            class="btn btn-sm btn-neutral"
-            [disabled]="isBusy()"
-            (click)="checkInput.click()"
-            ffButton="ui-click"
-            [tp]="'mods.checkTranslationTip' | t"
-          >
-            {{ 'mods.checkTranslation' | t }}
-          </button>
           <input
             #checkInput
             type="file"
@@ -41,27 +82,6 @@
             accept=".zip"
             (change)="checkTranslation($event)"
           />
-
-          @if (hasModsFolder) {
-            <button
-              class="btn btn-sm btn-neutral"
-              (click)="openFolder()"
-              ffButton="ui-click"
-            >
-              {{ 'mods.openModsFolder' | t }}
-            </button>
-          }
-
-          <button
-            class="btn btn-sm btn-neutral"
-            [disabled]="modsService.isLoading() || isBusy()"
-            (click)="rescan()"
-            ffButton="ui-click"
-            ffHotkey="r"
-            [tp]="'mods.reReadsEveryMod' | t"
-          >
-            {{ 'mods.reloadMods' | t }}
-          </button>
         </div>
       </h1>
 
@@ -170,6 +190,13 @@
                       <span class="badge badge-sm badge-data">
                         {{ sourceLabels[row.mod.source] }}
                       </span>
+                      @if (row.mod.profileUrl; as profileUrl) {
+                        <app-button-external-link
+                          [url]="profileUrl"
+                          [label]="'mods.viewOnModIo' | t"
+                          buttonClass="btn-ghost btn-xs"
+                        />
+                      }
                       @if (row.inRun) {
                         <span class="badge badge-sm badge-success">
                           {{ 'mods.inRun' | t }}

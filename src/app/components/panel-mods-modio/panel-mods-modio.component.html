@@ -100,6 +100,11 @@
             @if (mod.modfile.version; as version) {
               <span class="badge badge-sm badge-data">v{{ version }}</span>
             }
+            <app-button-external-link
+              [url]="mod.profile_url"
+              [label]="'mods.viewOnModIo' | t"
+              buttonClass="btn-ghost btn-xs"
+            />
           </span>
           <span class="type-meta">
             {{

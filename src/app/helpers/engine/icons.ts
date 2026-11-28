@@ -93,12 +93,14 @@ import {
   tablerChevronLeft,
   tablerChevronRight,
   tablerExclamationCircle,
+  tablerExternalLink,
   tablerFocus,
   tablerGripVertical,
   tablerInfoCircle,
   tablerList,
   tablerPinned,
   tablerPlus,
+  tablerRefresh,
   tablerSettings,
   tablerSquare,
   tablerSquareCheck,
@@ -207,6 +209,8 @@ export const ALL_ICONS = {
   tablerArrowLeft,
   tablerArrowRight,
   tablerAward,
+  tablerExternalLink,
+  tablerRefresh,
 };
 
 export const ICON_SIZE_VALUES: Record<IconSize, string> = {
