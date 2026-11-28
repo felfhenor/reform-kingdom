@@ -7,18 +7,30 @@ export function selectOptionSearchText(
   option: unknown,
   bindLabel: string | undefined,
 ): string {
-  const record = option as Record<string, unknown> | null;
-  if (typeof record?.['__type'] === 'string' && 'name' in record) {
+  if (typeof option !== 'object' || option === null) {
+    return String(option ?? '');
+  }
+
+  const record = option as Record<string, unknown>;
+  if (typeof record['__type'] === 'string' && 'name' in record) {
     return contentName(record as IsContentItem);
   }
-  if (typeof record?.['nodeName'] === 'string') {
+  if (typeof record['nodeName'] === 'string') {
     return nodeNameText(record['nodeName']);
   }
 
-  const label: unknown = bindLabel ? get(option, bindLabel) : option;
+  const label: unknown = bindLabel ? get(option, bindLabel) : undefined;
   return typeof label === 'string' || typeof label === 'number'
     ? String(label)
     : '';
+}
+
+// Matches ng-select's own default, which ignores accents and case.
+function searchFold(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase();
 }
 
 export function selectOptionMatches(
@@ -26,7 +38,7 @@ export function selectOptionMatches(
   option: unknown,
   bindLabel: string | undefined,
 ): boolean {
-  return selectOptionSearchText(option, bindLabel)
-    .toLowerCase()
-    .includes(term.toLowerCase());
+  return searchFold(selectOptionSearchText(option, bindLabel)).includes(
+    searchFold(term),
+  );
 }

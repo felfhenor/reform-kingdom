@@ -12,7 +12,7 @@ import type {
 } from '@interfaces';
 import { SKILL_MAX_ALLY_TARGETS } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
-import { contentText } from '@helpers/i18n/i18n-content';
+import { i18nContent } from '@helpers/i18n/i18n';
 import { ensureElementBlock } from '@helpers/content/ensure-helpers-stats';
 import { GameElementOrder, ROMAN_NUMERAL_TIERS, StatOrder } from '@interfaces';
 
@@ -200,7 +200,12 @@ export function skillFamilyEntry(
   );
 }
 
+// Every tier carries the family line, so any translated tier counts.
 export function skillFamilyText(family: string): string {
-  const skill = skillFamilyEntry(family);
-  return skill ? contentText(skill, 'family') : family;
+  const translations = i18nContent()['skill'] ?? {};
+  const translated = getEntriesByType<EquipmentSkillContent>('skill')
+    .filter((skill) => skill.family === family)
+    .map((skill) => translations[skill.name]?.['family'])
+    .find((text) => !!text);
+  return translated ?? family;
 }

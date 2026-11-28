@@ -340,13 +340,16 @@ export class PanelHeroCombatOrdersComponent {
   // (the family's currently-resolved skill) so the picker can show an icon.
   public familyOptions = computed<FamilyOption[]>(() => {
     const skills = this.heroSkills();
-    const families = sortBy(uniq(skills.map((skill) => skill.family)));
+    const families = uniq(skills.map((skill) => skill.family));
 
-    return families.map((family) => ({
-      value: family,
-      label: skillFamilyText(family),
-      sprite: skills.find((skill) => skill.family === family)?.sprite ?? '',
-    }));
+    return sortBy(
+      families.map((family) => ({
+        value: family,
+        label: skillFamilyText(family),
+        sprite: skills.find((skill) => skill.family === family)?.sprite ?? '',
+      })),
+      (option) => option.label,
+    );
   });
   public isEditing = computed(() => !!this.editingClauseId());
 
