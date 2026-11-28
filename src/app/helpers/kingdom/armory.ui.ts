@@ -1,5 +1,8 @@
-import { i18nLocale, tPlural } from '@helpers/i18n/i18n';
-import { contentNameById } from '@helpers/i18n/i18n-content';
+import { enumLabel, i18nLocale, tPlural } from '@helpers/i18n/i18n';
+import {
+  contentDescription,
+  contentNameById,
+} from '@helpers/i18n/i18n-content';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { equipmentItemAffixes } from '@helpers/item/affix';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
@@ -78,9 +81,11 @@ function armoryEntrySearchText(entry: EquipmentArmoryEntry): string {
 
   return [
     ...itemPreviewSearchTerms(preview),
-    entry.content.type,
-    ...EquipmentTypeToSlot[entry.content.type],
-    ...equipmentItemAffixes(entry.item).map((affix) => affix.description),
+    enumLabel('equipmentType', entry.content.type),
+    ...EquipmentTypeToSlot[entry.content.type].map((slot) =>
+      enumLabel('equipmentSlot', slot),
+    ),
+    ...equipmentItemAffixes(entry.item).map(contentDescription),
     ...infusionNames,
   ].join(' ');
 }

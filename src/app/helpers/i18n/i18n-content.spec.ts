@@ -7,10 +7,11 @@ import {
   contentNameById,
   contentNestedText,
   contentShortName,
+  contentShorthand,
   contentText,
   nodeNameText,
 } from '@helpers/i18n/i18n-content';
-import type { IsContentItem } from '@interfaces';
+import type { IsContentItem, JobContent } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const skill = {
@@ -127,5 +128,28 @@ describe('contentShortName', () => {
     expect(
       contentShortName({ ...recipe, __type: 'item' } as IsContentItem),
     ).toBe('Material: Copper Ingot');
+  });
+});
+
+describe('contentShorthand', () => {
+  const job = {
+    id: 'warrior',
+    name: 'Warrior',
+    __type: 'job',
+    shorthand: 'WAR',
+  } as unknown as JobContent;
+
+  it('translates the job shorthand', () => {
+    i18nLayersApply([
+      i18nLanguageLayer({
+        content: { job: { Warrior: { shorthand: 'GUE' } } },
+      }),
+    ]);
+
+    expect(contentShorthand(job)).toBe('GUE');
+  });
+
+  it('falls back to the English shorthand', () => {
+    expect(contentShorthand(job)).toBe('WAR');
   });
 });

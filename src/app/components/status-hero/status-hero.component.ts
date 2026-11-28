@@ -6,6 +6,7 @@ import {
   input,
   untracked,
 } from '@angular/core';
+import { contentShorthand } from '@helpers/i18n/i18n-content';
 import { characterSpecNode } from '@helpers/hero/skill-tree';
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
 import { combatantDamageEventEmit } from '@helpers/combat/combat-damage-events';
@@ -65,7 +66,7 @@ export class StatusHeroComponent {
         combatantId: character.id,
         name: character.name,
         subtitleLevel: character.level,
-        subtitleLabel: job?.shorthand ?? '',
+        subtitleLabel: job ? contentShorthand(job) : '',
         subtitleSpec: characterSpecNode(character),
         spritesheet: 'job',
         spriteAssetName: job?.sprite ?? '',

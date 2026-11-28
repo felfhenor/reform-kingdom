@@ -61,7 +61,8 @@ function i18nValidateEntry(
   Object.entries(fields).forEach(([path, text]) => {
     const english = i18nContentFieldText(entry, path, type);
     const field = path.split('.').pop() ?? '';
-    if (english === undefined || !I18N_CONTENT_FIELDS.includes(field)) {
+    const isField = I18N_CONTENT_FIELDS.includes(field) || path === 'family';
+    if (english === undefined || !isField) {
       result.warnings.push(`${where} ${path}: not translatable text.`);
       return;
     }

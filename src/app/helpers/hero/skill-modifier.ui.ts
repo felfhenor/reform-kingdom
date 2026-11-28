@@ -1,5 +1,6 @@
 import { StatDimension } from '@helpers/hero/stat-dimension';
 import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { statusEffectContentPreview } from '@helpers/combat/combat-statuseffects.ui';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
@@ -52,7 +53,7 @@ function statusSegment(
   const status = getEntry<StatusEffectContent>(modifier.statusEffectId);
   return status
     ? {
-        ...namedSegment(status.name, {
+        ...namedSegment(contentName(status), {
           sprite: status.sprite,
           spritesheet: 'statuseffect',
         }),
@@ -141,7 +142,7 @@ function echoSegments(
     { text: t('skillModifier.alsoCasts') },
     skill
       ? {
-          ...namedSegment(skill.name, {
+          ...namedSegment(contentName(skill), {
             sprite: skill.sprite,
             spritesheet: 'skill',
           }),

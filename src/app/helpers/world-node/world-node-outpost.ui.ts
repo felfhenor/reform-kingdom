@@ -1,4 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
   autoModeIsEnabled,
@@ -46,8 +47,8 @@ export function outpostTeleport(
     'Travel',
     to.mapName,
     t('worldNodeOutpost.thePartyTeleportedFrom', {
-      nodeName: from.nodeName,
-      nodeName2: to.nodeName,
+      nodeName: nodeNameText(from.nodeName),
+      nodeName2: nodeNameText(to.nodeName),
     }),
   );
   analyticsSendDesignEvent(

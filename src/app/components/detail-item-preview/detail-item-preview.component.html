@@ -24,7 +24,9 @@
             | t
               : {
                   levelRequirement: item.levelRequirement,
-                  item: item.type ?? 'item',
+                  item: item.type
+                    ? (item.type | enumLabel: 'equipmentType')
+                    : ('detailItemPreview.item' | t),
                 }
         }}
       </div>

@@ -1,5 +1,9 @@
 import { t } from '@helpers/i18n/i18n';
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
+import {
+  contentDescription,
+  contentName,
+  contentNameById,
+} from '@helpers/i18n/i18n-content';
 import { getEntriesByType } from '@helpers/content/content';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
 import { isRecipeDiscovered } from '@helpers/crafting/recipes';
@@ -172,8 +176,8 @@ export function filterMuseumCollectibleEntries(
     if (!entry.discovered && !entry.discoveredButNotMade) return false;
 
     return (
-      textIncludes(entry.collectible.name, text) ||
-      textIncludes(entry.collectible.description, text)
+      textIncludes(contentName(entry.collectible), text) ||
+      textIncludes(contentDescription(entry.collectible), text)
     );
   });
 }
@@ -272,19 +276,25 @@ export function filterMuseumRecipeEntries(
   entries: MuseumRecipeEntry[],
   searchText: string,
 ): MuseumRecipeEntry[] {
-  return filterByNameAndSources(entries, searchText, (e) => e.recipe.name);
+  return filterByNameAndSources(entries, searchText, (e) =>
+    contentName(e.recipe),
+  );
 }
 
 export function filterMuseumItemEntries(
   entries: MuseumItemEntry[],
   searchText: string,
 ): MuseumItemEntry[] {
-  return filterByNameAndSources(entries, searchText, (e) => e.item.name);
+  return filterByNameAndSources(entries, searchText, (e) =>
+    contentName(e.item),
+  );
 }
 
 export function filterMuseumEquipmentEntries(
   entries: MuseumEquipmentEntry[],
   searchText: string,
 ): MuseumEquipmentEntry[] {
-  return filterByNameAndSources(entries, searchText, (e) => e.equipment.name);
+  return filterByNameAndSources(entries, searchText, (e) =>
+    contentName(e.equipment),
+  );
 }

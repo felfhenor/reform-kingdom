@@ -1,4 +1,8 @@
-import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
+import {
+  contentName,
+  contentShorthand,
+  nodeNameText,
+} from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { combatantDisplayName } from '@helpers/combat/combat-create';
 import { signal } from '@angular/core';
@@ -126,7 +130,7 @@ export function combatManualStatusCard(c: Combatant): StatusCardEntry {
     level: c.monsterId ? c.level : undefined,
     combatant: c.monsterId ? c : undefined,
     subtitleLevel: c.monsterId ? undefined : c.level,
-    subtitleLabel: job?.shorthand,
+    subtitleLabel: job ? contentShorthand(job) : undefined,
     spritesheet: icon.spritesheet,
     spriteAssetName: icon.sprite,
     spriteFrames: c.monsterId ? c.frames : (job?.frames ?? 4),

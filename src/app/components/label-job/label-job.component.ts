@@ -1,4 +1,5 @@
 import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { contentShortName } from '@helpers/i18n/i18n-content';
 import { DecimalPipe } from '@angular/common';
@@ -18,7 +19,13 @@ import type { Character, JobContent, JobId } from '@interfaces';
 @Component({
   selector: 'app-label-job',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ContentNamePipe, TPipe, DecimalPipe, IconSpecComponent],
+  imports: [
+    ContentNamePipe,
+    ContentShorthandPipe,
+    TPipe,
+    DecimalPipe,
+    IconSpecComponent,
+  ],
   template: `
     @let jobData = job();
     @let node = spec();
@@ -29,10 +36,10 @@ import type { Character, JobContent, JobId } from '@interfaces';
         }
         @if (long()) {
           {{ node ? specName() : (jobData | contentName) }} ({{
-            jobData?.shorthand
+            jobData | contentShorthand
           }})
         } @else {
-          {{ jobData?.shorthand ?? 'JOB' }}
+          {{ jobData ? (jobData | contentShorthand) : 'JOB' }}
         }
       </span>
 

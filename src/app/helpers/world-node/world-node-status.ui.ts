@@ -1,4 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { caravanBrandName } from '@helpers/caravan/caravan';
 import { teleportIsDemoLocked } from '@helpers/demo/demo';
 import { combatAutomationLockedReason } from '@helpers/combat/combat-manual.ui';
@@ -72,8 +73,9 @@ export function worldNodeLabelInfo(
   const levelRange = worldNodeLevelRange(entry);
   // Caravan names are authored as "<Brand> - <Branch>"; the branch is just the map, so drop it here.
   const suffixLevel = worldNodeDevelopmentLevel(entry.nodeName);
+  const nodeName = nodeNameText(entry.nodeName);
   const nodeNameLine =
-    (suffixLevel > 0 ? `${entry.nodeName} +${suffixLevel}` : entry.nodeName) +
+    (suffixLevel > 0 ? `${nodeName} +${suffixLevel}` : nodeName) +
     nodeProgressSuffix(
       kind === 'Gate'
         ? worldNodeGateProgress(entry)
@@ -83,7 +85,7 @@ export function worldNodeLabelInfo(
     kind === 'Trade' ? [caravanBrandName(entry.nodeName)] : [nodeNameLine];
   // Caravan level range shows in the node panel instead; the floating label stays name + timer only.
   if (levelRange && kind !== 'Trade') {
-    lines.push(`Lv. ${rangeLabel(levelRange)}`);
+    lines.push(t('panelMapNode.lv', { levelLabel: rangeLabel(levelRange) }));
   }
 
   if (teleportIsDemoLocked(entry)) lines.push(t('worldNodeStatus.fullGame'));

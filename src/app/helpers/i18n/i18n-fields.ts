@@ -6,6 +6,7 @@ import { get } from 'es-toolkit/compat';
 export const I18N_CONTENT_FIELDS: string[] = [
   'name',
   'shortName',
+  'shorthand',
   'actionLabel',
   'description',
   'combatMessage',
@@ -49,6 +50,12 @@ function i18nShortName(entry: unknown, type?: string): string | undefined {
     : undefined;
 }
 
+// Other types' `family` is an internal grouping, so only skill families are shown to players.
+function i18nSkillFamily(entry: unknown, type?: string): string | undefined {
+  const family = (entry as { family?: unknown } | undefined)?.family;
+  return type === 'skill' && typeof family === 'string' ? family : undefined;
+}
+
 export function i18nContentFields(
   entry: unknown,
   type?: string,
@@ -56,7 +63,10 @@ export function i18nContentFields(
   const out: I18nContentFields = {};
   i18nCollectFields(entry, [], out);
   const shortName = i18nShortName(entry, type);
-  return shortName === undefined ? out : { ...out, shortName };
+  if (shortName !== undefined) out['shortName'] = shortName;
+  const family = i18nSkillFamily(entry, type);
+  if (family !== undefined) out['family'] = family;
+  return out;
 }
 
 export function i18nContentFieldText(
@@ -65,6 +75,7 @@ export function i18nContentFieldText(
   type?: string,
 ): string | undefined {
   if (path === 'shortName') return i18nShortName(entry, type);
+  if (path === 'family') return i18nSkillFamily(entry, type);
   const value: unknown = get(entry, path);
   return typeof value === 'string' ? value : undefined;
 }

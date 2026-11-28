@@ -1,4 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { gatherVfxEmit } from '@helpers/engine/gather-vfx';
 import { notifySuccess } from '@helpers/engine/notify';
@@ -27,11 +28,13 @@ export function worldNodeDiscoverIfCollectibleGateMet(
 
   worldNodeDiscover(entry.nodeName);
   miscellaneousMessageLog(
-    t('worldNodeCollectibleGate.isNowAccessible', { nodeName: entry.nodeName }),
+    t('worldNodeCollectibleGate.isNowAccessible', {
+      nodeName: nodeNameText(entry.nodeName),
+    }),
   );
   notifySuccess(
     t('worldNodeCollectibleGate.isNowAccessible2', {
-      nodeName: entry.nodeName,
+      nodeName: nodeNameText(entry.nodeName),
     }),
   );
 

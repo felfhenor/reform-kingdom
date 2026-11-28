@@ -1,4 +1,5 @@
 import { enumLabel, t } from '@helpers/i18n/i18n';
+import { skillFamilyText } from '@helpers/hero/skill';
 import {
   combatOrderClausesAdd,
   combatOrderClausesRemove,
@@ -122,7 +123,7 @@ export function combatOrderClauseSummary(clause: CombatOrderClause): string {
     clause.action.type === 'RandomSkill'
       ? t('combatOrder.randomSkill')
       : t('combatOrder.castOn', {
-          family: clause.action.family,
+          family: skillFamilyText(clause.action.family),
           target: targetModeText(clause.action),
         });
 

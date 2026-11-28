@@ -33,7 +33,9 @@
 <div class="flex flex-col gap-4 h-full min-h-0">
   @if (selected) {
     <div class="flex justify-between items-center shrink-0">
-      <span class="type-section-title">{{ selected }}</span>
+      <span class="type-section-title">
+        {{ selected | enumLabel: 'equipmentSlot' }}
+      </span>
       @if (selectedContent) {
         <app-slot-button-container
           [disabled]="!modifiable"

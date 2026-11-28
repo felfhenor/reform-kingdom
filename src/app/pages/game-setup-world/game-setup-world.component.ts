@@ -1,7 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
 import { contentName } from '@helpers/i18n/i18n-content';
-import { contentSearchFn } from '@helpers/i18n/i18n-content.ui';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
@@ -119,6 +119,7 @@ const heroPickSchema = schema<HeroPick>((hero) => {
   imports: [
     TPipe,
     ContentNamePipe,
+    ContentShorthandPipe,
     ContentDescriptionPipe,
     FFButtonComponent,
     FFSelectDirective,
@@ -141,8 +142,6 @@ const heroPickSchema = schema<HeroPick>((hero) => {
 export class GameSetupWorldComponent implements OnInit {
   private router = inject(Router);
   private anim = inject(AnimationService);
-
-  public readonly contentSearch = contentSearchFn;
 
   private heroesModel = signal<HeroPick[]>(
     sampleSize(STARTING_HERO_NAMES, PARTY_SIZE_MAX).map((name) => ({

@@ -12,6 +12,7 @@ import type {
 } from '@interfaces';
 import { SKILL_MAX_ALLY_TARGETS } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
+import { contentText } from '@helpers/i18n/i18n-content';
 import { ensureElementBlock } from '@helpers/content/ensure-helpers-stats';
 import { GameElementOrder, ROMAN_NUMERAL_TIERS, StatOrder } from '@interfaces';
 
@@ -197,4 +198,9 @@ export function skillFamilyEntry(
   return getEntriesByType<EquipmentSkillContent>('skill').find(
     (skill) => skill.family === family,
   );
+}
+
+export function skillFamilyText(family: string): string {
+  const skill = skillFamilyEntry(family);
+  return skill ? contentText(skill, 'family') : family;
 }

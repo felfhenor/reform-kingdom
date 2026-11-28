@@ -1,4 +1,5 @@
 import { enumLabel, t } from '@helpers/i18n/i18n';
+import { skillFamilyText } from '@helpers/hero/skill';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
@@ -343,7 +344,7 @@ export class PanelHeroCombatOrdersComponent {
 
     return families.map((family) => ({
       value: family,
-      label: family,
+      label: skillFamilyText(family),
       sprite: skills.find((skill) => skill.family === family)?.sprite ?? '',
     }));
   });

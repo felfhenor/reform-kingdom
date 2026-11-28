@@ -1,4 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import {
   categoryMessageLog,
   miscellaneousMessageLog,
@@ -23,7 +24,7 @@ export async function homeNodeSet(entry: WorldNodeEntry): Promise<void> {
   categoryMessageLog(
     'Miscellaneous',
     entry.nodeName,
-    t('townSpawn.isNowYourHome', { nodeName: entry.nodeName }),
+    t('townSpawn.isNowYourHome', { nodeName: nodeNameText(entry.nodeName) }),
   );
   const category = worldNodeTown(entry) ? 'Town' : 'Outpost';
   analyticsSendDesignEvent(

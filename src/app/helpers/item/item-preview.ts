@@ -1,4 +1,8 @@
-import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
+import {
+  contentDescription,
+  contentName,
+  contentShorthand,
+} from '@helpers/i18n/i18n-content';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
   recipeBackdropSprite,
@@ -6,7 +10,7 @@ import {
   recipeResultSpritesheet,
   recipeStylizedName,
 } from '@helpers/crafting/recipes';
-import { skillFamilyEntry } from '@helpers/hero/skill';
+import { skillFamilyEntry, skillFamilyText } from '@helpers/hero/skill';
 import {
   equipmentItemDisplayName,
   equipmentItemMiscAffixDescriptions,
@@ -53,7 +57,7 @@ import {
 function equippableJobNames(equipment: EquipmentContent): string[] {
   return getEntriesByType<JobContent>('job')
     .filter((j) => j.equippableTypes.includes(equipment.type))
-    .map((j) => j.shorthand);
+    .map(contentShorthand);
 }
 
 // Resolves each tradeskillId to its display name/icon - shared by the equipment tooltip and the infusion screen (a raw, uncombined material's own infusionGatherYieldBonuses).
@@ -86,7 +90,7 @@ export function resolveSkillStatBonusDisplay(
   bonuses: SkillStatBonus[],
 ): SkillStatBonusDisplay[] {
   return bonuses.map((bonus) => ({
-    skillName: bonus.skillFamily,
+    skillName: skillFamilyText(bonus.skillFamily),
     skillSprite: skillFamilyEntry(bonus.skillFamily)?.sprite ?? '',
     stat: bonus.stat,
     value: bonus.value,

@@ -5,13 +5,13 @@ import {
   i18nContentFieldText,
 } from '@helpers/i18n/i18n-fields';
 import { i18nContent, i18nNodes } from '@helpers/i18n/i18n';
-import type { I18nContentFields, IsContentItem } from '@interfaces';
+import type { I18nContentFields, IsContentItem, JobContent } from '@interfaces';
 
 // Keyed by English name; `name` itself stays English because content and saves reference it.
 export function contentText(entry: IsContentItem, path: string): string {
   return (
     i18nContent()[entry.__type]?.[entry.name]?.[path] ??
-    i18nContentFieldText(entry, path) ??
+    i18nContentFieldText(entry, path, entry.__type) ??
     ''
   );
 }
@@ -54,6 +54,10 @@ export function contentShortName(entry: IsContentItem): string {
     contentShortNameEnglish(entry.__type, entry.name) ??
     contentName(entry)
   );
+}
+
+export function contentShorthand(job: JobContent): string {
+  return contentText(job, 'shorthand');
 }
 
 export function contentNameById(id: string): string | undefined {

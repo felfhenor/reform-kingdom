@@ -1,3 +1,5 @@
+import { contentName } from '@helpers/i18n/i18n-content';
+import { enumLabel } from '@helpers/i18n/i18n';
 import {
   CombatStatDimension,
   ElementBoonDimension,
@@ -53,13 +55,13 @@ function previewBlockLabels(preview: ItemPreviewDisplay): string[] {
 
 function previewListTerms(preview: ItemPreviewDisplay): string[] {
   return [
-    ...(preview.skills ?? []).map((skill) => skill.name),
+    ...(preview.skills ?? []).map(contentName),
     ...(preview.gatherYieldBonuses ?? []).map((bonus) => bonus.tradeskillName),
     ...(preview.skillStatBonuses ?? []).flatMap((bonus) => [
       bonus.skillName,
-      bonus.stat,
+      StatDimension.label[bonus.stat],
     ]),
-    ...(preview.elements ?? []),
+    ...(preview.elements ?? []).map((element) => enumLabel('element', element)),
   ];
 }
 
@@ -68,7 +70,7 @@ export function itemPreviewSearchTerms(preview: ItemPreviewDisplay): string[] {
   return [
     preview.name,
     preview.description,
-    preview.rarity,
+    enumLabel('rarity', preview.rarity),
     ...previewBlockLabels(preview),
     ...previewListTerms(preview),
   ];

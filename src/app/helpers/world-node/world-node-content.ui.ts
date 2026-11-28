@@ -1,3 +1,4 @@
+import { contentDescription } from '@helpers/i18n/i18n-content';
 import { getMap } from '@helpers/maps';
 import { tiledObjectSpriteFrame } from '@helpers/pixi/tiled-map';
 import {
@@ -22,19 +23,20 @@ import type {
 export function worldNodeDescription(
   entry: WorldNodeEntry,
 ): string | undefined {
-  return (
-    worldNodeOverride(entry)?.description ??
-    worldNodeEncounter(entry)?.description ??
-    worldNodeGathering(entry)?.description ??
-    worldNodeEncounterRandom(entry)?.description ??
-    worldNodeCaravan(entry)?.description ??
-    worldNodeShrine(entry)?.description ??
-    worldNodeOutpost(entry)?.description ??
-    worldNodeTrainer(entry)?.description ??
-    worldNodeExchange(entry)?.description ??
-    worldNodeCollectibleGate(entry)?.description ??
-    worldNodeTown(entry)?.description
-  );
+  const content = [
+    worldNodeOverride(entry),
+    worldNodeEncounter(entry),
+    worldNodeGathering(entry),
+    worldNodeEncounterRandom(entry),
+    worldNodeCaravan(entry),
+    worldNodeShrine(entry),
+    worldNodeOutpost(entry),
+    worldNodeTrainer(entry),
+    worldNodeExchange(entry),
+    worldNodeCollectibleGate(entry),
+    worldNodeTown(entry),
+  ].find((candidate) => candidate?.description !== undefined);
+  return content ? contentDescription(content) : undefined;
 }
 
 // The map tile this node renders as - the same sprite `map-node-panel` shows

@@ -49,7 +49,6 @@
                       class="flex-1"
                       [items]="unlockedJobs()"
                       bindLabel="name"
-                      [searchFn]="contentSearch"
                       bindValue="id"
                       [clearable]="false"
                       [formField]="heroField.jobId"
@@ -57,14 +56,18 @@
                       <ng-template ng-option-tmp let-item="item">
                         <div class="flex items-center gap-2">
                           <app-icon-job class="zoom-row" [job]="item" />
-                          {{ item | contentName }} ({{ item.shorthand }})
+                          {{ item | contentName }} ({{
+                            item | contentShorthand
+                          }})
                         </div>
                       </ng-template>
 
                       <ng-template ng-label-tmp let-item="item">
                         <div class="flex items-center gap-2">
                           <app-icon-job class="zoom-row" [job]="item" />
-                          {{ item | contentName }} ({{ item.shorthand }})
+                          {{ item | contentName }} ({{
+                            item | contentShorthand
+                          }})
                         </div>
                       </ng-template>
                     </ng-select>

@@ -10,7 +10,8 @@ import {
   input,
 } from '@angular/core';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
-import { elementsLabel } from '@helpers/combat/combat-element';
+import { elementalKindLabel } from '@helpers/combat/combat-element';
+import { t } from '@helpers/i18n/i18n';
 import { TippyDirective } from '@ngneat/helipopper';
 import type { SkillTechniqueKind, SkillTechniquePreview } from '@interfaces';
 
@@ -49,12 +50,16 @@ export class RowSkillTechniqueComponent {
   public kindClass = computed(() => kindClasses[this.technique().kind]);
   public kindLabel = computed(() => {
     const { elements, kind } = this.technique();
-    return elements.length > 0 ? `${elementsLabel(elements)} ${kind}` : kind;
+    return elementalKindLabel(kind, elements);
   });
   public amountUnit = computed(() =>
-    energyKinds.includes(this.technique().kind) ? 'EP' : '',
+    energyKinds.includes(this.technique().kind)
+      ? t('rowSkillTechnique.ep')
+      : '',
   );
   public statusVerb = computed(() =>
-    this.technique().kind === 'Buff' ? 'Grants' : 'Inflicts',
+    this.technique().kind === 'Buff'
+      ? t('rowSkillTechnique.grants')
+      : t('rowSkillTechnique.inflicts'),
   );
 }

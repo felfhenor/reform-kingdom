@@ -1,4 +1,5 @@
 import { TPipe } from '@pipes/t.pipe';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import {
@@ -48,6 +49,7 @@ const PAPERDOLL_ROWS: EquipmentSlot[][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
+    EnumLabelPipe,
     FFFocusOnChangeDirective,
     BlankSlateComponent,
     SlotEquipmentComponent,

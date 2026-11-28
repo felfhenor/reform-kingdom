@@ -95,9 +95,9 @@ function skillTargetBehaviorCondition(
 
   switch (behavior.behavior) {
     case 'NotMaxHealth':
-      return ['Only if wounded'];
+      return [t('skillPreview.onlyIfWounded')];
     case 'NotMaxEnergy':
-      return ['Only if missing EP'];
+      return [t('skillPreview.onlyIfMissingEp')];
     case 'IfStatusEffect':
       return [t('skillPreview.onlyIfItHas', { effectName: effectName() })];
     case 'IfNotStatusEffect':

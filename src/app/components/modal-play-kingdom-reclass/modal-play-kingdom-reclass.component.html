@@ -25,7 +25,6 @@
             class="w-64"
             [items]="unlockedJobs()"
             bindLabel="name"
-            [searchFn]="contentSearch"
             bindValue="id"
             [clearable]="false"
             [formField]="heroField.jobId"
@@ -37,7 +36,7 @@
                   'modalPlayKingdomReclass.lv'
                     | t
                       : {
-                          shorthand: item.shorthand,
+                          shorthand: (item | contentShorthand),
                           id: jobLevelForHero(character, item.id),
                         }
                 }}
@@ -51,7 +50,7 @@
                   'modalPlayKingdomReclass.lv'
                     | t
                       : {
-                          shorthand: item.shorthand,
+                          shorthand: (item | contentShorthand),
                           id: jobLevelForHero(character, item.id),
                         }
                 }}

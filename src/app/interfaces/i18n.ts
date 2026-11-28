@@ -12,6 +12,8 @@ export type I18nEnumGroup =
   | 'riskLevel'
   | 'skillTreeNodeKind'
   | 'skillTreeRow'
+  | 'skillTechniqueKind'
+  | 'adventureLogKind'
   | 'rewardKind';
 
 export type I18nFlatStrings = Record<string, string>;

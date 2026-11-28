@@ -1,4 +1,5 @@
 import { TPipe } from '@pipes/t.pipe';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   ChangeDetectionStrategy,
@@ -30,6 +31,7 @@ import {
   selector: 'app-detail-item-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    EnumLabelPipe,
     TPipe,
     ContentNamePipe,
     SlotRarityOutlineComponent,

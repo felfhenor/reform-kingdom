@@ -1,4 +1,5 @@
 import { TPipe } from '@pipes/t.pipe';
+import { t } from '@helpers/i18n/i18n';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
@@ -46,9 +47,14 @@ export class DetailMonsterSummaryComponent {
     const levels = bestiaryEntryLevels(this.entry());
     const level = this.level();
     if (levels.length > 0) {
-      return `Lv. ${this.format(levels[0])}-${this.format(levels.at(-1)!)}`;
+      return t('detailMonsterSummary.lvRange', {
+        min: this.format(levels[0]),
+        max: this.format(levels.at(-1)!),
+      });
     }
-    return level === undefined ? '' : `Lv. ${this.format(level)}`;
+    return level === undefined
+      ? ''
+      : t('detailMonsterSummary.lv', { level: this.format(level) });
   });
 
   public foundIn = computed(() =>

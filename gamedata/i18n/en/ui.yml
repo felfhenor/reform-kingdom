@@ -115,6 +115,7 @@ skill:
   extraTargets:
     one: +{{ count }} target
     other: +{{ count }} targets
+  kindWithElements: '{{ elements }} {{ kind }}'
   debuffPotency:
     one: +{{ chance }}% debuff chance, +{{ count }} turn
     other: +{{ chance }}% debuff chance, +{{ count }} turns
@@ -457,6 +458,24 @@ enum:
     Accessory: Accessory
     Artifact: Artifact
     Ammo: Ammo
+  skillTechniqueKind:
+    Damage: Damage
+    Heal: Heal
+    Restore: Restore
+    Drain: Drain
+    Shield: Shield
+    Buff: Buff
+    Debuff: Debuff
+    Effect: Effect
+    Summon: Summon
+  adventureLogKind:
+    Combat: Combat
+    Travel: Travel
+    Gather: Gather
+    Craft: Craft
+    Raid: Raid
+    Achievement: Achievement
+    Miscellaneous: Miscellaneous
 badgeSkillPoints:
   sp: '{{ sp }} SP'
   spAvailable: '{{ sp }} SP available'
@@ -564,11 +583,13 @@ detailBestiaryMonster:
   analyzeThisFoeIn: Analyze this foe in combat, or defeat {{ analyzeKillsRemaining }} more, to learn its stats and skills.
   statsAtLv: Stats at Lv. {{ selectedLevel }}
   skillsAtLv: Skills at Lv. {{ selectedLevel }}
+  lv: Lv. {{ level }}
   noSkills: No skills.
   drops: Drops
   none: None
 detailItemPreview:
   lv: Lv. {{ levelRequirement }} {{ item }}
+  item: item
   noneOfYourHeroes: None of your heroes can equip this.
   attacksDeal: Attacks deal
   damage: '{{ elements }} damage'
@@ -582,6 +603,8 @@ detailMonsterSummary:
   xp: 'XP: {{ xp }}'
   source: 'Source: {{ sourceNodeNames }}'
   locationUnknown: Location Unknown
+  lv: Lv. {{ level }}
+  lvRange: Lv. {{ min }}-{{ max }}
 detailSkillPreview:
   cost: Cost
   skillOnlyUsableWith: Skill only usable with {{ requiredWeaponTypes }}
@@ -638,6 +661,12 @@ gamePlayTown:
   lv: Lv. {{ level }} {{ scaleType }}
 gamePlayWorld:
   loadingMap: Loading map...
+  hudZone:
+    buffs: Buffs
+    bubbles: Bubbles
+    tasks: Tasks
+    panel: Node
+    map: Map
   tileXY: '{{ loadedMapLabel }} · Tile {{ tileX }}, {{ tileY }} · x: {{ patchX }} y: {{ patchY }}'
 labelJob:
   lv: Lv. {{ level }}
@@ -1495,6 +1524,9 @@ rowSkillTechnique:
   to: to {{ targeting }}
   chanceToHit: ({{ accuracy }}% chance to hit)
   chance: ({{ chance }}% chance)
+  grants: Grants
+  inflicts: Inflicts
+  ep: EP
 rowTrainerTeaching:
   learned: Learned
   lv: Lv. {{ requiredLevel }}
@@ -1824,6 +1856,8 @@ trade:
   unlockedFor: You unlocked {{ goods }} for {{ price }}.
   claimed: You claimed {{ goods }}.
   claimedFor: You claimed {{ goods }} for {{ price }}.
+  claimedTask: You claimed {{ goods }}.
+  claimedTaskFor: You claimed {{ goods }} for completing {{ price }}.
   promoted: You promoted {{ goods }}.
   promotedFor: You promoted {{ goods }} for {{ price }}.
 astralProjector:
@@ -2139,11 +2173,14 @@ skillPreview:
   onlyIfNoSummon: Only if no summon is active
   onlyIfUnshielded: Only if unshielded
   heroesFirst: Heroes first
+  onlyIfWounded: Only if wounded
+  onlyIfMissingEp: Only if missing EP
   unknownEffect: Unknown Effect
 skillTreeLayout:
   willForgetEverySkill: '{{ name }} will forget every {{ name2 }} skill, ability and bonus they learned and get all {{ refund }} SP back.'
   theirRegaliaIsReset: Their regalia "{{ name }}" is reset too; other regalias keep their builds.
   thisUses1Memory: This uses 1 Memory Flux (you have {{ fluxOwned }}).
+  combatOrdersTurnedOff: Combat Orders that use a forgotten skill will be turned off.
   willForgetEverySkillSpec: '{{ name }} will forget every {{ name2 }} skill, ability and bonus they learned, including their {{ spec }} specialization, and get all {{ refund }} SP back.'
 museum:
   unmetTrader: an unmet trader

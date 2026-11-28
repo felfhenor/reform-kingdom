@@ -13,10 +13,13 @@ import {
   equipmentNameHtml,
   itemDropHtml,
   itemNameHtml,
+  logLocationLabel,
   recipeDropHtml,
   recipeNameHtml,
 } from '@helpers/combat/combat-log';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
+import { i18nLayersApply } from '@helpers/i18n/i18n';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { recipeStylizedName } from '@helpers/crafting/recipes';
@@ -294,5 +297,32 @@ describe('recipeDropHtml', () => {
     seedContent([tailoring]);
 
     expect(recipeDropHtml(cloakRecipe)).toBe(recipeNameHtml(cloakRecipe));
+  });
+});
+
+describe('logLocationLabel', () => {
+  afterEach(() => i18nResetToEnglish());
+
+  it('translates log kinds and node names', () => {
+    i18nLayersApply([
+      i18nLanguageLayer({
+        ui: { 'enum.adventureLogKind.Miscellaneous': 'Divers' },
+        nodes: { 'Old Mill': 'Vieux moulin' },
+      }),
+    ]);
+
+    expect(logLocationLabel('Miscellaneous')).toBe('Divers');
+    expect(logLocationLabel('Old Mill')).toBe('Vieux moulin');
+  });
+
+  it('labels combat entries in the current language', () => {
+    combatLogReset();
+    i18nLayersApply([
+      i18nLanguageLayer({ nodes: { 'Old Mill': 'Vieux moulin' } }),
+    ]);
+
+    const combat = buildCombat({ locationName: 'Old Mill' });
+    expect(logOne(combat, 'Combat is over.').locationName).toBe('Vieux moulin');
+    expect(combat.locationName).toBe('Old Mill');
   });
 });

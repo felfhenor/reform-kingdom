@@ -375,7 +375,7 @@ export function skillTreeResetPromptText(
     regalia
       ? t('skillTreeLayout.theirRegaliaIsReset', { name: regalia.name })
       : '',
-    'Combat Orders that use a forgotten skill will be turned off.',
+    t('skillTreeLayout.combatOrdersTurnedOff'),
     t('skillTreeLayout.thisUses1Memory', { fluxOwned: format(fluxOwned) }),
   ]
     .filter((line) => line !== '')

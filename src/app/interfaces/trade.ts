@@ -12,7 +12,7 @@ export type TradeGoods = Pick<
 >;
 
 export type TradeLogVerb =
-  'bought' | 'sold' | 'unlocked' | 'claimed' | 'promoted';
+  'bought' | 'sold' | 'unlocked' | 'claimed' | 'claimedTask' | 'promoted';
 
 // Filled in from live state during the commit, since draft references are revoked once it ends.
 export type TradeReceipt = {

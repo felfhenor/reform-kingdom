@@ -2,6 +2,7 @@ import {
   mergeGrantedSkills,
   skillEpCost,
   skillFamilyEntry,
+  skillFamilyText,
   skillIsUsableWithEquippedWeapons,
   skillTechniqueGeneratedElements,
   skillTechniqueStatScaling,
@@ -19,7 +20,9 @@ import type {
   EquipmentSkillId,
   StatBlock,
 } from '@interfaces';
-import { describe, expect, it } from 'vitest';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
+import { i18nLayersApply } from '@helpers/i18n/i18n';
+import { afterEach, describe, expect, it } from 'vitest';
 
 function namedSkill(name: string) {
   return ensureSkill({ id: name as EquipmentSkillId, name });
@@ -252,5 +255,28 @@ describe('skillFamilyEntry', () => {
 
     expect(skillFamilyEntry('Cure')).toBe(cure);
     expect(skillFamilyEntry('Smite')).toBeUndefined();
+  });
+});
+
+describe('skillFamilyText', () => {
+  afterEach(() => i18nResetToEnglish());
+
+  it('translates the family through a skill in it, else keeps it', () => {
+    seedContent([
+      ensureSkill({
+        id: 'cure-2' as EquipmentSkillId,
+        name: 'Cure II',
+        family: 'Cure',
+      }),
+    ]);
+    expect(skillFamilyText('Cure')).toBe('Cure');
+
+    i18nLayersApply([
+      i18nLanguageLayer({
+        content: { skill: { 'Cure II': { family: 'Soin' } } },
+      }),
+    ]);
+    expect(skillFamilyText('Cure')).toBe('Soin');
+    expect(skillFamilyText('Smite')).toBe('Smite');
   });
 });

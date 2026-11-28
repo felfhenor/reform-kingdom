@@ -1,6 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
+import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
 import { contentName } from '@helpers/i18n/i18n-content';
-import { contentSearchFn } from '@helpers/i18n/i18n-content.ui';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import { DecimalPipe } from '@angular/common';
 import {
@@ -71,6 +71,7 @@ const reclassPickSchema = schema<ReclassPick>((pick) => {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
+    ContentShorthandPipe,
     FFSelectDirective,
     LabelJobComponent,
     ModalComponent,
@@ -87,8 +88,6 @@ const reclassPickSchema = schema<ReclassPick>((pick) => {
   templateUrl: './modal-play-kingdom-reclass.component.html',
 })
 export class ModalPlayKingdomReclassComponent {
-  public readonly contentSearch = contentSearchFn;
-
   private picksModel = signal<ReclassPick[]>([]);
 
   public reclassForm = form(this.picksModel, (picks) => {

@@ -1,4 +1,4 @@
-import { i18nNodes, tPlural, t } from '@helpers/i18n/i18n';
+import { enumLabel, i18nNodes, tPlural, t } from '@helpers/i18n/i18n';
 import { combatantDisplayName } from '@helpers/combat/combat-create';
 import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { regionForMap } from '@helpers/lore/region-intro';
@@ -114,7 +114,7 @@ export function combatMessageLog(
     combatId: combat.id,
     messageId: rngUuid(),
     timestamp: Date.now(),
-    locationName: combat.locationName,
+    locationName: logLocationLabel(combat.locationName),
     message: hoistCombatantIconTokens(message),
     spritesheet: actor?.isEnemy ? 'guardian' : 'hero',
     sprite: actor?.sprite,
@@ -164,8 +164,22 @@ export const ITEM_ICON_TOKEN = '@@icon@@';
 // Matches the bare item-icon token or a per-combatant one (`@@icon-<id>@@`), so the UI layer can find every icon anchor in one pass.
 export const ICON_TOKEN_PATTERN = /@@icon(?:-([^@]+))?@@/g;
 
+// A Record so a new kind can't be left out of the translated labels.
+const ADVENTURE_LOG_KINDS: Record<AdventureLogEntryKind, true> = {
+  Combat: true,
+  Travel: true,
+  Gather: true,
+  Craft: true,
+  Raid: true,
+  Achievement: true,
+  Miscellaneous: true,
+};
+
 // Labels arrive as map ids, node names, content names or already-translated text.
-function logLocationLabel(name: string): string {
+export function logLocationLabel(name: string): string {
+  if (Object.hasOwn(ADVENTURE_LOG_KINDS, name)) {
+    return enumLabel('adventureLogKind', name);
+  }
   const region = regionForMap(name);
   if (region) return contentName(region);
   const translated = contentNameById(name) ?? i18nNodes()[name];
@@ -251,7 +265,7 @@ export function miscellaneousMessageLog(
     combatId,
     messageId: rngUuid(),
     timestamp: Date.now(),
-    locationName: 'Miscellaneous',
+    locationName: logLocationLabel('Miscellaneous'),
     message,
   });
 }

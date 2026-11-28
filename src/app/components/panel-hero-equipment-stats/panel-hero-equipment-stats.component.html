@@ -14,7 +14,9 @@
         [key]="stat"
         [tp]="statInformation[stat]"
       />
-      <span class="text-base">{{ stat }} ({{ statShorthand[stat] }})</span>
+      <span class="text-base">
+        {{ statDimension.label[stat] }} ({{ statShorthand[stat] }})
+      </span>
       <span class="ml-auto font-semibold text-lg tabular-nums">
         {{ value | number: '1.0-1' }}
       </span>

@@ -3,6 +3,7 @@ import {
   StatusEffectTagDimension,
 } from '@helpers/hero/stat-dimension';
 import { TPipe } from '@pipes/t.pipe';
+import { elementalKindLabel } from '@helpers/combat/combat-element';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
@@ -39,6 +40,6 @@ export class TooltipStatusEffectComponent {
   public isBuff = computed(() => this.effect().effectType === 'Buff');
   public typeLabel = computed(() => {
     const { elements, effectType } = this.effect();
-    return [...elements, effectType].join(' ');
+    return elementalKindLabel(effectType, elements);
   });
 }

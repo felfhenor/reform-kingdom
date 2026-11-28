@@ -1,4 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
+import { selectOptionMatches } from '@helpers/i18n/i18n-content.ui';
 import {
   DestroyRef,
   Directive,
@@ -33,6 +34,11 @@ export class FFSelectDirective {
   private request?: FFSelectPopupRequest;
 
   constructor() {
+    // A bound [searchFn] still wins: it replaces this when its input is set.
+    this.select.searchFn.set((term: string, option: unknown) =>
+      selectOptionMatches(term, option, this.select.bindLabel()),
+    );
+
     const element = this.element;
     ffGamepadOn('confirm', () => this.openPopup(), {
       element,

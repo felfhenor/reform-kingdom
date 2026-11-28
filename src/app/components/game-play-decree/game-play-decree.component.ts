@@ -1,7 +1,6 @@
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
-import { contentSearchFn } from '@helpers/i18n/i18n-content.ui';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { FFInputService } from '@ff/input/ff-input.service';
@@ -267,7 +266,6 @@ export class GamePlayDecreeComponent {
 
   private removeSwal = viewChild<SwalComponent>('removeSwal');
 
-  public readonly contentSearch = contentSearchFn;
   public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
 
   public uiScale = uiScaleCurrent;

@@ -88,6 +88,20 @@ export function elementsLabel(elements: GameElement[]): string {
     : elements.map((element) => enumLabel('element', element)).join('/');
 }
 
+// e.g. "Fire Damage" or "Air Debuff"; the kind is a skill technique kind or status effect type.
+export function elementalKindLabel(
+  kind: string,
+  elements: GameElement[],
+): string {
+  const label = enumLabel('skillTechniqueKind', kind);
+  return elements.length > 0
+    ? t('skill.kindWithElements', {
+        elements: elementsLabel(elements),
+        kind: label,
+      })
+    : label;
+}
+
 export function elementalDamageText(
   damage: number,
   elements: GameElement[],

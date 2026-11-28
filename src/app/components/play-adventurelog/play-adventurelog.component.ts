@@ -70,7 +70,9 @@ export class PlayAdventureLogComponent {
     return this.entries().filter(
       (e) =>
         e.message.toLowerCase().includes(search) ||
-        e.locationName.toLowerCase().includes(search),
+        e.locationName.toLowerCase().includes(search) ||
+        // Combatant names live in `@@id@@` tokens, not the message text.
+        !!e.combatants?.some((c) => c.name.toLowerCase().includes(search)),
     );
   });
 

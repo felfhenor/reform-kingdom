@@ -23,11 +23,11 @@ function tasksAnnounceClaimed(claimed: TaskContent[]): void {
   claimed.forEach((task) => {
     tradeLog(
       'Miscellaneous',
-      'claimed',
+      'claimedTask',
       task.rewards.map((reward) =>
         tradeGoodsLogPart({ itemId: reward.itemId }, reward.quantity),
       ),
-      [{ html: `completing **${task.name}**` }],
+      [{ html: `**${contentName(task)}**` }],
     );
     analyticsSendDesignEvent('Task:Claim');
     analyticsSendDesignEvent(`Task:Claim:${analyticsSafeSegment(task.name)}`);

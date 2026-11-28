@@ -64,7 +64,7 @@ export function townCommissionRowViewModels(
     townId: town.id,
     slotId: slot.id,
     nodeName: entry.nodeName,
-    title: town.name,
+    title: contentName(town),
     requirementEntries: townCommissionRequirementEntries(town.id, slot.id),
     rewards: [],
     reputationReward: townCommissionReputationReward(town.id, slot.id),

@@ -16,7 +16,7 @@
       <span
         class="absolute inset-0 flex items-center justify-center text-center text-xs leading-tight pointer-events-none text-lighter"
       >
-        {{ slot() }}
+        {{ slot() | enumLabel: 'equipmentSlot' }}
       </span>
     </app-slot-icon-blank>
   }

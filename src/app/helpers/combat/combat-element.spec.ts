@@ -4,13 +4,16 @@ import {
   elementalBoonMultiplier,
   elementalDamageMultiplier,
   elementalDamageText,
+  elementalKindLabel,
   elementsLabel,
   elementalResistanceClamp,
   elementalResistMultiplier,
 } from '@helpers/combat/combat-element';
 import { defaultAffinities } from '@helpers/defaults';
 import type { ElementBlock } from '@interfaces';
-import { describe, expect, it } from 'vitest';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
+import { i18nLayersApply } from '@helpers/i18n/i18n';
+import { afterEach, describe, expect, it } from 'vitest';
 
 function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
   return { ...defaultAffinities(), ...overrides };
@@ -96,5 +99,30 @@ describe('elementalDamageText', () => {
     expect(elementalDamageText(12, ['Fire', 'Water'])).toBe('12 Steam damage');
     expect(elementalDamageText(0, [])).toBe('0 damage');
     expect(elementalDamageText(2991, [])).toBe('2,991 damage');
+  });
+});
+
+describe('elementalKindLabel', () => {
+  afterEach(() => i18nResetToEnglish());
+
+  it('prefixes the elements in English', () => {
+    expect(elementalKindLabel('Damage', ['Fire'])).toBe('Fire Damage');
+    expect(elementalKindLabel('Debuff', [])).toBe('Debuff');
+  });
+
+  it('lets the language reorder and translate both parts', () => {
+    i18nLayersApply([
+      i18nLanguageLayer({
+        ui: {
+          'skill.kindWithElements': '{{ kind }} de {{ elements }}',
+          'enum.element.Air': 'air',
+          'enum.skillTechniqueKind.Debuff': 'Affaiblissement',
+        },
+      }),
+    ]);
+
+    expect(elementalKindLabel('Debuff', ['Air'])).toBe(
+      'Affaiblissement de air',
+    );
   });
 });

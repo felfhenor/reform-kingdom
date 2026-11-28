@@ -59,7 +59,7 @@ function recipeCraftSource(
   return owningTowns.map((town) => ({
     type: 'townCraft',
     townId: town.id,
-    name: town.name,
+    name: contentName(town),
     isEquipment: 'equipmentId' in recipe.result,
   }));
 }
@@ -68,10 +68,21 @@ export function sourceKey(source: CollectibleSource): string {
   if (source.type === 'crafting') {
     return `crafting:${source.tradeskillId}:${source.tradeskillLevel}`;
   }
-  // Translated monster names can collide, so they're keyed by id.
-  return source.type === 'monster'
-    ? `monster:${source.monsterId}`
-    : `${source.type}:${source.name}`;
+  // Translated names can collide, so anything with an id is keyed by it.
+  switch (source.type) {
+    case 'monster':
+      return `monster:${source.monsterId}`;
+    case 'trader':
+      return `trader:${source.traderId}`;
+    case 'raid':
+    case 'town':
+    case 'townCraft':
+      return `${source.type}:${source.townId}`;
+    case 'task':
+      return `task:${source.taskId}`;
+    default:
+      return `${source.type}:${source.name}`;
+  }
 }
 
 // Exchanges at one node stay apart when they consume different things.
@@ -161,7 +172,11 @@ function tradeSources(target: SourceTarget): CollectibleSource[] {
         ...trader.trades.filter((trade) => trade.type === 'sell'),
         ...trader.tokenTrades,
       ],
-      (trader) => ({ type: 'trader', traderId: trader.id, name: trader.name }),
+      (trader) => ({
+        type: 'trader',
+        traderId: trader.id,
+        name: contentName(trader),
+      }),
     ),
     ...sourcesFrom(
       target,
@@ -173,19 +188,19 @@ function tradeSources(target: SourceTarget): CollectibleSource[] {
       target,
       towns,
       (town) => town.materialThresholds.filter((sale) => sale.value > 0),
-      (town) => ({ type: 'town', townId: town.id, name: town.name }),
+      (town) => ({ type: 'town', townId: town.id, name: contentName(town) }),
     ),
     ...sourcesFrom(
       target,
       towns,
       (town) => town.defense.rewards,
-      (town) => ({ type: 'raid', townId: town.id, name: town.name }),
+      (town) => ({ type: 'raid', townId: town.id, name: contentName(town) }),
     ),
     ...sourcesFrom(
       target,
       getEntriesByType<TaskContent>('task'),
       (task) => task.rewards,
-      (task) => ({ type: 'task', taskId: task.id, name: task.name }),
+      (task) => ({ type: 'task', taskId: task.id, name: contentName(task) }),
     ),
   ];
 }

@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   isCaravanDiscovered,
   isPartyAtCaravan,
@@ -32,7 +33,7 @@ export function commissionRowViewModel(
   return {
     caravanId: caravan.id,
     nodeName: entry.nodeName,
-    title: caravan.name,
+    title: contentName(caravan),
     commission: getEntry<CommissionOfferContent>(
       commissionState(caravan.id)?.commissionOfferId ?? '',
     ),

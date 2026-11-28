@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { FFInputService } from '@ff/input/ff-input.service';
@@ -180,12 +180,10 @@ const FLOATING_TEXT_MAX_PENDING = 40;
 const NODE_STATUS_UPDATE_INTERVAL_MS = 150;
 
 const HUD_ZONES: HudZone[] = ['buffs', 'bubbles', 'tasks', 'panel'];
-const HUD_ZONE_LABELS: Record<HudZone, string> = {
-  buffs: 'Buffs',
-  bubbles: 'Bubbles',
-  tasks: 'Tasks',
-  panel: 'Node',
-};
+const HUD_ZONE_LABELS = i18nLabels('gamePlayWorld.hudZone', [
+  ...HUD_ZONES,
+  'map',
+]);
 
 @Component({
   selector: 'app-game-play-world',
@@ -1510,7 +1508,7 @@ export class GamePlayWorldComponent implements OnDestroy {
           this.canToggleHud() && (this.hudMode() || !!this.nextHudZone()),
         label: () => {
           const next = this.nextHudZone();
-          return next ? HUD_ZONE_LABELS[next] : 'Map';
+          return HUD_ZONE_LABELS[next ?? 'map'];
         },
       }),
       this.ffInput.register('back', () => this.setHudZone(undefined), {

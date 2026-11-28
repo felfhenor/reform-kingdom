@@ -1,5 +1,6 @@
 import { enumLabel, t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -42,6 +43,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
+    EnumLabelPipe,
     AtlasImageComponent,
     SlotIconBlankComponent,
     RowEquipmentSellValueComponent,

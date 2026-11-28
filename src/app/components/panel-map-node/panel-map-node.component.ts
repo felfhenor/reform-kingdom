@@ -1,4 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
 import { FFPadActionDirective } from '@ff/controls/ff-pad-action.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
@@ -164,13 +165,16 @@ export class PanelMapNodeComponent {
     if (!entry) return '';
 
     if (this.isCaravanNode()) return caravanBrandName(entry.nodeName);
-    if (this.isTownNode()) return worldNodeTown(entry)?.name ?? entry.nodeName;
+    const town = this.isTownNode() ? worldNodeTown(entry) : undefined;
+    if (town) return contentName(town);
+
+    const name = nodeNameText(entry.nodeName);
 
     let level = 0;
     if (this.isGatherNode()) level = this.gatherNodeLevel();
     if (this.isShrineNode()) level = this.shrineLevel();
     if (this.isOutpostNode()) level = this.outpostLevel();
-    return level > 0 ? `${entry.nodeName} +${level}` : entry.nodeName;
+    return level > 0 ? `${name} +${level}` : name;
   });
 
   public levelLabel = computed(() => {
@@ -450,7 +454,9 @@ export class PanelMapNodeComponent {
 
     void homeNodeSet(entry);
     notifySuccess(
-      t('panelMapNode.isNowYourHome', { nodeName: entry.nodeName }),
+      t('panelMapNode.isNowYourHome', {
+        nodeName: nodeNameText(entry.nodeName),
+      }),
     );
   }
 
