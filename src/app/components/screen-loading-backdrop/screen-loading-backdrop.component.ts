@@ -45,6 +45,8 @@ export class ScreenLoadingBackdropComponent {
   private injector = inject(Injector);
   private destroyRef = inject(DestroyRef);
 
+  private cellEls = viewChildren<ElementRef<HTMLElement>>('cell');
+
   private rng = rngRandom();
   private hasStartedReveal = false;
   // Swaps wait for the reveal, otherwise a swap overrides a cell's pending reveal and it pops in.
@@ -79,8 +81,6 @@ export class ScreenLoadingBackdropComponent {
       this.rng,
     ),
   );
-
-  private cellEls = viewChildren<ElementRef<HTMLElement>>('cell');
 
   constructor() {
     const resizeObserver = new ResizeObserver(([entry]) =>

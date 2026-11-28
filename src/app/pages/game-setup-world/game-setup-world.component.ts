@@ -139,13 +139,10 @@ const heroPickSchema = schema<HeroPick>((hero) => {
   styleUrl: './game-setup-world.component.scss',
 })
 export class GameSetupWorldComponent implements OnInit {
-  public readonly contentSearch = contentSearchFn;
   private router = inject(Router);
   private anim = inject(AnimationService);
 
-  public unlockedJobs = computed(() =>
-    sortBy(getUnlockedJobs(), (job) => contentName(job)),
-  );
+  public readonly contentSearch = contentSearchFn;
 
   private heroesModel = signal<HeroPick[]>(
     sampleSize(STARTING_HERO_NAMES, PARTY_SIZE_MAX).map((name) => ({
@@ -155,6 +152,17 @@ export class GameSetupWorldComponent implements OnInit {
   );
 
   public pickedEdictIds = signal<EdictId[]>([]);
+
+  public partyForm = form(this.heroesModel, (heroes) => {
+    applyEach(heroes, (hero) => {
+      apply(hero, heroPickSchema);
+      hidden(hero, { when: ({ index }) => index() >= this.partySize() });
+    });
+  });
+
+  public unlockedJobs = computed(() =>
+    sortBy(getUnlockedJobs(), (job) => contentName(job)),
+  );
   private clearedEdictIds = computed(() => legacyClearedEdictIds());
   public showFirstRunWarning = computed(
     () => this.pickedEdictIds().length > 0 && !legacyHasCompletedRun(),
@@ -202,13 +210,6 @@ export class GameSetupWorldComponent implements OnInit {
       this.partySharesClass() &&
       !jobIdsShared(this.seatedHeroes().map((hero) => hero.jobId)),
   );
-
-  public partyForm = form(this.heroesModel, (heroes) => {
-    applyEach(heroes, (hero) => {
-      apply(hero, heroPickSchema);
-      hidden(hero, { when: ({ index }) => index() >= this.partySize() });
-    });
-  });
 
   constructor() {
     // Job content loads asynchronously; backfill the starting job once it arrives.

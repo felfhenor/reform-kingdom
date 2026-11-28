@@ -57,13 +57,18 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 })
 export class HomeComponent implements OnInit {
   public meta = inject(MetaService);
-  public readonly isDemo = isDemoBuild();
   private router = inject(Router);
 
   public resetGameSwal = viewChild<SwalComponent>('newGameSwal');
   public replaceUnloadableSwal = viewChild<SwalComponent>(
     'replaceUnloadableSwal',
   );
+
+  public readonly isDemo = isDemoBuild();
+
+  private backups = signal<SavefileBackup[]>([]);
+
+  private demoSaveFound = signal(false);
 
   public hasStartedGame = computed(() => isSetup());
   public hasLegacyRuns = computed(() => legacy().runs.length > 0);
@@ -83,8 +88,6 @@ export class HomeComponent implements OnInit {
       ? status.details
       : [];
   });
-
-  private backups = signal<SavefileBackup[]>([]);
   // Reactive so a Legacy refilled from backups at startup clears the warning.
   private hasUnfinishedBackup = computed(() =>
     legacyHasUnfinishedBackup(this.backups()),
@@ -97,8 +100,6 @@ export class HomeComponent implements OnInit {
       !this.hasStartedGame() &&
       !this.savefileFailureText(),
   );
-
-  private demoSaveFound = signal(false);
   public showDemoImport = computed(
     () =>
       this.demoSaveFound() &&
@@ -106,6 +107,15 @@ export class HomeComponent implements OnInit {
       !this.savefileFailureText() &&
       !getOption('demoImportDismissed'),
   );
+
+  ngOnInit() {
+    void savefileBackupsRead().then(({ backups }) => this.backups.set(backups));
+    void savefileDemoImportable().then((found) =>
+      this.demoSaveFound.set(found),
+    );
+
+    discordSetStatus({ activity: { kind: 'MainMenu' } });
+  }
 
   dismissDemoImport(): void {
     setOption('demoImportDismissed', true);
@@ -119,15 +129,6 @@ export class HomeComponent implements OnInit {
   openAnalyticsSettings(): void {
     setOption('optionsTab', 'Misc');
     modalOpen('settings');
-  }
-
-  ngOnInit() {
-    void savefileBackupsRead().then(({ backups }) => this.backups.set(backups));
-    void savefileDemoImportable().then((found) =>
-      this.demoSaveFound.set(found),
-    );
-
-    discordSetStatus({ activity: { kind: 'MainMenu' } });
   }
 
   async newGame() {

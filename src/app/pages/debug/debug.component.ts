@@ -118,12 +118,6 @@ export class DebugComponent {
 
   public globalInputs: AnalysisInputDef[] = GLOBAL_ANALYSIS_INPUTS;
 
-  public isReady = computed(
-    () =>
-      this.contentService.hasLoadedData() &&
-      this.contentService.hasLoadedMaps(),
-  );
-
   private paramSignals: Record<
     string,
     Signal<AnalysisInputValue | null> & {
@@ -138,20 +132,6 @@ export class DebugComponent {
       }),
     ]),
   );
-
-  private derivedDefaults = computed<Record<string, number>>(() =>
-    this.isReady()
-      ? mapValues(CONTENT_DERIVED_DEFAULTS, (derive) => derive())
-      : {},
-  );
-
-  public params = computed<AnalysisParams>(() => {
-    const params: AnalysisParams = {};
-    ALL_ANALYSIS_INPUTS.forEach((input) => {
-      params[input.key] = this.inputValue(input.key);
-    });
-    return params;
-  });
 
   public scripts: ScriptState[] = ANALYSIS_SCRIPTS.map((definition) => ({
     definition,
@@ -195,6 +175,26 @@ export class DebugComponent {
       }),
     ]),
   ) as Record<AnalysisScriptCategory, Signal<CategoryStatus>>;
+
+  public isReady = computed(
+    () =>
+      this.contentService.hasLoadedData() &&
+      this.contentService.hasLoadedMaps(),
+  );
+
+  private derivedDefaults = computed<Record<string, number>>(() =>
+    this.isReady()
+      ? mapValues(CONTENT_DERIVED_DEFAULTS, (derive) => derive())
+      : {},
+  );
+
+  public params = computed<AnalysisParams>(() => {
+    const params: AnalysisParams = {};
+    ALL_ANALYSIS_INPUTS.forEach((input) => {
+      params[input.key] = this.inputValue(input.key);
+    });
+    return params;
+  });
 
   public scriptsForCategory(category: AnalysisScriptCategory): ScriptState[] {
     return this.scripts.filter(

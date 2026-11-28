@@ -68,10 +68,6 @@ export class CardEquipmentItemComponent {
     read: ElementRef<HTMLElement>,
   });
 
-  public emitEquip(): void {
-    this.equip.emit(this.icon().nativeElement);
-  }
-
   public display = computed<ItemPreviewDisplay>(() =>
     itemPreviewDisplay('equipment', this.equipment(), this.equipmentItem()),
   );
@@ -158,4 +154,8 @@ export class CardEquipmentItemComponent {
     const item = this.equippedItem();
     return item ? equipmentItemSlotCount(item) : 0;
   });
+
+  public emitEquip(): void {
+    this.equip.emit(this.icon().nativeElement);
+  }
 }

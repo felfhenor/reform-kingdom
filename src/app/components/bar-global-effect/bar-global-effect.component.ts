@@ -83,8 +83,9 @@ import { AnimationService } from '@services/animation.service';
 export class BarGlobalEffectComponent {
   private anim = inject(AnimationService);
 
-  public displayedEffects = computed(() => activeGlobalEffects());
   public durationLabel = globalEffectDurationLabel;
+
+  public displayedEffects = computed(() => activeGlobalEffects());
 
   // Auto Mode's description is live status text, computed at render time rather than stored in gamestate since it changes often.
   public effectDescription(effect: GlobalEffect): string | undefined {

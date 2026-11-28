@@ -30,8 +30,9 @@ import { AnimationService } from '@services/animation.service';
 export class StatusRunTimerComponent {
   private anim = inject(AnimationService);
 
-  public isShown = computed(() => globalEffectSumsState().showRunTimer);
   public isPaused = isGameloopPaused;
+
+  public isShown = computed(() => globalEffectSumsState().showRunTimer);
   public time = computed(() => formatDuration(clockState().numTicks));
 
   private bestRun = computed(() => legacyBestTimedRun());

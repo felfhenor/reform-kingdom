@@ -287,6 +287,8 @@ const HUD_ZONE_LABELS: Record<HudZone, string> = {
 })
 export class GamePlayWorldComponent implements OnDestroy {
   private contentService = inject(ContentService);
+  private readonly ffInput = inject(FFInputService);
+  private readonly focus = inject(FFFocusService);
 
   private pixiContainer =
     viewChild<ElementRef<HTMLDivElement>>('pixiContainer');
@@ -299,9 +301,9 @@ export class GamePlayWorldComponent implements OnDestroy {
   private panelZone = viewChild<string, ElementRef<HTMLElement>>('panelZone', {
     read: ElementRef,
   });
+
   // Unset while the map cursor drives.
   private hudZone = signal<HudZone | undefined>(undefined);
-  private hudMode = computed(() => !!this.hudZone());
 
   private cameraOffset = signal<CameraPosition>({ x: 0, y: 0 });
 
@@ -324,15 +326,6 @@ export class GamePlayWorldComponent implements OnDestroy {
   });
   public introMapName = signal<string | undefined>(undefined);
   private isDestroyed = false;
-
-  public isPanned = computed(() => {
-    const offset = this.cameraOffset();
-    return offset.x !== 0 || offset.y !== 0;
-  });
-
-  public isPartyDead = computed(() =>
-    isGlobalEffectActive('Deaths Door' as GlobalEffectId),
-  );
 
   private app?: Application;
   private map?: TiledMap;
@@ -357,10 +350,6 @@ export class GamePlayWorldComponent implements OnDestroy {
   private workerGlideStates = new Map<string, TravelGlideState>();
   private workerTokenTextures = new Map<WorkerId, Texture[]>();
   private pendingWorkerTextureLoads = new Set<WorkerId>();
-  private travelingWorkerTokens = computed(() => [
-    ...workersTravelingTokens(),
-    ...townWorkersTravelingTokens(),
-  ]);
   private lastCamera: CameraPosition = { x: 0, y: 0 };
   private gatherProgressContainer?: Container;
   private gatherProgressBar?: {
@@ -374,8 +363,6 @@ export class GamePlayWorldComponent implements OnDestroy {
   };
   private nodeSelectionContainer?: Container;
   private nodeSelectionIndicator?: Graphics;
-  private readonly ffInput = inject(FFInputService);
-  private readonly focus = inject(FFFocusService);
   // Controller cursor in tile coordinates; undefined until the pad drives the map.
   private mapCursor?: CameraPosition;
   private mapCursorAt?: MapCursorNode;
@@ -438,6 +425,21 @@ export class GamePlayWorldComponent implements OnDestroy {
   private isReloadingPartyTextures = false;
   private isTransitioningMap = false;
   private wasPartyDead = false;
+
+  private hudMode = computed(() => !!this.hudZone());
+
+  public isPanned = computed(() => {
+    const offset = this.cameraOffset();
+    return offset.x !== 0 || offset.y !== 0;
+  });
+
+  public isPartyDead = computed(() =>
+    isGlobalEffectActive('Deaths Door' as GlobalEffectId),
+  );
+  private travelingWorkerTokens = computed(() => [
+    ...workersTravelingTokens(),
+    ...townWorkersTravelingTokens(),
+  ]);
 
   constructor() {
     // Bootstraps the first map load; later map changes are re-checked via the Pixi ticker instead (zoneless CD isn't guaranteed to wake for background ticks).
@@ -530,6 +532,13 @@ export class GamePlayWorldComponent implements OnDestroy {
     });
   }
 
+  ngOnDestroy(): void {
+    this.isDestroyed = true;
+    worldMapReady.set(false);
+    this.teardownPixi();
+    this.gatherVfxSubscription?.unsubscribe();
+  }
+
   private checkForMapChange(mapName: string): void {
     if (this.isTransitioningMap || this.loadedMapName === mapName) return;
 
@@ -567,13 +576,6 @@ export class GamePlayWorldComponent implements OnDestroy {
     this.followerRenderedPosition = [];
     this.positionCamera();
     await this.fadeIn();
-  }
-
-  ngOnDestroy(): void {
-    this.isDestroyed = true;
-    worldMapReady.set(false);
-    this.teardownPixi();
-    this.gatherVfxSubscription?.unsubscribe();
   }
 
   private async transitionToMap(map: TiledMap, mapName: string): Promise<void> {

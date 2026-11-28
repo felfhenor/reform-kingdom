@@ -38,6 +38,8 @@ import type { CaravanTradeRow } from '@interfaces';
   templateUrl: './modal-town-material-sale.component.html',
 })
 export class ModalTownMaterialSaleComponent {
+  private quantityPrompt = viewChild(ModalTradeQuantityComponent);
+
   public entry = computed(() => activeTownNode());
 
   public town = computed(() => {
@@ -79,8 +81,6 @@ export class ModalTownMaterialSaleComponent {
         };
       });
   });
-
-  private quantityPrompt = viewChild(ModalTradeQuantityComponent);
 
   public async requestTrade(
     row: CaravanTradeRow,

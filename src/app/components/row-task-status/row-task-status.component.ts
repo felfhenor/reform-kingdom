@@ -25,9 +25,10 @@ import type { JSAnimation } from 'animejs';
 export class RowTaskStatusComponent {
   private anim = inject(AnimationService);
   private el = inject<ElementRef<HTMLElement>>(ElementRef);
-  private completeAnimations: JSAnimation[] = [];
 
   public row = input.required<TaskRowViewModel>();
+
+  private completeAnimations: JSAnimation[] = [];
 
   constructor() {
     inject(DestroyRef).onDestroy(() =>

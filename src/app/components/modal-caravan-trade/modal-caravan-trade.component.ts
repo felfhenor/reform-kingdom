@@ -70,6 +70,9 @@ import type {
 })
 export class ModalCaravanTradeComponent {
   private locale = inject(LOCALE_ID);
+
+  private quantityPrompt = viewChild(ModalTradeQuantityComponent);
+
   public entry = computed(() => activeCaravanNode());
 
   public caravan = computed(() => {
@@ -100,11 +103,6 @@ export class ModalCaravanTradeComponent {
     const entry = this.entry();
     return entry ? commissionRowViewModel(entry) : undefined;
   });
-
-  public fulfillCommission(): Promise<boolean> {
-    const row = this.commission();
-    return row ? commissionFulfill(row.caravanId) : Promise.resolve(false);
-  }
 
   public trades = computed<CaravanTradeRow[]>(() => {
     const caravan = this.caravan();
@@ -155,7 +153,10 @@ export class ModalCaravanTradeComponent {
     caravanTimerUrgency(this.ticksUntilReset()),
   );
 
-  private quantityPrompt = viewChild(ModalTradeQuantityComponent);
+  public fulfillCommission(): Promise<boolean> {
+    const row = this.commission();
+    return row ? commissionFulfill(row.caravanId) : Promise.resolve(false);
+  }
 
   public async requestTrade(
     row: CaravanTradeRow,

@@ -58,16 +58,6 @@ type DisplayModeChoice = { label: string; value: WindowDisplayMode };
   styleUrl: './panel-options-ui.component.scss',
 })
 export class PanelOptionsUIComponent extends OptionsBaseComponent {
-  public readonly languageOptions = computed(() => languagePickerOptions());
-  public readonly languageKey = computed(() =>
-    languageChoiceKey(languageChoice()),
-  );
-
-  chooseLanguage(key: string): void {
-    const option = this.languageOptions().find((opt) => opt.key === key);
-    if (option) void languageChoose(option.choice);
-  }
-
   public readonly mapFrameRateChoices: FrameRateChoice[] = [
     { label: '15 FPS', value: 15 },
     { label: '30 FPS', value: 30 },
@@ -84,6 +74,20 @@ export class PanelOptionsUIComponent extends OptionsBaseComponent {
   ];
 
   public windowState = signal<ElectronWindowState | undefined>(undefined);
+
+  // From the defaults, not the saved option, so kinds no longer in the game don't linger in the list.
+  public readonly adventureLogKinds = Object.keys(
+    defaultOptions().adventureLogOverlayKinds,
+  ) as AdventureLogEntryKind[];
+
+  public readonly desktopNotificationKinds = Object.keys(
+    defaultOptions().desktopNotificationKinds,
+  ) as DesktopNotificationCategory[];
+
+  public readonly languageOptions = computed(() => languagePickerOptions());
+  public readonly languageKey = computed(() =>
+    languageChoiceKey(languageChoice()),
+  );
 
   // Linked to the real window state so a rejected pick snaps back instead of lingering in the select.
   public displayMode = linkedSignal<
@@ -118,6 +122,11 @@ export class PanelOptionsUIComponent extends OptionsBaseComponent {
     void this.refreshWindowState();
   }
 
+  chooseLanguage(key: string): void {
+    const option = this.languageOptions().find((opt) => opt.key === key);
+    if (option) void languageChoose(option.choice);
+  }
+
   public async setDisplayMode(mode: WindowDisplayMode): Promise<void> {
     this.windowState.set(
       await electronWindowSetFullscreen(mode === 'fullscreen'),
@@ -135,11 +144,6 @@ export class PanelOptionsUIComponent extends OptionsBaseComponent {
     this.windowState.set(await electronWindowState());
   }
 
-  // From the defaults, not the saved option, so kinds no longer in the game don't linger in the list.
-  public readonly adventureLogKinds = Object.keys(
-    defaultOptions().adventureLogOverlayKinds,
-  ) as AdventureLogEntryKind[];
-
   public toggleAdventureLogOverlayKind(kind: AdventureLogEntryKind): void {
     const kinds = this.getOption('adventureLogOverlayKinds');
     this.setOption('adventureLogOverlayKinds', {
@@ -147,10 +151,6 @@ export class PanelOptionsUIComponent extends OptionsBaseComponent {
       [kind]: !kinds[kind],
     });
   }
-
-  public readonly desktopNotificationKinds = Object.keys(
-    defaultOptions().desktopNotificationKinds,
-  ) as DesktopNotificationCategory[];
 
   public toggleDesktopNotificationKind(
     kind: DesktopNotificationCategory,

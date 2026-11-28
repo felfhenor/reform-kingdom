@@ -69,6 +69,12 @@ export class RowStatSummaryComponent {
   public maxDecimals = input(2);
   public showSign = input(true);
 
+  public resistanceDimension = StatusEffectTagDimension;
+  public combatStatDimension = CombatStatDimension;
+  public monsterTypeDamageDimension = MonsterTypeDimension;
+  public elementalResistanceDimension = ElementResistanceDimension;
+  public elementalBoonDimension = ElementBoonDimension;
+
   // Bonus-only values (e.g. a combat-stat/resistance affix on an item with
   // no base value in that dimension) must still trigger the row - checking
   // only the base block hides them entirely.
@@ -94,10 +100,4 @@ export class RowStatSummaryComponent {
   public hasAnyElementalBoons = computed(() =>
     hasAnyNonzero(this.elementalBoons(), this.bonusElementalBoons()),
   );
-
-  public resistanceDimension = StatusEffectTagDimension;
-  public combatStatDimension = CombatStatDimension;
-  public monsterTypeDamageDimension = MonsterTypeDimension;
-  public elementalResistanceDimension = ElementResistanceDimension;
-  public elementalBoonDimension = ElementBoonDimension;
 }

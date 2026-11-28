@@ -21,17 +21,18 @@ const STEP_BACK_PRIORITY = 5;
   selector: '[ffFocusOnChange]',
 })
 export class FFFocusOnChangeDirective {
+  private readonly host =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly injector = inject(Injector);
+  private readonly focus = inject(FFFocusService);
+  private readonly ffInput = inject(FFInputService);
+
   public ffFocusOnChange = input<unknown>();
   // For lists that only appear once the pick is made, so their first render counts as the change.
   public ffFocusOnCreate = input<boolean>(false);
   // Raise inside a modal, so B steps back out of the list before it closes the modal.
   public ffFocusOnChangePriority = input<number>(STEP_BACK_PRIORITY);
 
-  private readonly host =
-    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly injector = inject(Injector);
-  private readonly focus = inject(FFFocusService);
-  private readonly ffInput = inject(FFInputService);
   private previous?: HTMLElement;
 
   constructor() {

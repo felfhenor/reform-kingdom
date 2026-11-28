@@ -59,9 +59,6 @@ export class CardStatusCombatantComponent {
   private playback = inject(CombatStatusPlaybackService);
   private anim = inject(AnimationService);
 
-  private card = viewChild<ElementRef<HTMLElement>>('card');
-  private levelUpAnimation?: JSAnimation;
-
   public entry = input.required<StatusCardEntry>();
   public expanded = input<boolean>(false);
   public effectsBelow = input<boolean>(false);
@@ -70,6 +67,10 @@ export class CardStatusCombatantComponent {
   public elementTag = input<ElementVerdict>();
   // Matches combatEventScopeRun's keyPrefix, so a simulated fight's events reach its own cards.
   public eventKeyPrefix = input<string>('');
+
+  private card = viewChild<ElementRef<HTMLElement>>('card');
+
+  private levelUpAnimation?: JSAnimation;
 
   public damageNumbersByCombatant = this.playback.damageNumbersByCombatant;
   public skillCastByCombatant = this.playback.skillCastByCombatant;

@@ -41,12 +41,12 @@ import type { Combatant, EquipmentItemType, EquipmentSkill } from '@interfaces';
   templateUrl: './detail-skill-preview.component.html',
 })
 export class DetailSkillPreviewComponent {
+  private locale = inject(LOCALE_ID);
+
   public skill = input.required<EquipmentSkill>();
   public combatant = input.required<Combatant>();
   public characterWeaponTypes = input<EquipmentItemType[]>([]);
   public skillTooltip = input<TemplateRef<unknown>>();
-
-  private locale = inject(LOCALE_ID);
 
   public description = computed(() =>
     skillDescriptionWithPreview(this.combatant(), this.skill()),

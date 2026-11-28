@@ -101,10 +101,6 @@ export class PlayKingdomWorkshopComponent {
       tabs.find((tab) => tab.id === previous?.value?.id) ?? tabs[0],
   });
 
-  // Union of every unlocked tab, so switching tabs never drops the selected item out of the armory list.
-  public armoryFilter = (entry: EquipmentArmoryEntry) =>
-    this.tabs().some((tab) => tab.canModify(entry.item));
-
   public itemEnabled = computed(
     () => this.activeTab()?.canModify ?? (() => false),
   );
@@ -122,6 +118,10 @@ export class PlayKingdomWorkshopComponent {
   public modifiable = computed(
     () => this.selectedSource() === 'armory' || canModifyEquipment(),
   );
+
+  // Union of every unlocked tab, so switching tabs never drops the selected item out of the armory list.
+  public armoryFilter = (entry: EquipmentArmoryEntry) =>
+    this.tabs().some((tab) => tab.canModify(entry.item));
 
   public slotCountFor(item: EquipmentItem): number {
     return equipmentItemSlotCount(item);

@@ -88,18 +88,21 @@ const reclassPickSchema = schema<ReclassPick>((pick) => {
 })
 export class ModalPlayKingdomReclassComponent {
   public readonly contentSearch = contentSearchFn;
-  public isVisible = computed(() => modalIsOpen('reclass-heroes'));
-  public party = computed(() => worldPartyState());
-
-  public unlockedJobs = computed(() =>
-    sortBy(getUnlockedJobs(), (job) => contentName(job)),
-  );
 
   private picksModel = signal<ReclassPick[]>([]);
 
   public reclassForm = form(this.picksModel, (picks) => {
     applyEach(picks, reclassPickSchema);
   });
+
+  public goldItemId = goldCoinId();
+
+  public isVisible = computed(() => modalIsOpen('reclass-heroes'));
+  public party = computed(() => worldPartyState());
+
+  public unlockedJobs = computed(() =>
+    sortBy(getUnlockedJobs(), (job) => contentName(job)),
+  );
 
   public hasChanges = computed(() =>
     this.picksModel().some(
@@ -126,8 +129,6 @@ export class ModalPlayKingdomReclassComponent {
   public hasUnsavedRegalias = computed(() =>
     this.unsavedRegaliaNames().some((name) => !!name),
   );
-
-  public goldItemId = goldCoinId();
 
   public totalReclassCost = computed(() =>
     sum(

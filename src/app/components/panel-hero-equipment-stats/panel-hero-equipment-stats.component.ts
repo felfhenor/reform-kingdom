@@ -70,6 +70,50 @@ export class PanelHeroEquipmentStatsComponent {
   public elementalBoonDimension = ElementBoonDimension;
   public monsterTypeDimension = MonsterTypeDimension;
 
+  // Fixed key sets, so each stat's tween is created once here rather than per
+  // @for row - injectTweenedNumber needs a stable injection context to attach to.
+  private tweenedStats = Object.fromEntries(
+    StatOrder.map((stat) => [
+      stat,
+      injectTweenedNumber(() => this.character().stats[stat]),
+    ]),
+  ) as Record<BaseStat, Signal<number>>;
+
+  private tweenedCombatStats = Object.fromEntries(
+    CombatStatDimension.order.map((stat) => [
+      stat,
+      injectTweenedNumber(() => this.combatStats()[stat] ?? 0),
+    ]),
+  ) as Record<CombatStat, Signal<number>>;
+
+  private tweenedResistances = Object.fromEntries(
+    StatusEffectTagDimension.order.map((stat) => [
+      stat,
+      injectTweenedNumber(() => this.resistances()[stat] ?? 0),
+    ]),
+  ) as Record<StatusEffectTag, Signal<number>>;
+
+  private tweenedElementalResistances = Object.fromEntries(
+    ElementResistanceDimension.order.map((element) => [
+      element,
+      injectTweenedNumber(() => this.elementalResistances()[element]),
+    ]),
+  ) as Record<GameElement, Signal<number>>;
+
+  private tweenedElementalBoons = Object.fromEntries(
+    ElementBoonDimension.order.map((element) => [
+      element,
+      injectTweenedNumber(() => this.elementalBoons()[element]),
+    ]),
+  ) as Record<GameElement, Signal<number>>;
+
+  private tweenedMonsterTypeDamage = Object.fromEntries(
+    MonsterTypeDimension.order.map((type) => [
+      type,
+      injectTweenedNumber(() => this.monsterTypeDamage()[type]),
+    ]),
+  ) as Record<MonsterType, Signal<number>>;
+
   // Gear + teachings + skill tree (+ job abilities for combat stats) - the temporary Astral Projector
   // buff is combat-time only and intentionally not reflected here.
   public resistances = computed(() =>
@@ -135,50 +179,6 @@ export class PanelHeroEquipmentStatsComponent {
   public combatStatRows = computed(() =>
     this.nonzeroRows(this.combatStatDimension, this.combatStats()),
   );
-
-  // Fixed key sets, so each stat's tween is created once here rather than per
-  // @for row - injectTweenedNumber needs a stable injection context to attach to.
-  private tweenedStats = Object.fromEntries(
-    StatOrder.map((stat) => [
-      stat,
-      injectTweenedNumber(() => this.character().stats[stat]),
-    ]),
-  ) as Record<BaseStat, Signal<number>>;
-
-  private tweenedCombatStats = Object.fromEntries(
-    CombatStatDimension.order.map((stat) => [
-      stat,
-      injectTweenedNumber(() => this.combatStats()[stat] ?? 0),
-    ]),
-  ) as Record<CombatStat, Signal<number>>;
-
-  private tweenedResistances = Object.fromEntries(
-    StatusEffectTagDimension.order.map((stat) => [
-      stat,
-      injectTweenedNumber(() => this.resistances()[stat] ?? 0),
-    ]),
-  ) as Record<StatusEffectTag, Signal<number>>;
-
-  private tweenedElementalResistances = Object.fromEntries(
-    ElementResistanceDimension.order.map((element) => [
-      element,
-      injectTweenedNumber(() => this.elementalResistances()[element]),
-    ]),
-  ) as Record<GameElement, Signal<number>>;
-
-  private tweenedElementalBoons = Object.fromEntries(
-    ElementBoonDimension.order.map((element) => [
-      element,
-      injectTweenedNumber(() => this.elementalBoons()[element]),
-    ]),
-  ) as Record<GameElement, Signal<number>>;
-
-  private tweenedMonsterTypeDamage = Object.fromEntries(
-    MonsterTypeDimension.order.map((type) => [
-      type,
-      injectTweenedNumber(() => this.monsterTypeDamage()[type]),
-    ]),
-  ) as Record<MonsterType, Signal<number>>;
 
   public tweenedStatValue(stat: BaseStat): number {
     return this.tweenedStats[stat]();

@@ -112,12 +112,15 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 })
 export class PlayHeroesRegaliaComponent {
   private locale = inject(LOCALE_ID);
+
   private renameSwal = viewChild<SwalComponent>('renameSwal');
   private equipSwal = viewChild<SwalComponent>('equipSwal');
 
   public readonly maxRegalias = REGALIA_MAX_PER_JOB;
   public readonly alwaysRandomClause = COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE;
   public readonly back = heroesSubviewClear;
+
+  private explicitRegaliaId = signal<RegaliaId | undefined>(undefined);
 
   public party = computed(() => worldPartyState());
 
@@ -142,8 +145,6 @@ export class PlayHeroesRegaliaComponent {
     const character = this.selectedCharacter();
     return character?.currentRegaliaIds[character.jobId];
   });
-
-  private explicitRegaliaId = signal<RegaliaId | undefined>(undefined);
 
   // Falls back to the hero's current regalia, so opening the page lands on it.
   public selectedRegalia = computed(() => {
@@ -224,6 +225,34 @@ export class PlayHeroesRegaliaComponent {
 
   public equipmentModifiable = computed(() => canModifyEquipment());
 
+  // Previewed against the regalia's own tree, so the skills read as they would once equipped.
+  public treeNodeSkills = computed(() => {
+    const hero = this.selectedRegaliaCharacter();
+    const nodes = this.treeSummary()?.nodes ?? [];
+    return new Map(
+      nodes.flatMap(({ node }) => {
+        const skill = skillTreeNodeSkill(node);
+        return hero && skill
+          ? [[node.id, characterSkillPreview(hero, skill, [])] as const]
+          : [];
+      }),
+    );
+  });
+
+  public treeSummary = computed(() => {
+    const character = this.selectedCharacter();
+    const regalia = this.selectedRegalia();
+    const job = regalia ? getEntry<JobContent>(regalia.jobId) : undefined;
+    return character && regalia && job
+      ? skillTreeBuildSummary(
+          regalia.skillTreeNodeIds,
+          job,
+          characterJobLevel(character, regalia.jobId),
+          (value) => formatNumber(value, this.locale),
+        )
+      : undefined;
+  });
+
   constructor() {
     gamepadBindHeroCycle(
       () => this.selectedCharacter()?.id,
@@ -270,34 +299,6 @@ export class PlayHeroesRegaliaComponent {
 
     await regaliaEquip(character.id, regalia.id);
   }
-
-  // Previewed against the regalia's own tree, so the skills read as they would once equipped.
-  public treeNodeSkills = computed(() => {
-    const hero = this.selectedRegaliaCharacter();
-    const nodes = this.treeSummary()?.nodes ?? [];
-    return new Map(
-      nodes.flatMap(({ node }) => {
-        const skill = skillTreeNodeSkill(node);
-        return hero && skill
-          ? [[node.id, characterSkillPreview(hero, skill, [])] as const]
-          : [];
-      }),
-    );
-  });
-
-  public treeSummary = computed(() => {
-    const character = this.selectedCharacter();
-    const regalia = this.selectedRegalia();
-    const job = regalia ? getEntry<JobContent>(regalia.jobId) : undefined;
-    return character && regalia && job
-      ? skillTreeBuildSummary(
-          regalia.skillTreeNodeIds,
-          job,
-          characterJobLevel(character, regalia.jobId),
-          (value) => formatNumber(value, this.locale),
-        )
-      : undefined;
-  });
 
   public async rename(): Promise<void> {
     const regalia = this.selectedRegalia();

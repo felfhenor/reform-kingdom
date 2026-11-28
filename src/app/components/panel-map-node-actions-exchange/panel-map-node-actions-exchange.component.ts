@@ -29,7 +29,8 @@ import type { ExchangeNodeContent } from '@interfaces/content-exchangenode';
 })
 export class PanelMapNodeActionsExchangeComponent {
   public node = input.required<ExchangeNodeContent>();
-  public actionLabel = computed(() => exchangeNodeActionLabel(this.node()));
 
   public open = output<void>();
+
+  public actionLabel = computed(() => exchangeNodeActionLabel(this.node()));
 }

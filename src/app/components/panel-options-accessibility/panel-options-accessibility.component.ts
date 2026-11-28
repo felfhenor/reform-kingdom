@@ -49,6 +49,12 @@ export class PanelOptionsAccessibilityComponent extends OptionsBaseComponent {
     { label: '200%', value: 2 },
   ];
 
+  public mapZoom = signal<number>(this.getOption('mapZoom'));
+  public uiScale = signal<UiScale>(this.getOption('uiScale'));
+  public motionPreference = signal<MotionPreference>(
+    this.getOption('motionPreference') ?? 'system',
+  );
+
   public readonly motionChoices = computed<MotionChoice[]>(() => [
     {
       label: isMotionReducedBySystem()
@@ -59,10 +65,4 @@ export class PanelOptionsAccessibilityComponent extends OptionsBaseComponent {
     { label: t('panelOptionsAccessibility.reducedMotionOn'), value: 'reduced' },
     { label: t('panelOptionsAccessibility.normalMotionOff'), value: 'full' },
   ]);
-
-  public mapZoom = signal<number>(this.getOption('mapZoom'));
-  public uiScale = signal<UiScale>(this.getOption('uiScale'));
-  public motionPreference = signal<MotionPreference>(
-    this.getOption('motionPreference') ?? 'system',
-  );
 }

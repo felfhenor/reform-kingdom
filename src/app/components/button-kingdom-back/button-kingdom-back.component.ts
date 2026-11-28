@@ -34,10 +34,11 @@ import { TippyDirective } from '@ngneat/helipopper';
   `,
 })
 export class ButtonKingdomBackComponent {
+  private readonly ffInput = inject(FFInputService);
+
   // Subviews outside the Kingdom tab (e.g. the Heroes regalia page) pass their own exit.
   public onBack = input<() => void>(kingdomSubviewClear);
 
-  private readonly ffInput = inject(FFInputService);
   protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
 
   constructor() {

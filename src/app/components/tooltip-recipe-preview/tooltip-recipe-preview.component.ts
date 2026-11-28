@@ -43,6 +43,8 @@ export class TooltipRecipePreviewComponent {
   // Crafting lists pass the recipe's own name to match their rows; drops and the museum keep the "<Tradeskill> Recipe: X" form.
   public name = input<string>();
 
+  public template = viewChild.required<TemplateRef<unknown>>('tooltipContent');
+
   public display = computed(() => {
     const display = resolveRewardDisplay({ recipeId: this.recipe().id });
     const name = this.name();
@@ -50,6 +52,4 @@ export class TooltipRecipePreviewComponent {
   });
 
   public sourceNames = computed(() => recipeKnownSourceNames(this.recipe()));
-
-  public template = viewChild.required<TemplateRef<unknown>>('tooltipContent');
 }

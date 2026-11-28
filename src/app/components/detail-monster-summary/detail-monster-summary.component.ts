@@ -33,14 +33,13 @@ import type { BestiaryEntry } from '@interfaces';
   templateUrl: './detail-monster-summary.component.html',
 })
 export class DetailMonsterSummaryComponent {
+  private locale = inject(LOCALE_ID);
+
   public entry = input.required<BestiaryEntry>();
   // Narrows "Found in" to that level and adds its XP; without it, every spawn location.
   public level = input<number>();
   // Off where the player is already looking at the location, e.g. a node's monster list.
   public showLocations = input(true);
-
-  private locale = inject(LOCALE_ID);
-  private format = (value: number) => formatNumber(value, this.locale);
 
   // Monsters outside any encounter (summons, guardians) have no range, so fall back to the given level.
   public levelLabel = computed(() => {
@@ -62,4 +61,6 @@ export class DetailMonsterSummaryComponent {
       ? undefined
       : bestiaryXpLabel(this.entry().monster, level);
   });
+
+  private format = (value: number) => formatNumber(value, this.locale);
 }

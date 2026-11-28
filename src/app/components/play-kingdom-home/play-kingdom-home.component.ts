@@ -87,6 +87,9 @@ import { clamp } from 'es-toolkit/compat';
   templateUrl: './play-kingdom-home.component.html',
 })
 export class PlayKingdomHomeComponent {
+  protected readonly nav = KINGDOM_FEATURE_NAV;
+  protected isFeatureAvailable = isKingdomFeatureAvailable;
+
   public isAtKingdomCurrently = computed(() => isPlayerAtKingdom());
   public canReclass = computed(() => !globalEffectSumsState().reclassDisabled);
 
@@ -125,9 +128,6 @@ export class PlayKingdomHomeComponent {
   public remembranceTotal = computed(() =>
     remembranceOverall(remembranceRows()),
   );
-
-  protected readonly nav = KINGDOM_FEATURE_NAV;
-  protected isFeatureAvailable = isKingdomFeatureAvailable;
 
   public workerTotalCount = computed(() => Object.keys(workersState()).length);
   public workerBusyCount = computed(

@@ -110,8 +110,19 @@ export class PanelPlayKingdomTradeskillComponent {
 
   public tradeskill = input.required<Tradeskill>();
 
+  private removeSwal = viewChild<SwalComponent>('removeSwal');
+
   public formatDuration = formatDuration;
   public recipeCraftTime = recipeCraftTime;
+
+  public hideUncraftable = craftingHideUncraftable;
+  public toggleHideUncraftable = craftingHideUncraftableToggle;
+
+  public searchText = signal('');
+  private pendingRemoveEntryId = signal<CraftQueueEntryId | undefined>(
+    undefined,
+  );
+  private quantities = signal<Record<RecipeId, number>>({});
 
   public building = computed(() => tradeskillBuilding(this.tradeskill()));
 
@@ -124,15 +135,10 @@ export class PanelPlayKingdomTradeskillComponent {
     getCraftableRecipeEntries(this.tradeskill()),
   );
 
-  public hideUncraftable = craftingHideUncraftable;
-  public toggleHideUncraftable = craftingHideUncraftableToggle;
-
   public uncraftableCount = computed(
     () =>
       this.recipeEntries().filter((entry) => entry.maxCraftable === 0).length,
   );
-
-  public searchText = signal('');
 
   public visibleRecipeEntries = computed(() =>
     filterCraftRecipeEntries(
@@ -142,18 +148,6 @@ export class PanelPlayKingdomTradeskillComponent {
       this.searchText(),
     ),
   );
-
-  public onSearchInput(event: Event): void {
-    this.searchText.set((event.target as HTMLInputElement).value);
-  }
-
-  public isQueueFullForRecipe(recipeId: RecipeId): boolean {
-    const building = this.building();
-    const maxSize = tradeskillMaxQueueSize(building.level, this.tradeskill());
-    if (building.queue.length < maxSize) return false;
-
-    return findStackableEntryIndex(building.queue, recipeId) === -1;
-  }
   public queueSize = computed(() =>
     Array(
       tradeskillMaxQueueSize(this.building().level, this.tradeskill()),
@@ -189,11 +183,17 @@ export class PanelPlayKingdomTradeskillComponent {
     });
   });
 
-  private removeSwal = viewChild<SwalComponent>('removeSwal');
-  private pendingRemoveEntryId = signal<CraftQueueEntryId | undefined>(
-    undefined,
-  );
-  private quantities = signal<Record<RecipeId, number>>({});
+  public onSearchInput(event: Event): void {
+    this.searchText.set((event.target as HTMLInputElement).value);
+  }
+
+  public isQueueFullForRecipe(recipeId: RecipeId): boolean {
+    const building = this.building();
+    const maxSize = tradeskillMaxQueueSize(building.level, this.tradeskill());
+    if (building.queue.length < maxSize) return false;
+
+    return findStackableEntryIndex(building.queue, recipeId) === -1;
+  }
 
   public quantityFor(recipeId: RecipeId): number {
     return this.quantities()[recipeId] ?? 1;

@@ -27,10 +27,10 @@ export class FFSelectDirective {
   private readonly element =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
-  private request?: FFSelectPopupRequest;
-
   // Popup title; falls back to the placeholder, then the nearest label before the select.
   public ffSelect = input<string>('');
+
+  private request?: FFSelectPopupRequest;
 
   constructor() {
     const element = this.element;

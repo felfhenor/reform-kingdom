@@ -56,14 +56,15 @@ type LevelOption = { value: number; label: string };
 })
 export class DetailBestiaryMonsterComponent {
   private anim = inject(AnimationService);
+  private readonly ffInput = inject(FFInputService);
 
   public entry = input.required<BestiaryEntry>();
 
   public selectedLevel = signal(1);
-  private readonly ffInput = inject(FFInputService);
-  protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
 
   private lastMonsterId?: MonsterId;
+
+  protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
 
   public levelOptions = computed<LevelOption[]>(() =>
     bestiaryEntryLevels(this.entry()).map((value) => ({
@@ -93,10 +94,6 @@ export class DetailBestiaryMonsterComponent {
       })),
   );
 
-  public onSkillEnter(event: AnimationCallbackEvent, index: number): void {
-    this.anim.staggerIn(event.target, index);
-  }
-
   constructor() {
     effect(() => {
       const entry = this.entry();
@@ -105,5 +102,9 @@ export class DetailBestiaryMonsterComponent {
       this.lastMonsterId = entry.monster.id;
       this.selectedLevel.set(this.levelOptions()[0]?.value ?? 1);
     });
+  }
+
+  public onSkillEnter(event: AnimationCallbackEvent, index: number): void {
+    this.anim.staggerIn(event.target, index);
   }
 }

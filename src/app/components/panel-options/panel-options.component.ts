@@ -38,12 +38,6 @@ import type { OptionsTab, OptionsTabLink } from '@interfaces';
   styleUrl: './panel-options.component.scss',
 })
 export class PanelOptionsComponent extends OptionsBaseComponent {
-  public activeTab = computed(() => options()['optionsTab']);
-
-  public changeActiveTab(tab: OptionsTab): void {
-    this.setOption('optionsTab', tab);
-  }
-
   public readonly tabs: OptionsTabLink[] = [
     {
       name: t('panelOptions.ui'),
@@ -71,4 +65,10 @@ export class PanelOptionsComponent extends OptionsBaseComponent {
       showIf: computed(() => options().showDebug),
     },
   ];
+
+  public activeTab = computed(() => options()['optionsTab']);
+
+  public changeActiveTab(tab: OptionsTab): void {
+    this.setOption('optionsTab', tab);
+  }
 }

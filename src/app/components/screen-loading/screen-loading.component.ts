@@ -36,9 +36,10 @@ export class ScreenLoadingComponent {
   protected anim = inject(AnimationService);
   protected loadingService = inject(LoadingService);
   private contentService = inject(ContentService);
-  protected hasLoadedI18n = this.contentService.hasLoadedI18n;
 
   private heroEl = viewChild.required<ElementRef<HTMLElement>>('hero');
+
+  protected hasLoadedI18n = this.contentService.hasLoadedI18n;
 
   // Waits for the decoded sheets so the first hero never pops in over a blank frame.
   private jobs = computed(() =>

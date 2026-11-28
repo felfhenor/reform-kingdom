@@ -10,9 +10,9 @@ import {
   host: { '(click)': 'onClick()' },
 })
 export class TutorialTargetDirective {
-  public appTutorialTarget = input.required<string>();
-
   private elementRef = inject(ElementRef);
+
+  public appTutorialTarget = input.required<string>();
 
   constructor() {
     effect((onCleanup) => {

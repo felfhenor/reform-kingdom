@@ -80,6 +80,38 @@ import { sortBy } from 'es-toolkit/compat';
 })
 export class PanelOptionsDebugComponent extends OptionsBaseComponent {
   public readonly isDemo = isDemoBuild();
+
+  public selectedItemId = signal<ItemId | undefined>(undefined);
+  public itemQuantity = signal<number>(1);
+
+  public selectedEquipmentId = signal<EquipmentId | undefined>(undefined);
+  public equipmentQuantity = signal<number>(1);
+
+  public selectedCollectibleId = signal<CollectibleId | undefined>(undefined);
+  public collectibleQuantity = signal<number>(1);
+
+  public selectedRecipeId = signal<RecipeId | undefined>(undefined);
+
+  public characterMaxLevel = CHARACTER_MAX_LEVEL;
+  public selectedCharacterId = signal<CharacterId | undefined>(undefined);
+  public characterLevel = signal<number>(1);
+
+  public tradeskills = ALL_TRADESKILLS;
+  public tradeskillMaxLevel = TRADESKILL_MAX_LEVEL;
+  public selectedTradeskill = signal<Tradeskill | undefined>(undefined);
+  public tradeskillLevel = signal<number>(1);
+
+  public workerMaxLevel = WORKER_MAX_LEVEL;
+  public selectedWorkerId = signal<WorkerId | undefined>(undefined);
+  public workerLevel = signal<number>(1);
+  public selectedGatherNodeName = signal<string | undefined>(undefined);
+  public gatherNodeLevel = signal<number>(0);
+
+  public townReputationMax = TOWN_REPUTATION_THRESHOLDS[4];
+  public selectedTownId = signal<TownId | undefined>(undefined);
+  public townReputationValue = signal<number>(0);
+  public selectedCaravanId = signal<CaravanId | undefined>(undefined);
+
   public debugItems = computed(() =>
     sortBy(getEntriesByType<ItemContent>('item'), (item) => item.name).filter(
       (item) => !item.unobtainable,
@@ -100,15 +132,6 @@ export class PanelOptionsDebugComponent extends OptionsBaseComponent {
     ),
   );
 
-  public selectedItemId = signal<ItemId | undefined>(undefined);
-  public itemQuantity = signal<number>(1);
-
-  public selectedEquipmentId = signal<EquipmentId | undefined>(undefined);
-  public equipmentQuantity = signal<number>(1);
-
-  public selectedCollectibleId = signal<CollectibleId | undefined>(undefined);
-  public collectibleQuantity = signal<number>(1);
-
   // Only drop-gated recipes have a discovery record to undo.
   public debugDropGatedRecipes = computed(() =>
     sortBy(
@@ -119,28 +142,13 @@ export class PanelOptionsDebugComponent extends OptionsBaseComponent {
     ),
   );
 
-  public selectedRecipeId = signal<RecipeId | undefined>(undefined);
-
   public party = computed(() =>
     sortBy(worldPartyState(), (character) => character.name),
   );
 
-  public characterMaxLevel = CHARACTER_MAX_LEVEL;
-  public selectedCharacterId = signal<CharacterId | undefined>(undefined);
-  public characterLevel = signal<number>(1);
-
-  public tradeskills = ALL_TRADESKILLS;
-  public tradeskillMaxLevel = TRADESKILL_MAX_LEVEL;
-  public selectedTradeskill = signal<Tradeskill | undefined>(undefined);
-  public tradeskillLevel = signal<number>(1);
-
   public debugWorkers = computed(() =>
     sortBy(getEntriesByType<WorkerContent>('worker'), (worker) => worker.name),
   );
-
-  public workerMaxLevel = WORKER_MAX_LEVEL;
-  public selectedWorkerId = signal<WorkerId | undefined>(undefined);
-  public workerLevel = signal<number>(1);
 
   public debugGatherNodes = computed(() =>
     sortBy(
@@ -148,21 +156,14 @@ export class PanelOptionsDebugComponent extends OptionsBaseComponent {
       (nodeName) => nodeName,
     ),
   );
-  public selectedGatherNodeName = signal<string | undefined>(undefined);
-  public gatherNodeLevel = signal<number>(0);
 
   public debugTowns = computed(() =>
     sortBy(getEntriesByType<TownContent>('town'), (town) => town.name),
   );
 
-  public townReputationMax = TOWN_REPUTATION_THRESHOLDS[4];
-  public selectedTownId = signal<TownId | undefined>(undefined);
-  public townReputationValue = signal<number>(0);
-
   public debugCaravans = computed(() =>
     sortBy(getEntriesByType<CaravanContent>('caravan'), (c) => c.name),
   );
-  public selectedCaravanId = signal<CaravanId | undefined>(undefined);
 
   public giveItem(): void {
     const itemId = this.selectedItemId();

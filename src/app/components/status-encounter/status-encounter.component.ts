@@ -76,11 +76,14 @@ import { AnimationService } from '@services/animation.service';
   `,
 })
 export class StatusEncounterComponent {
-  // The manual orders overlay already shows every combatant.
-  public isManualCombat = computed(() => combatManualOverlayVisible());
+  public anim = inject(AnimationService);
+
   // Ignored once `partyViewAlwaysExpand` is on - the corner then stays
   // expanded regardless of hover state.
   private isHovered = signal(false);
+
+  // The manual orders overlay already shows every combatant.
+  public isManualCombat = computed(() => combatManualOverlayVisible());
 
   public isExpanded = computed(
     () => getOption('partyViewAlwaysExpand') || this.isHovered(),
@@ -88,8 +91,6 @@ export class StatusEncounterComponent {
 
   // Pool width (2 charges + gap) plus the hero row's gap-4, so enemy cards line up with hero cards.
   public poolInset = computed(() => (this.isExpanded() ? 'pl-20' : 'pl-16'));
-
-  public anim = inject(AnimationService);
 
   public combat = computed(() => worldCombatState());
   public guardians = computed(() => worldCombatState()?.guardians ?? []);

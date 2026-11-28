@@ -18,7 +18,6 @@ import { StatDisplayPipe } from '@pipes/stat-display.pipe';
 })
 export class RowItemStatsComponent {
   public stats = input.required<StatBlock>();
-  public statDimension = StatDimension;
   // Extra flat bonus (e.g. from infusions/affixes), merged into the base
   // value it modifies rather than shown as its own row.
   public bonusStats = input<StatBlock>();
@@ -37,6 +36,8 @@ export class RowItemStatsComponent {
   public showShorthand = input(true);
 
   public containerClasses = input<string[]>(['flex', 'gap-2']);
+
+  public statDimension = StatDimension;
 
   public statShorthand = StatShorthand;
   private statKeys = StatOrder;

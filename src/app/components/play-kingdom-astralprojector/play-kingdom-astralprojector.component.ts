@@ -77,6 +77,11 @@ type AstralProjectorRowViewModel = {
 export class PlayKingdomAstralProjectorComponent {
   private locale = inject(LOCALE_ID);
 
+  private overwriteSwal = viewChild<SwalComponent>('overwriteSwal');
+
+  private pendingCastId = signal<AstralProjectorId | undefined>(undefined);
+  public overwriteTargetName = signal<string | undefined>(undefined);
+
   public rows = computed<AstralProjectorRowViewModel[]>(() =>
     unlockedAstralProjectorEntries().map((content) => {
       const effect = getEntry<GlobalEffectContent>(content.globalEffectId);
@@ -98,10 +103,6 @@ export class PlayKingdomAstralProjectorComponent {
       };
     }),
   );
-
-  private overwriteSwal = viewChild<SwalComponent>('overwriteSwal');
-  private pendingCastId = signal<AstralProjectorId | undefined>(undefined);
-  public overwriteTargetName = signal<string | undefined>(undefined);
 
   public onCastClick(
     content: AstralProjectorContent,

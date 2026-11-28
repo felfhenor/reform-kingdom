@@ -55,11 +55,11 @@ export class FFButtonComponent {
   // For per-row actions in a list: only the row holding controller focus answers the press.
   public ffPadWithin = input<HTMLElement>();
 
-  // Inside an ffFocusRow, the row is the scope unless one is given.
-  protected within = computed(() => this.ffPadWithin() ?? this.row?.element);
-
   // Focus isn't reactive, so the row's focusin/focusout drive whether its glyph shows.
   protected withinFocused = signal(false);
+
+  // Inside an ffFocusRow, the row is the scope unless one is given.
+  protected within = computed(() => this.ffPadWithin() ?? this.row?.element);
 
   constructor() {
     effect((onCleanup) => {

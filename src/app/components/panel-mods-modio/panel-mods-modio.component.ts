@@ -63,7 +63,6 @@ export class PanelModsModioComponent {
   public email = signal('');
   public code = signal('');
   public codeSent = signal(false);
-  public isSignedIn = computed(() => modioIsSignedIn());
 
   public query = signal('');
   public sort = signal<ModioSort>('-popular');
@@ -72,6 +71,8 @@ export class PanelModsModioComponent {
   public results = signal<ModioMod[]>([]);
   public hasSearched = signal(false);
   public busyId = signal<number | undefined>(undefined);
+
+  public isSignedIn = computed(() => modioIsSignedIn());
 
   public pageLabel = computed(() => {
     const page = Math.floor(this.offset() / MODIO_PAGE_SIZE) + 1;

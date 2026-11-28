@@ -43,11 +43,11 @@ import { TippyDirective } from '@ngneat/helipopper';
   templateUrl: './panel-hero-burst-skills.component.html',
 })
 export class PanelHeroBurstSkillsComponent {
-  // Includes skill tree discounts, which live in the skill's mods.
-  public readonly epCost = skillEpCost;
-
   public character = input.required<Character>();
   public choose = output<EquipmentSkillContent>();
+
+  // Includes skill tree discounts, which live in the skill's mods.
+  public readonly epCost = skillEpCost;
 
   public options = computed<EquipmentSkillContent[]>(() =>
     characterBurstSkillOptions(this.character()),

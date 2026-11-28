@@ -47,6 +47,7 @@ export class PlayAdventureLogComponent {
     viewChild.required<ElementRef<HTMLElement>>('scrollContainer');
   private loadMoreSentinel =
     viewChild.required<ElementRef<HTMLElement>>('loadMoreSentinel');
+
   private loadMoreObserver?: IntersectionObserver;
 
   public searchText = signal<string>('');
@@ -57,6 +58,8 @@ export class PlayAdventureLogComponent {
       .filter((entry) => entry.message.trim() !== '')
       .map((entry) => entry.messageId),
   );
+
+  public timestampTooltip = adventureLogTimestampTooltip;
 
   public entries = computed(() =>
     combatLog().filter((entry) => entry.message.trim() !== ''),
@@ -81,12 +84,6 @@ export class PlayAdventureLogComponent {
     this.visibleEntries().slice(0, this.renderLimit()),
   );
 
-  public timestampTooltip = adventureLogTimestampTooltip;
-
-  public onSearchInput(event: Event): void {
-    this.searchText.set((event.target as HTMLInputElement).value);
-  }
-
   constructor() {
     this.destroyRef.onDestroy(() => this.loadMoreObserver?.disconnect());
 
@@ -98,6 +95,10 @@ export class PlayAdventureLogComponent {
       this.loadMoreObserver.unobserve(sentinel);
       this.loadMoreObserver.observe(sentinel);
     });
+  }
+
+  public onSearchInput(event: Event): void {
+    this.searchText.set((event.target as HTMLInputElement).value);
   }
 
   private createLoadMoreObserver(): IntersectionObserver {

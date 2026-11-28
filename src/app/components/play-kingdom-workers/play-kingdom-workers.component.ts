@@ -188,6 +188,35 @@ export class PlayKingdomWorkersComponent {
     }
   });
 
+  public canRecall = computed(() => {
+    const state = this.selectedEntry()?.state;
+    const status = state?.status.kind;
+    if (status === 'TravelingTo' || status === 'Gathering') return true;
+    if (status === 'Crafting') return true;
+    return (
+      status === 'TravelingBack' &&
+      !!state?.assignment &&
+      'recipeId' in state.assignment
+    );
+  });
+
+  public levelUpCost = computed(() => {
+    const entry = this.selectedEntry();
+    return entry ? workerLevelUpCost(entry.state.level) : 0;
+  });
+
+  public canLevelUp = computed(() => {
+    const entry = this.selectedEntry();
+    return !!entry && workerIsReadyToLevelUp(entry.state);
+  });
+
+  public levelUpCostDisplay = computed<CostItem[]>(() => [
+    {
+      itemId: goldCoinId(),
+      required: this.levelUpCost(),
+    },
+  ]);
+
   // Short per-entry status + the node the worker is currently at (or heading to), for the worker list row.
   public entryStatusDisplay(entry: WorkerEntry): EntryStatusDisplay {
     const status = entry.state.status;
@@ -241,35 +270,6 @@ export class PlayKingdomWorkersComponent {
       }
     }
   }
-
-  public canRecall = computed(() => {
-    const state = this.selectedEntry()?.state;
-    const status = state?.status.kind;
-    if (status === 'TravelingTo' || status === 'Gathering') return true;
-    if (status === 'Crafting') return true;
-    return (
-      status === 'TravelingBack' &&
-      !!state?.assignment &&
-      'recipeId' in state.assignment
-    );
-  });
-
-  public levelUpCost = computed(() => {
-    const entry = this.selectedEntry();
-    return entry ? workerLevelUpCost(entry.state.level) : 0;
-  });
-
-  public canLevelUp = computed(() => {
-    const entry = this.selectedEntry();
-    return !!entry && workerIsReadyToLevelUp(entry.state);
-  });
-
-  public levelUpCostDisplay = computed<CostItem[]>(() => [
-    {
-      itemId: goldCoinId(),
-      required: this.levelUpCost(),
-    },
-  ]);
 
   public selectWorker(id: WorkerId): void {
     workersSelectedWorkerId.set(id);

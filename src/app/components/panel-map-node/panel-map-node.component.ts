@@ -236,18 +236,6 @@ export class PanelMapNodeComponent {
     return !!entry && decreeAutoFarmIsActive(entry.nodeName);
   });
 
-  public toggleAutoFarm(): void {
-    const entry = this.node();
-    if (!entry) return;
-
-    if (this.isAutoFarming()) {
-      decreeAutoFarmStop(entry.nodeName);
-      return;
-    }
-
-    decreeAutoFarmStart(entry.nodeName);
-  }
-
   public isGatherNode = computed(() => {
     const entry = this.node();
     return !!entry && !!worldNodeGathering(entry);
@@ -362,6 +350,28 @@ export class PanelMapNodeComponent {
     return entry ? travelCanStartTo(entry) : false;
   });
 
+  constructor() {
+    // Element-bound: the world (and this panel) stays mounted but invisible under other views.
+    ffGamepadOn('back', () => this.close(), {
+      element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
+      priority: GAMEPAD_PRIORITY.pageMode,
+      enabled: () => !!this.node(),
+      label: t('gamepad.close'),
+    });
+  }
+
+  public toggleAutoFarm(): void {
+    const entry = this.node();
+    if (!entry) return;
+
+    if (this.isAutoFarming()) {
+      decreeAutoFarmStop(entry.nodeName);
+      return;
+    }
+
+    decreeAutoFarmStart(entry.nodeName);
+  }
+
   public travel(): void {
     const entry = this.node();
     if (!entry) return;
@@ -442,16 +452,6 @@ export class PanelMapNodeComponent {
     notifySuccess(
       t('panelMapNode.isNowYourHome', { nodeName: entry.nodeName }),
     );
-  }
-
-  constructor() {
-    // Element-bound: the world (and this panel) stays mounted but invisible under other views.
-    ffGamepadOn('back', () => this.close(), {
-      element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
-      priority: GAMEPAD_PRIORITY.pageMode,
-      enabled: () => !!this.node(),
-      label: t('gamepad.close'),
-    });
   }
 
   public close(): void {

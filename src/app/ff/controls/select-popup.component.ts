@@ -128,14 +128,15 @@ export class FFSelectPopupComponent {
   protected readonly popup = inject(FFSelectPopupService);
   private readonly focus = inject(FFFocusService);
   private readonly ffInput = inject(FFInputService);
+
+  // Must outrank modal-close so B cancels the popup before closing a modal it sits over.
+  public priority = input<number>(0);
+
   private readonly list = viewChild<ElementRef<HTMLElement>>('list');
 
   protected groups = computed(() =>
     ffGroupSelectOptions(this.popup.request()?.options ?? []),
   );
-
-  // Must outrank modal-close so B cancels the popup before closing a modal it sits over.
-  public priority = input<number>(0);
 
   constructor() {
     const isOpen = () => !!this.popup.request();

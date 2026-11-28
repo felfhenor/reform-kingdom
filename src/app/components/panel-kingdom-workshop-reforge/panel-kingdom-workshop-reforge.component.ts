@@ -52,12 +52,13 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 })
 export class PanelKingdomWorkshopReforgeComponent {
   private anim = inject(AnimationService);
-  private reforgeSwal = viewChild<SwalComponent>('reforgeSwal');
 
   public item = input.required<EquipmentItem>();
   public display = input.required<ItemPreviewDisplay>();
   public modifiable = input.required<boolean>();
   public actionOutlet = input.required<string>();
+
+  private reforgeSwal = viewChild<SwalComponent>('reforgeSwal');
 
   public reforging = signal(false);
 

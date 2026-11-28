@@ -74,6 +74,11 @@ export class TutorialOverlayComponent {
   // Router-driven so this reacts precisely on navigation, including into `/game` - never true on the title screen.
   private isInGameRoute = signal(gameloopShouldRun());
 
+  // Only the step that's been active for STEP_SETTLE_DELAY_MS is shown
+  private settledStepKey = signal<string | undefined>(undefined);
+
+  protected readonly gamepadPriority = GAMEPAD_PRIORITY.tutorial;
+
   // Same "loading screen done" signal app.component.html uses - without it, a fresh load can flicker the overlay in while content is still loading.
   private isGameReady = computed(
     () => this.isInGameRoute() && this.loadingService.isReady(),
@@ -82,9 +87,6 @@ export class TutorialOverlayComponent {
   private rawStepView = computed(() =>
     this.isGameReady() ? activeTutorialStepView() : undefined,
   );
-
-  // Only the step that's been active for STEP_SETTLE_DELAY_MS is shown
-  private settledStepKey = signal<string | undefined>(undefined);
 
   public stepView = computed(() => {
     const raw = this.rawStepView();
@@ -127,6 +129,13 @@ export class TutorialOverlayComponent {
     );
 
     return { top, left };
+  });
+
+  protected nextLabel = computed(() => {
+    const view = this.stepView();
+    return view?.stepIndex === (view?.totalSteps ?? 0) - 1
+      ? t('gamepad.done')
+      : t('gamepad.next');
   });
 
   constructor() {
@@ -181,15 +190,6 @@ export class TutorialOverlayComponent {
       label: t('gamepad.close'),
     });
   }
-
-  protected readonly gamepadPriority = GAMEPAD_PRIORITY.tutorial;
-
-  protected nextLabel = computed(() => {
-    const view = this.stepView();
-    return view?.stepIndex === (view?.totalSteps ?? 0) - 1
-      ? t('gamepad.done')
-      : t('gamepad.next');
-  });
 
   public onBackdropEnter(event: AnimationCallbackEvent): void {
     this.anim.fadeIn(event.target, 220);

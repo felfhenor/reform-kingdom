@@ -57,14 +57,18 @@ import type {
 export class ModalTrainerVisitComponent {
   // Above the modal's own B close, so B leaves the teachings list first.
   protected readonly stepBackPriority = GAMEPAD_PRIORITY.modal + 1;
+
+  private selectedCharacterId = signal<CharacterId | undefined>(undefined);
+
+  // Counts picks, not changes, so A on the hero already shown still moves focus into the teachings.
+  protected heroPicks = signal(0);
+
   public trainer = computed(() => {
     const entry = activeTrainerNode();
     return entry ? worldNodeTrainer(entry) : undefined;
   });
 
   public party = computed(() => worldPartyState());
-
-  private selectedCharacterId = signal<CharacterId | undefined>(undefined);
 
   public selectedCharacter = computed<Character | undefined>(
     () =>
@@ -96,9 +100,6 @@ export class ModalTrainerVisitComponent {
   public jobFor(character: Character): JobContent | undefined {
     return getEntry<JobContent>(character.jobId);
   }
-
-  // Counts picks, not changes, so A on the hero already shown still moves focus into the teachings.
-  protected heroPicks = signal(0);
 
   public selectCharacter(character: Character): void {
     this.selectedCharacterId.set(character.id);

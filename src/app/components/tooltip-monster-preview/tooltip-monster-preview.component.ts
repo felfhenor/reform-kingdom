@@ -79,6 +79,8 @@ export class TooltipMonsterPreviewComponent {
   public combatant = input<Combatant>();
   public isEnemy = input<boolean>(true);
 
+  public template = viewChild.required<TemplateRef<unknown>>('tooltipContent');
+
   // Allies (raid defenders, helpers) can't be analyzed, so they only get the summary.
   public foe = computed(() => this.combatant()?.isEnemy ?? this.isEnemy());
 
@@ -102,6 +104,4 @@ export class TooltipMonsterPreviewComponent {
       ? bestiaryCombatantSkills(live)
       : bestiaryMonsterSkills(this.monster(), this.shownLevel());
   });
-
-  public template = viewChild.required<TemplateRef<unknown>>('tooltipContent');
 }

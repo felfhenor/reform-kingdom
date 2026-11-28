@@ -15,6 +15,7 @@ import {
   styleUrl: './play-kingdom-storage.component.scss',
 })
 export class PlayKingdomStorageComponent {
-  public materials = computed(() => getStorageMaterials());
   public filterFn = filterStorageMaterials;
+
+  public materials = computed(() => getStorageMaterials());
 }

@@ -90,16 +90,23 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 export class PanelKingdomWorkshopInfuseComponent {
   private anim = inject(AnimationService);
   private locale = inject(LOCALE_ID);
-  private materialsRowEl = viewChild(RowInfusedMaterialsComponent, {
-    read: ElementRef,
-  });
 
   public item = input.required<EquipmentItem>();
   public display = input.required<ItemPreviewDisplay>();
   public modifiable = input.required<boolean>();
   public actionOutlet = input.required<string>();
 
+  private materialsRowEl = viewChild(RowInfusedMaterialsComponent, {
+    read: ElementRef,
+  });
+
+  private infuseSwal = viewChild<SwalComponent>('infuseSwal');
+
   public goldCoinItemId = goldCoinId();
+
+  public selectedInfusion = signal<StorageMaterialEntry | undefined>(undefined);
+  private pendingMaterialId = signal<ItemId | undefined>(undefined);
+  private pendingSourceEl?: HTMLElement;
 
   public selectedSlotIndex = linkedSignal<EquipmentItemId, number | undefined>({
     source: () => this.item().id,
@@ -121,12 +128,6 @@ export class PanelKingdomWorkshopInfuseComponent {
     filterInfusionMaterials(this.infusionMaterials(), this.searchText()),
   );
 
-  public onSearchInput(event: Event): void {
-    this.searchText.set((event.target as HTMLInputElement).value);
-  }
-
-  public selectedInfusion = signal<StorageMaterialEntry | undefined>(undefined);
-
   // Hidden by the search = not actionable, so shift-click can't infuse something off-screen.
   public visibleSelectedInfusion = computed(() => {
     const selectedId = this.selectedInfusion()?.item.id;
@@ -144,6 +145,10 @@ export class PanelKingdomWorkshopInfuseComponent {
       { itemId: goldCoinId(), required: this.materialCost(selected.item.id) },
     ];
   });
+
+  public onSearchInput(event: Event): void {
+    this.searchText.set((event.target as HTMLInputElement).value);
+  }
 
   public materialCost(itemId: ItemId): number {
     return infusionMaterialCost(itemId);
@@ -174,10 +179,6 @@ export class PanelKingdomWorkshopInfuseComponent {
   public selectSlot(slotIndex: number): void {
     this.selectedSlotIndex.set(slotIndex);
   }
-
-  private infuseSwal = viewChild<SwalComponent>('infuseSwal');
-  private pendingMaterialId = signal<ItemId | undefined>(undefined);
-  private pendingSourceEl?: HTMLElement;
 
   private isOverwritingSelectedSlot(): boolean {
     const slotIndex = this.selectedSlotIndex();

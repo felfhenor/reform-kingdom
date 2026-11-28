@@ -62,15 +62,19 @@ import { TippyDirective } from '@ngneat/helipopper';
   styleUrl: './panel-heroes-skill-tree-grid.component.scss',
 })
 export class PanelHeroesSkillTreeGridComponent {
+  private readonly ffInput = inject(FFInputService);
+
   public job = input.required<JobContent>();
   public heroLevel = input.required<number>();
   public states = input.required<Map<SkillTreeNodeId, SkillTreeNodeState>>();
   public ranks = input.required<Map<SkillTreeNodeId, SkillTreeNodeRank>>();
   public selectedId = input<SkillTreeNodeId>();
   public selected = output<SkillTreeNodeId>();
-  private readonly ffInput = inject(FFInputService);
   public learnRequested = output<SkillTreeNodeId>();
   public unlearnRequested = output<SkillTreeNodeId>();
+
+  private overlay = viewChild.required<ElementRef<HTMLElement>>('overlay');
+  private boxElements = viewChildren('box', { read: ElementRef });
 
   public readonly nodeSize = SKILL_TREE_NODE_SIZE;
   public readonly columnGap = SKILL_TREE_COLUMN_GAP;
@@ -78,11 +82,9 @@ export class PanelHeroesSkillTreeGridComponent {
   public readonly oathBorder = SKILL_TREE_OATH_BORDER;
   public readonly oathOptionGap = SKILL_TREE_OATH_OPTION_GAP;
   public readonly arrowKinds = ['learned', 'pending', 'idle'];
-  public layout = computed(() => skillTreeLayout(this.job()));
-
-  private overlay = viewChild.required<ElementRef<HTMLElement>>('overlay');
-  private boxElements = viewChildren('box', { read: ElementRef });
   private boxes = signal(new Map<SkillTreeNodeId, SkillTreeLayoutBox>());
+
+  public layout = computed(() => skillTreeLayout(this.job()));
   public arrows = computed(() =>
     skillTreeArrows(skillTreeJobNodes(this.job().id), this.boxes()),
   );

@@ -90,10 +90,6 @@ export class PanelKingdomWorkersAssignmentNodeComponent {
     return content ? workerCombatPower(content, this.level()) : 0;
   });
 
-  private isOwnJob(assignment: WorkerGatherAssignment): boolean {
-    return workerAssignmentKind(assignment) === this.mode();
-  }
-
   public nodeAssignment = computed<WorkerGatherAssignment | undefined>(
     () => {
       const assignment = this.worker()?.assignment;
@@ -201,6 +197,10 @@ export class PanelKingdomWorkersAssignmentNodeComponent {
   public canConfirm = computed(
     () => !!this.displayedNodeName() && !!this.displayedItemId(),
   );
+
+  private isOwnJob(assignment: WorkerGatherAssignment): boolean {
+    return workerAssignmentKind(assignment) === this.mode();
+  }
 
   public setDraftNodeName(nodeName: string): void {
     this.draftNodeName.set(nodeName);

@@ -63,23 +63,6 @@ export class SlotEquipmentComponent {
   public slotClick = output<void>();
   public unequip = output<void>();
 
-  constructor() {
-    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    ffGamepadOn('details', () => this.unequip.emit(), {
-      element: host,
-      enabled: () =>
-        this.showUnequipHint() &&
-        !!this.equippedItem() &&
-        host.contains(document.activeElement),
-      label: t('gamepad.unequip'),
-    });
-  }
-
-  public requestUnequip(event: Event): void {
-    event.preventDefault();
-    this.unequip.emit();
-  }
-
   public equippedContent = computed(() => {
     const equipmentId = this.equippedItem()?.equipmentId;
     if (!equipmentId) return undefined;
@@ -135,4 +118,21 @@ export class SlotEquipmentComponent {
 
     return EquipmentTypeToSlot[content.type][0] !== this.slot();
   });
+
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    ffGamepadOn('details', () => this.unequip.emit(), {
+      element: host,
+      enabled: () =>
+        this.showUnequipHint() &&
+        !!this.equippedItem() &&
+        host.contains(document.activeElement),
+      label: t('gamepad.unequip'),
+    });
+  }
+
+  public requestUnequip(event: Event): void {
+    event.preventDefault();
+    this.unequip.emit();
+  }
 }

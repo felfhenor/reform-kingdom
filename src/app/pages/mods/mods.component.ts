@@ -100,6 +100,7 @@ import { sortBy } from 'es-toolkit/compat';
 export class ModsComponent {
   private router = inject(Router);
   public modsService = inject(ModsService);
+  private anim = inject(AnimationService);
 
   public addToRunSwal = viewChild<SwalComponent>('addToRunSwal');
   public removeSwal = viewChild<SwalComponent>('removeSwal');
@@ -107,7 +108,6 @@ export class ModsComponent {
   public readonly hasModsFolder = modsDiskAvailable();
   public isBusy = signal(false);
   public translationReport = signal<I18nCoverageReport | undefined>(undefined);
-  private anim = inject(AnimationService);
   public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
   public uiScale = uiScaleCurrent;
 
@@ -116,6 +116,15 @@ export class ModsComponent {
     { id: 'installed', name: t('mods.installed') },
     { id: 'modio', name: 'mod.io' },
   ];
+
+  public readonly hasModio = modioIsConfigured();
+  public readonly isDemo = isDemoBuild();
+
+  public readonly sourceLabels: Record<ModSource, string> = {
+    local: t('mods.imported'),
+    folder: t('mods.modsFolder'),
+    modio: 'mod.io',
+  };
 
   public missingMods = computed(() => {
     const status = savefileLoadStatus();
@@ -163,15 +172,6 @@ export class ModsComponent {
       (row) => (row.inRun ? 0 : 1),
     ]);
   });
-
-  public readonly hasModio = modioIsConfigured();
-  public readonly isDemo = isDemoBuild();
-
-  public readonly sourceLabels: Record<ModSource, string> = {
-    local: t('mods.imported'),
-    folder: t('mods.modsFolder'),
-    modio: 'mod.io',
-  };
 
   public goHome = (): void => {
     void this.router.navigate(['/']);

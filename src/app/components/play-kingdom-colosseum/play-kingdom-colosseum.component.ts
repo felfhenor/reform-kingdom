@@ -206,6 +206,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
 export class PlayKingdomColosseumComponent {
   private locale = inject(LOCALE_ID);
   public fight = inject(ColosseumFightService);
+
   public simLog = combatSimulationLog;
   public readonly eventKeyPrefix = COLOSSEUM_LIVE_EVENT_SCOPE.keyPrefix;
 
@@ -230,6 +231,29 @@ export class PlayKingdomColosseumComponent {
   public setup = colosseumSetup;
   public restoredDropped = signal<string[]>([]);
 
+  public isWatching = signal(false);
+  private lastMode: ColosseumFightMode = 'auto';
+
+  public isViewingResults = signal(false);
+  public batchRunning = signal(false);
+  public batchDone = signal(0);
+  public batchTotal = signal(0);
+  public batchResults = signal<ColosseumRunResult[]>([]);
+  // Snapshotted at the start, so results keep describing what was simulated.
+  public batchEncounterName = signal('');
+  public batchLocation = signal<ColosseumEncounterRow | undefined>(undefined);
+  private batchFightCount = signal(0);
+  private batchHeroIds = signal<CharacterId[]>([]);
+  public batchHeroes = signal<Character[]>([]);
+  private batchCancelled = false;
+
+  public heroTab = signal<ColosseumHeroTab>('overview');
+  public selectedHeroId = signal<CharacterId | undefined>(undefined);
+
+  public gearSlot = signal<EquipmentSlot>('Weapon');
+
+  public selectedNodeId = signal<SkillTreeNodeId | undefined>(undefined);
+
   public party = computed(() =>
     colosseumPartyFromSetup(worldPartyState(), this.setup(), armoryState()),
   );
@@ -253,25 +277,9 @@ export class PlayKingdomColosseumComponent {
         .filter((monster): monster is MonsterContent => !!monster),
     ),
   );
-
-  public isWatching = signal(false);
-  private lastMode: ColosseumFightMode = 'auto';
   public isReview = computed(
     () => this.isWatching() && !this.fight.combat() && !!this.fight.outcome(),
   );
-
-  public isViewingResults = signal(false);
-  public batchRunning = signal(false);
-  public batchDone = signal(0);
-  public batchTotal = signal(0);
-  public batchResults = signal<ColosseumRunResult[]>([]);
-  // Snapshotted at the start, so results keep describing what was simulated.
-  public batchEncounterName = signal('');
-  public batchLocation = signal<ColosseumEncounterRow | undefined>(undefined);
-  private batchFightCount = signal(0);
-  private batchHeroIds = signal<CharacterId[]>([]);
-  public batchHeroes = signal<Character[]>([]);
-  private batchCancelled = false;
   public summary = computed(() =>
     colosseumBatchSummarize(
       this.batchResults(),
@@ -280,9 +288,6 @@ export class PlayKingdomColosseumComponent {
     ),
   );
   public batchStats = computed(() => this.batchStatRows());
-
-  public heroTab = signal<ColosseumHeroTab>('overview');
-  public selectedHeroId = signal<CharacterId | undefined>(undefined);
   public hero = computed(() => {
     const party = this.party();
     return party.find((c) => c.id === this.selectedHeroId()) ?? party[0];
@@ -298,8 +303,6 @@ export class PlayKingdomColosseumComponent {
   );
 
   public jobs = computed(() => getUnlockedJobs());
-
-  public gearSlot = signal<EquipmentSlot>('Weapon');
   public gearSlots = computed(() =>
     GEAR_SLOTS.filter((slot) => isSlotAvailableForJob(slot, this.hero().jobId)),
   );
@@ -313,8 +316,6 @@ export class PlayKingdomColosseumComponent {
         return { entry, owner, isOwn: owner?.id === hero.id };
       });
   });
-
-  public selectedNodeId = signal<SkillTreeNodeId | undefined>(undefined);
   public treeStates = computed(() =>
     characterSkillTreeNodeStates(this.hero(), []),
   );

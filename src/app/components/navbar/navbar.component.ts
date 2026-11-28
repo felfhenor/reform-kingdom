@@ -123,16 +123,13 @@ import {
 export class NavbarComponent {
   public meta = inject(MetaService);
   private ffInput = inject(FFInputService);
-  public readonly isDemo = isDemoBuild();
   protected readonly windowTitle = inject(Title).getTitle();
   public router = inject(Router);
 
-  public showPauseMenu = computed(() => modalIsOpen('pause-menu'));
-  private wasPausedBeforeOpeningMenu = signal<boolean>(false);
-
   private leaveSwal = viewChild<SwalComponent>('leaveSwal');
-  protected anyModalOpen = computed(() => modalHasAnyOpen());
-  protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
+
+  public readonly isDemo = isDemoBuild();
+  private wasPausedBeforeOpeningMenu = signal<boolean>(false);
 
   protected readonly decreeRevealLevel = DECREE_REVEAL_LEVEL;
   // Below page-level bindings, so a screen's own Y (e.g. skill tree Unlearn) still wins.
@@ -146,6 +143,59 @@ export class NavbarComponent {
     adventurelog: () => this.changeGamePlayView('adventurelog'),
     decree: () => this.changeGamePlayView('decree'),
   };
+
+  protected clauseSummary = decreeClauseSummary;
+
+  public readonly panelConfigs: Array<{
+    name: string;
+    icon: Icon;
+    hotkey: string;
+    clickCb: () => void;
+  }> = [];
+
+  public showPauseMenu = computed(() => modalIsOpen('pause-menu'));
+  protected anyModalOpen = computed(() => modalHasAnyOpen());
+  protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
+
+  public isPaused = computed(() => getOption('gameloopPaused'));
+  public isFelDefeated = computed(() => isFelDefeated());
+
+  public activeGamePlayView = computed(() => gamePlayView());
+
+  public showRecenterButton = computed(
+    () => this.activeGamePlayView() === 'world' && isWorldCameraPanned(),
+  );
+
+  public autoModeEnabled = computed(() => autoModeIsEnabled());
+
+  public enabledClauses = computed(() =>
+    decreeClauses().filter((clause) => clause.enabled),
+  );
+
+  public activeClauseId = computed(() => decreeActiveClauseId());
+
+  public showCaravanTradeButton = computed(() => {
+    const entry = worldNodeAtCurrentLocation();
+    return (
+      !!entry && !!worldNodeCaravan(entry) && worldNodeCaravanIsAvailable(entry)
+    );
+  });
+
+  // Aliases "Enter Town" - only shown while physically at the town's node, same gate as that button.
+  public currentTownEntry = computed(() => {
+    const entry = worldNodeAtCurrentLocation();
+    return entry && worldNodeTown(entry) ? entry : undefined;
+  });
+
+  public currentTownName = computed(() => {
+    const entry = this.currentTownEntry();
+    return (entry ? worldNodeTown(entry)?.name : undefined) ?? 'Town';
+  });
+
+  public currentTrainerEntry = computed(() => {
+    const entry = worldNodeAtCurrentLocation();
+    return entry && worldNodeTrainer(entry) ? entry : undefined;
+  });
 
   constructor() {
     const viewCycle = {
@@ -176,35 +226,9 @@ export class NavbarComponent {
     });
   }
 
-  public isPaused = computed(() => getOption('gameloopPaused'));
-  public isFelDefeated = computed(() => isFelDefeated());
-
-  public activeGamePlayView = computed(() => gamePlayView());
-
-  public showRecenterButton = computed(
-    () => this.activeGamePlayView() === 'world' && isWorldCameraPanned(),
-  );
-
-  public autoModeEnabled = computed(() => autoModeIsEnabled());
-
-  public enabledClauses = computed(() =>
-    decreeClauses().filter((clause) => clause.enabled),
-  );
-
-  public activeClauseId = computed(() => decreeActiveClauseId());
-
-  protected clauseSummary = decreeClauseSummary;
-
   public recenterCamera() {
     worldCameraRecenter();
   }
-
-  public showCaravanTradeButton = computed(() => {
-    const entry = worldNodeAtCurrentLocation();
-    return (
-      !!entry && !!worldNodeCaravan(entry) && worldNodeCaravanIsAvailable(entry)
-    );
-  });
 
   public openCaravanTrade(): void {
     const entry = worldNodeAtCurrentLocation();
@@ -213,28 +237,12 @@ export class NavbarComponent {
     caravanTradeOpen(entry);
   }
 
-  // Aliases "Enter Town" - only shown while physically at the town's node, same gate as that button.
-  public currentTownEntry = computed(() => {
-    const entry = worldNodeAtCurrentLocation();
-    return entry && worldNodeTown(entry) ? entry : undefined;
-  });
-
-  public currentTownName = computed(() => {
-    const entry = this.currentTownEntry();
-    return (entry ? worldNodeTown(entry)?.name : undefined) ?? 'Town';
-  });
-
   public openCurrentTown(): void {
     const entry = this.currentTownEntry();
     if (!entry) return;
 
     navigationGuarded(() => townOpen(entry));
   }
-
-  public currentTrainerEntry = computed(() => {
-    const entry = worldNodeAtCurrentLocation();
-    return entry && worldNodeTrainer(entry) ? entry : undefined;
-  });
 
   public openCurrentTrainer(): void {
     const entry = this.currentTrainerEntry();
@@ -262,13 +270,6 @@ export class NavbarComponent {
       setGamePlayView('kingdom');
     });
   }
-
-  public readonly panelConfigs: Array<{
-    name: string;
-    icon: Icon;
-    hotkey: string;
-    clickCb: () => void;
-  }> = [];
 
   public togglePause() {
     if (this.showPauseMenu()) return;

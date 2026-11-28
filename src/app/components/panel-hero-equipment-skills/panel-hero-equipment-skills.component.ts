@@ -63,10 +63,10 @@ import { skillEpCost } from '@helpers/hero/skill';
   styleUrl: './panel-hero-equipment-skills.component.scss',
 })
 export class PanelHeroEquipmentSkillsComponent {
+  public character = input.required<Character>();
+
   // Includes skill tree discounts, which live in the skill's mods.
   public readonly epCost = skillEpCost;
-
-  public character = input.required<Character>();
 
   public job = computed<JobContent | undefined>(() =>
     getEntry<JobContent>(this.character().jobId),

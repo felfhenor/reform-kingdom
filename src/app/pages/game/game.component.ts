@@ -40,15 +40,15 @@ import {
   styleUrl: './game.component.scss',
 })
 export class GameComponent implements OnInit {
+  public titleCrawlParagraphs = titleCrawlParagraphs();
+  public outroCrawlParagraphs = outroCrawlParagraphs();
+
   public isTitleCrawlPending = computed(() => isTitleCrawlPending());
   public isOutroCrawlPending = computed(() => isOutroCrawlPending());
   public isVictoryPopupPending = computed(() => isVictoryPopupPending());
   public isManualCombat = computed(() => combatManualOverlayVisible());
   public isRunLost = computed(() => isRunLost());
   public isDemoEndPending = computed(() => isDemoEndPending());
-
-  public titleCrawlParagraphs = titleCrawlParagraphs();
-  public outroCrawlParagraphs = outroCrawlParagraphs();
 
   constructor() {
     windowAttentionBind();

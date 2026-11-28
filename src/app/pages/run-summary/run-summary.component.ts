@@ -86,10 +86,11 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   templateUrl: './run-summary.component.html',
 })
 export class RunSummaryComponent {
-  public readonly durationPartText = durationPartText;
   private router = inject(Router);
 
   public runId = input.required<string>();
+
+  public readonly durationPartText = durationPartText;
 
   public run = computed(() => legacyRunById(this.runId() as GameId));
 

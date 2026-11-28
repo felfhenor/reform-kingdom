@@ -24,10 +24,11 @@ export class ListReflowDirective {
   private container = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private anim = inject(AnimationService);
   private injector = inject(Injector);
-  private isHeld = false;
 
   public appListReflowEnabled = input(true);
   public appListReflowEnter = input(true);
+
+  private isHeld = false;
 
   private positions = new Map<Element, Position>();
   private scroll: Position = { x: 0, y: 0 };

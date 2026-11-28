@@ -54,6 +54,8 @@ import { TippyDirective } from '@ngneat/helipopper';
 export class PanelTownShopComponent {
   public town = input.required<TownContent>();
 
+  private quantityPrompt = viewChild(ModalTradeQuantityComponent);
+
   public goldCoinItemId = goldCoinId();
 
   public stockCap = computed(() => townShopItemCap(this.town().id));
@@ -101,8 +103,6 @@ export class PanelTownShopComponent {
   public stockRowBonusCombatStats(entry: TownStockEntry) {
     return townStockBonusCombatStats(entry);
   }
-
-  private quantityPrompt = viewChild(ModalTradeQuantityComponent);
 
   public async requestTrade(
     row: TownStockRow,

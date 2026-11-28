@@ -81,7 +81,7 @@ export class TooltipEdictComponent {
   public blocked = input(false);
   public cleared = input(false);
 
-  public kindLabel = computed(() => edictKindLabel(this.edict().kind));
-
   public template = viewChild.required<TemplateRef<unknown>>('tooltipContent');
+
+  public kindLabel = computed(() => edictKindLabel(this.edict().kind));
 }

@@ -49,8 +49,9 @@ import { sortBy } from 'es-toolkit/compat';
   templateUrl: './legacy.component.html',
 })
 export class LegacyComponent {
-  public readonly durationPartText = durationPartText;
   private router = inject(Router);
+
+  public readonly durationPartText = durationPartText;
 
   public runs = computed(() =>
     sortBy(legacy().runs, (run) => -run.endedAt).map((run) => ({

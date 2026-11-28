@@ -47,15 +47,6 @@ export class SlotArmoryItemComponent {
   // Emits whether to select a range from the last toggled item.
   public toggleSelect = output<boolean>();
 
-  constructor() {
-    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    ffGamepadOn('details', () => this.toggleSelect.emit(true), {
-      element: host,
-      enabled: () => this.sellMode() && host.contains(document.activeElement),
-      label: t('slotArmoryItem.selectRange'),
-    });
-  }
-
   public display = computed(() =>
     itemPreviewDisplay('equipment', this.equipment(), this.equipmentItem()),
   );
@@ -75,4 +66,13 @@ export class SlotArmoryItemComponent {
   public infusionSlotCount = computed(() =>
     equipmentItemSlotCount(this.equipmentItem()),
   );
+
+  constructor() {
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    ffGamepadOn('details', () => this.toggleSelect.emit(true), {
+      element: host,
+      enabled: () => this.sellMode() && host.contains(document.activeElement),
+      label: t('slotArmoryItem.selectRange'),
+    });
+  }
 }

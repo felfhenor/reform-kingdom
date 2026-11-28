@@ -36,9 +36,18 @@ const SKIP_HOLD_MS = 1000;
   },
 })
 export class ScreenTitleCrawlComponent {
+  private readonly ffInput = inject(FFInputService);
+
   public paragraphs = input.required<string[]>();
   public fadeIn = input(false);
   public finished = output<boolean>();
+
+  public isFadingOut = signal(false);
+  public skipProgress = signal(0);
+
+  private holdStartedAt?: number;
+  private holdFrame?: number;
+  private wasSkipped = false;
 
   public crawlSeconds = computed(
     () => this.paragraphs().length * SECONDS_PER_PARAGRAPH,
@@ -46,14 +55,7 @@ export class ScreenTitleCrawlComponent {
 
   // An open modal holds it too, so it can't play out unseen beneath one.
   public isPaused = computed(() => isGameloopPaused() || modalHasAnyOpen());
-  public isFadingOut = signal(false);
-  public skipProgress = signal(0);
-  private readonly ffInput = inject(FFInputService);
   protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
-
-  private holdStartedAt?: number;
-  private holdFrame?: number;
-  private wasSkipped = false;
 
   constructor() {
     // The pause option survives reloads, but the pause menu doesn't - a leftover pause would freeze the crawl before any text shows.

@@ -12,9 +12,10 @@ import { FFInputService } from '@ff/input/ff-input.service';
   styleUrl: './button-close.component.scss',
 })
 export class ButtonCloseComponent {
+  private readonly ffInput = inject(FFInputService);
+
   // Only where B actually closes this, e.g. the topmost modal.
   public showBackPrompt = input<boolean>(false);
 
-  private readonly ffInput = inject(FFInputService);
   protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
 }

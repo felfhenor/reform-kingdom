@@ -29,8 +29,6 @@ import { AnimationService } from '@services/animation.service';
 export class ButtonSplitComponent<T> {
   private anim = inject(AnimationService);
   private focus = inject(FFFocusService);
-  private toggleButton =
-    viewChild<ElementRef<HTMLButtonElement>>('toggleButton');
 
   public label = input.required<string>();
   public color = input<'primary' | 'neutral'>('neutral');
@@ -40,7 +38,11 @@ export class ButtonSplitComponent<T> {
   public main = output<void>();
   public picked = output<T>();
 
+  private toggleButton =
+    viewChild<ElementRef<HTMLButtonElement>>('toggleButton');
+
   protected isOpen = signal(false);
+
   protected colorClass = computed(() =>
     this.color() === 'primary' ? 'btn-primary' : 'btn-neutral',
   );

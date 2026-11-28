@@ -42,9 +42,8 @@ const CELL_FOOTPRINT_PX = 80;
   styleUrl: './page-paged-grid.component.scss',
 })
 export class PagePagedGridComponent<T> implements OnDestroy {
-  private gridContainer =
-    viewChild<ElementRef<HTMLDivElement>>('gridContainer');
-  private gridResizeObserver?: ResizeObserver;
+  private readonly injector = inject(Injector);
+  private readonly focus = inject(FFFocusService);
 
   public entries = input.required<T[]>();
   public filterFn = input.required<(entries: T[], searchText: string) => T[]>();
@@ -53,6 +52,11 @@ export class PagePagedGridComponent<T> implements OnDestroy {
   public showToolbar = input(true);
   public showGrid = input(true);
   public reflow = input(false);
+
+  private gridContainer =
+    viewChild<ElementRef<HTMLDivElement>>('gridContainer');
+
+  private gridResizeObserver?: ResizeObserver;
 
   public searchText = signal('');
   public currentPage = signal(0);
@@ -75,11 +79,12 @@ export class PagePagedGridComponent<T> implements OnDestroy {
     return this.filteredEntries().slice(start, start + this.itemsPerPage());
   });
 
-  private readonly injector = inject(Injector);
-  private readonly focus = inject(FFFocusService);
-
   constructor() {
     afterNextRender(() => this.observeGridSize());
+  }
+
+  ngOnDestroy(): void {
+    this.gridResizeObserver?.disconnect();
   }
 
   // D-pad past the grid's left/right edge turns the page, landing on the facing edge of the new one.
@@ -105,10 +110,6 @@ export class PagePagedGridComponent<T> implements OnDestroy {
       },
       { injector: this.injector },
     );
-  }
-
-  ngOnDestroy(): void {
-    this.gridResizeObserver?.disconnect();
   }
 
   public resetPage(): void {

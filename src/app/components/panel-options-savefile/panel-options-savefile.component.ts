@@ -111,6 +111,14 @@ export class PanelOptionsSavefileComponent
   public isBusy = signal(false);
   private pendingRestore = signal<SavefileBackup | undefined>(undefined);
 
+  public readonly reasonLabels: Record<SavefileBackupReason, string> = {
+    load: t('panelOptionsSavefile.beforeLoading'),
+    import: t('panelOptionsSavefile.beforeImporting'),
+    restore: t('panelOptionsSavefile.beforeRestoring'),
+    periodic: t('panelOptionsSavefile.duringPlay'),
+    mods: t('panelOptionsSavefile.beforeModChanges'),
+  };
+
   public loadFailure = computed(() => {
     const status = savefileLoadStatus();
     return status.state === 'failed' ? status : undefined;
@@ -126,14 +134,6 @@ export class PanelOptionsSavefileComponent
   public elapsedDurationText = computed(() =>
     this.durationText(timerTicksElapsed()),
   );
-
-  public readonly reasonLabels: Record<SavefileBackupReason, string> = {
-    load: t('panelOptionsSavefile.beforeLoading'),
-    import: t('panelOptionsSavefile.beforeImporting'),
-    restore: t('panelOptionsSavefile.beforeRestoring'),
-    periodic: t('panelOptionsSavefile.duringPlay'),
-    mods: t('panelOptionsSavefile.beforeModChanges'),
-  };
 
   ngOnInit() {
     void this.refreshBackups();

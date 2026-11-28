@@ -261,11 +261,43 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
   templateUrl: './game-play-decree.component.html',
 })
 export class GamePlayDecreeComponent {
-  public readonly contentSearch = contentSearchFn;
-  public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
   private anim = inject(AnimationService);
 
+  private readonly ffInput = inject(FFInputService);
+
+  private removeSwal = viewChild<SwalComponent>('removeSwal');
+
+  public readonly contentSearch = contentSearchFn;
+  public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
+
   public uiScale = uiScaleCurrent;
+
+  public readonly clauseTypeOptions = sortBy(
+    isWorldNodeTypeRemoved('GatherNode')
+      ? CLAUSE_TYPE_OPTIONS.filter(
+          (option) => clauseTypeOf(option.value) !== 'GatherMaterial',
+        )
+      : CLAUSE_TYPE_OPTIONS,
+    'label',
+  );
+  public readonly riskToleranceOptions = RISK_TOLERANCE_OPTIONS;
+
+  public draftFormType = signal<ClauseFormType>(
+    this.clauseTypeOptions.some((option) => option.value === 'GatherMaterial')
+      ? 'GatherMaterial'
+      : this.clauseTypeOptions[0].value,
+  );
+  public draftMaterialId = signal<MaterialId | undefined>(undefined);
+  public draftNodeName = signal<string | undefined>(undefined);
+  public draftRewardKey = signal<string | undefined>(undefined);
+  public draftTargetQuantity = signal<number>(DEFAULT_DECREE_GATHER_QUANTITY);
+  public draftRiskTolerance = signal<DecreeRiskLevel>('Medium');
+  // Undefined = "any town"
+  public draftTownName = signal<string | undefined>(undefined);
+  public editingClauseId = signal<DecreeClauseId | undefined>(undefined);
+
+  public isAutoFarmClause = isAutoFarmClause;
+
   public autoModeEnabled = computed(() => autoModeIsEnabled());
   public waitForFullHealthBeforeCombat = computed(() =>
     decreeWaitForFullHealthBeforeCombat(),
@@ -290,16 +322,6 @@ export class GamePlayDecreeComponent {
     const town = worldNodeTown(home);
     return town ? contentName(town) : nodeNameText(home.nodeName);
   });
-
-  public readonly clauseTypeOptions = sortBy(
-    isWorldNodeTypeRemoved('GatherNode')
-      ? CLAUSE_TYPE_OPTIONS.filter(
-          (option) => clauseTypeOf(option.value) !== 'GatherMaterial',
-        )
-      : CLAUSE_TYPE_OPTIONS,
-    'label',
-  );
-  public readonly riskToleranceOptions = RISK_TOLERANCE_OPTIONS;
 
   public materialOptions = computed<MaterialOption[]>(() => {
     if (this.isGatherByMaterial()) {
@@ -333,12 +355,6 @@ export class GamePlayDecreeComponent {
     const materialId = this.draftMaterialId();
     return materialId ? gatherNodeFarmOptionsFor(materialId) : [];
   });
-
-  public draftFormType = signal<ClauseFormType>(
-    this.clauseTypeOptions.some((option) => option.value === 'GatherMaterial')
-      ? 'GatherMaterial'
-      : this.clauseTypeOptions[0].value,
-  );
   public draftType = computed(() => clauseTypeOf(this.draftFormType()));
   public isGatherByMaterial = computed(
     () => this.draftFormType() === 'GatherMaterial',
@@ -346,13 +362,6 @@ export class GamePlayDecreeComponent {
   public isFarmByReward = computed(
     () => this.draftFormType() === 'FarmMaterial',
   );
-  public draftMaterialId = signal<MaterialId | undefined>(undefined);
-  public draftNodeName = signal<string | undefined>(undefined);
-  public draftRewardKey = signal<string | undefined>(undefined);
-  public draftTargetQuantity = signal<number>(DEFAULT_DECREE_GATHER_QUANTITY);
-  public draftRiskTolerance = signal<DecreeRiskLevel>('Medium');
-  // Undefined = "any town"
-  public draftTownName = signal<string | undefined>(undefined);
 
   public townOptions = computed(() =>
     sortBy(visitedTowns(), (town) => contentName(town)).map((town) => {
@@ -373,10 +382,6 @@ export class GamePlayDecreeComponent {
   public selectedRewardOption = computed(() =>
     this.rewardOptions().find((option) => option.key === this.draftRewardKey()),
   );
-
-  private readonly ffInput = inject(FFInputService);
-  private removeSwal = viewChild<SwalComponent>('removeSwal');
-  public editingClauseId = signal<DecreeClauseId | undefined>(undefined);
   public isEditing = computed(() => !!this.editingClauseId());
 
   public draftAction = computed<DecreeClauseAction | undefined>(() => {
@@ -535,8 +540,6 @@ export class GamePlayDecreeComponent {
     const clauseId = this.editingClauseId();
     if (clauseId) this.removeClause(clauseId);
   }
-
-  public isAutoFarmClause = isAutoFarmClause;
 
   public canDropAt = (index: number): boolean =>
     index >= this.pinnedClauseCount();

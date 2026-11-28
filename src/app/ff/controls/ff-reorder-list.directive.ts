@@ -46,16 +46,17 @@ export class FFReorderListDirective {
   private readonly focus = inject(FFFocusService);
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly items = contentChildren(
-    forwardRef(() => FFReorderItemDirective),
-    { descendants: true },
-  );
 
   // Must outrank whatever the list sits in (e.g. a modal's B close).
   public ffReorderPriority = input<number>(0);
   // Rows above this index (e.g. pinned ones) can't be moved into.
   public ffReorderMin = input<number>(0);
   public ffReorderList = output<FFReorderMove>();
+
+  private readonly items = contentChildren(
+    forwardRef(() => FFReorderItemDirective),
+    { descendants: true },
+  );
 
   public readonly grab = signal<FFReorderGrab | undefined>(undefined);
 

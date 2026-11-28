@@ -83,8 +83,16 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 })
 export class PlayHeroesSkillTreeComponent {
   private locale = inject(LOCALE_ID);
+
   private leaveSwal = viewChild<SwalComponent>('leaveSwal');
   private resetSwal = viewChild<SwalComponent>('resetSwal');
+
+  // Keyed to the hero and job they were staged for, so they can never carry over to another tree.
+  private stagedFor = signal<{ key: string; nodeIds: SkillTreeNodeId[] }>({
+    key: '',
+    nodeIds: [],
+  });
+  public selectedNodeId = signal<SkillTreeNodeId | undefined>(undefined);
 
   public party = computed(() => worldPartyState());
   public character = computed(
@@ -96,12 +104,6 @@ export class PlayHeroesSkillTreeComponent {
     const character = this.character();
     return character ? getEntry<JobContent>(character.jobId) : undefined;
   });
-
-  // Keyed to the hero and job they were staged for, so they can never carry over to another tree.
-  private stagedFor = signal<{ key: string; nodeIds: SkillTreeNodeId[] }>({
-    key: '',
-    nodeIds: [],
-  });
   private treeKey = computed(() => {
     const character = this.character();
     return character ? `${character.id}:${character.jobId}` : '';
@@ -110,7 +112,6 @@ export class PlayHeroesSkillTreeComponent {
     const staged = this.stagedFor();
     return staged.key === this.treeKey() ? staged.nodeIds : [];
   });
-  public selectedNodeId = signal<SkillTreeNodeId | undefined>(undefined);
 
   public states = computed(() => {
     const character = this.character();

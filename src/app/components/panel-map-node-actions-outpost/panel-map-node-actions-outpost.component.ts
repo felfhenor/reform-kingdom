@@ -41,6 +41,11 @@ export class PanelMapNodeActionsOutpostComponent {
   public setHome = output<void>();
   public teleport = output<void>();
 
+  public teleportLevel = OUTPOST_TELEPORT_LEVEL;
+
+  public reductionPerLevelPercent =
+    OUTPOST_DEATH_PENALTY_REDUCTION_PER_LEVEL * 100;
+
   private level = computed(() => worldNodeOutpostLevel(this.entry().nodeName));
 
   public isBuilt = computed(() => isOutpostBuilt(this.entry().nodeName));
@@ -52,8 +57,6 @@ export class PanelMapNodeActionsOutpostComponent {
   public nextLevelUnlocksTeleport = computed(
     () => this.level() === OUTPOST_TELEPORT_LEVEL - 1,
   );
-
-  public teleportLevel = OUTPOST_TELEPORT_LEVEL;
 
   public canOpenTeleport = computed(() => isPartyAtNode(this.entry().nodeName));
 
@@ -68,7 +71,4 @@ export class PanelMapNodeActionsOutpostComponent {
   public reductionPercent = computed(
     () => (1 - outpostDeathPenaltyMultiplier(this.entry().nodeName)) * 100,
   );
-
-  public reductionPerLevelPercent =
-    OUTPOST_DEATH_PENALTY_REDUCTION_PER_LEVEL * 100;
 }

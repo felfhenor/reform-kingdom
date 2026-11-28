@@ -100,6 +100,9 @@ import { AnimationService } from '@services/animation.service';
 })
 export class PanelCombatSceneComponent {
   private anim = inject(AnimationService);
+  private readonly host =
+    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly focus = inject(FFFocusService);
 
   // Undefined once the fight is over, which turns the scene into its review.
   public liveCombat = input<Combat>();
@@ -108,24 +111,40 @@ export class PanelCombatSceneComponent {
   public eventKeyPrefix = input('');
   public confirmed = output<CombatManualAction>();
 
+  private logBox = viewChild<ElementRef<HTMLElement>>('logBox');
+  private skillGrid = viewChild<ElementRef<HTMLElement>>('skillGrid');
+
   // Lags the live fight while a resolved turn settles, so its damage numbers play before anything swaps.
   public shownCombat = signal<Combat | undefined>(undefined);
   public isSettling = signal(false);
-  // Once the fight ends the scene keeps showing its last state for review.
-  public isReview = computed(() => !this.liveCombat() && !this.isSettling());
-  public combat = computed(() => this.shownCombat() as Combat);
   private seenCombatIds = signal<Set<string>>(new Set());
   // A run can start its next fight and end inside one hold; the review should land on that last fight.
   private latestLive: Combat | undefined;
+  public pendingSkillId = signal<string | undefined>(undefined);
+
+  public isMotionReduced = isMotionReduced;
+
+  // Each hero's last order: pre-highlighted, and replayed when Enter is pressed.
+  private previousOrders = signal<Record<string, CombatManualAction>>({});
+
+  public hoveredId = signal<string | undefined>(undefined);
+  public hoveredSkillId = signal<string | undefined>(undefined);
+  private lastEnterStepAt = 0;
+
+  public cardFor = combatManualStatusCard;
+
+  // The fallen have nothing left to inspect, so they don't take focus or preview.
+  public isDead = combatantIsDead;
+
+  // Once the fight ends the scene keeps showing its last state for review.
+  public isReview = computed(() => !this.liveCombat() && !this.isSettling());
+  public combat = computed(() => this.shownCombat() as Combat);
 
   public title = computed(() => combatManualTitle(this.combat()));
   public backdrop = computed(() => {
     const combat = this.shownCombat();
     return combat ? combatNodeBackground(combat) : undefined;
   });
-  public pendingSkillId = signal<string | undefined>(undefined);
-
-  public isMotionReduced = isMotionReduced;
   public allies = computed(() => [
     ...this.combat().heroes,
     ...this.combat().helpers,
@@ -173,27 +192,15 @@ export class PanelCombatSceneComponent {
     return lines.reverse();
   });
 
-  private logBox = viewChild<ElementRef<HTMLElement>>('logBox');
-  private skillGrid = viewChild<ElementRef<HTMLElement>>('skillGrid');
-  private readonly host =
-    inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly focus = inject(FFFocusService);
-
   public isEscaped = computed(() =>
     this.logEntries().some(
       (e) => e.marker === 'escaped' || e.message === 'The party escaped!',
     ),
   );
-
-  // Each hero's last order: pre-highlighted, and replayed when Enter is pressed.
-  private previousOrders = signal<Record<string, CombatManualAction>>({});
   public previousSkillId = computed(() => {
     const hero = this.activeHero();
     return hero ? this.previousOrders()[hero.id]?.skillId : undefined;
   });
-
-  public hoveredId = signal<string | undefined>(undefined);
-  public hoveredSkillId = signal<string | undefined>(undefined);
 
   // A picked skill wins over a hovered one, so tags stay put while choosing a target.
   private taggedSkill = computed(
@@ -228,7 +235,6 @@ export class PanelCombatSceneComponent {
     );
     return hints;
   });
-  private lastEnterStepAt = 0;
   public turnOrder = computed(() => combatManualTurnOrder(this.combat()));
 
   public isVictory = computed(() =>
@@ -275,8 +281,6 @@ export class PanelCombatSceneComponent {
       text: t('panelCombatScene.chooseASkillFor', { name: hero.name }),
     };
   });
-
-  public cardFor = combatManualStatusCard;
 
   constructor() {
     effect(() => {
@@ -409,9 +413,6 @@ export class PanelCombatSceneComponent {
       () => this.host.querySelector<HTMLElement>('.target-ring') ?? undefined,
     );
   }
-
-  // The fallen have nothing left to inspect, so they don't take focus or preview.
-  public isDead = combatantIsDead;
 
   public hover(c: Combatant): void {
     if (!combatantIsDead(c)) this.hoveredId.set(c.id);

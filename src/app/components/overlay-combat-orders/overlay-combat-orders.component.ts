@@ -45,13 +45,15 @@ import { AnimationService } from '@services/animation.service';
 })
 export class OverlayCombatOrdersComponent {
   private anim = inject(AnimationService);
+
   private scene = viewChild.required(PanelCombatSceneComponent);
+
+  public log = combatLog;
+  public isPaused = isGameloopPaused;
 
   public liveCombat = computed(() =>
     combatIsManual() ? worldCombatState() : undefined,
   );
-  public log = combatLog;
-  public isPaused = isGameloopPaused;
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

@@ -30,6 +30,7 @@ import { tablerBrandSteam } from '@ng-icons/tabler-icons';
   `,
 })
 export class ButtonWishlistComponent {
-  public readonly storeUrl = STEAM_STORE_URL;
   public small = input(true);
+
+  public readonly storeUrl = STEAM_STORE_URL;
 }

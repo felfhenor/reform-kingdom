@@ -20,12 +20,13 @@ import type { JSAnimation } from 'animejs';
 export class FloatDeltaDirective {
   private anim = inject(AnimationService);
   private el = inject(ElementRef<HTMLElement>);
-  private hasInitialized = false;
-  private previous = 0;
-  private currentAnim?: JSAnimation;
 
   public appFloatDelta = input.required<number>();
   public appFloatDeltaEnabled = input(true);
+
+  private hasInitialized = false;
+  private previous = 0;
+  private currentAnim?: JSAnimation;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.currentAnim?.pause());

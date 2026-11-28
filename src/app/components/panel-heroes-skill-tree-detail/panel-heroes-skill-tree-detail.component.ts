@@ -73,6 +73,9 @@ import { AnimationService } from '@services/animation.service';
   templateUrl: './panel-heroes-skill-tree-detail.component.html',
 })
 export class PanelHeroesSkillTreeDetailComponent {
+  private anim = inject(AnimationService);
+  private locale = inject(LOCALE_ID);
+
   public node = input<SkillTreeNodeContent>();
   public states = input.required<Map<SkillTreeNodeId, SkillTreeNodeState>>();
   public job = input.required<JobContent>();
@@ -82,9 +85,6 @@ export class PanelHeroesSkillTreeDetailComponent {
   public learn = output<SkillTreeNodeId>();
   public unlearn = output<SkillTreeNodeId>();
 
-  private anim = inject(AnimationService);
-  private locale = inject(LOCALE_ID);
-  private format = (value: number) => formatNumber(value, this.locale);
   public readonly nodeSize = SKILL_TREE_NODE_SIZE;
   public readonly epCost = skillEpCost;
 
@@ -122,6 +122,8 @@ export class PanelHeroesSkillTreeDetailComponent {
       requires: skillTreeNodeRequirements(node, this.job()),
     };
   });
+
+  private format = (value: number) => formatNumber(value, this.locale);
 
   public onEnter(event: AnimationCallbackEvent): void {
     this.anim.popIn(event.target);

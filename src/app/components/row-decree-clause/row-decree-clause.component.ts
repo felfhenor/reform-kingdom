@@ -67,7 +67,8 @@ const EDITABLE_CLAUSE_TYPES: DecreeClause['type'][] = [
 export class RowDecreeClauseComponent {
   private anim = inject(AnimationService);
   private el = inject(ElementRef<HTMLElement>);
-  private hasInitialized = false;
+
+  private readonly ffInput = inject(FFInputService);
 
   public clause = input.required<DecreeClause>();
 
@@ -75,20 +76,9 @@ export class RowDecreeClauseComponent {
   public remove = output<void>();
   public edit = output<void>();
 
-  constructor() {
-    // Same clause id, new params - decreeClauseUpdate replaces the clause object in place,
-    // so this only fires on a real edit, not on the row's initial mount/add.
-    effect(() => {
-      this.clause();
-      untracked(() => {
-        if (!this.hasInitialized) {
-          this.hasInitialized = true;
-          return;
-        }
-        this.anim.pulse(this.el.nativeElement);
-      });
-    });
-  }
+  private removeSwal = viewChild<SwalComponent>('removeSwal');
+
+  private hasInitialized = false;
 
   public summary = computed(() => decreeClauseSummary(this.clause()));
   public isFailing = computed(
@@ -105,15 +95,6 @@ export class RowDecreeClauseComponent {
   public isEditable = computed(() =>
     EDITABLE_CLAUSE_TYPES.includes(this.clause().type),
   );
-
-  private readonly ffInput = inject(FFInputService);
-  private removeSwal = viewChild<SwalComponent>('removeSwal');
-
-  public requestRemove(): void {
-    gamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
-      this.remove.emit(),
-    );
-  }
 
   // Only GatherMaterial (its material) and FarmNode (its reward) have a
   // specific icon to show - the other clause types have nothing to display.
@@ -145,4 +126,25 @@ export class RowDecreeClauseComponent {
 
     return undefined;
   });
+
+  constructor() {
+    // Same clause id, new params - decreeClauseUpdate replaces the clause object in place,
+    // so this only fires on a real edit, not on the row's initial mount/add.
+    effect(() => {
+      this.clause();
+      untracked(() => {
+        if (!this.hasInitialized) {
+          this.hasInitialized = true;
+          return;
+        }
+        this.anim.pulse(this.el.nativeElement);
+      });
+    });
+  }
+
+  public requestRemove(): void {
+    gamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
+      this.remove.emit(),
+    );
+  }
 }

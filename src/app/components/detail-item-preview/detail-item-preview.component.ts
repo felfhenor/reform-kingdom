@@ -45,7 +45,6 @@ import {
 })
 export class DetailItemPreviewComponent {
   public display = input.required<ItemPreviewDisplay>();
-  public readonly elementsLabel = elementsLabel;
   // Extra flat bonus (e.g. infusions), shown as its own row - unset for non-equipment.
   public bonusStats = input<StatBlock>();
   public bonusResistances = input<StatusEffectBlock>();
@@ -60,6 +59,8 @@ export class DetailItemPreviewComponent {
   public comparisonMonsterTypeDamage = input<Record<MonsterType, number>>();
   public comparisonElementalResistances = input<ElementBlock>();
   public comparisonElementalBoons = input<ElementBlock>();
+
+  public readonly elementsLabel = elementsLabel;
 
   public elementBlock = computed(() =>
     (this.display().elements ?? []).reduce(

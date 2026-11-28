@@ -255,9 +255,9 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
   templateUrl: './panel-hero-combat-orders.component.html',
 })
 export class PanelHeroCombatOrdersComponent {
-  // A grab can happen inside a modal, so it must outrank its B close.
-  public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
   private anim = inject(AnimationService);
+
+  private readonly ffInput = inject(FFInputService);
 
   public character = input.required<Character>();
   public party = input.required<Character[]>();
@@ -279,15 +279,10 @@ export class PanelHeroCombatOrdersComponent {
     enabled: boolean;
   }>();
 
-  constructor() {
-    // A draft or edit belongs to one hero's clause list, so drop it on hero switch.
-    effect(() => {
-      this.characterId();
-      untracked(() => this.cancelEditClause());
-    });
-  }
+  private removeSwal = viewChild<SwalComponent>('removeSwal');
 
-  private characterId = computed(() => this.character().id);
+  // A grab can happen inside a modal, so it must outrank its B close.
+  public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
 
   public readonly rowCap = COMBAT_ORDER_ROW_CAP;
   public readonly conditionTypeOptions = CONDITION_TYPE_OPTIONS;
@@ -296,6 +291,27 @@ export class PanelHeroCombatOrdersComponent {
   public readonly elementOptions = ELEMENT_OPTIONS;
   public readonly maxElementCharges = COMBAT_ELEMENT_CHARGES_PER_ELEMENT;
   public readonly alwaysRandomClause = COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE;
+  public editingClauseId = signal<CombatOrderClauseId | undefined>(undefined);
+
+  public draftConditionType = signal<CombatOrderCondition['type']>('Always');
+  public draftComparator = signal<CombatOrderComparator>(
+    DEFAULT_DRAFT_COMPARATOR,
+  );
+  public draftValue = signal<number>(50);
+  public draftHealthDirection = signal<CombatOrderHealthDirection>(
+    DEFAULT_DRAFT_HEALTH_DIRECTION,
+  );
+  public draftHealthPercent = signal<number>(50);
+  public draftCount = signal<number>(1);
+  public draftElement = signal<GameElement>('Fire');
+  public draftConditionCharacterId = signal<CharacterId | undefined>(undefined);
+  public draftFamily = signal<string | undefined>(undefined);
+  public draftTargetMode = signal<CombatantTargettingType | undefined>(
+    undefined,
+  );
+  public draftTargetCharacterId = signal<CharacterId | undefined>(undefined);
+
+  private characterId = computed(() => this.character().id);
 
   // Carries each hero's job so the picker can show a portrait + "Lv. X ClassName".
   public heroOptions = computed<HeroOption[]>(() =>
@@ -331,29 +347,7 @@ export class PanelHeroCombatOrdersComponent {
       sprite: skills.find((skill) => skill.family === family)?.sprite ?? '',
     }));
   });
-
-  private readonly ffInput = inject(FFInputService);
-  private removeSwal = viewChild<SwalComponent>('removeSwal');
-  public editingClauseId = signal<CombatOrderClauseId | undefined>(undefined);
   public isEditing = computed(() => !!this.editingClauseId());
-
-  public draftConditionType = signal<CombatOrderCondition['type']>('Always');
-  public draftComparator = signal<CombatOrderComparator>(
-    DEFAULT_DRAFT_COMPARATOR,
-  );
-  public draftValue = signal<number>(50);
-  public draftHealthDirection = signal<CombatOrderHealthDirection>(
-    DEFAULT_DRAFT_HEALTH_DIRECTION,
-  );
-  public draftHealthPercent = signal<number>(50);
-  public draftCount = signal<number>(1);
-  public draftElement = signal<GameElement>('Fire');
-  public draftConditionCharacterId = signal<CharacterId | undefined>(undefined);
-  public draftFamily = signal<string | undefined>(undefined);
-  public draftTargetMode = signal<CombatantTargettingType | undefined>(
-    undefined,
-  );
-  public draftTargetCharacterId = signal<CharacterId | undefined>(undefined);
 
   public draftHealthCountSide = computed<'allies' | 'enemies' | undefined>(
     () => {
@@ -459,6 +453,14 @@ export class PanelHeroCombatOrdersComponent {
     if (this.atRowCap() && !this.isEditing()) return false;
     return !!this.draftCondition() && !!this.draftAction();
   });
+
+  constructor() {
+    // A draft or edit belongs to one hero's clause list, so drop it on hero switch.
+    effect(() => {
+      this.characterId();
+      untracked(() => this.cancelEditClause());
+    });
+  }
 
   public setDraftConditionType(
     option: SelectOption<CombatOrderCondition['type']> | null,

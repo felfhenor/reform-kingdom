@@ -50,10 +50,6 @@ export class PanelKingdomNavComponent {
   // Only icons unlocked while the rail is on screen animate, not the initial set.
   private hasRendered = false;
 
-  constructor() {
-    afterNextRender(() => (this.hasRendered = true));
-  }
-
   public kingdomSubviewShow = kingdomSubviewShow;
   public kingdomSubviewClear = kingdomSubviewClear;
 
@@ -83,6 +79,10 @@ export class PanelKingdomNavComponent {
       })),
     }));
   });
+
+  constructor() {
+    afterNextRender(() => (this.hasRendered = true));
+  }
 
   public onEntryEnter(event: AnimationCallbackEvent): void {
     if (this.hasRendered) this.anim.fadeIn(event.target);

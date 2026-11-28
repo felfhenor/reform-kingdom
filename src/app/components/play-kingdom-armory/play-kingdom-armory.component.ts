@@ -67,13 +67,25 @@ import { sum } from 'es-toolkit/compat';
   styleUrl: './play-kingdom-armory.component.scss',
 })
 export class PlayKingdomArmoryComponent {
+  private anim = inject(AnimationService);
+  private locale = inject(LOCALE_ID);
+
   private grid =
     viewChild<PagePagedGridComponent<EquipmentArmoryEntry>>('grid');
 
-  public entries = computed(() => getArmoryEntries());
   public filterFn = filterArmoryEntries;
 
   public goldCoinItemId = goldCoinId();
+
+  public equipping = signal(false);
+
+  public sellMode = signal(false);
+  // Above the page's own back, so B leaves sell mode before leaving the armory.
+  protected readonly sellCancelPriority = GAMEPAD_PRIORITY.pageMode;
+  public selectedIds = signal<Set<EquipmentItemId>>(new Set());
+  private lastSelectedId = signal<EquipmentItemId | undefined>(undefined);
+
+  public entries = computed(() => getArmoryEntries());
 
   public armorySize = computed(() => armoryGet().length);
   public armoryCapValue = computed(() => armoryCap());
@@ -85,14 +97,7 @@ export class PlayKingdomArmoryComponent {
     isLootFilterActive(lootFilterSettings()),
   );
 
-  private anim = inject(AnimationService);
-  private locale = inject(LOCALE_ID);
-
   public equipmentModifiable = computed(() => canModifyEquipment());
-
-  public openLootFilters(): void {
-    modalOpen('loot-filters');
-  }
 
   public equipCandidateIds = computed(() => {
     const grid = this.grid();
@@ -100,7 +105,20 @@ export class PlayKingdomArmoryComponent {
     return grid.filteredEntries().map((entry) => entry.item.id);
   });
 
-  public equipping = signal(false);
+  public selectedCount = computed(() => this.selectedIds().size);
+
+  public selectedGoldTotal = computed(() => {
+    const selected = this.selectedIds();
+    return sum(
+      this.entries()
+        .filter((entry) => selected.has(entry.item.id))
+        .map((entry) => equipmentSellValue(entry)),
+    );
+  });
+
+  public openLootFilters(): void {
+    modalOpen('loot-filters');
+  }
 
   public async equipFiltered(): Promise<void> {
     this.equipping.set(true);
@@ -124,23 +142,6 @@ export class PlayKingdomArmoryComponent {
       .then(() => event.animationComplete())
       .catch(() => event.animationComplete());
   }
-
-  public sellMode = signal(false);
-  // Above the page's own back, so B leaves sell mode before leaving the armory.
-  protected readonly sellCancelPriority = GAMEPAD_PRIORITY.pageMode;
-  public selectedIds = signal<Set<EquipmentItemId>>(new Set());
-  private lastSelectedId = signal<EquipmentItemId | undefined>(undefined);
-
-  public selectedCount = computed(() => this.selectedIds().size);
-
-  public selectedGoldTotal = computed(() => {
-    const selected = this.selectedIds();
-    return sum(
-      this.entries()
-        .filter((entry) => selected.has(entry.item.id))
-        .map((entry) => equipmentSellValue(entry)),
-    );
-  });
 
   public toggleSellMode(): void {
     if (this.sellMode()) {

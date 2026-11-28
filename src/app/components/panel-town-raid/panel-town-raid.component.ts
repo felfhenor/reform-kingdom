@@ -59,6 +59,8 @@ import type {
 export class PanelTownRaidComponent {
   public town = input.required<TownContent>();
 
+  public isBuyoffPending = signal(false);
+
   public raidTelegraph = computed(() => townRaidTelegraph(this.town().id));
 
   public canEngage = computed(() => raidCanEngage(this.town()));
@@ -94,8 +96,6 @@ export class PanelTownRaidComponent {
   public buyoffOptions = computed<TownRaidBuyoffOption[]>(() =>
     raidBuyoffOptions(this.town()),
   );
-
-  public isBuyoffPending = signal(false);
 
   public async buyoff(kind: TownRaidBuyoffKind): Promise<void> {
     const town = this.town();

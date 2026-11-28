@@ -31,18 +31,10 @@ import type {
   styleUrl: './status-hero.component.scss',
 })
 export class StatusHeroComponent {
-  private lastVitals = new Map<string, Pick<Character, 'hp' | 'ep'>>();
-  private wasInCombat = false;
-
   public expanded = input<boolean>(false);
 
-  constructor() {
-    effect(() => {
-      const party = worldPartyState();
-      const inCombat = !!worldCombatState();
-      untracked(() => this.emitVitalsGains(party, inCombat));
-    });
-  }
+  private lastVitals = new Map<string, Pick<Character, 'hp' | 'ep'>>();
+  private wasInCombat = false;
 
   public entries = computed<StatusCardEntry[]>(() => {
     // HP lives on the live `Combatant` during a fight - `Character.hp` only
@@ -97,6 +89,14 @@ export class StatusHeroComponent {
       };
     });
   });
+
+  constructor() {
+    effect(() => {
+      const party = worldPartyState();
+      const inCombat = !!worldCombatState();
+      untracked(() => this.emitVitalsGains(party, inCombat));
+    });
+  }
 
   // Combat HP already has its own events, and the sync at combat end isn't a gain worth showing.
   private emitVitalsGains(party: Character[], inCombat: boolean): void {

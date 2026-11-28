@@ -53,6 +53,15 @@ export class PanelTownCraftingComponent {
     townTradeskillLevelRows(this.town().id),
   );
 
+  public craftQueueRows = computed<TownCraftQueueRow[]>(() =>
+    townCraftQueueRows(this.town().id),
+  );
+
+  // Fixed length so the grid always shows every slot up to the reputation-scaled max, not just the filled ones.
+  public craftQueueSlots = computed<undefined[]>(() =>
+    new Array(townCraftQueueSize(this.town())).fill(undefined),
+  );
+
   public tradeskillTooltip(row: TownTradeskillLevelRow): string {
     const params = {
       name: row.name,
@@ -62,13 +71,4 @@ export class PanelTownCraftingComponent {
       ? t('panelTownCrafting.craftingTimeForMatchingSpecialty', params)
       : t('panelTownCrafting.craftingTimeForMatching', params);
   }
-
-  public craftQueueRows = computed<TownCraftQueueRow[]>(() =>
-    townCraftQueueRows(this.town().id),
-  );
-
-  // Fixed length so the grid always shows every slot up to the reputation-scaled max, not just the filled ones.
-  public craftQueueSlots = computed<undefined[]>(() =>
-    new Array(townCraftQueueSize(this.town())).fill(undefined),
-  );
 }

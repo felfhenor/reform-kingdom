@@ -27,10 +27,10 @@ export class FFStepperDirective {
     inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
   private readonly popup = inject(FFNumberPopupService);
 
-  private request?: FFNumberPopupRequest;
-
   // Popup title; falls back to the nearest label before the input.
   public ffStepper = input<string>('');
+
+  private request?: FFNumberPopupRequest;
 
   constructor() {
     const host = this.host;

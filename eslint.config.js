@@ -6,6 +6,7 @@ const angular = require('angular-eslint');
 const typescriptPaths = require('eslint-plugin-typescript-paths');
 const importPlugin = require('eslint-plugin-import');
 const tsParser = require('@typescript-eslint/parser');
+const angularMemberOrder = require('./eslint-rules/angular-member-order');
 
 module.exports = defineConfig([
   {
@@ -23,6 +24,7 @@ module.exports = defineConfig([
     plugins: {
       'typescript-paths': typescriptPaths,
       imports: importPlugin,
+      local: { rules: { 'angular-member-order': angularMemberOrder } },
     },
     settings: {
       'import/resolver': {
@@ -49,6 +51,7 @@ module.exports = defineConfig([
       ],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/member-ordering': 'off',
+      'local/angular-member-order': 'error',
       '@typescript-eslint/no-unused-vars': 'error',
       '@typescript-eslint/prefer-for-of': 'off',
       semi: ['error', 'always'],

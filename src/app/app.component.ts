@@ -52,7 +52,10 @@ export class AppComponent {
   private anim = inject(AnimationService);
   private router = inject(Router);
   protected loadingService = inject(LoadingService);
+
   protected readonly isHomeRoute = signal(true);
+
+  protected readonly selectPopupPriority = GAMEPAD_PRIORITY.popover;
 
   constructor() {
     // Electron's window title follows the page's.
@@ -67,8 +70,6 @@ export class AppComponent {
     gamepadBindSwal();
     gamepadBindFocusTips();
   }
-
-  protected readonly selectPopupPriority = GAMEPAD_PRIORITY.popover;
 
   private bindGamepadDialogs(): void {
     ffGamepadOn('back', modalCloseTop, {

@@ -43,6 +43,9 @@ export class ModalChangelogComponent {
   private meta = inject(MetaService);
   private sanitizer = inject(DomSanitizer);
   private anim = inject(AnimationService);
+
+  private sectionEls = viewChildren<ElementRef<HTMLElement>>('section');
+
   private animations: JSAnimation[] = [];
 
   public readonly color = '#089000';
@@ -61,8 +64,6 @@ export class ModalChangelogComponent {
       html: this.sanitizer.bypassSecurityTrustHtml(html),
     })),
   );
-
-  private sectionEls = viewChildren<ElementRef<HTMLElement>>('section');
 
   constructor() {
     inject(DestroyRef).onDestroy(() =>

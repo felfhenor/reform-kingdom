@@ -86,6 +86,9 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 })
 export class PanelHeroEquipmentComponent {
   private anim = inject(AnimationService);
+
+  public character = input.required<Character>();
+
   private regaliaUpdateSwal = viewChild<SwalComponent>('regaliaUpdateSwal');
 
   public isAtKingdomCurrently = computed(() => isPlayerAtKingdom());
@@ -96,8 +99,6 @@ export class PanelHeroEquipmentComponent {
   public canDemote = computed(
     () => worldPartyState().at(-1)?.id !== this.character().id,
   );
-
-  public character = input.required<Character>();
 
   public job = computed<JobContent | undefined>(() =>
     getEntry<JobContent>(this.character().jobId),

@@ -35,11 +35,12 @@ const graphemeSegmenter = new Intl.Segmenter(undefined, {
   styleUrl: './card-region-intro.component.scss',
 })
 export class CardRegionIntroComponent {
+  private anim = inject(AnimationService);
+
   public mapName = input.required<string>();
 
   private isPageShown = signal(!document.hidden);
   public revealedCharacters = signal(0);
-  private anim = inject(AnimationService);
   private isDismissing = false;
 
   // Held back (and restarted later) while nobody can read it, so it's never marked seen unread.

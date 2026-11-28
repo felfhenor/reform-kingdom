@@ -87,6 +87,11 @@ export class CurrencyNameComponent {
   public detailed = input(false);
   public showOwned = input(false);
 
+  public displayAmount = injectTweenedNumber(
+    () => this.amount(),
+    () => this.animate(),
+  );
+
   public itemData = computed(() => getEntry<ItemContent>(this.type())!);
   public icon = computed(() => this.itemData().sprite);
   public label = computed(() => this.itemData().name);
@@ -98,9 +103,5 @@ export class CurrencyNameComponent {
   );
   public isMissing = computed(
     () => this.showOwned() && this.owned() < this.amount(),
-  );
-  public displayAmount = injectTweenedNumber(
-    () => this.amount(),
-    () => this.animate(),
   );
 }

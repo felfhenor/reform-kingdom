@@ -79,8 +79,9 @@ const RARITIES: DropRarity[] = [
   templateUrl: './modal-loot-filters.component.html',
 })
 export class ModalLootFiltersComponent {
-  public readonly contentSearch = contentSearchFn;
   private anim = inject(AnimationService);
+
+  public readonly contentSearch = contentSearchFn;
 
   public readonly rarities = RARITIES;
   public readonly equipmentTypes = allEquipmentItemTypes();

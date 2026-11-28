@@ -76,15 +76,15 @@ export class PlayKingdomMuseumComponent {
 
   public activeTab = signal<MuseumTab>('collectibles');
 
-  public collectibleEntries = computed(() => getMuseumCollectibleEntries());
-  public recipeEntries = computed(() => getMuseumRecipeEntries());
-  public itemEntries = computed(() => getMuseumItemEntries());
-  public equipmentEntries = computed(() => getMuseumEquipmentEntries());
-
   public collectibleFilterFn = filterMuseumCollectibleEntries;
   public recipeFilterFn = filterMuseumRecipeEntries;
   public itemFilterFn = filterMuseumItemEntries;
   public equipmentFilterFn = filterMuseumEquipmentEntries;
+
+  public collectibleEntries = computed(() => getMuseumCollectibleEntries());
+  public recipeEntries = computed(() => getMuseumRecipeEntries());
+  public itemEntries = computed(() => getMuseumItemEntries());
+  public equipmentEntries = computed(() => getMuseumEquipmentEntries());
 
   public collectibleDiscoveredCount = computed(
     () => this.collectibleEntries().filter((entry) => entry.discovered).length,
