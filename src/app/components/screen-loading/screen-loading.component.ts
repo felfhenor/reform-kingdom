@@ -15,12 +15,14 @@ import { BarProgressComponent } from '@components/bar-progress/bar-progress.comp
 import { ScreenLoadingBackdropComponent } from '@components/screen-loading-backdrop/screen-loading-backdrop.component';
 import { getEntriesByType } from '@helpers/content/content';
 import { LOADING_HERO_CYCLE_MS } from '@helpers/config';
+import { languageChoice } from '@helpers/i18n/i18n-language';
 import { rngChoice, rngChoiceOther } from '@helpers/rng';
 import type { JobContent } from '@interfaces';
 import { isMotionReduced } from '@helpers/engine/motion';
 import { AnimationService } from '@services/animation.service';
 import { ContentService } from '@services/content.service';
 import { LoadingService } from '@services/loading.service';
+import { ModsService } from '@services/mods.service';
 
 @Component({
   selector: 'app-screen-loading',
@@ -36,10 +38,16 @@ export class ScreenLoadingComponent {
   protected anim = inject(AnimationService);
   protected loadingService = inject(LoadingService);
   private contentService = inject(ContentService);
+  private modsService = inject(ModsService);
 
   private heroEl = viewChild.required<ElementRef<HTMLElement>>('hero');
 
-  protected hasLoadedI18n = this.contentService.hasLoadedI18n;
+  // A mod language lands only after the mods load, so English would flash until then.
+  protected hasLoadedI18n = computed(
+    () =>
+      this.contentService.hasLoadedI18n() &&
+      (languageChoice().source !== 'mod' || this.modsService.hasLoaded()),
+  );
 
   // Waits for the decoded sheets so the first hero never pops in over a blank frame.
   private jobs = computed(() =>
