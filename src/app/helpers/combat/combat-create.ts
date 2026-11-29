@@ -38,6 +38,7 @@ import {
 import { equipmentSkillStatBonuses } from '@helpers/item/equipment-skill-bonus';
 import { rngUuid } from '@helpers/rng';
 import { globalEffectSumsState } from '@helpers/state-game';
+import { partition } from 'es-toolkit/compat';
 import type {
   Character,
   Combat,
@@ -56,10 +57,11 @@ import type {
 // Skills changed by skill tree oaths travel as full copies; content lookups by id would drop the changes.
 function heroCombatSkills(
   character: Character,
-): Pick<Combatant, 'skillIds' | 'skillRefs'> {
+): Pick<Combatant, 'skillIds' | 'skillRefs' | 'weaponBlockedSkills'> {
   const equippedWeaponTypes = equippedItemTypes(character.equipment);
-  const usable = characterCombatSkills(character).filter((skill) =>
-    skillIsUsableWithEquippedWeapons(skill, equippedWeaponTypes),
+  const [usable, blocked] = partition(
+    characterCombatSkills(character),
+    (skill) => skillIsUsableWithEquippedWeapons(skill, equippedWeaponTypes),
   );
 
   return {
@@ -67,6 +69,7 @@ function heroCombatSkills(
       .filter((skill) => !skill.modifiers)
       .map((skill) => skill.id),
     skillRefs: usable.filter((skill) => !!skill.modifiers),
+    weaponBlockedSkills: blocked,
   };
 }
 

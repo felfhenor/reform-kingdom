@@ -101,6 +101,10 @@ export class PanelHeroEquipmentSkillsComponent {
     equippedItemTypes(this.character().equipment),
   );
 
+  public weaponBlockedIds = computed(() =>
+    (this.heroCombatant().weaponBlockedSkills ?? []).map((skill) => skill.id),
+  );
+
   public openBurstPicker(): void {
     heroBurstSkillsModalOpen(this.character().id);
   }

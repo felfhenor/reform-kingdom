@@ -46,7 +46,10 @@
                 | t: { burst: (epCost(burst) | number) }
             }}
           </span>
-          @if (blockedFamilies().includes(burst.family)) {
+          @if (
+            blockedFamilies().includes(burst.family) ||
+            weaponBlockedIds().includes(burst.id)
+          ) {
             <ff-icon
               name="tablerExclamationCircle"
               size="badge"
@@ -114,7 +117,10 @@
                 | t: { skill: (epCost(skill) | number) }
             }}
           </span>
-          @if (blockedFamilies().includes(skill.family)) {
+          @if (
+            blockedFamilies().includes(skill.family) ||
+            weaponBlockedIds().includes(skill.id)
+          ) {
             <ff-icon
               name="tablerExclamationCircle"
               size="badge"

@@ -26,6 +26,7 @@ import {
 import { isCombatOrderTargetModeUsable } from '@helpers/combat/combat-order-target-mode';
 import { defaultEquipment } from '@helpers/defaults';
 import { characterCombatSkills, characterSkills } from '@helpers/hero/job';
+import { skillRequiredWeaponTypesLabel } from '@helpers/hero/skill-preview';
 import { equippedItemTypes } from '@helpers/item/equipment';
 import type {
   Character,
@@ -101,6 +102,14 @@ export class RowCombatOrderClauseComponent {
         equippedItemTypes(character.equipment),
       )
     );
+  });
+
+  // Undefined when the skill isn't in the combat list at all (an unchosen burst skill).
+  public missingWeaponsLabel = computed(() => {
+    const skill = characterCombatSkills(this.character()).find(
+      (entry) => entry.family === this.family(),
+    );
+    return skill ? skillRequiredWeaponTypesLabel(skill) : undefined;
   });
 
   public isFamilyEquipmentOnly = computed(() => {

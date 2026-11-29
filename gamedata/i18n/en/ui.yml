@@ -1573,7 +1573,8 @@ playKingdomWorkshop:
   reforge: Reforge
 rowCombatOrderClause:
   thisHeroNoLonger: This hero no longer knows this skill family.
-  notUsableWithThe: Not usable with the equipped weapon, or not the chosen burst skill.
+  notUsableWithThe: Not the chosen burst skill.
+  needsWeapon: Needs {{ weapons }} equipped to use this skill.
   dependsOnEquippedGear: Depends on equipped gear.
   thisSkillCanNever: This skill can never hit a valid target with this targeting.
   toggle: Toggle
@@ -1830,6 +1831,7 @@ combatManual:
   coolingDown: Cooling Down
   unavailable: Unavailable
   noValidTargets: No Valid Targets
+  needsWeapon: Needs {{ weapons }}
   theirSkill: their skill
   self: Self
   pickedWhenItFires: Picked when it fires

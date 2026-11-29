@@ -130,6 +130,8 @@ export type Combatant = HasAnimation & {
 
   skillIds: EquipmentSkillId[];
   skillRefs: EquipmentSkill[];
+  // Known but unusable with the equipped weapon; shown disabled in manual combat.
+  weaponBlockedSkills?: EquipmentSkill[];
   skillWeights: Record<EquipmentSkillId, number>;
 
   skillUses: Record<EquipmentSkillId, number>;

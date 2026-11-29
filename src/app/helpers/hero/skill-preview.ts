@@ -1,4 +1,4 @@
-import { t, tPlural } from '@helpers/i18n/i18n';
+import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
 import {
   contentDescription,
   contentNameById,
@@ -202,4 +202,12 @@ export function skillDescriptionWithPreview(
   return combatFormatMessage(description, {
     value: skillDescriptionValue(combatant, skill).toLocaleString(),
   });
+}
+
+export function skillRequiredWeaponTypesLabel(
+  skill: EquipmentSkillContent,
+): string {
+  return skill.requiredWeaponTypes
+    .map((type) => enumLabel('equipmentType', type))
+    .join(', ');
 }

@@ -32,6 +32,7 @@ import {
 import { getEntry } from '@helpers/content/content';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { skillTechniqueNumTargets } from '@helpers/hero/skill';
+import { skillRequiredWeaponTypesLabel } from '@helpers/hero/skill-preview';
 import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 import { isMonsterAnalyzed } from '@helpers/kingdom/bestiary';
 import { regionForMap } from '@helpers/lore/region-intro';
@@ -268,6 +269,16 @@ export function combatManualSkillOptions(
   combat: Combat,
   hero: Combatant,
 ): CombatManualSkillOption[] {
+  return [
+    ...combatManualUsableOptions(combat, hero),
+    ...combatManualWeaponBlockedOptions(hero),
+  ];
+}
+
+function combatManualUsableOptions(
+  combat: Combat,
+  hero: Combatant,
+): CombatManualSkillOption[] {
   return combatantSkills(hero).map((skill) => {
     const tech = skillOwnTechniques(skill)[0];
     return {
@@ -282,6 +293,20 @@ export function combatManualSkillOptions(
       disabledReason: combatManualDisabledReason(combat, hero, skill),
     };
   });
+}
+
+function combatManualWeaponBlockedOptions(
+  hero: Combatant,
+): CombatManualSkillOption[] {
+  return (hero.weaponBlockedSkills ?? []).map((skill) => ({
+    skill,
+    targets: [],
+    autoTargetLabel: '',
+    epCost: combatCombatantSkillEpCost(hero, skill),
+    disabledReason: t('combatManual.needsWeapon', {
+      weapons: skillRequiredWeaponTypesLabel(skill),
+    }),
+  }));
 }
 
 // Whose turn it is; input planned on an earlier turn is dropped.

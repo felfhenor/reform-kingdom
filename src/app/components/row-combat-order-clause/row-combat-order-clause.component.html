@@ -36,7 +36,12 @@
     name="tablerExclamationCircle"
     size="row"
     class="text-warning shrink-0"
-    [tp]="'rowCombatOrderClause.notUsableWithThe' | t"
+    [tp]="
+      missingWeaponsLabel()
+        ? ('rowCombatOrderClause.needsWeapon'
+          | t: { weapons: missingWeaponsLabel() })
+        : ('rowCombatOrderClause.notUsableWithThe' | t)
+    "
     [tpPlacement]="'top'"
   />
 } @else if (isFamilyEquipmentOnly()) {

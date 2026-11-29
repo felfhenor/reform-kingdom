@@ -123,6 +123,19 @@ describe('combatantFromCharacter', () => {
     ]);
   });
 
+  it('keeps weapon-gated skills it cannot use as blocked', () => {
+    expect(
+      combatantFromCharacter(ranger()).weaponBlockedSkills?.map(
+        (skill) => skill.id,
+      ),
+    ).toEqual([snipeId]);
+    expect(
+      combatantFromCharacter(ranger(withBow())).weaponBlockedSkills?.map(
+        (skill) => skill.id,
+      ),
+    ).toEqual([]);
+  });
+
   it("carries equipped gear's combat stats and skill stat bonuses", () => {
     seedRanger({
       combatStats: { ...defaultCombatStats(), damageReflectPercent: 10 },

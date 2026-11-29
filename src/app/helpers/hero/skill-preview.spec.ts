@@ -3,6 +3,7 @@ import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import { defaultAffinities, defaultStats } from '@helpers/defaults';
 import {
   skillDescriptionWithPreview,
+  skillRequiredWeaponTypesLabel,
   skillTechniqueKind,
   skillTechniquePreviews,
   skillTechniquePreviewValue,
@@ -388,5 +389,18 @@ describe('gear skill stat bonuses', () => {
       { stat: 'Intelligence', multiplier: 1 },
       { stat: 'Vitality', multiplier: 2 },
     ]);
+  });
+});
+
+describe('skillRequiredWeaponTypesLabel', () => {
+  it('lists every required weapon type', () => {
+    const skill = buildEquipmentSkill({
+      requiredWeaponTypes: ['Bow', 'Dagger'],
+    });
+    expect(skillRequiredWeaponTypesLabel(skill)).toBe('Bow, Dagger');
+  });
+
+  it('is empty for an ungated skill', () => {
+    expect(skillRequiredWeaponTypesLabel(buildEquipmentSkill())).toBe('');
   });
 });
