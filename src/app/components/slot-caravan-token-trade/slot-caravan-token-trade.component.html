@@ -7,10 +7,12 @@
 </app-tooltip-item-preview>
 
 <button
+  #tipHost
   ffListRow
-  class="py-0.5"
+  class="ff-disabled-tip py-0.5"
   [disabled]="!canAfford()"
   [tp]="item ? preview.template() : undefined"
+  [tpTriggerTarget]="[tipHost, tipTarget]"
   [tpPlacement]="'top'"
   (click)="activate.emit()"
   ffSfx="ui-click"
@@ -40,4 +42,5 @@
       class="ml-auto mr-2 shrink-0"
     />
   }
+  <span #tipTarget class="ff-disabled-tip-target"></span>
 </button>

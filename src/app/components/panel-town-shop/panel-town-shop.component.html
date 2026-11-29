@@ -37,9 +37,12 @@
           />
 
           <button
+            #tipHost
+            class="ff-disabled-tip"
             ffListRow
             [disabled]="row.price === undefined || !row.affordable"
             [tp]="item ? preview.template() : undefined"
+            [tpTriggerTarget]="[tipHost, tipTarget]"
             [tpPlacement]="'top'"
             (click)="$event.shiftKey || requestTrade(row)"
             (click.shift)="requestTrade(row, true)"
@@ -75,6 +78,7 @@
                 />
               }
             }
+            <span #tipTarget class="ff-disabled-tip-target"></span>
           </button>
         }
       </div>

@@ -3,16 +3,19 @@
 
 @if (compact()) {
   <button
+    #tipHost
     type="button"
-    class="btn btn-sm btn-neutral"
+    class="ff-disabled-tip btn btn-sm btn-neutral"
     ffButtonGlow
     [tp]="'buttonRunEnd.finishThisRun' | t"
+    [tpTriggerTarget]="[tipHost, tipTarget]"
     [disabled]="isBusy()"
     [swal]="endSwal"
     ffSfx="ui-success"
     [ffSfxTrigger]="['click', 'hover']"
   >
     <ff-icon name="gameTrophyCup" size="nav"></ff-icon>
+    <span #tipTarget class="ff-disabled-tip-target"></span>
   </button>
 } @else if (lost) {
   <!-- A lost run has nothing left to play, so there's nothing to confirm. -->

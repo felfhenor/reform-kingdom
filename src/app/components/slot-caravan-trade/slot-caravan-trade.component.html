@@ -12,10 +12,12 @@
 </app-tooltip-item-preview>
 
 <button
+  #tipHost
   ffListRow
-  class="py-0.5"
+  class="ff-disabled-tip py-0.5"
   [disabled]="entry.soldOut || entry.maxQuantity === 0 || hasEnoughGoldToBuy()"
   [tp]="item ? preview.template() : undefined"
+  [tpTriggerTarget]="[tipHost, tipTarget]"
   [tpPlacement]="'top'"
   (click)="$event.shiftKey || activate.emit(false)"
   (click.shift)="activate.emit(true)"
@@ -86,4 +88,5 @@
       }
     </div>
   }
+  <span #tipTarget class="ff-disabled-tip-target"></span>
 </button>
