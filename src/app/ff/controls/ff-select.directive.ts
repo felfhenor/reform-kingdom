@@ -1,11 +1,13 @@
 import { FF_SELECT_SEARCH_TEXT, FF_TRANSLATE } from '@ff/input/ff-tokens';
 import { ffSelectSearchMatches } from '@ff/controls/ff-select-search';
 import {
+  afterRenderEffect,
   DestroyRef,
   Directive,
   ElementRef,
   inject,
   input,
+  untracked,
 } from '@angular/core';
 import { FFSelectPopupService } from '@ff/controls/ff-select-popup.service';
 import { ffNearestControlLabel } from '@ff/controls/ff-control-label';
@@ -43,6 +45,13 @@ export class FFSelectDirective {
         this.searchText(option, this.select.bindLabel()),
       ),
     );
+
+    // The combobox has no accessible name otherwise; an explicit [ariaLabel] wins.
+    afterRenderEffect(() => {
+      if (this.select._ariaLabel()) return;
+      const title = this.title();
+      if (title) untracked(() => this.select.ariaLabel.set(title));
+    });
 
     const element = this.element;
     ffGamepadOn('confirm', () => this.openPopup(), {
