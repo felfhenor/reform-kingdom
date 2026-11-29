@@ -66,12 +66,14 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
+import { FFDisallowFocusDirective } from '@ff/focus/ff-disallow-focus.directive';
 
 // The battle view of a manual fight: shows `liveCombat`, holds each resolved turn on screen, and emits the player's picks.
 @Component({
   selector: 'app-panel-combat-scene',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFDisallowFocusDirective,
     TPipe,
     ContentNamePipe,
     AdventureLogMessageComponent,

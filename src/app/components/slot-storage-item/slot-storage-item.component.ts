@@ -13,6 +13,7 @@ import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { StorageMaterialEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 
@@ -20,6 +21,7 @@ const MAX_DISPLAY_QUANTITY = 9999;
   selector: 'app-slot-storage-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     BadgeInfusableComponent,
     TooltipItemPreviewComponent,

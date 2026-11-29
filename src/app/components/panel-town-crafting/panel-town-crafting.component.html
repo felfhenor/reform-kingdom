@@ -7,16 +7,13 @@
     <div class="flex flex-wrap gap-2">
       @for (row of tradeskillLevelRows(); track row.tradeskillId) {
         <div
-          tabindex="0"
+          ffAllowFocus
           class="relative w-16 h-16 shrink-0"
           [tp]="tradeskillTooltip(row)"
           [tpPlacement]="'top'"
         >
           <ff-slot-icon-blank>
-            <ff-atlas-image
-              spritesheet="tradeskill"
-              [assetName]="row.sprite"
-            />
+            <ff-atlas-image spritesheet="tradeskill" [assetName]="row.sprite" />
           </ff-slot-icon-blank>
           @if (row.isSpecialty) {
             <span class="absolute top-1 right-1">
@@ -60,7 +57,7 @@
           />
 
           <div
-            tabindex="0"
+            ffAllowFocus
             class="relative w-16 h-16 shrink-0"
             [tp]="preview.template()"
             [tpPlacement]="'top'"

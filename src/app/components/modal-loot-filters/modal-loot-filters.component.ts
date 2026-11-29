@@ -47,6 +47,7 @@ import {
 import { TippyDirective } from '@ngneat/helipopper';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { AnimationService } from '@services/animation.service';
+import { FFDisallowFocusDirective } from '@ff/focus/ff-disallow-focus.directive';
 
 const RARITIES: DropRarity[] = [
   'Common',
@@ -60,6 +61,7 @@ const RARITIES: DropRarity[] = [
   selector: 'app-modal-loot-filters',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFDisallowFocusDirective,
     EnumLabelPipe,
     TPipe,
     ContentNamePipe,

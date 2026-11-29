@@ -15,7 +15,7 @@
     </div>
   </app-tooltip-item-preview>
 
-  <div tabindex="0" [tp]="preview.template()" [tpPlacement]="'top'">
+  <div ffAllowFocus [tp]="preview.template()" [tpPlacement]="'top'">
     <app-slot-rarity-outline
       [entry]="contentEntry"
       [spritesheet]="spritesheet()"
@@ -37,7 +37,7 @@
     </app-slot-rarity-outline>
   </div>
 } @else {
-  <div tabindex="0" [tp]="unknownTooltip()" [tpPlacement]="'top'">
+  <div ffAllowFocus [tp]="unknownTooltip()" [tpPlacement]="'top'">
     <app-icon-unknown />
   </div>
 }

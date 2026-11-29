@@ -47,6 +47,7 @@ import type {
 } from '@interfaces';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 type AstralProjectorRowViewModel = {
   content: AstralProjectorContent;
@@ -61,6 +62,7 @@ type AstralProjectorRowViewModel = {
   selector: 'app-play-kingdom-astralprojector',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     ContentNamePipe,
     FFButtonComponent,

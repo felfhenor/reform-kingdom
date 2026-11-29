@@ -6,7 +6,7 @@
   <app-tooltip-recipe-preview #recipePreview [recipe]="e.recipe" />
 
   <div
-    tabindex="0"
+    ffAllowFocus
     class="museum-recipe-slot"
     [tp]="result ? recipePreview.template() : undefined"
     [tpPlacement]="'top'"
@@ -32,7 +32,7 @@
     <app-icon-unknown />
   </button>
 } @else {
-  <div tabindex="0" [tp]="tooltip" [tpPlacement]="'top'" class="opacity-50">
+  <div ffAllowFocus [tp]="tooltip" [tpPlacement]="'top'" class="opacity-50">
     <app-icon-unknown />
   </div>
 }

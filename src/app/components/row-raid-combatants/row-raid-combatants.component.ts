@@ -11,11 +11,13 @@ import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-prev
 import { raidCombatantCount } from '@helpers/town/raid/town-raid-state.ui';
 import type { TownRaidCombatantRow } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-row-raid-combatants',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     DecimalPipe,
     FFSlotIconBlankComponent,
     FFAtlasAnimationComponent,

@@ -26,11 +26,13 @@ import type {
   TownTradeskillLevelRow,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-panel-town-crafting',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     ContentNamePipe,
     FFAtlasImageComponent,

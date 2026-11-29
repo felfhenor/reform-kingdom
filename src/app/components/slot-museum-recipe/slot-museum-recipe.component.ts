@@ -25,11 +25,13 @@ import type {
   MuseumRecipeEntry,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-slot-museum-recipe',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     CurrencyCostComponent,
     IconUnknownComponent,

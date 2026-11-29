@@ -23,7 +23,7 @@
     }
   </ng-template>
 
-  <div tabindex="0" [tp]="tooltip" [tpPlacement]="'top'">
+  <div ffAllowFocus [tp]="tooltip" [tpPlacement]="'top'">
     <app-slot-rarity-outline
       spritesheet="item"
       [entry]="material"
@@ -31,7 +31,7 @@
   </div>
 } @else {
   <div
-    tabindex="0"
+    ffAllowFocus
     [tp]="'slotGatherMaterial.aMaterialYetTo' | t"
     [tpPlacement]="'top'"
   >

@@ -20,11 +20,13 @@ import { worldNodeCompletionRewardProgress } from '@helpers/world-node/world-nod
 import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-panel-map-node-badges-explore',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     ContentNamePipe,
     DetailMonsterSummaryComponent,

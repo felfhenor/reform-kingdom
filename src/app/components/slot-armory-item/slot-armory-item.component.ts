@@ -23,11 +23,13 @@ import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { EquipmentContent, EquipmentItem } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-slot-armory-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     RowEquipmentSellValueComponent,
     RowInfusedMaterialsComponent,
     TooltipItemPreviewComponent,

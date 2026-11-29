@@ -12,11 +12,13 @@ import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { MuseumItemEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-slot-museum-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     DetailItemPreviewComponent,
     IconUnknownComponent,

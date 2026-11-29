@@ -32,6 +32,7 @@ import type {
   WorkerContent,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 type RewardContent = {
   name: string;
@@ -44,6 +45,7 @@ type RewardContent = {
   selector: 'app-slot-completion-reward',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     EnumLabelPipe,
     TPipe,
     IconUnknownComponent,

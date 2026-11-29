@@ -14,6 +14,7 @@ import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
 import { remembranceShowsCollectibleExcluded } from '@helpers/remembrance/remembrance.ui';
 import type { MuseumCollectibleEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 
@@ -21,6 +22,7 @@ const MAX_DISPLAY_QUANTITY = 9999;
   selector: 'app-slot-museum-collectible',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     DetailItemPreviewComponent,
     IconUnknownComponent,

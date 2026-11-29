@@ -28,7 +28,7 @@
               type="checkbox"
               [checked]="filters().sellFromSources[source]"
               class="checkbox checkbox-xs"
-              tabindex="-1"
+              ffDisallowFocus
             />
             {{ source | enumLabel: 'lootSource' }}
           </button>
@@ -54,7 +54,7 @@
               type="checkbox"
               [checked]="!filters().keepRarities[rarity]"
               class="checkbox checkbox-xs"
-              tabindex="-1"
+              ffDisallowFocus
             />
 
             {{ rarity | enumLabel: 'rarity' }}
@@ -95,7 +95,7 @@
               type="checkbox"
               [checked]="!filters().keepEquipmentTypes[type]"
               class="checkbox checkbox-xs"
-              tabindex="-1"
+              ffDisallowFocus
             />
             {{ type | enumLabel: 'equipmentType' }}
           </button>

@@ -11,7 +11,7 @@
         class="flex items-center gap-4 p-2 bg-base-200 min-h-24 shrink-0 lg:min-h-0"
       >
         <!-- Focusable so rows with nothing castable stay reachable by controller. -->
-        <div tabindex="0" class="w-16 h-16 relative flex-shrink-0">
+        <div ffAllowFocus class="w-16 h-16 relative flex-shrink-0">
           @if (row.effect) {
             <app-slot-rarity-outline
               [entry]="row.effect"

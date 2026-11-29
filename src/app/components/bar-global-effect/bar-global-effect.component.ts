@@ -15,11 +15,17 @@ import {
 import type { GlobalEffect } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-bar-global-effect',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FFAtlasImageComponent, TippyDirective, TooltipGlobalEffectComponent],
+  imports: [
+    FFAllowFocusDirective,
+    FFAtlasImageComponent,
+    TippyDirective,
+    TooltipGlobalEffectComponent,
+  ],
   host: {
     class: 'min-h-[80px]',
   },
@@ -34,7 +40,7 @@ import { AnimationService } from '@services/animation.service';
           />
 
           <li
-            tabindex="0"
+            ffAllowFocus
             class="global-effect-box text-sm tooltip tooltip-bottom"
             [tp]="effectTooltip.template()"
             [tpPlacement]="'bottom'"

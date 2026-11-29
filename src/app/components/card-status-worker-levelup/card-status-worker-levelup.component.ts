@@ -5,11 +5,13 @@ import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-
 import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import { workerPageOpen } from '@helpers/engine/ui';
 import type { WorkerLevelUpStatusEntry } from '@interfaces';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-card-status-worker-levelup',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     FFAtlasAnimationComponent,
     CardStatusBubbleComponent,

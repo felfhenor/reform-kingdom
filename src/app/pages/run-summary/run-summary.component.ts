@@ -54,6 +54,7 @@ import {
 import { isSetup } from '@helpers/setup';
 import type { GameId, JobContent } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   return used
@@ -69,6 +70,7 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   selector: 'app-run-summary',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     ContentNamePipe,
     FFAtlasImageComponent,

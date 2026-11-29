@@ -6,7 +6,7 @@
 @if (sealRegionValue) {
   <div
     class="badge"
-    tabindex="0"
+    ffAllowFocus
     [class.badge-warning]="!isSealed()"
     [class.badge-success]="isSealed()"
     [tp]="sealTooltip"
@@ -49,7 +49,7 @@
 @if (monsterCountValue) {
   <div
     class="badge badge-data"
-    tabindex="0"
+    ffAllowFocus
     [tp]="monstersTooltip"
     [tpPlacement]="'top'"
   >
