@@ -1,17 +1,21 @@
 @use 'tailwindcss';
 
 @use './styles/global';
-@use './styles/font';
+@use './app/ff/styles/ff-fonts';
 @use './styles/helpers';
+@use './app/ff/styles/ff-theme';
+@use './app/ff/styles/ff-palette';
+@use './app/ff/styles/ff-base';
 @use './styles/tailwind';
-@use './styles/tabs';
-@use './styles/ng-select';
+@use './app/ff/styles/ff-tabs';
+@use './app/ff/styles/ff-ng-select';
 @use './styles/rarity';
 @use './styles/difficulty';
 @use './styles/element';
 @use './styles/colorblind';
 @use './app/ff/styles/ff-button-glow';
+@use './app/ff/styles/ff-reduce-motion';
 @use './styles/reduce-motion';
-@use './styles/toastr';
-@use './styles/sweetalert2';
+@use './app/ff/styles/ff-toastr';
+@use './app/ff/styles/ff-sweetalert2';
 @use './app/ff/styles/ff-input';

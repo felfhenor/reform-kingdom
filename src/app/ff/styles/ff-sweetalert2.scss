@@ -35,7 +35,7 @@
 
 .swal2-popup {
   background-color: var(--color-base-300);
-  background-image: url(/asset/texture-bg.png);
+  background-image: var(--ff-texture-bg);
   background-repeat: repeat;
   color: var(--color-base-content);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);

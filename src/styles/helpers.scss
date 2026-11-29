@@ -17,22 +17,6 @@
   height: calc(100vh - 64px);
 }
 
-.page-card {
-  @apply overflow-hidden;
-}
-
-// Zoom multiplies vh lengths too, so anything sized in vh inside divides by --ui-zoom.
-.ui-scaled {
-  --ui-zoom: var(--ui-scale, 1);
-  zoom: var(--ui-zoom);
-}
-
-// Modals declared inside a scaled panel stay 1x like every other modal, so their vh height caps still fit.
-.ui-scaled dialog.modal {
-  --ui-zoom: 1;
-  zoom: calc(1 / var(--ui-scale, 1));
-}
-
 .game-container {
   @media (max-width: 1399px) {
     .panel-layer {
@@ -67,22 +51,6 @@
   }
 }
 
-@media (max-width: 1365px) {
-  .card-page-container {
-    font-size: 0.95rem;
-  }
-}
-
-@media (max-width: 1199px) {
-  .card-page-container {
-    font-size: 0.9rem;
-  }
-}
-
-.search-bar {
-  min-width: 300px;
-}
-
 // Shared by skill tree nodes and edict tiles: dotted = not yet earned, cleared = earned before, excluded = can't be chosen now.
 .node-outline {
   outline: 3px dotted
@@ -97,4 +65,20 @@
 .node-excluded {
   filter: grayscale(1);
   opacity: 0.2;
+}
+
+// Game-only card page heights, registered in interfaces/ff-registry.ts.
+.card-page-container.size-heroes {
+  min-height: 650px;
+  max-height: 650px;
+}
+
+.card-page-container.size-heroes-sub {
+  max-height: calc(100vh - 650px);
+
+  @media (max-height: 1000px) {
+    max-height: 35vh;
+    position: absolute;
+    bottom: 4px;
+  }
 }

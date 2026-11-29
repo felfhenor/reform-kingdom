@@ -1,28 +1,3 @@
-@plugin "daisyui" {
-  themes: dark --default;
-}
-
-// daisyUI's dark theme with our palette on top; unlayered, so it beats the plugin's theme variables.
-// Plum stays clear of every rarity, difficulty, element and resource color; see the palette style guide.
-:root {
-  --color-primary: oklch(48% 0.17 340);
-  --color-primary-content: oklch(97% 0.02 340);
-  --color-neutral: oklch(32% 0.02 340);
-  --color-neutral-content: oklch(95% 0.01 340);
-
-  --color-info: oklch(60% 0.14561 233.348);
-  --color-info-content: oklch(96% 0.066 243.157);
-
-  --color-success: oklch(60% 0.177 163.223);
-  --color-success-content: oklch(96% 0.077 168.94);
-
-  --color-warning: oklch(60% 0.189 84.429);
-  --color-warning-content: oklch(96% 0.112 45.904);
-
-  --color-error: oklch(60% 0.194 13.428);
-  --color-error-content: oklch(96% 0.105 12.094);
-}
-
 // Resource colors shared by the status bars and their floating numbers, so a number always matches its bar.
 // `static` keeps the variables in the output even when only component styles reference them.
 @theme static {
@@ -36,7 +11,6 @@
 
 @theme static {
   --color-debug: oklch(80% 0.13 200);
-  --color-attention: oklch(83% 0.16 84);
   --color-oath: oklch(72% 0.12 190);
   --color-section-reserves: oklch(25% 0.035 70);
   --color-section-collections: oklch(25% 0.035 195);
@@ -44,159 +18,15 @@
   --color-section-crafting: oklch(25% 0.035 235);
 }
 
-body {
-  --swal2-border-radius: 0;
-  --swal2-input-border-radius: 0;
-  --radius-field: 0;
-  --radius-box: 0;
-  --radius-selector: 0;
-}
-
 .navbar {
   padding: 0;
   min-height: 2rem;
-}
-
-// daisyUI badges are fixed-height, so a wrapped warning sentence would spill out of its fill.
-.badge {
-  height: auto;
-  min-height: var(--size);
-}
-
-.tippy-variation-contextMenu .tippy-box {
-  background-color: unset;
-  color: unset;
-}
-
-.tippy-box {
-  max-width: 400px !important;
-  border-radius: 0;
-}
-
-.tippy-content {
-  font-variant-numeric: tabular-nums;
 }
 
 // Wide enough for the equip-picker's two-column comparison tooltip.
 .tippy-variation-itemComparison .tippy-box {
   max-width: 700px !important;
   min-width: 700px !important;
-}
-
-.text-shadow-black {
-  text-shadow:
-    -1px -1px 0 #000,
-    1px -1px 0 #000,
-    -1px 1px 0 #000,
-    1px 1px 0 #000;
-}
-
-.text-shadow-white {
-  text-shadow:
-    -1px -1px 0 #fff,
-    1px -1px 0 #fff,
-    -1px 1px 0 #fff,
-    1px 1px 0 #fff;
-}
-
-.tabular-nums {
-  font-feature-settings: 'tnum' 1;
-  font-family: var(--font-numeric);
-}
-
-@utility text-lighter {
-  opacity: 0.9;
-}
-
-// Typography roles; use these over raw size/weight combos so the design language stays consistent.
-@utility type-page-title {
-  @apply card-title;
-}
-
-// At least a small button tall, so a column headed by a title lines up with one headed by a tab bar or button.
-@utility type-section-title {
-  @apply card-title text-base min-h-8;
-}
-
-@utility type-label {
-  @apply text-sm font-semibold;
-}
-
-@utility type-entity-heading {
-  @apply text-lg font-semibold;
-}
-
-@utility type-entity-name {
-  @apply font-semibold;
-}
-
-// Size is left to the slot it fills (row name, detail heading, etc).
-@utility type-unknown {
-  @apply font-semibold text-lighter;
-}
-
-@utility type-muted {
-  @apply text-sm text-lighter;
-}
-
-@utility type-meta {
-  @apply text-xs text-lighter;
-}
-
-@utility type-hint {
-  @apply text-xs text-lighter;
-
-  &::before {
-    content: '[';
-  }
-
-  &::after {
-    content: ']';
-  }
-}
-
-@utility type-flavor {
-  @apply text-sm italic text-lighter;
-}
-
-// Why something can't be done right now.
-@utility type-blocker {
-  @apply text-xs text-error;
-}
-
-// Neutral is darker than the dark bases, so an outlined neutral button rests in base-content instead.
-.btn-neutral.btn-outline:not([ffListRow]) {
-  --btn-rest-fg: var(--color-base-content);
-  --btn-border: color-mix(in oklab, var(--color-base-content) 35%, transparent);
-}
-
-// "You are here": active tab, navbar view, side-rail item.
-@utility here {
-  --here-bg: color-mix(
-    in oklab,
-    var(--color-primary) 30%,
-    var(--color-base-200)
-  );
-  border-color: var(--color-primary) !important;
-  background:
-    url(/asset/texture-button.png),
-    linear-gradient(to bottom, var(--here-bg), var(--here-bg)) !important;
-  color: var(--color-base-content) !important;
-
-  &.here-animate {
-    animation: here-glow 1.5s ease-in-out infinite;
-  }
-}
-
-@keyframes here-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 2px 0 var(--color-primary);
-  }
-
-  50% {
-    box-shadow: 0 0 6px 4px var(--color-primary);
-  }
 }
 
 @utility btn-debug {
@@ -219,36 +49,10 @@ body {
   color: var(--color-debug) !important;
 }
 
-@utility badge-data {
-  --badge-color: color-mix(
-    in oklab,
-    var(--color-base-content) 14%,
-    transparent
-  );
-  --badge-fg: var(--color-base-content);
-}
-
 // Darker than --color-oath so white text clears 4.5:1.
 @utility badge-oath {
   --badge-color: oklch(50% 0.1 190);
   --badge-fg: #fff;
-}
-
-// Darker than --color-attention so white text clears 4.5:1.
-@utility badge-attention {
-  --badge-color: oklch(55% 0.13 75);
-  --badge-fg: #fff;
-}
-
-// Corner dot tinted by a text-* class (text-attention for "needs you"); the parent must be position: relative.
-@utility status-dot {
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 8px;
-  height: 8px;
-  background: currentColor;
-  box-shadow: 0 0 6px 1px color-mix(in oklab, currentColor 80%, transparent);
 }
 
 // Rail dividers repeat the kingdom page's section tints, brightened so a thin rule still reads.
@@ -295,30 +99,4 @@ body {
 
 @utility bg-section-crafting {
   --bg-color: var(--color-section-crafting) !important;
-}
-
-// Icon zoom sizes, named for where they're applied rather than their raw
-// percentage, so usage sites read as intent instead of a magic number.
-@utility zoom-inline {
-  zoom: 25%;
-}
-
-@utility zoom-row {
-  zoom: 50%;
-}
-
-@utility zoom-tooltip {
-  zoom: 75%;
-}
-
-@utility zoom-tile {
-  zoom: 75%;
-}
-
-@utility zoom-header {
-  zoom: 150%;
-}
-
-.checkbox:checked {
-  --input-color: var(--color-primary);
 }

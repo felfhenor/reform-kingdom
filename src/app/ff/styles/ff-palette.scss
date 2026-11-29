@@ -1,0 +1,20 @@
+// daisyUI's dark theme with our palette on top; unlayered, so it beats the plugin's theme variables.
+// Plum stays clear of every rarity, difficulty, element and resource color; see the palette style guide.
+:root {
+  --color-primary: oklch(48% 0.17 340);
+  --color-primary-content: oklch(97% 0.02 340);
+  --color-neutral: oklch(32% 0.02 340);
+  --color-neutral-content: oklch(95% 0.01 340);
+
+  --color-info: oklch(60% 0.14561 233.348);
+  --color-info-content: oklch(96% 0.066 243.157);
+
+  --color-success: oklch(60% 0.177 163.223);
+  --color-success-content: oklch(96% 0.077 168.94);
+
+  --color-warning: oklch(60% 0.189 84.429);
+  --color-warning-content: oklch(96% 0.112 45.904);
+
+  --color-error: oklch(60% 0.194 13.428);
+  --color-error-content: oklch(96% 0.105 12.094);
+}

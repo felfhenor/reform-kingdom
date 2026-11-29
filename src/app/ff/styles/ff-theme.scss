@@ -1,0 +1,56 @@
+// Required base: daisyUI, library tokens and the textured card/button look. Colors come from ff-palette or any daisyUI theme.
+
+@plugin "daisyui" {
+  themes: dark --default;
+}
+
+@theme static {
+  --color-attention: oklch(83% 0.16 84);
+}
+
+body {
+  --swal2-border-radius: 0;
+  --swal2-input-border-radius: 0;
+  --radius-field: 0;
+  --radius-box: 0;
+  --radius-selector: 0;
+}
+
+:root {
+  --ff-texture-bg: url(/ff/textures/texture-bg.png);
+  --ff-texture-button: url(/ff/textures/texture-button.png);
+  --ff-glow-color: rgb(251 191 36);
+}
+
+.card:not(.card-untextured) {
+  --bg-color: var(--color-base-300);
+
+  background:
+    var(--ff-texture-bg),
+    linear-gradient(to bottom, var(--bg-color), var(--bg-color));
+}
+
+// The texture ignores bg-* classes; a card nested in a page card is a section, one surface step lighter.
+.card .card:not(.card-untextured) {
+  --bg-color: var(--color-base-100);
+}
+
+.btn:not(.btn-untextured):not(.btn-outline):not(.btn-debug):not(.here):not(
+    :disabled,
+    [disabled],
+    .btn-disabled
+  ) {
+  background:
+    var(--ff-texture-button),
+    linear-gradient(to bottom, var(--btn-color), var(--btn-color)) !important;
+
+  &:hover {
+    background:
+      var(--ff-texture-button),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--btn-color) 90%, black),
+        color-mix(in oklab, var(--btn-color) 90%, black)
+      ) !important;
+  }
+}

@@ -4,7 +4,7 @@ $ff-glyph-families:
 @each $family in $ff-glyph-families {
   @font-face {
     font-family: 'ff-glyph-#{$family}';
-    src: url('../../../../public/font/input/#{$family}.woff2') format('woff2');
+    src: url('../assets/fonts/input/#{$family}.woff2') format('woff2');
     font-display: block;
   }
 

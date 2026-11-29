@@ -5,9 +5,11 @@
 @keyframes ff-button-glow-pulse {
   0%,
   100% {
-    box-shadow: 0 0 2px 0 rgb(251 191 36 / 70%);
+    box-shadow: 0 0 2px 0
+      color-mix(in oklab, var(--ff-glow-color) 70%, transparent);
   }
   50% {
-    box-shadow: 0 0 10px 4px rgb(251 191 36 / 90%);
+    box-shadow: 0 0 10px 4px
+      color-mix(in oklab, var(--ff-glow-color) 90%, transparent);
   }
 }

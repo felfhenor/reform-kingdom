@@ -38,25 +38,14 @@
     }
   }
 
-  &.size-heroes {
-    min-height: 650px;
-    max-height: 650px;
-  }
-
-  &.size-heroes-sub {
-    max-height: calc(100vh - 650px);
-
-    @media (max-height: 1000px) {
-      max-height: 35vh;
-      position: absolute;
-      bottom: 4px;
-    }
-  }
-
   &.size-full {
     transform: none;
-    min-height: calc((100vh - var(--navbar-height)) / var(--ui-zoom, 1));
-    max-height: calc((100vh - var(--navbar-height)) / var(--ui-zoom, 1));
+    min-height: calc(
+      (100vh - var(--ff-page-top-offset, 0px)) / var(--ui-zoom, 1)
+    );
+    max-height: calc(
+      (100vh - var(--ff-page-top-offset, 0px)) / var(--ui-zoom, 1)
+    );
     box-sizing: border-box;
     padding: 1rem;
 

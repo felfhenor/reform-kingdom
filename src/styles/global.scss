@@ -6,16 +6,11 @@ html {
 :root {
   --titlebar-height: env(titlebar-area-height, 0px);
   --navbar-height: calc(40px + var(--titlebar-height));
+  // Lets the library's full-height pages clear the navbar.
+  --ff-page-top-offset: var(--navbar-height);
 }
 
 body {
-  --font-text: 'OtherText', serif;
-  --font-fancy: 'FancyText', sans-serif;
-  --font-numeric: 'NumericText';
-  --font-letter-spacing: 1px;
-
-  font-family: var(--font-text);
-  letter-spacing: var(--font-letter-spacing);
   overflow: hidden;
   height: 100vh;
   background: url(/asset/splash-dark.png) no-repeat center center/cover;
@@ -23,91 +18,9 @@ body {
   &.swal2-height-auto {
     height: 100vh !important;
   }
-
-  &.clean-font {
-    --font-text: 'CleanText', sans-serif;
-    --font-fancy: 'CleanText', sans-serif;
-    --font-numeric: 'CleanText', sans-serif;
-    --font-letter-spacing: normal;
-  }
-}
-
-.title {
-  font-family: var(--font-fancy);
-  letter-spacing: var(--font-letter-spacing);
-}
-
-.card:not(.card-untextured) {
-  --bg-color: var(--color-base-300);
-
-  background:
-    url(/asset/texture-bg.png),
-    linear-gradient(to bottom, var(--bg-color), var(--bg-color));
-}
-
-// The texture ignores bg-* classes; a card nested in a page card is a section, one surface step lighter.
-.card .card:not(.card-untextured) {
-  --bg-color: var(--color-base-100);
-}
-
-.btn:not(.btn-untextured):not(.btn-outline):not(.btn-debug):not(.here):not(
-    :disabled,
-    [disabled],
-    .btn-disabled
-  ) {
-  background:
-    url(/asset/texture-button.png),
-    linear-gradient(to bottom, var(--btn-color), var(--btn-color)) !important;
-
-  &:hover {
-    background:
-      url(/asset/texture-button.png),
-      linear-gradient(
-        to bottom,
-        color-mix(in oklab, var(--btn-color) 90%, black),
-        color-mix(in oklab, var(--btn-color) 90%, black)
-      ) !important;
-  }
-}
-
-.label-checkbox {
-  justify-content: left;
-
-  .label-text {
-    @apply ml-3;
-  }
-}
-
-// Fixed label/control columns so every labeled dropdown and slider in Options lines up.
-.label-option {
-  justify-content: left;
-  @apply gap-2 min-h-[36px] leading-none;
-
-  > .label-text {
-    @apply w-64 shrink-0 m-0 flex items-center gap-2;
-  }
-
-  > .ng-select,
-  > .range {
-    @apply w-56 shrink-0;
-  }
 }
 
 app-game {
   display: block;
   height: 100vh;
-}
-
-.list-row::after {
-  --border: 0;
-}
-
-.btn,
-.badge,
-.tab {
-  @apply select-none;
-}
-
-.btn:active:not(:disabled, [disabled], .btn-disabled) {
-  translate: 0 2px;
 }

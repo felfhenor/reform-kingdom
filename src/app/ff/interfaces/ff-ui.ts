@@ -12,4 +12,11 @@ export type FFSplitButtonOption<T> = {
   label: string;
 };
 
-export type FFCardPageSize = 'main' | 'sub' | 'heroes' | 'heroes-sub' | 'full';
+// Hosts augment this with their own height profiles (styled by their own .size-<name> rules).
+export interface FFCardPageSizeRegistry {
+  main: true;
+  sub: true;
+  full: true;
+}
+
+export type FFCardPageSize = keyof FFCardPageSizeRegistry & string;
