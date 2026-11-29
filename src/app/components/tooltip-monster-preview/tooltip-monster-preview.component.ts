@@ -1,3 +1,4 @@
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import type { TemplateRef } from '@angular/core';
 import {
@@ -22,6 +23,7 @@ import type { Combatant, MonsterContent } from '@interfaces';
   selector: 'app-tooltip-monster-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ContentNamePipe,
     TPipe,
     FFAtlasImageComponent,
     DetailMonsterSummaryComponent,
@@ -59,7 +61,7 @@ import type { Combatant, MonsterContent } from '@interfaces';
                   [assetName]="skill.sprite"
                 />
                 <span class="text-xs truncate text-{{ skill.rarity }}">
-                  {{ skill.name }}
+                  {{ skill | contentName }}
                 </span>
               </span>
             } @empty {

@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
 import { canPartyTravel, travelEtaSecondsTo } from '@helpers/hero/travel';
@@ -28,7 +29,7 @@ export function raidDefenseRowViewModels(): RaidDefenseRowViewModel[] {
 
       const row: RaidDefenseRowViewModel = {
         townId: town.id,
-        townName: town.name,
+        townName: contentName(town),
         nodeName: town.name,
         ticksUntilResolve,
         remainingLabel: formatDuration(ticksUntilResolve),

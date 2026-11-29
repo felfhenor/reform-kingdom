@@ -133,11 +133,7 @@
                   [reserveElementTag]="true"
                   [elementTag]="enemyElementTags().get(enemy.id)"
                 />
-                <ff-icon
-                  class="scene-skull"
-                  name="gameDeathSkull"
-                  size="nav"
-                />
+                <ff-icon class="scene-skull" name="gameDeathSkull" size="nav" />
               </button>
             }
           }
@@ -284,7 +280,7 @@
                               (animate.enter)="onTagEnter($event)"
                               (animate.leave)="onSlotLeave($event)"
                             >
-                              WEAK
+                              {{ 'panelCombatScene.weak' | t }}
                             </span>
                           }
                           @case ('Resist') {
@@ -293,7 +289,7 @@
                               (animate.enter)="onTagEnter($event)"
                               (animate.leave)="onSlotLeave($event)"
                             >
-                              RESIST
+                              {{ 'panelCombatScene.resist' | t }}
                             </span>
                           }
                         }

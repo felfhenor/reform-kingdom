@@ -30,7 +30,7 @@
               class="checkbox checkbox-xs"
               tabindex="-1"
             />
-            {{ source }}
+            {{ source | enumLabel: 'lootSource' }}
           </button>
         }
       </div>
@@ -57,7 +57,7 @@
               tabindex="-1"
             />
 
-            {{ rarity }}
+            {{ rarity | enumLabel: 'rarity' }}
           </button>
         }
       </div>
@@ -97,7 +97,7 @@
               class="checkbox checkbox-xs"
               tabindex="-1"
             />
-            {{ type }}
+            {{ type | enumLabel: 'equipmentType' }}
           </button>
         }
       </div>

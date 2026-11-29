@@ -124,6 +124,9 @@ export class PanelPlayKingdomTradeskillComponent {
   );
   private quantities = signal<Record<RecipeId, number>>({});
 
+  public tradeskillName = computed(
+    () => contentNameById(this.tradeskill()) ?? this.tradeskill(),
+  );
   public building = computed(() => tradeskillBuilding(this.tradeskill()));
 
   // Four half-size worker squares share one full-size queue cell.
@@ -262,7 +265,7 @@ export class PanelPlayKingdomTradeskillComponent {
 
   public levelLockedTooltip(entry: CraftRecipeEntry): string {
     return t('panelPlayKingdomTradeskill.youCanTCraft', {
-      tradeskill: contentNameById(this.tradeskill()) ?? this.tradeskill(),
+      tradeskill: this.tradeskillName(),
       minTradeskillLevel: entry.recipe.minTradeskillLevel,
     });
   }

@@ -1,4 +1,4 @@
-import { contentNameById } from '@helpers/i18n/i18n-content';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
@@ -117,7 +117,9 @@ export class SlotCompletionRewardComponent {
         // The recipe's own name (not its crafted result's) - a recipe reward
         // grants the blueprint, not the item, and recipe names already carry
         // a "Category: Item" naming convention that calls this out.
-        return recipe && result ? { ...result, name: recipe.name } : undefined;
+        return recipe && result
+          ? { ...result, name: contentName(recipe) }
+          : undefined;
       }
       case 'Collectible':
         return getEntry<CollectibleContent>(reward.collectibleId);

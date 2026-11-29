@@ -3,7 +3,7 @@
 <app-card-status-bubble
   [expanded]="expanded()"
   [name]="data.name"
-  badge="Idle"
+  [badge]="'cardStatusWorkerIdle.idle' | t"
   (click)="goToWorker()"
   tabindex="0"
 >

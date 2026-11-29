@@ -1,3 +1,4 @@
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RowGatherYieldBonusesComponent } from '@components/row-gather-yield-bonuses/row-gather-yield-bonuses.component';
 import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses/row-skill-stat-bonuses.component';
@@ -8,6 +9,7 @@ import type { AffixDisplay } from '@interfaces';
   selector: 'app-row-affix-effects',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    EnumLabelPipe,
     RowStatSummaryComponent,
     RowGatherYieldBonusesComponent,
     RowSkillStatBonusesComponent,
@@ -20,7 +22,9 @@ import type { AffixDisplay } from '@interfaces';
         <span class="type-entity-name text-{{ entry.rarity }}">
           {{ entry.name }}
         </span>
-        <span class="type-meta">{{ entry.position }}</span>
+        <span class="type-meta">
+          {{ entry.position | enumLabel: 'affixPosition' }}
+        </span>
       </div>
 
       @if (entry.hasStatRow) {

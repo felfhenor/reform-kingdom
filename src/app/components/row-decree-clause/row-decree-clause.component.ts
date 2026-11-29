@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
@@ -104,7 +105,7 @@ export class RowDecreeClauseComponent {
     if (clause.type === 'GatherMaterial') {
       const item = getEntry<ItemContent>(clause.materialId);
       return item
-        ? { name: item.name, sprite: item.sprite, spritesheet: 'item' }
+        ? { name: contentName(item), sprite: item.sprite, spritesheet: 'item' }
         : undefined;
     }
 

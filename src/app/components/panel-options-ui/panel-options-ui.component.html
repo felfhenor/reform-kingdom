@@ -193,7 +193,10 @@
               <div class="form-control">
                 <label class="label cursor-pointer label-option">
                   <span class="label-text pl-6">
-                    {{ 'panelOptionsUi.messages' | t: { kind: kind } }}
+                    {{
+                      'panelOptionsUi.messages'
+                        | t: { kind: kind | enumLabel: 'adventureLogKind' }
+                    }}
                   </span>
                   <input
                     type="checkbox"
@@ -325,7 +328,9 @@
               @for (kind of desktopNotificationKinds; track kind) {
                 <div class="form-control">
                   <label class="label cursor-pointer label-option">
-                    <span class="label-text pl-6">{{ kind }}</span>
+                    <span class="label-text pl-6">
+                      {{ kind | enumLabel: 'desktopNotificationKind' }}
+                    </span>
                     <input
                       type="checkbox"
                       [checked]="getOption('desktopNotificationKinds')[kind]"

@@ -1,4 +1,4 @@
-import { nodeNameText } from '@helpers/i18n/i18n-content';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration } from '@helpers/engine/timer';
@@ -30,7 +30,7 @@ export function townWorkerRosterEntries(
       const state = workers[workerId];
       return {
         workerId,
-        name: content.name,
+        name: contentName(content),
         sprite: content.sprite,
         frames: content.frames,
         level: state.level,

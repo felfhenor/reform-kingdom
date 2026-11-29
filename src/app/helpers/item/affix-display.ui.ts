@@ -1,3 +1,4 @@
+import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { affixEffectsOfKind, equipmentItemAffixes } from '@helpers/item/affix';
 import {
   affixEffectsHaveStatSummary,
@@ -29,7 +30,7 @@ export function affixDisplay(affix: AffixContent): AffixDisplay {
 
   return {
     id: affix.id,
-    name: affix.name,
+    name: contentName(affix),
     rarity: affix.rarity,
     position: affix.position,
     ...affixEffectsStatSummary(effects),
@@ -40,7 +41,7 @@ export function affixDisplay(affix: AffixContent): AffixDisplay {
     skillStatBonuses: resolveSkillStatBonusDisplay(
       affixEffectsOfKind(effects, 'SkillStatBonus'),
     ),
-    description: needsDescription ? affix.description : undefined,
+    description: needsDescription ? contentDescription(affix) : undefined,
   };
 }
 

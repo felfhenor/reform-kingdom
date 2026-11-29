@@ -92,7 +92,7 @@
         <ff-button-split
           [label]="simulateLabel"
           [options]="simulateOptions"
-          menuAriaLabel="Choose how many fights to simulate"
+          [menuAriaLabel]="'playKingdomColosseum.chooseHowManyFights' | t"
           (main)="simulate(defaultSimulateCount)"
           (picked)="simulate($event)"
         />
@@ -101,15 +101,15 @@
       <ff-button-split
         [label]="simulateLabel"
         [options]="simulateOptions"
-        menuAriaLabel="Choose how many fights to simulate"
+        [menuAriaLabel]="'playKingdomColosseum.chooseHowManyFights' | t"
         (main)="simulate(defaultSimulateCount)"
         (picked)="simulate($event)"
       />
       <ff-button-split
-        label="Fight"
+        [label]="'playKingdomColosseum.fightButton' | t"
         color="primary"
         [options]="fightOptions"
-        menuAriaLabel="Choose how to fight"
+        [menuAriaLabel]="'playKingdomColosseum.chooseHowToFight' | t"
         (main)="watch('auto')"
         (picked)="watch($event)"
       />
@@ -615,12 +615,15 @@
                         {{ job | contentName }}
                       </span>
                       <span class="type-meta">
-                        Lv. {{ jobLevel(job.id) | number }}
+                        {{
+                          'playKingdomColosseum.jobLevel'
+                            | t: { level: (jobLevel(job.id) | number) }
+                        }}
                       </span>
                     </div>
                     @if (job.id === char.jobId) {
                       <span class="ml-auto mr-2 shrink-0 badge badge-success">
-                        Chosen
+                        {{ 'playKingdomColosseum.chosen' | t }}
                       </span>
                     }
                   </button>
@@ -658,19 +661,24 @@
                         <span
                           class="absolute top-1 right-1 badge badge-sm badge-success"
                         >
-                          Equipped
+                          {{ 'playKingdomColosseum.equipped' | t }}
                         </span>
                       } @else if (row.owner; as owner) {
                         <span
                           class="absolute top-1 right-1 badge badge-sm badge-data"
                         >
-                          On {{ owner.name }}
+                          {{
+                            'playKingdomColosseum.onOwner'
+                              | t: { owner: owner.name }
+                          }}
                         </span>
                       }
                     </div>
                   } @empty {
                     <ff-blank-slate>
-                      No equippable items available for this slot.
+                      {{
+                        'playKingdomColosseum.noEquippableItemsAvailable' | t
+                      }}
                     </ff-blank-slate>
                   }
                 </div>
@@ -694,7 +702,10 @@
                   />
                   <div class="flex flex-col gap-2">
                     <span class="badge badge-sm badge-data tabular-nums w-full">
-                      {{ treeSp() | number }} SP remaining
+                      {{
+                        'playKingdomColosseum.spRemaining'
+                          | t: { treeSp: (treeSp() | number) }
+                      }}
                     </span>
                     <app-panel-heroes-skill-tree-detail
                       [node]="selectedNode()"

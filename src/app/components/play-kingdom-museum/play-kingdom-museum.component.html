@@ -6,12 +6,12 @@
       #collectiblesGrid
       [entries]="collectibleEntries()"
       [filterFn]="collectibleFilterFn"
-      searchPlaceholder="Search by name, description, or location..."
-      emptyMessage="No collectibles found."
+      [searchPlaceholder]="'playKingdomMuseum.searchByNameDescription' | t"
+      [emptyMessage]="'playKingdomMuseum.noCollectiblesFound' | t"
       [reflow]="true"
     >
       <app-button-kingdom-back pageactions />
-      <span header>Museum</span>
+      <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
       <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>
@@ -31,12 +31,12 @@
       #recipesGrid
       [entries]="recipeEntries()"
       [filterFn]="recipeFilterFn"
-      searchPlaceholder="Search by name or location..."
-      emptyMessage="No recipes found."
+      [searchPlaceholder]="'playKingdomMuseum.searchByNameOr' | t"
+      [emptyMessage]="'playKingdomMuseum.noRecipesFound' | t"
       [reflow]="true"
     >
       <app-button-kingdom-back pageactions />
-      <span header>Museum</span>
+      <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
       <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>
@@ -56,12 +56,12 @@
       #itemsGrid
       [entries]="itemEntries()"
       [filterFn]="itemFilterFn"
-      searchPlaceholder="Search by name or location..."
-      emptyMessage="No materials found."
+      [searchPlaceholder]="'playKingdomMuseum.searchByNameOr' | t"
+      [emptyMessage]="'playKingdomMuseum.noMaterialsFound' | t"
       [reflow]="true"
     >
       <app-button-kingdom-back pageactions />
-      <span header>Museum</span>
+      <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
       <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>
@@ -78,12 +78,12 @@
       #equipmentGrid
       [entries]="equipmentEntries()"
       [filterFn]="equipmentFilterFn"
-      searchPlaceholder="Search by name or location..."
-      emptyMessage="No equipment found."
+      [searchPlaceholder]="'playKingdomMuseum.searchByNameOr' | t"
+      [emptyMessage]="'playKingdomMuseum.noEquipmentFound' | t"
       [reflow]="true"
     >
       <app-button-kingdom-back pageactions />
-      <span header>Museum</span>
+      <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
       <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>

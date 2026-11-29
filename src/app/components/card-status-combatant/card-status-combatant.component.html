@@ -61,18 +61,27 @@
         >
           @switch (num.event.variant) {
             @case ('miss') {
-              Miss
+              {{ 'cardStatusCombatant.miss' | t }}
             }
             @case ('block') {
-              Block
+              {{ 'cardStatusCombatant.block' | t }}
             }
             @case ('energy') {
-              {{ num.event.amount > 0 ? '+' : ''
-              }}{{ num.event.amount | number }}
-              EP
+              {{
+                'cardStatusCombatant.ep'
+                  | t
+                    : {
+                        amount:
+                          (num.event.amount > 0 ? '+' : '') +
+                          (num.event.amount | number),
+                      }
+              }}
             }
             @case ('xp') {
-              +{{ num.event.amount | number }} EXP
+              {{
+                'cardStatusCombatant.exp'
+                  | t: { amount: (num.event.amount | number) }
+              }}
             }
             @default {
               {{ num.event.amount > 0 ? '+' : '' }}{{ num.event.amount | number
@@ -177,7 +186,7 @@
             (animate.enter)="onStatusEffectEnter($event)"
             (animate.leave)="onStatusEffectLeave($event)"
           >
-            WEAK
+            {{ 'cardStatusCombatant.weak' | t }}
           </span>
         }
         @case ('Resist') {
@@ -186,7 +195,7 @@
             (animate.enter)="onStatusEffectEnter($event)"
             (animate.leave)="onStatusEffectLeave($event)"
           >
-            RESIST
+            {{ 'cardStatusCombatant.resist' | t }}
           </span>
         }
       }

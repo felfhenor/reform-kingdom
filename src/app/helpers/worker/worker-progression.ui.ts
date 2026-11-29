@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { resolvedDropLogPart } from '@helpers/combat/combat-rewards';
 import { getEntry } from '@helpers/content/content';
@@ -47,7 +48,7 @@ export function workersLevelUpStatusEntries(): WorkerLevelUpStatusEntry[] {
     workerXpIsFull(worker)
       ? {
           workerId,
-          name: content.name,
+          name: contentName(content),
           sprite: content.sprite,
           frames: content.frames,
           level: worker.level,
@@ -64,7 +65,7 @@ export function workersIdleStatusEntries(): WorkerIdleStatusEntry[] {
     return reason
       ? {
           workerId,
-          name: content.name,
+          name: contentName(content),
           sprite: content.sprite,
           frames: content.frames,
           reason,

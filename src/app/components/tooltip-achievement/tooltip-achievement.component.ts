@@ -1,3 +1,5 @@
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 import type { TemplateRef } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -11,7 +13,7 @@ import type { AchievementContent } from '@interfaces';
 @Component({
   selector: 'app-tooltip-achievement',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FFAtlasImageComponent],
+  imports: [ContentDescriptionPipe, ContentNamePipe, FFAtlasImageComponent],
   host: { class: 'hidden' },
   template: `
     <ng-template #tooltipContent>
@@ -22,8 +24,8 @@ import type { AchievementContent } from '@interfaces';
         </div>
 
         <div class="flex flex-col gap-2">
-          <span class="type-entity-name">{{ a.name }}</span>
-          <p>{{ a.description }}</p>
+          <span class="type-entity-name">{{ a | contentName }}</span>
+          <p>{{ a | contentDescription }}</p>
         </div>
       </div>
     </ng-template>

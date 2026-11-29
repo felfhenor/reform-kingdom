@@ -61,7 +61,7 @@ export function townCraftQueueRows(townId: TownId): TownCraftQueueRow[] {
     return [
       {
         id: entry.id,
-        tradeskillName: tradeskill.name,
+        tradeskillName: contentName(tradeskill),
         recipe,
         resultDisplay: resolveRewardDisplay({ recipeId: recipe.id }),
         remaining: formatDuration(craftTime - entry.ticksIntoCraft),

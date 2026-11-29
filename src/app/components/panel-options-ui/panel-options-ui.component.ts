@@ -1,3 +1,4 @@
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { t } from '@helpers/i18n/i18n';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
@@ -45,6 +46,7 @@ type DisplayModeChoice = { label: string; value: WindowDisplayMode };
 @Component({
   selector: 'app-panel-options-ui',
   imports: [
+    EnumLabelPipe,
     FFStepperDirective,
     FFSelectDirective,
     DecimalPipe,
@@ -59,9 +61,9 @@ type DisplayModeChoice = { label: string; value: WindowDisplayMode };
 })
 export class PanelOptionsUIComponent extends OptionsBaseComponent {
   public readonly mapFrameRateChoices: FrameRateChoice[] = [
-    { label: '15 FPS', value: 15 },
-    { label: '30 FPS', value: 30 },
-    { label: '60 FPS', value: 60 },
+    { label: t('panelOptionsUi.fps', { fps: 15 }), value: 15 },
+    { label: t('panelOptionsUi.fps', { fps: 30 }), value: 30 },
+    { label: t('panelOptionsUi.fps', { fps: 60 }), value: 60 },
   ];
 
   public mapFrameRate = signal<number>(this.getOption('mapFrameRate'));

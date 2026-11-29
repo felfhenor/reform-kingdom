@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import {
   categoryMessageLog,
@@ -187,7 +188,7 @@ function grantGatherItems(
 
       gatherVfxEmit({
         nodeName,
-        name: item.name,
+        name: contentName(item),
         sprite: item.sprite,
         spritesheet: 'item',
         quantity: grantedQuantity,

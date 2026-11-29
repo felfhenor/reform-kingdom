@@ -68,7 +68,7 @@ function kingdomWorkerGatherVfx(nodeName: string, itemId: ItemId): void {
 
   gatherVfxEmit({
     nodeName,
-    name: item.name,
+    name: contentName(item),
     sprite: item.sprite,
     spritesheet: 'item',
     quantity: 1,

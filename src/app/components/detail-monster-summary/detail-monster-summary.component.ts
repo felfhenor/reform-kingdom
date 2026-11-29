@@ -1,5 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
-import { t } from '@helpers/i18n/i18n';
+import { enumLabel, t } from '@helpers/i18n/i18n';
+import { sortBy } from 'es-toolkit/compat';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
@@ -56,6 +57,12 @@ export class DetailMonsterSummaryComponent {
       ? ''
       : t('detailMonsterSummary.lv', { level: this.format(level) });
   });
+
+  public typesLabel = computed(() =>
+    sortBy(this.entry().monster.types)
+      .map((type) => enumLabel('monsterType', type))
+      .join('/'),
+  );
 
   public foundIn = computed(() =>
     bestiarySourceNodeNamesAtLevel(this.entry(), this.level()),

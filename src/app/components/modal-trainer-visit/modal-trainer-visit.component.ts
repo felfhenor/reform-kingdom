@@ -1,3 +1,5 @@
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
@@ -83,7 +85,8 @@ export class ModalTrainerVisitComponent {
 
   public selectedJobName = computed(() => {
     const character = this.selectedCharacter();
-    return (character ? this.jobFor(character)?.name : undefined) ?? 'hero';
+    const job = character ? this.jobFor(character) : undefined;
+    return job ? contentName(job) : t('modalTrainerVisit.hero');
   });
 
   public isAtTrainer = computed(() => {

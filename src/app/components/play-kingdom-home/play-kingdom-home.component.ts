@@ -1,4 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
@@ -198,7 +199,7 @@ export class PlayKingdomHomeComponent {
 
       return {
         subview: kingdomSubviewForTradeskill(tradeskill),
-        label: content.name,
+        label: contentName(content),
         sprite: content.sprite,
         tradeskill,
         level: building.level,

@@ -1,3 +1,5 @@
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,13 +12,14 @@ import type { EdictContent } from '@interfaces';
 @Component({
   selector: 'app-row-seat-boons',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ContentDescriptionPipe, ContentNamePipe],
   template: `
     @if (seatBoons().length > 0) {
       <ul class="flex flex-col gap-2 text-sm">
         @for (seatBoon of seatBoons(); track seatBoon.id) {
           <li>
-            <span class="font-bold">{{ seatBoon.name }}:</span>
-            {{ seatBoon.description }}
+            <span class="font-bold">{{ seatBoon | contentName }}:</span>
+            {{ seatBoon | contentDescription }}
           </li>
         }
       </ul>

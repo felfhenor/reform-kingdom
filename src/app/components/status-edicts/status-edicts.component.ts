@@ -1,3 +1,4 @@
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -15,7 +16,13 @@ import { AnimationService } from '@services/animation.service';
 @Component({
   selector: 'app-status-edicts',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, IconKingdomComponent, FFAtlasImageComponent, TippyDirective],
+  imports: [
+    TPipe,
+    ContentNamePipe,
+    IconKingdomComponent,
+    FFAtlasImageComponent,
+    TippyDirective,
+  ],
   template: `
     @let edicts = activeEdicts();
     @if (edicts.length > 0) {
@@ -36,7 +43,7 @@ import { AnimationService } from '@services/animation.service';
                   [assetName]="edict.sprite"
                 />
 
-                {{ edict.name }}
+                {{ edict | contentName }}
               </div>
             }
           </div>

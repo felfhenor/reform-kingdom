@@ -7,7 +7,7 @@
   <span header>
     {{
       'panelPlayKingdomTradeskill.lv'
-        | t: { tradeskill: tradeskill(), level: buildingData.level }
+        | t: { tradeskill: tradeskillName(), level: buildingData.level }
     }}
   </span>
 
@@ -43,7 +43,11 @@
         @if (gateCollectible(); as collectible) {
           {{
             'panelPlayKingdomTradeskill.youWillNotBe'
-              | t: { tradeskill: tradeskill(), gateNextLevel: gateNextLevel() }
+              | t
+                : {
+                    tradeskill: tradeskillName(),
+                    gateNextLevel: gateNextLevel(),
+                  }
           }}
           <span class="text-{{ collectible.rarity }}">
             {{ collectible | contentName }}.

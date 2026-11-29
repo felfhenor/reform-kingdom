@@ -30,13 +30,16 @@
     <div class="flex flex-col gap-2">
       @let assaulters = raidAssaulters();
       @if (assaulters.length > 0) {
-        <app-row-raid-combatants label="Assaulters" [combatants]="assaulters" />
+        <app-row-raid-combatants
+          [label]="'panelTownRaid.assaulters' | t"
+          [combatants]="assaulters"
+        />
       }
 
       @let defenders = raidDefenders();
       @if (defenders.length > 0) {
         <app-row-raid-combatants
-          label="Defenders"
+          [label]="'panelTownRaid.defenders' | t"
           [combatants]="defenders"
           [isEnemy]="false"
         />

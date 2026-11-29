@@ -478,6 +478,22 @@ enum:
     Raid: Raid
     Achievement: Achievement
     Miscellaneous: Miscellaneous
+  desktopNotificationKind:
+    Alerts: Alerts
+    Raids: Raids
+    Progress: Progress
+    Achievements: Achievements
+  monsterType:
+    Humanoid: Humanoid
+    Demon: Demon
+    Amalgamation: Amalgamation
+    Insect: Insect
+    Beast: Beast
+    Spirit: Spirit
+    Forgetter: Forgetter
+  affixPosition:
+    Prefix: Prefix
+    Suffix: Suffix
 badgeSkillPoints:
   sp: '{{ sp }} SP'
   spAvailable: '{{ sp }} SP available'
@@ -558,6 +574,12 @@ cardRunLost:
   endTheRunTo: End the run to add it to your Legacy.
 cardStatusCombatant:
   lv: Lv.
+  miss: Miss
+  block: Block
+  ep: '{{ amount }} EP'
+  exp: +{{ amount }} EXP
+  weak: WEAK
+  resist: RESIST
 cardStatusCrafting:
   remaining: remaining
 cardStatusTutorialUnlock:
@@ -565,6 +587,7 @@ cardStatusTutorialUnlock:
 cardStatusWorkerIdle:
   atTheDuchy: At the Duchy
   waitingForMaterials: Waiting for Materials
+  idle: Idle
 cardStatusWorkerLevelup:
   readyToLevelUp: Ready to Level Up
   needGold: Need {{ cost }} gold
@@ -749,6 +772,8 @@ modalRaidDefense:
   noTownsCurrentlyNeed: No towns currently need defending.
   lv: Lv. {{ level }}
   youAreHere: You Are Here
+  assaulters: Assaulters
+  defenders: Defenders
 modalRemembrance:
   remembrance: Remembrance
   allThatTheKingdom: All that the kingdom has yet to remember.
@@ -781,6 +806,7 @@ modalTradeQuantity:
 modalTrainerVisit:
   train: Train
   thisTrainerDoesnT: This trainer doesn't teach {{ selectedJobName }} heroes.
+  hero: hero
   trainer: Trainer
 navbar:
   world1: World [1]
@@ -846,6 +872,8 @@ panelCombatScene:
   combatOver: Combat Over
   thePartyEscaped: The party escaped.
   theGameIsPaused: The game is paused.
+  weak: WEAK
+  resist: RESIST
 panelEquipmentPicker:
   heroes: Heroes
   armory: Armory
@@ -1216,6 +1244,7 @@ panelOptionsUi:
   stopsTheReminderThat: Stops the reminder that appears after your party loses several fights in a row.
   adventureLogOverlay: Adventure Log Overlay
   messages: '{{ kind }} Messages'
+  fps: '{{ fps }} FPS'
   display: Display
   displayMode: Display Mode
   f11OrAltEnter: F11 or Alt+Enter also toggles fullscreen.
@@ -1281,6 +1310,8 @@ panelTownRaid:
   noRaidIsCurrently: No raid is currently threatening this town.
   couldNotMitigateThe: Could not mitigate the raid on {{ name }}.
   couldNotEngageThe: Could not engage the raid on {{ name }}.
+  assaulters: Assaulters
+  defenders: Defenders
 panelTownShop:
   shop: Shop
   materials: Materials
@@ -1360,6 +1391,8 @@ playKingdomArmory:
   equipThese: Equip These
   noHeroCouldEquip: No hero could equip any of those items.
   thisCannotBeDone: This cannot be done in combat.
+  searchByNameOr: Search by name or description...
+  noEquipmentFound: No equipment found.
 playKingdomAstralprojector:
   astralProjector: Astral Projector
   cast: Cast
@@ -1425,6 +1458,15 @@ playKingdomColosseum:
   wins: Wins
   stalemates: Stalemates
   simulateCount: Simulate {{ count }}
+  chooseHowManyFights: Choose how many fights to simulate
+  fightButton: Fight
+  chooseHowToFight: Choose how to fight
+  jobLevel: Lv. {{ level }}
+  chosen: Chosen
+  equipped: Equipped
+  onOwner: On {{ owner }}
+  noEquippableItemsAvailable: No equippable items available for this slot.
+  spRemaining: '{{ treeSp }} SP remaining'
 playKingdomCommissions:
   commissions: Commissions
   nextCommissionsIn: Next Commissions in {{ resetLabel }}
@@ -1468,8 +1510,17 @@ playKingdomMuseum:
   equipment: Equipment
   notEnoughTraderScrips: Not enough Trader Scrips to unlock this recipe.
   recipeUnlocked: Recipe "{{ name }}" unlocked!
+  searchByNameDescription: Search by name, description, or location...
+  noCollectiblesFound: No collectibles found.
+  museum: Museum
+  searchByNameOr: Search by name or location...
+  noRecipesFound: No recipes found.
+  noMaterialsFound: No materials found.
+  noEquipmentFound: No equipment found.
 playKingdomStorage:
   storage: Storage
+  searchByNameOr: Search by name or description...
+  noMaterialsFound: No materials found.
 playKingdomWorkers:
   quartermasterSAnnex: Quartermaster's Annex
   busy: '{{ busyCount }}/{{ total }} busy'

@@ -29,6 +29,20 @@ const TEXT_ATTRIBUTES = [
   'tp',
 ];
 const HAS_WORDS = /[A-Za-z]{2,}/;
+const DISPLAY_INPUTS = [
+  ...TEXT_ATTRIBUTES,
+  'label',
+  'heading',
+  'description',
+  'message',
+  'emptyMessage',
+  'searchPlaceholder',
+  'tooltip',
+  'helpText',
+  'textContent',
+  'badge',
+  'menuAriaLabel',
+];
 
 type Edit = { start: number; end: number; text: string };
 type Found = { kind: string; text: string; edit: Edit; key?: string };
@@ -151,7 +165,7 @@ function textEdit(
 function attributeEdits(node: any, source: string): Found[] {
   const found: Found[] = [];
   for (const attr of node.attributes ?? []) {
-    if (!TEXT_ATTRIBUTES.includes(attr.name) || !HAS_WORDS.test(attr.value))
+    if (!DISPLAY_INPUTS.includes(attr.name) || !HAS_WORDS.test(attr.value))
       continue;
     const span = attr.sourceSpan;
     found.push({
@@ -186,19 +200,6 @@ function attributeEdits(node: any, source: string): Found[] {
   return found;
 }
 
-const DISPLAY_INPUTS = [
-  ...TEXT_ATTRIBUTES,
-  'label',
-  'heading',
-  'description',
-  'message',
-  'emptyMessage',
-  'searchPlaceholder',
-  'tooltip',
-  'helpText',
-  'textContent',
-  'badge',
-];
 const LITERAL = /'((?:\\'|[^'])*)'/g;
 const ANALYTICS_ID = /^[\w-]+:[\w:-]*$/;
 const CSS_CLASSES = /^[a-z0-9-:/[\]]+( [a-z0-9-:/[\]]+)*$/;
@@ -294,6 +295,8 @@ function children(node: any): any[] {
     ...(node.children ?? []),
     ...(node.branches ?? []),
     ...(node.cases ?? []),
+    // Angular 21+ nests @switch cases under groups.
+    ...(node.groups ?? []),
     ...(node.empty ? [node.empty] : []),
     ...(node.placeholder ? [node.placeholder] : []),
     ...(node.loading ? [node.loading] : []),

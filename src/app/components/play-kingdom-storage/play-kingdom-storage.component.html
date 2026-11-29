@@ -2,8 +2,8 @@
   #grid
   [entries]="materials()"
   [filterFn]="filterFn"
-  searchPlaceholder="Search by name or description..."
-  emptyMessage="No materials found."
+  [searchPlaceholder]="'playKingdomStorage.searchByNameOr' | t"
+  [emptyMessage]="'playKingdomStorage.noMaterialsFound' | t"
   [reflow]="true"
 >
   <app-button-kingdom-back pageactions />

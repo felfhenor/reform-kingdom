@@ -2,8 +2,8 @@
   #grid
   [entries]="entries()"
   [filterFn]="filterFn"
-  searchPlaceholder="Search by name or description..."
-  emptyMessage="No equipment found."
+  [searchPlaceholder]="'playKingdomArmory.searchByNameOr' | t"
+  [emptyMessage]="'playKingdomArmory.noEquipmentFound' | t"
   [reflow]="true"
 >
   <app-button-kingdom-back pageactions />

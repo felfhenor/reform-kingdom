@@ -48,11 +48,11 @@
 
           <div class="flex flex-wrap gap-4">
             <app-row-raid-combatants
-              label="Assaulters"
+              [label]="'modalRaidDefense.assaulters' | t"
               [combatants]="row.assaulters"
             />
             <app-row-raid-combatants
-              label="Defenders"
+              [label]="'modalRaidDefense.defenders' | t"
               [combatants]="row.defenders"
               [isEnemy]="false"
             />

@@ -1,3 +1,5 @@
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import type { TemplateRef } from '@angular/core';
@@ -18,6 +20,8 @@ import type { EdictContent } from '@interfaces';
   selector: 'app-tooltip-edict',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ContentDescriptionPipe,
+    ContentNamePipe,
     TPipe,
     FFAtlasImageComponent,
     CurrencyNameComponent,
@@ -35,13 +39,13 @@ import type { EdictContent } from '@interfaces';
 
         <div class="flex flex-col gap-2">
           <div class="flex justify-between items-center gap-4">
-            <span class="type-entity-name">{{ e.name }}</span>
+            <span class="type-entity-name">{{ e | contentName }}</span>
             <span class="badge badge-sm badge-data tabular-nums min-w-[24px]">
               {{ e.fragments > 0 ? '+' : '' }}{{ e.fragments | number }}
             </span>
           </div>
 
-          <p>{{ e.description }}</p>
+          <p>{{ e | contentDescription }}</p>
 
           <app-row-seat-boons [edict]="e" />
 

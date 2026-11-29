@@ -25,7 +25,7 @@
             | t
               : {
                   levelLabel: levelLabel(),
-                  types: e.monster.types.sort().join('/'),
+                  types: typesLabel(),
                   kills: (e.kills | number),
                 }
         }}

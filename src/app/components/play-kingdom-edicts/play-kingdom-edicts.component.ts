@@ -1,3 +1,5 @@
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { FFFocusRowDirective } from '@/app/ff/focus/ff-focus-row.directive';
 import { DecimalPipe } from '@angular/common';
@@ -20,6 +22,8 @@ import type { EdictKind } from '@interfaces';
   selector: 'app-play-kingdom-edicts',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ContentDescriptionPipe,
+    ContentNamePipe,
     TPipe,
     FFBlankSlateComponent,
     ButtonKingdomBackComponent,
@@ -61,8 +65,8 @@ import type { EdictKind } from '@interfaces';
             </ff-slot-icon-blank>
 
             <div class="flex-1 flex flex-col gap-2 min-w-0">
-              <span class="type-entity-name">{{ edict.name }}</span>
-              <span class="type-meta">{{ edict.description }}</span>
+              <span class="type-entity-name">{{ edict | contentName }}</span>
+              <span class="type-meta">{{ edict | contentDescription }}</span>
               <app-row-seat-boons [edict]="edict" />
             </div>
 

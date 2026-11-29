@@ -16,6 +16,9 @@ export type I18nEnumGroup =
   | 'skillTreeRow'
   | 'skillTechniqueKind'
   | 'adventureLogKind'
+  | 'desktopNotificationKind'
+  | 'monsterType'
+  | 'affixPosition'
   | 'rewardKind';
 
 export type I18nFlatStrings = Record<string, string>;

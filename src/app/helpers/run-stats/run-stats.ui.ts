@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { getEntriesByType } from '@helpers/content/content';
 import type { RegionContent, RunSplit, RunStatsTotals } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
@@ -10,7 +11,7 @@ export function runSplits(totals?: Pick<RunStatsTotals, 'seals'>): RunSplit[] {
     const tick = totals.seals?.[region.id];
     return tick === undefined
       ? []
-      : [{ key: region.id, name: region.name, tick }];
+      : [{ key: region.id, name: contentName(region), tick }];
   });
 
   return sortBy(seals, (split) => split.tick);
