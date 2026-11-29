@@ -7,7 +7,6 @@ import {
   output,
 } from '@angular/core';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
-import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
@@ -26,15 +25,16 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-slot-museum-recipe',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFIconUnknownComponent,
     FFAllowFocusDirective,
     TPipe,
     CurrencyCostComponent,
-    IconUnknownComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
     FFSfxDirective,

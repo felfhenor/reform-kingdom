@@ -1,9 +1,7 @@
 <ff-card-page heightProfile="full">
   <span header class="flex items-center gap-2">
     {{ 'playKingdomBestiary.bestiary' | t }}
-    <span class="badge badge-sm badge-data tabular-nums">
-      {{ discoveredCount() }}/{{ entries().length }}
-    </span>
+    <ff-badge-count [current]="discoveredCount()" [max]="entries().length" />
   </span>
 
   <app-button-kingdom-back pageactions />
@@ -47,7 +45,7 @@
                     [frames]="entry.monster.frames"
                   />
                 } @else {
-                  <app-icon-unknown />
+                  <ff-icon-unknown />
                 }
               </ff-slot-icon-blank>
 

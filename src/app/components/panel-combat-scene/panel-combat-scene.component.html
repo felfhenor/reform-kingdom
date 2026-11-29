@@ -312,14 +312,15 @@
 
     <div class="flex items-center gap-2 h-12 shrink-0">
       @let current = status();
-      <div
-        class="alert py-2 w-1/2 min-w-0"
-        [class]="current?.tone"
+      <ff-alert
+        role="status"
+        class="py-2 w-1/2 min-w-0"
+        [color]="current?.color ?? 'info'"
         [class.invisible]="!current"
       >
         <span class="truncate">{{ current?.text }}</span>
         <ng-content select="[sceneStatusAction]" />
-      </div>
+      </ff-alert>
 
       <span class="flex-1"></span>
       <ng-content select="[sceneActions]" />

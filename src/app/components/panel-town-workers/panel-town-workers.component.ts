@@ -1,5 +1,4 @@
 import { TPipe } from '@pipes/t.pipe';
-import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,15 +18,16 @@ import type {
   TownWorkerRosterEntry,
   TownWorkerStatusDisplay,
 } from '@interfaces';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-workers',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFBadgeCountComponent,
     TPipe,
     FFBlankSlateComponent,
     FFAtlasAnimationComponent,
-    DecimalPipe,
     FFSlotIconBlankComponent,
     SpriteNodeComponent,
   ],

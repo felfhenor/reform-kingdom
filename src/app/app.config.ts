@@ -100,7 +100,11 @@ export const appConfig: ApplicationConfig = {
       provide: FF_SELECT_SEARCH_TEXT,
       useValue: selectOptionSearchText satisfies FFSelectSearchText,
     },
-    { provide: FF_ICONS, useValue: ALL_ICONS },
+    // The library's help icon uses the game's own help art.
+    {
+      provide: FF_ICONS,
+      useValue: { ...ALL_ICONS, ffHelp: ALL_ICONS.gameHelp },
+    },
     {
       provide: FF_SPRITE_FRAMES,
       useFactory: () => {

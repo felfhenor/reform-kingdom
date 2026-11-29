@@ -27,11 +27,15 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-crafting',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFBadgeCountComponent,
+    FFCardSectionComponent,
     FFAllowFocusDirective,
     TPipe,
     ContentNamePipe,

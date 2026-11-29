@@ -7,7 +7,6 @@ import {
   input,
 } from '@angular/core';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
-import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
@@ -15,6 +14,7 @@ import { remembranceShowsCollectibleExcluded } from '@helpers/remembrance/rememb
 import type { MuseumCollectibleEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 
@@ -22,10 +22,10 @@ const MAX_DISPLAY_QUANTITY = 9999;
   selector: 'app-slot-museum-collectible',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFIconUnknownComponent,
     FFAllowFocusDirective,
     TPipe,
     DetailItemPreviewComponent,
-    IconUnknownComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
     NgTemplateOutlet,

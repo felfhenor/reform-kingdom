@@ -1,6 +1,5 @@
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -32,15 +31,16 @@ import { townStockAffordable } from '@helpers/town/shop/town-trade';
 import { townExecuteTrade } from '@helpers/town/shop/town-trade.ui';
 import type { TownContent, TownStockEntry, TownStockRow } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-shop',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFBadgeCountComponent,
     TPipe,
     FFBlankSlateComponent,
     CurrencyCostComponent,
-    DecimalPipe,
     ModalTradeQuantityComponent,
     TippyDirective,
     TooltipItemPreviewComponent,

@@ -7,9 +7,7 @@
 >
   <span title>
     {{ 'modalHeroTeachings.sTeachings' | t: { name: character()?.name } }}
-    <span class="badge badge-sm badge-data tabular-nums">
-      {{ learnedTotal() | number }}/{{ teachingTotal() | number }}
-    </span>
+    <ff-badge-count [current]="learnedTotal()" [max]="teachingTotal()" />
   </span>
 
   <p subtitle>{{ 'modalHeroTeachings.teachingsApplyNoMatter' | t }}</p>
@@ -37,9 +35,7 @@
               [showLevel]="false"
             />
           }
-          <span class="badge badge-sm badge-data tabular-nums">
-            {{ tab.learned | number }}/{{ tab.total | number }}
-          </span>
+          <ff-badge-count [current]="tab.learned" [max]="tab.total" />
         </button>
       }
     </div>

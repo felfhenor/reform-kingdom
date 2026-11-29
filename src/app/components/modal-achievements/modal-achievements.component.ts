@@ -13,7 +13,6 @@ import {
 import { Router } from '@angular/router';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
-import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { achievementsAll } from '@helpers/achievement/achievement';
 import {
@@ -23,11 +22,13 @@ import {
 import { ffModalCloseAll, ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { isSetup } from '@helpers/setup';
 import type { GameId } from '@interfaces';
+import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-modal-achievements',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFIconUnknownComponent,
     TPipe,
     ContentDescriptionPipe,
     ContentNamePipe,
@@ -37,7 +38,6 @@ import type { GameId } from '@interfaces';
     FFBarProgressComponent,
     DatePipe,
     DecimalPipe,
-    IconUnknownComponent,
     FFModalComponent,
   ],
   templateUrl: './modal-achievements.component.html',

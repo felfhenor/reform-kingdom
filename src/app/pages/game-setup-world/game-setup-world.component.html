@@ -93,25 +93,25 @@
       </div>
 
       @if (partyBreaksSharedClass()) {
-        <div
-          role="alert"
-          class="alert alert-warning shrink-0"
+        <ff-alert
+          color="warning"
+          class="shrink-0"
           (animate.enter)="onFadeEnter($event)"
           (animate.leave)="onFadeLeave($event)"
         >
           {{ 'gameSetupWorld.yourEdictsRequireEvery' | t }}
-        </div>
+        </ff-alert>
       }
 
       @if (showFirstRunWarning()) {
-        <div
-          role="alert"
-          class="alert alert-warning shrink-0"
+        <ff-alert
+          color="warning"
+          class="shrink-0"
           (animate.enter)="onFadeEnter($event)"
           (animate.leave)="onFadeLeave($event)"
         >
           {{ 'gameSetupWorld.itLooksLikeThis' | t }}
-        </div>
+        </ff-alert>
       }
     </div>
 

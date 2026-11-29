@@ -7,7 +7,6 @@ import {
 import { FormsModule } from '@angular/forms';
 import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { getEntriesByType } from '@helpers/content/content';
 import type {
   AnalysisInputDef,
@@ -20,21 +19,20 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
-import { TippyDirective } from '@ngneat/helipopper';
 import { sortBy } from 'es-toolkit/compat';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
 
 @Component({
   selector: 'app-input-analysis',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    FFIconComponent,
+    FFIconHelpComponent,
     IconJobComponent,
     FFAtlasAnimationComponent,
     FormsModule,
     NgSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
-    TippyDirective,
   ],
   templateUrl: './input-analysis.component.html',
 })

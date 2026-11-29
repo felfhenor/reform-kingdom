@@ -69,6 +69,8 @@ import {
 } from '@ng-select/ng-select';
 import { AnimationService } from '@services/animation.service';
 import { sortBy, uniq } from 'es-toolkit/compat';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 type SelectOption<T> = { value: T; label: string };
 type FamilyOption = SelectOption<string> & { sprite: string };
@@ -227,6 +229,8 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-4' },
   imports: [
+    FFBadgeCountComponent,
+    FFCardSectionComponent,
     TPipe,
     ContentNamePipe,
     SweetAlert2Module,

@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
-import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { getEntry } from '@helpers/content/content';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
@@ -25,16 +24,17 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-slot-gather-material',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFIconUnknownComponent,
     FFAllowFocusDirective,
     TPipe,
     FFAtlasImageComponent,
     DetailItemPreviewComponent,
-    IconUnknownComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
     DecimalPipe,

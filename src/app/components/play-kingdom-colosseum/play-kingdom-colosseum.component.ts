@@ -110,6 +110,7 @@ import type {
 import type { FFSplitButtonOption } from '@ff/interfaces/ff-ui';
 import { TippyDirective } from '@ngneat/helipopper';
 import { ColosseumFightService } from '@services/colosseum-fight.service';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
 
 const GEAR_SLOTS: EquipmentSlot[] = [
   'Helmet',
@@ -167,6 +168,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ColosseumFightService],
   imports: [
+    FFIconHelpComponent,
     TPluralPipe,
     TPipe,
     ContentNamePipe,

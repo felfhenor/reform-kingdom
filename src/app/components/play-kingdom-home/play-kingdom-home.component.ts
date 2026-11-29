@@ -68,11 +68,13 @@ import {
 } from '@helpers/world-node/world-nodes';
 import type { KingdomSubview, RecipeContent, Tradeskill } from '@interfaces';
 import { clamp } from 'es-toolkit/compat';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 @Component({
   selector: 'app-play-kingdom-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFCardSectionComponent,
     TPipe,
     TPluralPipe,
     FFAtlasImageComponent,

@@ -32,10 +32,12 @@ import { MetaService } from '@services/meta.service';
 import type { SavefileBackup } from '@interfaces';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 @Component({
   selector: 'app-home',
   imports: [
+    FFAlertComponent,
     TPipe,
     SweetAlert2Module,
     ButtonWishlistComponent,

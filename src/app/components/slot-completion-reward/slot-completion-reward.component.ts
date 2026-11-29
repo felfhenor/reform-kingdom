@@ -9,7 +9,6 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
 import { getEntry } from '@helpers/content/content';
@@ -33,6 +32,7 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 type RewardContent = {
   name: string;
@@ -45,10 +45,10 @@ type RewardContent = {
   selector: 'app-slot-completion-reward',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFIconUnknownComponent,
     FFAllowFocusDirective,
     EnumLabelPipe,
     TPipe,
-    IconUnknownComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
     TooltipItemPreviewComponent,

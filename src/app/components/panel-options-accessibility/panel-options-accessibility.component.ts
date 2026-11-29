@@ -8,12 +8,12 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { isMotionReducedBySystem } from '@helpers/engine/motion';
 import type { MotionPreference, UiScale } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { TippyDirective } from '@ngneat/helipopper';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 type MapZoomChoice = { label: string; value: number };
 type UiScaleChoice = { label: string; value: UiScale };
@@ -23,11 +23,11 @@ type MotionChoice = { label: string; value: MotionPreference };
   selector: 'app-panel-options-accessibility',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFCardSectionComponent,
+    FFIconHelpComponent,
     TPipe,
     FFSelectDirective,
     FormsModule,
-    FFIconComponent,
-    TippyDirective,
     NgSelectComponent,
   ],
   templateUrl: './panel-options-accessibility.component.html',

@@ -7,9 +7,7 @@
       {{ 'panelTownShop.shop' | t }}
 
       @if (!sellsNothing) {
-        <span class="badge badge-sm badge-data tabular-nums">
-          {{ shopStockRows.length | number }}/{{ stockCap() | number }}
-        </span>
+        <ff-badge-count [current]="shopStockRows.length" [max]="stockCap()" />
       }
     </span>
 

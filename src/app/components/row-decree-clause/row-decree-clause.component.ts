@@ -23,7 +23,6 @@ import {
 } from '@angular/core';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { getEntry } from '@helpers/content/content';
 import { farmNodeRewardQuantity } from '@helpers/decree/decree-farm-node';
 import { farmNodeActiveWarning } from '@helpers/decree/decree-farm-node.ui';
@@ -33,6 +32,8 @@ import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import type { DecreeClause, ItemContent, RewardContentInfo } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
+import { FFIconNoteComponent } from '@ff/components/icon-note/icon-note.component';
 
 const FAILURE_WARNING_THRESHOLD = 3;
 
@@ -51,6 +52,8 @@ const EDITABLE_CLAUSE_TYPES: DecreeClause['type'][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex items-center gap-2 flex-1 min-w-0' },
   imports: [
+    FFIconNoteComponent,
+    FFIconHelpComponent,
     TPluralPipe,
     TPipe,
     SweetAlert2Module,
@@ -61,7 +64,6 @@ const EDITABLE_CLAUSE_TYPES: DecreeClause['type'][] = [
     FFSlotIconBlankComponent,
     TippyDirective,
     DecimalPipe,
-    FFIconComponent,
   ],
   templateUrl: './row-decree-clause.component.html',
 })

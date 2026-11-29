@@ -12,7 +12,6 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { playSFX } from '@helpers/engine';
 import { isInElectron } from '@helpers/engine/electron';
@@ -37,8 +36,9 @@ import type {
   WindowDisplayMode,
 } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
-import { TippyDirective } from '@ngneat/helipopper';
 import { TPipe } from '@pipes/t.pipe';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 type FrameRateChoice = { label: string; value: number };
 type DisplayModeChoice = { label: string; value: WindowDisplayMode };
@@ -46,14 +46,14 @@ type DisplayModeChoice = { label: string; value: WindowDisplayMode };
 @Component({
   selector: 'app-panel-options-ui',
   imports: [
+    FFCardSectionComponent,
+    FFIconHelpComponent,
     EnumLabelPipe,
     FFStepperDirective,
     FFSelectDirective,
     DecimalPipe,
     FormsModule,
-    FFIconComponent,
     NgSelectComponent,
-    TippyDirective,
     TPipe,
   ],
   templateUrl: './panel-options-ui.component.html',

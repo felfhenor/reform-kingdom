@@ -14,7 +14,6 @@ import {
   untracked,
 } from '@angular/core';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatOrderClauseSummary } from '@helpers/combat/combat-order.ui';
@@ -35,18 +34,19 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
+import { FFIconNoteComponent } from '@ff/components/icon-note/icon-note.component';
 
 @Component({
   selector: 'app-row-combat-order-clause',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex items-center gap-2 flex-1 min-w-0' },
   imports: [
+    FFIconNoteComponent,
     TPipe,
     FFPadActionDirective,
     FFInputPromptComponent,
     FFButtonComponent,
     FFAtlasImageComponent,
-    FFIconComponent,
     TippyDirective,
     FFSfxDirective,
     TooltipSkillPreviewComponent,

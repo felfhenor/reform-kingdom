@@ -55,12 +55,16 @@ import type { SavefileBackup, SavefileBackupReason } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
+import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 type AutosaveIntervalChoice = { label: string; value: number };
 
 @Component({
   selector: 'app-panel-options-savefile',
   imports: [
+    FFAlertComponent,
+    FFCardSectionComponent,
     TPipe,
     FFSelectDirective,
     SweetAlert2Module,

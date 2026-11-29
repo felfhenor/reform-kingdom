@@ -10,9 +10,9 @@
 
   <div body class="flex flex-col gap-4">
     @if (isManualCombat()) {
-      <div class="alert alert-info">
+      <ff-alert color="info" role="status">
         {{ 'modalHeroCombatOrders.underTaskmasterSIntervention' | t }}
-      </div>
+      </ff-alert>
     }
     @if (character(); as hero) {
       <app-panel-hero-combat-orders

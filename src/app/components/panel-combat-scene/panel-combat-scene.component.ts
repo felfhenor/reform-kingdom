@@ -1,3 +1,4 @@
+import type { FFAlertColor } from '@ff/interfaces/ff-ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -67,12 +68,14 @@ import type {
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import { FFDisallowFocusDirective } from '@ff/focus/ff-disallow-focus.directive';
+import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 // The battle view of a manual fight: shows `liveCombat`, holds each resolved turn on screen, and emits the player's picks.
 @Component({
   selector: 'app-panel-combat-scene',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAlertComponent,
     FFDisallowFocusDirective,
     TPipe,
     ContentNamePipe,
@@ -243,44 +246,46 @@ export class PanelCombatSceneComponent {
     ),
   );
 
-  public status = computed(() => {
-    const option = this.pendingOption();
-    const hero = this.activeHero();
-    if (this.isReview() && this.isEscaped()) {
+  public status = computed(
+    (): { color: FFAlertColor; text: string } | undefined => {
+      const option = this.pendingOption();
+      const hero = this.activeHero();
+      if (this.isReview() && this.isEscaped()) {
+        return {
+          color: 'info',
+          text: t('panelCombatScene.thePartyEscaped'),
+        };
+      }
+      if (this.isReview()) {
+        return this.isVictory()
+          ? {
+              color: 'success',
+              text: t('panelCombatScene.victory'),
+            }
+          : { color: 'error', text: t('panelCombatScene.youLostTheFight') };
+      }
+      if (this.paused()) {
+        return {
+          color: 'warning',
+          text: t('panelCombatScene.theGameIsPaused'),
+        };
+      }
+      if (this.isResolving() || !hero) return undefined;
+      if (option) {
+        return {
+          color: 'info',
+          text: t('panelCombatScene.pickATargetFor', {
+            name: hero.name,
+            name2: contentName(option.skill),
+          }),
+        };
+      }
       return {
-        tone: 'alert-info',
-        text: t('panelCombatScene.thePartyEscaped'),
+        color: 'info',
+        text: t('panelCombatScene.chooseASkillFor', { name: hero.name }),
       };
-    }
-    if (this.isReview()) {
-      return this.isVictory()
-        ? {
-            tone: 'alert-success',
-            text: t('panelCombatScene.victory'),
-          }
-        : { tone: 'alert-error', text: t('panelCombatScene.youLostTheFight') };
-    }
-    if (this.paused()) {
-      return {
-        tone: 'alert-warning',
-        text: t('panelCombatScene.theGameIsPaused'),
-      };
-    }
-    if (this.isResolving() || !hero) return undefined;
-    if (option) {
-      return {
-        tone: 'alert-info',
-        text: t('panelCombatScene.pickATargetFor', {
-          name: hero.name,
-          name2: contentName(option.skill),
-        }),
-      };
-    }
-    return {
-      tone: 'alert-info',
-      text: t('panelCombatScene.chooseASkillFor', { name: hero.name }),
-    };
-  });
+    },
+  );
 
   constructor() {
     effect(() => {

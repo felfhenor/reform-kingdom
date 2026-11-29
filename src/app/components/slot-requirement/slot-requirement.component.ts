@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
-import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type {
@@ -20,15 +19,16 @@ import type {
   ItemPreviewContent,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-slot-requirement',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFIconUnknownComponent,
     TPipe,
     DecimalPipe,
     SlotRarityOutlineComponent,
-    IconUnknownComponent,
     DetailItemPreviewComponent,
     DetailMaterialSourcesComponent,
     TippyDirective,

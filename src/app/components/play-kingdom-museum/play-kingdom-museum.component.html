@@ -108,9 +108,10 @@
     [ffSfxTrigger]="['click', 'hover']"
   >
     {{ 'playKingdomMuseum.collectibles' | t }}
-    <span class="badge badge-sm badge-data tabular-nums">
-      {{ collectibleDiscoveredCount() }}/{{ collectibleEntries().length }}
-    </span>
+    <ff-badge-count
+      [current]="collectibleDiscoveredCount()"
+      [max]="collectibleEntries().length"
+    />
   </button>
 
   <button
@@ -124,9 +125,10 @@
     [ffSfxTrigger]="['click', 'hover']"
   >
     {{ 'playKingdomMuseum.recipes' | t }}
-    <span class="badge badge-sm badge-data tabular-nums">
-      {{ recipeDiscoveredCount() }}/{{ recipeEntries().length }}
-    </span>
+    <ff-badge-count
+      [current]="recipeDiscoveredCount()"
+      [max]="recipeEntries().length"
+    />
   </button>
 
   @if (shouldShowSpoilerTabs()) {
@@ -141,9 +143,10 @@
       [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'playKingdomMuseum.materials' | t }}
-      <span class="badge badge-sm badge-data tabular-nums">
-        {{ itemDiscoveredCount() }}/{{ itemEntries().length }}
-      </span>
+      <ff-badge-count
+        [current]="itemDiscoveredCount()"
+        [max]="itemEntries().length"
+      />
     </button>
 
     <button
@@ -157,9 +160,10 @@
       [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'playKingdomMuseum.equipment' | t }}
-      <span class="badge badge-sm badge-data tabular-nums">
-        {{ equipmentDiscoveredCount() }}/{{ equipmentEntries().length }}
-      </span>
+      <ff-badge-count
+        [current]="equipmentDiscoveredCount()"
+        [max]="equipmentEntries().length"
+      />
     </button>
   }
 </ng-template>

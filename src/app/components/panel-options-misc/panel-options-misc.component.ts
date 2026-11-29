@@ -1,15 +1,15 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { isDemoBuild } from '@helpers/demo/demo';
 import { canAnalyticsActivate } from '@helpers/engine';
-import { TippyDirective } from '@ngneat/helipopper';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 @Component({
   selector: 'app-panel-options-misc',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFIconComponent, TippyDirective],
+  imports: [FFCardSectionComponent, FFIconHelpComponent, TPipe],
   templateUrl: './panel-options-misc.component.html',
   styleUrl: './panel-options-misc.component.scss',
 })

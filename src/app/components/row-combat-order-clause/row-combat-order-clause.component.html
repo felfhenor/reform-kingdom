@@ -24,41 +24,33 @@
 </span>
 
 @if (!isFamilyKnown()) {
-  <ff-icon
-    name="tablerExclamationCircle"
-    size="row"
-    class="text-error shrink-0"
-    [tp]="'rowCombatOrderClause.thisHeroNoLonger' | t"
-    [tpPlacement]="'top'"
+  <ff-icon-note
+    color="error"
+    [text]="'rowCombatOrderClause.thisHeroNoLonger' | t"
+    placement="top"
   />
 } @else if (!isFamilyUsable()) {
-  <ff-icon
-    name="tablerExclamationCircle"
-    size="row"
-    class="text-warning shrink-0"
-    [tp]="
+  <ff-icon-note
+    color="warning"
+    [text]="
       missingWeaponsLabel()
         ? ('rowCombatOrderClause.needsWeapon'
           | t: { weapons: missingWeaponsLabel() })
         : ('rowCombatOrderClause.notUsableWithThe' | t)
     "
-    [tpPlacement]="'top'"
+    placement="top"
   />
 } @else if (isFamilyEquipmentOnly()) {
-  <ff-icon
-    name="tablerInfoCircle"
-    size="row"
-    class="text-info shrink-0"
-    [tp]="'rowCombatOrderClause.dependsOnEquippedGear' | t"
-    [tpPlacement]="'top'"
+  <ff-icon-note
+    color="info"
+    [text]="'rowCombatOrderClause.dependsOnEquippedGear' | t"
+    placement="top"
   />
 } @else if (!isTargetModeUsable()) {
-  <ff-icon
-    name="tablerExclamationCircle"
-    size="row"
-    class="text-error shrink-0"
-    [tp]="'rowCombatOrderClause.thisSkillCanNever' | t"
-    [tpPlacement]="'top'"
+  <ff-icon-note
+    color="error"
+    [text]="'rowCombatOrderClause.thisSkillCanNever' | t"
+    placement="top"
   />
 }
 

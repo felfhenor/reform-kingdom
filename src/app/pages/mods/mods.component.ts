@@ -74,11 +74,13 @@ import { ModsService } from '@services/mods.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy } from 'es-toolkit/compat';
+import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 @Component({
   selector: 'app-mods',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAlertComponent,
     FFBlankSlateComponent,
     FFButtonExternalLinkComponent,
     ButtonKingdomBackComponent,

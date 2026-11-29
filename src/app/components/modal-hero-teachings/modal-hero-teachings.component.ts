@@ -1,6 +1,5 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -24,16 +23,17 @@ import {
 } from '@helpers/trainer/trainer.ui';
 import type { JobId, TrainerTeachingRow } from '@interfaces';
 import { sumBy } from 'es-toolkit/compat';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-modal-hero-teachings',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFBadgeCountComponent,
     TPipe,
     ContentNamePipe,
     LabelJobComponent,
     FFBlankSlateComponent,
-    DecimalPipe,
     IconJobComponent,
     FFModalComponent,
     RowTrainerTeachingComponent,

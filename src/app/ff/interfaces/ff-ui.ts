@@ -7,6 +7,12 @@ export type FFProgressColor = FFDaisyColor | 'muted';
 
 export type FFProgressSize = 'default' | 'sm' | 'md';
 
+export type FFAlertColor = 'info' | 'success' | 'warning' | 'error';
+
+export type FFBadgeCountColor = 'data' | 'warning' | 'error';
+
+export type FFIconNoteColor = 'info' | 'warning' | 'error';
+
 export type FFSplitButtonOption<T> = {
   value: T;
   label: string;

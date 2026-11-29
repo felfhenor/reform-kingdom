@@ -81,12 +81,7 @@
               {{ 'playHeroesSkillTree.spRemaining' | t: { sp: (sp | number) } }}
             </span>
 
-            <ff-icon
-              name="gameHelp"
-              size="inline"
-              class="text-lighter"
-              [tp]="helpTooltip"
-            />
+            <ff-icon-help [text]="helpTooltip" />
 
             <ng-template #helpTooltip>
               <p>

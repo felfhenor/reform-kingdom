@@ -16,7 +16,6 @@ import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import type { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -105,6 +104,9 @@ import {
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import { sortBy } from 'es-toolkit/compat';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 // Alternate pick orders for existing clauses: GatherFromNode is node-first GatherMaterial, FarmMaterial is reward-first FarmNode.
 // AutoFarmNode is node-panel only, never drafted here.
@@ -230,6 +232,9 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
   selector: 'app-game-play-decree',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFCardSectionComponent,
+    FFBadgeCountComponent,
+    FFIconHelpComponent,
     TPipe,
     ContentNamePipe,
     SweetAlert2Module,
@@ -242,7 +247,6 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
     FFCardPageComponent,
     FFListReflowDirective,
     FFListReflowDragDirective,
-    DecimalPipe,
     FormsModule,
     NgSelectComponent,
     NgOptionTemplateDirective,

@@ -1,5 +1,4 @@
 import { TPipe } from '@pipes/t.pipe';
-import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,11 +12,17 @@ import {
   townCommissionRowViewModels,
 } from '@helpers/town/town-commission-fulfill.ui';
 import type { TownCommissionRowViewModel, WorldNodeEntry } from '@interfaces';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-quests',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFBlankSlateComponent, DecimalPipe, SlotCommissionComponent],
+  imports: [
+    FFBadgeCountComponent,
+    TPipe,
+    FFBlankSlateComponent,
+    SlotCommissionComponent,
+  ],
   host: { class: 'card shadow-sm flex flex-col min-h-0' },
   templateUrl: './panel-town-quests.component.html',
 })

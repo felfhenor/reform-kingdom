@@ -2,7 +2,7 @@
 
 <div class="flex flex-col gap-4">
   @if (failure) {
-    <div role="alert" class="alert alert-error flex flex-col items-start gap-2">
+    <ff-alert color="error" class="flex flex-col items-start gap-2">
       <div class="font-bold">{{ loadFailureMessage() }}</div>
 
       <div>
@@ -58,73 +58,61 @@
           </button>
         }
       </div>
-    </div>
+    </ff-alert>
   }
 
   <div class="flex flex-row gap-4">
     <div class="flex-1 flex flex-col gap-4">
-      <div class="card shadow-sm">
-        <div class="card-body p-3 gap-2 min-h-48">
-          <div class="type-section-title">
-            {{ 'panelOptionsSavefile.savefileMetadata' | t }}
-          </div>
+      <ff-card-section bodyClass="min-h-48">
+        <span title>{{ 'panelOptionsSavefile.savefileMetadata' | t }}</span>
 
-          <p class="mb-3">
-            {{
-              'panelOptionsSavefile.youStartedPlayingThis'
-                | t: { startedAt: (startedAt() | date) }
-            }}
-            <br />
-            {{
-              'panelOptionsSavefile.aTotalOfHave'
-                | t: { elapsedDurationText: elapsedDurationText() }
-            }}
-          </p>
-        </div>
-      </div>
+        <p class="mb-3">
+          {{
+            'panelOptionsSavefile.youStartedPlayingThis'
+              | t: { startedAt: (startedAt() | date) }
+          }}
+          <br />
+          {{
+            'panelOptionsSavefile.aTotalOfHave'
+              | t: { elapsedDurationText: elapsedDurationText() }
+          }}
+        </p>
+      </ff-card-section>
     </div>
 
     <div class="flex-1 flex flex-col gap-4">
-      <div class="card shadow-sm">
-        <div class="card-body p-3 gap-2 min-h-48">
-          <div class="type-section-title">
-            {{ 'panelOptionsSavefile.savefileManagement' | t }}
-          </div>
+      <ff-card-section bodyClass="min-h-48">
+        <span title>{{ 'panelOptionsSavefile.savefileManagement' | t }}</span>
 
-          <p class="mb-3">
-            {{ 'panelOptionsSavefile.exportAndImportYour' | t }}
-          </p>
+        <p class="mb-3">
+          {{ 'panelOptionsSavefile.exportAndImportYour' | t }}
+        </p>
 
-          <div class="card-actions">
-            @if (!failure) {
-              <app-button-savefile-export></app-button-savefile-export>
-            }
-            <app-button-savefile-import></app-button-savefile-import>
-            @if (demoSaveFound() && !isSetup()) {
-              <app-button-savefile-import-demo />
-            }
-          </div>
+        <div class="card-actions">
+          @if (!failure) {
+            <app-button-savefile-export></app-button-savefile-export>
+          }
+          <app-button-savefile-import></app-button-savefile-import>
+          @if (demoSaveFound() && !isSetup()) {
+            <app-button-savefile-import-demo />
+          }
         </div>
-      </div>
+      </ff-card-section>
     </div>
 
     @if (isSetup()) {
       <div class="flex-1 flex flex-col gap-4">
-        <div class="card shadow-sm">
-          <div class="card-body p-3 gap-2 min-h-48">
-            <div class="type-section-title">
-              {{ 'panelOptionsSavefile.endThisRun' | t }}
-            </div>
+        <ff-card-section bodyClass="min-h-48">
+          <span title>{{ 'panelOptionsSavefile.endThisRun' | t }}</span>
 
-            <p class="mb-3">
-              {{ 'panelOptionsSavefile.addThisRunTo' | t }}
-            </p>
+          <p class="mb-3">
+            {{ 'panelOptionsSavefile.addThisRunTo' | t }}
+          </p>
 
-            <div class="card-actions">
-              <app-button-run-end />
-            </div>
+          <div class="card-actions">
+            <app-button-run-end />
           </div>
-        </div>
+        </ff-card-section>
       </div>
     }
   </div>
@@ -159,180 +147,167 @@
   -->
 
   <div>
-    <div class="card shadow-sm">
-      <div class="card-body p-3 gap-2">
-        <div class="type-section-title">
-          {{ 'panelOptionsSavefile.autosave' | t }}
+    <ff-card-section>
+      <span title>{{ 'panelOptionsSavefile.autosave' | t }}</span>
+
+      <div class="form-control">
+        <label class="label label-option">
+          <span class="label-text">
+            {{ 'panelOptionsSavefile.saveEvery' | t }}
+          </span>
+          <ng-select
+            ffSelect
+            [items]="autosaveIntervalChoices"
+            bindLabel="label"
+            bindValue="value"
+            [clearable]="false"
+            [searchable]="false"
+            [(ngModel)]="autosaveInterval"
+            (ngModelChange)="setOption('autosaveInterval', $event)"
+          ></ng-select>
+        </label>
+      </div>
+    </ff-card-section>
+
+    @if (writesToDisk) {
+      <ff-card-section>
+        <span title>
+          {{ 'panelOptionsSavefile.localDirectoriesFiles' | t }}
+        </span>
+
+        <div class="form-control">
+          <label class="label label-option">
+            <span class="label-text">
+              {{ 'panelOptionsSavefile.logsFolder' | t }}
+            </span>
+            <button
+              class="btn btn-neutral min-w-[220px]"
+              (click)="openLogsFolder()"
+              appAnalyticsClick="Savefile:OpenLogsFolder"
+              ffSfx="ui-click"
+              [ffSfxTrigger]="['click', 'hover']"
+            >
+              {{ 'panelOptionsSavefile.openLogsFolder' | t }}
+            </button>
+          </label>
         </div>
 
         <div class="form-control">
           <label class="label label-option">
             <span class="label-text">
-              {{ 'panelOptionsSavefile.saveEvery' | t }}
+              {{ 'panelOptionsSavefile.savefileFolder' | t }}
             </span>
-            <ng-select
-              ffSelect
-              [items]="autosaveIntervalChoices"
-              bindLabel="label"
-              bindValue="value"
-              [clearable]="false"
-              [searchable]="false"
-              [(ngModel)]="autosaveInterval"
-              (ngModelChange)="setOption('autosaveInterval', $event)"
-            ></ng-select>
-          </label>
-        </div>
-      </div>
-    </div>
-
-    @if (writesToDisk) {
-      <div class="card shadow-sm">
-        <div class="card-body p-3 gap-2">
-          <div class="type-section-title">
-            {{ 'panelOptionsSavefile.localDirectoriesFiles' | t }}
-          </div>
-
-          <div class="form-control">
-            <label class="label label-option">
-              <span class="label-text">
-                {{ 'panelOptionsSavefile.logsFolder' | t }}
-              </span>
-              <button
-                class="btn btn-neutral min-w-[220px]"
-                (click)="openLogsFolder()"
-                appAnalyticsClick="Savefile:OpenLogsFolder"
-                ffSfx="ui-click"
-                [ffSfxTrigger]="['click', 'hover']"
-              >
-                {{ 'panelOptionsSavefile.openLogsFolder' | t }}
-              </button>
-            </label>
-          </div>
-
-          <div class="form-control">
-            <label class="label label-option">
-              <span class="label-text">
-                {{ 'panelOptionsSavefile.savefileFolder' | t }}
-              </span>
-              <button
-                class="btn btn-neutral min-w-[220px]"
-                (click)="openSavefileFolder()"
-                appAnalyticsClick="Savefile:OpenSavefileFolder"
-                ffSfx="ui-click"
-                [ffSfxTrigger]="['click', 'hover']"
-              >
-                {{ 'panelOptionsSavefile.openSavefileFolder' | t }}
-              </button>
-            </label>
-          </div>
-
-          <div class="form-control">
-            <label class="label label-option">
-              <span class="label-text">
-                {{ 'panelOptionsSavefile.savefileLogs' | t }}
-              </span>
-              <button
-                class="btn btn-neutral min-w-[220px]"
-                [disabled]="isBusy()"
-                (click)="exportSaveAndLogs()"
-                appAnalyticsClick="Savefile:ExportSaveAndLogs"
-                ffSfx="ui-click"
-                [ffSfxTrigger]="['click', 'hover']"
-              >
-                {{ 'panelOptionsSavefile.exportSavefileLogs' | t }}
-              </button>
-            </label>
-          </div>
-        </div>
-      </div>
-    }
-
-    <div class="card shadow-sm">
-      <div class="card-body p-3 gap-2">
-        <div class="type-section-title">
-          {{ 'panelOptionsSavefile.automaticBackups' | t }}
-        </div>
-
-        <p>
-          {{
-            'panelOptionsSavefile.theLastDistinctVersions'
-              | t
-                : {
-                    maxBackups: (maxBackups | number),
-                    periodicBackupMinutes: (periodicBackupMinutes | number),
-                    maxPeriodicBackups: (maxPeriodicBackups | number),
-                  }
-          }}
-          @if (writesToDisk) {
-            {{ 'panelOptionsSavefile.yourSavefileAndIts' | t }}
-          }
-        </p>
-
-        @if (backupsReadFailed()) {
-          <div
-            role="alert"
-            class="alert alert-warning flex flex-col items-start"
-          >
-            <span>
-              {{ 'panelOptionsSavefile.someBackupsCouldNot' | t }}
-            </span>
-
             <button
-              class="btn btn-sm btn-error btn-outline"
-              [disabled]="isBusy()"
-              (click)="confirmResetBackups()"
-              appAnalyticsClick="Savefile:ResetBackups"
-              ffSfx="ui-error"
+              class="btn btn-neutral min-w-[220px]"
+              (click)="openSavefileFolder()"
+              appAnalyticsClick="Savefile:OpenSavefileFolder"
+              ffSfx="ui-click"
               [ffSfxTrigger]="['click', 'hover']"
             >
-              {{ 'panelOptionsSavefile.resetUnreadableBackups' | t }}
+              {{ 'panelOptionsSavefile.openSavefileFolder' | t }}
             </button>
-          </div>
-        }
+          </label>
+        </div>
 
-        @if (!hasLoadedBackups()) {
-          <p class="opacity-70">
-            {{ 'panelOptionsSavefile.lookingForBackups' | t }}
-          </p>
-        } @else if (backups().length === 0) {
-          <p class="opacity-70">
-            {{ 'panelOptionsSavefile.noBackupsYet' | t }}
-          </p>
-        } @else {
-          <table class="table table-sm">
-            <thead>
-              <tr>
-                <th>{{ 'panelOptionsSavefile.backedUp' | t }}</th>
-                <th>{{ 'panelOptionsSavefile.reason' | t }}</th>
-                <th>{{ 'panelOptionsSavefile.playTime' | t }}</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (backup of backups(); track backup.id) {
-                <tr>
-                  <td>{{ backup.createdAt | date: 'medium' }}</td>
-                  <td>{{ reasonLabels[backup.reason] }}</td>
-                  <td>{{ durationText(backup.numTicks) }}</td>
-                  <td class="text-right">
-                    <button
-                      class="btn btn-sm btn-error btn-outline"
-                      [disabled]="isBusy()"
-                      (click)="confirmRestore(backup)"
-                      appAnalyticsClick="Savefile:Restore"
-                      ffSfx="ui-click"
-                      [ffSfxTrigger]="['click', 'hover']"
-                    >
-                      {{ 'panelOptionsSavefile.restore' | t }}
-                    </button>
-                  </td>
-                </tr>
-              }
-            </tbody>
-          </table>
+        <div class="form-control">
+          <label class="label label-option">
+            <span class="label-text">
+              {{ 'panelOptionsSavefile.savefileLogs' | t }}
+            </span>
+            <button
+              class="btn btn-neutral min-w-[220px]"
+              [disabled]="isBusy()"
+              (click)="exportSaveAndLogs()"
+              appAnalyticsClick="Savefile:ExportSaveAndLogs"
+              ffSfx="ui-click"
+              [ffSfxTrigger]="['click', 'hover']"
+            >
+              {{ 'panelOptionsSavefile.exportSavefileLogs' | t }}
+            </button>
+          </label>
+        </div>
+      </ff-card-section>
+    }
+
+    <ff-card-section>
+      <span title>{{ 'panelOptionsSavefile.automaticBackups' | t }}</span>
+
+      <p>
+        {{
+          'panelOptionsSavefile.theLastDistinctVersions'
+            | t
+              : {
+                  maxBackups: (maxBackups | number),
+                  periodicBackupMinutes: (periodicBackupMinutes | number),
+                  maxPeriodicBackups: (maxPeriodicBackups | number),
+                }
+        }}
+        @if (writesToDisk) {
+          {{ 'panelOptionsSavefile.yourSavefileAndIts' | t }}
         }
-      </div>
-    </div>
+      </p>
+
+      @if (backupsReadFailed()) {
+        <ff-alert color="warning" class="flex flex-col items-start">
+          <span>
+            {{ 'panelOptionsSavefile.someBackupsCouldNot' | t }}
+          </span>
+
+          <button
+            class="btn btn-sm btn-error btn-outline"
+            [disabled]="isBusy()"
+            (click)="confirmResetBackups()"
+            appAnalyticsClick="Savefile:ResetBackups"
+            ffSfx="ui-error"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            {{ 'panelOptionsSavefile.resetUnreadableBackups' | t }}
+          </button>
+        </ff-alert>
+      }
+
+      @if (!hasLoadedBackups()) {
+        <p class="opacity-70">
+          {{ 'panelOptionsSavefile.lookingForBackups' | t }}
+        </p>
+      } @else if (backups().length === 0) {
+        <p class="opacity-70">
+          {{ 'panelOptionsSavefile.noBackupsYet' | t }}
+        </p>
+      } @else {
+        <table class="table table-sm">
+          <thead>
+            <tr>
+              <th>{{ 'panelOptionsSavefile.backedUp' | t }}</th>
+              <th>{{ 'panelOptionsSavefile.reason' | t }}</th>
+              <th>{{ 'panelOptionsSavefile.playTime' | t }}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (backup of backups(); track backup.id) {
+              <tr>
+                <td>{{ backup.createdAt | date: 'medium' }}</td>
+                <td>{{ reasonLabels[backup.reason] }}</td>
+                <td>{{ durationText(backup.numTicks) }}</td>
+                <td class="text-right">
+                  <button
+                    class="btn btn-sm btn-error btn-outline"
+                    [disabled]="isBusy()"
+                    (click)="confirmRestore(backup)"
+                    appAnalyticsClick="Savefile:Restore"
+                    ffSfx="ui-click"
+                    [ffSfxTrigger]="['click', 'hover']"
+                  >
+                    {{ 'panelOptionsSavefile.restore' | t }}
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </ff-card-section>
   </div>
 
   <swal

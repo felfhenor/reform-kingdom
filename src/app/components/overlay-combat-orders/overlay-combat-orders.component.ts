@@ -8,7 +8,6 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelCombatSceneComponent } from '@components/panel-combat-scene/panel-combat-scene.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatLog } from '@helpers/combat/combat-log';
@@ -24,21 +23,20 @@ import { isGameloopPaused } from '@helpers/gameloop';
 import { worldCombatState } from '@helpers/state-game';
 import { setOption } from '@helpers/state-options';
 import type { CombatManualAction } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { AnimationService } from '@services/animation.service';
+import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
 
 // The world's Taskmaster fight: the combat scene full-screen, plus pausing, hotkeys and Flee.
 @Component({
   selector: 'app-overlay-combat-orders',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFIconHelpComponent,
     TPipe,
-    FFIconComponent,
     PanelCombatSceneComponent,
     FFSfxDirective,
     SweetAlert2Module,
-    TippyDirective,
   ],
   templateUrl: './overlay-combat-orders.component.html',
   host: { class: 'fixed inset-0 z-40 block' },

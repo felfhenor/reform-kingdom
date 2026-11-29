@@ -9,13 +9,11 @@
     [paused]="isPaused()"
     (confirmed)="confirm($event)"
   >
-    <ff-icon
+    <ff-icon-help
       sceneHelp
-      name="gameHelp"
-      size="inline"
-      class="text-lighter absolute top-4 right-4"
-      [tp]="tooltip"
-      [tpPlacement]="'left'"
+      class="absolute top-4 right-4"
+      [text]="tooltip"
+      placement="left"
     />
 
     @if (isPaused() && !scene.isReview()) {

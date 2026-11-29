@@ -22,32 +22,19 @@
   }
 
   @if (clause().type === 'LevelUpParty') {
-    <ff-icon
-      name="gameHelp"
-      size="inline"
-      class="text-lighter"
-      [tp]="'rowDecreeClause.yourPartyWillExplore' | t"
-    />
+    <ff-icon-help [text]="'rowDecreeClause.yourPartyWillExplore' | t" />
   }
 </span>
 
 @if (farmNodeWarning(); as warning) {
-  <ff-icon
-    name="tablerInfoCircle"
-    size="row"
-    class="text-warning shrink-0"
-    [tp]="warning"
-    [tpPlacement]="'top'"
-  />
+  <ff-icon-note color="warning" [text]="warning" placement="top" />
 }
 
 @if (isFailing()) {
-  <ff-icon
-    name="tablerExclamationCircle"
-    size="row"
-    class="text-warning shrink-0"
-    [tp]="'decree.failuresInARow' | tPlural: clause().failureCount"
-    [tpPlacement]="'top'"
+  <ff-icon-note
+    color="warning"
+    [text]="'decree.failuresInARow' | tPlural: clause().failureCount"
+    placement="top"
   />
 }
 

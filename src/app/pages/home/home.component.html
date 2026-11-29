@@ -12,26 +12,23 @@
 
   <div class="mt-8">
     @if (savefileFailureText(); as failText) {
-      <div
-        role="alert"
-        class="alert alert-error flex flex-col gap-2 w-full min-w-[400px]"
-      >
+      <ff-alert color="error" class="flex flex-col gap-2 w-full min-w-[400px]">
         <span>{{ failText }}</span>
         @for (detail of savefileModProblems(); track $index) {
           <span class="text-sm">{{ detail }}</span>
         }
         <span class="text-sm">{{ 'home.itHasNotBeen' | t }}</span>
-      </div>
+      </ff-alert>
     }
 
     @if (showBackupsAvailable()) {
-      <div role="alert" class="alert alert-info w-full">
+      <ff-alert color="info" class="w-full">
         <span>{{ 'home.noSavefileIsActive' | t }}</span>
-      </div>
+      </ff-alert>
     }
 
     @if (showDemoImport()) {
-      <div role="alert" class="alert alert-info flex flex-col gap-2 w-full">
+      <ff-alert color="info" class="flex flex-col gap-2 w-full">
         <span>{{ 'home.foundADemoSavefile' | t }}</span>
         <div class="flex gap-2">
           <app-button-savefile-import-demo />
@@ -46,14 +43,14 @@
             {{ 'home.noThanks' | t }}
           </button>
         </div>
-      </div>
+      </ff-alert>
     }
 
-    <div role="alert" class="alert alert-warning w-full min-[1280px]:hidden">
+    <ff-alert color="warning" class="w-full min-[1280px]:hidden">
       <span>
         {{ 'home.youAreOnA' | t }}
       </span>
-    </div>
+    </ff-alert>
   </div>
 
   <div

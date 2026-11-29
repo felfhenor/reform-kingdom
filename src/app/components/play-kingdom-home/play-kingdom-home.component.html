@@ -2,460 +2,436 @@
   <span header>{{ 'playKingdomHome.kingdom' | t }}</span>
 
   <div class="flex flex-col gap-4 p-4 h-full overflow-y-auto">
-    <div class="card shadow-sm bg-section-reserves">
-      <div class="card-body p-3 gap-2">
-        <h2 class="type-section-title">{{ 'playKingdomHome.reserves' | t }}</h2>
+    <ff-card-section class="bg-section-reserves">
+      <span title>{{ 'playKingdomHome.reserves' | t }}</span>
 
-        <div class="grid grid-cols-3 gap-2">
+      <div class="grid grid-cols-3 gap-2">
+        <button
+          class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
+          (click)="openSubview('storage')"
+          ffSfx="ui-click"
+          [ffSfxOffset]="0"
+          [ffSfxTrigger]="['click', 'hover']"
+        >
+          @let count = materialCount();
+          <app-icon-kingdom [name]="nav.storage.icon" class="zoom-tile" />
+          <span class="text-base font-bold">{{ nav.storage.label }}</span>
+          <span class="type-meta text-shadow-black">
+            {{ 'kingdomHome.materialsStored' | tPlural: count }}
+          </span>
+        </button>
+
+        <button
+          class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
+          (click)="openSubview('armory')"
+          ffSfx="ui-click"
+          [ffSfxOffset]="1"
+          [ffSfxTrigger]="['click', 'hover']"
+        >
+          @let armoryTotal = armoryCount();
+          <app-icon-kingdom [name]="nav.armory.icon" class="zoom-tile" />
+          <span class="text-base font-bold">{{ nav.armory.label }}</span>
+
+          <ff-bar-progress
+            [value]="armoryTotal"
+            [max]="armoryCapValue()"
+            [color]="armoryColor()"
+          >
+            {{
+              'playKingdomHome.items'
+                | t
+                  : {
+                      armoryTotal: armoryTotal,
+                      armoryCapValue: armoryCapValue(),
+                    }
+            }}
+          </ff-bar-progress>
+        </button>
+
+        @if (isFeatureAvailable('astralprojector')) {
+          @let spellCount = unlockedAstralSpellCount();
           <button
             class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
-            (click)="openSubview('storage')"
+            (click)="openSubview('astralprojector')"
             ffSfx="ui-click"
-            [ffSfxOffset]="0"
+            [ffSfxOffset]="2"
             [ffSfxTrigger]="['click', 'hover']"
           >
-            @let count = materialCount();
-            <app-icon-kingdom [name]="nav.storage.icon" class="zoom-tile" />
-            <span class="text-base font-bold">{{ nav.storage.label }}</span>
+            <app-icon-kingdom
+              [name]="nav.astralprojector.icon"
+              class="zoom-tile"
+            />
+            <span class="text-base font-bold">
+              {{ nav.astralprojector.label }}
+            </span>
+
             <span class="type-meta text-shadow-black">
-              {{ 'kingdomHome.materialsStored' | tPlural: count }}
+              {{ 'kingdomHome.spellsLearned' | tPlural: spellCount }}
             </span>
           </button>
-
-          <button
-            class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
-            (click)="openSubview('armory')"
-            ffSfx="ui-click"
-            [ffSfxOffset]="1"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            @let armoryTotal = armoryCount();
-            <app-icon-kingdom [name]="nav.armory.icon" class="zoom-tile" />
-            <span class="text-base font-bold">{{ nav.armory.label }}</span>
-
-            <ff-bar-progress
-              [value]="armoryTotal"
-              [max]="armoryCapValue()"
-              [color]="armoryColor()"
-            >
-              {{
-                'playKingdomHome.items'
-                  | t
-                    : {
-                        armoryTotal: armoryTotal,
-                        armoryCapValue: armoryCapValue(),
-                      }
-              }}
-            </ff-bar-progress>
-          </button>
-
-          @if (isFeatureAvailable('astralprojector')) {
-            @let spellCount = unlockedAstralSpellCount();
-            <button
-              class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
-              (click)="openSubview('astralprojector')"
-              ffSfx="ui-click"
-              [ffSfxOffset]="2"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              <app-icon-kingdom
-                [name]="nav.astralprojector.icon"
-                class="zoom-tile"
-              />
-              <span class="text-base font-bold">
-                {{ nav.astralprojector.label }}
-              </span>
-
-              <span class="type-meta text-shadow-black">
-                {{ 'kingdomHome.spellsLearned' | tPlural: spellCount }}
-              </span>
-            </button>
-          }
-        </div>
+        }
       </div>
-    </div>
+    </ff-card-section>
 
-    <div class="card shadow-sm bg-section-collections">
-      <div class="card-body p-3 gap-2">
-        <h2 class="type-section-title">
-          {{ 'playKingdomHome.collections' | t }}
-        </h2>
+    <ff-card-section class="bg-section-collections">
+      <span title>{{ 'playKingdomHome.collections' | t }}</span>
 
-        @let showRemembrance = isRemembranceUnlocked();
-        <div
-          class="grid gap-2"
-          [class.grid-cols-2]="!showRemembrance"
-          [class.grid-cols-3]="showRemembrance"
+      @let showRemembrance = isRemembranceUnlocked();
+      <div
+        class="grid gap-2"
+        [class.grid-cols-2]="!showRemembrance"
+        [class.grid-cols-3]="showRemembrance"
+      >
+        <button
+          class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
+          (click)="openSubview('museum')"
+          ffSfx="ui-click"
+          [ffSfxOffset]="3"
+          [ffSfxTrigger]="['click', 'hover']"
         >
+          @let museumEntries = museumCollectibleEntries();
+          @let recipeEntries = museumRecipeEntries();
+          @let foundCollectibles = museumCollectiblesFound();
+          @let foundRecipes = museumRecipesFound();
+
+          <app-icon-kingdom [name]="nav.museum.icon" class="zoom-tile" />
+          <span class="text-base font-bold">{{ nav.museum.label }}</span>
+
+          <ff-bar-progress
+            color="muted"
+            [value]="foundCollectibles"
+            [max]="museumEntries.length"
+          >
+            {{
+              'playKingdomHome.items2'
+                | t
+                  : {
+                      foundCollectibles: foundCollectibles,
+                      total: museumEntries.length,
+                    }
+            }}
+          </ff-bar-progress>
+
+          <ff-bar-progress
+            color="muted"
+            [value]="foundRecipes"
+            [max]="recipeEntries.length"
+          >
+            {{
+              'playKingdomHome.recipes'
+                | t
+                  : {
+                      foundRecipes: foundRecipes,
+                      total: recipeEntries.length,
+                    }
+            }}
+          </ff-bar-progress>
+        </button>
+
+        <button
+          class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
+          (click)="openSubview('bestiary')"
+          ffSfx="ui-click"
+          [ffSfxOffset]="4"
+          [ffSfxTrigger]="['click', 'hover']"
+        >
+          @let bestiaryList = bestiaryEntries();
+          @let discovered = bestiaryDiscoveredCount();
+
+          <app-icon-kingdom [name]="nav.bestiary.icon" class="zoom-tile" />
+          <span class="text-base font-bold">{{ nav.bestiary.label }}</span>
+
+          <ff-bar-progress
+            color="muted"
+            [value]="discovered"
+            [max]="bestiaryList.length"
+          >
+            {{
+              'playKingdomHome.discovered'
+                | t: { discovered: discovered, total: bestiaryList.length }
+            }}
+          </ff-bar-progress>
+        </button>
+
+        @if (showRemembrance) {
+          @let remembrance = remembranceTotal();
           <button
             class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
-            (click)="openSubview('museum')"
-            ffSfx="ui-click"
-            [ffSfxOffset]="3"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            @let museumEntries = museumCollectibleEntries();
-            @let recipeEntries = museumRecipeEntries();
-            @let foundCollectibles = museumCollectiblesFound();
-            @let foundRecipes = museumRecipesFound();
-
-            <app-icon-kingdom [name]="nav.museum.icon" class="zoom-tile" />
-            <span class="text-base font-bold">{{ nav.museum.label }}</span>
-
-            <ff-bar-progress
-              color="muted"
-              [value]="foundCollectibles"
-              [max]="museumEntries.length"
-            >
-              {{
-                'playKingdomHome.items2'
-                  | t
-                    : {
-                        foundCollectibles: foundCollectibles,
-                        total: museumEntries.length,
-                      }
-              }}
-            </ff-bar-progress>
-
-            <ff-bar-progress
-              color="muted"
-              [value]="foundRecipes"
-              [max]="recipeEntries.length"
-            >
-              {{
-                'playKingdomHome.recipes'
-                  | t
-                    : {
-                        foundRecipes: foundRecipes,
-                        total: recipeEntries.length,
-                      }
-              }}
-            </ff-bar-progress>
-          </button>
-
-          <button
-            class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
-            (click)="openSubview('bestiary')"
-            ffSfx="ui-click"
-            [ffSfxOffset]="4"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            @let bestiaryList = bestiaryEntries();
-            @let discovered = bestiaryDiscoveredCount();
-
-            <app-icon-kingdom [name]="nav.bestiary.icon" class="zoom-tile" />
-            <span class="text-base font-bold">{{ nav.bestiary.label }}</span>
-
-            <ff-bar-progress
-              color="muted"
-              [value]="discovered"
-              [max]="bestiaryList.length"
-            >
-              {{
-                'playKingdomHome.discovered'
-                  | t: { discovered: discovered, total: bestiaryList.length }
-              }}
-            </ff-bar-progress>
-          </button>
-
-          @if (showRemembrance) {
-            @let remembrance = remembranceTotal();
-            <button
-              class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
-              (click)="openRemembranceModal()"
-              ffSfx="ui-click"
-              [ffSfxOffset]="5"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              <app-icon-kingdom name="remembrance" class="zoom-tile" />
-              <span class="text-base font-bold">
-                {{ 'playKingdomHome.remembrance' | t }}
-              </span>
-
-              <ff-bar-progress
-                [color]="remembrance.isComplete ? 'success' : 'muted'"
-                [value]="remembrance.current"
-                [max]="remembrance.max"
-              >
-                {{
-                  'playKingdomHome.remembered'
-                    | t: { percent: (remembrance.percent | number) }
-                }}
-              </ff-bar-progress>
-            </button>
-          }
-        </div>
-      </div>
-    </div>
-
-    @if (isFeatureAvailable('workers')) {
-      <div class="card shadow-sm bg-section-workforce">
-        <div class="card-body p-3 gap-2">
-          <h2 class="type-section-title">
-            {{ 'playKingdomHome.workforce' | t }}
-          </h2>
-
-          <div class="grid grid-cols-3 gap-2">
-            <button
-              class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
-              (click)="openSubview('workers')"
-              ffSfx="ui-click"
-              [ffSfxOffset]="5"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              @let levelUpReady = workerLevelUpReadyCount();
-              <app-icon-kingdom [name]="nav.workers.icon" class="zoom-tile" />
-              <span class="text-base font-bold">{{ nav.workers.label }}</span>
-              <span class="type-meta text-shadow-black">
-                {{
-                  'playKingdomHome.workersBusy'
-                    | t
-                      : {
-                          workerBusyCount: workerBusyCount(),
-                          workerTotalCount: workerTotalCount(),
-                        }
-                }}
-              </span>
-              @if (levelUpReady > 0) {
-                <span class="type-meta text-shadow-black">
-                  {{ 'kingdomHome.workersReady' | tPlural: levelUpReady }}
-                </span>
-              }
-            </button>
-          </div>
-        </div>
-      </div>
-    }
-
-    @if (tradeskillButtonViewModels().length > 0) {
-      <div class="card shadow-sm bg-section-crafting">
-        <div class="card-body p-3 gap-2">
-          <h2 class="type-section-title">
-            {{ 'playKingdomHome.crafting' | t }}
-          </h2>
-
-          <div class="grid grid-cols-5 gap-2">
-            @for (
-              tradeskill of tradeskillButtonViewModels();
-              track tradeskill.subview
-            ) {
-              <button
-                type="button"
-                class="btn btn-neutral px-2 flex flex-col justify-center gap-2 h-36"
-                (click)="openSubview(tradeskill.subview)"
-                ffSfx="ui-click"
-                [ffSfxOffset]="$index + 6"
-                [ffSfxTrigger]="['click', 'hover']"
-              >
-                <ff-atlas-image
-                  spritesheet="tradeskill"
-                  [assetName]="tradeskill.sprite"
-                  class="zoom-tile"
-                />
-                <span class="text-base font-bold">
-                  {{
-                    'playKingdomHome.lv'
-                      | t: { label: tradeskill.label, level: tradeskill.level }
-                  }}
-                </span>
-
-                <ff-bar-progress
-                  color="text-xp"
-                  [value]="tradeskill.xpCurrent"
-                  [max]="tradeskill.xpMaximum"
-                >
-                  <ff-text-number-tween [value]="tradeskill.xpCurrent" />
-                  /{{ tradeskill.xpMaximum | number }}
-                </ff-bar-progress>
-
-                @if (tradeskill.hasQueue) {
-                  <ff-bar-progress
-                    color="primary"
-                    [value]="tradeskill.overallPercent"
-                    [max]="tradeskill.activePercent"
-                  >
-                    <div
-                      class="absolute inset-y-0 w-0.5 bg-white"
-                      [style.left.%]="tradeskill.activePercent"
-                    ></div>
-
-                    {{
-                      'kingdomHome.queueItems'
-                        | tPlural: tradeskill.queueUnitsRemaining
-                    }}
-                    ·
-                    {{ tradeskill.totalRemainingLabel }}
-                  </ff-bar-progress>
-                } @else {
-                  <div class="relative w-full h-4 type-meta text-shadow-black">
-                    {{ 'playKingdomHome.notCurrentlyCrafting' | t }}
-                  </div>
-                }
-              </button>
-            }
-          </div>
-        </div>
-      </div>
-    }
-
-    <div class="card shadow-sm">
-      <div class="card-body p-3 gap-2">
-        <h2 class="type-section-title">
-          {{ 'playKingdomHome.kingdomActions' | t }}
-        </h2>
-
-        <div class="flex flex-wrap gap-2">
-          @let raidCount = raidDefenseCount();
-          @if (raidCount > 0) {
-            <button
-              class="btn btn-neutral btn-sm"
-              ffButtonGlow
-              (click)="openRaidDefenseModal()"
-              ffSfx="ui-click"
-              [ffSfxOffset]="0"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              <app-icon-kingdom name="requesteddefenses" class="zoom-inline" />
-              {{ 'playKingdomHome.requestedDefenses' | t }}
-              <span class="badge badge-sm badge-attention">
-                {{ raidCount }}
-              </span>
-            </button>
-          }
-
-          @let claimableTasks = claimableTaskCount();
-          <button
-            class="btn btn-neutral btn-sm"
-            ffButtonGlow
-            [ffButtonGlowActive]="claimableTasks > 0"
-            (click)="openTasksModal()"
+            (click)="openRemembranceModal()"
             ffSfx="ui-click"
             [ffSfxOffset]="5"
             [ffSfxTrigger]="['click', 'hover']"
           >
-            <app-icon-kingdom name="tasks" class="zoom-inline" />
-            {{ 'playKingdomHome.tasks' | t }}
-            @if (claimableTasks > 0) {
-              <span class="badge badge-sm badge-attention">
-                {{ claimableTasks | number }}
+            <app-icon-kingdom name="remembrance" class="zoom-tile" />
+            <span class="text-base font-bold">
+              {{ 'playKingdomHome.remembrance' | t }}
+            </span>
+
+            <ff-bar-progress
+              [color]="remembrance.isComplete ? 'success' : 'muted'"
+              [value]="remembrance.current"
+              [max]="remembrance.max"
+            >
+              {{
+                'playKingdomHome.remembered'
+                  | t: { percent: (remembrance.percent | number) }
+              }}
+            </ff-bar-progress>
+          </button>
+        }
+      </div>
+    </ff-card-section>
+
+    @if (isFeatureAvailable('workers')) {
+      <ff-card-section class="bg-section-workforce">
+        <span title>{{ 'playKingdomHome.workforce' | t }}</span>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
+            (click)="openSubview('workers')"
+            ffSfx="ui-click"
+            [ffSfxOffset]="5"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            @let levelUpReady = workerLevelUpReadyCount();
+            <app-icon-kingdom [name]="nav.workers.icon" class="zoom-tile" />
+            <span class="text-base font-bold">{{ nav.workers.label }}</span>
+            <span class="type-meta text-shadow-black">
+              {{
+                'playKingdomHome.workersBusy'
+                  | t
+                    : {
+                        workerBusyCount: workerBusyCount(),
+                        workerTotalCount: workerTotalCount(),
+                      }
+              }}
+            </span>
+            @if (levelUpReady > 0) {
+              <span class="type-meta text-shadow-black">
+                {{ 'kingdomHome.workersReady' | tPlural: levelUpReady }}
               </span>
             }
           </button>
+        </div>
+      </ff-card-section>
+    }
 
-          @if (boughtRumorCount() > 0) {
+    @if (tradeskillButtonViewModels().length > 0) {
+      <ff-card-section class="bg-section-crafting">
+        <span title>{{ 'playKingdomHome.crafting' | t }}</span>
+
+        <div class="grid grid-cols-5 gap-2">
+          @for (
+            tradeskill of tradeskillButtonViewModels();
+            track tradeskill.subview
+          ) {
             <button
-              class="btn btn-neutral btn-sm"
-              (click)="openRumorsModal()"
+              type="button"
+              class="btn btn-neutral px-2 flex flex-col justify-center gap-2 h-36"
+              (click)="openSubview(tradeskill.subview)"
               ffSfx="ui-click"
-              [ffSfxOffset]="6"
+              [ffSfxOffset]="$index + 6"
               [ffSfxTrigger]="['click', 'hover']"
             >
-              <app-icon-kingdom name="rumor" class="zoom-inline" />
-              {{ 'playKingdomHome.rumors' | t }}
-            </button>
-          }
-
-          <button
-            class="btn btn-neutral btn-sm"
-            (click)="openImprovementsModal()"
-            ffSfx="ui-click"
-            [ffSfxOffset]="7"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            <app-icon-kingdom name="improvements" class="zoom-inline" />
-            {{ 'playKingdomHome.improvements' | t }}
-          </button>
-
-          @if (isFeatureAvailable('workshop')) {
-            <button
-              class="btn btn-neutral btn-sm"
-              (click)="openSubview('workshop')"
-              ffSfx="ui-click"
-              [ffSfxOffset]="2"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              <app-icon-kingdom
-                [name]="nav.workshop.icon"
-                class="zoom-inline"
+              <ff-atlas-image
+                spritesheet="tradeskill"
+                [assetName]="tradeskill.sprite"
+                class="zoom-tile"
               />
-              {{ nav.workshop.label }}
-            </button>
-          }
+              <span class="text-base font-bold">
+                {{
+                  'playKingdomHome.lv'
+                    | t: { label: tradeskill.label, level: tradeskill.level }
+                }}
+              </span>
 
-          @if (isFeatureAvailable('commissions')) {
-            <button
-              class="btn btn-neutral btn-sm"
-              (click)="openSubview('commissions')"
-              ffSfx="ui-click"
-              [ffSfxOffset]="3"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              <app-icon-kingdom
-                [name]="nav.commissions.icon"
-                class="zoom-inline"
-              />
-              {{ nav.commissions.label }}
-            </button>
-          }
+              <ff-bar-progress
+                color="text-xp"
+                [value]="tradeskill.xpCurrent"
+                [max]="tradeskill.xpMaximum"
+              >
+                <ff-text-number-tween [value]="tradeskill.xpCurrent" />
+                /{{ tradeskill.xpMaximum | number }}
+              </ff-bar-progress>
 
-          @if (isFeatureAvailable('edicts')) {
-            <button
-              class="btn btn-neutral btn-sm"
-              (click)="openSubview('edicts')"
-              ffSfx="ui-click"
-              [ffSfxOffset]="4"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              <app-icon-kingdom [name]="nav.edicts.icon" class="zoom-inline" />
-              {{ nav.edicts.label }}
-            </button>
-          }
+              @if (tradeskill.hasQueue) {
+                <ff-bar-progress
+                  color="primary"
+                  [value]="tradeskill.overallPercent"
+                  [max]="tradeskill.activePercent"
+                >
+                  <div
+                    class="absolute inset-y-0 w-0.5 bg-white"
+                    [style.left.%]="tradeskill.activePercent"
+                  ></div>
 
-          @if (isFeatureAvailable('colosseum')) {
-            <button
-              class="btn btn-neutral btn-sm"
-              (click)="openSubview('colosseum')"
-              ffSfx="ui-click"
-              [ffSfxOffset]="4"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              <app-icon-kingdom
-                [name]="nav.colosseum.icon"
-                class="zoom-inline"
-              />
-              {{ nav.colosseum.label }}
-            </button>
-          }
-
-          @if (canReclass()) {
-            <button
-              class="btn btn-neutral btn-sm"
-              [disabled]="!isAtKingdomCurrently()"
-              [ffDisabledText]="'playKingdomHome.reclassHeroesThisMust' | t"
-              (click)="openReclassModal()"
-              ffButton="ui-click"
-              [ffSoundOffset]="1"
-            >
-              <app-icon-kingdom name="reclass" class="zoom-inline" />
-              {{ 'playKingdomHome.reclassHeroes' | t }}
-            </button>
-          }
-
-          @if (!isKingdomHome()) {
-            <button
-              class="btn btn-neutral btn-sm"
-              [disabled]="!isAtKingdomCurrently()"
-              [ffDisabledText]="'playKingdomHome.setTheDuchyAs' | t"
-              (click)="resetHome()"
-              ffButton="ui-click"
-              [ffSoundOffset]="4"
-            >
-              <app-icon-kingdom name="sethome" class="zoom-inline" />
-              {{ 'playKingdomHome.setHome' | t }}
+                  {{
+                    'kingdomHome.queueItems'
+                      | tPlural: tradeskill.queueUnitsRemaining
+                  }}
+                  ·
+                  {{ tradeskill.totalRemainingLabel }}
+                </ff-bar-progress>
+              } @else {
+                <div class="relative w-full h-4 type-meta text-shadow-black">
+                  {{ 'playKingdomHome.notCurrentlyCrafting' | t }}
+                </div>
+              }
             </button>
           }
         </div>
+      </ff-card-section>
+    }
+
+    <ff-card-section>
+      <span title>{{ 'playKingdomHome.kingdomActions' | t }}</span>
+
+      <div class="flex flex-wrap gap-2">
+        @let raidCount = raidDefenseCount();
+        @if (raidCount > 0) {
+          <button
+            class="btn btn-neutral btn-sm"
+            ffButtonGlow
+            (click)="openRaidDefenseModal()"
+            ffSfx="ui-click"
+            [ffSfxOffset]="0"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            <app-icon-kingdom name="requesteddefenses" class="zoom-inline" />
+            {{ 'playKingdomHome.requestedDefenses' | t }}
+            <span class="badge badge-sm badge-attention">
+              {{ raidCount }}
+            </span>
+          </button>
+        }
+
+        @let claimableTasks = claimableTaskCount();
+        <button
+          class="btn btn-neutral btn-sm"
+          ffButtonGlow
+          [ffButtonGlowActive]="claimableTasks > 0"
+          (click)="openTasksModal()"
+          ffSfx="ui-click"
+          [ffSfxOffset]="5"
+          [ffSfxTrigger]="['click', 'hover']"
+        >
+          <app-icon-kingdom name="tasks" class="zoom-inline" />
+          {{ 'playKingdomHome.tasks' | t }}
+          @if (claimableTasks > 0) {
+            <span class="badge badge-sm badge-attention">
+              {{ claimableTasks | number }}
+            </span>
+          }
+        </button>
+
+        @if (boughtRumorCount() > 0) {
+          <button
+            class="btn btn-neutral btn-sm"
+            (click)="openRumorsModal()"
+            ffSfx="ui-click"
+            [ffSfxOffset]="6"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            <app-icon-kingdom name="rumor" class="zoom-inline" />
+            {{ 'playKingdomHome.rumors' | t }}
+          </button>
+        }
+
+        <button
+          class="btn btn-neutral btn-sm"
+          (click)="openImprovementsModal()"
+          ffSfx="ui-click"
+          [ffSfxOffset]="7"
+          [ffSfxTrigger]="['click', 'hover']"
+        >
+          <app-icon-kingdom name="improvements" class="zoom-inline" />
+          {{ 'playKingdomHome.improvements' | t }}
+        </button>
+
+        @if (isFeatureAvailable('workshop')) {
+          <button
+            class="btn btn-neutral btn-sm"
+            (click)="openSubview('workshop')"
+            ffSfx="ui-click"
+            [ffSfxOffset]="2"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            <app-icon-kingdom [name]="nav.workshop.icon" class="zoom-inline" />
+            {{ nav.workshop.label }}
+          </button>
+        }
+
+        @if (isFeatureAvailable('commissions')) {
+          <button
+            class="btn btn-neutral btn-sm"
+            (click)="openSubview('commissions')"
+            ffSfx="ui-click"
+            [ffSfxOffset]="3"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            <app-icon-kingdom
+              [name]="nav.commissions.icon"
+              class="zoom-inline"
+            />
+            {{ nav.commissions.label }}
+          </button>
+        }
+
+        @if (isFeatureAvailable('edicts')) {
+          <button
+            class="btn btn-neutral btn-sm"
+            (click)="openSubview('edicts')"
+            ffSfx="ui-click"
+            [ffSfxOffset]="4"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            <app-icon-kingdom [name]="nav.edicts.icon" class="zoom-inline" />
+            {{ nav.edicts.label }}
+          </button>
+        }
+
+        @if (isFeatureAvailable('colosseum')) {
+          <button
+            class="btn btn-neutral btn-sm"
+            (click)="openSubview('colosseum')"
+            ffSfx="ui-click"
+            [ffSfxOffset]="4"
+            [ffSfxTrigger]="['click', 'hover']"
+          >
+            <app-icon-kingdom [name]="nav.colosseum.icon" class="zoom-inline" />
+            {{ nav.colosseum.label }}
+          </button>
+        }
+
+        @if (canReclass()) {
+          <button
+            class="btn btn-neutral btn-sm"
+            [disabled]="!isAtKingdomCurrently()"
+            [ffDisabledText]="'playKingdomHome.reclassHeroesThisMust' | t"
+            (click)="openReclassModal()"
+            ffButton="ui-click"
+            [ffSoundOffset]="1"
+          >
+            <app-icon-kingdom name="reclass" class="zoom-inline" />
+            {{ 'playKingdomHome.reclassHeroes' | t }}
+          </button>
+        }
+
+        @if (!isKingdomHome()) {
+          <button
+            class="btn btn-neutral btn-sm"
+            [disabled]="!isAtKingdomCurrently()"
+            [ffDisabledText]="'playKingdomHome.setTheDuchyAs' | t"
+            (click)="resetHome()"
+            ffButton="ui-click"
+            [ffSoundOffset]="4"
+          >
+            <app-icon-kingdom name="sethome" class="zoom-inline" />
+            {{ 'playKingdomHome.setHome' | t }}
+          </button>
+        }
       </div>
-    </div>
+    </ff-card-section>
   </div>
 </ff-card-page>

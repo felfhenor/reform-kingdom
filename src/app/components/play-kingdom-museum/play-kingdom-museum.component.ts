@@ -40,11 +40,13 @@ import {
   type RecipeContent,
   type RecipeId,
 } from '@interfaces';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-play-kingdom-museum',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFBadgeCountComponent,
     ButtonKingdomBackComponent,
     TPipe,
     FFTriggerTabsDirective,

@@ -25,11 +25,13 @@ import type {
   CombatOrderClauseId,
   CombatOrderCondition,
 } from '@interfaces';
+import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 @Component({
   selector: 'app-modal-hero-combat-orders',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAlertComponent,
     TPipe,
     FFBlankSlateComponent,
     FFModalComponent,

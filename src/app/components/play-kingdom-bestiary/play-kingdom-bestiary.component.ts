@@ -14,7 +14,6 @@ import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/butt
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { DetailBestiaryMonsterComponent } from '@components/detail-bestiary-monster/detail-bestiary-monster.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
@@ -25,11 +24,15 @@ import {
   getBestiaryEntries,
 } from '@helpers/kingdom/bestiary.ui';
 import type { BestiaryEntry, MonsterId } from '@interfaces';
+import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
+import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-play-kingdom-bestiary',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFBadgeCountComponent,
+    FFIconUnknownComponent,
     TPipe,
     ContentNamePipe,
     FFKeyboardDirective,
@@ -39,7 +42,6 @@ import type { BestiaryEntry, MonsterId } from '@interfaces';
     DetailBestiaryMonsterComponent,
     FFCardPageComponent,
     FFIconComponent,
-    IconUnknownComponent,
     ButtonKingdomBackComponent,
     FFListReflowDirective,
     FFListRowDirective,

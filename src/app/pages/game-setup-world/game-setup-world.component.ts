@@ -72,6 +72,7 @@ import {
 import { AnimationService } from '@services/animation.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy, uniq } from 'es-toolkit/compat';
+import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 const STARTING_JOB_NAMES = ['Warrior', 'Magician', 'Healer', 'Ranger'];
 
@@ -91,6 +92,7 @@ const heroPickSchema = schema<HeroPick>((hero) => {
   selector: 'app-game-setup-world',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAlertComponent,
     TPipe,
     ContentNamePipe,
     ContentShorthandPipe,

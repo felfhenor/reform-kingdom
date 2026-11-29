@@ -86,7 +86,7 @@
       </h1>
 
       @if (missingMods().length > 0) {
-        <div role="alert" class="alert alert-error flex flex-col items-start">
+        <ff-alert color="error" class="flex flex-col items-start">
           <span>{{ 'mods.yourSavefileCanT' | t }}</span>
           <ul class="list-disc pl-6">
             @for (missing of missingMods(); track $index) {
@@ -100,7 +100,7 @@
           >
             {{ 'mods.reloadGame' | t }}
           </button>
-        </div>
+        </ff-alert>
       }
 
       @if (translationReport(); as report) {

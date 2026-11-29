@@ -1,85 +1,78 @@
-<div class="card shadow-sm">
-  <div class="card-body p-3 gap-2">
-    <h2 class="type-section-title">
-      {{ 'panelTownCrafting.tradeskillLevels' | t }}
-    </h2>
+<ff-card-section>
+  <span title>{{ 'panelTownCrafting.tradeskillLevels' | t }}</span>
 
-    <div class="flex flex-wrap gap-2">
-      @for (row of tradeskillLevelRows(); track row.tradeskillId) {
+  <div class="flex flex-wrap gap-2">
+    @for (row of tradeskillLevelRows(); track row.tradeskillId) {
+      <div
+        ffAllowFocus
+        class="relative w-16 h-16 shrink-0"
+        [tp]="tradeskillTooltip(row)"
+        [tpPlacement]="'top'"
+      >
+        <ff-slot-icon-blank>
+          <ff-atlas-image spritesheet="tradeskill" [assetName]="row.sprite" />
+        </ff-slot-icon-blank>
+        @if (row.isSpecialty) {
+          <span class="absolute top-1 right-1">
+            <ff-icon
+              name="gameSevenPointedStar"
+              size="badge"
+              class="text-warning drop-shadow"
+            />
+          </span>
+        }
+        <span
+          class="absolute bottom-0 inset-x-0 text-center text-xs text-shadow-black tabular-nums"
+        >
+          {{ 'panelTownCrafting.lv' | t: { level: (row.level | number) } }}
+        </span>
+      </div>
+    }
+  </div>
+</ff-card-section>
+
+<ff-card-section>
+  <span title>{{ 'panelTownCrafting.craftingQueue' | t }}</span>
+  <span actions class="flex items-center gap-2">
+    <ff-badge-count
+      [current]="craftQueueRows().length"
+      [max]="craftQueueSlots().length"
+    />
+  </span>
+
+  <div class="flex flex-wrap gap-2">
+    @for (_ of craftQueueSlots(); track $index) {
+      @let row = craftQueueRows()[$index];
+      @if (row && row.resultDisplay; as item) {
+        <app-tooltip-recipe-preview
+          #preview
+          [recipe]="row.recipe"
+          [name]="row.recipe | contentName"
+        />
+
         <div
           ffAllowFocus
           class="relative w-16 h-16 shrink-0"
-          [tp]="tradeskillTooltip(row)"
+          [tp]="preview.template()"
           [tpPlacement]="'top'"
         >
-          <ff-slot-icon-blank>
-            <ff-atlas-image spritesheet="tradeskill" [assetName]="row.sprite" />
-          </ff-slot-icon-blank>
-          @if (row.isSpecialty) {
-            <span class="absolute top-1 right-1">
-              <ff-icon
-                name="gameSevenPointedStar"
-                size="badge"
-                class="text-warning drop-shadow"
-              />
-            </span>
-          }
-          <span
-            class="absolute bottom-0 inset-x-0 text-center text-xs text-shadow-black tabular-nums"
+          <app-slot-rarity-outline
+            [entry]="item"
+            [spritesheet]="item.spritesheet"
+            [backdropSprite]="item.backdropSprite"
           >
-            {{ 'panelTownCrafting.lv' | t: { level: (row.level | number) } }}
-          </span>
+            <span text-banner-top class="tabular-nums">
+              {{ row.remaining }}
+            </span>
+          </app-slot-rarity-outline>
+        </div>
+      } @else {
+        <div
+          class="relative w-16 h-16 shrink-0 outline-2 outline-offset-[-2px] outline-gray-500"
+        >
+          <ff-slot-icon-blank></ff-slot-icon-blank>
         </div>
       }
-    </div>
+    }
   </div>
-</div>
-
-<div class="card shadow-sm">
-  <div class="card-body p-3 gap-2">
-    <h2 class="type-section-title justify-between">
-      {{ 'panelTownCrafting.craftingQueue' | t }}
-      <span class="badge badge-sm badge-data tabular-nums">
-        {{ craftQueueRows().length | number }}/{{
-          craftQueueSlots().length | number
-        }}
-      </span>
-    </h2>
-
-    <div class="flex flex-wrap gap-2">
-      @for (_ of craftQueueSlots(); track $index) {
-        @let row = craftQueueRows()[$index];
-        @if (row && row.resultDisplay; as item) {
-          <app-tooltip-recipe-preview
-            #preview
-            [recipe]="row.recipe"
-            [name]="row.recipe | contentName"
-          />
-
-          <div
-            ffAllowFocus
-            class="relative w-16 h-16 shrink-0"
-            [tp]="preview.template()"
-            [tpPlacement]="'top'"
-          >
-            <app-slot-rarity-outline
-              [entry]="item"
-              [spritesheet]="item.spritesheet"
-              [backdropSprite]="item.backdropSprite"
-            >
-              <span text-banner-top class="tabular-nums">
-                {{ row.remaining }}
-              </span>
-            </app-slot-rarity-outline>
-          </div>
-        } @else {
-          <div
-            class="relative w-16 h-16 shrink-0 outline-2 outline-offset-[-2px] outline-gray-500"
-          >
-            <ff-slot-icon-blank></ff-slot-icon-blank>
-          </div>
-        }
-      }
-    </div>
-  </div>
-</div>
+</ff-card-section>

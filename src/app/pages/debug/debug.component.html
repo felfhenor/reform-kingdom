@@ -114,7 +114,7 @@
             }
 
             @if (state.error) {
-              <div class="alert alert-error">{{ state.error }}</div>
+              <ff-alert color="error">{{ state.error }}</ff-alert>
             } @else if (state.result) {
               <details class="mt-2">
                 <summary class="cursor-pointer font-bold">

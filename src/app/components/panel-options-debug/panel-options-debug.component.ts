@@ -66,10 +66,12 @@ import type {
 import { ALL_TRADESKILLS } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { sortBy } from 'es-toolkit/compat';
+import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 @Component({
   selector: 'app-panel-options-debug',
   imports: [
+    FFCardSectionComponent,
     AnalyticsClickDirective,
     FormsModule,
     NgSelectComponent,
