@@ -70,6 +70,7 @@ export class FFFocusService {
   private nextOrder = 0;
   private focusOnChangeHeld = false;
   private nextFrameId?: number;
+  private landingFrameId?: number;
 
   constructor() {
     const unregisters = [
@@ -95,6 +96,8 @@ export class FFFocusService {
       document.removeEventListener('focusin', this.remember);
       if (this.nextFrameId !== undefined)
         cancelAnimationFrame(this.nextFrameId);
+      if (this.landingFrameId !== undefined)
+        cancelAnimationFrame(this.landingFrameId);
     });
   }
 
@@ -264,16 +267,32 @@ export class FFFocusService {
     );
   }
 
+  // Lands next frame, so stops that only exist in gamepad mode have rendered after the input that switched to it.
   private focusInitial(scope: HTMLElement): void {
+    if (this.landingFrameId !== undefined) {
+      cancelAnimationFrame(this.landingFrameId);
+    }
+    const focusedBefore = document.activeElement;
+    this.landingFrameId = requestAnimationFrame(() => {
+      this.landingFrameId = undefined;
+      if (scope !== this.topScope()) return;
+      // Someone else placed focus meanwhile; keep theirs.
+      const moved = document.activeElement !== focusedBefore;
+      if (moved && this.focusedIn(scope)) return;
+
+      const target = this.initialTarget(scope);
+      if (target) this.focus(target);
+    });
+  }
+
+  private initialTarget(scope: HTMLElement): HTMLElement | undefined {
     const root = this.activeRootIn(scope);
     const remembered = root ? this.remembered.get(root) : undefined;
     const lastRect = root ? this.rememberedRects.get(root) : undefined;
-    const target =
-      remembered && isFocusable(remembered) && scope.contains(remembered)
-        ? remembered
-        : (this.landingIn(root ?? scope, lastRect) ??
+    return remembered && isFocusable(remembered) && scope.contains(remembered)
+      ? remembered
+      : (this.landingIn(root ?? scope, lastRect) ??
           this.landingIn(scope, lastRect));
-    if (target) this.focus(target);
   }
 
   // Prefers a "current" element (selected row, active section), nearest to where focus was lost if known.

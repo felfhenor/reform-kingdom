@@ -18,7 +18,9 @@
   .bar-progress-fill,
   .modal-box,
   .ff-spotlight-outline,
-  .ff-spotlight-callout {
+  .ff-spotlight-callout,
+  ff-input-prompt,
+  ff-input-prompt > .ff-glyph {
     transition: none;
   }
 

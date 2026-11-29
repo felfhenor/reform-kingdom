@@ -31,10 +31,9 @@ import { HotkeysService } from '@ngneat/hotkeys';
   },
   template: `
     @if (ffPadAction(); as action) {
-      <!-- Row-scoped glyphs keep their space when hidden, so every row's button stays the same width. -->
       <ff-input-prompt
         [action]="action"
-        [class.invisible]="!!within() && !withinFocused()"
+        [collapsed]="!!within() && !withinFocused()"
       />
     }
     <ng-content />

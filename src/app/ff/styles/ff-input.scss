@@ -95,9 +95,43 @@ html.ff-input-gamepad .ff-focus-row:focus {
   filter: none;
 }
 
-// Row glyphs keep their space on every row but only show on the focused one.
+ff-input-prompt {
+  --ff-prompt-collapse: calc(-1 * var(--ff-prompt-gap, 0px));
+  transition:
+    margin-inline 150ms ease-out,
+    padding-inline 150ms ease-out;
+
+  > .ff-glyph {
+    transition:
+      width 150ms ease-out,
+      opacity 150ms ease-out;
+  }
+}
+
+@starting-style {
+  ff-input-prompt > .ff-glyph {
+    width: 0;
+    opacity: 0;
+  }
+}
+
+// Hidden glyphs take no room, so a button or row only stretches while its glyph shows.
+.ff-prompt-collapsed,
 .ff-focus-row:not(:focus-within) .ff-row-glyph {
-  visibility: hidden;
+  // Menu items pad their direct children, which would leave an empty box behind.
+  padding-inline: 0;
+
+  > .ff-glyph {
+    width: 0;
+    opacity: 0;
+  }
+
+  // Cancel the gap after the glyph (its neighbor may be a bare text node), or before it when it trails other elements.
+  margin-inline-end: var(--ff-prompt-collapse);
+
+  &:last-child:not(:first-child) {
+    margin-inline: var(--ff-prompt-collapse) 0;
+  }
 }
 
 // Room the fixed prompt bar takes at the bottom of the screen, for layouts pinned to the bottom edge.
