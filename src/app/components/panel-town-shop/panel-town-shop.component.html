@@ -39,7 +39,7 @@
           />
 
           <button
-            appListRow
+            ffListRow
             [disabled]="row.price === undefined || !row.affordable"
             [tp]="item ? preview.template() : undefined"
             [tpPlacement]="'top'"
@@ -81,13 +81,13 @@
         }
       </div>
     } @else {
-      <app-blank-slate>
+      <ff-blank-slate>
         @if (sellsNothing) {
           {{ 'panelTownShop.townShopsSellNo' | t }}
         } @else {
           {{ 'panelTownShop.thisTownSShop' | t }}
         }
-      </app-blank-slate>
+      </ff-blank-slate>
     }
   </div>
 </div>

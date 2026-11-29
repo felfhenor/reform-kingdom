@@ -11,7 +11,7 @@ import {
   LOCALE_ID,
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { ModalComponent } from '@components/modal/modal.component';
@@ -47,7 +47,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFFocusRowDirective,
     FFButtonComponent,
     AtlasImageComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     DetailCollectibleEffectsComponent,
     ModalComponent,
     RowCurrencyCostComponent,

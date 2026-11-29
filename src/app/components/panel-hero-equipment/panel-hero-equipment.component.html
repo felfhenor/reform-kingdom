@@ -7,9 +7,9 @@
     <div class="flex items-center gap-4">
       <!-- Native 64px, not the 80px paperdoll size, to leave height for the Stats/Equipment columns. -->
       <div class="relative overflow-hidden shrink-0 w-[64px] h-[64px]">
-        <app-slot-icon-blank>
+        <ff-slot-icon-blank>
           <app-icon-job [job]="job()" />
-        </app-slot-icon-blank>
+        </ff-slot-icon-blank>
       </div>
 
       <div class="flex flex-col flex-1 items-start gap-2 min-w-0">
@@ -77,7 +77,7 @@
 
     <div class="flex items-center justify-between gap-2">
       <div [appHideUntilLevel]="3" class="flex">
-        <app-slot-button-container
+        <ff-slot-button-container
           [disabled]="!isAtKingdomCurrently()"
           [helpText]="'panelHeroEquipment.promoteAHeroTo' | t"
         >
@@ -92,9 +92,9 @@
           >
             <app-icon name="tablerChevronLeft" />
           </button>
-        </app-slot-button-container>
+        </ff-slot-button-container>
 
-        <app-slot-button-container
+        <ff-slot-button-container
           [disabled]="!isAtKingdomCurrently()"
           [helpText]="'panelHeroEquipment.demoteAHeroTo' | t"
         >
@@ -109,11 +109,11 @@
           >
             <app-icon name="tablerChevronRight" />
           </button>
-        </app-slot-button-container>
+        </ff-slot-button-container>
       </div>
 
       <div class="flex gap-2 ms-auto">
-        <app-slot-button-container
+        <ff-slot-button-container
           [disabled]="!equipmentModifiable()"
           [helpText]="'panelHeroEquipment.optimizeThisHerosGear' | t"
         >
@@ -128,7 +128,7 @@
           >
             {{ 'panelHeroEquipment.optimize' | t }}
           </button>
-        </app-slot-button-container>
+        </ff-slot-button-container>
 
         <button
           type="button"
@@ -153,7 +153,7 @@
         }
 
         @if (hasBurstOptions()) {
-          <app-slot-button-container
+          <ff-slot-button-container
             [disabled]="!equipmentModifiable()"
             [helpText]="'panelHeroEquipment.changeTheBurstSkill' | t"
           >
@@ -167,7 +167,7 @@
             >
               {{ 'panelHeroEquipment.burstSkill' | t }}
             </button>
-          </app-slot-button-container>
+          </ff-slot-button-container>
         }
 
         <button

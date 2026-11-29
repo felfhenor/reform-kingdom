@@ -13,17 +13,17 @@ import {
 } from '@angular/core';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
 import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { PanelKingdomWorkersAssignmentCraftComponent } from '@components/panel-kingdom-workers-assignment-craft/panel-kingdom-workers-assignment-craft.component';
 import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-kingdom-workers-assignment-node/panel-kingdom-workers-assignment-node.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
@@ -80,8 +80,8 @@ type EntryStatusDisplay = {
     ContentDescriptionPipe,
     ContentNamePipe,
     FFFocusOnChangeDirective,
-    BlankSlateComponent,
-    CardPageComponent,
+    FFBlankSlateComponent,
+    FFCardPageComponent,
     ButtonKingdomBackComponent,
     AtlasAnimationComponent,
     BarProgressComponent,
@@ -90,8 +90,8 @@ type EntryStatusDisplay = {
     SpriteNodeComponent,
     DecimalPipe,
     TippyDirective,
-    SlotIconBlankComponent,
-    ListRowDirective,
+    FFSlotIconBlankComponent,
+    FFListRowDirective,
     SFXDirective,
     FFButtonComponent,
     TutorialTargetDirective,

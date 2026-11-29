@@ -1,4 +1,4 @@
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>
     <ng-content select="[header]" />
   </span>
@@ -67,11 +67,11 @@
     }
 
     @if (showGrid() && pagedEntries().length === 0) {
-      <app-blank-slate
+      <ff-blank-slate
         class="text-center w-full flex items-center justify-center"
       >
         {{ emptyMessage() }}
-      </app-blank-slate>
+      </ff-blank-slate>
     }
 
     <div
@@ -88,4 +88,4 @@
       }
     </div>
   </div>
-</app-card-page>
+</ff-card-page>

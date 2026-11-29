@@ -2,13 +2,13 @@
 
 <div class="flex gap-4">
   @if (e.discovered) {
-    <app-slot-icon-blank class="shrink-0">
+    <ff-slot-icon-blank class="shrink-0">
       <app-atlas-animation
         spritesheet="monster"
         [assetName]="e.monster.sprite"
         [frames]="e.monster.frames"
       />
-    </app-slot-icon-blank>
+    </ff-slot-icon-blank>
 
     <div class="flex flex-col gap-2">
       <div class="flex items-center gap-2">

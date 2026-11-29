@@ -11,7 +11,7 @@ import {
   LOCALE_ID,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotCaravanTokenTradeComponent } from '@components/slot-caravan-token-trade/slot-caravan-token-trade.component';
@@ -59,7 +59,7 @@ import type {
     TPipe,
     ContentDescriptionPipe,
     ContentNamePipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     SlotCaravanTradeComponent,
     SlotCaravanTokenTradeComponent,
     SlotCommissionComponent,

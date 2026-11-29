@@ -1,4 +1,4 @@
-<app-card-page heightProfile="full" appTutorialTarget="kingdom-subview-workers">
+<ff-card-page heightProfile="full" appTutorialTarget="kingdom-subview-workers">
   <span header class="flex items-center gap-2">
     {{ 'playKingdomWorkers.quartermasterSAnnex' | t }}
     <span class="badge badge-sm badge-data tabular-nums">
@@ -21,14 +21,14 @@
             @let display = entryStatusDisplay(entry);
 
             <button
-              appListRow
-              [listRowSelected]="entry.id === selected?.id"
+              ffListRow
+              [ffListRowSelected]="entry.id === selected?.id"
               (click)="selectWorker(entry.id)"
               appSfx="ui-click"
               [sfxOffset]="$index"
               [sfxTrigger]="['click', 'hover']"
             >
-              <app-slot-icon-blank class="relative">
+              <ff-slot-icon-blank class="relative">
                 <app-atlas-animation
                   spritesheet="worker"
                   [assetName]="entry.content.sprite"
@@ -42,7 +42,7 @@
                     [tp]="'playKingdomWorkers.thisWorkerIsReady' | t"
                   />
                 }
-              </app-slot-icon-blank>
+              </ff-slot-icon-blank>
 
               <div class="flex flex-col min-w-0">
                 <span class="type-entity-name truncate">
@@ -70,9 +70,9 @@
               </div>
             </button>
           } @empty {
-            <app-blank-slate>
+            <ff-blank-slate>
               {{ 'playKingdomWorkers.noWorkersRescuedYet' | t }}
-            </app-blank-slate>
+            </ff-blank-slate>
           }
         </div>
       </div>
@@ -86,13 +86,13 @@
 
           <div class="flex items-center gap-4">
             <div class="shrink-0">
-              <app-slot-icon-blank>
+              <ff-slot-icon-blank>
                 <app-atlas-animation
                   spritesheet="worker"
                   [assetName]="entry.content.sprite"
                   [frames]="entry.content.frames"
                 />
-              </app-slot-icon-blank>
+              </ff-slot-icon-blank>
             </div>
 
             <div class="flex flex-col items-start gap-2 w-[600px] min-w-0">
@@ -184,11 +184,11 @@
             }
           </div>
         } @else {
-          <app-blank-slate>
+          <ff-blank-slate>
             {{ 'playKingdomWorkers.noWorkerSelected' | t }}
-          </app-blank-slate>
+          </ff-blank-slate>
         }
       </div>
     </div>
   </div>
-</app-card-page>
+</ff-card-page>

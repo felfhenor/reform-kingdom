@@ -13,14 +13,14 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { PanelHeroesSkillTreeDetailComponent } from '@components/panel-heroes-skill-tree-detail/panel-heroes-skill-tree-detail.component';
 import { PanelHeroesSkillTreeGridComponent } from '@components/panel-heroes-skill-tree-grid/panel-heroes-skill-tree-grid.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -64,16 +64,16 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     DecimalPipe,
     ButtonKingdomBackComponent,
     FFButtonComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     PanelHeroesSkillTreeDetailComponent,
     PanelHeroesSkillTreeGridComponent,
     RowCurrencyCostComponent,
     SFXDirective,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
     SweetAlert2Module,
     TabsHeroComponent,
     IconComponent,

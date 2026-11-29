@@ -10,14 +10,14 @@ import {
   computed,
   signal,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { activeTrainerNode } from '@helpers/engine/ui';
@@ -47,10 +47,10 @@ import type {
     ModalComponent,
     RowCurrencyCostComponent,
     RowTrainerTeachingComponent,
-    ListRowDirective,
+    FFListRowDirective,
     SFXDirective,
-    SlotIconBlankComponent,
-    BlankSlateComponent,
+    FFSlotIconBlankComponent,
+    FFBlankSlateComponent,
   ],
   templateUrl: './modal-trainer-visit.component.html',
 })

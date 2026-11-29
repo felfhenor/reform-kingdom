@@ -4,7 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { ButtonGlowDirective } from '@directives/button-glow.directive';
+import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { IconComponent } from '@components/icon/icon.component';
 import type { GameElement } from '@interfaces';
 import { GameElementIcon } from '@interfaces';
@@ -12,13 +12,13 @@ import { GameElementIcon } from '@interfaces';
 @Component({
   selector: 'app-icon-element-charge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ButtonGlowDirective, IconComponent],
+  imports: [FFButtonGlowDirective, IconComponent],
   template: `
     <span
       class="flex items-center justify-center border-2 leading-none"
       [class]="classes()"
-      appButtonGlow
-      [buttonGlowActive]="canGlow() && filled()"
+      ffButtonGlow
+      [ffButtonGlowActive]="canGlow() && filled()"
     >
       <app-icon [name]="icon()" [size]="size() === 'sm' ? 'badge' : 'row'" />
     </span>

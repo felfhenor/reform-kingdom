@@ -18,7 +18,7 @@ import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ModalLootFiltersComponent } from '@components/modal-loot-filters/modal-loot-filters.component';
 import { PagePagedGridComponent } from '@components/page-paged-grid/page-paged-grid.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { modalOpen } from '@helpers/engine/modal-stack';
 import { notifySuccess, notifyWarning } from '@helpers/engine/notify';
@@ -54,7 +54,7 @@ import { sum } from 'es-toolkit/compat';
     TPluralPipe,
     FFButtonComponent,
     SlotArmoryItemComponent,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
     CurrencyCostComponent,
     ModalLootFiltersComponent,
     PagePagedGridComponent,

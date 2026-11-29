@@ -32,7 +32,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
@@ -238,7 +238,7 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
     FFReorderListDirective,
     FFStepperDirective,
     FFSelectDirective,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ListReflowDirective,
     ListReflowDragDirective,
     IconComponent,

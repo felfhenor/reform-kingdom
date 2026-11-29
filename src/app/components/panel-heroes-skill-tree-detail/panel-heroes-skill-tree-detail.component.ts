@@ -12,7 +12,7 @@ import {
   LOCALE_ID,
   output,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { DetailSkillPreviewComponent } from '@components/detail-skill-preview/detail-skill-preview.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { RowItemStatsComponent } from '@components/row-item-stats/row-item-stats.component';
@@ -59,7 +59,7 @@ import { AnimationService } from '@services/animation.service';
   imports: [
     EnumLabelPipe,
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     DecimalPipe,
     IconItemPreviewComponent,
     RowItemStatsComponent,

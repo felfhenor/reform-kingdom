@@ -1,9 +1,9 @@
 @let hero = character();
 @let context = skillContext();
 @if (!job()) {
-  <app-blank-slate>
+  <ff-blank-slate>
     {{ 'panelHeroCombatOrders.noHeroSelected' | t }}
-  </app-blank-slate>
+  </ff-blank-slate>
 } @else {
   <div class="card shadow-sm">
     <div class="card-body p-3 gap-2">

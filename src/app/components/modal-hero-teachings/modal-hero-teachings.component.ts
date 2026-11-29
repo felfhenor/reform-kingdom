@@ -8,7 +8,7 @@ import {
   linkedSignal,
   untracked,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { ModalComponent } from '@components/modal/modal.component';
@@ -32,7 +32,7 @@ import { sumBy } from 'es-toolkit/compat';
     TPipe,
     ContentNamePipe,
     LabelJobComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     DecimalPipe,
     IconJobComponent,
     ModalComponent,

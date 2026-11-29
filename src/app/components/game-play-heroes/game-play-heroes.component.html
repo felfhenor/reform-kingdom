@@ -2,20 +2,20 @@
   @defer (on immediate) {
     <app-play-heroes-regalia />
   } @placeholder {
-    <app-page-blank />
+    <ff-page-blank />
   }
 } @else if (activeSubview() === 'skilltree') {
   @defer (on immediate) {
     <app-play-heroes-skill-tree />
   } @placeholder {
-    <app-page-blank />
+    <ff-page-blank />
   }
 } @else {
-  <app-card-page heightProfile="full">
+  <ff-card-page heightProfile="full">
     <span header>{{ 'gamePlayHeroes.heroes' | t }}</span>
 
     <span pageactionssecondary class="flex gap-2">
-      <app-slot-button-container
+      <ff-slot-button-container
         [disabled]="!equipmentModifiable()"
         [helpText]="'gamePlayHeroes.optimizeAllOfYour' | t"
       >
@@ -32,14 +32,14 @@
         >
           {{ 'gamePlayHeroes.optimizeAll' | t }}
         </button>
-      </app-slot-button-container>
+      </ff-slot-button-container>
     </span>
 
     <div class="h-full flex flex-col gap-4">
       @if (party().length === 0) {
-        <app-blank-slate size="page">
+        <ff-blank-slate size="page">
           {{ 'gamePlayHeroes.noHeroesYet' | t }}
-        </app-blank-slate>
+        </ff-blank-slate>
       } @else {
         <app-tabs-hero
           [party]="party()"
@@ -55,5 +55,5 @@
         }
       }
     </div>
-  </app-card-page>
+  </ff-card-page>
 }

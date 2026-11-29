@@ -4,12 +4,10 @@ import { Injectable } from '@angular/core';
 @Injectable({
   providedIn: 'root',
 })
-export class TeleportService {
+export class FFTeleportService {
   private portalOutlets: Record<string, ViewContainerRef> = {};
 
-  // Tracks which template currently owns each outlet, so a teleporter that
-  // has already been superseded by a newer one targeting the same key can't
-  // clear the outlet out from under it when it is destroyed.
+  // Owner per outlet, so a superseded teleporter can't clear its successor on destroy.
   private activeTemplates: Record<string, TemplateRef<unknown>> = {};
 
   registerPortalOutlet(key: string, viewContainerRef: ViewContainerRef): void {

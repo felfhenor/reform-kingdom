@@ -5,16 +5,16 @@ import {
   linkedSignal,
   signal,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { PanelEquipmentPickerComponent } from '@components/panel-equipment-picker/panel-equipment-picker.component';
 import { PanelKingdomWorkshopInfuseComponent } from '@components/panel-kingdom-workshop-infuse/panel-kingdom-workshop-infuse.component';
 import { PanelKingdomWorkshopReforgeComponent } from '@components/panel-kingdom-workshop-reforge/panel-kingdom-workshop-reforge.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { SFXDirective } from '@directives/sfx.directive';
-import { TeleportOutletDirective } from '@directives/teleport.outlet.directive';
+import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
 import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
 import { ownedEquipmentItem } from '@helpers/hero/character-equipment.ui';
@@ -67,15 +67,15 @@ const WORKSHOP_TABS: WorkshopTabOption[] = [
     TPipe,
     TPluralPipe,
     FFTriggerTabsDirective,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonKingdomBackComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     PanelEquipmentPickerComponent,
     PanelKingdomWorkshopInfuseComponent,
     PanelKingdomWorkshopReforgeComponent,
     RowInfusedMaterialsComponent,
     SFXDirective,
-    TeleportOutletDirective,
+    FFTeleportOutletDirective,
     TutorialTargetDirective,
     IconComponent,
   ],

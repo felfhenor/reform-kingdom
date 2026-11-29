@@ -59,12 +59,12 @@
       <button
         type="button"
         class="hero-skill-row shrink-0 my-4 !cursor-pointer !ps-0"
-        appButtonGlow
+        ffButtonGlow
         (click)="openBurstPicker()"
         appSfx="ui-click"
         [sfxTrigger]="['click', 'hover']"
       >
-        <app-slot-icon-blank class="hero-skill-row-icon" />
+        <ff-slot-icon-blank class="hero-skill-row-icon" />
         <div class="hero-skill-row-name type-meta">
           {{ 'panelHeroEquipmentSkills.chooseABurstSkill' | t }}
         </div>
@@ -124,9 +124,9 @@
         </div>
       </div>
     } @empty {
-      <app-blank-slate>
+      <ff-blank-slate>
         {{ 'panelHeroEquipmentSkills.noSkillsLearnedYet' | t }}
-      </app-blank-slate>
+      </ff-blank-slate>
     }
   </div>
 

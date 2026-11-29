@@ -14,7 +14,7 @@ import { PanelDebugButtonsComponent } from '@components/panel-debug-buttons/pane
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import { FadeInDirective } from '@directives/fade-in.directive';
 import { SFXDirective } from '@directives/sfx.directive';
-import { TeleportOutletDirective } from '@directives/teleport.outlet.directive';
+import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { discordSetStatus } from '@helpers/engine/discord';
 import { modalOpen } from '@helpers/engine/modal-stack';
 import { gameReset } from '@helpers/game-init';
@@ -45,7 +45,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     SFXDirective,
     ButtonUpdateComponent,
     ButtonQuitComponent,
-    TeleportOutletDirective,
+    FFTeleportOutletDirective,
     ButtonAchievementsComponent,
     ButtonSettingsComponent,
     PanelDebugButtonsComponent,

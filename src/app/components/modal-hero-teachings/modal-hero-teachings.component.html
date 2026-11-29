@@ -69,12 +69,12 @@
           </app-row-trainer-teaching>
         }
       } @empty {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{
             'modalHeroTeachings.noTrainerTeachesHeroes'
               | t: { selectedJob: (selectedJob() | contentName) }
           }}
-        </app-blank-slate>
+        </ff-blank-slate>
       }
     </div>
   </div>

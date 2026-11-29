@@ -3,7 +3,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
 import { Component, computed } from '@angular/core';
 import { ButtonCloseComponent } from '@components/button-close/button-close.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { ButtonConnectComponent } from '@components/button-connect/button-connect.component';
 import { PanelOptionsAccessibilityComponent } from '@components/panel-options-accessibility/panel-options-accessibility.component';
 import { PanelOptionsDebugComponent } from '@components/panel-options-debug/panel-options-debug.component';
@@ -22,7 +22,7 @@ import type { OptionsTab, OptionsTabLink } from '@interfaces';
   imports: [
     TPipe,
     FFTriggerTabsDirective,
-    CardPageComponent,
+    FFCardPageComponent,
     ButtonConnectComponent,
     AnalyticsClickDirective,
     PanelOptionsAccessibilityComponent,

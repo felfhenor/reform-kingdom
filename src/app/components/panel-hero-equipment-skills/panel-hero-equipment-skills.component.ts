@@ -7,10 +7,10 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
-import { ButtonGlowDirective } from '@directives/button-glow.directive';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { IconComponent } from '@components/icon/icon.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipJobAbilityComponent } from '@components/tooltip-job-ability/tooltip-job-ability.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
@@ -44,13 +44,13 @@ import { skillEpCost } from '@helpers/hero/skill';
   imports: [
     TPipe,
     ContentNamePipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
     TooltipSkillPreviewComponent,
     TooltipJobAbilityComponent,
-    ButtonGlowDirective,
-    SlotIconBlankComponent,
+    FFButtonGlowDirective,
+    FFSlotIconBlankComponent,
     SFXDirective,
     TutorialTargetDirective,
     DecimalPipe,

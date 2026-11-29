@@ -9,10 +9,10 @@ import { GamePlayKingdomComponent } from '@components/game-play-kingdom/game-pla
 import { GamePlayTownComponent } from '@components/game-play-town/game-play-town.component';
 import { GamePlayWorldComponent } from '@components/game-play-world/game-play-world.component';
 import { IconComponent } from '@components/icon/icon.component';
-import { PageBlankComponent } from '@components/page-blank/page-blank.component';
+import { FFPageBlankComponent } from '@ff/components/page-blank/page-blank.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { PlayAdventureLogComponent } from '@components/play-adventurelog/play-adventurelog.component';
-import { TeleportOutletDirective } from '@directives/teleport.outlet.directive';
+import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { gamePlayView } from '@helpers/engine/ui';
 import { getOption } from '@helpers/state-options';
 
@@ -21,7 +21,7 @@ import { getOption } from '@helpers/state-options';
   imports: [
     TPipe,
     RouterModule,
-    TeleportOutletDirective,
+    FFTeleportOutletDirective,
     GamePlayWorldComponent,
     GamePlayKingdomComponent,
     GamePlayHeroesComponent,
@@ -29,7 +29,7 @@ import { getOption } from '@helpers/state-options';
     GamePlayDecreeComponent,
     GamePlayTownComponent,
     IconComponent,
-    PageBlankComponent,
+    FFPageBlankComponent,
     FFFocusMemoryDirective,
   ],
   templateUrl: './game-play.component.html',

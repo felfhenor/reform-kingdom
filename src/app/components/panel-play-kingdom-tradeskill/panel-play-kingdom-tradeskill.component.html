@@ -3,7 +3,7 @@
 @let queue = queueViewModels();
 @let uncraftableTotal = uncraftableCount();
 
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>
     {{
       'panelPlayKingdomTradeskill.lv'
@@ -96,12 +96,12 @@
                   </span>
                 </app-slot-rarity-outline>
               } @else {
-                <app-slot-icon-blank />
+                <ff-slot-icon-blank />
               }
             </button>
           } @else {
             <div class="relative w-16 h-16 flex-shrink-0">
-              <app-slot-icon-blank></app-slot-icon-blank>
+              <ff-slot-icon-blank></ff-slot-icon-blank>
             </div>
           }
         </div>
@@ -381,7 +381,7 @@
           </div>
         </div>
       } @empty {
-        <app-blank-slate>
+        <ff-blank-slate>
           @if (searchText().trim() !== '') {
             {{ 'panelPlayKingdomTradeskill.noRecipesMatchYour' | t }}
           } @else if (hideUncraftable() && uncraftableTotal > 0) {
@@ -389,11 +389,11 @@
           } @else {
             {{ 'panelPlayKingdomTradeskill.noRecipesAvailableYet' | t }}
           }
-        </app-blank-slate>
+        </ff-blank-slate>
       }
     </div>
   </div>
-</app-card-page>
+</ff-card-page>
 
 <swal
   #removeSwal

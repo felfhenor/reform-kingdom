@@ -21,7 +21,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { getEntry } from '@helpers/content/content';
 import { farmNodeRewardQuantity } from '@helpers/decree/decree-farm-node';
@@ -57,7 +57,7 @@ const EDITABLE_CLAUSE_TYPES: DecreeClause['type'][] = [
     FFInputPromptComponent,
     FFButtonComponent,
     AtlasImageComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     TippyDirective,
     DecimalPipe,
     IconComponent,

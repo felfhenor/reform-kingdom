@@ -18,9 +18,9 @@
       [class.hidden]="activeGamePlayView() !== 'kingdom'"
     ></app-game-play-kingdom>
   } @loading (minimum 100ms) {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   } @placeholder {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   }
 
   @defer (when activeGamePlayView() === 'heroes'; prefetch on idle) {
@@ -30,9 +30,9 @@
       [class.hidden]="activeGamePlayView() !== 'heroes'"
     ></app-game-play-heroes>
   } @loading (minimum 100ms) {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   } @placeholder {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   }
 
   @defer (when activeGamePlayView() === 'adventurelog'; prefetch on idle) {
@@ -42,9 +42,9 @@
       [class.hidden]="activeGamePlayView() !== 'adventurelog'"
     ></app-play-adventurelog>
   } @loading (minimum 100ms) {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   } @placeholder {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   }
 
   @defer (when activeGamePlayView() === 'decree'; prefetch on idle) {
@@ -54,9 +54,9 @@
       [class.hidden]="activeGamePlayView() !== 'decree'"
     ></app-game-play-decree>
   } @loading (minimum 100ms) {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   } @placeholder {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   }
 
   @defer (when activeGamePlayView() === 'town'; prefetch on idle) {
@@ -66,9 +66,9 @@
       [class.hidden]="activeGamePlayView() !== 'town'"
     ></app-game-play-town>
   } @loading (minimum 100ms) {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   } @placeholder {
-    <app-page-blank></app-page-blank>
+    <ff-page-blank></ff-page-blank>
   }
 
   @if (isPaused()) {
@@ -92,5 +92,5 @@
   }
 </div>
 
-<ng-container [appTeleportOutlet]="'menu-options'"></ng-container>
-<ng-container [appTeleportOutlet]="'menu-achievements'"></ng-container>
+<ng-container [ffTeleportOutlet]="'menu-options'"></ng-container>
+<ng-container [ffTeleportOutlet]="'menu-achievements'"></ng-container>

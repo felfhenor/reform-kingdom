@@ -12,11 +12,11 @@ import {
   inject,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { FadeInDirective } from '@directives/fade-in.directive';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { legacy } from '@helpers/legacy/legacy';
@@ -34,12 +34,12 @@ import { sortBy } from 'es-toolkit/compat';
   imports: [
     TPipe,
     TPluralPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonKingdomBackComponent,
     DatePipe,
     DecimalPipe,
     IconJobComponent,
-    ListRowDirective,
+    FFListRowDirective,
     NgTemplateOutlet,
     SFXDirective,
     TippyDirective,

@@ -14,7 +14,7 @@ import { PanelModsTranslationCheckComponent } from '@components/panel-mods-trans
 import { i18nCoverageCheckZip } from '@helpers/i18n/i18n-coverage.ui';
 import { AnimationService } from '@services/animation.service';
 import { Router } from '@angular/router';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonExternalLinkComponent } from '@components/button-external-link/button-external-link.component';
 import { ButtonMenuComponent } from '@components/button-menu/button-menu.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
@@ -79,7 +79,7 @@ import { sortBy } from 'es-toolkit/compat';
   selector: 'app-mods',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonExternalLinkComponent,
     ButtonKingdomBackComponent,
     ButtonMenuComponent,

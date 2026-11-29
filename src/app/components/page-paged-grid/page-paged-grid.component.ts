@@ -16,9 +16,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { ListReflowDirective } from '@directives/list-reflow.directive';
 
@@ -32,8 +32,8 @@ const CELL_FOOTPRINT_PX = 80;
     TPipe,
     FFKeyboardDirective,
     FFButtonComponent,
-    BlankSlateComponent,
-    CardPageComponent,
+    FFBlankSlateComponent,
+    FFCardPageComponent,
     ButtonKingdomBackComponent,
     IconComponent,
     ListReflowDirective,

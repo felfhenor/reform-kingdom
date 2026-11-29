@@ -5,13 +5,13 @@ import {
   input,
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import type { AtlasedImage, HasRarity, HasSprite } from '@interfaces';
 
 @Component({
   selector: 'app-slot-rarity-outline',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [SlotIconBlankComponent, IconItemPreviewComponent],
+  imports: [FFSlotIconBlankComponent, IconItemPreviewComponent],
   templateUrl: './slot-rarity-outline.component.html',
   styleUrl: './slot-rarity-outline.component.scss',
 })

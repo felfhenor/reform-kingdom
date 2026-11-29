@@ -3,13 +3,13 @@
 @let tab = activeTab();
 @let canModify = modifiable();
 
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>{{ 'playKingdomWorkshop.workshop' | t }}</span>
 
   <app-button-kingdom-back pageactions />
 
   <div pageactionssecondary>
-    <ng-container [appTeleportOutlet]="actionOutlet"></ng-container>
+    <ng-container [ffTeleportOutlet]="actionOutlet"></ng-container>
   </div>
 
   @if (tab) {
@@ -90,15 +90,15 @@
             }
           }
         } @else {
-          <app-blank-slate>
+          <ff-blank-slate>
             {{ 'playKingdomWorkshop.selectAnItemTo' | t }}
-          </app-blank-slate>
+          </ff-blank-slate>
         }
       </div>
     </div>
   } @else {
-    <app-blank-slate>
+    <ff-blank-slate>
       {{ 'playKingdomWorkshop.theWorkshopHasNothing' | t }}
-    </app-blank-slate>
+    </ff-blank-slate>
   }
-</app-card-page>
+</ff-card-page>

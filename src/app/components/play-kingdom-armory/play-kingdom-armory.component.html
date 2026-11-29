@@ -83,7 +83,7 @@
       </button>
 
       @if (equipCandidateIds().length > 0) {
-        <app-slot-button-container
+        <ff-slot-button-container
           (animate.enter)="onButtonEnter($event)"
           (animate.leave)="onButtonLeave($event)"
           [disabled]="!equipmentModifiable()"
@@ -100,7 +100,7 @@
           >
             {{ 'playKingdomArmory.equipThese' | t }}
           </button>
-        </app-slot-button-container>
+        </ff-slot-button-container>
       }
     }
   </div>

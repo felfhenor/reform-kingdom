@@ -1,8 +1,8 @@
-.button-glow-active {
-  animation: app-button-glow-pulse 1.5s ease-in-out infinite;
+.ff-button-glow-active {
+  animation: ff-button-glow-pulse 1.5s ease-in-out infinite;
 }
 
-@keyframes app-button-glow-pulse {
+@keyframes ff-button-glow-pulse {
   0%,
   100% {
     box-shadow: 0 0 2px 0 rgb(251 191 36 / 70%);

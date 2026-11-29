@@ -5,7 +5,7 @@ import {
   input,
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import {
   adventureLogMessageParts,
   adventureLogStripCombatantStatus,
@@ -15,7 +15,7 @@ import type { CombatLog } from '@interfaces';
 @Component({
   selector: 'app-adventure-log-message',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AtlasImageComponent, SlotIconBlankComponent],
+  imports: [AtlasImageComponent, FFSlotIconBlankComponent],
   // Inline flow, not flex, so a message with many icons wraps like text instead of overflowing.
   host: { class: 'block flex-1 min-w-0' },
   templateUrl: './adventure-log-message.component.html',

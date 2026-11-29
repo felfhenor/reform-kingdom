@@ -4,7 +4,7 @@ import { ModalAchievementsComponent } from '@components/modal-achievements/modal
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import { ModalOpenDirective } from '@directives/modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
-import { TeleportToDirective } from '@directives/teleport.to.directive';
+import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 
 @Component({
   selector: 'app-button-achievements',
@@ -16,7 +16,7 @@ import { TeleportToDirective } from '@directives/teleport.to.directive';
     ModalAchievementsComponent,
     ModalOpenDirective,
     SFXDirective,
-    TeleportToDirective,
+    FFTeleportToDirective,
   ],
   template: `
     <button
@@ -29,7 +29,7 @@ import { TeleportToDirective } from '@directives/teleport.to.directive';
       {{ 'buttonAchievements.achievements' | t }}
     </button>
 
-    <div *appTeleportTo="'menu-achievements'">
+    <div *ffTeleportTo="'menu-achievements'">
       <app-modal-achievements />
     </div>
   `,

@@ -13,20 +13,20 @@ import {
   viewChild,
 } from '@angular/core';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { ListReflowDirective } from '@directives/list-reflow.directive';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { REGALIA_MAX_PER_JOB, REGALIA_NAME_MAX_LENGTH } from '@helpers/config';
@@ -88,21 +88,21 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     ContentNamePipe,
     FFFocusOnChangeDirective,
     IconSpecComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonKingdomBackComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     DecimalPipe,
     IconComponent,
     IconItemPreviewComponent,
     ListReflowDirective,
-    ListRowDirective,
+    FFListRowDirective,
     NgTemplateOutlet,
     RowCombatOrderClauseComponent,
     RowEquipmentItemSummaryComponent,
     RowHeroSummaryComponent,
     SFXDirective,
-    SlotButtonContainerComponent,
-    SlotIconBlankComponent,
+    FFSlotButtonContainerComponent,
+    FFSlotIconBlankComponent,
     SlotRarityOutlineComponent,
     SweetAlert2Module,
     TippyDirective,

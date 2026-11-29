@@ -1,10 +1,10 @@
 @let currentItem = item();
 @let affixes = affixDisplays();
 
-<ng-container *appTeleportTo="actionOutlet()">
+<ng-container *ffTeleportTo="actionOutlet()">
   @let reforgeCost = cost();
 
-  <app-slot-button-container
+  <ff-slot-button-container
     [disabled]="!modifiable()"
     [helpText]="'panelKingdomWorkshopReforge.equippedGearCannotBe' | t"
   >
@@ -22,7 +22,7 @@
         <app-row-currency-cost [costs]="reforgeCost" />
       }
     </button>
-  </app-slot-button-container>
+  </ff-slot-button-container>
 </ng-container>
 
 <div class="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto">
@@ -54,9 +54,9 @@
       }
     </div>
   } @else {
-    <app-blank-slate>
+    <ff-blank-slate>
       {{ 'panelKingdomWorkshopReforge.commonGearCannotBe' | t }}
-    </app-blank-slate>
+    </ff-blank-slate>
   }
 </div>
 

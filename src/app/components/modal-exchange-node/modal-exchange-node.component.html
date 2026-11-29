@@ -136,7 +136,7 @@
           </button>
         </div>
       } @empty {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{ emptyText() }}
           @if (inputHints().length > 0) {
             <span
@@ -161,7 +161,7 @@
               }
             </span>
           }
-        </app-blank-slate>
+        </ff-blank-slate>
       }
 
       @if (showUnequipHint()) {

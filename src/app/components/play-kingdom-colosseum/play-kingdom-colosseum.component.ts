@@ -17,11 +17,11 @@ import {
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { ButtonSplitComponent } from '@components/button-split/button-split.component';
 import { CardEquipmentItemComponent } from '@components/card-equipment-item/card-equipment-item.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
@@ -33,11 +33,11 @@ import { PanelHeroEquipmentStatsComponent } from '@components/panel-hero-equipme
 import { PanelHeroesSkillTreeDetailComponent } from '@components/panel-heroes-skill-tree-detail/panel-heroes-skill-tree-detail.component';
 import { PanelHeroesSkillTreeGridComponent } from '@components/panel-heroes-skill-tree-grid/panel-heroes-skill-tree-grid.component';
 import { SlotEquipmentComponent } from '@components/slot-equipment/slot-equipment.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import {
   colosseumEncounterOptions,
@@ -174,16 +174,16 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     AtlasAnimationComponent,
     BackdropNodeComponent,
     BarProgressComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonKingdomBackComponent,
     ButtonSplitComponent,
     CardEquipmentItemComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     DecimalPipe,
     IconComponent,
     IconJobComponent,
     LabelJobComponent,
-    ListRowDirective,
+    FFListRowDirective,
     PanelCombatSceneComponent,
     PanelHeroBurstSkillsComponent,
     PanelHeroCombatOrdersComponent,
@@ -194,7 +194,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     PercentPipe,
     SFXDirective,
     SlotEquipmentComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     SpriteNodeComponent,
     TabsHeroComponent,
     TippyDirective,

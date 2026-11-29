@@ -1,15 +1,14 @@
 import { Component, input } from '@angular/core';
-
-type CardSize = 'main' | 'sub' | 'heroes' | 'heroes-sub' | 'full';
+import type { FFCardPageSize } from '@ff/interfaces/ff-ui';
 
 @Component({
-  selector: 'app-card-page',
+  selector: 'ff-card-page',
   imports: [],
   templateUrl: './card-page.component.html',
   styleUrl: './card-page.component.scss',
 })
-export class CardPageComponent {
-  public heightProfile = input<CardSize>('main');
+export class FFCardPageComponent {
+  public heightProfile = input<FFCardPageSize>('main');
 
   public isEmbeddedInModal = input<boolean>(false);
 }

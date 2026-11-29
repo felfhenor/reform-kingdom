@@ -4,10 +4,10 @@
 @let filteredMaterials = filteredInfusionMaterials();
 @let canModify = modifiable();
 
-<ng-container *appTeleportTo="actionOutlet()">
+<ng-container *ffTeleportTo="actionOutlet()">
   @let selected = visibleSelectedInfusion();
 
-  <app-slot-button-container
+  <ff-slot-button-container
     [disabled]="!modifiable() || !selected"
     [helpText]="'panelKingdomWorkshopInfuse.equippedGearCannotBe' | t"
   >
@@ -26,7 +26,7 @@
         <app-row-currency-cost [costs]="selectedInfusionCost()" />
       }
     </button>
-  </app-slot-button-container>
+  </ff-slot-button-container>
 </ng-container>
 
 <app-detail-item-preview
@@ -86,9 +86,9 @@
             @let affordable = canAffordMaterial(entry.item.id);
 
             <button
-              appListRow
+              ffListRow
               [disabled]="!affordable || !canModify"
-              [listRowSelected]="visibleSelectedInfusion() === entry"
+              [ffListRowSelected]="visibleSelectedInfusion() === entry"
               appSfx="ui-click"
               [sfxOffset]="$index"
               [sfxTrigger]="['click', 'hover']"
@@ -146,22 +146,22 @@
               />
             </button>
           } @empty {
-            <app-blank-slate>
+            <ff-blank-slate>
               {{ 'panelKingdomWorkshopInfuse.noMaterialsMatchYour' | t }}
-            </app-blank-slate>
+            </ff-blank-slate>
           }
         </div>
       } @else {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{ 'panelKingdomWorkshopInfuse.noInfusableMaterialsOwned' | t }}
-        </app-blank-slate>
+        </ff-blank-slate>
       }
     </div>
   }
 } @else {
-  <app-blank-slate>
+  <ff-blank-slate>
     {{ 'panelKingdomWorkshopInfuse.thisItemHasNo' | t }}
-  </app-blank-slate>
+  </ff-blank-slate>
 }
 
 <swal

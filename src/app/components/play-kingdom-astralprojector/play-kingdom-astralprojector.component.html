@@ -1,4 +1,4 @@
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>{{ 'playKingdomAstralprojector.astralProjector' | t }}</span>
 
   <app-button-kingdom-back pageactions />
@@ -71,12 +71,12 @@
         </div>
       </div>
     } @empty {
-      <app-blank-slate>
+      <ff-blank-slate>
         {{ 'playKingdomAstralprojector.noSpellsHaveBeen' | t }}
-      </app-blank-slate>
+      </ff-blank-slate>
     }
   </div>
-</app-card-page>
+</ff-card-page>
 
 <swal
   #overwriteSwal

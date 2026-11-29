@@ -15,13 +15,13 @@
           @let statusDisplay = workerStatusDisplay(worker);
 
           <div class="flex gap-2">
-            <app-slot-icon-blank>
+            <ff-slot-icon-blank>
               <app-atlas-animation
                 spritesheet="worker"
                 [assetName]="worker.sprite"
                 [frames]="worker.frames"
               />
-            </app-slot-icon-blank>
+            </ff-slot-icon-blank>
 
             <div class="flex flex-col min-w-0 gap-2">
               <span class="type-entity-name">{{ worker.name }}</span>
@@ -42,9 +42,9 @@
         }
       </div>
     } @else {
-      <app-blank-slate>
+      <ff-blank-slate>
         {{ 'panelTownWorkers.noWorkersHaveBeen' | t }}
-      </app-blank-slate>
+      </ff-blank-slate>
     }
   </div>
 </div>

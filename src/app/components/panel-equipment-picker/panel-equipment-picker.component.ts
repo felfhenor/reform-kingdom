@@ -11,13 +11,13 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { ListReflowDirective } from '@directives/list-reflow.directive';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { equippedItemsByPrimarySlot } from '@helpers/item/equipment';
 import { getArmoryEntries } from '@helpers/kingdom/armory';
@@ -38,15 +38,15 @@ import type {
   imports: [
     TPipe,
     FFFocusOnChangeDirective,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     IconComponent,
     ListReflowDirective,
-    ListRowDirective,
+    FFListRowDirective,
     NgTemplateOutlet,
     RowEquipmentItemSummaryComponent,
     RowHeroSummaryComponent,
     SFXDirective,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
   ],
   host: { class: 'contents' },
   templateUrl: './panel-equipment-picker.component.html',

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -39,7 +39,7 @@ import { ModsService } from '@services/mods.service';
   imports: [
     TPipe,
     IconModLogoComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonExternalLinkComponent,
     DecimalPipe,
     FormsModule,

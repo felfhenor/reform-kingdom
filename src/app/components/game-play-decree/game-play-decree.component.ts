@@ -29,7 +29,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { OptionWorldNodeComponent } from '@components/option-world-node/option-world-node.component';
@@ -241,7 +241,7 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
     FFReorderListDirective,
     FFStepperDirective,
     FFSelectDirective,
-    CardPageComponent,
+    FFCardPageComponent,
     ListReflowDirective,
     ListReflowDragDirective,
     DecimalPipe,

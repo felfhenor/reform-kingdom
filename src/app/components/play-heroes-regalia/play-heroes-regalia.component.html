@@ -12,14 +12,14 @@
 @let matches = selectedMatches();
 @let canModify = equipmentModifiable();
 
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>{{ 'playHeroesRegalia.regalias' | t }}</span>
 
   <app-button-kingdom-back pageactions [onBack]="back" />
 
   <div pageactionssecondary class="flex gap-2">
     @if (character && regalia) {
-      <app-slot-button-container
+      <ff-slot-button-container
         [disabled]="!canModify"
         [helpText]="'playHeroesRegalia.setThisRegaliaAs' | t"
       >
@@ -33,7 +33,7 @@
         >
           {{ 'playHeroesRegalia.equip' | t }}
         </button>
-      </app-slot-button-container>
+      </ff-slot-button-container>
 
       <button
         type="button"
@@ -65,8 +65,8 @@
 
       @for (hero of heroes; track hero.id) {
         <button
-          appListRow
-          [listRowSelected]="character?.id === hero.id"
+          ffListRow
+          [ffListRowSelected]="character?.id === hero.id"
           (click)="selectCharacter(hero.id)"
           appSfx="ui-click"
           [sfxOffset]="$index"
@@ -88,16 +88,16 @@
             @let missingCount = missingMap.get(entry.id)?.length ?? 0;
 
             <button
-              appListRow
-              [listRowSelected]="regalia?.id === entry.id"
+              ffListRow
+              [ffListRowSelected]="regalia?.id === entry.id"
               (click)="selectRegalia(entry)"
               appSfx="ui-click"
               [sfxOffset]="$index"
               [sfxTrigger]="['click', 'hover']"
             >
-              <app-slot-icon-blank>
+              <ff-slot-icon-blank>
                 <app-icon name="gameCrown" size="nav" />
-              </app-slot-icon-blank>
+              </ff-slot-icon-blank>
 
               <div class="flex flex-col min-w-0 items-start gap-2">
                 <span class="type-entity-name truncate">{{ entry.name }}</span>
@@ -127,15 +127,15 @@
 
           @if (regaliaList.length < maxRegalias) {
             <button
-              appListRow
+              ffListRow
               (click)="create()"
               appSfx="ui-click"
               [sfxOffset]="regaliaList.length"
               [sfxTrigger]="['click', 'hover']"
             >
-              <app-slot-icon-blank>
+              <ff-slot-icon-blank>
                 <app-icon name="tablerPlus" size="nav" />
-              </app-slot-icon-blank>
+              </ff-slot-icon-blank>
 
               <div class="flex flex-col min-w-0">
                 <span class="type-entity-name truncate">
@@ -149,9 +149,9 @@
           }
         </div>
       } @else {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{ 'playHeroesRegalia.noHeroesYet' | t }}
-        </app-blank-slate>
+        </ff-blank-slate>
       }
     </div>
 
@@ -175,9 +175,9 @@
               @if (item) {
                 <app-row-equipment-item-summary [item]="item" />
               } @else {
-                <app-slot-icon-blank>
+                <ff-slot-icon-blank>
                   <app-icon name="tablerExclamationCircle" size="nav" />
-                </app-slot-icon-blank>
+                </ff-slot-icon-blank>
                 <span class="type-meta">
                   {{ 'playHeroesRegalia.itemMissing' | t }}
                 </span>
@@ -318,13 +318,13 @@
           </div>
         }
       } @else {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{ 'playHeroesRegalia.selectARegaliaOr' | t }}
-        </app-blank-slate>
+        </ff-blank-slate>
       }
     </div>
   </div>
-</app-card-page>
+</ff-card-page>
 
 <swal
   #renameSwal

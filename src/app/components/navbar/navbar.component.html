@@ -143,7 +143,7 @@
       @if (currentTownEntry()) {
         <button
           class="btn btn-sm btn-neutral"
-          appButtonGlow
+          ffButtonGlow
           [tp]="currentTownName() + ' [T]'"
           (click)="openCurrentTown()"
           ffButton="ui-click"
@@ -162,7 +162,7 @@
         <li class="action-button" appRequireSetup>
           <button
             class="btn btn-sm btn-neutral"
-            appButtonGlow
+            ffButtonGlow
             [tp]="'navbar.tradeWithTheCaravan' | t"
             (click)="openCaravanTrade()"
             ffButton="ui-click"
@@ -181,7 +181,7 @@
         <li class="action-button" appRequireSetup>
           <button
             class="btn btn-sm btn-neutral"
-            appButtonGlow
+            ffButtonGlow
             [tp]="'navbar.visitTheTrainerT' | t"
             (click)="openCurrentTrainer()"
             ffButton="ui-click"

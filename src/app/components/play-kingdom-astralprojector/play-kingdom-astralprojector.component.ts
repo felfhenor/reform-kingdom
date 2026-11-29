@@ -12,9 +12,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -66,9 +66,9 @@ type AstralProjectorRowViewModel = {
     FFButtonComponent,
     FFFocusRowDirective,
     SlotRequirementComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonKingdomBackComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     SweetAlert2Module,
     SlotRarityOutlineComponent,
   ],

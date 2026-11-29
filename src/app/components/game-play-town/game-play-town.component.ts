@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { BarTownReputationComponent } from '@components/bar-town-reputation/bar-town-reputation.component';
 import { ButtonTownHomeComponent } from '@components/button-town-home/button-town-home.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { PanelTownCraftingComponent } from '@components/panel-town-crafting/panel-town-crafting.component';
 import { PanelTownQuestsComponent } from '@components/panel-town-quests/panel-town-quests.component';
 import { PanelTownRaidComponent } from '@components/panel-town-raid/panel-town-raid.component';
@@ -28,7 +28,7 @@ import { ContentService } from '@services/content.service';
   imports: [
     TPipe,
     ContentNamePipe,
-    CardPageComponent,
+    FFCardPageComponent,
     DecimalPipe,
     BarTownReputationComponent,
     ButtonTownHomeComponent,

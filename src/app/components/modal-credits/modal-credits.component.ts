@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { ModalComponent } from '@components/modal/modal.component';
 import { ModalOpenDirective } from '@directives/modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
-import { TeleportToDirective } from '@directives/teleport.to.directive';
+import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerCertificate } from '@ng-icons/tabler-icons';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -17,7 +17,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     SFXDirective,
     ModalComponent,
     ModalOpenDirective,
-    TeleportToDirective,
+    FFTeleportToDirective,
   ],
   providers: [provideIcons({ tablerCertificate })],
   templateUrl: './modal-credits.component.html',

@@ -1,6 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ButtonGlowDirective } from '@directives/button-glow.directive';
+import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { SFXDirective } from '@directives/sfx.directive';
@@ -12,7 +12,7 @@ import type { TutorialUnlockStatusEntry } from '@interfaces';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    ButtonGlowDirective,
+    FFButtonGlowDirective,
     CardStatusBubbleComponent,
     IconComponent,
     SFXDirective,

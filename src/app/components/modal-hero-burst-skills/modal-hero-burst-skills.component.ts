@@ -1,6 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { PanelHeroBurstSkillsComponent } from '@components/panel-hero-burst-skills/panel-hero-burst-skills.component';
 import { SFXDirective } from '@directives/sfx.directive';
@@ -15,7 +15,7 @@ import type { Character, EquipmentSkillContent } from '@interfaces';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ModalComponent,
     PanelHeroBurstSkillsComponent,
     SFXDirective,

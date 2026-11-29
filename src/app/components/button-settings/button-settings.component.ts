@@ -4,7 +4,7 @@ import { ModalComponent } from '@components/modal/modal.component';
 import { PanelOptionsComponent } from '@components/panel-options/panel-options.component';
 import { ModalOpenDirective } from '@directives/modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
-import { TeleportToDirective } from '@directives/teleport.to.directive';
+import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 
 @Component({
   selector: 'app-button-settings',
@@ -13,7 +13,7 @@ import { TeleportToDirective } from '@directives/teleport.to.directive';
     SFXDirective,
     ModalComponent,
     PanelOptionsComponent,
-    TeleportToDirective,
+    FFTeleportToDirective,
     ModalOpenDirective,
   ],
   templateUrl: './button-settings.component.html',

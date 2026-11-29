@@ -5,7 +5,7 @@
   --swal2-toast-show-animation: none;
   --swal2-toast-hide-animation: none;
 
-  .button-glow-active {
+  .ff-button-glow-active {
     animation: none;
     box-shadow: 0 0 6px 2px rgb(251 191 36 / 85%);
   }
@@ -29,7 +29,7 @@
   .spot-outline,
   .tutorial-callout,
   .turn-slot,
-  .turn-slot app-slot-icon-blank,
+  .turn-slot ff-slot-icon-blank,
   .bar-progress-fill,
   .modal-box {
     transition: none;

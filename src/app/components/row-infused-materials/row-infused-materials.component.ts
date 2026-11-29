@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
@@ -23,7 +23,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     TPipe,
     ContentNamePipe,
     AtlasImageComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     RowStatSummaryComponent,
     TippyDirective,
     SFXDirective,

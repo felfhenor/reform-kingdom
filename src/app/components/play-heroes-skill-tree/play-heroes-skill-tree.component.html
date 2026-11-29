@@ -4,7 +4,7 @@
 @let sp = freeSp();
 @let flux = fluxOwned();
 
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>{{ 'playHeroesSkillTree.skillTree' | t }}</span>
 
   <app-button-kingdom-back pageactions [onBack]="back" />
@@ -33,7 +33,7 @@
       {{ 'playHeroesSkillTree.discard' | t }}
     </button>
 
-    <app-slot-button-container
+    <ff-slot-button-container
       [disabled]="!hasLearned()"
       [helpText]="'playHeroesSkillTree.thereIsNothingTo' | t"
     >
@@ -48,7 +48,7 @@
         {{ 'playHeroesSkillTree.resetTreeFor' | t }}
         <app-row-currency-cost [costs]="resetCost()" />
       </button>
-    </app-slot-button-container>
+    </ff-slot-button-container>
   </div>
 
   <div class="h-full flex flex-col gap-4 min-h-0">
@@ -126,12 +126,12 @@
         </div>
       </div>
     } @else {
-      <app-blank-slate size="page">
+      <ff-blank-slate size="page">
         {{ 'playHeroesSkillTree.noHeroesYet' | t }}
-      </app-blank-slate>
+      </ff-blank-slate>
     }
   </div>
-</app-card-page>
+</ff-card-page>
 
 <swal
   #leaveSwal

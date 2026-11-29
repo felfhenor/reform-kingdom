@@ -21,11 +21,11 @@ import {
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
@@ -87,13 +87,13 @@ import { chunk, clamp } from 'es-toolkit/compat';
     AtlasImageComponent,
     ListReflowDirective,
     SlotRequirementComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     BarProgressComponent,
     TextNumberTweenComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     DecimalPipe,
     IconItemPreviewComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     ButtonKingdomBackComponent,
     SweetAlert2Module,
     TippyDirective,

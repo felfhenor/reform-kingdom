@@ -18,7 +18,7 @@ import {
 import { Router } from '@angular/router';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
@@ -68,7 +68,7 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
     ContentNamePipe,
     AtlasImageComponent,
     BarProgressComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     DatePipe,
     DecimalPipe,
     IconItemPreviewComponent,

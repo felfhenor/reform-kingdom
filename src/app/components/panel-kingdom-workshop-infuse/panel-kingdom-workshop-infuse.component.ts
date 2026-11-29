@@ -17,7 +17,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
@@ -25,13 +25,13 @@ import { RowGatherYieldBonusesComponent } from '@components/row-gather-yield-bon
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses/row-skill-stat-bonuses.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { ListReflowDirective } from '@directives/list-reflow.directive';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
-import { TeleportToDirective } from '@directives/teleport.to.directive';
+import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { equipmentInfuse } from '@helpers/hero/character-equipment';
@@ -67,9 +67,9 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     ContentNamePipe,
     FFKeyboardDirective,
     FFFocusOnChangeDirective,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ListReflowDirective,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
     CurrencyCostComponent,
     RowInfusedMaterialsComponent,
     DetailItemPreviewComponent,
@@ -78,10 +78,10 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     RowSkillStatBonusesComponent,
     SweetAlert2Module,
     SlotRarityOutlineComponent,
-    ListRowDirective,
+    FFListRowDirective,
     SFXDirective,
     FFButtonComponent,
-    TeleportToDirective,
+    FFTeleportToDirective,
     RowCurrencyCostComponent,
   ],
   host: { class: 'contents' },

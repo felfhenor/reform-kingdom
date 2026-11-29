@@ -23,8 +23,8 @@ import { ModalHeroTeachingsComponent } from '@components/modal-hero-teachings/mo
 import { PanelHeroEquipmentEquipmentComponent } from '@components/panel-hero-equipment-equipment/panel-hero-equipment-equipment.component';
 import { PanelHeroEquipmentSkillsComponent } from '@components/panel-hero-equipment-skills/panel-hero-equipment-skills.component';
 import { PanelHeroEquipmentStatsComponent } from '@components/panel-hero-equipment-stats/panel-hero-equipment-stats.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
@@ -65,7 +65,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     PanelHeroEquipmentStatsComponent,
     IconComponent,
     IconJobComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     DecimalPipe,
     ButtonHeroCombatOrdersComponent,
     ButtonHeroTeachingsComponent,
@@ -75,7 +75,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     BarProgressComponent,
     TextNumberTweenComponent,
     HideUntilLevelDirective,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
     SFXDirective,
     TutorialTargetDirective,
     TippyDirective,

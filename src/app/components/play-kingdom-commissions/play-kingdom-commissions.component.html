@@ -1,4 +1,4 @@
-<app-card-page
+<ff-card-page
   heightProfile="full"
   appTutorialTarget="kingdom-subview-commissions"
 >
@@ -27,9 +27,9 @@
           [fulfill]="() => fulfillCaravan(row)"
         />
       } @empty {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{ 'playKingdomCommissions.youHaveNoActive' | t }}
-        </app-blank-slate>
+        </ff-blank-slate>
       }
     </div>
 
@@ -45,4 +45,4 @@
       </div>
     }
   </div>
-</app-card-page>
+</ff-card-page>

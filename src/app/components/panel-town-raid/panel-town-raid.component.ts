@@ -9,7 +9,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
@@ -48,7 +48,7 @@ import type {
     TPipe,
     DecimalPipe,
     RowRaidCombatantsComponent,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     SlotCompletionRewardComponent,
     SFXDirective,
     RowCurrencyCostComponent,

@@ -17,7 +17,7 @@ import { FFBarPromptsComponent } from '@ff/components/bar-prompts/bar-prompts.co
 import { FFSelectPopupComponent } from '@ff/controls/select-popup.component';
 import { FFNumberPopupComponent } from '@ff/controls/number-popup.component';
 import { ButtonCloseComponent } from '@components/button-close/button-close.component';
-import { TeleportOutletDirective } from '@directives/teleport.outlet.directive';
+import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { isDemoBuild } from '@helpers/demo/demo';
@@ -36,7 +36,7 @@ import { LoadingService } from '@services/loading.service';
   imports: [
     RouterOutlet,
     ScreenLoadingComponent,
-    TeleportOutletDirective,
+    FFTeleportOutletDirective,
     BannerAnalyticsConsentComponent,
     TutorialOverlayComponent,
     CardAchievementComponent,

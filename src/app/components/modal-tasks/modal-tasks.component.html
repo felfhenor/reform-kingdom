@@ -65,7 +65,7 @@
               {{ 'modalTasks.claim' | t }}
             </button>
           } @else if (row.locate; as locate) {
-            <app-slot-button-container
+            <ff-slot-button-container
               [disabled]="!!locate.disabledReason"
               [helpText]="locate.disabledReason"
             >
@@ -82,7 +82,7 @@
               >
                 <app-icon name="tablerFocus" />
               </button>
-            </app-slot-button-container>
+            </ff-slot-button-container>
           }
         </div>
       </div>

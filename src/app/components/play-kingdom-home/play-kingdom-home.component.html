@@ -1,4 +1,4 @@
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>{{ 'playKingdomHome.kingdom' | t }}</span>
 
   <div class="flex flex-col gap-4 p-4 h-full overflow-y-auto">
@@ -309,7 +309,7 @@
           @if (raidCount > 0) {
             <button
               class="btn btn-neutral btn-sm"
-              appButtonGlow
+              ffButtonGlow
               (click)="openRaidDefenseModal()"
               appSfx="ui-click"
               [sfxOffset]="0"
@@ -326,8 +326,8 @@
           @let claimableTasks = claimableTaskCount();
           <button
             class="btn btn-neutral btn-sm"
-            appButtonGlow
-            [buttonGlowActive]="claimableTasks > 0"
+            ffButtonGlow
+            [ffButtonGlowActive]="claimableTasks > 0"
             (click)="openTasksModal()"
             appSfx="ui-click"
             [sfxOffset]="5"
@@ -428,7 +428,7 @@
           }
 
           @if (canReclass()) {
-            <app-slot-button-container
+            <ff-slot-button-container
               [disabled]="!isAtKingdomCurrently()"
               [helpText]="'playKingdomHome.reclassHeroesThisMust' | t"
             >
@@ -443,11 +443,11 @@
                 <app-icon-kingdom name="reclass" class="zoom-inline" />
                 {{ 'playKingdomHome.reclassHeroes' | t }}
               </button>
-            </app-slot-button-container>
+            </ff-slot-button-container>
           }
 
           @if (!isKingdomHome()) {
-            <app-slot-button-container
+            <ff-slot-button-container
               [disabled]="!isAtKingdomCurrently()"
               [helpText]="'playKingdomHome.setTheDuchyAs' | t"
             >
@@ -462,10 +462,10 @@
                 <app-icon-kingdom name="sethome" class="zoom-inline" />
                 {{ 'playKingdomHome.setHome' | t }}
               </button>
-            </app-slot-button-container>
+            </ff-slot-button-container>
           }
         </div>
       </div>
     </div>
   </div>
-</app-card-page>
+</ff-card-page>

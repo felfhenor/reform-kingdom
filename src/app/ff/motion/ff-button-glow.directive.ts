@@ -7,27 +7,27 @@ import {
 } from '@angular/core';
 
 @Directive({
-  selector: '[appButtonGlow]',
+  selector: '[ffButtonGlow]',
   host: {
-    '[class.button-glow-active]': 'buttonGlowActive()',
+    '[class.ff-button-glow-active]': 'ffButtonGlowActive()',
   },
 })
-export class ButtonGlowDirective {
-  public buttonGlowActive = input<boolean>(true);
+export class FFButtonGlowDirective {
+  public ffButtonGlowActive = input<boolean>(true);
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
     // Pin every pulse to the document clock so glows that start at different times still beat together.
     afterRenderEffect(() => {
-      if (!this.buttonGlowActive()) return;
+      if (!this.ffButtonGlowActive()) return;
 
       host
         .getAnimations()
         .filter(
           (anim) =>
             anim instanceof CSSAnimation &&
-            anim.animationName === 'app-button-glow-pulse',
+            anim.animationName === 'ff-button-glow-pulse',
         )
         .forEach((anim) => (anim.startTime = 0));
     });

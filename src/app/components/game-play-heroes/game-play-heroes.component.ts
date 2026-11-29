@@ -1,13 +1,13 @@
 import { TPipe } from '@pipes/t.pipe';
 import { FFFocusSkipDirective } from '@/app/ff/focus/ff-focus-skip.directive';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
-import { PageBlankComponent } from '@components/page-blank/page-blank.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
+import { FFPageBlankComponent } from '@ff/components/page-blank/page-blank.component';
 import { PanelHeroEquipmentComponent } from '@components/panel-hero-equipment/panel-hero-equipment.component';
 import { PlayHeroesRegaliaComponent } from '@components/play-heroes-regalia/play-heroes-regalia.component';
 import { PlayHeroesSkillTreeComponent } from '@components/play-heroes-skill-tree/play-heroes-skill-tree.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
@@ -27,13 +27,13 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    CardPageComponent,
-    BlankSlateComponent,
+    FFCardPageComponent,
+    FFBlankSlateComponent,
     PanelHeroEquipmentComponent,
-    PageBlankComponent,
+    FFPageBlankComponent,
     PlayHeroesRegaliaComponent,
     PlayHeroesSkillTreeComponent,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
     TabsHeroComponent,
     TippyDirective,
     FFFocusSkipDirective,

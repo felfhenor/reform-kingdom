@@ -6,9 +6,9 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
 import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
-import { ButtonGlowDirective } from '@directives/button-glow.directive';
-import { CardPageComponent } from '@components/card-page/card-page.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
+import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { isCaravanDiscovered } from '@helpers/caravan/caravan';
@@ -75,14 +75,14 @@ import { clamp } from 'es-toolkit/compat';
     TPipe,
     TPluralPipe,
     AtlasImageComponent,
-    ButtonGlowDirective,
-    CardPageComponent,
+    FFButtonGlowDirective,
+    FFCardPageComponent,
     DecimalPipe,
     IconKingdomComponent,
     SFXDirective,
     BarProgressComponent,
     TextNumberTweenComponent,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
   ],
   templateUrl: './play-kingdom-home.component.html',
 })

@@ -1,4 +1,4 @@
-<app-card-page heightProfile="full">
+<ff-card-page heightProfile="full">
   <span header>{{ 'playKingdomColosseum.colosseum' | t }}</span>
 
   <app-button-kingdom-back pageactions />
@@ -193,9 +193,9 @@
           </button>
         </div>
       } @else if (summary().runs === 0) {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{ 'playKingdomColosseum.simulateFightsToSee' | t }}
-        </app-blank-slate>
+        </ff-blank-slate>
       } @else {
         @let result = summary();
         <div class="flex flex-col gap-4 overflow-y-auto min-h-0">
@@ -374,9 +374,9 @@
           @for (row of encounterRows(); track row.encounter.id) {
             <button
               type="button"
-              appListRow
+              ffListRow
               class="relative overflow-hidden"
-              [listRowSelected]="enc?.id === row.encounter.id"
+              [ffListRowSelected]="enc?.id === row.encounter.id"
               (click)="pickEncounter(row.encounter.id)"
               appSfx="ui-click"
               [sfxTrigger]="['click', 'hover']"
@@ -432,9 +432,9 @@
               </div>
             </button>
           } @empty {
-            <app-blank-slate>
+            <ff-blank-slate>
               {{ 'playKingdomColosseum.visitALocationTo' | t }}
-            </app-blank-slate>
+            </ff-blank-slate>
           }
         </div>
 
@@ -447,15 +447,15 @@
           >
             <button
               type="button"
-              appListRow
-              [listRowSelected]="fightIndex() === undefined"
+              ffListRow
+              [ffListRowSelected]="fightIndex() === undefined"
               (click)="pickFight(undefined)"
               appSfx="ui-click"
               [sfxTrigger]="['click', 'hover']"
             >
-              <app-slot-icon-blank class="shrink-0">
+              <ff-slot-icon-blank class="shrink-0">
                 <app-icon name="gameCrossedSwords" size="nav" />
-              </app-slot-icon-blank>
+              </ff-slot-icon-blank>
               <span class="type-entity-name">
                 {{ 'playKingdomColosseum.allFights' | t }}
               </span>
@@ -464,8 +464,8 @@
             @for (monsters of fights(); track $index; let i = $index) {
               <button
                 type="button"
-                appListRow
-                [listRowSelected]="fightIndex() === i"
+                ffListRow
+                [ffListRowSelected]="fightIndex() === i"
                 (click)="pickFight(i)"
                 appSfx="ui-click"
                 [sfxTrigger]="['click', 'hover']"
@@ -476,7 +476,7 @@
                     [monster]="lead"
                     [level]="enc.levelRange.max"
                   />
-                  <app-slot-icon-blank
+                  <ff-slot-icon-blank
                     class="shrink-0"
                     [tp]="leadPreview.template()"
                   >
@@ -485,7 +485,7 @@
                       [assetName]="lead.sprite"
                       [frames]="lead.frames"
                     />
-                  </app-slot-icon-blank>
+                  </ff-slot-icon-blank>
                 }
                 <div class="flex flex-col gap-2 min-w-0 py-2">
                   <span class="type-entity-name">
@@ -501,7 +501,7 @@
                         [monster]="m"
                         [level]="enc.levelRange.max"
                       />
-                      <app-slot-icon-blank
+                      <ff-slot-icon-blank
                         class="zoom-row"
                         [tp]="preview.template()"
                       >
@@ -510,7 +510,7 @@
                           [assetName]="m.sprite"
                           [frames]="m.frames"
                         />
-                      </app-slot-icon-blank>
+                      </ff-slot-icon-blank>
                     }
                   </div>
                 </div>
@@ -601,15 +601,15 @@
                 @for (job of jobs(); track job.id) {
                   <button
                     type="button"
-                    appListRow
-                    [listRowSelected]="job.id === char.jobId"
+                    ffListRow
+                    [ffListRowSelected]="job.id === char.jobId"
                     (click)="pickJob(job.id)"
                     appSfx="ui-click"
                     [sfxTrigger]="['click', 'hover']"
                   >
-                    <app-slot-icon-blank class="shrink-0">
+                    <ff-slot-icon-blank class="shrink-0">
                       <app-icon-job [job]="job" />
-                    </app-slot-icon-blank>
+                    </ff-slot-icon-blank>
                     <div class="flex flex-col min-w-0">
                       <span class="type-entity-name truncate">
                         {{ job | contentName }}
@@ -669,9 +669,9 @@
                       }
                     </div>
                   } @empty {
-                    <app-blank-slate>
+                    <ff-blank-slate>
                       No equippable items available for this slot.
-                    </app-blank-slate>
+                    </ff-blank-slate>
                   }
                 </div>
               </div>
@@ -743,4 +743,4 @@
       </div>
     </div>
   }
-</app-card-page>
+</ff-card-page>

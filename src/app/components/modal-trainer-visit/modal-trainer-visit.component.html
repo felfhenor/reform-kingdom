@@ -16,15 +16,15 @@
           @let job = jobFor(character);
 
           <button
-            appListRow
-            [listRowSelected]="selectedCharacter()?.id === character.id"
+            ffListRow
+            [ffListRowSelected]="selectedCharacter()?.id === character.id"
             (click)="selectCharacter(character)"
             appSfx="ui-click"
             [sfxTrigger]="['click', 'hover']"
           >
-            <app-slot-icon-blank>
+            <ff-slot-icon-blank>
               <app-icon-job [job]="job" />
-            </app-slot-icon-blank>
+            </ff-slot-icon-blank>
 
             <div class="flex flex-col min-w-0">
               <span class="type-entity-name truncate">
@@ -72,12 +72,12 @@
             </app-row-trainer-teaching>
           }
         } @empty {
-          <app-blank-slate>
+          <ff-blank-slate>
             {{
               'modalTrainerVisit.thisTrainerDoesnT'
                 | t: { selectedJobName: selectedJobName() }
             }}
-          </app-blank-slate>
+          </ff-blank-slate>
         }
       </div>
     </div>

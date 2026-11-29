@@ -82,12 +82,12 @@
           }
 
           @for (seat of emptySeats(); track seat) {
-            <app-blank-slate
+            <ff-blank-slate
               (animate.enter)="onFadeEnter($event)"
               (animate.leave)="onFadeLeave($event)"
             >
               {{ 'gameSetupWorld.emptySeat' | t }}
-            </app-blank-slate>
+            </ff-blank-slate>
           }
         </div>
       </div>
@@ -142,9 +142,9 @@
               </div>
             </div>
           } @empty {
-            <app-blank-slate>
+            <ff-blank-slate>
               {{ 'gameSetupWorld.noEdictsAreAvailable' | t }}
-            </app-blank-slate>
+            </ff-blank-slate>
           }
         </div>
 
@@ -162,9 +162,9 @@
               (animate.leave)="onFadeLeave($event)"
             />
           } @empty {
-            <app-blank-slate>
+            <ff-blank-slate>
               {{ 'gameSetupWorld.noEdictsPickedThis' | t }}
-            </app-blank-slate>
+            </ff-blank-slate>
           }
         </div>
       </div>

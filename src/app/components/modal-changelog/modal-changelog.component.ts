@@ -14,7 +14,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ModalComponent } from '@components/modal/modal.component';
 import { ModalOpenDirective } from '@directives/modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
-import { TeleportToDirective } from '@directives/teleport.to.directive';
+import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { changelogSplitSections } from '@helpers/engine/changelog.ui';
 import { modalIsOpen } from '@helpers/engine/modal-stack';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
@@ -33,7 +33,7 @@ import type { JSAnimation } from 'animejs';
     SFXDirective,
     ModalComponent,
     ModalOpenDirective,
-    TeleportToDirective,
+    FFTeleportToDirective,
   ],
   providers: [provideIcons({ tablerPackage })],
   templateUrl: './modal-changelog.component.html',

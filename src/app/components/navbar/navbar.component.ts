@@ -5,7 +5,7 @@ import { NgOptimizedImage } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { isDemoBuild } from '@helpers/demo/demo';
-import { ButtonGlowDirective } from '@directives/button-glow.directive';
+import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { ButtonQuitComponent } from '@components/button-quit/button-quit.component';
 import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
 import { ButtonAchievementsComponent } from '@components/button-achievements/button-achievements.component';
@@ -105,7 +105,7 @@ import {
     ButtonRunEndComponent,
     ButtonAchievementsComponent,
     ButtonSettingsComponent,
-    ButtonGlowDirective,
+    FFButtonGlowDirective,
     BarResourceComponent,
     ModalCaravanTradeComponent,
     ModalTasksComponent,

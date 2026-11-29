@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { ButtonGlowDirective } from '@directives/button-glow.directive';
+import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { IconComponent } from '@components/icon/icon.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { closeAllMenus } from '@helpers/engine/ui';
@@ -23,7 +23,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    ButtonGlowDirective,
+    FFButtonGlowDirective,
     IconComponent,
     SFXDirective,
     SweetAlert2Module,

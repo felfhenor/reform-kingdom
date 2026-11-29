@@ -8,7 +8,7 @@
     width 300ms ease,
     height 300ms ease;
 
-  app-slot-icon-blank {
+  ff-slot-icon-blank {
     transform-origin: top left;
     transition: transform 300ms ease;
   }
@@ -27,7 +27,7 @@
 .turn-bar-instant {
   .turn-slot,
   .turn-slot-connector,
-  app-slot-icon-blank {
+  ff-slot-icon-blank {
     transition: none;
   }
 }
@@ -36,7 +36,7 @@
   width: 66px;
   height: 66px;
 
-  app-slot-icon-blank {
+  ff-slot-icon-blank {
     transform: scale(2);
   }
 }

@@ -14,8 +14,6 @@ export type ArmoryFillColor = Extract<
 
 export type ProgressBarSize = 'default' | 'sm' | 'md';
 
-export type BlankSlateSize = 'inline' | 'page';
-
 export interface SplitButtonOption<T> {
   value: T;
   label: string;

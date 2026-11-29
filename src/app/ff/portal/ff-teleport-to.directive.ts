@@ -1,26 +1,26 @@
 import type { OnDestroy, OnInit } from '@angular/core';
 import { Directive, inject, input, TemplateRef } from '@angular/core';
-import { TeleportService } from '@services/teleport.service';
+import { FFTeleportService } from '@ff/portal/ff-teleport.service';
 
 @Directive({
-  selector: '[appTeleportTo]',
+  selector: '[ffTeleportTo]',
 })
-export class TeleportToDirective implements OnInit, OnDestroy {
+export class FFTeleportToDirective implements OnInit, OnDestroy {
   private templateRef = inject(TemplateRef<unknown>);
-  private teleportService = inject(TeleportService);
+  private teleportService = inject(FFTeleportService);
 
-  public appTeleportTo = input.required<string>();
+  public ffTeleportTo = input.required<string>();
 
   ngOnInit(): void {
     this.teleportService.startTeleportation(
-      this.appTeleportTo(),
+      this.ffTeleportTo(),
       this.templateRef,
     );
   }
 
   ngOnDestroy(): void {
     this.teleportService.finishTeleportation(
-      this.appTeleportTo(),
+      this.ffTeleportTo(),
       this.templateRef,
     );
   }

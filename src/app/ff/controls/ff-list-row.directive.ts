@@ -7,18 +7,18 @@ import {
 } from '@angular/core';
 
 @Directive({
-  selector: 'button[appListRow]',
+  selector: 'button[ffListRow]',
   host: {
     type: 'button',
     class:
       'btn btn-outline btn-neutral h-auto w-full justify-start gap-2 ps-0 normal-case font-normal text-sm text-start text-neutral-content aria-disabled:pointer-events-auto aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
-    '[class.btn-active]': 'listRowSelected()',
-    '[attr.aria-current]': 'listRowSelected() || null',
+    '[class.btn-active]': 'ffListRowSelected()',
+    '[attr.aria-current]': 'ffListRowSelected() || null',
     '[attr.aria-disabled]': 'disabled() || null',
   },
 })
-export class ListRowDirective {
-  public listRowSelected = input<boolean>(false);
+export class FFListRowDirective {
+  public ffListRowSelected = input<boolean>(false);
 
   // Shadows the native [disabled] binding: a truly disabled button gets no mouse events, which kills the row's tooltip.
   public disabled = input<boolean>(false);

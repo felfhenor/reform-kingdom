@@ -12,8 +12,8 @@
 
   @for (hero of heroes; track hero.id) {
     <button
-      appListRow
-      [listRowSelected]="currentSource === hero.id"
+      ffListRow
+      [ffListRowSelected]="currentSource === hero.id"
       (click)="selectSource(hero.id)"
       appSfx="ui-click"
       [sfxOffset]="$index"
@@ -24,16 +24,16 @@
   }
 
   <button
-    appListRow
-    [listRowSelected]="armorySelected"
+    ffListRow
+    [ffListRowSelected]="armorySelected"
     (click)="selectSource('armory')"
     appSfx="ui-click"
     [sfxOffset]="heroes.length"
     [sfxTrigger]="['click', 'hover']"
   >
-    <app-slot-icon-blank>
+    <ff-slot-icon-blank>
       <app-icon name="gameCrossedSwords" size="nav" />
-    </app-slot-icon-blank>
+    </ff-slot-icon-blank>
 
     <div class="flex flex-col min-w-0">
       <span class="type-entity-name truncate">
@@ -78,8 +78,8 @@
           @let enabled = enabledFn(sourceItem);
 
           <button
-            appListRow
-            [listRowSelected]="selectedId === sourceItem.id"
+            ffListRow
+            [ffListRowSelected]="selectedId === sourceItem.id"
             [disabled]="!enabled"
             (click)="selectedItemId.set(sourceItem.id)"
             appSfx="ui-click"
@@ -99,15 +99,15 @@
         }
       </div>
     } @else if (armorySelected) {
-      <app-blank-slate>{{ emptyArmoryText() }}</app-blank-slate>
+      <ff-blank-slate>{{ emptyArmoryText() }}</ff-blank-slate>
     } @else {
-      <app-blank-slate>
+      <ff-blank-slate>
         {{ 'panelEquipmentPicker.thisHeroHasNothing' | t }}
-      </app-blank-slate>
+      </ff-blank-slate>
     }
   } @else {
-    <app-blank-slate>
+    <ff-blank-slate>
       {{ 'panelEquipmentPicker.selectAHeroOr' | t }}
-    </app-blank-slate>
+    </ff-blank-slate>
   }
 </div>

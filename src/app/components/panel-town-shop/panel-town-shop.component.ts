@@ -8,12 +8,12 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { modalOpen } from '@helpers/engine/modal-stack';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
@@ -38,14 +38,14 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     CurrencyCostComponent,
     DecimalPipe,
     ModalTradeQuantityComponent,
     TippyDirective,
     TooltipItemPreviewComponent,
     SlotRarityOutlineComponent,
-    ListRowDirective,
+    FFListRowDirective,
     SFXDirective,
   ],
   host: { class: 'card shadow-sm flex flex-col min-h-0' },

@@ -61,7 +61,7 @@ html.ff-input-gamepad .ff-select:focus-within {
 
 // ...and never let icons give up width to a long name or badge.
 .ff-select-tile
-  :is(.zoom-row, app-slot-icon-blank, app-sprite-node, app-atlas-image) {
+  :is(.zoom-row, ff-slot-icon-blank, app-sprite-node, app-atlas-image) {
   flex-shrink: 0;
 }
 

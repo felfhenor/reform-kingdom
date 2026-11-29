@@ -10,14 +10,14 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { RowAffixEffectsComponent } from '@components/row-affix-effects/row-affix-effects.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
-import { TeleportToDirective } from '@directives/teleport.to.directive';
+import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { equipmentItemAffixDisplays } from '@helpers/item/affix-display.ui';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { equipmentItemReforgeCost } from '@helpers/item/reforge';
@@ -37,15 +37,15 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     DetailItemPreviewComponent,
     RowAffixEffectsComponent,
     RowCurrencyCostComponent,
     RowInfusedMaterialsComponent,
     FFButtonComponent,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
     SweetAlert2Module,
-    TeleportToDirective,
+    FFTeleportToDirective,
   ],
   host: { class: 'contents' },
   templateUrl: './panel-kingdom-workshop-reforge.component.html',

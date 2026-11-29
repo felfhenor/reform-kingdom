@@ -13,7 +13,7 @@ import {
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-value/row-equipment-sell-value.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
@@ -45,7 +45,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     TPipe,
     EnumLabelPipe,
     AtlasImageComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     RowEquipmentSellValueComponent,
     RowInfusedMaterialsComponent,
     TippyDirective,

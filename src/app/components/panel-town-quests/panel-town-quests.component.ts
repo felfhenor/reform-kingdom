@@ -6,7 +6,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
 import {
   townCommissionFulfill,
@@ -17,7 +17,7 @@ import type { TownCommissionRowViewModel, WorldNodeEntry } from '@interfaces';
 @Component({
   selector: 'app-panel-town-quests',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, BlankSlateComponent, DecimalPipe, SlotCommissionComponent],
+  imports: [TPipe, FFBlankSlateComponent, DecimalPipe, SlotCommissionComponent],
   host: { class: 'card shadow-sm flex flex-col min-h-0' },
   templateUrl: './panel-town-quests.component.html',
 })

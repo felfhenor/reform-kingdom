@@ -9,8 +9,8 @@
   />
 
   <button
-    appListRow
-    [listRowSelected]="skill.id === chosenId()"
+    ffListRow
+    [ffListRowSelected]="skill.id === chosenId()"
     [tp]="preview.template()"
     [tpPlacement]="'left'"
     (click)="chooseSkill(skill)"
@@ -44,7 +44,7 @@
     </div>
   </button>
 } @empty {
-  <app-blank-slate>
+  <ff-blank-slate>
     {{ 'panelHeroBurstSkills.thisHeroHasnT' | t }}
-  </app-blank-slate>
+  </ff-blank-slate>
 }

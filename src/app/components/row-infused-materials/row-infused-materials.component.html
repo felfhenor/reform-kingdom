@@ -14,14 +14,14 @@
         [sfxTrigger]="['click', 'hover']"
       >
         <div class="zoom-row">
-          <app-slot-icon-blank>
+          <ff-slot-icon-blank>
             @if (slot.content) {
               <app-atlas-image
                 spritesheet="item"
                 [assetName]="slot.content.sprite"
               />
             }
-          </app-slot-icon-blank>
+          </ff-slot-icon-blank>
         </div>
       </button>
     } @else {
@@ -31,14 +31,14 @@
         [tpPlacement]="'top'"
       >
         <div class="zoom-row">
-          <app-slot-icon-blank>
+          <ff-slot-icon-blank>
             @if (slot.content) {
               <app-atlas-image
                 spritesheet="item"
                 [assetName]="slot.content.sprite"
               />
             }
-          </app-slot-icon-blank>
+          </ff-slot-icon-blank>
         </div>
       </div>
     }

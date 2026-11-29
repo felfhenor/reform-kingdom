@@ -6,9 +6,9 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   townWorkerRosterEntries,
@@ -25,10 +25,10 @@ import type {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     AtlasAnimationComponent,
     DecimalPipe,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     SpriteNodeComponent,
   ],
   host: { class: 'card shadow-sm flex flex-col min-h-0' },

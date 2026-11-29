@@ -7,7 +7,7 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
@@ -24,7 +24,7 @@ import type { CostItem, ItemContent } from '@interfaces';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonTravelHereComponent,
     DecimalPipe,
     ListReflowDirective,

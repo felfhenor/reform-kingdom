@@ -1,8 +1,8 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
 import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
@@ -25,8 +25,8 @@ import type {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
-    CardPageComponent,
+    FFBlankSlateComponent,
+    FFCardPageComponent,
     ButtonKingdomBackComponent,
     SlotCommissionComponent,
     TutorialTargetDirective,

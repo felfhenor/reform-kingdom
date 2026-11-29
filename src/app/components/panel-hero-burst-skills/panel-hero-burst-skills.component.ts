@@ -8,11 +8,11 @@ import {
   input,
   output,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { RowElementChargesComponent } from '@components/row-element-charges/row-element-charges.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import {
@@ -31,9 +31,9 @@ import { TippyDirective } from '@ngneat/helipopper';
   imports: [
     TPipe,
     ContentNamePipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     DecimalPipe,
-    ListRowDirective,
+    FFListRowDirective,
     RowElementChargesComponent,
     SFXDirective,
     SlotRarityOutlineComponent,

@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { IconComponent } from '@components/icon/icon.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
 import {
@@ -36,7 +36,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     AtlasImageComponent,
     DecimalPipe,
     IconComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
     TooltipRecipePreviewComponent,

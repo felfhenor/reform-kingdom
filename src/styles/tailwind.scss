@@ -165,7 +165,7 @@ body {
 }
 
 // Neutral is darker than the dark bases, so an outlined neutral button rests in base-content instead.
-.btn-neutral.btn-outline:not([appListRow]) {
+.btn-neutral.btn-outline:not([ffListRow]) {
   --btn-rest-fg: var(--color-base-content);
   --btn-border: color-mix(in oklab, var(--color-base-content) 35%, transparent);
 }

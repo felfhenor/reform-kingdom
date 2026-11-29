@@ -34,7 +34,7 @@ import { AtlasImageComponent } from '@components/atlas-image/atlas-image.compone
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
 import { IconComponent } from '@components/icon/icon.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { StatusElementPoolComponent } from '@components/status-element-pool/status-element-pool.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { ListReflowDirective } from '@directives/list-reflow.directive';
@@ -84,7 +84,7 @@ import { AnimationService } from '@services/animation.service';
     IconComponent,
     ListReflowDirective,
     SFXDirective,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     StatusElementPoolComponent,
     TippyDirective,
     TooltipSkillPreviewComponent,

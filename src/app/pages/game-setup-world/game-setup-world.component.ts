@@ -27,7 +27,7 @@ import {
   schema,
 } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { SlotEdictComponent } from '@components/slot-edict/slot-edict.component';
@@ -130,7 +130,7 @@ const heroPickSchema = schema<HeroPick>((hero) => {
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
     FormField,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     RowEdictComponent,
     SlotEdictComponent,
     DecimalPipe,

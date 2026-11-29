@@ -37,7 +37,7 @@
         {{ selected | enumLabel: 'equipmentSlot' }}
       </span>
       @if (selectedContent) {
-        <app-slot-button-container
+        <ff-slot-button-container
           [disabled]="!modifiable"
           [helpText]="'panelHeroEquipmentEquipment.unequipThisItemFrom' | t"
         >
@@ -51,7 +51,7 @@
           >
             {{ 'panelHeroEquipmentEquipment.unequip' | t }}
           </button>
-        </app-slot-button-container>
+        </ff-slot-button-container>
       }
     </div>
 
@@ -61,7 +61,7 @@
       [ffFocusOnCreate]="true"
     >
       @for (entry of items; track $index) {
-        <app-slot-button-container
+        <ff-slot-button-container
           [disabled]="!modifiable"
           [helpText]="'panelHeroEquipmentEquipment.equipThisItemTo' | t"
         >
@@ -73,17 +73,17 @@
             [disabled]="!modifiable"
             (equip)="equip(entry.item.id, $event)"
           />
-        </app-slot-button-container>
+        </ff-slot-button-container>
       } @empty {
-        <app-blank-slate>
+        <ff-blank-slate>
           {{ 'panelHeroEquipmentEquipment.noEquippableItemsAvailable' | t }}
-        </app-blank-slate>
+        </ff-blank-slate>
       }
     </div>
   } @else {
     <span class="type-section-title shrink-0" aria-hidden="true"></span>
-    <app-blank-slate>
+    <ff-blank-slate>
       {{ 'panelHeroEquipmentEquipment.selectASlotTo' | t }}
-    </app-blank-slate>
+    </ff-blank-slate>
   }
 </div>

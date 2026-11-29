@@ -7,7 +7,7 @@ import {
   computed,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotCaravanTradeComponent } from '@components/slot-caravan-trade/slot-caravan-trade.component';
@@ -30,7 +30,7 @@ import type { CaravanTradeRow } from '@interfaces';
   imports: [
     TPipe,
     ContentNamePipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     SlotCaravanTradeComponent,
     ModalComponent,
     ModalTradeQuantityComponent,

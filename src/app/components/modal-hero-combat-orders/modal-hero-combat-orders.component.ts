@@ -5,7 +5,7 @@ import {
   computed,
   viewChild,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { PanelHeroCombatOrdersComponent } from '@components/panel-hero-combat-orders/panel-hero-combat-orders.component';
 import {
@@ -31,7 +31,7 @@ import type {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ModalComponent,
     PanelHeroCombatOrdersComponent,
   ],

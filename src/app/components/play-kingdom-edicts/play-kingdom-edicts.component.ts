@@ -3,11 +3,11 @@ import { FFFocusRowDirective } from '@/app/ff/focus/ff-focus-row.directive';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import {
   edictScoreMultiplier,
   edictsActive,
@@ -21,17 +21,17 @@ import type { EdictKind } from '@interfaces';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     ButtonKingdomBackComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     DecimalPipe,
     AtlasImageComponent,
     RowSeatBoonsComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     FFFocusRowDirective,
   ],
   template: `
-    <app-card-page heightProfile="full">
+    <ff-card-page heightProfile="full">
       <span header>{{ 'playKingdomEdicts.edicts' | t }}</span>
 
       <app-button-kingdom-back pageactions />
@@ -56,9 +56,9 @@ import type { EdictKind } from '@interfaces';
             ffFocusRow
             class="flex items-center gap-4 p-2 bg-base-200 shrink-0"
           >
-            <app-slot-icon-blank class="shrink-0">
+            <ff-slot-icon-blank class="shrink-0">
               <app-atlas-image spritesheet="edict" [assetName]="edict.sprite" />
-            </app-slot-icon-blank>
+            </ff-slot-icon-blank>
 
             <div class="flex-1 flex flex-col gap-2 min-w-0">
               <span class="type-entity-name">{{ edict.name }}</span>
@@ -81,12 +81,12 @@ import type { EdictKind } from '@interfaces';
             </div>
           </div>
         } @empty {
-          <app-blank-slate size="page">
+          <ff-blank-slate size="page">
             {{ 'playKingdomEdicts.thisRunHasNo' | t }}
-          </app-blank-slate>
+          </ff-blank-slate>
         }
       </div>
-    </app-card-page>
+    </ff-card-page>
   `,
 })
 export class PlayKingdomEdictsComponent {

@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import {
   bestiaryEntryLevels,
   bestiarySourceNodeNamesAtLevel,
@@ -29,7 +29,7 @@ import type { BestiaryEntry } from '@interfaces';
     AtlasAnimationComponent,
     DecimalPipe,
     IconUnknownComponent,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
   ],
   templateUrl: './detail-monster-summary.component.html',
 })

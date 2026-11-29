@@ -11,9 +11,9 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { CardEquipmentItemComponent } from '@components/card-equipment-item/card-equipment-item.component';
-import { SlotButtonContainerComponent } from '@components/slot-button-container/slot-button-container.component';
+import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { SlotEquipmentComponent } from '@components/slot-equipment/slot-equipment.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntry } from '@helpers/content/content';
@@ -51,12 +51,12 @@ const PAPERDOLL_ROWS: EquipmentSlot[][] = [
     TPipe,
     EnumLabelPipe,
     FFFocusOnChangeDirective,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     SlotEquipmentComponent,
     CardEquipmentItemComponent,
     ScrollingModule,
     SFXDirective,
-    SlotButtonContainerComponent,
+    FFSlotButtonContainerComponent,
   ],
   host: {
     class: 'contents',

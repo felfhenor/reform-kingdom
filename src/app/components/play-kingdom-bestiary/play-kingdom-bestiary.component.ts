@@ -9,15 +9,15 @@ import {
   signal,
 } from '@angular/core';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
-import { BlankSlateComponent } from '@components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { CardPageComponent } from '@components/card-page/card-page.component';
+import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { DetailBestiaryMonsterComponent } from '@components/detail-bestiary-monster/detail-bestiary-monster.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { ListReflowDirective } from '@directives/list-reflow.directive';
-import { ListRowDirective } from '@directives/list-row.directive';
+import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { TippyDirective } from '@ngneat/helipopper';
 import { SFXDirective } from '@directives/sfx.directive';
 import {
@@ -34,17 +34,17 @@ import type { BestiaryEntry, MonsterId } from '@interfaces';
     ContentNamePipe,
     FFKeyboardDirective,
     FFFocusOnChangeDirective,
-    BlankSlateComponent,
+    FFBlankSlateComponent,
     AtlasAnimationComponent,
     DetailBestiaryMonsterComponent,
-    CardPageComponent,
+    FFCardPageComponent,
     IconComponent,
     IconUnknownComponent,
     ButtonKingdomBackComponent,
     ListReflowDirective,
-    ListRowDirective,
+    FFListRowDirective,
     SFXDirective,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     TippyDirective,
   ],
   templateUrl: './play-kingdom-bestiary.component.html',

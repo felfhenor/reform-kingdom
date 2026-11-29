@@ -6,7 +6,7 @@ import {
   input,
 } from '@angular/core';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
-import { SlotIconBlankComponent } from '@components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import { raidCombatantCount } from '@helpers/town/raid/town-raid-state.ui';
 import type { TownRaidCombatantRow } from '@interfaces';
@@ -17,7 +17,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DecimalPipe,
-    SlotIconBlankComponent,
+    FFSlotIconBlankComponent,
     AtlasAnimationComponent,
     TippyDirective,
     TooltipMonsterPreviewComponent,
