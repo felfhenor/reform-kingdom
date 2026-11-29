@@ -16,7 +16,7 @@ import {
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelHeroesSkillTreeDetailComponent } from '@components/panel-heroes-skill-tree-detail/panel-heroes-skill-tree-detail.component';
 import { PanelHeroesSkillTreeGridComponent } from '@components/panel-heroes-skill-tree-grid/panel-heroes-skill-tree-grid.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
@@ -76,7 +76,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     FFSlotButtonContainerComponent,
     SweetAlert2Module,
     TabsHeroComponent,
-    IconComponent,
+    FFIconComponent,
     TippyDirective,
   ],
   templateUrl: './play-heroes-skill-tree.component.html',

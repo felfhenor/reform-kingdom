@@ -4,7 +4,7 @@
   [style.--social-color]="color"
   (mouseenter)="currentColor = color"
   (mouseleave)="currentColor = '#ccc'"
-  appModalOpen="credits"
+  ffModalOpen="credits"
   appSfx="ui-click"
   [sfxOffset]="5"
   [sfxTrigger]="['click', 'hover']"
@@ -16,7 +16,7 @@
 </button>
 
 <div *ffTeleportTo="'credits-modal'">
-  <app-modal
+  <ff-modal
     modalId="credits"
     [allowEscToClose]="true"
     [showCloseButton]="true"
@@ -34,5 +34,5 @@
         </div>
       }
     </div>
-  </app-modal>
+  </ff-modal>
 </div>

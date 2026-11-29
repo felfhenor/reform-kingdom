@@ -14,7 +14,7 @@ import { BadgeSkillPointsComponent } from '@components/badge-skill-points/badge-
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { ButtonHeroCombatOrdersComponent } from '@components/button-hero-combat-orders/button-hero-combat-orders.component';
 import { ButtonHeroTeachingsComponent } from '@components/button-hero-teachings/button-hero-teachings.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { ModalHeroCombatOrdersComponent } from '@components/modal-hero-combat-orders/modal-hero-combat-orders.component';
@@ -63,7 +63,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     PanelHeroEquipmentEquipmentComponent,
     PanelHeroEquipmentSkillsComponent,
     PanelHeroEquipmentStatsComponent,
-    IconComponent,
+    FFIconComponent,
     IconJobComponent,
     FFSlotIconBlankComponent,
     DecimalPipe,

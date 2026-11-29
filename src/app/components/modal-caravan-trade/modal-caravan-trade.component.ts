@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotCaravanTokenTradeComponent } from '@components/slot-caravan-token-trade/slot-caravan-token-trade.component';
 import { SlotCaravanTradeComponent } from '@components/slot-caravan-trade/slot-caravan-trade.component';
@@ -63,7 +63,7 @@ import type {
     SlotCaravanTradeComponent,
     SlotCaravanTokenTradeComponent,
     SlotCommissionComponent,
-    ModalComponent,
+    FFModalComponent,
     ModalTradeQuantityComponent,
   ],
   templateUrl: './modal-caravan-trade.component.html',

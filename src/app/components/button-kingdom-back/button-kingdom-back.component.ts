@@ -8,18 +8,18 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { FFInputService } from '@ff/input/ff-input.service';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { kingdomSubviewClear } from '@helpers/engine/ui';
 import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-button-kingdom-back',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, TippyDirective, FFButtonComponent, IconComponent],
+  imports: [TPipe, TippyDirective, FFButtonComponent, FFIconComponent],
   template: `
     <button
       class="btn btn-sm btn-neutral btn-outline text-neutral-content"
@@ -29,7 +29,7 @@ import { TippyDirective } from '@ngneat/helipopper';
       ffButton="ui-error"
       ffHotkey="BACKSPACE"
     >
-      <app-icon name="tablerArrowLeft" class="text-lg" />
+      <ff-icon name="tablerArrowLeft" class="text-lg" />
     </button>
   `,
 })
@@ -44,7 +44,7 @@ export class ButtonKingdomBackComponent {
   constructor() {
     // Bound to the host, which stays visible while the button itself is hidden in controller mode.
     ffGamepadOn('back', () => this.back(), {
-      priority: GAMEPAD_PRIORITY.page,
+      priority: FF_GAMEPAD_PRIORITY.page,
       element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
       label: () => t('gamepad.back'),
     });

@@ -10,7 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { SFXDirective } from '@directives/sfx.directive';
@@ -63,7 +63,7 @@ const RARITIES: DropRarity[] = [
     ContentNamePipe,
     FFStepperDirective,
     FFSelectDirective,
-    ModalComponent,
+    FFModalComponent,
     SFXDirective,
     FormsModule,
     NgSelectComponent,

@@ -2,7 +2,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ModalAchievementsComponent } from '@components/modal-achievements/modal-achievements.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { ModalOpenDirective } from '@directives/modal-open.directive';
+import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 
@@ -14,14 +14,14 @@ import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
     TPipe,
     AnalyticsClickDirective,
     ModalAchievementsComponent,
-    ModalOpenDirective,
+    FFModalOpenDirective,
     SFXDirective,
     FFTeleportToDirective,
   ],
   template: `
     <button
       class="btn btn-neutral btn-block"
-      appModalOpen="achievements"
+      ffModalOpen="achievements"
       appAnalyticsClick="Meta:Achievements"
       appSfx="ui-click"
       [sfxTrigger]="['hover', 'click']"

@@ -3,7 +3,7 @@ import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
 import { FFPadActionDirective } from '@ff/controls/ff-pad-action.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import {
   ChangeDetectionStrategy,
@@ -13,7 +13,7 @@ import {
   inject,
 } from '@angular/core';
 import { BarTownReputationComponent } from '@components/bar-town-reputation/bar-town-reputation.component';
-import { ButtonCloseComponent } from '@components/button-close/button-close.component';
+import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
 import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { ButtonWorldNodeDevelopComponent } from '@components/button-world-node-develop/button-world-node-develop.component';
@@ -113,7 +113,7 @@ import { sortBy } from 'es-toolkit/compat';
     BackdropNodeComponent,
     TippyDirective,
     BarTownReputationComponent,
-    ButtonCloseComponent,
+    FFButtonCloseComponent,
     ButtonWishlistComponent,
     SlotCompletionRewardComponent,
     SlotGatherMaterialComponent,
@@ -358,7 +358,7 @@ export class PanelMapNodeComponent {
     // Element-bound: the world (and this panel) stays mounted but invisible under other views.
     ffGamepadOn('back', () => this.close(), {
       element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
-      priority: GAMEPAD_PRIORITY.pageMode,
+      priority: FF_GAMEPAD_PRIORITY.pageMode,
       enabled: () => !!this.node(),
       label: () => t('gamepad.close'),
     });

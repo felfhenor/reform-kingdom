@@ -24,7 +24,7 @@
 </span>
 
 @if (!isFamilyKnown()) {
-  <app-icon
+  <ff-icon
     name="tablerExclamationCircle"
     size="row"
     class="text-error shrink-0"
@@ -32,7 +32,7 @@
     [tpPlacement]="'top'"
   />
 } @else if (!isFamilyUsable()) {
-  <app-icon
+  <ff-icon
     name="tablerExclamationCircle"
     size="row"
     class="text-warning shrink-0"
@@ -40,7 +40,7 @@
     [tpPlacement]="'top'"
   />
 } @else if (isFamilyEquipmentOnly()) {
-  <app-icon
+  <ff-icon
     name="tablerInfoCircle"
     size="row"
     class="text-info shrink-0"
@@ -48,7 +48,7 @@
     [tpPlacement]="'top'"
   />
 } @else if (!isTargetModeUsable()) {
-  <app-icon
+  <ff-icon
     name="tablerExclamationCircle"
     size="row"
     class="text-error shrink-0"

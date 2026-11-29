@@ -1,6 +1,6 @@
 <ng-template #blockedWarning>
   <div class="badge badge-sm badge-warning mt-2">
-    <app-icon name="tablerExclamationCircle" size="badge" />
+    <ff-icon name="tablerExclamationCircle" size="badge" />
     {{ 'panelHeroEquipmentSkills.yourHeroSCombat' | t }}
   </div>
 </ng-template>
@@ -47,7 +47,7 @@
             }}
           </span>
           @if (blockedFamilies().includes(burst.family)) {
-            <app-icon
+            <ff-icon
               name="tablerExclamationCircle"
               size="badge"
               class="badge badge-sm badge-warning"
@@ -115,7 +115,7 @@
             }}
           </span>
           @if (blockedFamilies().includes(skill.family)) {
-            <app-icon
+            <ff-icon
               name="tablerExclamationCircle"
               size="badge"
               class="badge badge-sm badge-warning"

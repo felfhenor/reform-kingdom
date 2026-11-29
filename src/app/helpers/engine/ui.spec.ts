@@ -1,6 +1,6 @@
 vi.mock('@helpers/town/town-visit');
 
-import { modalCloseAll, modalOpen } from '@helpers/engine/modal-stack';
+import { ffModalCloseAll, ffModalOpen } from '@ff/modal/ff-modal-stack';
 import {
   activeTownNode,
   gamePlayView,
@@ -39,7 +39,7 @@ function node(nodeName: string): WorldNodeEntry {
 describe('mapNodeAutoShowOnArrival', () => {
   beforeEach(() => {
     mapNodeDeselect();
-    modalCloseAll();
+    ffModalCloseAll();
   });
 
   it('selects the arrived-at node when nothing else is selected', () => {
@@ -57,7 +57,7 @@ describe('mapNodeAutoShowOnArrival', () => {
   });
 
   it('does not open while a modal is open', () => {
-    modalOpen('caravan-trade');
+    ffModalOpen('caravan-trade');
 
     mapNodeAutoShowOnArrival(node('Field Ruins'));
 
@@ -69,7 +69,7 @@ describe('townOpen', () => {
   const larsia = ensureTown({ id: 'larsia' as TownId, name: 'Larsia' });
 
   beforeEach(() => {
-    modalCloseAll();
+    ffModalCloseAll();
     setGamePlayView('world');
     vi.clearAllMocks();
   });

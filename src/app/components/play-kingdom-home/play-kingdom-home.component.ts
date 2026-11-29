@@ -24,7 +24,7 @@ import {
   tradeskillBuilding,
   tradeskillsEnabled,
 } from '@helpers/crafting/tradeskill';
-import { modalOpen } from '@helpers/engine/modal-stack';
+import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifySuccess } from '@helpers/engine/notify';
 import { formatDuration } from '@helpers/engine/timer';
 import {
@@ -232,27 +232,27 @@ export class PlayKingdomHomeComponent {
 
   public openReclassModal(): void {
     if (!this.isAtKingdomCurrently()) return;
-    modalOpen('reclass-heroes');
+    ffModalOpen('reclass-heroes');
   }
 
   public openRaidDefenseModal(): void {
-    modalOpen('raid-defense');
+    ffModalOpen('raid-defense');
   }
 
   public openTasksModal(): void {
-    modalOpen('tasks');
+    ffModalOpen('tasks');
   }
 
   public openRemembranceModal(): void {
-    modalOpen('remembrance');
+    ffModalOpen('remembrance');
   }
 
   public openRumorsModal(): void {
-    modalOpen('rumors');
+    ffModalOpen('rumors');
   }
 
   public openImprovementsModal(): void {
-    modalOpen('improvements');
+    ffModalOpen('improvements');
   }
 
   public resetHome(): void {

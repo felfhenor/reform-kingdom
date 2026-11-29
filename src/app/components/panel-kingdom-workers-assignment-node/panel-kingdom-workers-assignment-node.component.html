@@ -21,7 +21,7 @@
       <span class="flex items-center gap-4 text-sm">
         @if (mode() === 'Combat') {
           <span class="flex items-center gap-2 min-w-[120px]">
-            <app-icon name="gameClockwork" size="row" />
+            <ff-icon name="gameClockwork" size="row" />
             {{
               'panelKingdomWorkersAssignmentNode.speed'
                 | t: { combatSpeed: (modeStats.combatSpeed | number: '1.0-2') }
@@ -29,7 +29,7 @@
           </span>
 
           <span class="flex items-center gap-2 min-w-[120px]">
-            <app-icon name="gameSwapBag" size="row" />
+            <ff-icon name="gameSwapBag" size="row" />
             {{
               'panelKingdomWorkersAssignmentNode.capacity'
                 | t: { capacity: (capacity() | number) }
@@ -37,7 +37,7 @@
           </span>
 
           <span class="flex items-center gap-2 min-w-[120px]">
-            <app-icon name="gameCrossedSwords" size="row" />
+            <ff-icon name="gameCrossedSwords" size="row" />
             {{
               'panelKingdomWorkersAssignmentNode.power'
                 | t: { combatPower: (combatPower() | number) }
@@ -45,7 +45,7 @@
           </span>
         } @else {
           <span class="flex items-center gap-2 min-w-[120px]">
-            <app-icon name="gameClockwork" size="row" />
+            <ff-icon name="gameClockwork" size="row" />
             {{
               'panelKingdomWorkersAssignmentNode.speed2'
                 | t: { gatherSpeed: (modeStats.gatherSpeed | number: '1.0-1') }
@@ -53,7 +53,7 @@
           </span>
 
           <span class="flex items-center gap-2 min-w-[120px]">
-            <app-icon name="gameSwapBag" size="row" />
+            <ff-icon name="gameSwapBag" size="row" />
             {{
               'panelKingdomWorkersAssignmentNode.capacity'
                 | t: { capacity: (capacity() | number) }

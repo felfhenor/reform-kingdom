@@ -11,14 +11,14 @@ import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end
 import { ButtonAchievementsComponent } from '@components/button-achievements/button-achievements.component';
 import { ButtonSettingsComponent } from '@components/button-settings/button-settings.component';
 import { ButtonUpdateComponent } from '@components/button-update/button-update.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { ModalCaravanTradeComponent } from '@components/modal-caravan-trade/modal-caravan-trade.component';
 import { ModalExchangeNodeComponent } from '@components/modal-exchange-node/modal-exchange-node.component';
 import { ModalOutpostTeleportComponent } from '@components/modal-outpost-teleport/modal-outpost-teleport.component';
 import { ModalTasksComponent } from '@components/modal-tasks/modal-tasks.component';
 import { ModalTownMaterialSaleComponent } from '@components/modal-town-material-sale/modal-town-material-sale.component';
 import { ModalTrainerVisitComponent } from '@components/modal-trainer-visit/modal-trainer-visit.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
 import { RequireNotSetupDirective } from '@directives/no-setup.directive';
 import { RequireSetupDirective } from '@directives/require-setup.directive';
@@ -30,19 +30,19 @@ import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { DECREE_REVEAL_LEVEL } from '@helpers/config';
 import { isRevealedAtLevel } from '@helpers/engine/feature-reveal';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import {
   gamePlayViewsCyclable,
   cycleStep,
 } from '@helpers/engine/gameplay-view-cycle.ui';
 import {
-  modalClose,
-  modalCloseTop,
-  modalHasAnyOpen,
-  modalIsOpen,
-  modalIsTopmost,
-  modalOpen,
-} from '@helpers/engine/modal-stack';
+  ffModalClose,
+  ffModalCloseTop,
+  ffModalHasAnyOpen,
+  ffModalIsOpen,
+  ffModalIsTopmost,
+  ffModalOpen,
+} from '@ff/modal/ff-modal-stack';
 import {
   caravanTradeOpen,
   closeAllMenus,
@@ -93,14 +93,14 @@ import {
     TippyDirective,
     StatusRunTimerComponent,
     RequireSetupDirective,
-    IconComponent,
+    FFIconComponent,
     SweetAlert2Module,
     FFButtonComponent,
     FFInputPromptComponent,
     FFFocusSkipDirective,
     ButtonUpdateComponent,
     RequireNotSetupDirective,
-    ModalComponent,
+    FFModalComponent,
     ButtonQuitComponent,
     ButtonRunEndComponent,
     ButtonAchievementsComponent,
@@ -133,7 +133,7 @@ export class NavbarComponent {
 
   protected readonly decreeRevealLevel = DECREE_REVEAL_LEVEL;
   // Below page-level bindings, so a screen's own Y (e.g. skill tree Unlearn) still wins.
-  protected readonly nodeActionPriority = GAMEPAD_PRIORITY.global;
+  protected readonly nodeActionPriority = FF_GAMEPAD_PRIORITY.global;
 
   private readonly viewOpeners: Record<GamePlayView, () => void> = {
     world: () => this.changeGamePlayView('world'),
@@ -153,8 +153,8 @@ export class NavbarComponent {
     clickCb: () => void;
   }> = [];
 
-  public showPauseMenu = computed(() => modalIsOpen('pause-menu'));
-  protected anyModalOpen = computed(() => modalHasAnyOpen());
+  public showPauseMenu = computed(() => ffModalIsOpen('pause-menu'));
+  protected anyModalOpen = computed(() => ffModalHasAnyOpen());
   protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
 
   public isPaused = computed(() => getOption('gameloopPaused'));
@@ -199,29 +199,29 @@ export class NavbarComponent {
 
   constructor() {
     const viewCycle = {
-      enabled: () => isSetup() && !modalHasAnyOpen(),
+      enabled: () => isSetup() && !ffModalHasAnyOpen(),
       label: () => t('navbar.switchView'),
     };
     ffGamepadOn('tabPrev', () => this.cycleGamePlayView(-1), viewCycle);
     ffGamepadOn('tabNext', () => this.cycleGamePlayView(1), viewCycle);
     ffGamepadOn('menu', () => this.togglePauseMenu(), {
       enabled: () =>
-        isSetup() && (modalIsTopmost('pause-menu') || !modalHasAnyOpen()),
+        isSetup() && (ffModalIsTopmost('pause-menu') || !ffModalHasAnyOpen()),
       label: () =>
-        modalIsTopmost('pause-menu') ? t('gamepad.resume') : t('gamepad.menu'),
+        ffModalIsTopmost('pause-menu') ? t('gamepad.resume') : t('gamepad.menu'),
     });
     ffGamepadOn('pause', () => this.togglePause(), {
-      enabled: () => isSetup() && !modalHasAnyOpen(),
+      enabled: () => isSetup() && !ffModalHasAnyOpen(),
       label: () => (this.isPaused() ? t('gamepad.resume') : t('gamepad.pause')),
     });
     ffGamepadOn('back', () => void this.leaveSwal()?.fire(), {
-      priority: GAMEPAD_PRIORITY.page,
+      priority: FF_GAMEPAD_PRIORITY.page,
       enabled: () => !isSetup(),
       label: () => t('gamepad.back'),
     });
     ffGamepadOn('back', () => this.closePauseMenu(), {
-      priority: GAMEPAD_PRIORITY.pauseMenu,
-      enabled: () => modalIsTopmost('pause-menu'),
+      priority: FF_GAMEPAD_PRIORITY.pauseMenu,
+      enabled: () => ffModalIsTopmost('pause-menu'),
       label: () => t('gamepad.resume'),
     });
   }
@@ -283,7 +283,7 @@ export class NavbarComponent {
   }
 
   public closePauseMenu() {
-    modalClose('pause-menu');
+    ffModalClose('pause-menu');
     if (!this.wasPausedBeforeOpeningMenu()) {
       setOption('gameloopPaused', false);
     }
@@ -292,7 +292,7 @@ export class NavbarComponent {
   public openPauseMenu() {
     if (!isSetup()) return;
 
-    modalOpen('pause-menu');
+    ffModalOpen('pause-menu');
     if (this.isPaused()) {
       this.wasPausedBeforeOpeningMenu.set(true);
     } else {
@@ -305,8 +305,8 @@ export class NavbarComponent {
   public closeAllMenus() {
     if (this.closePauseMenuIfTopmost()) return;
 
-    if (modalHasAnyOpen()) {
-      modalCloseTop();
+    if (ffModalHasAnyOpen()) {
+      ffModalCloseTop();
       return;
     }
 
@@ -314,7 +314,7 @@ export class NavbarComponent {
   }
 
   private closePauseMenuIfTopmost(): boolean {
-    if (!modalIsTopmost('pause-menu')) return false;
+    if (!ffModalIsTopmost('pause-menu')) return false;
 
     this.closePauseMenu();
     return true;

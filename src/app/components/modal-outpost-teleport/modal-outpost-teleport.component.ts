@@ -3,10 +3,10 @@ import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
-import { modalClose } from '@helpers/engine/modal-stack';
+import { ffModalClose } from '@ff/modal/ff-modal-stack';
 import { activeOutpostTeleportNode } from '@helpers/engine/ui';
 import {
   outpostTeleport,
@@ -22,7 +22,7 @@ import type { OutpostTeleportRow } from '@interfaces';
     FFFocusRowDirective,
     FFButtonComponent,
     DecimalPipe,
-    ModalComponent,
+    FFModalComponent,
     SpriteNodeComponent,
   ],
   templateUrl: './modal-outpost-teleport.component.html',
@@ -39,6 +39,6 @@ export class ModalOutpostTeleportComponent {
     const from = activeOutpostTeleportNode();
     if (!from || !outpostTeleport(from, row.entry)) return;
 
-    modalClose('outpost-teleport');
+    ffModalClose('outpost-teleport');
   }
 }

@@ -18,7 +18,7 @@
             [attr.aria-label]="'mods.reloadMods' | t"
             [tp]="'mods.reReadsEveryMod' | t"
           >
-            <app-icon name="tablerRefresh" />
+            <ff-icon name="tablerRefresh" />
           </button>
 
           @if (hasModio) {
@@ -165,7 +165,7 @@
                   class="flex items-center gap-4 p-2 bg-base-200"
                 >
                   @if (isOrdered) {
-                    <app-icon
+                    <ff-icon
                       cdkDragHandle
                       name="tablerGripVertical"
                       size="row"

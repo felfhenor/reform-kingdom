@@ -11,12 +11,12 @@ import {
   viewChildren,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ModalComponent } from '@components/modal/modal.component';
-import { ModalOpenDirective } from '@directives/modal-open.directive';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
+import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { changelogSplitSections } from '@helpers/engine/changelog.ui';
-import { modalIsOpen } from '@helpers/engine/modal-stack';
+import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerPackage } from '@ng-icons/tabler-icons';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -31,8 +31,8 @@ import type { JSAnimation } from 'animejs';
     NgIconComponent,
     TippyDirective,
     SFXDirective,
-    ModalComponent,
-    ModalOpenDirective,
+    FFModalComponent,
+    FFModalOpenDirective,
     FFTeleportToDirective,
   ],
   providers: [provideIcons({ tablerPackage })],
@@ -72,7 +72,7 @@ export class ModalChangelogComponent {
 
     // Replays on every open and every Recent/All switch, since the content stays mounted while the modal is closed.
     afterRenderEffect(() => {
-      if (!modalIsOpen('changelog')) return;
+      if (!ffModalIsOpen('changelog')) return;
 
       const els = this.sectionEls();
       untracked(() => {

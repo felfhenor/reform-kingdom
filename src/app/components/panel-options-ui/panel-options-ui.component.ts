@@ -11,7 +11,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { playSFX } from '@helpers/engine';
 import { isInElectron } from '@helpers/engine/electron';
@@ -49,7 +49,7 @@ type DisplayModeChoice = { label: string; value: WindowDisplayMode };
     FFSelectDirective,
     DecimalPipe,
     FormsModule,
-    IconComponent,
+    FFIconComponent,
     NgSelectComponent,
     TippyDirective,
     TPipe,

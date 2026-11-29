@@ -1,6 +1,6 @@
 <button
   class="btn btn-neutral btn-block"
-  appModalOpen="settings"
+  ffModalOpen="settings"
   appAnalyticsClick="Meta:Settings"
   appSfx="ui-error"
   [sfxTrigger]="['hover', 'click']"
@@ -9,11 +9,11 @@
 </button>
 
 <div *ffTeleportTo="'menu-options'">
-  <app-modal
+  <ff-modal
     modalId="settings"
     [allowEscToClose]="true"
     [widthClass]="'max-w-[unset]'"
   >
     <app-panel-options replacement></app-panel-options>
-  </app-modal>
+  </ff-modal>
 </div>

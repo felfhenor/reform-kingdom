@@ -43,7 +43,7 @@
           appSfx="ui-click"
           [sfxTrigger]="['click', 'hover']"
         >
-          <app-icon
+          <ff-icon
             [name]="fight.isPaused() ? 'gamePlayButton' : 'gamePauseButton'"
           />
         </button>
@@ -115,7 +115,7 @@
       />
     }
 
-    <app-icon
+    <ff-icon
       name="gameHelp"
       size="inline"
       class="text-lighter"
@@ -264,7 +264,7 @@
                 @for (stat of batchStats(); track stat.label) {
                   <div class="flex justify-between gap-2">
                     <span class="text-lighter flex items-center gap-2">
-                      <app-icon [name]="stat.icon" size="inline" />
+                      <ff-icon [name]="stat.icon" size="inline" />
                       {{ stat.label }}
                     </span>
                     <span class="tabular-nums">{{ stat.value }}</span>
@@ -318,7 +318,7 @@
                   <div class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
                     <div class="flex justify-between gap-2">
                       <span class="text-lighter flex items-center gap-2">
-                        <app-icon name="gameDeadlyStrike" size="inline" />
+                        <ff-icon name="gameDeadlyStrike" size="inline" />
                         {{ 'playKingdomColosseum.avgDamage' | t }}
                       </span>
                       <span class="tabular-nums">
@@ -327,7 +327,7 @@
                     </div>
                     <div class="flex justify-between gap-2">
                       <span class="text-lighter flex items-center gap-2">
-                        <app-icon name="gameCaduceus" size="inline" />
+                        <ff-icon name="gameCaduceus" size="inline" />
                         {{ 'playKingdomColosseum.avgHealing' | t }}
                       </span>
                       <span class="tabular-nums">
@@ -336,7 +336,7 @@
                     </div>
                     <div class="flex justify-between gap-2">
                       <span class="text-lighter flex items-center gap-2">
-                        <app-icon name="gameHumanTarget" size="inline" />
+                        <ff-icon name="gameHumanTarget" size="inline" />
                         {{ 'playKingdomColosseum.avgKills' | t }}
                       </span>
                       <span class="tabular-nums">
@@ -345,7 +345,7 @@
                     </div>
                     <div class="flex justify-between gap-2">
                       <span class="text-lighter flex items-center gap-2">
-                        <app-icon name="gameBrokenHeart" size="inline" />
+                        <ff-icon name="gameBrokenHeart" size="inline" />
                         {{ 'playKingdomColosseum.avgDeaths' | t }}
                       </span>
                       <span class="tabular-nums">
@@ -454,7 +454,7 @@
               [sfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank class="shrink-0">
-                <app-icon name="gameCrossedSwords" size="nav" />
+                <ff-icon name="gameCrossedSwords" size="nav" />
               </ff-slot-icon-blank>
               <span class="type-entity-name">
                 {{ 'playKingdomColosseum.allFights' | t }}

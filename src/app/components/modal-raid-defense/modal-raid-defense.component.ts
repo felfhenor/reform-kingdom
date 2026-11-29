@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { raidDefenseRowViewModels } from '@helpers/town/raid/town-raid-defense.ui';
 
 @Component({
@@ -16,7 +16,7 @@ import { raidDefenseRowViewModels } from '@helpers/town/raid/town-raid-defense.u
     RowRaidCombatantsComponent,
     FFBlankSlateComponent,
     ButtonTravelHereComponent,
-    ModalComponent,
+    FFModalComponent,
   ],
   templateUrl: './modal-raid-defense.component.html',
 })

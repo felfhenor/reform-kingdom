@@ -6,7 +6,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { PanelHeroCombatOrdersComponent } from '@components/panel-hero-combat-orders/panel-hero-combat-orders.component';
 import {
   combatOrderClauseAdd,
@@ -32,7 +32,7 @@ import type {
   imports: [
     TPipe,
     FFBlankSlateComponent,
-    ModalComponent,
+    FFModalComponent,
     PanelHeroCombatOrdersComponent,
   ],
   templateUrl: './modal-hero-combat-orders.component.html',

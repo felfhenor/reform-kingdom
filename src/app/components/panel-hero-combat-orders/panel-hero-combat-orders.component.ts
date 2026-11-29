@@ -7,10 +7,8 @@ import { FFInputService } from '@ff/input/ff-input.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
-import {
-  GAMEPAD_PRIORITY,
-  gamepadConfirmFirst,
-} from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import { gamepadConfirmFirst } from '@helpers/engine/gamepad.ui';
 import { FFReorderItemDirective } from '@ff/controls/ff-reorder-item.directive';
 import { FFReorderListDirective } from '@ff/controls/ff-reorder-list.directive';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
@@ -33,7 +31,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
@@ -241,7 +239,7 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
     FFBlankSlateComponent,
     FFListReflowDirective,
     FFListReflowDragDirective,
-    IconComponent,
+    FFIconComponent,
     RowCombatOrderClauseComponent,
     DragDropModule,
     FormsModule,
@@ -283,7 +281,7 @@ export class PanelHeroCombatOrdersComponent {
   private removeSwal = viewChild<SwalComponent>('removeSwal');
 
   // A grab can happen inside a modal, so it must outrank its B close.
-  public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
+  public readonly reorderPriority = FF_GAMEPAD_PRIORITY.popover;
 
   public readonly rowCap = COMBAT_ORDER_ROW_CAP;
   public readonly conditionTypeOptions = CONDITION_TYPE_OPTIONS;

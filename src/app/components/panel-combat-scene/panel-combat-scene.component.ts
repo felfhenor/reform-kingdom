@@ -6,10 +6,8 @@ import { FFFocusMemoryDirective } from '@ff/focus/ff-focus-memory.directive';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import {
-  GAMEPAD_PRIORITY,
-  gamepadBindInspectTips,
-} from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import { gamepadBindInspectTips } from '@helpers/engine/gamepad.ui';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -33,7 +31,7 @@ import { AdventureLogMessageComponent } from '@components/adventure-log-message/
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { StatusElementPoolComponent } from '@components/status-element-pool/status-element-pool.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
@@ -55,7 +53,7 @@ import {
   COMBAT_MANUAL_TURN_HOLD_MS,
 } from '@helpers/config';
 import { isMotionReduced } from '@helpers/engine/motion';
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { playGameSFX, playSFX } from '@helpers/engine/sfx';
 import { combatNodeBackground } from '@helpers/world-node/world-node-background.ui';
 import type {
@@ -81,7 +79,7 @@ import { AnimationService } from '@services/animation.service';
     BackdropNodeComponent,
     CardStatusCombatantComponent,
     DecimalPipe,
-    IconComponent,
+    FFIconComponent,
     FFListReflowDirective,
     SFXDirective,
     FFSlotIconBlankComponent,
@@ -368,7 +366,7 @@ export class PanelCombatSceneComponent {
       );
     });
     ffGamepadOn('back', () => this.cancelPick(), {
-      priority: GAMEPAD_PRIORITY.popover,
+      priority: FF_GAMEPAD_PRIORITY.popover,
       enabled: () => !!this.pendingSkillId(),
       label: () => t('gamepad.cancel'),
     });
@@ -437,7 +435,7 @@ export class PanelCombatSceneComponent {
   }
 
   public repeatLastOrder(event: KeyboardEvent): void {
-    if (this.isReview() || modalHasAnyOpen()) return;
+    if (this.isReview() || ffModalHasAnyOpen()) return;
     if (document.querySelector('.swal2-container')) return;
     // Swallowed even when idle, or it would click whichever button has focus.
     event.preventDefault();

@@ -11,7 +11,7 @@ import {
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
 import { SFXDirective } from '@directives/sfx.directive';
@@ -35,7 +35,7 @@ import { sumBy } from 'es-toolkit/compat';
     FFBlankSlateComponent,
     DecimalPipe,
     IconJobComponent,
-    ModalComponent,
+    FFModalComponent,
     RowTrainerTeachingComponent,
     SFXDirective,
     RowCurrencyCostComponent,

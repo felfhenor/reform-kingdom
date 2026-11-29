@@ -28,10 +28,10 @@
             <ng-content select="[titleActions]"></ng-content>
 
             @if (showCloseButton()) {
-              <app-button-close
+              <ff-button-close
                 [showBackPrompt]="isTopmost()"
                 (click)="closeModal()"
-              ></app-button-close>
+              ></ff-button-close>
             }
           </div>
         </div>

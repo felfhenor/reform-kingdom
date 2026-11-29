@@ -1,6 +1,6 @@
 import type { ElementRef } from '@angular/core';
 import { signal, untracked } from '@angular/core';
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import {
   gamePlayView,
   kingdomSubview,
@@ -204,7 +204,7 @@ export function tutorialCheckAutoTrigger(): void {
     !isGameStateReady() ||
     !gameloopShouldRun() ||
     activeTutorial() ||
-    modalHasAnyOpen() ||
+    ffModalHasAnyOpen() ||
     isStoryScreenPending() ||
     isWorldViewSettling()
   )

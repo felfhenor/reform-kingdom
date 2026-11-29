@@ -36,7 +36,7 @@
                 />
 
                 @if (entry.state.xp.current === entry.state.xp.maximum) {
-                  <app-icon
+                  <ff-icon
                     name="gamePlainArrow"
                     class="absolute top-1 right-1 rotate-180 level-up-arrow"
                     [tp]="'playKingdomWorkers.thisWorkerIsReady' | t"
@@ -118,7 +118,7 @@
               </ff-bar-progress>
 
               <span class="flex items-center gap-2 text-sm">
-                <app-icon name="gameHeartBeats" size="row" />
+                <ff-icon name="gameHeartBeats" size="row" />
                 {{
                   'playKingdomWorkers.stamina'
                     | t: { stamina: (stamina() | number: '1.0-0') }

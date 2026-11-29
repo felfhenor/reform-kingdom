@@ -11,25 +11,14 @@ import { FF_DIRECTIONS } from '@ff/input/ff-action-map';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import type { FFGamepadAction, FFInputMode } from '@ff/interfaces/ff-input';
 import { cycleStep } from '@helpers/engine/gameplay-view-cycle.ui';
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { worldPartyState } from '@helpers/state-game';
 import type { CharacterId } from '@interfaces';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import type { Instance, ReferenceElement } from 'tippy.js';
-
-export const GAMEPAD_PRIORITY = {
-  dialog: 300,
-  tutorial: 275,
-  popover: 260,
-  pauseMenu: 250,
-  modal: 200,
-  overlay: 100,
-  pageMode: 10,
-  page: 0,
-  global: -50,
-} as const;
 
 const OVERLAY_BLOCKED_ACTIONS: FFGamepadAction[] = [
   'tabPrev',
@@ -46,12 +35,12 @@ const OVERLAY_BLOCKED_ACTIONS: FFGamepadAction[] = [
 // Story cards and overlays sit outside the modal stack; injection context only.
 export function gamepadBlockBehindOverlay(): void {
   OVERLAY_BLOCKED_ACTIONS.forEach((action) =>
-    ffGamepadOn(action, () => true, { priority: GAMEPAD_PRIORITY.overlay }),
+    ffGamepadOn(action, () => true, { priority: FF_GAMEPAD_PRIORITY.overlay }),
   );
 
   const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   const unregister = inject(FFFocusService).registerScope(
-    GAMEPAD_PRIORITY.overlay,
+    FF_GAMEPAD_PRIORITY.overlay,
     () => host,
   );
   inject(DestroyRef).onDestroy(unregister);
@@ -82,7 +71,7 @@ export function gamepadBindHeroCycle(
   };
   const options = {
     element,
-    enabled: () => partyIds().length > 1 && !modalHasAnyOpen(),
+    enabled: () => partyIds().length > 1 && !ffModalHasAnyOpen(),
     label: () => t('gamepad.switchHero'),
   };
   const step = (direction: 1 | -1) => {
@@ -173,7 +162,7 @@ export function gamepadBindInspectTips(
   });
 
   const options = {
-    priority: GAMEPAD_PRIORITY.popover,
+    priority: FF_GAMEPAD_PRIORITY.popover,
     element: host,
     enabled: () => !!shown,
   };

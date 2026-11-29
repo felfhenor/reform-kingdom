@@ -2,7 +2,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { isFelDefeated } from '@helpers/lore/outro';
 import {
   remembranceOverall,
@@ -12,7 +12,7 @@ import {
 @Component({
   selector: 'app-modal-remembrance',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFBarProgressComponent, DecimalPipe, ModalComponent],
+  imports: [TPipe, FFBarProgressComponent, DecimalPipe, FFModalComponent],
   templateUrl: './modal-remembrance.component.html',
 })
 export class ModalRemembranceComponent {

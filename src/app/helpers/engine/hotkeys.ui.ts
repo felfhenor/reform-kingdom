@@ -1,4 +1,4 @@
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 function inSwal(event: KeyboardEvent): boolean {
   return !!(event.target as Element | null)?.closest?.('.swal2-container');
 }
@@ -8,7 +8,7 @@ function inSwal(event: KeyboardEvent): boolean {
 export function hotkeysBlockOutside(host: HTMLElement): () => void {
   const onKeydown = (event: KeyboardEvent) => {
     // Swal stops its own keys from propagating, so the navbar hotkeys never see them.
-    if (event.key === 'Escape' || modalHasAnyOpen() || inSwal(event)) return;
+    if (event.key === 'Escape' || ffModalHasAnyOpen() || inSwal(event)) return;
 
     event.stopImmediatePropagation();
     // Ctrl/Cmd shortcuts (copy) aren't game hotkeys, so the browser keeps them.

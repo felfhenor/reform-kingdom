@@ -1,6 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -13,7 +13,7 @@ import {
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
@@ -44,7 +44,7 @@ import type {
     FFButtonComponent,
     LabelJobComponent,
     IconJobComponent,
-    ModalComponent,
+    FFModalComponent,
     RowCurrencyCostComponent,
     RowTrainerTeachingComponent,
     FFListRowDirective,
@@ -56,7 +56,7 @@ import type {
 })
 export class ModalTrainerVisitComponent {
   // Above the modal's own B close, so B leaves the teachings list first.
-  protected readonly stepBackPriority = GAMEPAD_PRIORITY.modal + 1;
+  protected readonly stepBackPriority = FF_GAMEPAD_PRIORITY.modal + 1;
 
   private selectedCharacterId = signal<CharacterId | undefined>(undefined);
 

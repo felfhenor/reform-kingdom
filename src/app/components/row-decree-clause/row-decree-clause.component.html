@@ -22,7 +22,7 @@
   }
 
   @if (clause().type === 'LevelUpParty') {
-    <app-icon
+    <ff-icon
       name="gameHelp"
       size="inline"
       class="text-lighter"
@@ -32,7 +32,7 @@
 </span>
 
 @if (farmNodeWarning(); as warning) {
-  <app-icon
+  <ff-icon
     name="tablerInfoCircle"
     size="row"
     class="text-warning shrink-0"
@@ -42,7 +42,7 @@
 }
 
 @if (isFailing()) {
-  <app-icon
+  <ff-icon
     name="tablerExclamationCircle"
     size="row"
     class="text-warning shrink-0"

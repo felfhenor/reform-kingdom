@@ -14,7 +14,7 @@ import {
   untracked,
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { combatOrderClauseSummary } from '@helpers/combat/combat-order.ui';
@@ -45,7 +45,7 @@ import { AnimationService } from '@services/animation.service';
     FFInputPromptComponent,
     FFButtonComponent,
     AtlasImageComponent,
-    IconComponent,
+    FFIconComponent,
     TippyDirective,
     SFXDirective,
     TooltipSkillPreviewComponent,

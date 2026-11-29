@@ -8,7 +8,7 @@ import {
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelEquipmentPickerComponent } from '@components/panel-equipment-picker/panel-equipment-picker.component';
 import { PanelKingdomWorkshopInfuseComponent } from '@components/panel-kingdom-workshop-infuse/panel-kingdom-workshop-infuse.component';
 import { PanelKingdomWorkshopReforgeComponent } from '@components/panel-kingdom-workshop-reforge/panel-kingdom-workshop-reforge.component';
@@ -77,7 +77,7 @@ const WORKSHOP_TABS: WorkshopTabOption[] = [
     SFXDirective,
     FFTeleportOutletDirective,
     TutorialTargetDirective,
-    IconComponent,
+    FFIconComponent,
   ],
   templateUrl: './play-kingdom-workshop.component.html',
 })

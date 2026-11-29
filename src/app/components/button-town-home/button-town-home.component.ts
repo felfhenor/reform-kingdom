@@ -7,7 +7,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { notifySuccess } from '@helpers/engine/notify';
 import { canSetHomeNode, homeNodeGet } from '@helpers/town/town-spawn';
@@ -21,10 +21,10 @@ import { TippyDirective } from '@ngneat/helipopper';
   template: `
     @if (isHomeNode()) {
       <div class="badge badge-data">
-        <app-icon
+        <ff-icon
           name="gameHouse"
           [tp]="'buttonTownHome.thisLocationIsYour' | t"
-        ></app-icon>
+        ></ff-icon>
       </div>
     } @else if (canSetHome()) {
       <button
@@ -38,7 +38,7 @@ import { TippyDirective } from '@ngneat/helipopper';
       </button>
     }
   `,
-  imports: [TPipe, IconComponent, TippyDirective, SFXDirective],
+  imports: [TPipe, FFIconComponent, TippyDirective, SFXDirective],
 })
 export class ButtonTownHomeComponent {
   public entry = input.required<WorldNodeEntry>();

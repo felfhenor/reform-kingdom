@@ -15,7 +15,7 @@ import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
-import { modalOpen } from '@helpers/engine/modal-stack';
+import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { getGoldQuantity, goldCoinId } from '@helpers/item/materials';
 import { globalEffectSumsState } from '@helpers/state-game';
@@ -81,7 +81,7 @@ export class PanelTownShopComponent {
   });
 
   public openMaterialsModal(): void {
-    modalOpen('town-materials');
+    ffModalOpen('town-materials');
   }
 
   public stockEntryName(entry: TownStockEntry): string {

@@ -1,6 +1,7 @@
 export * from './achievement';
 export * from './achievement.ui';
 export * from './artable';
+export * from './ff-registry';
 export * from './astral-projector';
 export * from './bestiary';
 export * from './caravan-state';
@@ -72,7 +73,6 @@ export * from './gathering';
 export * from './global-effect-sums';
 export * from './hero-effect';
 export * from './hud.ui';
-export * from './icon-size';
 export * from './i18n';
 export * from './i18n-keys';
 export * from './i18n.ui';

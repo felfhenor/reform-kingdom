@@ -16,7 +16,7 @@ import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelKingdomWorkersAssignmentCraftComponent } from '@components/panel-kingdom-workers-assignment-craft/panel-kingdom-workers-assignment-craft.component';
 import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-kingdom-workers-assignment-node/panel-kingdom-workers-assignment-node.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
@@ -86,7 +86,7 @@ type EntryStatusDisplay = {
     AtlasAnimationComponent,
     FFBarProgressComponent,
     FFTextNumberTweenComponent,
-    IconComponent,
+    FFIconComponent,
     SpriteNodeComponent,
     DecimalPipe,
     TippyDirective,

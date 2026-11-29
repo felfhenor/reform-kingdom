@@ -10,7 +10,7 @@
         (change)="valueChange.emit(checkedFromEvent($event))"
       />
       <span class="label-text">{{ inputDef.label }}</span>
-      <app-icon
+      <ff-icon
         name="gameHelp"
         size="inline"
         [tp]="supportingScripts()"
@@ -22,7 +22,7 @@
     <div class="form-control flex flex-row items-center gap-2">
       <label class="label gap-2">
         <span class="label-text">{{ inputDef.label }}</span>
-        <app-icon
+        <ff-icon
           name="gameHelp"
           size="inline"
           [tp]="supportingScripts()"

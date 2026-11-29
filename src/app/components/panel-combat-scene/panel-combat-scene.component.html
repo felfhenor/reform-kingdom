@@ -133,7 +133,7 @@
                   [reserveElementTag]="true"
                   [elementTag]="enemyElementTags().get(enemy.id)"
                 />
-                <app-icon
+                <ff-icon
                   class="scene-skull"
                   name="gameDeathSkull"
                   size="nav"
@@ -177,7 +177,7 @@
                 [effectsBelow]="true"
                 [eventKeyPrefix]="eventKeyPrefix()"
               />
-              <app-icon class="scene-skull" name="gameDeathSkull" size="nav" />
+              <ff-icon class="scene-skull" name="gameDeathSkull" size="nav" />
             </button>
           }
         </div>
@@ -271,7 +271,7 @@
                       </span>
                     } @else {
                       <span class="type-meta flex items-center gap-2 truncate">
-                        <app-icon name="gameTargeted" size="inline" />
+                        <ff-icon name="gameTargeted" size="inline" />
                         @if (option.targetCount === undefined) {
                           {{ 'panelCombatScene.self' | t }}
                         } @else {

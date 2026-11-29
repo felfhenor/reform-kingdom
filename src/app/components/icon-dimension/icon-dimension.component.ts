@@ -1,12 +1,13 @@
 import { Component, computed, input } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
-import type { IconSize, StatDisplayDimension } from '@interfaces';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
+import type { FFIconSize } from '@ff/interfaces/ff-icon';
+import type { StatDisplayDimension } from '@interfaces';
 
 @Component({
   selector: 'app-icon-dimension',
-  imports: [IconComponent],
+  imports: [FFIconComponent],
   template: `
-    <app-icon [size]="size()" [name]="icon()" [class]="color()"></app-icon>
+    <ff-icon [size]="size()" [name]="icon()" [class]="color()"></ff-icon>
   `,
   styles: [
     `
@@ -21,7 +22,7 @@ import type { IconSize, StatDisplayDimension } from '@interfaces';
 export class IconDimensionComponent {
   public dimension = input.required<StatDisplayDimension>();
   public key = input.required<string>();
-  public size = input<IconSize>('stat');
+  public size = input<FFIconSize>('stat');
 
   public icon = computed(() => this.dimension().icon[this.key()]);
   public color = computed(() => this.dimension().color?.[this.key()] ?? '');

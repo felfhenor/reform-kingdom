@@ -1,36 +1,36 @@
 import { signal } from '@angular/core';
-import type { ModalId } from '@interfaces';
+import type { FFModalId } from '@ff/interfaces/ff-modal';
 
 // Single source of truth for which modals are open, in open order.
-const modalStack = signal<ModalId[]>([]);
+const modalStack = signal<FFModalId[]>([]);
 
-export function modalOpen(id: ModalId): void {
+export function ffModalOpen(id: FFModalId): void {
   modalStack.update((stack) =>
     stack.includes(id) ? stack : [...stack, id],
   );
 }
 
-export function modalClose(id: ModalId): void {
+export function ffModalClose(id: FFModalId): void {
   modalStack.update((stack) => stack.filter((openId) => openId !== id));
 }
 
-export function modalCloseTop(): void {
+export function ffModalCloseTop(): void {
   modalStack.update((stack) => stack.slice(0, -1));
 }
 
-export function modalCloseAll(): void {
+export function ffModalCloseAll(): void {
   modalStack.set([]);
 }
 
-export function modalIsOpen(id: ModalId): boolean {
+export function ffModalIsOpen(id: FFModalId): boolean {
   return modalStack().includes(id);
 }
 
-export function modalIsTopmost(id: ModalId): boolean {
+export function ffModalIsTopmost(id: FFModalId): boolean {
   const stack = modalStack();
   return stack.length > 0 && stack[stack.length - 1] === id;
 }
 
-export function modalHasAnyOpen(): boolean {
+export function ffModalHasAnyOpen(): boolean {
   return modalStack().length > 0;
 }

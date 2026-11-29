@@ -22,7 +22,7 @@ import {
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { getEntry } from '@helpers/content/content';
 import { farmNodeRewardQuantity } from '@helpers/decree/decree-farm-node';
 import { farmNodeActiveWarning } from '@helpers/decree/decree-farm-node.ui';
@@ -60,7 +60,7 @@ const EDITABLE_CLAUSE_TYPES: DecreeClause['type'][] = [
     FFSlotIconBlankComponent,
     TippyDirective,
     DecimalPipe,
-    IconComponent,
+    FFIconComponent,
   ],
   templateUrl: './row-decree-clause.component.html',
 })

@@ -11,7 +11,7 @@ import {
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFKeyboardDirective } from '@ff/controls/ff-keyboard.directive';
@@ -43,7 +43,7 @@ import { ModsService } from '@services/mods.service';
     ButtonExternalLinkComponent,
     DecimalPipe,
     FormsModule,
-    IconComponent,
+    FFIconComponent,
     NgSelectComponent,
     FFButtonComponent,
     FFFocusRowDirective,

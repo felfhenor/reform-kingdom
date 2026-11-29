@@ -13,7 +13,7 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { DetailBestiaryMonsterComponent } from '@components/detail-bestiary-monster/detail-bestiary-monster.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
@@ -38,7 +38,7 @@ import type { BestiaryEntry, MonsterId } from '@interfaces';
     AtlasAnimationComponent,
     DetailBestiaryMonsterComponent,
     FFCardPageComponent,
-    IconComponent,
+    FFIconComponent,
     IconUnknownComponent,
     ButtonKingdomBackComponent,
     FFListReflowDirective,

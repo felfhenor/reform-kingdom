@@ -8,7 +8,7 @@ import { isTaskUnavailableThisRun } from '@helpers/item/obtainable-this-run';
 import { combatOrdersMostEnabled } from '@helpers/combat/combat-order';
 import { TASK_WIDGET_ENTRY_COUNT } from '@helpers/config';
 import { bestiaryAnalyzedCount } from '@helpers/kingdom/bestiary';
-import { modalClose } from '@helpers/engine/modal-stack';
+import { ffModalClose } from '@ff/modal/ff-modal-stack';
 import { setGamePlayView, worldCameraFocus } from '@helpers/engine/ui';
 import { regionNameForMap } from '@helpers/lore/region-intro';
 import {
@@ -137,7 +137,7 @@ export function tasksClaimableIds(): TaskId[] {
 }
 
 export function taskNodeLocate(node: WorldNodeEntry): void {
-  modalClose('tasks');
+  ffModalClose('tasks');
   setGamePlayView('world');
   worldCameraFocus(node);
 }

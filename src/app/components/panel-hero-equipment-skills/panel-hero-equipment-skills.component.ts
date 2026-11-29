@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipJobAbilityComponent } from '@components/tooltip-job-ability/tooltip-job-ability.component';
@@ -54,7 +54,7 @@ import { skillEpCost } from '@helpers/hero/skill';
     SFXDirective,
     TutorialTargetDirective,
     DecimalPipe,
-    IconComponent,
+    FFIconComponent,
   ],
   host: {
     class: 'flex flex-col min-h-0 pb-8',

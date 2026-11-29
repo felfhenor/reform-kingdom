@@ -10,7 +10,7 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { SFXDirective } from '@directives/sfx.directive';
@@ -55,7 +55,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFStepperDirective,
     DecimalPipe,
     FormsModule,
-    IconComponent,
+    FFIconComponent,
     NgSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,

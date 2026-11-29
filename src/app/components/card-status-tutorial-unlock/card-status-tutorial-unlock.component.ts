@@ -2,7 +2,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { tutorialStart } from '@helpers/tutorial/tutorial-engine.ui';
 import type { TutorialUnlockStatusEntry } from '@interfaces';
@@ -14,7 +14,7 @@ import type { TutorialUnlockStatusEntry } from '@interfaces';
     TPipe,
     FFButtonGlowDirective,
     CardStatusBubbleComponent,
-    IconComponent,
+    FFIconComponent,
     SFXDirective,
   ],
   templateUrl: './card-status-tutorial-unlock.component.html',

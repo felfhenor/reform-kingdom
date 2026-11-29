@@ -16,7 +16,7 @@ import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { discordSetStatus } from '@helpers/engine/discord';
-import { modalOpen } from '@helpers/engine/modal-stack';
+import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { gameReset } from '@helpers/game-init';
 import { legacy } from '@helpers/legacy/legacy';
 import { legacyHasUnfinishedBackup } from '@helpers/legacy/legacy.ui';
@@ -123,12 +123,12 @@ export class HomeComponent implements OnInit {
 
   openSavefileSettings(): void {
     setOption('optionsTab', 'Savefile');
-    modalOpen('settings');
+    ffModalOpen('settings');
   }
 
   openAnalyticsSettings(): void {
     setOption('optionsTab', 'Misc');
-    modalOpen('settings');
+    ffModalOpen('settings');
   }
 
   async newGame() {

@@ -9,7 +9,7 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import type { TaskRowViewModel } from '@interfaces';
 import { AnimationService } from '@services/animation.service';
@@ -18,7 +18,7 @@ import type { JSAnimation } from 'animejs';
 @Component({
   selector: 'app-row-task-status',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, IconComponent, FFTextNumberTweenComponent],
+  imports: [DecimalPipe, FFIconComponent, FFTextNumberTweenComponent],
   templateUrl: './row-task-status.component.html',
   styleUrl: './row-task-status.component.scss',
 })

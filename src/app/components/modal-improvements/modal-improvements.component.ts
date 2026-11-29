@@ -9,12 +9,12 @@ import {
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { getEntry } from '@helpers/content/content';
-import { modalIsOpen } from '@helpers/engine/modal-stack';
+import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { worldNodeImprovementRows } from '@helpers/world-node/world-node-improvement.ui';
 import type { CostItem, ItemContent } from '@interfaces';
@@ -28,7 +28,7 @@ import type { CostItem, ItemContent } from '@interfaces';
     ButtonTravelHereComponent,
     DecimalPipe,
     FFListReflowDirective,
-    ModalComponent,
+    FFModalComponent,
     SlotRequirementComponent,
     SpriteNodeComponent,
   ],
@@ -39,7 +39,7 @@ export class ModalImprovementsComponent {
 
   // Always mounted, so skip per-row pathing while closed.
   public rows = computed(() =>
-    modalIsOpen('improvements') ? worldNodeImprovementRows() : [],
+    ffModalIsOpen('improvements') ? worldNodeImprovementRows() : [],
   );
 
   public costContent(cost: CostItem): ItemContent | undefined {

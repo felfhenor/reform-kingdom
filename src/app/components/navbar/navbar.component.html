@@ -135,7 +135,7 @@
             ffButton="ui-click"
             [ffSoundOffset]="$index"
           >
-            <app-icon [name]="panel.icon" size="nav"></app-icon>
+            <ff-icon [name]="panel.icon" size="nav"></ff-icon>
           </button>
         </li>
       }
@@ -153,7 +153,7 @@
           [ffPadPriority]="nodeActionPriority"
           [ffPadLabel]="'navbar.enterTown' | t"
         >
-          <app-icon name="gameVillage" size="nav"></app-icon>
+          <ff-icon name="gameVillage" size="nav"></ff-icon>
         </button>
       }
 
@@ -172,7 +172,7 @@
             [ffPadPriority]="nodeActionPriority"
             [ffPadLabel]="'navbar.trade' | t"
           >
-            <app-icon name="gameSwapBag" size="nav"></app-icon>
+            <ff-icon name="gameSwapBag" size="nav"></ff-icon>
           </button>
         </li>
       }
@@ -191,7 +191,7 @@
             [ffPadPriority]="nodeActionPriority"
             [ffPadLabel]="'navbar.visitTrainer' | t"
           >
-            <app-icon name="gameClassicalKnowledge" size="nav"></app-icon>
+            <ff-icon name="gameClassicalKnowledge" size="nav"></ff-icon>
           </button>
         </li>
       }
@@ -210,7 +210,7 @@
             [ffPadLabel]="'navbar.recenter' | t"
             [ffHotkeyPreventDefault]="false"
           >
-            <app-icon name="tablerFocus" size="nav"></app-icon>
+            <ff-icon name="tablerFocus" size="nav"></ff-icon>
           </button>
         </li>
       }
@@ -239,10 +239,10 @@
           [ffSoundOffset]="panelConfigs.length + 2"
           ffHotkey="SPACE"
         >
-          <app-icon
+          <ff-icon
             [name]="isPaused() ? 'gamePlayButton' : 'gamePauseButton'"
             size="nav"
-          ></app-icon>
+          ></ff-icon>
         </button>
       </li>
 
@@ -260,7 +260,7 @@
           [ffSoundOffset]="panelConfigs.length + 1"
           ffHotkey="q"
         >
-          <app-icon name="gameExitDoor" size="nav"></app-icon>
+          <ff-icon name="gameExitDoor" size="nav"></ff-icon>
         </button>
       </li>
 
@@ -277,7 +277,7 @@
           [ffSoundOffset]="panelConfigs.length + 2"
           ffHotkey="ESCAPE"
         >
-          <app-icon [name]="'tablerSettings'" size="nav"></app-icon>
+          <ff-icon [name]="'tablerSettings'" size="nav"></ff-icon>
         </button>
       </li>
     </ul>
@@ -297,7 +297,7 @@
   (confirm)="goToHome()"
 ></swal>
 
-<app-modal
+<ff-modal
   modalId="pause-menu"
   [widthClass]="'max-w-[300px]'"
   [closeOnBackdropClick]="true"
@@ -339,7 +339,7 @@
 
     <app-button-quit></app-button-quit>
   </div>
-</app-modal>
+</ff-modal>
 
 <app-modal-caravan-trade></app-modal-caravan-trade>
 <app-modal-trainer-visit></app-modal-trainer-visit>

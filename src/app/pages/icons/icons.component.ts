@@ -9,14 +9,15 @@ import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
-import { ICON_SIZE_VALUES } from '@helpers/engine/icons';
-import type { BaseStat, IconSize } from '@interfaces';
+import { FF_ICON_SIZE_VALUES } from '@ff/components/icon/ff-icons';
+import type { FFIconSize } from '@ff/interfaces/ff-icon';
+import type { BaseStat } from '@interfaces';
 import { StatOrder } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 
-// Every IconSize token, small to large - 'badge' is skipped since it's
+// Every FFIconSize token, small to large - 'badge' is skipped since it's
 // indistinguishable from 'inline' at a glance.
-const ICON_SIZES: IconSize[] = ['inline', 'row', 'stat', 'nav'];
+const ICON_SIZES: FFIconSize[] = ['inline', 'row', 'stat', 'nav'];
 
 @Component({
   selector: 'app-icons',
@@ -27,7 +28,7 @@ const ICON_SIZES: IconSize[] = ['inline', 'row', 'stat', 'nav'];
 })
 export class IconsComponent {
   public sizes = ICON_SIZES;
-  public sizeValues = ICON_SIZE_VALUES;
+  public sizeValues = FF_ICON_SIZE_VALUES;
 
   public stats: BaseStat[] = StatOrder;
   public statDimension = StatDimension;

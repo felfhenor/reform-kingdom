@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import type { StatusEffectPreview } from '@interfaces';
 
 @Component({
@@ -25,7 +25,7 @@ import type { StatusEffectPreview } from '@interfaces';
     TPluralPipe,
     DecimalPipe,
     AtlasImageComponent,
-    IconComponent,
+    FFIconComponent,
     IconDimensionComponent,
   ],
   templateUrl: './tooltip-statuseffect.component.html',

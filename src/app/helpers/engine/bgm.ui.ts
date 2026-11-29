@@ -1,4 +1,4 @@
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { worldCombatState, worldTravelState } from '@helpers/state-game';
 import { getOption } from '@helpers/state-options';
 import type { BGM } from '@interfaces';
@@ -10,6 +10,6 @@ export function bgmForWorld(): BGM {
 }
 
 export function bgmIsMuffled(isInGame: boolean): boolean {
-  if (modalHasAnyOpen()) return true;
+  if (ffModalHasAnyOpen()) return true;
   return isInGame && !!getOption('gameloopPaused');
 }

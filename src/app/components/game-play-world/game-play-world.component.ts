@@ -4,8 +4,8 @@ import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { FF_DIRECTIONS } from '@ff/input/ff-action-map';
 import type { FFDirection } from '@ff/interfaces/ff-input';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import type { OnDestroy } from '@angular/core';
 import {
   afterNextRender,
@@ -503,13 +503,13 @@ export class GamePlayWorldComponent implements OnDestroy {
           const element = zone ? this.hudZoneElement(zone) : undefined;
           if (element && !focus.hasLanding(element)) this.setHudZone(undefined);
         }),
-        focus.registerScope(GAMEPAD_PRIORITY.page, () => {
+        focus.registerScope(FF_GAMEPAD_PRIORITY.page, () => {
           const zone = this.hudZone();
           return zone ? (this.hudZoneElement(zone) ?? null) : null;
         }),
         // Body, not the host, so pad actions outside the world view still pass the scope filter.
         focus.registerScope(
-          GAMEPAD_PRIORITY.page,
+          FF_GAMEPAD_PRIORITY.page,
           () =>
             gamePlayView() === 'world' && !this.hudMode()
               ? document.body
@@ -1447,7 +1447,7 @@ export class GamePlayWorldComponent implements OnDestroy {
       gamePlayView() === 'world' &&
       !!this.map &&
       !this.isMapLoading() &&
-      !modalHasAnyOpen() &&
+      !ffModalHasAnyOpen() &&
       this.isMapInTopScope()
     );
   }
@@ -1461,7 +1461,7 @@ export class GamePlayWorldComponent implements OnDestroy {
     const element = this.pixiContainer()?.nativeElement;
     const options = {
       element,
-      priority: GAMEPAD_PRIORITY.pageMode,
+      priority: FF_GAMEPAD_PRIORITY.pageMode,
       enabled: () => this.isMapCursorDriving(),
     };
     return [
@@ -1482,7 +1482,7 @@ export class GamePlayWorldComponent implements OnDestroy {
       // Below the panel's buttons: an A with nothing to do mustn't click whichever HUD button holds focus.
       this.ffInput.register('confirm', () => undefined, {
         ...options,
-        priority: GAMEPAD_PRIORITY.global,
+        priority: FF_GAMEPAD_PRIORITY.global,
       }),
     ];
   }
@@ -1490,7 +1490,7 @@ export class GamePlayWorldComponent implements OnDestroy {
   // L3 steps the D-pad through the non-empty HUD zones and back to the map cursor; B returns to the map.
   private registerHudActions(): (() => void)[] {
     const inHud = {
-      priority: GAMEPAD_PRIORITY.pageMode,
+      priority: FF_GAMEPAD_PRIORITY.pageMode,
       enabled: () => this.hudMode() && this.canToggleHud(),
     };
     return [
@@ -1503,7 +1503,7 @@ export class GamePlayWorldComponent implements OnDestroy {
         this.ffInput.register(action, () => undefined, inHud),
       ),
       this.ffInput.register('zone', () => this.setHudZone(this.nextHudZone()), {
-        priority: GAMEPAD_PRIORITY.pageMode,
+        priority: FF_GAMEPAD_PRIORITY.pageMode,
         enabled: () =>
           this.canToggleHud() && (this.hudMode() || !!this.nextHudZone()),
         label: () => {
@@ -1512,7 +1512,7 @@ export class GamePlayWorldComponent implements OnDestroy {
         },
       }),
       this.ffInput.register('back', () => this.setHudZone(undefined), {
-        priority: GAMEPAD_PRIORITY.pageMode,
+        priority: FF_GAMEPAD_PRIORITY.pageMode,
         enabled: () => this.hudMode() && this.canToggleHud(),
         label: t('gamepad.map'),
       }),

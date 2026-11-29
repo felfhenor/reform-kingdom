@@ -12,6 +12,13 @@ import type {
   FFTextKeyboard,
   FFTranslate,
 } from '@ff/interfaces/ff-input';
+import type { FFIconName } from '@ff/interfaces/ff-icon';
+
+// The host's icon set (name -> svg), consulted before the library's own icons.
+export const FF_ICONS = new InjectionToken<Partial<Record<FFIconName, string>>>(
+  'FF_ICONS',
+  { providedIn: 'root', factory: () => ({}) },
+);
 
 export const FF_TRANSLATE = new InjectionToken<FFTranslate>('FF_TRANSLATE', {
   providedIn: 'root',

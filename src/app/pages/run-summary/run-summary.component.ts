@@ -22,7 +22,7 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { TooltipAchievementComponent } from '@components/tooltip-achievement/tooltip-achievement.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
@@ -77,7 +77,7 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
     NgTemplateOutlet,
     RowEdictComponent,
     SFXDirective,
-    IconComponent,
+    FFIconComponent,
     TippyDirective,
     TooltipAchievementComponent,
   ],

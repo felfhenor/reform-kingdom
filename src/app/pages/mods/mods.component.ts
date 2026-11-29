@@ -19,7 +19,7 @@ import { ButtonExternalLinkComponent } from '@components/button-external-link/bu
 import { ButtonMenuComponent } from '@components/button-menu/button-menu.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelModsModioComponent } from '@components/panel-mods-modio/panel-mods-modio.component';
 import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
 import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
@@ -31,7 +31,7 @@ import { FFReorderItemDirective } from '@ff/controls/ff-reorder-item.directive';
 import { FFReorderListDirective } from '@ff/controls/ff-reorder-list.directive';
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { uiScaleCurrent } from '@helpers/engine/ui-scale.ui';
 import {
@@ -90,7 +90,7 @@ import { sortBy } from 'es-toolkit/compat';
     FFReorderItemDirective,
     FFReorderListDirective,
     FFInputPromptComponent,
-    IconComponent,
+    FFIconComponent,
     FFListReflowDragDirective,
     DragDropModule,
     IconModLogoComponent,
@@ -116,7 +116,7 @@ export class ModsComponent {
   public readonly hasModsFolder = modsDiskAvailable();
   public isBusy = signal(false);
   public translationReport = signal<I18nCoverageReport | undefined>(undefined);
-  public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
+  public readonly reorderPriority = FF_GAMEPAD_PRIORITY.popover;
   public uiScale = uiScaleCurrent;
 
   public activeTab = signal<ModsTab>('installed');

@@ -50,6 +50,11 @@ module.exports = defineConfig([
         },
       ],
       '@typescript-eslint/consistent-type-imports': 'error',
+      // *Registry interfaces are empty on purpose so hosts can augment them; never autofix them to type aliases.
+      '@typescript-eslint/no-empty-object-type': [
+        'error',
+        { allowWithName: 'Registry$' },
+      ],
       '@typescript-eslint/member-ordering': 'off',
       'local/angular-member-order': 'error',
       '@typescript-eslint/no-unused-vars': 'error',
@@ -86,6 +91,8 @@ module.exports = defineConfig([
             '!@ng-select/**',
             '!@ngneat',
             '!@ngneat/**',
+            '!@ng-icons',
+            '!@ng-icons/**',
           ],
         },
       ],

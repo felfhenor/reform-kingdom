@@ -21,10 +21,10 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntry } from '@helpers/content/content';
-import { modalIsOpen } from '@helpers/engine/modal-stack';
+import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import {
   characterReclassCost,
   charactersReclass,
@@ -74,7 +74,7 @@ const reclassPickSchema = schema<ReclassPick>((pick) => {
     ContentShorthandPipe,
     FFSelectDirective,
     LabelJobComponent,
-    ModalComponent,
+    FFModalComponent,
     IconJobComponent,
     CurrencyCostComponent,
     NgSelectComponent,
@@ -96,7 +96,7 @@ export class ModalPlayKingdomReclassComponent {
 
   public goldItemId = goldCoinId();
 
-  public isVisible = computed(() => modalIsOpen('reclass-heroes'));
+  public isVisible = computed(() => ffModalIsOpen('reclass-heroes'));
   public party = computed(() => worldPartyState());
 
   public unlockedJobs = computed(() =>

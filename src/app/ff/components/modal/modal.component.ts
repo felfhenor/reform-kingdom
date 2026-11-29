@@ -8,24 +8,24 @@ import {
   output,
   viewChild,
 } from '@angular/core';
-import { ButtonCloseComponent } from '@components/button-close/button-close.component';
+import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
 import { FFFocusScopeDirective } from '@ff/focus/ff-focus-scope.directive';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import type { FFModalId } from '@ff/interfaces/ff-modal';
 import {
-  modalClose,
-  modalIsOpen,
-  modalIsTopmost,
-} from '@helpers/engine/modal-stack';
-import type { ModalId } from '@interfaces';
+  ffModalClose,
+  ffModalIsOpen,
+  ffModalIsTopmost,
+} from '@ff/modal/ff-modal-stack';
 
 @Component({
-  selector: 'app-modal',
-  imports: [ButtonCloseComponent, NgClass, FFFocusScopeDirective],
+  selector: 'ff-modal',
+  imports: [FFButtonCloseComponent, NgClass, FFFocusScopeDirective],
   templateUrl: './modal.component.html',
   styleUrl: './modal.component.scss',
 })
-export class ModalComponent {
-  public modalId = input.required<ModalId>();
+export class FFModalComponent {
+  public modalId = input.required<FFModalId>();
 
   public allowEscToClose = input<boolean>(true);
   public closeOnBackdropClick = input<boolean>(false);
@@ -37,11 +37,11 @@ export class ModalComponent {
   public modal = viewChild<ElementRef<HTMLDialogElement>>('modal');
 
   // Content stays mounted while closing (stack is the source of truth), so it doesn't tear down mid-transition.
-  protected readonly focusPriority = GAMEPAD_PRIORITY.modal;
+  protected readonly focusPriority = FF_GAMEPAD_PRIORITY.modal;
 
-  protected isTopmost = computed(() => modalIsTopmost(this.modalId()));
+  protected isTopmost = computed(() => ffModalIsTopmost(this.modalId()));
 
-  public isOpen = computed(() => modalIsOpen(this.modalId()));
+  public isOpen = computed(() => ffModalIsOpen(this.modalId()));
 
   constructor() {
     effect(() => {
@@ -55,7 +55,7 @@ export class ModalComponent {
   }
 
   public closeModal() {
-    modalClose(this.modalId());
+    ffModalClose(this.modalId());
     this.modalClose.emit();
   }
 

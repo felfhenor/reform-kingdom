@@ -1,7 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { Component } from '@angular/core';
-import { ModalComponent } from '@components/modal/modal.component';
-import { ModalOpenDirective } from '@directives/modal-open.directive';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
+import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
@@ -15,8 +15,8 @@ import { TippyDirective } from '@ngneat/helipopper';
     NgIconComponent,
     TippyDirective,
     SFXDirective,
-    ModalComponent,
-    ModalOpenDirective,
+    FFModalComponent,
+    FFModalOpenDirective,
     FFTeleportToDirective,
   ],
   providers: [provideIcons({ tablerCertificate })],

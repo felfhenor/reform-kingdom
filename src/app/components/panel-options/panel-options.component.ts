@@ -2,7 +2,7 @@ import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
 import { Component, computed } from '@angular/core';
-import { ButtonCloseComponent } from '@components/button-close/button-close.component';
+import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { ButtonConnectComponent } from '@components/button-connect/button-connect.component';
 import { PanelOptionsAccessibilityComponent } from '@components/panel-options-accessibility/panel-options-accessibility.component';
@@ -12,7 +12,7 @@ import { PanelOptionsSavefileComponent } from '@components/panel-options-savefil
 import { PanelOptionsUIComponent } from '@components/panel-options-ui/panel-options-ui.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { ModalCloseDirective } from '@directives/modal-close.directive';
+import { FFModalCloseDirective } from '@ff/modal/ff-modal-close.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { options } from '@helpers/state-options';
 import type { OptionsTab, OptionsTabLink } from '@interfaces';
@@ -30,8 +30,8 @@ import type { OptionsTab, OptionsTabLink } from '@interfaces';
     PanelOptionsMiscComponent,
     PanelOptionsSavefileComponent,
     PanelOptionsUIComponent,
-    ButtonCloseComponent,
-    ModalCloseDirective,
+    FFButtonCloseComponent,
+    FFModalCloseDirective,
     SFXDirective,
   ],
   templateUrl: './panel-options.component.html',

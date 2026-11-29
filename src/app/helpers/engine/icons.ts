@@ -1,4 +1,3 @@
-import type { IconSize } from '@interfaces/icon-size';
 import {
   gameAges,
   gameAngelWings,
@@ -211,12 +210,4 @@ export const ALL_ICONS = {
   tablerAward,
   tablerExternalLink,
   tablerRefresh,
-};
-
-export const ICON_SIZE_VALUES: Record<IconSize, string> = {
-  badge: '14px',
-  inline: '1em',
-  row: '1.2em',
-  stat: '1.5em',
-  nav: '2em',
 };

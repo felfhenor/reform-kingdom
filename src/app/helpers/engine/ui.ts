@@ -1,10 +1,10 @@
 import { signal } from '@angular/core';
 import { caravanMarkVisited } from '@helpers/caravan/caravan';
 import {
-  modalCloseAll,
-  modalHasAnyOpen,
-  modalOpen,
-} from '@helpers/engine/modal-stack';
+  ffModalCloseAll,
+  ffModalHasAnyOpen,
+  ffModalOpen,
+} from '@ff/modal/ff-modal-stack';
 import { localStorageSignal } from '@helpers/engine/signal';
 import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';
@@ -86,7 +86,7 @@ export const combatOrdersModalCharacterId = signal<CharacterId | undefined>(
 
 export function combatOrdersModalOpen(characterId: CharacterId): void {
   combatOrdersModalCharacterId.set(characterId);
-  modalOpen('combat-orders');
+  ffModalOpen('combat-orders');
 }
 
 // Not cleared on close - clearing it would collapse the modal's DOM mid-transition.
@@ -96,7 +96,7 @@ export const heroTeachingsModalCharacterId = signal<CharacterId | undefined>(
 
 export function heroTeachingsModalOpen(characterId: CharacterId): void {
   heroTeachingsModalCharacterId.set(characterId);
-  modalOpen('hero-teachings');
+  ffModalOpen('hero-teachings');
 }
 
 export const heroesSelectedCharacterId = signal<CharacterId | undefined>(
@@ -145,7 +145,7 @@ export const heroBurstSkillsModalCharacterId = signal<CharacterId | undefined>(
 
 export function heroBurstSkillsModalOpen(characterId: CharacterId): void {
   heroBurstSkillsModalCharacterId.set(characterId);
-  modalOpen('hero-burst-skills');
+  ffModalOpen('hero-burst-skills');
 }
 
 export const isWorldCameraPanned = signal<boolean>(false);
@@ -178,7 +178,7 @@ export function mapNodeDeselect(): void {
 
 // Surfaces whatever the party walked into on arrival, but only if nothing else already occupies the screen.
 export function mapNodeAutoShowOnArrival(entry: WorldNodeEntry): void {
-  if (selectedMapNode() || modalHasAnyOpen()) return;
+  if (selectedMapNode() || ffModalHasAnyOpen()) return;
   selectedMapNode.set(entry);
 }
 
@@ -191,7 +191,7 @@ export function caravanTradeOpen(entry: WorldNodeEntry): void {
   if (caravan) caravanMarkVisited(caravan.id);
 
   activeCaravanNode.set(entry);
-  modalOpen('caravan-trade');
+  ffModalOpen('caravan-trade');
 }
 
 // Not cleared on close - would collapse the modal's DOM mid-transition; overwritten next open instead.
@@ -202,7 +202,7 @@ export function trainerVisitOpen(entry: WorldNodeEntry): void {
   if (trainer) trainerMarkDiscovered(trainer.id);
 
   activeTrainerNode.set(entry);
-  modalOpen('trainer-visit');
+  ffModalOpen('trainer-visit');
 }
 
 // Not cleared on close - would collapse the modal's DOM mid-transition; overwritten next open instead.
@@ -210,7 +210,7 @@ export const activeExchangeNode = signal<WorldNodeEntry | undefined>(undefined);
 
 export function exchangeNodeOpen(entry: WorldNodeEntry): void {
   activeExchangeNode.set(entry);
-  modalOpen('exchange-node');
+  ffModalOpen('exchange-node');
 }
 
 // Not cleared on close - would collapse the modal's DOM mid-transition; overwritten next open instead.
@@ -220,7 +220,7 @@ export const activeOutpostTeleportNode = signal<WorldNodeEntry | undefined>(
 
 export function outpostTeleportOpen(entry: WorldNodeEntry): void {
   activeOutpostTeleportNode.set(entry);
-  modalOpen('outpost-teleport');
+  ffModalOpen('outpost-teleport');
 }
 
 // Persisted (not just in-memory) so a page reload while on the Town view can restore it.
@@ -254,5 +254,5 @@ export function closeAllMenus(smart = false) {
   }
 
   showAnySubmenu.set(false);
-  modalCloseAll();
+  ffModalCloseAll();
 }

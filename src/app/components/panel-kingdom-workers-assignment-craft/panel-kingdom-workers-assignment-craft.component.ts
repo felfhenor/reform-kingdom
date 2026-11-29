@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { recipeResultOwnedQuantity } from '@helpers/crafting/recipes';
@@ -73,7 +73,7 @@ type RecipeOption = {
     FFStepperDirective,
     AtlasImageComponent,
     DecimalPipe,
-    IconComponent,
+    FFIconComponent,
     FormsModule,
     NgSelectComponent,
     NgOptionTemplateDirective,

@@ -12,7 +12,7 @@ import {
   signal,
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
@@ -39,7 +39,7 @@ import type {
     TPipe,
     FFFocusOnChangeDirective,
     FFBlankSlateComponent,
-    IconComponent,
+    FFIconComponent,
     FFListReflowDirective,
     FFListRowDirective,
     NgTemplateOutlet,

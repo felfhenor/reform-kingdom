@@ -6,8 +6,8 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
-import { IconComponent } from '@components/icon/icon.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
@@ -32,8 +32,8 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFButtonComponent,
     FFFocusRowDirective,
     FFFocusSkipDirective,
-    IconComponent,
-    ModalComponent,
+    FFIconComponent,
+    FFModalComponent,
     FFSlotButtonContainerComponent,
     FFTextNumberTweenComponent,
     TippyDirective,

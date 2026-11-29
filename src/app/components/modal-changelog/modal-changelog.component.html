@@ -4,7 +4,7 @@
   [style.--social-color]="color"
   (mouseenter)="currentColor = color"
   (mouseleave)="currentColor = '#ccc'"
-  appModalOpen="changelog"
+  ffModalOpen="changelog"
   appSfx="ui-click"
   [sfxOffset]="4"
   [sfxTrigger]="['click', 'hover']"
@@ -13,7 +13,7 @@
 </button>
 
 <div *ffTeleportTo="'changelog-modal'">
-  <app-modal
+  <ff-modal
     modalId="changelog"
     [allowEscToClose]="true"
     [showCloseButton]="true"
@@ -54,5 +54,5 @@
         }
       </div>
     </div>
-  </app-modal>
+  </ff-modal>
 </div>

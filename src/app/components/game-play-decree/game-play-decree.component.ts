@@ -8,10 +8,8 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import type { FFReorderMove } from '@ff/interfaces/ff-input';
-import {
-  GAMEPAD_PRIORITY,
-  gamepadConfirmFirst,
-} from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import { gamepadConfirmFirst } from '@helpers/engine/gamepad.ui';
 import { FFReorderItemDirective } from '@ff/controls/ff-reorder-item.directive';
 import { FFReorderListDirective } from '@ff/controls/ff-reorder-list.directive';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
@@ -30,7 +28,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { OptionWorldNodeComponent } from '@components/option-world-node/option-world-node.component';
 import { RowDecreeClauseComponent } from '@components/row-decree-clause/row-decree-clause.component';
@@ -253,7 +251,7 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
     RowDecreeClauseComponent,
     OptionRewardComponent,
     OptionWorldNodeComponent,
-    IconComponent,
+    FFIconComponent,
     TippyDirective,
     SFXDirective,
   ],
@@ -266,7 +264,7 @@ export class GamePlayDecreeComponent {
 
   private removeSwal = viewChild<SwalComponent>('removeSwal');
 
-  public readonly reorderPriority = GAMEPAD_PRIORITY.popover;
+  public readonly reorderPriority = FF_GAMEPAD_PRIORITY.popover;
 
   public uiScale = uiScaleCurrent;
 

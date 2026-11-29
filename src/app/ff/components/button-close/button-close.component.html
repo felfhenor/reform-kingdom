@@ -1,11 +1,10 @@
 <button
   class="btn btn-sm btn-circle btn-clear btn-untextured btn-ghost text-lg"
-  appSfx="ui-error"
-  [sfxTrigger]="['click', 'hover']"
+  ffButton="ui-error"
 >
   @if (showBackPrompt() && isGamepadMode()) {
     <ff-input-prompt action="back" />
   } @else {
-    <app-icon name="tablerX"></app-icon>
+    <ff-icon name="tablerX"></ff-icon>
   }
 </button>

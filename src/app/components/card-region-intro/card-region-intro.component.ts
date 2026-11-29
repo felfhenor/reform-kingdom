@@ -13,8 +13,8 @@ import {
   untracked,
 } from '@angular/core';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { gamePlayView } from '@helpers/engine/ui';
 import { regionIntroPending } from '@helpers/lore/region-intro';
 import { regionIntroMarkSeen } from '@helpers/lore/region-intro.ui';
@@ -47,7 +47,7 @@ export class CardRegionIntroComponent {
   public region = computed(() =>
     this.isPageShown() &&
     gamePlayView() === 'world' &&
-    !modalHasAnyOpen() &&
+    !ffModalHasAnyOpen() &&
     !isStoryScreenPending()
       ? regionIntroPending(this.mapName())
       : undefined,
@@ -92,7 +92,7 @@ export class CardRegionIntroComponent {
       this.dismiss();
     };
     ffGamepadOn('back', () => this.dismiss(), {
-      priority: GAMEPAD_PRIORITY.overlay,
+      priority: FF_GAMEPAD_PRIORITY.overlay,
       enabled: () => !!this.region() && !this.isDismissing,
       label: () => t('gamepad.dismiss'),
     });

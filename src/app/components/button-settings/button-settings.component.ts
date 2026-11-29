@@ -1,8 +1,8 @@
 import { TPipe } from '@pipes/t.pipe';
 import { Component } from '@angular/core';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { PanelOptionsComponent } from '@components/panel-options/panel-options.component';
-import { ModalOpenDirective } from '@directives/modal-open.directive';
+import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 
@@ -11,10 +11,10 @@ import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
   imports: [
     TPipe,
     SFXDirective,
-    ModalComponent,
+    FFModalComponent,
     PanelOptionsComponent,
     FFTeleportToDirective,
-    ModalOpenDirective,
+    FFModalOpenDirective,
   ],
   templateUrl: './button-settings.component.html',
   styleUrl: './button-settings.component.scss',

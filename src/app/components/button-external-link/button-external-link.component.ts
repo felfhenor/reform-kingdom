@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-button-external-link',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FFButtonComponent, IconComponent, TippyDirective],
+  imports: [FFButtonComponent, FFIconComponent, TippyDirective],
   template: `
     <button
       type="button"
@@ -19,7 +19,7 @@ import { TippyDirective } from '@ngneat/helipopper';
       ffButton="ui-click"
     >
       {{ text() }}
-      <app-icon name="tablerExternalLink" />
+      <ff-icon name="tablerExternalLink" />
     </button>
   `,
 })

@@ -19,7 +19,7 @@
             <span class="label-text flex gap-2 items-center">
               {{ 'gamePlayDecree.enableAutoMode' | t }}
 
-              <app-icon
+              <ff-icon
                 name="gameHelp"
                 size="inline"
                 class="text-lighter"
@@ -354,7 +354,7 @@
           }
 
           @if (draftType() === 'LevelUpParty') {
-            <app-icon
+            <ff-icon
               name="gameHelp"
               size="inline"
               class="text-lighter"
@@ -423,7 +423,7 @@
               (animate.leave)="onClauseLeave($event)"
             >
               @if (isPinned) {
-                <app-icon
+                <ff-icon
                   name="tablerPinned"
                   size="row"
                   class="text-lighter shrink-0"
@@ -431,7 +431,7 @@
                   [tpPlacement]="'top'"
                 />
               } @else {
-                <app-icon
+                <ff-icon
                   cdkDragHandle
                   name="tablerGripVertical"
                   size="row"

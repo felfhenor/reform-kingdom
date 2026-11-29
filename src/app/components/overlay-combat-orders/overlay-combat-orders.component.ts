@@ -8,7 +8,7 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelCombatSceneComponent } from '@components/panel-combat-scene/panel-combat-scene.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { combatLog } from '@helpers/combat/combat-log';
@@ -34,7 +34,7 @@ import { AnimationService } from '@services/animation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    IconComponent,
+    FFIconComponent,
     PanelCombatSceneComponent,
     SFXDirective,
     SweetAlert2Module,

@@ -96,7 +96,7 @@
               [sfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank>
-                <app-icon name="gameCrown" size="nav" />
+                <ff-icon name="gameCrown" size="nav" />
               </ff-slot-icon-blank>
 
               <div class="flex flex-col min-w-0 items-start gap-2">
@@ -134,7 +134,7 @@
               [sfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank>
-                <app-icon name="tablerPlus" size="nav" />
+                <ff-icon name="tablerPlus" size="nav" />
               </ff-slot-icon-blank>
 
               <div class="flex flex-col min-w-0">
@@ -176,7 +176,7 @@
                 <app-row-equipment-item-summary [item]="item" />
               } @else {
                 <ff-slot-icon-blank>
-                  <app-icon name="tablerExclamationCircle" size="nav" />
+                  <ff-icon name="tablerExclamationCircle" size="nav" />
                 </ff-slot-icon-blank>
                 <span class="type-meta">
                   {{ 'playHeroesRegalia.itemMissing' | t }}
@@ -184,7 +184,7 @@
               }
 
               @if (reason) {
-                <app-icon
+                <ff-icon
                   name="tablerExclamationCircle"
                   size="row"
                   class="text-warning shrink-0"

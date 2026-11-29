@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 
 @Component({
   selector: 'app-badge-infusable',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconComponent],
+  imports: [FFIconComponent],
   templateUrl: './badge-infusable.component.html',
   styleUrl: './badge-infusable.component.scss',
 })

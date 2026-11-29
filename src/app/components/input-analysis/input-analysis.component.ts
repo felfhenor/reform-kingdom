@@ -7,7 +7,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { getEntriesByType } from '@helpers/content/content';
 import type {
   AnalysisInputDef,
@@ -27,7 +27,7 @@ import { sortBy } from 'es-toolkit/compat';
   selector: 'app-input-analysis',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    IconComponent,
+    FFIconComponent,
     IconJobComponent,
     AtlasAnimationComponent,
     FormsModule,

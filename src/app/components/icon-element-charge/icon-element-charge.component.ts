@@ -5,14 +5,14 @@ import {
   input,
 } from '@angular/core';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import type { GameElement } from '@interfaces';
 import { GameElementIcon } from '@interfaces';
 
 @Component({
   selector: 'app-icon-element-charge',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FFButtonGlowDirective, IconComponent],
+  imports: [FFButtonGlowDirective, FFIconComponent],
   template: `
     <span
       class="flex items-center justify-center border-2 leading-none"
@@ -20,7 +20,7 @@ import { GameElementIcon } from '@interfaces';
       ffButtonGlow
       [ffButtonGlowActive]="canGlow() && filled()"
     >
-      <app-icon [name]="icon()" [size]="size() === 'sm' ? 'badge' : 'row'" />
+      <ff-icon [name]="icon()" [size]="size() === 'sm' ? 'badge' : 'row'" />
     </span>
   `,
 })

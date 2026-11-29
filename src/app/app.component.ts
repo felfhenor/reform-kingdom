@@ -16,17 +16,15 @@ import { TutorialOverlayComponent } from '@components/tutorial-overlay/tutorial-
 import { FFBarPromptsComponent } from '@ff/components/bar-prompts/bar-prompts.component';
 import { FFSelectPopupComponent } from '@ff/controls/select-popup.component';
 import { FFNumberPopupComponent } from '@ff/controls/number-popup.component';
-import { ButtonCloseComponent } from '@components/button-close/button-close.component';
+import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
 import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { isDemoBuild } from '@helpers/demo/demo';
-import {
-  GAMEPAD_PRIORITY,
-  gamepadBindFocusTips,
-} from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import { gamepadBindFocusTips } from '@helpers/engine/gamepad.ui';
 import { gamepadBindSwal } from '@helpers/engine/gamepad-swal.ui';
-import { modalCloseTop, modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { ffModalCloseTop, ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';
 
@@ -43,7 +41,7 @@ import { LoadingService } from '@services/loading.service';
     FFBarPromptsComponent,
     FFSelectPopupComponent,
     FFNumberPopupComponent,
-    ButtonCloseComponent,
+    FFButtonCloseComponent,
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
@@ -55,7 +53,7 @@ export class AppComponent {
 
   protected readonly isHomeRoute = signal(true);
 
-  protected readonly selectPopupPriority = GAMEPAD_PRIORITY.popover;
+  protected readonly selectPopupPriority = FF_GAMEPAD_PRIORITY.popover;
 
   constructor() {
     // Electron's window title follows the page's.
@@ -72,9 +70,9 @@ export class AppComponent {
   }
 
   private bindGamepadDialogs(): void {
-    ffGamepadOn('back', modalCloseTop, {
-      priority: GAMEPAD_PRIORITY.modal,
-      enabled: modalHasAnyOpen,
+    ffGamepadOn('back', ffModalCloseTop, {
+      priority: FF_GAMEPAD_PRIORITY.modal,
+      enabled: ffModalHasAnyOpen,
       label: 'Close',
     });
   }

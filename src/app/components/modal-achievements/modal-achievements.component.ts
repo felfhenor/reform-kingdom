@@ -14,13 +14,13 @@ import { Router } from '@angular/router';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { achievementsAll } from '@helpers/achievement/achievement';
 import {
   achievementTiles,
   achievementsUnlockedCount,
 } from '@helpers/achievement/achievement.ui';
-import { modalCloseAll, modalIsOpen } from '@helpers/engine/modal-stack';
+import { ffModalCloseAll, ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { isSetup } from '@helpers/setup';
 import type { GameId } from '@interfaces';
 
@@ -38,7 +38,7 @@ import type { GameId } from '@interfaces';
     DatePipe,
     DecimalPipe,
     IconUnknownComponent,
-    ModalComponent,
+    FFModalComponent,
   ],
   templateUrl: './modal-achievements.component.html',
 })
@@ -46,7 +46,7 @@ export class ModalAchievementsComponent {
   private router = inject(Router);
 
   // The modal stays mounted inside the pause menu, so live progress is only read while it's open.
-  private isOpen = computed(() => modalIsOpen('achievements'));
+  private isOpen = computed(() => ffModalIsOpen('achievements'));
 
   public tiles = computed(() =>
     this.isOpen() ? achievementTiles(isSetup()) : [],
@@ -62,7 +62,7 @@ export class ModalAchievementsComponent {
   );
 
   public openRun(runId: GameId): void {
-    modalCloseAll();
+    ffModalCloseAll();
     void this.router.navigate(['/summary', runId]);
   }
 }

@@ -10,7 +10,7 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
-import { modalHasAnyOpen } from '@helpers/engine/modal-stack';
+import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { gamePlayView } from '@helpers/engine/ui';
 import { gameloopShouldRun } from '@helpers/gameloop';
 import { isStoryScreenPending } from '@helpers/lore/outro';
@@ -75,7 +75,7 @@ export function achievementCards({
 
 // The card waits for anything else that's speaking to the player, so it's never buried or missed.
 export function achievementCardIsHeld(): boolean {
-  if (modalHasAnyOpen() || !!activeTutorialStepView()) return true;
+  if (ffModalHasAnyOpen() || !!activeTutorialStepView()) return true;
   if (!gameloopShouldRun()) return false;
 
   return (

@@ -11,17 +11,17 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { AnimationService } from '@services/animation.service';
 
 @Component({
   selector: 'app-button-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconComponent, SFXDirective],
+  imports: [FFIconComponent, SFXDirective],
   templateUrl: './button-menu.component.html',
 })
 export class ButtonMenuComponent {
@@ -56,7 +56,7 @@ export class ButtonMenuComponent {
     // The open menu sits over everything, so B closes it before any modal or page back.
     ffGamepadOn('back', () => this.closeFromGamepad(), {
       element: host,
-      priority: GAMEPAD_PRIORITY.popover,
+      priority: FF_GAMEPAD_PRIORITY.popover,
       enabled: () => this.isOpen(),
       label: () => t('gamepad.close'),
     });

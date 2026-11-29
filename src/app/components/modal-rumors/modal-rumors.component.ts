@@ -2,10 +2,10 @@ import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
-import { modalIsOpen } from '@helpers/engine/modal-stack';
+import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { rumorCatalogRowViewModels } from '@helpers/rumor/rumor.ui';
 
 @Component({
@@ -15,7 +15,7 @@ import { rumorCatalogRowViewModels } from '@helpers/rumor/rumor.ui';
     TPipe,
     ButtonTravelHereComponent,
     IconUnknownComponent,
-    ModalComponent,
+    FFModalComponent,
     SlotRarityOutlineComponent,
     SpriteNodeComponent,
   ],
@@ -24,6 +24,6 @@ import { rumorCatalogRowViewModels } from '@helpers/rumor/rumor.ui';
 export class ModalRumorsComponent {
   // Always mounted, so skip per-row pathing while closed.
   public rows = computed(() =>
-    modalIsOpen('rumors') ? rumorCatalogRowViewModels() : [],
+    ffModalIsOpen('rumors') ? rumorCatalogRowViewModels() : [],
   );
 }

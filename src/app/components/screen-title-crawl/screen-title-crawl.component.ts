@@ -14,11 +14,9 @@ import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import {
-  GAMEPAD_PRIORITY,
-  gamepadBlockBehindOverlay,
-} from '@helpers/engine/gamepad.ui';
-import { modalHasAnyOpen, modalIsOpen } from '@helpers/engine/modal-stack';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import { gamepadBlockBehindOverlay } from '@helpers/engine/gamepad.ui';
+import { ffModalHasAnyOpen, ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { isGameloopPaused } from '@helpers/gameloop';
 import { setOption } from '@helpers/state-options';
 
@@ -54,19 +52,19 @@ export class ScreenTitleCrawlComponent {
   );
 
   // An open modal holds it too, so it can't play out unseen beneath one.
-  public isPaused = computed(() => isGameloopPaused() || modalHasAnyOpen());
+  public isPaused = computed(() => isGameloopPaused() || ffModalHasAnyOpen());
   protected isGamepadMode = computed(() => this.ffInput.mode() === 'gamepad');
 
   constructor() {
     // The pause option survives reloads, but the pause menu doesn't - a leftover pause would freeze the crawl before any text shows.
-    if (isGameloopPaused() && !modalIsOpen('pause-menu')) {
+    if (isGameloopPaused() && !ffModalIsOpen('pause-menu')) {
       setOption('gameloopPaused', false);
     }
 
     // Capture phase so navbar hotkeys can't act under the crawl; only Esc (pause menu), Space-to-resume and open modals get through.
     const onKeydown = (event: KeyboardEvent) => {
       const isSpace = event.key === ' ';
-      if (event.key === 'Escape' || modalHasAnyOpen()) return;
+      if (event.key === 'Escape' || ffModalHasAnyOpen()) return;
       if (isSpace && isGameloopPaused()) return;
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -81,8 +79,8 @@ export class ScreenTitleCrawlComponent {
     window.addEventListener('keyup', onKeyup, { capture: true });
     gamepadBlockBehindOverlay();
     ffGamepadOn('confirm', () => this.startSkipHold(), {
-      priority: GAMEPAD_PRIORITY.overlay,
-      enabled: () => !modalHasAnyOpen(),
+      priority: FF_GAMEPAD_PRIORITY.overlay,
+      enabled: () => !ffModalHasAnyOpen(),
       label: () => t('screenTitleCrawl.holdToSkip2'),
       onRelease: () => this.cancelSkipHold(),
     });

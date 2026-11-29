@@ -2,7 +2,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { t, tPlural } from '@helpers/i18n/i18n';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { FFButtonComponent } from '@ff/components/button/button.component';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -20,7 +20,7 @@ import { PagePagedGridComponent } from '@components/page-paged-grid/page-paged-g
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { SFXDirective } from '@directives/sfx.directive';
-import { modalOpen } from '@helpers/engine/modal-stack';
+import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifySuccess, notifyWarning } from '@helpers/engine/notify';
 import { equipArmoryItems } from '@helpers/hero/character-equipment.ui';
 import { canModifyEquipment } from '@helpers/item/equipment';
@@ -81,7 +81,7 @@ export class PlayKingdomArmoryComponent {
 
   public sellMode = signal(false);
   // Above the page's own back, so B leaves sell mode before leaving the armory.
-  protected readonly sellCancelPriority = GAMEPAD_PRIORITY.pageMode;
+  protected readonly sellCancelPriority = FF_GAMEPAD_PRIORITY.pageMode;
   public selectedIds = signal<Set<EquipmentItemId>>(new Set());
   private lastSelectedId = signal<EquipmentItemId | undefined>(undefined);
 
@@ -117,7 +117,7 @@ export class PlayKingdomArmoryComponent {
   });
 
   public openLootFilters(): void {
-    modalOpen('loot-filters');
+    ffModalOpen('loot-filters');
   }
 
   public async equipFiltered(): Promise<void> {

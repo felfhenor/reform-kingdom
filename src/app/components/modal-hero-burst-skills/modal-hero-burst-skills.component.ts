@@ -1,7 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { PanelHeroBurstSkillsComponent } from '@components/panel-hero-burst-skills/panel-hero-burst-skills.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { heroBurstSkillsModalCharacterId } from '@helpers/engine/ui';
@@ -16,7 +16,7 @@ import type { Character, EquipmentSkillContent } from '@interfaces';
   imports: [
     TPipe,
     FFBlankSlateComponent,
-    ModalComponent,
+    FFModalComponent,
     PanelHeroBurstSkillsComponent,
     SFXDirective,
   ],

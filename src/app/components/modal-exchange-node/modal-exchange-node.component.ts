@@ -13,8 +13,8 @@ import {
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
-import { IconComponent } from '@components/icon/icon.component';
-import { ModalComponent } from '@components/modal/modal.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
+import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
@@ -49,13 +49,13 @@ import { TippyDirective } from '@ngneat/helipopper';
     AtlasImageComponent,
     FFBlankSlateComponent,
     DetailCollectibleEffectsComponent,
-    ModalComponent,
+    FFModalComponent,
     RowCurrencyCostComponent,
     SlotArmoryItemComponent,
     SlotRarityOutlineComponent,
     TippyDirective,
     TooltipItemPreviewComponent,
-    IconComponent,
+    FFIconComponent,
     SlotRequirementComponent,
   ],
   templateUrl: './modal-exchange-node.component.html',

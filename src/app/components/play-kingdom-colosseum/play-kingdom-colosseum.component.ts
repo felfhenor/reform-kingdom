@@ -23,7 +23,7 @@ import { ButtonSplitComponent } from '@components/button-split/button-split.comp
 import { CardEquipmentItemComponent } from '@components/card-equipment-item/card-equipment-item.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { PanelCombatSceneComponent } from '@components/panel-combat-scene/panel-combat-scene.component';
 import { PanelHeroBurstSkillsComponent } from '@components/panel-hero-burst-skills/panel-hero-burst-skills.component';
@@ -180,7 +180,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     CardEquipmentItemComponent,
     FFCardPageComponent,
     DecimalPipe,
-    IconComponent,
+    FFIconComponent,
     IconJobComponent,
     LabelJobComponent,
     FFListRowDirective,

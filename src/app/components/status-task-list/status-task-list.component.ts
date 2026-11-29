@@ -6,10 +6,10 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { RowTaskStatusComponent } from '@components/row-task-status/row-task-status.component';
 import { SFXDirective } from '@directives/sfx.directive';
-import { modalOpen } from '@helpers/engine/modal-stack';
+import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { tasksWidgetEntries } from '@helpers/task/task.ui';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
@@ -19,7 +19,7 @@ import { AnimationService } from '@services/animation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    IconComponent,
+    FFIconComponent,
     RowTaskStatusComponent,
     SFXDirective,
     TippyDirective,
@@ -44,6 +44,6 @@ export class StatusTaskListComponent {
   }
 
   public openTasks(): void {
-    modalOpen('tasks');
+    ffModalOpen('tasks');
   }
 }

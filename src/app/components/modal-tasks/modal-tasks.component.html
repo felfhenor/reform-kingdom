@@ -1,4 +1,4 @@
-<app-modal
+<ff-modal
   modalId="tasks"
   [showCloseButton]="true"
   [allowEscToClose]="true"
@@ -20,9 +20,9 @@
         [class.opacity-50]="row.isClaimed"
       >
         @if (row.isComplete) {
-          <app-icon name="tablerCheck" size="row" class="text-success" />
+          <ff-icon name="tablerCheck" size="row" class="text-success" />
         } @else {
-          <app-icon name="tablerX" size="row" class="text-error" />
+          <ff-icon name="tablerX" size="row" class="text-error" />
         }
 
         <div class="flex flex-col flex-1 min-w-0">
@@ -80,7 +80,7 @@
                 [ffPadAction]="locate.disabledReason ? undefined : 'confirm'"
                 [ffPadLabel]="'modalTasks.locate' | t"
               >
-                <app-icon name="tablerFocus" />
+                <ff-icon name="tablerFocus" />
               </button>
             </ff-slot-button-container>
           }
@@ -106,4 +106,4 @@
       </button>
     }
   </div>
-</app-modal>
+</ff-modal>

@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { IconComponent } from '@components/icon/icon.component';
+import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { isMotionReducedBySystem } from '@helpers/engine/motion';
 import type { MotionPreference, UiScale } from '@interfaces';
@@ -26,7 +26,7 @@ type MotionChoice = { label: string; value: MotionPreference };
     TPipe,
     FFSelectDirective,
     FormsModule,
-    IconComponent,
+    FFIconComponent,
     TippyDirective,
     NgSelectComponent,
   ],

@@ -6,7 +6,7 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
-import { modalOpen } from '@helpers/engine/modal-stack';
+import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifySuccess } from '@helpers/engine/notify';
 import { founderWhisperLog } from '@helpers/lore/founder-whisper';
 import type { TaskContent } from '@interfaces';
@@ -15,7 +15,7 @@ export function tasksAnnounceCompleted(tasks: TaskContent[]): void {
   tasks.forEach((task) => {
     notifySuccess(
       t('taskComplete.taskComplete', { name: contentName(task) }),
-      () => modalOpen('tasks'),
+      () => ffModalOpen('tasks'),
     );
     desktopNotify({
       category: 'Progress',

@@ -8,7 +8,7 @@ import { ffCreateGlyphElement } from '@ff/input/ff-glyphs';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { FF_TEXT_KEYBOARD } from '@ff/input/ff-tokens';
 import type { FFGamepadAction } from '@ff/interfaces/ff-input';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { SweetAlert2LoaderService } from '@sweetalert2/ngx-sweetalert2';
 import type Swal from 'sweetalert2';
 
@@ -101,7 +101,7 @@ function gamepadDecorateSwal(input: FFInputService): void {
 
 function gamepadBindSwalButtons(loader: SweetAlert2LoaderService): void {
   const dialog = {
-    priority: GAMEPAD_PRIORITY.dialog,
+    priority: FF_GAMEPAD_PRIORITY.dialog,
     enabled: gamepadSwalShown,
   };
   const click = (press: (swal: typeof Swal) => void) =>
@@ -126,7 +126,7 @@ function gamepadBindSwalButtons(loader: SweetAlert2LoaderService): void {
 }
 
 function gamepadBindSwalInputs(): void {
-  const priority = GAMEPAD_PRIORITY.dialog;
+  const priority = FF_GAMEPAD_PRIORITY.dialog;
   const hasNumber = () => !!gamepadSwalInput('number');
   const adjust = {
     priority,
@@ -177,7 +177,7 @@ export function gamepadBindSwal(): void {
 
   // Still a scope, so element-bound handlers behind the dialog go quiet.
   const unregister = inject(FFFocusService).registerScope(
-    GAMEPAD_PRIORITY.dialog,
+    FF_GAMEPAD_PRIORITY.dialog,
     gamepadSwalPopup,
   );
   inject(DestroyRef).onDestroy(() => {

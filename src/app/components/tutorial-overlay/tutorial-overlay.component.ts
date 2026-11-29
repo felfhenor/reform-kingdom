@@ -16,7 +16,7 @@ import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFFocusScopeDirective } from '@ff/focus/ff-focus-scope.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import type { FFGamepadAction } from '@ff/interfaces/ff-input';
-import { GAMEPAD_PRIORITY } from '@helpers/engine/gamepad.ui';
+import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { gameloopShouldRun } from '@helpers/gameloop';
 import {
   activeTutorialStepView,
@@ -77,7 +77,7 @@ export class TutorialOverlayComponent {
   // Only the step that's been active for STEP_SETTLE_DELAY_MS is shown
   private settledStepKey = signal<string | undefined>(undefined);
 
-  protected readonly gamepadPriority = GAMEPAD_PRIORITY.tutorial;
+  protected readonly gamepadPriority = FF_GAMEPAD_PRIORITY.tutorial;
 
   // Same "loading screen done" signal app.component.html uses - without it, a fresh load can flicker the overlay in while content is still loading.
   private isGameReady = computed(
@@ -175,7 +175,7 @@ export class TutorialOverlayComponent {
 
   private bindGamepad(): void {
     const whileShown = {
-      priority: GAMEPAD_PRIORITY.tutorial,
+      priority: FF_GAMEPAD_PRIORITY.tutorial,
       enabled: () => this.isReadyToRender(),
     };
     BLOCKED_ACTIONS.forEach((action) =>

@@ -1,6 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { ButtonCloseComponent } from '@components/button-close/button-close.component';
+import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
 import { SFXDirective } from '@directives/sfx.directive';
 import { canAnalyticsActivate } from '@helpers/engine';
 import { setOption } from '@helpers/state-options';
@@ -9,7 +9,7 @@ import { shouldShowAnalyticsConsentBanner } from '@helpers/state-options.ui';
 @Component({
   selector: 'app-banner-analytics-consent',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, ButtonCloseComponent, SFXDirective],
+  imports: [TPipe, FFButtonCloseComponent, SFXDirective],
   templateUrl: './banner-analytics-consent.component.html',
   styleUrl: './banner-analytics-consent.component.scss',
 })
