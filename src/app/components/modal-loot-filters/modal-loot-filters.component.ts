@@ -13,7 +13,7 @@ import { DetailItemPreviewComponent } from '@components/detail-item-preview/deta
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
 import { allEquipmentItemTypes } from '@helpers/item/equipment-types';
@@ -64,7 +64,7 @@ const RARITIES: DropRarity[] = [
     FFStepperDirective,
     FFSelectDirective,
     FFModalComponent,
-    SFXDirective,
+    FFSfxDirective,
     FormsModule,
     NgSelectComponent,
     NgOptionTemplateDirective,

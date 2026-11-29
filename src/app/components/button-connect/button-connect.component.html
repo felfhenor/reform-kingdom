@@ -10,9 +10,9 @@
     (mouseleave)="ext.currentColor = '#ccc'"
     (click)="onLinkClick($event, ext.link, ext.copyWhenEmbedded)"
     [appAnalyticsClick]="'Meta:External:' + ext.name"
-    appSfx="ui-click"
-    [sfxOffset]="$index"
-    [sfxTrigger]="['click', 'hover']"
+    ffSfx="ui-click"
+    [ffSfxOffset]="$index"
+    [ffSfxTrigger]="['click', 'hover']"
   >
     <ng-icon [name]="ext.icon" [color]="ext.currentColor || '#ccc'"></ng-icon>
   </a>
@@ -30,9 +30,9 @@
   rel="nofollow"
   [style.--social-color]="'#fa5c5c'"
   [appAnalyticsClick]="'Meta:External:Download'"
-  appSfx="ui-click"
-  [sfxOffset]="5"
-  [sfxTrigger]="['click', 'hover']"
+  ffSfx="ui-click"
+  [ffSfxOffset]="5"
+  [ffSfxTrigger]="['click', 'hover']"
   appHideInElectron
 >
   <ng-icon [name]="'tablerDownload'" [color]="'#fa5c5c'"></ng-icon>

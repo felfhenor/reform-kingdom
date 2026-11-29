@@ -22,14 +22,14 @@
       />
 
       <span>
-        {{ label(key) }} {{ totalValue(key) | statDisplay }}{{ suffix(key) }}
+        {{ label(key) }} {{ totalValue(key) | ffSignedNumber }}{{ suffix(key) }}
         @if (hasComparison() && deltaValue(key) !== 0) {
           <span
             [class.text-value-positive]="deltaValue(key) > 0"
             [class.text-value-negative]="deltaValue(key) < 0"
             class="tabular-nums"
           >
-            ({{ deltaValue(key) | statDisplay: 0 : true }}{{ suffix(key) }})
+            ({{ deltaValue(key) | ffSignedNumber: 0 : true }}{{ suffix(key) }})
           </span>
         }
       </span>

@@ -26,7 +26,7 @@ import { PanelHeroEquipmentStatsComponent } from '@components/panel-hero-equipme
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -76,7 +76,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     FFTextNumberTweenComponent,
     HideUntilLevelDirective,
     FFSlotButtonContainerComponent,
-    SFXDirective,
+    FFSfxDirective,
     TutorialTargetDirective,
     TippyDirective,
     SweetAlert2Module,

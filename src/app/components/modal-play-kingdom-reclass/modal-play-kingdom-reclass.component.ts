@@ -22,7 +22,7 @@ import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import {
@@ -83,7 +83,7 @@ const reclassPickSchema = schema<ReclassPick>((pick) => {
     FormField,
     DecimalPipe,
     SweetAlert2Module,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './modal-play-kingdom-reclass.component.html',
 })

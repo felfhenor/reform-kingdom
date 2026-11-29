@@ -15,7 +15,7 @@ import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-v
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -50,7 +50,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     RowInfusedMaterialsComponent,
     TippyDirective,
     TooltipItemPreviewComponent,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './slot-equipment.component.html',
   styleUrl: './slot-equipment.component.scss',

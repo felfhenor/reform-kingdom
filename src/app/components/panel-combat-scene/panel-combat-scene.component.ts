@@ -7,7 +7,7 @@ import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { gamepadBindInspectTips } from '@helpers/engine/gamepad.ui';
+import { ffGamepadBindInspectTips } from '@ff/input/ff-gamepad-helpers';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -36,7 +36,7 @@ import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-ic
 import { StatusElementPoolComponent } from '@components/status-element-pool/status-element-pool.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   combatManualAction,
   combatManualActiveHero,
@@ -81,7 +81,7 @@ import { AnimationService } from '@services/animation.service';
     DecimalPipe,
     FFIconComponent,
     FFListReflowDirective,
-    SFXDirective,
+    FFSfxDirective,
     FFSlotIconBlankComponent,
     StatusElementPoolComponent,
     TippyDirective,
@@ -371,7 +371,7 @@ export class PanelCombatSceneComponent {
       label: () => t('gamepad.cancel'),
     });
     // After Cancel, so B closes an open inspect before it drops the picked skill.
-    gamepadBindInspectTips('.scene-combatant', () => !this.isResolving());
+    ffGamepadBindInspectTips('.scene-combatant', () => !this.isResolving());
   }
 
   private skillLanding(): HTMLElement | undefined {

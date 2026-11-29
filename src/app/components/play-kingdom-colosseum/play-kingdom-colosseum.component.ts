@@ -38,7 +38,7 @@ import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.compone
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   colosseumEncounterOptions,
   colosseumGearPool,
@@ -192,7 +192,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     PanelHeroesSkillTreeDetailComponent,
     PanelHeroesSkillTreeGridComponent,
     PercentPipe,
-    SFXDirective,
+    FFSfxDirective,
     SlotEquipmentComponent,
     FFSlotIconBlankComponent,
     SpriteNodeComponent,

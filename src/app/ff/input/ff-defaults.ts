@@ -1,3 +1,5 @@
+import type { Signal } from '@angular/core';
+import { signal } from '@angular/core';
 import type { FFI18nKey, FFI18nParams } from '@ff/interfaces/ff-input';
 import { get } from 'es-toolkit/compat';
 
@@ -25,6 +27,9 @@ export const FF_I18N_DEFAULTS: Record<FFI18nKey, string> = {
   'pagePagedGrid.page2': 'Page {{ page }} / {{ totalPages }}',
   'pagePagedGrid.searchByNameOr': 'Search by name or description...',
   'pagePagedGrid.noResultsFound': 'No results found.',
+  'gamepad.confirm': 'Confirm',
+  'gamepad.inspect': 'Inspect',
+  'gamepad.browse': 'Browse',
 };
 
 // Plain substitution; unknown placeholders are left in place.
@@ -44,8 +49,12 @@ export function ffTranslateDefault(
   return ffFillPlaceholders(FF_I18N_DEFAULTS[key], params);
 }
 
-export function ffReducedMotionDefault(): boolean {
-  return matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Follows OS changes so readers that track it (e.g. the document theme) stay current.
+export function ffReducedMotionSignal(): Signal<boolean> {
+  const query = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = signal(query.matches);
+  query.addEventListener('change', (event) => reduced.set(event.matches));
+  return reduced.asReadonly();
 }
 
 export function ffSelectSearchTextDefault(

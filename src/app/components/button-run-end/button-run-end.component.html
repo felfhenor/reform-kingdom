@@ -9,8 +9,8 @@
     [tp]="'buttonRunEnd.finishThisRun' | t"
     [disabled]="isBusy()"
     [swal]="endSwal"
-    appSfx="ui-success"
-    [sfxTrigger]="['click', 'hover']"
+    ffSfx="ui-success"
+    [ffSfxTrigger]="['click', 'hover']"
   >
     <ff-icon name="gameTrophyCup" size="nav"></ff-icon>
   </button>
@@ -22,8 +22,8 @@
     [class.btn-block]="block()"
     [disabled]="isBusy()"
     (click)="endRun()"
-    appSfx="ui-error"
-    [sfxTrigger]="['click', 'hover']"
+    ffSfx="ui-error"
+    [ffSfxTrigger]="['click', 'hover']"
   >
     {{ 'buttonRunEnd.endRun' | t }}
   </button>
@@ -37,8 +37,8 @@
     [class.btn-outline]="!finished"
     [disabled]="isBusy()"
     [swal]="endSwal"
-    [appSfx]="finished ? 'ui-success' : 'ui-error'"
-    [sfxTrigger]="['click', 'hover']"
+    [ffSfx]="finished ? 'ui-success' : 'ui-error'"
+    [ffSfxTrigger]="['click', 'hover']"
   >
     {{
       finished

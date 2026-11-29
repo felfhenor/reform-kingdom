@@ -13,7 +13,11 @@ import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { ffHotkeyMatches } from '@ff/input/ff-hotkeys';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { FF_BUTTON_FEEDBACK } from '@ff/input/ff-tokens';
-import type { FFGamepadAction, FFPromptLabel } from '@ff/interfaces/ff-input';
+import type {
+  FFGamepadAction,
+  FFPromptLabel,
+  FFSoundName,
+} from '@ff/interfaces/ff-input';
 import { HotkeysService } from '@ngneat/hotkeys';
 
 @Component({
@@ -44,7 +48,7 @@ export class FFButtonComponent {
   private readonly inputService = inject(FFInputService);
   private readonly row = inject(FFFocusRowDirective, { optional: true });
 
-  public ffButton = input<string>('');
+  public ffButton = input<FFSoundName | ''>('');
   public ffSoundOffset = input<number>(0);
   public ffHotkey = input<string>();
   public ffHotkeyPreventDefault = input<boolean>(true);

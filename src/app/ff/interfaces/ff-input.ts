@@ -24,8 +24,8 @@ export type FFGamepadAction =
   | 'subNext'
   | 'pause'
   | 'menu'
-  | 'recenter'
-  | 'zone'
+  | 'rightStick'
+  | 'leftStick'
   | FFDirection;
 
 export type FFDirection = 'up' | 'down' | 'left' | 'right';
@@ -94,8 +94,20 @@ export interface FFPrompt {
   label: string;
 }
 
+// Hosts augment this with their own sound names so sounds stay type-checked.
+export interface FFSoundRegistry {
+  'ui-click': true;
+  'ui-error': true;
+  'ui-hover': true;
+  'ui-success': true;
+}
+
+export type FFSoundName = keyof FFSoundRegistry & string;
+
+export type FFSfxTrigger = 'click' | 'hover';
+
 export interface FFButtonFeedback {
-  click: (sound: string, offset: number) => void;
+  click: (sound: FFSoundName | '', offset: number) => void;
   hover: (offset: number) => void;
 }
 
@@ -119,7 +131,10 @@ export type FFI18nKey =
   | 'pagePagedGrid.page'
   | 'pagePagedGrid.page2'
   | 'pagePagedGrid.searchByNameOr'
-  | 'pagePagedGrid.noResultsFound';
+  | 'pagePagedGrid.noResultsFound'
+  | 'gamepad.confirm'
+  | 'gamepad.inspect'
+  | 'gamepad.browse';
 
 export type FFI18nParams = Record<string, string | number | null | undefined>;
 

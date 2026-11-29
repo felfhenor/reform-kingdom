@@ -15,7 +15,7 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { CardEquipmentItemComponent } from '@components/card-equipment-item/card-equipment-item.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { SlotEquipmentComponent } from '@components/slot-equipment/slot-equipment.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { characterEquipFromArmory } from '@helpers/hero/character-equipment';
 import { characterUnequipToArmory } from '@helpers/hero/character-equipment.ui';
@@ -55,7 +55,7 @@ const PAPERDOLL_ROWS: EquipmentSlot[][] = [
     SlotEquipmentComponent,
     CardEquipmentItemComponent,
     ScrollingModule,
-    SFXDirective,
+    FFSfxDirective,
     FFSlotButtonContainerComponent,
   ],
   host: {

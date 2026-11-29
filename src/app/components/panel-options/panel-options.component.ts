@@ -13,7 +13,7 @@ import { PanelOptionsUIComponent } from '@components/panel-options-ui/panel-opti
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import { FFModalCloseDirective } from '@ff/modal/ff-modal-close.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { options } from '@helpers/state-options';
 import type { OptionsTab, OptionsTabLink } from '@interfaces';
 
@@ -32,7 +32,7 @@ import type { OptionsTab, OptionsTabLink } from '@interfaces';
     PanelOptionsUIComponent,
     FFButtonCloseComponent,
     FFModalCloseDirective,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './panel-options.component.html',
   styleUrl: './panel-options.component.scss',

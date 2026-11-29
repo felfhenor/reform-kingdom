@@ -28,8 +28,8 @@
           [disabled]="isBusy()"
           (click)="recoverSavefile()"
           appAnalyticsClick="Savefile:Recover"
-          appSfx="ui-success"
-          [sfxTrigger]="['click', 'hover']"
+          ffSfx="ui-success"
+          [ffSfxTrigger]="['click', 'hover']"
         >
           {{ 'panelOptionsSavefile.recover' | t }}
         </button>
@@ -39,8 +39,8 @@
             class="btn btn-sm btn-primary"
             (click)="reloadGame()"
             appAnalyticsClick="Savefile:Reload"
-            appSfx="ui-click"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             {{ 'panelOptionsSavefile.reloadGame' | t }}
           </button>
@@ -51,8 +51,8 @@
             class="btn btn-sm btn-neutral"
             (click)="exportUnloadableSavefile()"
             appAnalyticsClick="Savefile:ExportUnloadable"
-            appSfx="ui-click"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             {{ 'panelOptionsSavefile.exportUnloadableSavefile' | t }}
           </button>
@@ -146,8 +146,8 @@
               (click)="$event.shiftKey || deleteSwal.fire()"
               (click.shift)="deleteSavefile()"
               appAnalyticsClick="Savefile:Delete"
-              appSfx="ui-error"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-error"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               Delete
             </button>
@@ -201,8 +201,8 @@
                 class="btn btn-neutral min-w-[220px]"
                 (click)="openLogsFolder()"
                 appAnalyticsClick="Savefile:OpenLogsFolder"
-                appSfx="ui-click"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-click"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 {{ 'panelOptionsSavefile.openLogsFolder' | t }}
               </button>
@@ -218,8 +218,8 @@
                 class="btn btn-neutral min-w-[220px]"
                 (click)="openSavefileFolder()"
                 appAnalyticsClick="Savefile:OpenSavefileFolder"
-                appSfx="ui-click"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-click"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 {{ 'panelOptionsSavefile.openSavefileFolder' | t }}
               </button>
@@ -236,8 +236,8 @@
                 [disabled]="isBusy()"
                 (click)="exportSaveAndLogs()"
                 appAnalyticsClick="Savefile:ExportSaveAndLogs"
-                appSfx="ui-click"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-click"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 {{ 'panelOptionsSavefile.exportSavefileLogs' | t }}
               </button>
@@ -282,8 +282,8 @@
               [disabled]="isBusy()"
               (click)="confirmResetBackups()"
               appAnalyticsClick="Savefile:ResetBackups"
-              appSfx="ui-error"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-error"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               {{ 'panelOptionsSavefile.resetUnreadableBackups' | t }}
             </button>
@@ -320,8 +320,8 @@
                       [disabled]="isBusy()"
                       (click)="confirmRestore(backup)"
                       appAnalyticsClick="Savefile:Restore"
-                      appSfx="ui-click"
-                      [sfxTrigger]="['click', 'hover']"
+                      ffSfx="ui-click"
+                      [ffSfxTrigger]="['click', 'hover']"
                     >
                       {{ 'panelOptionsSavefile.restore' | t }}
                     </button>

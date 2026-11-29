@@ -17,8 +17,8 @@
       type="button"
       class="btn btn-sm btn-neutral"
       (click)="openMaterialsModal()"
-      appSfx="ui-click"
-      [sfxTrigger]="['click', 'hover']"
+      ffSfx="ui-click"
+      [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'panelTownShop.materials' | t }}
     </button>
@@ -45,9 +45,9 @@
             [tpPlacement]="'top'"
             (click)="$event.shiftKey || requestTrade(row)"
             (click.shift)="requestTrade(row, true)"
-            appSfx="ui-click"
-            [sfxOffset]="row.index"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxOffset]="row.index"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             @if (item) {
               <div class="flex flex-col items-center gap-2 shrink-0">

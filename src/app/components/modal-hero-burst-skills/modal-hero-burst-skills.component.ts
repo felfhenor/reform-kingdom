@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { PanelHeroBurstSkillsComponent } from '@components/panel-hero-burst-skills/panel-hero-burst-skills.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { heroBurstSkillsModalCharacterId } from '@helpers/engine/ui';
 import { burstSkillSet, burstSkillUnset } from '@helpers/hero/burst-skill.ui';
 import { characterChosenBurstSkills } from '@helpers/hero/job';
@@ -18,7 +18,7 @@ import type { Character, EquipmentSkillContent } from '@interfaces';
     FFBlankSlateComponent,
     FFModalComponent,
     PanelHeroBurstSkillsComponent,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './modal-hero-burst-skills.component.html',
 })

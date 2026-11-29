@@ -1,14 +1,12 @@
 import { DestroyRef, effect, inject, Injectable } from '@angular/core';
-import { cssColorCacheClear } from '@helpers/engine/css-color';
+import { ffBindDocumentTheme } from '@ff/dom/ff-document-theme';
+import { ffCssColorCacheClear } from '@ff/dom/ff-css-color';
 import {
   FONT_FAMILY_CLEAN,
   FONT_FAMILY_DEFAULT,
   uiTextFontFamily,
 } from '@helpers/engine/font.ui';
-import {
-  isMotionReduced,
-  motionSystemPreferenceSet,
-} from '@helpers/engine/motion';
+import { motionSystemPreferenceSet } from '@helpers/engine/motion';
 import { windowFocused, windowHeight, windowWidth } from '@helpers/engine/ui';
 import { uiScaleCurrent } from '@helpers/engine/ui-scale.ui';
 import { getOption } from '@helpers/state-options';
@@ -18,11 +16,11 @@ import { getOption } from '@helpers/state-options';
 })
 export class ThemeService {
   constructor() {
+    // Options from before this key existed are undefined until the migration merges defaults in.
+    const cleanFont = () => !!getOption('cleanFont');
+    ffBindDocumentTheme({ cleanFont, uiScale: uiScaleCurrent });
     effect(() => {
-      // Options from before this key existed are undefined until the migration merges defaults in.
-      const useCleanFont = !!getOption('cleanFont');
-      document.body.classList.toggle('clean-font', useCleanFont);
-      void this.applyTextFontFamily(useCleanFont);
+      void this.applyTextFontFamily(cleanFont());
     });
 
     effect(() => {
@@ -30,7 +28,7 @@ export class ThemeService {
         'colorblind',
         !!getOption('colorblindMode'),
       );
-      cssColorCacheClear();
+      ffCssColorCacheClear();
     });
 
     const reducedMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
@@ -49,20 +47,6 @@ export class ThemeService {
     inject(DestroyRef).onDestroy(() => {
       window.removeEventListener('focus', onFocus);
       window.removeEventListener('blur', onBlur);
-    });
-
-    effect(() => {
-      document.documentElement.classList.toggle(
-        'reduce-motion',
-        isMotionReduced(),
-      );
-    });
-
-    effect(() => {
-      document.documentElement.style.setProperty(
-        '--ui-scale',
-        String(uiScaleCurrent()),
-      );
     });
   }
 

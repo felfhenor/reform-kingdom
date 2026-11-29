@@ -14,7 +14,7 @@ import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { heroTeachingsModalCharacterId } from '@helpers/engine/ui';
 import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
 import { worldPartyState } from '@helpers/state-game';
@@ -37,7 +37,7 @@ import { sumBy } from 'es-toolkit/compat';
     IconJobComponent,
     FFModalComponent,
     RowTrainerTeachingComponent,
-    SFXDirective,
+    FFSfxDirective,
     RowCurrencyCostComponent,
   ],
   templateUrl: './modal-hero-teachings.component.html',

@@ -1,6 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
 import { heroTeachingsModalOpen } from '@helpers/engine/ui';
 import type { CharacterId } from '@interfaces';
@@ -8,15 +8,15 @@ import type { CharacterId } from '@interfaces';
 @Component({
   selector: 'app-button-hero-teachings',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, SFXDirective, TutorialTargetDirective],
+  imports: [TPipe, FFSfxDirective, TutorialTargetDirective],
   template: `
     <button
       class="btn btn-sm btn-neutral"
       (click)="open()"
       appTutorialTarget="hero-teachings"
-      appSfx="ui-click"
-      [sfxOffset]="0"
-      [sfxTrigger]="['click', 'hover']"
+      ffSfx="ui-click"
+      [ffSfxOffset]="0"
+      [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'buttonHeroTeachings.teachings' | t }}
     </button>

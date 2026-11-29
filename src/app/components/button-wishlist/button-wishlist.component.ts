@@ -1,7 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { STEAM_STORE_URL } from '@helpers/demo/demo.ui';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerBrandSteam } from '@ng-icons/tabler-icons';
@@ -9,7 +9,7 @@ import { tablerBrandSteam } from '@ng-icons/tabler-icons';
 @Component({
   selector: 'app-button-wishlist',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, AnalyticsClickDirective, NgIconComponent, SFXDirective],
+  imports: [TPipe, AnalyticsClickDirective, NgIconComponent, FFSfxDirective],
   providers: [provideIcons({ tablerBrandSteam })],
   template: `
     @if (storeUrl) {
@@ -20,8 +20,8 @@ import { tablerBrandSteam } from '@ng-icons/tabler-icons';
         target="_blank"
         rel="nofollow"
         appAnalyticsClick="Demo:Wishlist"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         <ng-icon name="tablerBrandSteam" />
         {{ 'buttonWishlist.wishlistOnSteam' | t }}

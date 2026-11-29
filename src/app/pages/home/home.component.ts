@@ -13,7 +13,7 @@ import { ButtonUpdateComponent } from '@components/button-update/button-update.c
 import { PanelDebugButtonsComponent } from '@components/panel-debug-buttons/panel-debug-buttons.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { discordSetStatus } from '@helpers/engine/discord';
 import { ffModalOpen } from '@ff/modal/ff-modal-stack';
@@ -42,7 +42,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     ButtonSavefileImportDemoComponent,
     ButtonConnectComponent,
     AnalyticsClickDirective,
-    SFXDirective,
+    FFSfxDirective,
     ButtonUpdateComponent,
     ButtonQuitComponent,
     FFTeleportOutletDirective,

@@ -10,16 +10,16 @@ import {
   viewChild,
 } from '@angular/core';
 import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { demoEndDismiss } from '@helpers/demo/demo.ui';
-import { gamepadBlockBehindOverlay } from '@helpers/engine/gamepad.ui';
-import { hotkeysBlockOutside } from '@helpers/engine/hotkeys.ui';
+import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
+import { ffHotkeysBlockOutside } from '@ff/input/ff-hotkeys-block';
 import { AnimationService } from '@services/animation.service';
 
 @Component({
   selector: 'app-card-demo-end',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, ButtonWishlistComponent, SFXDirective],
+  imports: [TPipe, ButtonWishlistComponent, FFSfxDirective],
   templateUrl: './card-demo-end.component.html',
   styleUrl: './card-demo-end.component.scss',
 })
@@ -36,8 +36,8 @@ export class CardDemoEndComponent {
     const fadeIn = this.anim.fadeIn(host, 600);
     afterNextRender(() => this.continueButton().nativeElement.focus());
 
-    const unblock = hotkeysBlockOutside(host);
-    gamepadBlockBehindOverlay();
+    const unblock = ffHotkeysBlockOutside(host);
+    ffGamepadBlockBehindOverlay();
     inject(DestroyRef).onDestroy(() => {
       unblock();
       fadeIn.pause();

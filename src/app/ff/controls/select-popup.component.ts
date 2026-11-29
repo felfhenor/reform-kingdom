@@ -27,7 +27,7 @@ const BLOCKED_ACTIONS: FFGamepadAction[] = [
   'tabNext',
   'pause',
   'menu',
-  'recenter',
+  'rightStick',
   'context',
   'details',
 ];

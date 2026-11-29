@@ -9,7 +9,7 @@ import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import type { FFReorderMove } from '@ff/interfaces/ff-input';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { gamepadConfirmFirst } from '@helpers/engine/gamepad.ui';
+import { ffGamepadConfirmFirst } from '@ff/input/ff-gamepad-helpers';
 import { FFReorderItemDirective } from '@ff/controls/ff-reorder-item.directive';
 import { FFReorderListDirective } from '@ff/controls/ff-reorder-list.directive';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
@@ -34,7 +34,7 @@ import { OptionWorldNodeComponent } from '@components/option-world-node/option-w
 import { RowDecreeClauseComponent } from '@components/row-decree-clause/row-decree-clause.component';
 import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { HIGH_RISK_LEVELS_ABOVE_PARTY } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -253,7 +253,7 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
     OptionWorldNodeComponent,
     FFIconComponent,
     TippyDirective,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './game-play-decree.component.html',
 })
@@ -527,7 +527,7 @@ export class GamePlayDecreeComponent {
   }
 
   public requestRemoveEditing(): void {
-    gamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
+    ffGamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
       this.removeEditing(),
     );
   }

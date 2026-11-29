@@ -18,7 +18,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFInputService } from '@ff/input/ff-input.service';
 import {
   SKILL_TREE_COLUMN_GAP,
@@ -55,7 +55,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     DecimalPipe,
     IconItemPreviewComponent,
     NgTemplateOutlet,
-    SFXDirective,
+    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-heroes-skill-tree-grid.component.html',

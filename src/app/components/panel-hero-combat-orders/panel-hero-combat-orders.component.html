@@ -335,8 +335,8 @@
           class="btn btn-sm btn-primary"
           [disabled]="!canSubmit()"
           (click)="submitClause()"
-          appSfx="ui-click"
-          [sfxTrigger]="['click', 'hover']"
+          ffSfx="ui-click"
+          [ffSfxTrigger]="['click', 'hover']"
         >
           {{
             isEditing()
@@ -349,16 +349,16 @@
           <button
             class="btn btn-sm btn-neutral"
             (click)="cancelEditClause()"
-            appSfx="ui-error"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-error"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             {{ 'panelHeroCombatOrders.cancel' | t }}
           </button>
           <button
             class="btn btn-sm btn-error btn-outline"
             (click)="requestRemoveEditing()"
-            appSfx="ui-error"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-error"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             {{ 'panelHeroCombatOrders.remove' | t }}
           </button>

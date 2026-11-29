@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { craftQueueTicksRemaining } from '@helpers/crafting/crafting';
 import { craftQueueUnitsRemaining } from '@helpers/crafting/crafting.ui';
 import { tradeskillBuilding } from '@helpers/crafting/tradeskill';
@@ -38,7 +38,7 @@ import { AnimationService } from '@services/animation.service';
     TPipe,
     AtlasImageComponent,
     IconKingdomComponent,
-    SFXDirective,
+    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-kingdom-nav.component.html',

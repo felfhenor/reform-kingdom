@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import {
-  ffReducedMotionDefault,
+  ffReducedMotionSignal,
   ffSelectSearchTextDefault,
   ffTranslateDefault,
 } from '@ff/input/ff-defaults';
@@ -32,7 +32,7 @@ export const FF_SELECT_SEARCH_TEXT = new InjectionToken<FFSelectSearchText>(
 
 export const FF_REDUCED_MOTION = new InjectionToken<FFReducedMotion>(
   'FF_REDUCED_MOTION',
-  { providedIn: 'root', factory: () => ffReducedMotionDefault },
+  { providedIn: 'root', factory: () => ffReducedMotionSignal() },
 );
 
 export const FF_BUTTON_FEEDBACK = new InjectionToken<FFButtonFeedback>(

@@ -1,26 +1,28 @@
-import { Directive, HostListener, input } from '@angular/core';
-import { playSFX } from '@helpers/engine/sfx';
-import type { SFX } from '@interfaces';
-
-type SFXTrigger = 'click' | 'hover';
+import { Directive, inject, input } from '@angular/core';
+import { FF_BUTTON_FEEDBACK } from '@ff/input/ff-tokens';
+import type { FFSfxTrigger, FFSoundName } from '@ff/interfaces/ff-input';
 
 @Directive({
-  selector: '[appSfx]',
+  selector: '[ffSfx]',
+  host: {
+    '(click)': 'click()',
+    '(mouseenter)': 'hover()',
+  },
 })
-export class SFXDirective {
-  public appSfx = input.required<SFX>();
-  public sfxOffset = input<number>(0);
-  public sfxTrigger = input<SFXTrigger[]>(['click']);
+export class FFSfxDirective {
+  private readonly feedback = inject(FF_BUTTON_FEEDBACK, { optional: true });
 
-  @HostListener('click')
-  click() {
-    if (!this.sfxTrigger().includes('click')) return;
-    playSFX(this.appSfx(), 1 + this.sfxOffset());
+  public ffSfx = input.required<FFSoundName>();
+  public ffSfxOffset = input<number>(0);
+  public ffSfxTrigger = input<FFSfxTrigger[]>(['click']);
+
+  protected click(): void {
+    if (!this.ffSfxTrigger().includes('click')) return;
+    this.feedback?.click(this.ffSfx(), this.ffSfxOffset());
   }
 
-  @HostListener('mouseenter')
-  mouseenter() {
-    if (!this.sfxTrigger().includes('hover')) return;
-    playSFX('ui-hover', 1 + this.sfxOffset());
+  protected hover(): void {
+    if (!this.ffSfxTrigger().includes('hover')) return;
+    this.feedback?.hover(this.ffSfxOffset());
   }
 }

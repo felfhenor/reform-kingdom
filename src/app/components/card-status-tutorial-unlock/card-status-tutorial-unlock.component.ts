@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { tutorialStart } from '@helpers/tutorial/tutorial-engine.ui';
 import type { TutorialUnlockStatusEntry } from '@interfaces';
 
@@ -15,7 +15,7 @@ import type { TutorialUnlockStatusEntry } from '@interfaces';
     FFButtonGlowDirective,
     CardStatusBubbleComponent,
     FFIconComponent,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './card-status-tutorial-unlock.component.html',
   styleUrl: './card-status-tutorial-unlock.component.scss',

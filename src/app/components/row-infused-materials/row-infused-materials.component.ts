@@ -10,7 +10,7 @@ import {
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { type ItemContent, type ItemId } from '@interfaces';
@@ -26,7 +26,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFSlotIconBlankComponent,
     RowStatSummaryComponent,
     TippyDirective,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './row-infused-materials.component.html',
   styleUrl: './row-infused-materials.component.scss',

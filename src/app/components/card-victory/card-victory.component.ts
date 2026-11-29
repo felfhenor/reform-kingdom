@@ -10,16 +10,16 @@ import {
   viewChild,
 } from '@angular/core';
 import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
-import { SFXDirective } from '@directives/sfx.directive';
-import { gamepadBlockBehindOverlay } from '@helpers/engine/gamepad.ui';
-import { hotkeysBlockOutside } from '@helpers/engine/hotkeys.ui';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
+import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
+import { ffHotkeysBlockOutside } from '@ff/input/ff-hotkeys-block';
 import { victoryPopupDismiss } from '@helpers/lore/outro.ui';
 import { AnimationService } from '@services/animation.service';
 
 @Component({
   selector: 'app-card-victory',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, ButtonRunEndComponent, SFXDirective],
+  imports: [TPipe, ButtonRunEndComponent, FFSfxDirective],
   templateUrl: './card-victory.component.html',
   styleUrl: './card-victory.component.scss',
 })
@@ -36,8 +36,8 @@ export class CardVictoryComponent {
     const fadeIn = this.anim.fadeIn(host, 600);
     afterNextRender(() => this.continueButton().nativeElement.focus());
 
-    const unblock = hotkeysBlockOutside(host);
-    gamepadBlockBehindOverlay();
+    const unblock = ffHotkeysBlockOutside(host);
+    ffGamepadBlockBehindOverlay();
     inject(DestroyRef).onDestroy(() => {
       unblock();
       fadeIn.pause();

@@ -10,7 +10,7 @@ import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   recipeBackdropSprite,
   recipeCanUnlockWithTokens,
@@ -35,7 +35,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     IconUnknownComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
-    SFXDirective,
+    FFSfxDirective,
     TooltipRecipePreviewComponent,
   ],
   templateUrl: './slot-museum-recipe.component.html',

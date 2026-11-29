@@ -20,7 +20,7 @@ import { ButtonSavefileImportComponent } from '@components/button-savefile-impor
 import { ButtonSavefileImportDemoComponent } from '@components/button-savefile-import-demo/button-savefile-import-demo.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   SAVEFILE_BACKUP_MAX,
   SAVEFILE_BACKUP_PERIODIC_MAX,
@@ -71,7 +71,7 @@ type AutosaveIntervalChoice = { label: string; value: number };
     ButtonSavefileImportComponent,
     ButtonSavefileImportDemoComponent,
     AnalyticsClickDirective,
-    SFXDirective,
+    FFSfxDirective,
     FormsModule,
     NgSelectComponent,
   ],

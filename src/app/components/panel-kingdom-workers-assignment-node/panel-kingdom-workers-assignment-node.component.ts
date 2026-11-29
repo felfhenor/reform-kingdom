@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { workersState } from '@helpers/state-game';
 import {
@@ -61,7 +61,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     NgLabelTemplateDirective,
     OptionRewardComponent,
     SpriteNodeComponent,
-    SFXDirective,
+    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-kingdom-workers-assignment-node.component.html',

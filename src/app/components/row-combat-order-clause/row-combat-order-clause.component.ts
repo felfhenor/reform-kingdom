@@ -16,7 +16,7 @@ import {
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatOrderClauseSummary } from '@helpers/combat/combat-order.ui';
 import {
   isCombatOrderFamilyEquipmentOnly,
@@ -47,7 +47,7 @@ import { AnimationService } from '@services/animation.service';
     AtlasImageComponent,
     FFIconComponent,
     TippyDirective,
-    SFXDirective,
+    FFSfxDirective,
     TooltipSkillPreviewComponent,
   ],
   templateUrl: './row-combat-order-clause.component.html',

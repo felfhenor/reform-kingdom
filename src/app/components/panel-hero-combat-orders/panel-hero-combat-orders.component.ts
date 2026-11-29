@@ -8,7 +8,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { gamepadConfirmFirst } from '@helpers/engine/gamepad.ui';
+import { ffGamepadConfirmFirst } from '@ff/input/ff-gamepad-helpers';
 import { FFReorderItemDirective } from '@ff/controls/ff-reorder-item.directive';
 import { FFReorderListDirective } from '@ff/controls/ff-reorder-list.directive';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
@@ -37,7 +37,7 @@ import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { isCombatOrderTargetModeAllowedForCondition } from '@helpers/combat/combat-order-target-mode';
 import {
@@ -249,7 +249,7 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
     AtlasImageComponent,
     IconJobComponent,
     IconElementChargeComponent,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './panel-hero-combat-orders.component.html',
 })
@@ -534,7 +534,7 @@ export class PanelHeroCombatOrdersComponent {
   }
 
   public requestRemoveEditing(): void {
-    gamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
+    ffGamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
       this.removeEditing(),
     );
   }

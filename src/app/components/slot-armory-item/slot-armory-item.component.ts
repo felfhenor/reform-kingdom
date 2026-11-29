@@ -12,7 +12,7 @@ import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-v
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import {
   equipmentItemBonusCombatStats,
@@ -33,7 +33,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     TooltipItemPreviewComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './slot-armory-item.component.html',
   styleUrl: './slot-armory-item.component.scss',

@@ -18,7 +18,7 @@ import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-s
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { equippedItemsByPrimarySlot } from '@helpers/item/equipment';
 import { getArmoryEntries } from '@helpers/kingdom/armory';
 import { filterArmoryEntries } from '@helpers/kingdom/armory.ui';
@@ -45,7 +45,7 @@ import type {
     NgTemplateOutlet,
     RowEquipmentItemSummaryComponent,
     RowHeroSummaryComponent,
-    SFXDirective,
+    FFSfxDirective,
     FFSlotIconBlankComponent,
   ],
   host: { class: 'contents' },

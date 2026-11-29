@@ -1502,7 +1502,7 @@ export class GamePlayWorldComponent implements OnDestroy {
       ...(['context', 'details'] as const).map((action) =>
         this.ffInput.register(action, () => undefined, inHud),
       ),
-      this.ffInput.register('zone', () => this.setHudZone(this.nextHudZone()), {
+      this.ffInput.register('leftStick', () => this.setHudZone(this.nextHudZone()), {
         priority: FF_GAMEPAD_PRIORITY.pageMode,
         enabled: () =>
           this.canToggleHud() && (this.hudMode() || !!this.nextHudZone()),

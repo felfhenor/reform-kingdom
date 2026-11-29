@@ -7,12 +7,12 @@ import {
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import type { StatDisplayDimension } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { StatDisplayPipe } from '@pipes/stat-display.pipe';
+import { FFSignedNumberPipe } from '@ff/pipes/ff-signed-number.pipe';
 
 @Component({
   selector: 'app-row-labeled-values',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconDimensionComponent, StatDisplayPipe, TippyDirective],
+  imports: [IconDimensionComponent, FFSignedNumberPipe, TippyDirective],
   templateUrl: './row-labeled-values.component.html',
   styleUrl: './row-labeled-values.component.scss',
 })

@@ -50,9 +50,9 @@
                   (animate.leave)="onLeave($event)"
                   (click)="$event.shiftKey || requestRegaliaUpdate()"
                   (click.shift)="requestRegaliaUpdate(true)"
-                  appSfx="ui-click"
+                  ffSfx="ui-click"
                   [tp]="'panelHeroEquipment.updateThisRegaliaTo' | t"
-                  [sfxTrigger]="['click', 'hover']"
+                  [ffSfxTrigger]="['click', 'hover']"
                 >
                   {{ 'panelHeroEquipment.update' | t }}
                 </button>
@@ -86,9 +86,9 @@
             class="btn btn-sm btn-square"
             [disabled]="!isAtKingdomCurrently() || !canPromote()"
             (click)="promote()"
-            appSfx="ui-click"
+            ffSfx="ui-click"
             [tp]="'panelHeroEquipment.moveEarlierInThe' | t"
-            [sfxTrigger]="['click', 'hover']"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             <ff-icon name="tablerChevronLeft" />
           </button>
@@ -103,9 +103,9 @@
             class="btn btn-sm btn-square"
             [disabled]="!isAtKingdomCurrently() || !canDemote()"
             (click)="demote()"
-            appSfx="ui-click"
+            ffSfx="ui-click"
             [tp]="'panelHeroEquipment.moveLaterInThe' | t"
-            [sfxTrigger]="['click', 'hover']"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             <ff-icon name="tablerChevronRight" />
           </button>
@@ -122,9 +122,9 @@
             class="btn btn-sm btn-neutral"
             [disabled]="!equipmentModifiable()"
             (click)="optimize()"
-            appSfx="ui-click"
+            ffSfx="ui-click"
             [tp]="'panelHeroEquipment.optimizingYourEquipmentWill' | t"
-            [sfxTrigger]="['click', 'hover']"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             {{ 'panelHeroEquipment.optimize' | t }}
           </button>
@@ -135,9 +135,9 @@
           class="btn btn-sm btn-neutral"
           (click)="openSkillTree()"
           appTutorialTarget="hero-skill-tree"
-          appSfx="ui-click"
+          ffSfx="ui-click"
           [tp]="'panelHeroEquipment.spendSkillPointsOn' | t"
-          [sfxTrigger]="['click', 'hover']"
+          [ffSfxTrigger]="['click', 'hover']"
         >
           {{ 'panelHeroEquipment.skillTree' | t }}
           <app-badge-skill-points [character]="char" />
@@ -162,8 +162,8 @@
               class="btn btn-sm btn-neutral"
               [disabled]="!equipmentModifiable()"
               (click)="openBurstPicker()"
-              appSfx="ui-click"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               {{ 'panelHeroEquipment.burstSkill' | t }}
             </button>
@@ -175,9 +175,9 @@
           class="btn btn-sm btn-neutral"
           [appHideUntilLevel]="15"
           (click)="openRegalias()"
-          appSfx="ui-click"
+          ffSfx="ui-click"
           [tp]="'panelHeroEquipment.viewStoredConfigurationsFor' | t"
-          [sfxTrigger]="['click', 'hover']"
+          [ffSfxTrigger]="['click', 'hover']"
         >
           {{ 'panelHeroEquipment.regalias' | t }}
         </button>

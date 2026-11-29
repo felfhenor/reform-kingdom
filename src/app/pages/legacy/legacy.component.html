@@ -15,8 +15,8 @@
             ffListRow
             class="p-2"
             (click)="openRun(run.id)"
-            appSfx="ui-click"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             <span class="flex shrink-0">
               @for (job of run.jobs; track $index) {

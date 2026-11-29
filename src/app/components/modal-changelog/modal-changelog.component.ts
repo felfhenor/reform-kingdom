@@ -13,7 +13,7 @@ import {
 import { DomSanitizer } from '@angular/platform-browser';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { changelogSplitSections } from '@helpers/engine/changelog.ui';
 import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
@@ -30,7 +30,7 @@ import type { JSAnimation } from 'animejs';
     TPipe,
     NgIconComponent,
     TippyDirective,
-    SFXDirective,
+    FFSfxDirective,
     FFModalComponent,
     FFModalOpenDirective,
     FFTeleportToDirective,

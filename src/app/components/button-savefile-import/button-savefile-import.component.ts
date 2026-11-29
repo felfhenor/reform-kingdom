@@ -3,14 +3,14 @@ import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { notifyError } from '@helpers/engine/notify';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { savefileImportJson } from '@helpers/savefile/savefile-load.ui';
 
 @Component({
   selector: 'app-button-savefile-import',
-  imports: [TPipe, AnalyticsClickDirective, SFXDirective],
+  imports: [TPipe, AnalyticsClickDirective, FFSfxDirective],
   templateUrl: './button-savefile-import.component.html',
   styleUrl: './button-savefile-import.component.scss',
 })

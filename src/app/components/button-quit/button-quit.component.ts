@@ -1,7 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';
 import { DisableOutsideElectronDirective } from '@directives/disable-outside-electron.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { MetaService } from '@services/meta.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
@@ -10,7 +10,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
   imports: [
     TPipe,
     SweetAlert2Module,
-    SFXDirective,
+    FFSfxDirective,
     DisableOutsideElectronDirective,
   ],
   templateUrl: './button-quit.component.html',

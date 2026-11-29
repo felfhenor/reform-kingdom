@@ -22,7 +22,7 @@ import { PanelHeroesSkillTreeGridComponent } from '@components/panel-heroes-skil
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -72,7 +72,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     PanelHeroesSkillTreeDetailComponent,
     PanelHeroesSkillTreeGridComponent,
     RowCurrencyCostComponent,
-    SFXDirective,
+    FFSfxDirective,
     FFSlotButtonContainerComponent,
     SweetAlert2Module,
     TabsHeroComponent,

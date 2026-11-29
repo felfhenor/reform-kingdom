@@ -15,7 +15,7 @@ import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt
 import { FFInputService } from '@ff/input/ff-input.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { gamepadBlockBehindOverlay } from '@helpers/engine/gamepad.ui';
+import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
 import { ffModalHasAnyOpen, ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { isGameloopPaused } from '@helpers/gameloop';
 import { setOption } from '@helpers/state-options';
@@ -77,7 +77,7 @@ export class ScreenTitleCrawlComponent {
 
     window.addEventListener('keydown', onKeydown, { capture: true });
     window.addEventListener('keyup', onKeyup, { capture: true });
-    gamepadBlockBehindOverlay();
+    ffGamepadBlockBehindOverlay();
     ffGamepadOn('confirm', () => this.startSkipHold(), {
       priority: FF_GAMEPAD_PRIORITY.overlay,
       enabled: () => !ffModalHasAnyOpen(),

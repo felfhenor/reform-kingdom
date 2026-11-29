@@ -35,9 +35,9 @@
               [ffListRowSelected]="entry.monster.id === selected?.monster.id"
               (click)="selectMonster(entry)"
               [disabled]="!entry.discovered"
-              appSfx="ui-click"
-              [sfxOffset]="$index / 5"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="$index / 5"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank>
                 @if (entry.discovered) {

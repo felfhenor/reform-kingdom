@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelCombatSceneComponent } from '@components/panel-combat-scene/panel-combat-scene.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatLog } from '@helpers/combat/combat-log';
 import { combatIsManual } from '@helpers/combat/combat-manual';
 import {
@@ -18,8 +18,8 @@ import {
   combatManualFlee,
   combatManualOverlayOpen,
 } from '@helpers/combat/combat-manual.ui';
-import { gamepadBlockBehindOverlay } from '@helpers/engine/gamepad.ui';
-import { hotkeysBlockOutside } from '@helpers/engine/hotkeys.ui';
+import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
+import { ffHotkeysBlockOutside } from '@ff/input/ff-hotkeys-block';
 import { isGameloopPaused } from '@helpers/gameloop';
 import { worldCombatState } from '@helpers/state-game';
 import { setOption } from '@helpers/state-options';
@@ -36,7 +36,7 @@ import { AnimationService } from '@services/animation.service';
     TPipe,
     FFIconComponent,
     PanelCombatSceneComponent,
-    SFXDirective,
+    FFSfxDirective,
     SweetAlert2Module,
     TippyDirective,
   ],
@@ -63,8 +63,8 @@ export class OverlayCombatOrdersComponent {
       if (event.key === 'Enter') this.scene().repeatLastOrder(event);
     };
     window.addEventListener('keydown', onEnter, { capture: true });
-    const unblock = hotkeysBlockOutside(host);
-    gamepadBlockBehindOverlay();
+    const unblock = ffHotkeysBlockOutside(host);
+    ffGamepadBlockBehindOverlay();
     combatManualOverlayOpen.set(true);
     inject(DestroyRef).onDestroy(() => {
       // A remount (e.g. after a story screen preempts the review) has no fight left to show, only the backdrop.

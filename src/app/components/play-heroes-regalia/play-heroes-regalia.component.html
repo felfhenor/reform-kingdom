@@ -28,8 +28,8 @@
           class="btn btn-primary btn-sm"
           [disabled]="!canModify || (regalia.id === currentId && matches)"
           (click)="equip()"
-          appSfx="ui-success"
-          [sfxTrigger]="['click', 'hover']"
+          ffSfx="ui-success"
+          [ffSfxTrigger]="['click', 'hover']"
         >
           {{ 'playHeroesRegalia.equip' | t }}
         </button>
@@ -39,8 +39,8 @@
         type="button"
         class="btn btn-neutral btn-sm"
         (click)="rename()"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'playHeroesRegalia.rename' | t }}
       </button>
@@ -49,8 +49,8 @@
         type="button"
         class="btn btn-error btn-outline btn-sm"
         [swal]="removeSwal"
-        appSfx="ui-error"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-error"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'playHeroesRegalia.remove' | t }}
       </button>
@@ -68,9 +68,9 @@
           ffListRow
           [ffListRowSelected]="character?.id === hero.id"
           (click)="selectCharacter(hero.id)"
-          appSfx="ui-click"
-          [sfxOffset]="$index"
-          [sfxTrigger]="['click', 'hover']"
+          ffSfx="ui-click"
+          [ffSfxOffset]="$index"
+          [ffSfxTrigger]="['click', 'hover']"
         >
           <app-row-hero-summary [hero]="hero" />
         </button>
@@ -91,9 +91,9 @@
               ffListRow
               [ffListRowSelected]="regalia?.id === entry.id"
               (click)="selectRegalia(entry)"
-              appSfx="ui-click"
-              [sfxOffset]="$index"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="$index"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank>
                 <ff-icon name="gameCrown" size="nav" />
@@ -129,9 +129,9 @@
             <button
               ffListRow
               (click)="create()"
-              appSfx="ui-click"
-              [sfxOffset]="regaliaList.length"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="regaliaList.length"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank>
                 <ff-icon name="tablerPlus" size="nav" />

@@ -90,8 +90,8 @@
       [disabled]="!hasChanges() || !canAffordReclass() || breaksSharedClass()"
       (click)="$event.shiftKey || reclassAllSwal.fire()"
       (click.shift)="applyReclassAll()"
-      appSfx="ui-click"
-      [sfxTrigger]="['click', 'hover']"
+      ffSfx="ui-click"
+      [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'modalPlayKingdomReclass.reclassAll' | t }}
     </button>

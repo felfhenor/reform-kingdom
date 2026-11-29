@@ -10,9 +10,9 @@
           <button
             class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
             (click)="openSubview('storage')"
-            appSfx="ui-click"
-            [sfxOffset]="0"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxOffset]="0"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             @let count = materialCount();
             <app-icon-kingdom [name]="nav.storage.icon" class="zoom-tile" />
@@ -25,9 +25,9 @@
           <button
             class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
             (click)="openSubview('armory')"
-            appSfx="ui-click"
-            [sfxOffset]="1"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxOffset]="1"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             @let armoryTotal = armoryCount();
             <app-icon-kingdom [name]="nav.armory.icon" class="zoom-tile" />
@@ -54,9 +54,9 @@
             <button
               class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
               (click)="openSubview('astralprojector')"
-              appSfx="ui-click"
-              [sfxOffset]="2"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="2"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom
                 [name]="nav.astralprojector.icon"
@@ -90,9 +90,9 @@
           <button
             class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
             (click)="openSubview('museum')"
-            appSfx="ui-click"
-            [sfxOffset]="3"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxOffset]="3"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             @let museumEntries = museumCollectibleEntries();
             @let recipeEntries = museumRecipeEntries();
@@ -136,9 +136,9 @@
           <button
             class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
             (click)="openSubview('bestiary')"
-            appSfx="ui-click"
-            [sfxOffset]="4"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxOffset]="4"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             @let bestiaryList = bestiaryEntries();
             @let discovered = bestiaryDiscoveredCount();
@@ -163,9 +163,9 @@
             <button
               class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
               (click)="openRemembranceModal()"
-              appSfx="ui-click"
-              [sfxOffset]="5"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="5"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom name="remembrance" class="zoom-tile" />
               <span class="text-base font-bold">
@@ -199,9 +199,9 @@
             <button
               class="btn btn-neutral flex flex-col justify-center gap-2 h-36"
               (click)="openSubview('workers')"
-              appSfx="ui-click"
-              [sfxOffset]="5"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="5"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               @let levelUpReady = workerLevelUpReadyCount();
               <app-icon-kingdom [name]="nav.workers.icon" class="zoom-tile" />
@@ -243,9 +243,9 @@
                 type="button"
                 class="btn btn-neutral px-2 flex flex-col justify-center gap-2 h-36"
                 (click)="openSubview(tradeskill.subview)"
-                appSfx="ui-click"
-                [sfxOffset]="$index + 6"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-click"
+                [ffSfxOffset]="$index + 6"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 <app-atlas-image
                   spritesheet="tradeskill"
@@ -311,9 +311,9 @@
               class="btn btn-neutral btn-sm"
               ffButtonGlow
               (click)="openRaidDefenseModal()"
-              appSfx="ui-click"
-              [sfxOffset]="0"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="0"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom name="requesteddefenses" class="zoom-inline" />
               {{ 'playKingdomHome.requestedDefenses' | t }}
@@ -329,9 +329,9 @@
             ffButtonGlow
             [ffButtonGlowActive]="claimableTasks > 0"
             (click)="openTasksModal()"
-            appSfx="ui-click"
-            [sfxOffset]="5"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxOffset]="5"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             <app-icon-kingdom name="tasks" class="zoom-inline" />
             {{ 'playKingdomHome.tasks' | t }}
@@ -346,9 +346,9 @@
             <button
               class="btn btn-neutral btn-sm"
               (click)="openRumorsModal()"
-              appSfx="ui-click"
-              [sfxOffset]="6"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="6"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom name="rumor" class="zoom-inline" />
               {{ 'playKingdomHome.rumors' | t }}
@@ -358,9 +358,9 @@
           <button
             class="btn btn-neutral btn-sm"
             (click)="openImprovementsModal()"
-            appSfx="ui-click"
-            [sfxOffset]="7"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-click"
+            [ffSfxOffset]="7"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             <app-icon-kingdom name="improvements" class="zoom-inline" />
             {{ 'playKingdomHome.improvements' | t }}
@@ -370,9 +370,9 @@
             <button
               class="btn btn-neutral btn-sm"
               (click)="openSubview('workshop')"
-              appSfx="ui-click"
-              [sfxOffset]="2"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="2"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom
                 [name]="nav.workshop.icon"
@@ -386,9 +386,9 @@
             <button
               class="btn btn-neutral btn-sm"
               (click)="openSubview('commissions')"
-              appSfx="ui-click"
-              [sfxOffset]="3"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="3"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom
                 [name]="nav.commissions.icon"
@@ -402,9 +402,9 @@
             <button
               class="btn btn-neutral btn-sm"
               (click)="openSubview('edicts')"
-              appSfx="ui-click"
-              [sfxOffset]="4"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="4"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom [name]="nav.edicts.icon" class="zoom-inline" />
               {{ nav.edicts.label }}
@@ -415,9 +415,9 @@
             <button
               class="btn btn-neutral btn-sm"
               (click)="openSubview('colosseum')"
-              appSfx="ui-click"
-              [sfxOffset]="4"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="4"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-icon-kingdom
                 [name]="nav.colosseum.icon"
@@ -436,9 +436,9 @@
                 class="btn btn-neutral btn-sm"
                 [disabled]="!isAtKingdomCurrently()"
                 (click)="openReclassModal()"
-                appSfx="ui-click"
-                [sfxOffset]="1"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-click"
+                [ffSfxOffset]="1"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 <app-icon-kingdom name="reclass" class="zoom-inline" />
                 {{ 'playKingdomHome.reclassHeroes' | t }}
@@ -455,9 +455,9 @@
                 class="btn btn-neutral btn-sm"
                 [disabled]="!isAtKingdomCurrently()"
                 (click)="resetHome()"
-                appSfx="ui-click"
-                [sfxOffset]="4"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-click"
+                [ffSfxOffset]="4"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 <app-icon-kingdom name="sethome" class="zoom-inline" />
                 {{ 'playKingdomHome.setHome' | t }}

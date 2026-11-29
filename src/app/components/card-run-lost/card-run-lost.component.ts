@@ -8,8 +8,8 @@ import {
   inject,
 } from '@angular/core';
 import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
-import { gamepadBlockBehindOverlay } from '@helpers/engine/gamepad.ui';
-import { hotkeysBlockOutside } from '@helpers/engine/hotkeys.ui';
+import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
+import { ffHotkeysBlockOutside } from '@ff/input/ff-hotkeys-block';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { saveGameState } from '@helpers/state-game';
 import { AnimationService } from '@services/animation.service';
@@ -25,8 +25,8 @@ export class CardRunLostComponent {
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const fadeIn = inject(AnimationService).fadeIn(host, 600);
-    const unblock = hotkeysBlockOutside(host);
-    gamepadBlockBehindOverlay();
+    const unblock = ffHotkeysBlockOutside(host);
+    ffGamepadBlockBehindOverlay();
 
     // The held gameloop never autosaves again, so a reload would otherwise undo the loss.
     void saveGameState();

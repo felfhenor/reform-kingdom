@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { TooltipEdictComponent } from '@components/tooltip-edict/tooltip-edict.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { edictShortName } from '@helpers/edict/edict.ui';
 import type { EdictContent } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -19,7 +19,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   imports: [
     AtlasImageComponent,
     NgTemplateOutlet,
-    SFXDirective,
+    FFSfxDirective,
     TippyDirective,
     TooltipEdictComponent,
   ],
@@ -59,8 +59,8 @@ import { TippyDirective } from '@ngneat/helipopper';
         [attr.aria-label]="e.name"
         [tp]="tooltip.template()"
         (click)="toggled.emit()"
-        [appSfx]="blocked() ? 'ui-error' : 'ui-click'"
-        [sfxTrigger]="['click', 'hover']"
+        [ffSfx]="blocked() ? 'ui-error' : 'ui-click'"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         <ng-container [ngTemplateOutlet]="tile" />
       </button>

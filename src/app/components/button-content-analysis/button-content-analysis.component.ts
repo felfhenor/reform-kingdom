@@ -1,11 +1,11 @@
 import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 
 @Component({
   selector: 'app-button-content-analysis',
-  imports: [TPipe, SFXDirective],
+  imports: [TPipe, FFSfxDirective],
   templateUrl: './button-content-analysis.component.html',
   styleUrl: './button-content-analysis.component.scss',
 })

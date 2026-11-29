@@ -5,10 +5,9 @@ import type {
 } from '@ff/interfaces/ff-input';
 import { playSFX } from '@helpers/engine/sfx';
 import { steamInputType } from '@helpers/engine/steam';
-import type { SFX } from '@interfaces';
 
 export const ffButtonFeedbackSfx: FFButtonFeedback = {
-  click: (sound, offset) => playSFX((sound || 'ui-click') as SFX, 1 + offset),
+  click: (sound, offset) => playSFX(sound || 'ui-click', 1 + offset),
   hover: (offset) => playSFX('ui-hover', 1 + offset),
 };
 

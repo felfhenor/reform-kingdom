@@ -8,7 +8,7 @@ import {
   input,
 } from '@angular/core';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { notifySuccess } from '@helpers/engine/notify';
 import { canSetHomeNode, homeNodeGet } from '@helpers/town/town-spawn';
 import { homeNodeSet } from '@helpers/town/town-spawn.ui';
@@ -31,14 +31,14 @@ import { TippyDirective } from '@ngneat/helipopper';
         type="button"
         class="btn btn-neutral btn-outline btn-sm w-fit"
         (click)="setHome()"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'buttonTownHome.setAsHome' | t }}
       </button>
     }
   `,
-  imports: [TPipe, FFIconComponent, TippyDirective, SFXDirective],
+  imports: [TPipe, FFIconComponent, TippyDirective, FFSfxDirective],
 })
 export class ButtonTownHomeComponent {
   public entry = input.required<WorldNodeEntry>();

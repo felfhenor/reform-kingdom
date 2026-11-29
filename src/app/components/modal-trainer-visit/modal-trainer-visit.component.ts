@@ -18,7 +18,7 @@ import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-curr
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { activeTrainerNode } from '@helpers/engine/ui';
 import { worldPartyState } from '@helpers/state-game';
@@ -48,7 +48,7 @@ import type {
     RowCurrencyCostComponent,
     RowTrainerTeachingComponent,
     FFListRowDirective,
-    SFXDirective,
+    FFSfxDirective,
     FFSlotIconBlankComponent,
     FFBlankSlateComponent,
   ],

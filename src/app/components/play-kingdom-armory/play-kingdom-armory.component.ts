@@ -20,7 +20,7 @@ import { FFPagePagedGridComponent } from '@ff/components/page-paged-grid/page-pa
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifySuccess, notifyWarning } from '@helpers/engine/notify';
 import { equipArmoryItems } from '@helpers/hero/character-equipment.ui';
@@ -62,7 +62,7 @@ import { sum } from 'es-toolkit/compat';
     FFPagePagedGridComponent,
     SweetAlert2Module,
     DecimalPipe,
-    SFXDirective,
+    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './play-kingdom-armory.component.html',

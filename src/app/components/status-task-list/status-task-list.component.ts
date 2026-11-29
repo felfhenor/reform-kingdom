@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { RowTaskStatusComponent } from '@components/row-task-status/row-task-status.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { tasksWidgetEntries } from '@helpers/task/task.ui';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -21,7 +21,7 @@ import { AnimationService } from '@services/animation.service';
     TPipe,
     FFIconComponent,
     RowTaskStatusComponent,
-    SFXDirective,
+    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './status-task-list.component.html',

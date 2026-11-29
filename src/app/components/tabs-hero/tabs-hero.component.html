@@ -10,9 +10,9 @@
       [class.tab-active]="character.id === selectedId()"
       [class.font-bold]="character.id === selectedId()"
       (click)="selected.emit(character.id)"
-      appSfx="ui-click"
-      [sfxOffset]="$index"
-      [sfxTrigger]="['click', 'hover']"
+      ffSfx="ui-click"
+      [ffSfxOffset]="$index"
+      [ffSfxTrigger]="['click', 'hover']"
     >
       <div class="hero-tab-icon">
         <app-icon-job [job]="job" />

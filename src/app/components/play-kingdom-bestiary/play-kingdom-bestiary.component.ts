@@ -19,7 +19,7 @@ import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-ic
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { TippyDirective } from '@ngneat/helipopper';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   filterBestiaryEntries,
   getBestiaryEntries,
@@ -43,7 +43,7 @@ import type { BestiaryEntry, MonsterId } from '@interfaces';
     ButtonKingdomBackComponent,
     FFListReflowDirective,
     FFListRowDirective,
-    SFXDirective,
+    FFSfxDirective,
     FFSlotIconBlankComponent,
     TippyDirective,
   ],

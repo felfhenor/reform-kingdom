@@ -10,7 +10,7 @@ import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { isCaravanDiscovered } from '@helpers/caravan/caravan';
 import { commissionCanFulfill } from '@helpers/commission/commission-fulfill';
 import { getEntry } from '@helpers/content/content';
@@ -79,7 +79,7 @@ import { clamp } from 'es-toolkit/compat';
     FFCardPageComponent,
     DecimalPipe,
     IconKingdomComponent,
-    SFXDirective,
+    FFSfxDirective,
     FFBarProgressComponent,
     FFTextNumberTweenComponent,
     FFSlotButtonContainerComponent,

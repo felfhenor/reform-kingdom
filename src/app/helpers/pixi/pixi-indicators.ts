@@ -3,7 +3,7 @@ import {
   INDICATOR_PROGRESS_BAR_OFFSET_Y,
   NODE_STATUS_ICON_RADIUS,
 } from '@helpers/config';
-import { cssColorVar } from '@helpers/engine/css-color';
+import { ffCssColorVar } from '@ff/dom/ff-css-color';
 import { isMotionReduced } from '@helpers/engine/motion';
 import { uiTextFontFamily, uiTextLetterSpacing } from '@helpers/engine/font.ui';
 import type {
@@ -169,7 +169,7 @@ export function pixiNodeLabelColor(info: WorldNodeLabelInfo): ColorSource {
 }
 
 function pixiDifficultyColor(tier: DifficultyTier): string {
-  return cssColorVar(`--difficulty-${tier.toLowerCase()}`);
+  return ffCssColorVar(`--difficulty-${tier.toLowerCase()}`);
 }
 
 // Small status badge for the bottom-right corner of a node's sprite. Position is set
@@ -196,7 +196,7 @@ export function pixiIndicatorNodeStatusUpdate(
 function pixiDrawStatusStar(graphics: Graphics): void {
   graphics
     .star(0, 0, 5, NODE_STATUS_ICON_RADIUS)
-    .fill(cssColorVar('--node-status-developed'))
+    .fill(ffCssColorVar('--node-status-developed'))
     .stroke({ width: 1.5, color: 0x000000 });
 }
 
@@ -207,7 +207,9 @@ function pixiDrawStatusCircle(graphics: Graphics, beaten: boolean): void {
   graphics
     .circle(0, 0, radius)
     .fill(
-      cssColorVar(beaten ? '--node-status-beaten' : '--node-status-not-beaten'),
+      ffCssColorVar(
+        beaten ? '--node-status-beaten' : '--node-status-not-beaten',
+      ),
     )
     .stroke({ width: 1.5, color: 0x000000 });
 

@@ -122,8 +122,8 @@
                 (focus)="hover(enemy)"
                 (mouseleave)="hoveredId.set(undefined)"
                 (blur)="hoveredId.set(undefined)"
-                appSfx="ui-click"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-click"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 <app-card-status-combatant
                   [entry]="cardFor(enemy)"
@@ -168,8 +168,8 @@
               (focus)="hover(ally)"
               (mouseleave)="hoveredId.set(undefined)"
               (blur)="hoveredId.set(undefined)"
-              appSfx="ui-click"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <app-card-status-combatant
                 [entry]="cardFor(ally)"
@@ -253,8 +253,8 @@
                   (focus)="hoveredSkillId.set(option.skill.id)"
                   (mouseleave)="hoveredSkillId.set(undefined)"
                   (blur)="hoveredSkillId.set(undefined)"
-                  appSfx="ui-click"
-                  [sfxTrigger]="['click', 'hover']"
+                  ffSfx="ui-click"
+                  [ffSfxTrigger]="['click', 'hover']"
                 >
                   <app-atlas-image
                     class="zoom-row shrink-0"

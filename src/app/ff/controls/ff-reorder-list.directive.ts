@@ -33,7 +33,7 @@ const BLOCKED_ACTIONS: FFGamepadAction[] = [
   'details',
   'pause',
   'menu',
-  'recenter',
+  'rightStick',
 ];
 
 // Controller grab mode for a drag-sortable list: X on a row picks it up, the D-pad moves it, A drops, B puts it back.

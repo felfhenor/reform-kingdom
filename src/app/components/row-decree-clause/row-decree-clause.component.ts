@@ -2,7 +2,7 @@ import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { FFInputService } from '@ff/input/ff-input.service';
-import { gamepadConfirmFirst } from '@helpers/engine/gamepad.ui';
+import { ffGamepadConfirmFirst } from '@ff/input/ff-gamepad-helpers';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { FFPadActionDirective } from '@ff/controls/ff-pad-action.directive';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
@@ -143,7 +143,7 @@ export class RowDecreeClauseComponent {
   }
 
   public requestRemove(): void {
-    gamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
+    ffGamepadConfirmFirst(this.ffInput.mode(), this.removeSwal(), () =>
       this.remove.emit(),
     );
   }

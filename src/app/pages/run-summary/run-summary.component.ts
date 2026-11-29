@@ -26,7 +26,7 @@ import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { TooltipAchievementComponent } from '@components/tooltip-achievement/tooltip-achievement.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { achievementsEarnedByRun } from '@helpers/achievement/achievement.ui';
 import { getEntry } from '@helpers/content/content';
 import { edictEntry } from '@helpers/edict/edict';
@@ -76,7 +76,7 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
     IconSpecComponent,
     NgTemplateOutlet,
     RowEdictComponent,
-    SFXDirective,
+    FFSfxDirective,
     FFIconComponent,
     TippyDirective,
     TooltipAchievementComponent,

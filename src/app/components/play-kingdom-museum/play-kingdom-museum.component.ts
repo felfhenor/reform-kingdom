@@ -16,7 +16,7 @@ import { SlotMuseumCollectibleComponent } from '@components/slot-museum-collecti
 import { SlotMuseumEquipmentComponent } from '@components/slot-museum-equipment/slot-museum-equipment.component';
 import { SlotMuseumItemComponent } from '@components/slot-museum-item/slot-museum-item.component';
 import { SlotMuseumRecipeComponent } from '@components/slot-museum-recipe/slot-museum-recipe.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { recipeUnlockWithTokens } from '@helpers/crafting/recipes.ui';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
@@ -51,7 +51,7 @@ import {
     SlotMuseumCollectibleComponent,
     SlotMuseumRecipeComponent,
     FFPagePagedGridComponent,
-    SFXDirective,
+    FFSfxDirective,
     NgTemplateOutlet,
     SlotMuseumItemComponent,
     SlotMuseumEquipmentComponent,

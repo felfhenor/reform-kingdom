@@ -16,7 +16,7 @@ import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
@@ -48,7 +48,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     DetailItemPreviewComponent,
     TippyDirective,
     FFListRowDirective,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './card-equipment-item.component.html',
   styleUrl: './card-equipment-item.component.scss',

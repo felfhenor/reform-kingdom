@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { ModalChangelogComponent } from '@components/modal-changelog/modal-changelog.component';
 import { ModalCreditsComponent } from '@components/modal-credits/modal-credits.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { discordCopyInvite } from '@helpers/engine/discord.ui';
 import { isInIframe } from '@helpers/engine/embed';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
@@ -22,7 +22,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     TippyDirective,
     ModalChangelogComponent,
     AnalyticsClickDirective,
-    SFXDirective,
+    FFSfxDirective,
     ModalCreditsComponent,
   ],
   providers: [

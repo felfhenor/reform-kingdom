@@ -40,8 +40,8 @@
             class="btn btn-neutral"
             (click)="dismissDemoImport()"
             appAnalyticsClick="Savefile:ImportDemo:Dismiss"
-            appSfx="ui-error"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-error"
+            [ffSfxTrigger]="['click', 'hover']"
           >
             {{ 'home.noThanks' | t }}
           </button>
@@ -64,8 +64,8 @@
         class="btn btn-neutral btn-block mt-2"
         (click)="openSavefileSettings()"
         appAnalyticsClick="Meta:Play:RecoverSavefile"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'home.recoverSavefile' | t }}
       </button>
@@ -76,8 +76,8 @@
         class="btn btn-neutral btn-block mt-2"
         (click)="openSavefileSettings()"
         appAnalyticsClick="Meta:Play:RestoreBackup"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'home.restoreABackup' | t }}
       </button>
@@ -88,9 +88,9 @@
         class="btn btn-primary btn-block"
         (click)="resumeGame()"
         appAnalyticsClick="Meta:Play:Resume"
-        appSfx="ui-click"
-        [sfxOffset]="1"
-        [sfxTrigger]="['hover', 'click']"
+        ffSfx="ui-click"
+        [ffSfxOffset]="1"
+        [ffSfxTrigger]="['hover', 'click']"
       >
         {{ 'home.resumeGame' | t }}
       </button>
@@ -102,9 +102,9 @@
       [class.btn-neutral]="hasStartedGame()"
       (click)="newGame()"
       appAnalyticsClick="Meta:Play:New"
-      appSfx="ui-click"
-      [sfxOffset]="0"
-      [sfxTrigger]="['click', 'hover']"
+      ffSfx="ui-click"
+      [ffSfxOffset]="0"
+      [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'home.newGame' | t }}
     </button>
@@ -114,8 +114,8 @@
         class="btn btn-neutral btn-block"
         (click)="openLegacy()"
         appAnalyticsClick="Meta:Play:Legacy"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'home.legacy' | t }}
       </button>
@@ -125,8 +125,8 @@
       class="btn btn-neutral btn-block"
       (click)="openMods()"
       appAnalyticsClick="Meta:Play:Mods"
-      appSfx="ui-click"
-      [sfxTrigger]="['click', 'hover']"
+      ffSfx="ui-click"
+      [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'home.mods' | t }}
     </button>
@@ -157,8 +157,8 @@
     class="link link-hover"
     appAnalyticsClick="Meta:Settings:Analytics"
     (click)="openAnalyticsSettings()"
-    appSfx="ui-click"
-    [sfxTrigger]="['click', 'hover']"
+    ffSfx="ui-click"
+    [ffSfxTrigger]="['click', 'hover']"
   >
     {{ (analyticsEnabled() ? 'home.analyticsOn' : 'home.analyticsOff') | t }}
   </button>

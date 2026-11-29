@@ -24,9 +24,9 @@
               ffListRow
               [ffListRowSelected]="entry.id === selected?.id"
               (click)="selectWorker(entry.id)"
-              appSfx="ui-click"
-              [sfxOffset]="$index"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="$index"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank class="relative">
                 <app-atlas-animation
@@ -175,9 +175,9 @@
                 class="btn btn-sm btn-error btn-outline w-fit"
                 [tp]="'playKingdomWorkers.cancelThisWorkersCurrent' | t"
                 (click)="recall()"
-                appSfx="ui-error"
-                [sfxOffset]="0"
-                [sfxTrigger]="['click', 'hover']"
+                ffSfx="ui-error"
+                [ffSfxOffset]="0"
+                [ffSfxTrigger]="['click', 'hover']"
               >
                 {{ 'playKingdomWorkers.cancelOrder' | t }}
               </button>

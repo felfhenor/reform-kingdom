@@ -24,8 +24,8 @@
         type="button"
         class="btn btn-sm cursor-pointer"
         (click)="resume()"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'overlayCombatOrders.resume' | t }}
       </button>
@@ -37,8 +37,8 @@
         type="button"
         class="btn btn-primary cursor-pointer"
         (click)="close()"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-click"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'overlayCombatOrders.close' | t }}
       </button>
@@ -50,8 +50,8 @@
         [disabled]="scene.isResolving()"
         (click.shift)="flee()"
         (click)="$event.shiftKey || fleeSwal.fire()"
-        appSfx="ui-error"
-        [sfxTrigger]="['click', 'hover']"
+        ffSfx="ui-error"
+        [ffSfxTrigger]="['click', 'hover']"
       >
         {{ 'overlayCombatOrders.flee' | t }}
       </button>

@@ -20,3 +20,8 @@ export interface FFCardPageSizeRegistry {
 }
 
 export type FFCardPageSize = keyof FFCardPageSizeRegistry & string;
+
+export type FFDocumentThemeConfig = {
+  cleanFont: () => boolean;
+  uiScale: () => number;
+};

@@ -22,8 +22,8 @@ import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { isDemoBuild } from '@helpers/demo/demo';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { gamepadBindFocusTips } from '@helpers/engine/gamepad.ui';
-import { gamepadBindSwal } from '@helpers/engine/gamepad-swal.ui';
+import { ffGamepadBindFocusTips } from '@ff/input/ff-gamepad-helpers';
+import { ffBindSwalGamepad } from '@ff/controls/ff-swal-gamepad';
 import { ffModalCloseTop, ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';
@@ -65,8 +65,8 @@ export class AppComponent {
       this.isHomeRoute.set(event.urlAfterRedirects === '/');
     });
     this.bindGamepadDialogs();
-    gamepadBindSwal();
-    gamepadBindFocusTips();
+    ffBindSwalGamepad();
+    ffGamepadBindFocusTips();
   }
 
   private bindGamepadDialogs(): void {

@@ -60,9 +60,9 @@
               [class.font-bold]="active"
               [appTutorialTarget]="option.tutorialTarget"
               (click)="activeTab.set(option)"
-              appSfx="ui-click"
-              [sfxOffset]="$index"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="$index"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               <ff-icon [name]="option.icon" size="row" />
               {{ option.label }}

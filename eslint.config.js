@@ -93,6 +93,8 @@ module.exports = defineConfig([
             '!@ngneat/**',
             '!@ng-icons',
             '!@ng-icons/**',
+            '!@sweetalert2',
+            '!@sweetalert2/**',
           ],
         },
       ],

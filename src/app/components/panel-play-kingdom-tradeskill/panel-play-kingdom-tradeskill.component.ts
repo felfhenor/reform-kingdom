@@ -31,7 +31,7 @@ import { SlotRequirementComponent } from '@components/slot-requirement/slot-requ
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { getCraftableRecipeEntries } from '@helpers/crafting/crafting';
 import {
@@ -99,7 +99,7 @@ import { chunk, clamp } from 'es-toolkit/compat';
     TippyDirective,
     TooltipRecipePreviewComponent,
     SlotRarityOutlineComponent,
-    SFXDirective,
+    FFSfxDirective,
   ],
   templateUrl: './panel-play-kingdom-tradeskill.component.html',
 })

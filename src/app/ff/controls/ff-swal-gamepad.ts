@@ -1,4 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
 import { DestroyRef, effect, inject } from '@angular/core';
 import { ffStepNumber } from '@ff/controls/ff-number-step';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
@@ -6,7 +5,7 @@ import { ffActionMap } from '@ff/input/ff-action-map';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { ffCreateGlyphElement } from '@ff/input/ff-glyphs';
 import { FFInputService } from '@ff/input/ff-input.service';
-import { FF_TEXT_KEYBOARD } from '@ff/input/ff-tokens';
+import { FF_TEXT_KEYBOARD, FF_TRANSLATE } from '@ff/input/ff-tokens';
 import type { FFGamepadAction } from '@ff/interfaces/ff-input';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { SweetAlert2LoaderService } from '@sweetalert2/ngx-sweetalert2';
@@ -32,13 +31,13 @@ const SWAL_BLOCKED_ACTIONS: FFGamepadAction[] = [
   'details',
   'pause',
   'menu',
-  'recenter',
+  'rightStick',
 ];
 
 const SWAL_FAST_STEPS = 10;
 
 // A closing swal keeps its container until the hide animation ends.
-export function gamepadSwalShown(): boolean {
+export function ffSwalGamepadShown(): boolean {
   return !!gamepadSwalPopup();
 }
 
@@ -100,9 +99,10 @@ function gamepadDecorateSwal(input: FFInputService): void {
 }
 
 function gamepadBindSwalButtons(loader: SweetAlert2LoaderService): void {
+  const translate = inject(FF_TRANSLATE);
   const dialog = {
     priority: FF_GAMEPAD_PRIORITY.dialog,
-    enabled: gamepadSwalShown,
+    enabled: ffSwalGamepadShown,
   };
   const click = (press: (swal: typeof Swal) => void) =>
     void loader.swal.then(press);
@@ -112,11 +112,11 @@ function gamepadBindSwalButtons(loader: SweetAlert2LoaderService): void {
   );
   ffGamepadOn('confirm', () => click((swal) => swal.clickConfirm()), {
     ...dialog,
-    label: () => t('gamepad.confirm'),
+    label: () => translate('gamepad.confirm'),
   });
   ffGamepadOn('back', () => click((swal) => swal.clickCancel()), {
     ...dialog,
-    label: () => t('gamepad.cancel'),
+    label: () => translate('gamepad.cancel'),
   });
   ffGamepadOn('context', () => click((swal) => swal.clickDeny()), {
     ...dialog,
@@ -126,12 +126,13 @@ function gamepadBindSwalButtons(loader: SweetAlert2LoaderService): void {
 }
 
 function gamepadBindSwalInputs(): void {
+  const translate = inject(FF_TRANSLATE);
   const priority = FF_GAMEPAD_PRIORITY.dialog;
   const hasNumber = () => !!gamepadSwalInput('number');
   const adjust = {
     priority,
     enabled: hasNumber,
-    label: () => t('gamepad.adjust'),
+    label: () => translate('gamepad.adjust'),
   };
   ffGamepadOn('left', () => gamepadSwalStep(-1), adjust);
   ffGamepadOn('right', () => gamepadSwalStep(1), adjust);
@@ -153,13 +154,13 @@ function gamepadBindSwalInputs(): void {
     {
       priority,
       enabled: () => !!gamepadSwalInput('text'),
-      label: () => t('gamepad.type'),
+      label: () => translate('gamepad.type'),
     },
   );
 }
 
 // Injection context only: A/B/X press confirm/cancel/deny with glyphs shown, so focus never needs to move inside a swal.
-export function gamepadBindSwal(): void {
+export function ffBindSwalGamepad(): void {
   const input = inject(FFInputService);
   const decorate = () => gamepadDecorateSwal(input);
   effect(decorate);

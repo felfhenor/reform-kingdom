@@ -22,14 +22,14 @@
         <span class="inline-block min-w-[30px]">{{ statShorthand[stat] }}</span>
       }
       <span class="tabular-nums">
-        {{ value | statDisplay: maxDecimals() : showSign() }}
+        {{ value | ffSignedNumber: maxDecimals() : showSign() }}
       </span>
       @if (hasComparison() && deltaValue(stat) !== 0) {
         <span
           [class.text-value-positive]="isPositive(stat)"
           [class.text-value-negative]="isNegative(stat)"
         >
-          ({{ deltaValue(stat) | statDisplay: maxDecimals() : true }})
+          ({{ deltaValue(stat) | ffSignedNumber: maxDecimals() : true }})
         </span>
       }
     </div>

@@ -13,7 +13,7 @@ import { RowElementChargesComponent } from '@components/row-element-charges/row-
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import {
   characterBurstSkillOptions,
@@ -35,7 +35,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     DecimalPipe,
     FFListRowDirective,
     RowElementChargesComponent,
-    SFXDirective,
+    FFSfxDirective,
     SlotRarityOutlineComponent,
     TippyDirective,
     TooltipSkillPreviewComponent,

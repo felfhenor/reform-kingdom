@@ -31,10 +31,8 @@ import { FFInputService } from '@ff/input/ff-input.service';
 import { DECREE_REVEAL_LEVEL } from '@helpers/config';
 import { isRevealedAtLevel } from '@helpers/engine/feature-reveal';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import {
-  gamePlayViewsCyclable,
-  cycleStep,
-} from '@helpers/engine/gameplay-view-cycle.ui';
+import { ffCycleStep } from '@ff/input/ff-cycle-step';
+import { gamePlayViewsCyclable } from '@helpers/engine/gameplay-view-cycle.ui';
 import {
   ffModalClose,
   ffModalCloseTop,
@@ -330,7 +328,7 @@ export class NavbarComponent {
       !!this.currentTownEntry(),
       isRevealedAtLevel(DECREE_REVEAL_LEVEL),
     );
-    this.viewOpeners[cycleStep(views, gamePlayView(), direction)]();
+    this.viewOpeners[ffCycleStep(views, gamePlayView(), direction)]();
   }
 
   public toggleAutoMode(): void {

@@ -7,12 +7,12 @@ import {
 } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import { StatOrder, type BaseStat, type StatBlock } from '@interfaces';
-import { StatDisplayPipe } from '@pipes/stat-display.pipe';
+import { FFSignedNumberPipe } from '@ff/pipes/ff-signed-number.pipe';
 
 @Component({
   selector: 'app-row-item-stats',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconDimensionComponent, StatDisplayPipe],
+  imports: [IconDimensionComponent, FFSignedNumberPipe],
   templateUrl: './row-item-stats.component.html',
   styleUrl: './row-item-stats.component.scss',
 })

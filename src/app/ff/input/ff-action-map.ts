@@ -43,9 +43,8 @@ const DEFAULT_ACTION_MAP: FFActionMap = {
   subNext: B.rt,
   pause: B.select,
   menu: B.start,
-  recenter: B.r3,
-  // Swaps which area of a screen the D-pad drives (e.g. a map vs its HUD).
-  zone: B.l3,
+  rightStick: B.r3,
+  leftStick: B.l3,
   up: B.up,
   down: B.down,
   left: B.left,

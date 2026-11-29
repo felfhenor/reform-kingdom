@@ -6,22 +6,22 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { savefileImportDemo } from '@helpers/savefile/savefile-load.ui';
 
 @Component({
   selector: 'app-button-savefile-import-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, SFXDirective],
+  imports: [TPipe, FFSfxDirective],
   template: `
     <button
       type="button"
       class="btn btn-primary"
       [disabled]="isImporting()"
       (click)="importDemo()"
-      appSfx="ui-success"
-      [sfxTrigger]="['click', 'hover']"
+      ffSfx="ui-success"
+      [ffSfxTrigger]="['click', 'hover']"
     >
       {{ 'buttonSavefileImportDemo.importDemoSave' | t }}
     </button>

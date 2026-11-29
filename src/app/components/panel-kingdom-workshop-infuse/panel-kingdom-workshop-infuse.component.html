@@ -89,9 +89,9 @@
               ffListRow
               [disabled]="!affordable || !canModify"
               [ffListRowSelected]="visibleSelectedInfusion() === entry"
-              appSfx="ui-click"
-              [sfxOffset]="$index"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-click"
+              [ffSfxOffset]="$index"
+              [ffSfxTrigger]="['click', 'hover']"
               (click)="selectedInfusion.set(entry)"
             >
               <app-slot-rarity-outline

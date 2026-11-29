@@ -95,8 +95,8 @@
             class="btn btn-sm btn-neutral"
             [disabled]="!equipmentModifiable() || equipping()"
             (click)="equipFiltered()"
-            appSfx="ui-success"
-            [sfxTrigger]="['click', 'hover']"
+            ffSfx="ui-success"
+            [ffSfxTrigger]="['click', 'hover']"
             [tp]="'playKingdomArmory.equipTheMatchingItems' | t"
           >
             {{ 'playKingdomArmory.equipThese' | t }}

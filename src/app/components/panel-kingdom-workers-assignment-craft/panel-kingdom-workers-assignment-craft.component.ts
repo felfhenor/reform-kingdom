@@ -13,7 +13,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { recipeResultOwnedQuantity } from '@helpers/crafting/recipes';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
@@ -78,7 +78,7 @@ type RecipeOption = {
     NgSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
-    SFXDirective,
+    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-kingdom-workers-assignment-craft.component.html',

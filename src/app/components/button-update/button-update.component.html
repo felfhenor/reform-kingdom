@@ -4,8 +4,8 @@
     ffButtonGlow
     (click)="meta.update()"
     appAnalyticsClick="Meta:Update:Click"
-    appSfx="ui-click"
-    [sfxTrigger]="['click', 'hover']"
+    ffSfx="ui-click"
+    [ffSfxTrigger]="['click', 'hover']"
   >
     {{ 'buttonUpdate.updateAvailable' | t: { meta: meta.liveVersionString() } }}
   </button>

@@ -1,25 +1,32 @@
 import {
   FF_I18N_DEFAULTS,
   ffFillPlaceholders,
-  ffReducedMotionDefault,
+  ffReducedMotionSignal,
   ffSelectSearchTextDefault,
   ffTranslateDefault,
 } from '@ff/input/ff-defaults';
 import type { FFI18nKey } from '@ff/interfaces/ff-input';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-describe('ffReducedMotionDefault', () => {
+describe('ffReducedMotionSignal', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('follows the prefers-reduced-motion media query', () => {
+  it('starts from the prefers-reduced-motion query and follows its changes', () => {
+    let onChange: ((event: { matches: boolean }) => void) | undefined;
     const matchMedia = vi.fn((query: string) => ({
       matches: query === '(prefers-reduced-motion: reduce)',
+      addEventListener: (
+        _: string,
+        cb: (event: { matches: boolean }) => void,
+      ) => (onChange = cb),
     }));
     vi.stubGlobal('matchMedia', matchMedia);
-    expect(ffReducedMotionDefault()).toBe(true);
 
-    vi.stubGlobal('matchMedia', () => ({ matches: false }));
-    expect(ffReducedMotionDefault()).toBe(false);
+    const reduced = ffReducedMotionSignal();
+    expect(reduced()).toBe(true);
+
+    onChange?.({ matches: false });
+    expect(reduced()).toBe(false);
   });
 });
 

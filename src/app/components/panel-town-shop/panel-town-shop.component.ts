@@ -14,7 +14,7 @@ import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/mo
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { getGoldQuantity, goldCoinId } from '@helpers/item/materials';
@@ -46,7 +46,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     TooltipItemPreviewComponent,
     SlotRarityOutlineComponent,
     FFListRowDirective,
-    SFXDirective,
+    FFSfxDirective,
   ],
   host: { class: 'card shadow-sm flex flex-col min-h-0' },
   templateUrl: './panel-town-shop.component.html',

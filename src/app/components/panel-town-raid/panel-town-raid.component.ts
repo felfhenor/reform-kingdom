@@ -13,7 +13,7 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { notifyError } from '@helpers/engine/notify';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
 import { setGamePlayView } from '@helpers/engine/ui';
@@ -50,7 +50,7 @@ import type {
     RowRaidCombatantsComponent,
     FFBlankSlateComponent,
     SlotCompletionRewardComponent,
-    SFXDirective,
+    FFSfxDirective,
     RowCurrencyCostComponent,
   ],
   host: { class: 'card shadow-sm' },

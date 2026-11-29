@@ -79,8 +79,8 @@
               "
               (click.shift)="requestRemoveQueueEntry($event, q.entry.id, true)"
               (contextmenu)="requestRemoveQueueEntry($event, q.entry.id)"
-              appSfx="ui-error"
-              [sfxTrigger]="['click', 'hover']"
+              ffSfx="ui-error"
+              [ffSfxTrigger]="['click', 'hover']"
             >
               @if (q.resultContent) {
                 <app-slot-rarity-outline
@@ -279,9 +279,9 @@
                   (click)="
                     stepQuantity(entry.recipe.id, entry.maxQueueable, -10)
                   "
-                  appSfx="ui-click"
-                  [sfxOffset]="0"
-                  [sfxTrigger]="['click', 'hover']"
+                  ffSfx="ui-click"
+                  [ffSfxOffset]="0"
+                  [ffSfxTrigger]="['click', 'hover']"
                 >
                   -10
                 </button>
@@ -292,9 +292,9 @@
                   (click)="
                     stepQuantity(entry.recipe.id, entry.maxQueueable, -1)
                   "
-                  appSfx="ui-click"
-                  [sfxOffset]="1"
-                  [sfxTrigger]="['click', 'hover']"
+                  ffSfx="ui-click"
+                  [ffSfxOffset]="1"
+                  [ffSfxTrigger]="['click', 'hover']"
                 >
                   -1
                 </button>
@@ -323,9 +323,9 @@
                     uncraftable || full || quantity === entry.maxQueueable
                   "
                   (click)="stepQuantity(entry.recipe.id, entry.maxQueueable, 1)"
-                  appSfx="ui-click"
-                  [sfxOffset]="2"
-                  [sfxTrigger]="['click', 'hover']"
+                  ffSfx="ui-click"
+                  [ffSfxOffset]="2"
+                  [ffSfxTrigger]="['click', 'hover']"
                 >
                   +1
                 </button>
@@ -338,9 +338,9 @@
                   (click)="
                     stepQuantity(entry.recipe.id, entry.maxQueueable, 10)
                   "
-                  appSfx="ui-click"
-                  [sfxOffset]="3"
-                  [sfxTrigger]="['click', 'hover']"
+                  ffSfx="ui-click"
+                  [ffSfxOffset]="3"
+                  [ffSfxTrigger]="['click', 'hover']"
                 >
                   +10
                 </button>
