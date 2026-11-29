@@ -162,7 +162,7 @@
   <div class="entry-bars">
     @for (bar of data.bars; track bar.variant) {
       <ff-bar-progress
-        [fillClass]="statusCardBarFillClass(bar.variant)"
+        [color]="statusCardBarFillClass(bar.variant)"
         [size]="isExpanded ? 'md' : 'sm'"
         [value]="bar.current"
         [max]="bar.max"

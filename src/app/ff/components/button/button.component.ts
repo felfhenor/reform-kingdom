@@ -7,7 +7,9 @@ import {
   inject,
   input,
   signal,
+  viewChild,
 } from '@angular/core';
+import { ffBindDisabledTooltip } from '@ff/components/button/ff-disabled-tooltip';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { ffHotkeyMatches } from '@ff/input/ff-hotkeys';
@@ -28,6 +30,7 @@ import { HotkeysService } from '@ngneat/hotkeys';
   host: {
     '(click)': 'onClick()',
     '(mouseenter)': 'onHover()',
+    '[class.ff-disabled-tip]': '!!ffDisabledText()',
   },
   template: `
     @if (ffPadAction(); as action) {
@@ -37,6 +40,9 @@ import { HotkeysService } from '@ngneat/hotkeys';
       />
     }
     <ng-content />
+    @if (ffDisabledText()) {
+      <span #disabledTarget class="ff-disabled-tip-target"></span>
+    }
   `,
 })
 export class FFButtonComponent {
@@ -57,6 +63,11 @@ export class FFButtonComponent {
   public ffPadEnabled = input<boolean>(true);
   // For per-row actions in a list: only the row holding controller focus answers the press.
   public ffPadWithin = input<HTMLElement>();
+  // Why the button is disabled; shown as a tooltip only while it is.
+  public ffDisabledText = input<string>();
+
+  private readonly disabledTarget =
+    viewChild<ElementRef<HTMLElement>>('disabledTarget');
 
   // Focus isn't reactive, so the row's focusin/focusout drive whether its glyph shows.
   protected withinFocused = signal(false);
@@ -65,6 +76,12 @@ export class FFButtonComponent {
   protected within = computed(() => this.ffPadWithin() ?? this.row?.element);
 
   constructor() {
+    ffBindDisabledTooltip(
+      this.host,
+      computed(() => this.disabledTarget()?.nativeElement),
+      this.ffDisabledText,
+    );
+
     effect((onCleanup) => {
       const within = this.within();
       if (!within) return;
@@ -127,6 +144,7 @@ export class FFButtonComponent {
   }
 
   protected onHover(): void {
+    if (this.host.disabled) return;
     this.feedback?.hover(this.ffSoundOffset());
   }
 

@@ -4,25 +4,25 @@
 <ng-container *ffTeleportTo="actionOutlet()">
   @let reforgeCost = cost();
 
-  <ff-slot-button-container
-    [disabled]="!modifiable()"
-    [helpText]="'panelKingdomWorkshopReforge.equippedGearCannotBe' | t"
+  <button
+    class="btn btn-primary btn-sm"
+    [disabled]="!canReforge()"
+    [ffDisabledText]="
+      modifiable()
+        ? undefined
+        : ('panelKingdomWorkshopReforge.equippedGearCannotBe' | t)
+    "
+    (click)="$event.shiftKey || requestReforge()"
+    (click.shift)="requestReforge(true)"
+    ffButton="ui-click"
+    ffPadAction="context"
+    [ffPadLabel]="'panelKingdomWorkshopReforge.reforge' | t"
   >
-    <button
-      class="btn btn-primary btn-sm"
-      [disabled]="!canReforge()"
-      (click)="$event.shiftKey || requestReforge()"
-      (click.shift)="requestReforge(true)"
-      ffButton="ui-click"
-      ffPadAction="context"
-      [ffPadLabel]="'panelKingdomWorkshopReforge.reforge' | t"
-    >
-      {{ 'panelKingdomWorkshopReforge.reforge' | t }}
-      @if (reforgeCost.length > 0) {
-        <app-row-currency-cost [costs]="reforgeCost" />
-      }
-    </button>
-  </ff-slot-button-container>
+    {{ 'panelKingdomWorkshopReforge.reforge' | t }}
+    @if (reforgeCost.length > 0) {
+      <app-row-currency-cost [costs]="reforgeCost" />
+    }
+  </button>
 </ng-container>
 
 <div class="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto">

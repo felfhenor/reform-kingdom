@@ -10,7 +10,6 @@ import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { tasksClaim } from '@helpers/task/task-claim.ui';
 import {
   taskNodeLocate,
@@ -34,7 +33,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFFocusSkipDirective,
     FFIconComponent,
     FFModalComponent,
-    FFSlotButtonContainerComponent,
     FFTextNumberTweenComponent,
     TippyDirective,
   ],

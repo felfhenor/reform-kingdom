@@ -15,24 +15,20 @@
     <span header>{{ 'gamePlayHeroes.heroes' | t }}</span>
 
     <span pageactionssecondary class="flex gap-2">
-      <ff-slot-button-container
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        (click)="optimizeAll()"
         [disabled]="!equipmentModifiable()"
-        [helpText]="'gamePlayHeroes.optimizeAllOfYour' | t"
+        [ffDisabledText]="'gamePlayHeroes.optimizeAllOfYour' | t"
+        [tp]="'gamePlayHeroes.optimizingYourEquipmentWill' | t"
+        ffFocusSkip
+        ffButton="ui-click"
+        ffPadAction="context"
+        [ffPadLabel]="'gamePlayHeroes.optimizeAll' | t"
       >
-        <button
-          type="button"
-          class="btn btn-primary btn-sm"
-          (click)="optimizeAll()"
-          [disabled]="!equipmentModifiable()"
-          [tp]="'gamePlayHeroes.optimizingYourEquipmentWill' | t"
-          ffFocusSkip
-          ffButton="ui-click"
-          ffPadAction="context"
-          [ffPadLabel]="'gamePlayHeroes.optimizeAll' | t"
-        >
-          {{ 'gamePlayHeroes.optimizeAll' | t }}
-        </button>
-      </ff-slot-button-container>
+        {{ 'gamePlayHeroes.optimizeAll' | t }}
+      </button>
     </span>
 
     <div class="h-full flex flex-col gap-4">

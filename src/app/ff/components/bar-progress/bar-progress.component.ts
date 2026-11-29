@@ -38,15 +38,17 @@ const PROGRESS_SIZE_CLASSES: Record<FFProgressSize, string> = {
 export class FFBarProgressComponent {
   public value = input.required<number>();
   public max = input(100);
-  public color = input<FFProgressColor>('primary');
-  // A literal text-* class for colors outside the daisyUI set; wins over color.
-  public fillClass = input<string>();
+  // A daisyUI name, or a literal text-* class for game colors (e.g. text-xp).
+  public color = input<FFProgressColor | (string & {})>('primary');
   public size = input<FFProgressSize>('default');
   public shimmer = input(false);
 
-  public colorClass = computed(
-    () => this.fillClass() ?? PROGRESS_COLOR_CLASSES[this.color()],
-  );
+  public colorClass = computed(() => {
+    const color = this.color();
+    return color in PROGRESS_COLOR_CLASSES
+      ? PROGRESS_COLOR_CLASSES[color as FFProgressColor]
+      : color;
+  });
   public sizeClass = computed(() => PROGRESS_SIZE_CLASSES[this.size()]);
   public fillScale = computed(() => clamp(this.value() / this.max(), 0, 1));
 }

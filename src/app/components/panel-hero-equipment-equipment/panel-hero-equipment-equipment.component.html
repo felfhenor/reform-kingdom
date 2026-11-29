@@ -37,21 +37,18 @@
         {{ selected | enumLabel: 'equipmentSlot' }}
       </span>
       @if (selectedContent) {
-        <ff-slot-button-container
+        <button
+          type="button"
+          class="btn btn-sm btn-neutral"
           [disabled]="!modifiable"
-          [helpText]="'panelHeroEquipmentEquipment.unequipThisItemFrom' | t"
+          [ffDisabledText]="
+            'panelHeroEquipmentEquipment.unequipThisItemFrom' | t
+          "
+          (click)="unequip(selected)"
+          ffButton="ui-error"
         >
-          <button
-            type="button"
-            class="btn btn-sm btn-neutral"
-            [disabled]="!modifiable"
-            (click)="unequip(selected)"
-            ffSfx="ui-error"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            {{ 'panelHeroEquipmentEquipment.unequip' | t }}
-          </button>
-        </ff-slot-button-container>
+          {{ 'panelHeroEquipmentEquipment.unequip' | t }}
+        </button>
       }
     </div>
 
@@ -61,9 +58,10 @@
       [ffFocusOnCreate]="true"
     >
       @for (entry of items; track $index) {
-        <ff-slot-button-container
-          [disabled]="!modifiable"
-          [helpText]="'panelHeroEquipmentEquipment.equipThisItemTo' | t"
+        <span
+          [tp]="'panelHeroEquipmentEquipment.equipThisItemTo' | t"
+          [tpIsEnabled]="!modifiable"
+          [class.cursor-not-allowed]="!modifiable"
         >
           <app-card-equipment-item
             [equipment]="entry.content"
@@ -73,7 +71,7 @@
             [disabled]="!modifiable"
             (equip)="equip(entry.item.id, $event)"
           />
-        </ff-slot-button-container>
+        </span>
       } @empty {
         <ff-blank-slate>
           {{ 'panelHeroEquipmentEquipment.noEquippableItemsAvailable' | t }}

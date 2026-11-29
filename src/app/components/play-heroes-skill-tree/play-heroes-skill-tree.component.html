@@ -33,22 +33,19 @@
       {{ 'playHeroesSkillTree.discard' | t }}
     </button>
 
-    <ff-slot-button-container
-      [disabled]="!hasLearned()"
-      [helpText]="'playHeroesSkillTree.thereIsNothingTo' | t"
+    <button
+      type="button"
+      class="btn btn-error btn-outline btn-sm"
+      [disabled]="flux === 0 || !hasLearned()"
+      [ffDisabledText]="
+        hasLearned() ? undefined : ('playHeroesSkillTree.thereIsNothingTo' | t)
+      "
+      (click)="requestReset()"
+      ffButton="ui-error"
     >
-      <button
-        type="button"
-        class="btn btn-error btn-outline btn-sm"
-        [disabled]="flux === 0 || !hasLearned()"
-        (click)="requestReset()"
-        ffSfx="ui-error"
-        [ffSfxTrigger]="['click', 'hover']"
-      >
-        {{ 'playHeroesSkillTree.resetTreeFor' | t }}
-        <app-row-currency-cost [costs]="resetCost()" />
-      </button>
-    </ff-slot-button-container>
+      {{ 'playHeroesSkillTree.resetTreeFor' | t }}
+      <app-row-currency-cost [costs]="resetCost()" />
+    </button>
   </div>
 
   <div class="h-full flex flex-col gap-4 min-h-0">

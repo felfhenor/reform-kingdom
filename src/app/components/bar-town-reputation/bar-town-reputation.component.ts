@@ -17,7 +17,7 @@ import type { TownId } from '@interfaces';
   template: `
     @if (display(); as repDisplay) {
       <ff-bar-progress
-        fillClass="text-reputation"
+        color="text-reputation"
         [value]="repDisplay.reputation"
         [max]="repDisplay.nextThreshold ?? repDisplay.reputation"
       >

@@ -13,9 +13,9 @@ import {
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { CardEquipmentItemComponent } from '@components/card-equipment-item/card-equipment-item.component';
-import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
+import { FFButtonComponent } from '@ff/components/button/button.component';
+import { TippyDirective } from '@ngneat/helipopper';
 import { SlotEquipmentComponent } from '@components/slot-equipment/slot-equipment.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { characterEquipFromArmory } from '@helpers/hero/character-equipment';
 import { characterUnequipToArmory } from '@helpers/hero/character-equipment.ui';
@@ -55,8 +55,8 @@ const PAPERDOLL_ROWS: EquipmentSlot[][] = [
     SlotEquipmentComponent,
     CardEquipmentItemComponent,
     ScrollingModule,
-    FFSfxDirective,
-    FFSlotButtonContainerComponent,
+    FFButtonComponent,
+    TippyDirective,
   ],
   host: {
     class: 'contents',

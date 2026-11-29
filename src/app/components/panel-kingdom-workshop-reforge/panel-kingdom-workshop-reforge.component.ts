@@ -15,7 +15,6 @@ import { DetailItemPreviewComponent } from '@components/detail-item-preview/deta
 import { RowAffixEffectsComponent } from '@components/row-affix-effects/row-affix-effects.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
-import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { equipmentItemAffixDisplays } from '@helpers/item/affix-display.ui';
@@ -43,7 +42,6 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     RowCurrencyCostComponent,
     RowInfusedMaterialsComponent,
     FFButtonComponent,
-    FFSlotButtonContainerComponent,
     SweetAlert2Module,
     FFTeleportToDirective,
   ],

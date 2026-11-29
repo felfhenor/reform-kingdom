@@ -23,7 +23,7 @@ import { ModalHeroTeachingsComponent } from '@components/modal-hero-teachings/mo
 import { PanelHeroEquipmentEquipmentComponent } from '@components/panel-hero-equipment-equipment/panel-hero-equipment-equipment.component';
 import { PanelHeroEquipmentSkillsComponent } from '@components/panel-hero-equipment-skills/panel-hero-equipment-skills.component';
 import { PanelHeroEquipmentStatsComponent } from '@components/panel-hero-equipment-stats/panel-hero-equipment-stats.component';
-import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
@@ -75,7 +75,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     FFBarProgressComponent,
     FFTextNumberTweenComponent,
     HideUntilLevelDirective,
-    FFSlotButtonContainerComponent,
+    FFButtonComponent,
     FFSfxDirective,
     FFSpotlightTargetDirective,
     TippyDirective,

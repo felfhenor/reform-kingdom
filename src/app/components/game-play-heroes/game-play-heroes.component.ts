@@ -7,7 +7,6 @@ import { FFPageBlankComponent } from '@ff/components/page-blank/page-blank.compo
 import { PanelHeroEquipmentComponent } from '@components/panel-hero-equipment/panel-hero-equipment.component';
 import { PlayHeroesRegaliaComponent } from '@components/play-heroes-regalia/play-heroes-regalia.component';
 import { PlayHeroesSkillTreeComponent } from '@components/play-heroes-skill-tree/play-heroes-skill-tree.component';
-import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
@@ -33,7 +32,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFPageBlankComponent,
     PlayHeroesRegaliaComponent,
     PlayHeroesSkillTreeComponent,
-    FFSlotButtonContainerComponent,
     TabsHeroComponent,
     TippyDirective,
     FFFocusSkipDirective,

@@ -260,7 +260,7 @@
                 </span>
 
                 <ff-bar-progress
-                  fillClass="text-xp"
+                  color="text-xp"
                   [value]="tradeskill.xpCurrent"
                   [max]="tradeskill.xpMaximum"
                 >
@@ -428,41 +428,31 @@
           }
 
           @if (canReclass()) {
-            <ff-slot-button-container
+            <button
+              class="btn btn-neutral btn-sm"
               [disabled]="!isAtKingdomCurrently()"
-              [helpText]="'playKingdomHome.reclassHeroesThisMust' | t"
+              [ffDisabledText]="'playKingdomHome.reclassHeroesThisMust' | t"
+              (click)="openReclassModal()"
+              ffButton="ui-click"
+              [ffSoundOffset]="1"
             >
-              <button
-                class="btn btn-neutral btn-sm"
-                [disabled]="!isAtKingdomCurrently()"
-                (click)="openReclassModal()"
-                ffSfx="ui-click"
-                [ffSfxOffset]="1"
-                [ffSfxTrigger]="['click', 'hover']"
-              >
-                <app-icon-kingdom name="reclass" class="zoom-inline" />
-                {{ 'playKingdomHome.reclassHeroes' | t }}
-              </button>
-            </ff-slot-button-container>
+              <app-icon-kingdom name="reclass" class="zoom-inline" />
+              {{ 'playKingdomHome.reclassHeroes' | t }}
+            </button>
           }
 
           @if (!isKingdomHome()) {
-            <ff-slot-button-container
+            <button
+              class="btn btn-neutral btn-sm"
               [disabled]="!isAtKingdomCurrently()"
-              [helpText]="'playKingdomHome.setTheDuchyAs' | t"
+              [ffDisabledText]="'playKingdomHome.setTheDuchyAs' | t"
+              (click)="resetHome()"
+              ffButton="ui-click"
+              [ffSoundOffset]="4"
             >
-              <button
-                class="btn btn-neutral btn-sm"
-                [disabled]="!isAtKingdomCurrently()"
-                (click)="resetHome()"
-                ffSfx="ui-click"
-                [ffSfxOffset]="4"
-                [ffSfxTrigger]="['click', 'hover']"
-              >
-                <app-icon-kingdom name="sethome" class="zoom-inline" />
-                {{ 'playKingdomHome.setHome' | t }}
-              </button>
-            </ff-slot-button-container>
+              <app-icon-kingdom name="sethome" class="zoom-inline" />
+              {{ 'playKingdomHome.setHome' | t }}
+            </button>
           }
         </div>
       </div>

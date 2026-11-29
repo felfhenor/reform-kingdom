@@ -63,7 +63,7 @@
 
         <ff-bar-progress
           class="w-full"
-          fillClass="text-xp"
+          color="text-xp"
           [value]="char.xp.current"
           [max]="char.xp.maximum"
         >
@@ -77,58 +77,51 @@
 
     <div class="flex items-center justify-between gap-2">
       <div [appHideUntilLevel]="3" class="flex">
-        <ff-slot-button-container
-          [disabled]="!isAtKingdomCurrently()"
-          [helpText]="'panelHeroEquipment.promoteAHeroTo' | t"
+        <button
+          type="button"
+          class="btn btn-sm btn-square"
+          [disabled]="!isAtKingdomCurrently() || !canPromote()"
+          [ffDisabledText]="
+            isAtKingdomCurrently()
+              ? undefined
+              : ('panelHeroEquipment.promoteAHeroTo' | t)
+          "
+          (click)="promote()"
+          ffButton="ui-click"
+          [tp]="'panelHeroEquipment.moveEarlierInThe' | t"
         >
-          <button
-            type="button"
-            class="btn btn-sm btn-square"
-            [disabled]="!isAtKingdomCurrently() || !canPromote()"
-            (click)="promote()"
-            ffSfx="ui-click"
-            [tp]="'panelHeroEquipment.moveEarlierInThe' | t"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            <ff-icon name="tablerChevronLeft" />
-          </button>
-        </ff-slot-button-container>
+          <ff-icon name="tablerChevronLeft" />
+        </button>
 
-        <ff-slot-button-container
-          [disabled]="!isAtKingdomCurrently()"
-          [helpText]="'panelHeroEquipment.demoteAHeroTo' | t"
+        <button
+          type="button"
+          class="btn btn-sm btn-square"
+          [disabled]="!isAtKingdomCurrently() || !canDemote()"
+          [ffDisabledText]="
+            isAtKingdomCurrently()
+              ? undefined
+              : ('panelHeroEquipment.demoteAHeroTo' | t)
+          "
+          (click)="demote()"
+          ffButton="ui-click"
+          [tp]="'panelHeroEquipment.moveLaterInThe' | t"
         >
-          <button
-            type="button"
-            class="btn btn-sm btn-square"
-            [disabled]="!isAtKingdomCurrently() || !canDemote()"
-            (click)="demote()"
-            ffSfx="ui-click"
-            [tp]="'panelHeroEquipment.moveLaterInThe' | t"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            <ff-icon name="tablerChevronRight" />
-          </button>
-        </ff-slot-button-container>
+          <ff-icon name="tablerChevronRight" />
+        </button>
       </div>
 
       <div class="flex gap-2 ms-auto">
-        <ff-slot-button-container
+        <button
+          type="button"
+          class="btn btn-sm btn-neutral"
           [disabled]="!equipmentModifiable()"
-          [helpText]="'panelHeroEquipment.optimizeThisHerosGear' | t"
+          [ffDisabledText]="'panelHeroEquipment.optimizeThisHerosGear' | t"
+          (click)="optimize()"
+          ffButton="ui-click"
+          [tp]="'panelHeroEquipment.optimizingYourEquipmentWill' | t"
         >
-          <button
-            type="button"
-            class="btn btn-sm btn-neutral"
-            [disabled]="!equipmentModifiable()"
-            (click)="optimize()"
-            ffSfx="ui-click"
-            [tp]="'panelHeroEquipment.optimizingYourEquipmentWill' | t"
-            [ffSfxTrigger]="['click', 'hover']"
-          >
-            {{ 'panelHeroEquipment.optimize' | t }}
-          </button>
-        </ff-slot-button-container>
+          {{ 'panelHeroEquipment.optimize' | t }}
+        </button>
 
         <button
           type="button"
@@ -153,21 +146,16 @@
         }
 
         @if (hasBurstOptions()) {
-          <ff-slot-button-container
+          <button
+            type="button"
+            class="btn btn-sm btn-neutral"
             [disabled]="!equipmentModifiable()"
-            [helpText]="'panelHeroEquipment.changeTheBurstSkill' | t"
+            [ffDisabledText]="'panelHeroEquipment.changeTheBurstSkill' | t"
+            (click)="openBurstPicker()"
+            ffButton="ui-click"
           >
-            <button
-              type="button"
-              class="btn btn-sm btn-neutral"
-              [disabled]="!equipmentModifiable()"
-              (click)="openBurstPicker()"
-              ffSfx="ui-click"
-              [ffSfxTrigger]="['click', 'hover']"
-            >
-              {{ 'panelHeroEquipment.burstSkill' | t }}
-            </button>
-          </ff-slot-button-container>
+            {{ 'panelHeroEquipment.burstSkill' | t }}
+          </button>
         }
 
         <button

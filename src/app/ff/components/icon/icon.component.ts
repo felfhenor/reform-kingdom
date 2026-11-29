@@ -19,7 +19,6 @@ export class FFIconComponent {
 
   public name = input.required<FFIconName>();
   public size = input<FFIconSize>('inline');
-  public color = input<string>('');
 
   public icon = computed(
     () => this.icons[this.name()] ?? FF_DEFAULT_ICONS[this.name()],

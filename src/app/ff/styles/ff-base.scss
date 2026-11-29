@@ -105,6 +105,24 @@
   --btn-border: color-mix(in oklab, var(--color-base-content) 35%, transparent);
 }
 
+// ffDisabledText's overlay still takes hover on a disabled button (which doesn't), so its tooltip can say why.
+@layer components {
+  .ff-disabled-tip {
+    position: relative;
+  }
+}
+
+.ff-disabled-tip-target {
+  position: absolute;
+  inset: 0;
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+.ff-disabled-tip:not(:disabled) > .ff-disabled-tip-target {
+  pointer-events: none;
+}
+
 // "You are here": active tab, navbar view, side-rail item.
 @utility here {
   --here-bg: color-mix(

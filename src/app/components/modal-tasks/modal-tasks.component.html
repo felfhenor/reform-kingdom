@@ -65,24 +65,20 @@
               {{ 'modalTasks.claim' | t }}
             </button>
           } @else if (row.locate; as locate) {
-            <ff-slot-button-container
+            <button
+              type="button"
+              class="btn btn-sm btn-neutral"
+              [tp]="'modalTasks.locateOnMap' | t"
               [disabled]="!!locate.disabledReason"
-              [helpText]="locate.disabledReason"
+              [ffDisabledText]="locate.disabledReason"
+              (click)="locateNode(locate.node)"
+              ffButton="ui-click"
+              [ffSoundOffset]="$index"
+              [ffPadAction]="locate.disabledReason ? undefined : 'confirm'"
+              [ffPadLabel]="'modalTasks.locate' | t"
             >
-              <button
-                type="button"
-                class="btn btn-sm btn-neutral"
-                [tp]="'modalTasks.locateOnMap' | t"
-                [disabled]="!!locate.disabledReason"
-                (click)="locateNode(locate.node)"
-                ffButton="ui-click"
-                [ffSoundOffset]="$index"
-                [ffPadAction]="locate.disabledReason ? undefined : 'confirm'"
-                [ffPadLabel]="'modalTasks.locate' | t"
-              >
-                <ff-icon name="tablerFocus" />
-              </button>
-            </ff-slot-button-container>
+              <ff-icon name="tablerFocus" />
+            </button>
           }
         </div>
       </div>

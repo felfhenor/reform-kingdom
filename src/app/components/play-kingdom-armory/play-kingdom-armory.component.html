@@ -84,24 +84,23 @@
       </button>
 
       @if (equipCandidateIds().length > 0) {
-        <ff-slot-button-container
+        <button
           (animate.enter)="onButtonEnter($event)"
           (animate.leave)="onButtonLeave($event)"
-          [disabled]="!equipmentModifiable()"
-          [helpText]="'playKingdomArmory.thisCannotBeDone' | t"
+          type="button"
+          class="btn btn-sm btn-neutral"
+          [disabled]="!equipmentModifiable() || equipping()"
+          [ffDisabledText]="
+            equipmentModifiable()
+              ? undefined
+              : ('playKingdomArmory.thisCannotBeDone' | t)
+          "
+          (click)="equipFiltered()"
+          ffButton="ui-success"
+          [tp]="'playKingdomArmory.equipTheMatchingItems' | t"
         >
-          <button
-            type="button"
-            class="btn btn-sm btn-neutral"
-            [disabled]="!equipmentModifiable() || equipping()"
-            (click)="equipFiltered()"
-            ffSfx="ui-success"
-            [ffSfxTrigger]="['click', 'hover']"
-            [tp]="'playKingdomArmory.equipTheMatchingItems' | t"
-          >
-            {{ 'playKingdomArmory.equipThese' | t }}
-          </button>
-        </ff-slot-button-container>
+          {{ 'playKingdomArmory.equipThese' | t }}
+        </button>
       }
     }
   </div>

@@ -19,21 +19,18 @@
 
   <div pageactionssecondary class="flex gap-2">
     @if (character && regalia) {
-      <ff-slot-button-container
-        [disabled]="!canModify"
-        [helpText]="'playHeroesRegalia.setThisRegaliaAs' | t"
+      <button
+        type="button"
+        class="btn btn-primary btn-sm"
+        [disabled]="!canModify || (regalia.id === currentId && matches)"
+        [ffDisabledText]="
+          canModify ? undefined : ('playHeroesRegalia.setThisRegaliaAs' | t)
+        "
+        (click)="equip()"
+        ffButton="ui-success"
       >
-        <button
-          type="button"
-          class="btn btn-primary btn-sm"
-          [disabled]="!canModify || (regalia.id === currentId && matches)"
-          (click)="equip()"
-          ffSfx="ui-success"
-          [ffSfxTrigger]="['click', 'hover']"
-        >
-          {{ 'playHeroesRegalia.equip' | t }}
-        </button>
-      </ff-slot-button-container>
+        {{ 'playHeroesRegalia.equip' | t }}
+      </button>
 
       <button
         type="button"

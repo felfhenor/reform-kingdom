@@ -9,7 +9,7 @@ import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { isCaravanDiscovered } from '@helpers/caravan/caravan';
@@ -83,7 +83,7 @@ import { clamp } from 'es-toolkit/compat';
     FFSfxDirective,
     FFBarProgressComponent,
     FFTextNumberTweenComponent,
-    FFSlotButtonContainerComponent,
+    FFButtonComponent,
   ],
   templateUrl: './play-kingdom-home.component.html',
 })

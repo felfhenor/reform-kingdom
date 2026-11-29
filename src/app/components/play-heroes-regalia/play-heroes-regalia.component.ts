@@ -21,7 +21,7 @@ import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-ite
 import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
-import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
@@ -101,7 +101,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     RowEquipmentItemSummaryComponent,
     RowHeroSummaryComponent,
     FFSfxDirective,
-    FFSlotButtonContainerComponent,
+    FFButtonComponent,
     FFSlotIconBlankComponent,
     SlotRarityOutlineComponent,
     SweetAlert2Module,
