@@ -4,7 +4,7 @@
       <app-detail-item-preview [display]="preview">
         <div preview-corner class="flex gap-1">
           @for (tradeskill of tradeskills(); track tradeskill.id) {
-            <app-atlas-image
+            <ff-atlas-image
               spritesheet="tradeskill"
               class="zoom-inline"
               [assetName]="tradeskill.sprite"

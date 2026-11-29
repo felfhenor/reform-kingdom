@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import type { RewardContentInfo } from '@interfaces';
 
@@ -7,10 +7,10 @@ import type { RewardContentInfo } from '@interfaces';
   selector: 'app-option-reward',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex items-center gap-2' },
-  imports: [AtlasImageComponent, FFSlotIconBlankComponent],
+  imports: [FFAtlasImageComponent, FFSlotIconBlankComponent],
   template: `
     <ff-slot-icon-blank class="zoom-row">
-      <app-atlas-image
+      <ff-atlas-image
         [spritesheet]="reward().spritesheet"
         [assetName]="reward().sprite"
       />

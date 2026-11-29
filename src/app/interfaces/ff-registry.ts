@@ -2,7 +2,8 @@
 import type {} from '@ff/interfaces/ff-icon';
 import type {} from '@ff/interfaces/ff-input';
 import type {} from '@ff/interfaces/ff-modal';
-import type { Icon } from '@interfaces/artable';
+import type {} from '@ff/interfaces/ff-ui';
+import type { AtlasedImage, Icon } from '@interfaces/artable';
 import type { ModalId } from '@interfaces/modal';
 import type { SFX } from '@interfaces/sfx';
 
@@ -13,6 +14,10 @@ declare module '@ff/interfaces/ff-icon' {
 
 declare module '@ff/interfaces/ff-modal' {
   interface FFModalRegistry extends Record<ModalId, true> {}
+}
+
+declare module '@ff/interfaces/ff-ui' {
+  interface FFSpritesheetRegistry extends Record<AtlasedImage, true> {}
 }
 
 declare module '@ff/interfaces/ff-input' {

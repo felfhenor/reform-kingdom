@@ -27,7 +27,7 @@
           @if (tile.isSecret) {
             <app-icon-unknown />
           } @else {
-            <app-atlas-image
+            <ff-atlas-image
               spritesheet="achievement"
               [assetName]="tile.achievement.sprite"
               [class.grayscale]="!tile.unlock"

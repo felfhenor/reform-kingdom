@@ -7,7 +7,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { DetailMonsterSummaryComponent } from '@components/detail-monster-summary/detail-monster-summary.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { combatantFromMonster } from '@helpers/combat/combat-create';
@@ -23,7 +23,7 @@ import type { Combatant, MonsterContent } from '@interfaces';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     DetailMonsterSummaryComponent,
     RowStatSummaryComponent,
   ],
@@ -53,7 +53,7 @@ import type { Combatant, MonsterContent } from '@interfaces';
           <div class="grid grid-cols-2 gap-2">
             @for (skill of skills(); track skill.id) {
               <span class="flex items-center gap-2 min-w-0">
-                <app-atlas-image
+                <ff-atlas-image
                   class="zoom-inline shrink-0"
                   spritesheet="skill"
                   [assetName]="skill.sprite"

@@ -10,7 +10,7 @@ import {
   input,
   LOCALE_ID,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
@@ -33,7 +33,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   imports: [
     TPipe,
     ContentNamePipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     DecimalPipe,
     FFIconComponent,
     FFSlotIconBlankComponent,

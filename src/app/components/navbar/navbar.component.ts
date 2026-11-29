@@ -25,7 +25,7 @@ import { RequireSetupDirective } from '@directives/require-setup.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
 import { FFFocusSkipDirective } from '@ff/focus/ff-focus-skip.directive';
-import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
+import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { DECREE_REVEAL_LEVEL } from '@helpers/config';
@@ -113,7 +113,7 @@ import {
     ModalTownMaterialSaleComponent,
     PanelDebugButtonsComponent,
     HideUntilLevelDirective,
-    TutorialTargetDirective,
+    FFSpotlightTargetDirective,
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',

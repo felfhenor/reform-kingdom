@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
@@ -26,7 +26,7 @@ import type {
   imports: [
     TPipe,
     FFBlankSlateComponent,
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     DecimalPipe,
     FFSlotIconBlankComponent,
     SpriteNodeComponent,

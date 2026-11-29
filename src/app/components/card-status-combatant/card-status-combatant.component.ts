@@ -10,8 +10,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { IconSkillChargingComponent } from '@components/icon-skill-charging/icon-skill-charging.component';
 import { IconStatusEffectComponent } from '@components/icon-statuseffect/icon-statuseffect.component';
@@ -43,8 +43,8 @@ const COLLAPSED_X_JITTER_PERCENT = 18;
     DecimalPipe,
     IconSpecComponent,
     FFTextNumberTweenComponent,
-    AtlasAnimationComponent,
-    AtlasImageComponent,
+    FFAtlasAnimationComponent,
+    FFAtlasImageComponent,
     FFBarProgressComponent,
     IconStatusEffectComponent,
     IconSkillChargingComponent,

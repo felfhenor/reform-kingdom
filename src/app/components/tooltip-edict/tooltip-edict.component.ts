@@ -8,7 +8,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { CurrencyNameComponent } from '@components/currency-name/currency-name.component';
 import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
 import { edictKindLabel } from '@helpers/edict/edict.ui';
@@ -19,7 +19,7 @@ import type { EdictContent } from '@interfaces';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     CurrencyNameComponent,
     DecimalPipe,
     RowSeatBoonsComponent,
@@ -30,7 +30,7 @@ import type { EdictContent } from '@interfaces';
       @let e = edict();
       <div class="flex flex-row gap-4 p-2 max-w-[400px]">
         <div class="w-[64px] h-[64px] min-w-[64px] min-h-[64px] shrink-0">
-          <app-atlas-image spritesheet="edict" [assetName]="e.sprite" />
+          <ff-atlas-image spritesheet="edict" [assetName]="e.sprite" />
         </div>
 
         <div class="flex flex-col gap-2">

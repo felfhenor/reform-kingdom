@@ -27,7 +27,7 @@ import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-conta
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
-import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
+import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { getEntry } from '@helpers/content/content';
 import {
   heroBurstSkillsModalOpen,
@@ -77,7 +77,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     HideUntilLevelDirective,
     FFSlotButtonContainerComponent,
     FFSfxDirective,
-    TutorialTargetDirective,
+    FFSpotlightTargetDirective,
     TippyDirective,
     SweetAlert2Module,
   ],

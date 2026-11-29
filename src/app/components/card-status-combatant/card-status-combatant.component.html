@@ -103,11 +103,11 @@
     }
 
     <ng-template #sprite>
-      <app-atlas-animation
+      <ff-atlas-animation
         [spritesheet]="data.spritesheet"
         [assetName]="data.spriteAssetName"
         [frames]="data.spriteFrames"
-      ></app-atlas-animation>
+      ></ff-atlas-animation>
     </ng-template>
 
     @if (isExpanded) {
@@ -137,7 +137,7 @@
             track skillCast.id
           ) {
             <span class="skill-cast">
-              <app-atlas-image
+              <ff-atlas-image
                 class="zoom-inline shrink-0"
                 spritesheet="skill"
                 [assetName]="skillCast.skillSprite"

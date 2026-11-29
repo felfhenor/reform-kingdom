@@ -29,7 +29,7 @@ import {
   untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
@@ -246,7 +246,7 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
     NgSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     IconJobComponent,
     IconElementChargeComponent,
     FFSfxDirective,

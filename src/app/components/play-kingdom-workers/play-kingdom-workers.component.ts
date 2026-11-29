@@ -11,7 +11,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
@@ -26,7 +26,7 @@ import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/tex
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
-import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
+import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration } from '@helpers/engine/timer';
 import { workersSelectedWorkerId } from '@helpers/engine/ui';
@@ -83,7 +83,7 @@ type EntryStatusDisplay = {
     FFBlankSlateComponent,
     FFCardPageComponent,
     ButtonKingdomBackComponent,
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     FFBarProgressComponent,
     FFTextNumberTweenComponent,
     FFIconComponent,
@@ -94,7 +94,7 @@ type EntryStatusDisplay = {
     FFListRowDirective,
     FFSfxDirective,
     FFButtonComponent,
-    TutorialTargetDirective,
+    FFSpotlightTargetDirective,
     RowCurrencyCostComponent,
     PanelKingdomWorkersAssignmentNodeComponent,
     PanelKingdomWorkersAssignmentCraftComponent,

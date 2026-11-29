@@ -20,7 +20,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { getEntry } from '@helpers/content/content';
@@ -56,7 +56,7 @@ const EDITABLE_CLAUSE_TYPES: DecreeClause['type'][] = [
     FFPadActionDirective,
     FFInputPromptComponent,
     FFButtonComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFSlotIconBlankComponent,
     TippyDirective,
     DecimalPipe,

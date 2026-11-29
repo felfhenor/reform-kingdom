@@ -2,7 +2,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { FFFocusRowDirective } from '@/app/ff/focus/ff-focus-row.directive';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
@@ -25,7 +25,7 @@ import type { EdictKind } from '@interfaces';
     ButtonKingdomBackComponent,
     FFCardPageComponent,
     DecimalPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     RowSeatBoonsComponent,
     FFSlotIconBlankComponent,
     FFFocusRowDirective,
@@ -57,7 +57,7 @@ import type { EdictKind } from '@interfaces';
             class="flex items-center gap-4 p-2 bg-base-200 shrink-0"
           >
             <ff-slot-icon-blank class="shrink-0">
-              <app-atlas-image spritesheet="edict" [assetName]="edict.sprite" />
+              <ff-atlas-image spritesheet="edict" [assetName]="edict.sprite" />
             </ff-slot-icon-blank>
 
             <div class="flex-1 flex flex-col gap-2 min-w-0">

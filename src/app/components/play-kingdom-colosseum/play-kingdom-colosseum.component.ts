@@ -14,7 +14,7 @@ import {
   LOCALE_ID,
   signal,
 } from '@angular/core';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
@@ -171,7 +171,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     TPipe,
     ContentNamePipe,
     FFFocusOnChangeDirective,
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     BackdropNodeComponent,
     FFBarProgressComponent,
     FFBlankSlateComponent,

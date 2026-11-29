@@ -5,7 +5,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import { raidCombatantCount } from '@helpers/town/raid/town-raid-state.ui';
@@ -18,7 +18,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   imports: [
     DecimalPipe,
     FFSlotIconBlankComponent,
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     TippyDirective,
     TooltipMonsterPreviewComponent,
   ],

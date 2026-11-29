@@ -1,3 +1,4 @@
+import type { FFSpriteFrame } from '@ff/interfaces/ff-ui';
 import type { I18nLanguageData } from '@interfaces/i18n';
 import type { IsContentItem } from '@interfaces/identifiable';
 import type { GameState } from '@interfaces/state-game';
@@ -96,13 +97,7 @@ export type ModsLiveSnapshot = {
 
 export type ModApplyResult = Record<string, string[]>;
 
-export type SpriteFrame = {
-  url: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-};
+export type SpriteFrame = FFSpriteFrame;
 
 export type ModInstalled = {
   source: ModSource;

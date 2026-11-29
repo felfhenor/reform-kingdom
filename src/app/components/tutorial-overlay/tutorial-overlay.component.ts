@@ -13,7 +13,7 @@ import {
 import type { Event } from '@angular/router';
 import { NavigationEnd, Router } from '@angular/router';
 import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFFocusScopeDirective } from '@ff/focus/ff-focus-scope.directive';
+import { FFSpotlightComponent } from '@ff/components/spotlight/spotlight.component';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import type { FFGamepadAction } from '@ff/interfaces/ff-input';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
@@ -25,20 +25,16 @@ import {
   tutorialIgnoreActive,
   tutorialSkip,
   tutorialRestoreActiveTarget,
-  tutorialTargetRect,
 } from '@helpers/tutorial/tutorial-engine.ui';
+import { ffSpotlightTargetRect } from '@ff/spotlight/ff-spotlight-targets';
 import type { TutorialId } from '@interfaces';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';
-import { clamp } from 'es-toolkit/compat';
 
 function stepKey(tutorialId: TutorialId, stepIndex: number): string {
   return `${tutorialId}:${stepIndex}`;
 }
 
-const CALLOUT_WIDTH = 320;
-const CALLOUT_HEIGHT_ESTIMATE = 160;
-const CALLOUT_GAP = 12;
 // Every step (not just the first) waits this long before rendering - a target's position can be measured before its page/layout has fully settled, and nothing else re-measures it later.
 const STEP_SETTLE_DELAY_MS = 250;
 
@@ -56,7 +52,7 @@ const BLOCKED_ACTIONS: FFGamepadAction[] = [
 @Component({
   selector: 'app-tutorial-overlay',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFButtonComponent, FFFocusScopeDirective],
+  imports: [TPipe, FFButtonComponent, FFSpotlightComponent],
   host: {
     '(window:resize)': 'bumpResizeTick()',
     '(window:scroll)': 'bumpResizeTick()',
@@ -99,7 +95,7 @@ export class TutorialOverlayComponent {
   public targetRect = computed(() => {
     this.resizeTick();
     const targetKey = this.stepView()?.step.targetKey;
-    return targetKey ? tutorialTargetRect(targetKey) : undefined;
+    return targetKey ? ffSpotlightTargetRect(targetKey) : undefined;
   });
 
   // Targeted steps wait indefinitely (no timeout fallback) rather than showing a dimmed screen with no highlight before the target resolves - targets that depend on UI state are kept on screen by their step's prepare.
@@ -108,27 +104,6 @@ export class TutorialOverlayComponent {
     const view = this.stepView();
     if (!view || combatManualOverlayVisible()) return false;
     return !view.step.targetKey || !!this.targetRect();
-  });
-
-  public calloutPosition = computed(() => {
-    const rect = this.targetRect();
-    if (!rect) return undefined;
-
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const top =
-      spaceBelow > CALLOUT_HEIGHT_ESTIMATE + CALLOUT_GAP
-        ? rect.bottom + CALLOUT_GAP
-        : Math.max(
-            rect.top - CALLOUT_HEIGHT_ESTIMATE - CALLOUT_GAP,
-            CALLOUT_GAP,
-          );
-    const left = clamp(
-      rect.left,
-      CALLOUT_GAP,
-      window.innerWidth - CALLOUT_WIDTH - CALLOUT_GAP,
-    );
-
-    return { top, left };
   });
 
   protected nextLabel = computed(() => {
@@ -200,10 +175,6 @@ export class TutorialOverlayComponent {
       .fadeOut(event.target, 150)
       .then(() => event.animationComplete())
       .catch(() => event.animationComplete());
-  }
-
-  public onCalloutEnter(event: AnimationCallbackEvent): void {
-    this.anim.slideIn(event.target);
   }
 
   public bumpResizeTick(): void {

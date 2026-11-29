@@ -10,7 +10,7 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
@@ -46,7 +46,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     ContentNamePipe,
     FFFocusRowDirective,
     FFButtonComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFBlankSlateComponent,
     DetailCollectibleEffectsComponent,
     FFModalComponent,

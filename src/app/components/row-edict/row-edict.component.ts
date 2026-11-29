@@ -1,17 +1,17 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
 import type { EdictContent } from '@interfaces';
 
 @Component({
   selector: 'app-row-edict',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AtlasImageComponent, DecimalPipe, RowSeatBoonsComponent],
+  imports: [FFAtlasImageComponent, DecimalPipe, RowSeatBoonsComponent],
   host: { class: 'flex items-start gap-2 py-1' },
   template: `
     @let e = edict();
-    <app-atlas-image
+    <ff-atlas-image
       class="zoom-row shrink-0"
       spritesheet="edict"
       [assetName]="e.sprite"

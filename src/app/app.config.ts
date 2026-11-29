@@ -2,11 +2,17 @@ import {
   FF_BUTTON_FEEDBACK,
   FF_CONTROLLER_FAMILY_RESOLVER,
   FF_ICONS,
+  FF_SPOTLIGHT_TARGET_CLICK,
+  FF_SPRITE_FRAMES,
   FF_REDUCED_MOTION,
   FF_SELECT_SEARCH_TEXT,
   FF_TEXT_KEYBOARD,
   FF_TRANSLATE,
 } from '@ff/input/ff-tokens';
+import type {
+  FFSpotlightTargetClick,
+  FFSpriteFrameResolver,
+} from '@ff/interfaces/ff-ui';
 import type {
   FFReducedMotion,
   FFSelectSearchText,
@@ -20,6 +26,7 @@ import {
 } from '@helpers/engine/ff-bridge.ui';
 import { t } from '@helpers/i18n/i18n';
 import { selectOptionSearchText } from '@helpers/i18n/i18n-content.ui';
+import { tutorialTargetClicked } from '@helpers/tutorial/tutorial-engine.ui';
 import type { ApplicationConfig } from '@angular/core';
 import {
   APP_INITIALIZER,
@@ -94,6 +101,18 @@ export const appConfig: ApplicationConfig = {
       useValue: selectOptionSearchText satisfies FFSelectSearchText,
     },
     { provide: FF_ICONS, useValue: ALL_ICONS },
+    {
+      provide: FF_SPRITE_FRAMES,
+      useFactory: () => {
+        const content = inject(ContentService);
+        return ((sheet, sprite) =>
+          content.spriteFrame(sheet, sprite)) satisfies FFSpriteFrameResolver;
+      },
+    },
+    {
+      provide: FF_SPOTLIGHT_TARGET_CLICK,
+      useValue: tutorialTargetClicked satisfies FFSpotlightTargetClick,
+    },
     {
       provide: FF_REDUCED_MOTION,
       useValue: isMotionReduced satisfies FFReducedMotion,

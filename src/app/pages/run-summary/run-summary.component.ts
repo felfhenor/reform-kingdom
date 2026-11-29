@@ -16,7 +16,7 @@ import {
   input,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
@@ -66,7 +66,7 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   imports: [
     TPipe,
     ContentNamePipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFBarProgressComponent,
     FFBlankSlateComponent,
     DatePipe,

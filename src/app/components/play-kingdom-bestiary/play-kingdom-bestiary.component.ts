@@ -8,7 +8,7 @@ import {
   computed,
   signal,
 } from '@angular/core';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
@@ -35,7 +35,7 @@ import type { BestiaryEntry, MonsterId } from '@interfaces';
     FFKeyboardDirective,
     FFFocusOnChangeDirective,
     FFBlankSlateComponent,
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     DetailBestiaryMonsterComponent,
     FFCardPageComponent,
     FFIconComponent,

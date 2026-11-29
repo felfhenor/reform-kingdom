@@ -8,7 +8,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { ButtonWorldNodeDevelopComponent } from '@components/button-world-node-develop/button-world-node-develop.component';
 import { TooltipGlobalEffectComponent } from '@components/tooltip-global-effect/tooltip-global-effect.component';
 import { getEntry } from '@helpers/content/content';
@@ -31,7 +31,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     TPipe,
     ContentNamePipe,
     FFButtonComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     ButtonWorldNodeDevelopComponent,
     TippyDirective,
     TooltipGlobalEffectComponent,

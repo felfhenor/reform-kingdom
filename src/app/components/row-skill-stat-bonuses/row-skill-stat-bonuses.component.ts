@@ -1,7 +1,7 @@
 import { StatShorthand } from '@helpers/hero/stat-dimension';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import type { SkillStatBonusDisplay } from '@interfaces';
 
@@ -10,7 +10,7 @@ import type { SkillStatBonusDisplay } from '@interfaces';
   selector: 'app-row-skill-stat-bonuses',
   host: { class: 'flex flex-col gap-2' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FFSlotIconBlankComponent, AtlasImageComponent, DecimalPipe],
+  imports: [FFSlotIconBlankComponent, FFAtlasImageComponent, DecimalPipe],
   templateUrl: './row-skill-stat-bonuses.component.html',
 })
 export class RowSkillStatBonusesComponent {

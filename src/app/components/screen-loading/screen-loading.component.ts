@@ -10,7 +10,7 @@ import {
   linkedSignal,
   viewChild,
 } from '@angular/core';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { ScreenLoadingBackdropComponent } from '@components/screen-loading-backdrop/screen-loading-backdrop.component';
 import { getEntriesByType } from '@helpers/content/content';
@@ -28,7 +28,7 @@ import { ModsService } from '@services/mods.service';
   selector: 'app-screen-loading',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     FFBarProgressComponent,
     ScreenLoadingBackdropComponent,
   ],

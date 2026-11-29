@@ -33,7 +33,7 @@
   width: 32px;
   height: 32px;
 
-  app-atlas-animation {
+  ff-atlas-animation {
     display: block;
     transform: scale(0.5);
     transform-origin: top left;
@@ -44,7 +44,7 @@
   width: 64px;
   height: 64px;
 
-  app-atlas-animation {
+  ff-atlas-animation {
     transform: scale(1);
   }
 }

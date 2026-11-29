@@ -25,3 +25,28 @@ export type FFDocumentThemeConfig = {
   cleanFont: () => boolean;
   uiScale: () => number;
 };
+
+// Hosts augment this with their spritesheet names so sheets stay type-checked.
+export interface FFSpritesheetRegistry {}
+
+export type FFSpritesheetName = keyof FFSpritesheetRegistry & string;
+
+export type FFSpriteFrame = {
+  url: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
+export type FFSpriteFrameResolver = (
+  sheet: FFSpritesheetName,
+  sprite: string,
+) => FFSpriteFrame | undefined;
+
+export type FFSpotlightTargetClick = (key: string) => void | Promise<void>;
+
+export type FFSpotlightCalloutPosition = {
+  top: number;
+  left: number;
+};

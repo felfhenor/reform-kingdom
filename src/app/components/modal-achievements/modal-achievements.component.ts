@@ -11,7 +11,7 @@ import {
   inject,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
@@ -33,7 +33,7 @@ import type { GameId } from '@interfaces';
     ContentNamePipe,
     FFFocusRowDirective,
     FFButtonComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFBarProgressComponent,
     DatePipe,
     DecimalPipe,

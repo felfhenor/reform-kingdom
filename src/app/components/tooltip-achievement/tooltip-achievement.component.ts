@@ -5,20 +5,20 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import type { AchievementContent } from '@interfaces';
 
 @Component({
   selector: 'app-tooltip-achievement',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AtlasImageComponent],
+  imports: [FFAtlasImageComponent],
   host: { class: 'hidden' },
   template: `
     <ng-template #tooltipContent>
       @let a = achievement();
       <div class="flex flex-row gap-4 p-2 max-w-[400px]">
         <div class="w-[64px] h-[64px] min-w-[64px] min-h-[64px] shrink-0">
-          <app-atlas-image spritesheet="achievement" [assetName]="a.sprite" />
+          <ff-atlas-image spritesheet="achievement" [assetName]="a.sprite" />
         </div>
 
         <div class="flex flex-col gap-2">

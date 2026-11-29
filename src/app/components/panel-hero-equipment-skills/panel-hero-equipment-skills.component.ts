@@ -15,7 +15,7 @@ import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot
 import { TooltipJobAbilityComponent } from '@components/tooltip-job-ability/tooltip-job-ability.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
-import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
+import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { combatOrderBlockedFamilies } from '@helpers/combat/combat-order-evaluation.ui';
 import { combatantSkills } from '@helpers/combat/combat-targetting';
@@ -52,7 +52,7 @@ import { skillEpCost } from '@helpers/hero/skill';
     FFButtonGlowDirective,
     FFSlotIconBlankComponent,
     FFSfxDirective,
-    TutorialTargetDirective,
+    FFSpotlightTargetDirective,
     DecimalPipe,
     FFIconComponent,
   ],

@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
@@ -69,7 +69,7 @@ const RARITIES: DropRarity[] = [
     NgSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     SlotRarityOutlineComponent,
     DetailItemPreviewComponent,
     TippyDirective,

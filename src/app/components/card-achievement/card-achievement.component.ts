@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { achievementCardIsHeld } from '@helpers/achievement/achievement-announce.ui';
 import type { AchievementCard } from '@interfaces';
 import { AchievementService } from '@services/achievement.service';
@@ -24,7 +24,7 @@ const CARD_LINGER_MS = 5000;
 @Component({
   selector: 'app-card-achievement',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, AtlasImageComponent, DecimalPipe],
+  imports: [TPipe, FFAtlasImageComponent, DecimalPipe],
   templateUrl: './card-achievement.component.html',
   styleUrl: './card-achievement.component.scss',
 })

@@ -1,7 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 
 // Shared by the equipment tooltip and the infusion screen - anywhere a GatherYield bonus (base, infusion, or affix) needs the same icon+text row.
@@ -9,7 +9,7 @@ import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-ic
   selector: 'app-row-gather-yield-bonuses',
   host: { class: 'flex flex-col gap-2' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFSlotIconBlankComponent, AtlasImageComponent, DecimalPipe],
+  imports: [TPipe, FFSlotIconBlankComponent, FFAtlasImageComponent, DecimalPipe],
   templateUrl: './row-gather-yield-bonuses.component.html',
   styleUrl: './row-gather-yield-bonuses.component.scss',
 })

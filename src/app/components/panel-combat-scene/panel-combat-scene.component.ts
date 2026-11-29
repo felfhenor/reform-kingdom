@@ -28,7 +28,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { AdventureLogMessageComponent } from '@components/adventure-log-message/adventure-log-message.component';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
@@ -75,7 +75,7 @@ import { AnimationService } from '@services/animation.service';
     TPipe,
     ContentNamePipe,
     AdventureLogMessageComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     BackdropNodeComponent,
     CardStatusCombatantComponent,
     DecimalPipe,

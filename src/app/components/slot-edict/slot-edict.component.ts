@@ -6,7 +6,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { TooltipEdictComponent } from '@components/tooltip-edict/tooltip-edict.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { edictShortName } from '@helpers/edict/edict.ui';
@@ -17,7 +17,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   selector: 'app-slot-edict',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     NgTemplateOutlet,
     FFSfxDirective,
     TippyDirective,
@@ -41,7 +41,7 @@ import { TippyDirective } from '@ngneat/helipopper';
         [class.node-cleared]="!picked() && cleared()"
         [class.node-excluded]="blocked()"
       >
-        <app-atlas-image spritesheet="edict" [assetName]="e.sprite" />
+        <ff-atlas-image spritesheet="edict" [assetName]="e.sprite" />
       </span>
       <span class="text-xs leading-tight text-center w-full">
         {{ shortName() }}

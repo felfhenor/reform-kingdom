@@ -6,7 +6,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
 import { FFFloatDeltaDirective } from '@ff/motion/ff-float-delta.directive';
@@ -22,7 +22,7 @@ import { ffInjectTweenedNumber } from '@ff/motion/ff-tweened-number';
   imports: [
     TPipe,
     DecimalPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     DetailItemPreviewComponent,
     DetailMaterialSourcesComponent,
     TippyDirective,
@@ -38,7 +38,7 @@ import { ffInjectTweenedNumber } from '@ff/motion/ff-tweened-number';
       [tpPlacement]="'bottom'"
     >
       <div class="min-w-[16px] min-h-[16px] mr-2">
-        <app-atlas-image
+        <ff-atlas-image
           class="zoom-inline"
           spritesheet="item"
           [assetName]="icon()"

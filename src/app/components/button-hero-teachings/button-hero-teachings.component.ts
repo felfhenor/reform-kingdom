@@ -1,19 +1,19 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
-import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
+import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { heroTeachingsModalOpen } from '@helpers/engine/ui';
 import type { CharacterId } from '@interfaces';
 
 @Component({
   selector: 'app-button-hero-teachings',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFSfxDirective, TutorialTargetDirective],
+  imports: [TPipe, FFSfxDirective, FFSpotlightTargetDirective],
   template: `
     <button
       class="btn btn-sm btn-neutral"
       (click)="open()"
-      appTutorialTarget="hero-teachings"
+      ffSpotlightTarget="hero-teachings"
       ffSfx="ui-click"
       [ffSfxOffset]="0"
       [ffSfxTrigger]="['click', 'hover']"

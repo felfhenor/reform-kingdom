@@ -11,7 +11,7 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
@@ -71,7 +71,7 @@ type RecipeOption = {
     TPipe,
     FFSelectDirective,
     FFStepperDirective,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     DecimalPipe,
     FFIconComponent,
     FormsModule,

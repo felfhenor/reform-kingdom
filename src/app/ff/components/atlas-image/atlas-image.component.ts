@@ -1,23 +1,22 @@
-import { CommonModule } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
-import type { AtlasedImage } from '@interfaces';
-import { ContentService } from '@services/content.service';
+import { FF_SPRITE_FRAMES } from '@ff/input/ff-tokens';
+import type { FFSpritesheetName } from '@ff/interfaces/ff-ui';
 
 @Component({
-  selector: 'app-atlas-image',
-  imports: [CommonModule],
+  selector: 'ff-atlas-image',
+  imports: [],
   templateUrl: './atlas-image.component.html',
   styleUrl: './atlas-image.component.scss',
 })
-export class AtlasImageComponent {
-  private contentService = inject(ContentService);
+export class FFAtlasImageComponent {
+  private spriteFrames = inject(FF_SPRITE_FRAMES);
 
-  public spritesheet = input.required<AtlasedImage>();
+  public spritesheet = input.required<FFSpritesheetName>();
   public assetName = input.required<string>();
   public cssClass = input<string>('');
 
   private frame = computed(() =>
-    this.contentService.spriteFrame(this.spritesheet(), this.assetName()),
+    this.spriteFrames(this.spritesheet(), this.assetName()),
   );
 
   public assetUrl = computed(() => this.frame()?.url ?? '');

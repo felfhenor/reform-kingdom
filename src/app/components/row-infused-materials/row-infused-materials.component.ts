@@ -7,7 +7,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
@@ -22,7 +22,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   imports: [
     TPipe,
     ContentNamePipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFSlotIconBlankComponent,
     RowStatSummaryComponent,
     TippyDirective,

@@ -1,0 +1,42 @@
+@reference 'tailwindcss';
+
+// Fixed on the host itself: an enter/leave fade sets opacity here, which must not drop the dim under page UI.
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.ff-spotlight-frame {
+  @apply absolute bg-black/70;
+  pointer-events: auto;
+}
+
+.ff-spotlight-outline {
+  @apply absolute pointer-events-none;
+  box-shadow: 0 0 0 3px
+    color-mix(in oklab, var(--ff-glow-color) 90%, transparent);
+  transition:
+    top 150ms ease,
+    left 150ms ease,
+    width 150ms ease,
+    height 150ms ease;
+}
+
+.ff-spotlight-callout {
+  @apply absolute bg-black/90 border border-black/50 text-white;
+  width: 320px;
+  padding: 12px 14px;
+  pointer-events: auto;
+  transition:
+    top 150ms ease,
+    left 150ms ease;
+}
+
+// `translate`, not `transform`, so it composes with the slide-in animation's inline transform.
+.ff-spotlight-callout-centered {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}

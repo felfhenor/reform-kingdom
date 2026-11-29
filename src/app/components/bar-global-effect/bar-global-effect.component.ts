@@ -5,7 +5,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { TooltipGlobalEffectComponent } from '@components/tooltip-global-effect/tooltip-global-effect.component';
 import { autoModeStatusLabel } from '@helpers/decree/auto-mode.ui';
 import {
@@ -19,7 +19,7 @@ import { AnimationService } from '@services/animation.service';
 @Component({
   selector: 'app-bar-global-effect',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AtlasImageComponent, TippyDirective, TooltipGlobalEffectComponent],
+  imports: [FFAtlasImageComponent, TippyDirective, TooltipGlobalEffectComponent],
   host: {
     class: 'min-h-[80px]',
   },
@@ -41,7 +41,7 @@ import { AnimationService } from '@services/animation.service';
             (animate.enter)="onEnter($event)"
             (animate.leave)="onLeave($event)"
           >
-            <app-atlas-image
+            <ff-atlas-image
               class="absolute w-full h-full"
               spritesheet="globaleffect"
               [assetName]="effect.sprite"

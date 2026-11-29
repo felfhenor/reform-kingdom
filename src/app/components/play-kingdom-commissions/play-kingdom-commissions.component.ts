@@ -4,7 +4,7 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
-import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
+import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
 import { commissionRowViewModel } from '@helpers/commission/commission-fulfill.ui';
 import { nextCommissionResetAt } from '@helpers/commission/commission-reset.ui';
@@ -29,7 +29,7 @@ import type {
     FFCardPageComponent,
     ButtonKingdomBackComponent,
     SlotCommissionComponent,
-    TutorialTargetDirective,
+    FFSpotlightTargetDirective,
   ],
   templateUrl: './play-kingdom-commissions.component.html',
 })

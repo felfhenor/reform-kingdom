@@ -10,7 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-value/row-equipment-sell-value.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
@@ -44,7 +44,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   imports: [
     TPipe,
     EnumLabelPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFSlotIconBlankComponent,
     RowEquipmentSellValueComponent,
     RowInfusedMaterialsComponent,

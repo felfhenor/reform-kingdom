@@ -7,7 +7,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
 import { RowElementChargesComponent } from '@components/row-element-charges/row-element-charges.component';
 import { RowGatherYieldBonusesComponent } from '@components/row-gather-yield-bonuses/row-gather-yield-bonuses.component';
@@ -37,7 +37,7 @@ import {
     SlotRarityOutlineComponent,
     RowStatSummaryComponent,
     FFSlotIconBlankComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     RowGatherYieldBonusesComponent,
     RowSkillStatBonusesComponent,
     DetailCollectibleEffectsComponent,

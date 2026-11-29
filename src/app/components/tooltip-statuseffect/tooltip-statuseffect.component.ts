@@ -12,7 +12,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import type { StatusEffectPreview } from '@interfaces';
@@ -24,7 +24,7 @@ import type { StatusEffectPreview } from '@interfaces';
     TPipe,
     TPluralPipe,
     DecimalPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFIconComponent,
     IconDimensionComponent,
   ],

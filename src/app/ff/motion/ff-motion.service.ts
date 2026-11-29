@@ -22,6 +22,8 @@ function gridDistance(
 export class FFMotionService {
   private locale = inject(LOCALE_ID);
   private reducedMotion = inject(FF_REDUCED_MOTION);
+  // Angular can fire a leave handler several times for one element; restarting from opacity 1 would undo the fade.
+  private fadingOut = new WeakMap<Element, JSAnimation>();
 
   popIn(target: Element): JSAnimation {
     return animate(target as DOMTarget, {
@@ -33,11 +35,17 @@ export class FFMotionService {
   }
 
   fadeOut(target: Element, duration = 250): JSAnimation {
-    return animate(target as DOMTarget, {
+    const running = this.fadingOut.get(target);
+    if (running) return running;
+
+    const anim = animate(target as DOMTarget, {
       opacity: [1, 0],
       duration,
       ease: 'inQuad',
     });
+    this.fadingOut.set(target, anim);
+    anim.then(() => this.fadingOut.delete(target));
+    return anim;
   }
 
   // Slides in from the right edge, for widgets docked on that side; transform is cleared afterwards so it can't become a containing block.

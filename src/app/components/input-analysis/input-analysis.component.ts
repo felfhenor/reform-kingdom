@@ -5,7 +5,7 @@ import {
   output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { getEntriesByType } from '@helpers/content/content';
@@ -29,7 +29,7 @@ import { sortBy } from 'es-toolkit/compat';
   imports: [
     FFIconComponent,
     IconJobComponent,
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     FormsModule,
     NgSelectComponent,
     NgOptionTemplateDirective,

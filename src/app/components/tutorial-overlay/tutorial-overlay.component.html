@@ -1,119 +1,68 @@
 @if (stepView(); as view) {
   @if (isReadyToRender()) {
-    @let rect = targetRect();
-    @let position = calloutPosition();
-
-    <div
-      class="fixed inset-0 z-[200] pointer-events-none"
+    <ff-spotlight
+      [rect]="targetRect()"
+      [priority]="gamepadPriority"
       (animate.enter)="onBackdropEnter($event)"
       (animate.leave)="onBackdropLeave($event)"
     >
-      @if (rect) {
-        <div
-          class="spot-frame"
-          [style.top.px]="0"
-          [style.height.px]="rect.top"
-          [style.left.px]="0"
-          [style.right.px]="0"
-        ></div>
-        <div
-          class="spot-frame"
-          [style.top.px]="rect.bottom"
-          [style.bottom.px]="0"
-          [style.left.px]="0"
-          [style.right.px]="0"
-        ></div>
-        <div
-          class="spot-frame"
-          [style.top.px]="rect.top"
-          [style.height.px]="rect.height"
-          [style.left.px]="0"
-          [style.width.px]="rect.left"
-        ></div>
-        <div
-          class="spot-frame"
-          [style.top.px]="rect.top"
-          [style.height.px]="rect.height"
-          [style.left.px]="rect.right"
-          [style.right.px]="0"
-        ></div>
-        <div
-          class="spot-outline"
-          [style.top.px]="rect.top"
-          [style.left.px]="rect.left"
-          [style.width.px]="rect.width"
-          [style.height.px]="rect.height"
-        ></div>
-      } @else {
-        <div class="spot-frame inset-0"></div>
-      }
-
-      <div
-        class="tutorial-callout"
-        [ffFocusScope]="gamepadPriority"
-        (animate.enter)="onCalloutEnter($event)"
-        [class.callout-centered]="!position"
-        [style.top.px]="position?.top"
-        [style.left.px]="position?.left"
-      >
-        <p class="type-label">{{ view.step.title }}</p>
-        <p class="text-xs mt-[6px]">{{ view.step.body }}</p>
-        <div class="flex items-center justify-between mt-[10px]">
-          <span class="type-meta">
-            @if (view.totalSteps !== 1) {
-              {{
-                'tutorialOverlay.stepOf'
-                  | t
-                    : {
-                        stepIndex: view.stepIndex + 1,
-                        totalSteps: view.totalSteps,
-                      }
-              }}
-            }
-          </span>
-          <div class="flex gap-2">
-            @if (view.tutorial.trigger.kind === 'losing-streak') {
-              <button
-                type="button"
-                class="btn btn-xs btn-neutral"
-                (click)="ignore()"
-                ffButton="ui-error"
-                ffPadAction="context"
-                [ffPadPriority]="gamepadPriority"
-                [ffPadLabel]="'tutorialOverlay.ignore' | t"
-              >
-                {{ 'tutorialOverlay.ignoreThis' | t }}
-              </button>
-            }
-
-            @if (view.totalSteps !== 1) {
-              <button
-                type="button"
-                class="btn btn-xs btn-neutral"
-                (click)="skip()"
-                ffButton="ui-click"
-                ffPadAction="back"
-                [ffPadPriority]="gamepadPriority"
-                [ffPadLabel]="'tutorialOverlay.skip' | t"
-              >
-                {{ 'tutorialOverlay.skip' | t }}
-              </button>
-            }
-
+      <p class="type-label">{{ view.step.title }}</p>
+      <p class="text-xs mt-[6px]">{{ view.step.body }}</p>
+      <div class="flex items-center justify-between mt-[10px]">
+        <span class="type-meta">
+          @if (view.totalSteps !== 1) {
+            {{
+              'tutorialOverlay.stepOf'
+                | t
+                  : {
+                      stepIndex: view.stepIndex + 1,
+                      totalSteps: view.totalSteps,
+                    }
+            }}
+          }
+        </span>
+        <div class="flex gap-2">
+          @if (view.tutorial.trigger.kind === 'losing-streak') {
             <button
               type="button"
-              class="btn btn-xs btn-primary"
-              (click)="next()"
-              ffButton="ui-success"
-              ffPadAction="confirm"
+              class="btn btn-xs btn-neutral"
+              (click)="ignore()"
+              ffButton="ui-error"
+              ffPadAction="context"
               [ffPadPriority]="gamepadPriority"
-              [ffPadLabel]="nextLabel()"
+              [ffPadLabel]="'tutorialOverlay.ignore' | t"
             >
-              {{ nextLabel() }}
+              {{ 'tutorialOverlay.ignoreThis' | t }}
             </button>
-          </div>
+          }
+
+          @if (view.totalSteps !== 1) {
+            <button
+              type="button"
+              class="btn btn-xs btn-neutral"
+              (click)="skip()"
+              ffButton="ui-click"
+              ffPadAction="back"
+              [ffPadPriority]="gamepadPriority"
+              [ffPadLabel]="'tutorialOverlay.skip' | t"
+            >
+              {{ 'tutorialOverlay.skip' | t }}
+            </button>
+          }
+
+          <button
+            type="button"
+            class="btn btn-xs btn-primary"
+            (click)="next()"
+            ffButton="ui-success"
+            ffPadAction="confirm"
+            [ffPadPriority]="gamepadPriority"
+            [ffPadLabel]="nextLabel()"
+          >
+            {{ nextLabel() }}
+          </button>
         </div>
       </div>
-    </div>
+    </ff-spotlight>
   }
 }

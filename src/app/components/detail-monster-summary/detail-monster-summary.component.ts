@@ -10,7 +10,7 @@ import {
   input,
   LOCALE_ID,
 } from '@angular/core';
-import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import {
@@ -26,7 +26,7 @@ import type { BestiaryEntry } from '@interfaces';
   imports: [
     TPipe,
     ContentNamePipe,
-    AtlasAnimationComponent,
+    FFAtlasAnimationComponent,
     DecimalPipe,
     IconUnknownComponent,
     FFSlotIconBlankComponent,

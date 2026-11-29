@@ -3,7 +3,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
@@ -74,7 +74,7 @@ import { clamp } from 'es-toolkit/compat';
   imports: [
     TPipe,
     TPluralPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFButtonGlowDirective,
     FFCardPageComponent,
     DecimalPipe,

@@ -1,4 +1,4 @@
-<ff-card-page heightProfile="full" appTutorialTarget="kingdom-subview-workers">
+<ff-card-page heightProfile="full" ffSpotlightTarget="kingdom-subview-workers">
   <span header class="flex items-center gap-2">
     {{ 'playKingdomWorkers.quartermasterSAnnex' | t }}
     <span class="badge badge-sm badge-data tabular-nums">
@@ -29,7 +29,7 @@
               [ffSfxTrigger]="['click', 'hover']"
             >
               <ff-slot-icon-blank class="relative">
-                <app-atlas-animation
+                <ff-atlas-animation
                   spritesheet="worker"
                   [assetName]="entry.content.sprite"
                   [frames]="entry.content.frames"
@@ -87,7 +87,7 @@
           <div class="flex items-center gap-4">
             <div class="shrink-0">
               <ff-slot-icon-blank>
-                <app-atlas-animation
+                <ff-atlas-animation
                   spritesheet="worker"
                   [assetName]="entry.content.sprite"
                   [frames]="entry.content.frames"

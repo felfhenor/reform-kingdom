@@ -1,5 +1,5 @@
-import type { ElementRef } from '@angular/core';
 import { signal, untracked } from '@angular/core';
+import { ffSpotlightTargetHas } from '@ff/spotlight/ff-spotlight-targets';
 import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import {
   gamePlayView,
@@ -38,9 +38,6 @@ import type {
 const activeTutorial = signal<
   { tutorialId: TutorialId; stepIndex: number } | undefined
 >(undefined);
-
-const tutorialTargets = new Map<string, ElementRef>();
-const tutorialTargetRegistryVersion = signal(0);
 
 // Cheap ledger check first, so a seen tutorial's (possibly expensive) trigger predicate is never re-evaluated; always in catalog order for deterministic playback.
 export function tutorialsPending(): TutorialDefinition[] {
@@ -149,37 +146,14 @@ export async function tutorialTargetClicked(key: string): Promise<void> {
   await tutorialAdvance();
 }
 
-export function tutorialTargetRegister(
-  key: string,
-  elementRef: ElementRef,
-): void {
-  tutorialTargets.set(key, elementRef);
-  tutorialTargetRegistryVersion.update((v) => v + 1);
-}
-
-export function tutorialTargetUnregister(key: string): void {
-  tutorialTargets.delete(key);
-  tutorialTargetRegistryVersion.update((v) => v + 1);
-}
-
 // Re-prepares if the active step's target vanished (e.g. the player switched heroes), so the overlay never waits on it forever.
 export function tutorialRestoreActiveTarget(): void {
-  tutorialTargetRegistryVersion();
   const step = activeTutorialStepView()?.step;
-  if (!step?.targetKey || tutorialTargets.has(step.targetKey)) return;
+  if (!step?.targetKey || ffSpotlightTargetHas(step.targetKey)) return;
   // Its target leaves on click while the finish is still saving; re-preparing would undo the click.
   if (step.advanceOnTargetClick) return;
   // Untracked so whatever prepare reads (e.g. the party) can't re-run it every tick.
   untracked(() => step.prepare?.());
-}
-
-// Reads the version signal unconditionally so computed()/effect() callers re-run once a target (re)registers.
-export function tutorialTargetRect(key: string): DOMRect | undefined {
-  tutorialTargetRegistryVersion();
-  const elementRef = tutorialTargets.get(key);
-  return (
-    elementRef?.nativeElement as HTMLElement | undefined
-  )?.getBoundingClientRect();
 }
 
 // The world view holds tutorials until its map has loaded and any region intro has played.

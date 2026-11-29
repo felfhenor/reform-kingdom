@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import type { AtlasedImage } from '@interfaces';
 
 @Component({
   selector: 'app-icon-item-preview',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AtlasImageComponent],
+  imports: [FFAtlasImageComponent],
   templateUrl: './icon-item-preview.component.html',
   styleUrl: './icon-item-preview.component.scss',
 })

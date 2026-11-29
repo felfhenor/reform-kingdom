@@ -49,6 +49,10 @@ export function ffTranslateDefault(
   return ffFillPlaceholders(FF_I18N_DEFAULTS[key], params);
 }
 
+export function ffSpriteFrameDefault(): undefined {
+  return undefined;
+}
+
 // Follows OS changes so readers that track it (e.g. the document theme) stay current.
 export function ffReducedMotionSignal(): Signal<boolean> {
   const query = matchMedia('(prefers-reduced-motion: reduce)');

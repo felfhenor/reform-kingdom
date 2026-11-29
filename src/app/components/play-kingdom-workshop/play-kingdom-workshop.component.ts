@@ -15,7 +15,7 @@ import { PanelKingdomWorkshopReforgeComponent } from '@components/panel-kingdom-
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
-import { TutorialTargetDirective } from '@directives/tutorial-target.directive';
+import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
 import { ownedEquipmentItem } from '@helpers/hero/character-equipment.ui';
 import { t } from '@helpers/i18n/i18n';
@@ -76,7 +76,7 @@ const WORKSHOP_TABS: WorkshopTabOption[] = [
     RowInfusedMaterialsComponent,
     FFSfxDirective,
     FFTeleportOutletDirective,
-    TutorialTargetDirective,
+    FFSpotlightTargetDirective,
     FFIconComponent,
   ],
   templateUrl: './play-kingdom-workshop.component.html',

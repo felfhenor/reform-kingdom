@@ -6,7 +6,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { edictsActive, edictsFragmentTotal } from '@helpers/edict/edict';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -15,7 +15,7 @@ import { AnimationService } from '@services/animation.service';
 @Component({
   selector: 'app-status-edicts',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, IconKingdomComponent, AtlasImageComponent, TippyDirective],
+  imports: [TPipe, IconKingdomComponent, FFAtlasImageComponent, TippyDirective],
   template: `
     @let edicts = activeEdicts();
     @if (edicts.length > 0) {
@@ -30,7 +30,7 @@ import { AnimationService } from '@services/animation.service';
           <div class="flex flex-col gap-2">
             @for (edict of edicts; track edict.id) {
               <div class="flex items-center gap-2">
-                <app-atlas-image
+                <ff-atlas-image
                   class="zoom-inline shrink-0"
                   spritesheet="edict"
                   [assetName]="edict.sprite"

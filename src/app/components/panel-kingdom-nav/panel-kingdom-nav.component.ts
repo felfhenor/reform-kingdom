@@ -10,7 +10,7 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { craftQueueTicksRemaining } from '@helpers/crafting/crafting';
@@ -36,7 +36,7 @@ import { AnimationService } from '@services/animation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     IconKingdomComponent,
     FFSfxDirective,
     TippyDirective,

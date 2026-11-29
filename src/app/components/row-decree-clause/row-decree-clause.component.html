@@ -1,7 +1,7 @@
 @if (icon(); as item) {
   <div class="min-w-[16px] min-h-[16px]" [tp]="item.name" [tpPlacement]="'top'">
     <ff-slot-icon-blank class="zoom-inline">
-      <app-atlas-image
+      <ff-atlas-image
         [spritesheet]="item.spritesheet"
         [assetName]="item.sprite"
       />

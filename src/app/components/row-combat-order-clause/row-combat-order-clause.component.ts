@@ -13,7 +13,7 @@ import {
   output,
   untracked,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
@@ -44,7 +44,7 @@ import { AnimationService } from '@services/animation.service';
     FFPadActionDirective,
     FFInputPromptComponent,
     FFButtonComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFIconComponent,
     TippyDirective,
     FFSfxDirective,

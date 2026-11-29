@@ -19,7 +19,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
@@ -84,7 +84,7 @@ import { chunk, clamp } from 'es-toolkit/compat';
     FFKeyboardDirective,
     FFStepperDirective,
     FFButtonComponent,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     FFListReflowDirective,
     SlotRequirementComponent,
     FFBlankSlateComponent,

@@ -5,7 +5,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { TooltipStatusEffectComponent } from '@components/tooltip-statuseffect/tooltip-statuseffect.component';
 import type { StatusEffectPreview } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -15,7 +15,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DecimalPipe,
-    AtlasImageComponent,
+    FFAtlasImageComponent,
     TippyDirective,
     TooltipStatusEffectComponent,
   ],

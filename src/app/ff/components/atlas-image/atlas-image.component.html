@@ -6,6 +6,6 @@
   [style.width.px]="asset.width"
   [style.height.px]="asset.height"
   [style.object-position]="`-${asset.x}px -${asset.y}px`"
-  [ngClass]="[cssClass()]"
+  [class]="cssClass()"
   draggable="false"
 />
