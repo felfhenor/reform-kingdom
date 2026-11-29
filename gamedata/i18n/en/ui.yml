@@ -1678,6 +1678,8 @@ numberPopup:
   done: Done
 gamePlay:
   paused: Paused
+heroNames:
+  defaults: Jala, Spoorle, Jacks, Pertil, Matango, Chaed, Loen, Feysac, Guy, Artea, Cecil, Talinar, Koss, Regas, Drevigo, Ashur, Klein, Spoodles, Leon, Laeticia, Sophia, Moore, Wendel, Gaur, Jad
 gameSetupWorld:
   createYourHeroParty: Create Your Hero Party
   randomize: Randomize

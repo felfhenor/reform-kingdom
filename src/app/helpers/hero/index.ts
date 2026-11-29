@@ -8,6 +8,7 @@ export * from './global-effect-prune';
 export * from './global-effect-state';
 export * from './global-effects';
 export * from './hero-effect';
+export * from './hero-names.ui';
 export * from './job';
 export * from './job-ability';
 export * from './job-ability-edict';

@@ -51,6 +51,7 @@ import {
 import { discordSetStatus } from '@helpers/engine/discord';
 import { gameReset, gameStart } from '@helpers/game-init';
 import { globalEffectSumsOf } from '@helpers/hero/global-effect-state';
+import { heroNamesPick } from '@helpers/hero/hero-names.ui';
 import { getUnlockedJobs, jobIdsShared } from '@helpers/hero/job';
 import { createCharacter, setParty } from '@helpers/hero/party';
 import {
@@ -70,36 +71,9 @@ import {
 } from '@ng-select/ng-select';
 import { AnimationService } from '@services/animation.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import { sampleSize, sortBy, uniq } from 'es-toolkit/compat';
+import { sortBy, uniq } from 'es-toolkit/compat';
 
 const STARTING_JOB_NAMES = ['Warrior', 'Magician', 'Healer', 'Ranger'];
-const STARTING_HERO_NAMES = [
-  'Jala',
-  'Spoorle',
-  'Jacks',
-  'Pertil',
-  'Matango',
-  'Chaed',
-  'Loen',
-  'Feysac',
-  'Guy',
-  'Artea',
-  'Cecil',
-  'Talinar',
-  'Koss',
-  'Regas',
-  'Drevigo',
-  'Ashur',
-  'Klein',
-  'Spoodles',
-  'Leon',
-  'Laeticia',
-  'Sophia',
-  'Moore',
-  'Wendel',
-  'Gaur',
-  'Jad',
-];
 
 type HeroPick = {
   name: string;
@@ -144,7 +118,7 @@ export class GameSetupWorldComponent implements OnInit {
   private anim = inject(AnimationService);
 
   private heroesModel = signal<HeroPick[]>(
-    sampleSize(STARTING_HERO_NAMES, PARTY_SIZE_MAX).map((name) => ({
+    heroNamesPick(PARTY_SIZE_MAX).map((name) => ({
       name,
       jobId: '' as JobId,
     })),
@@ -276,7 +250,7 @@ export class GameSetupWorldComponent implements OnInit {
     const jobs = this.unlockedJobs();
     if (jobs.length === 0) return;
 
-    const names = sampleSize(STARTING_HERO_NAMES, PARTY_SIZE_MAX);
+    const names = heroNamesPick(PARTY_SIZE_MAX);
     const sharedJob = rngChoiceIdentifiable(jobs);
 
     this.heroesModel.update((heroes) =>

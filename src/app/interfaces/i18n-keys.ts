@@ -588,6 +588,7 @@ export type I18nKey =
   | 'globalEffects.thePartyHasBeen'
   | 'globalEffects.thePartyHasBeen2'
   | 'globalEffects.thePartyHasFinished'
+  | 'heroNames.defaults'
   | 'home.analyticsOff'
   | 'home.analyticsOn'
   | 'home.demo'

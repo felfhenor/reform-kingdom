@@ -12,11 +12,13 @@ import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { edictShortName } from '@helpers/edict/edict.ui';
 import type { EdictContent } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 
 @Component({
   selector: 'app-slot-edict',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ContentNamePipe,
     FFAtlasImageComponent,
     NgTemplateOutlet,
     FFSfxDirective,
@@ -56,7 +58,7 @@ import { TippyDirective } from '@ngneat/helipopper';
         [class.cursor-not-allowed]="blocked()"
         [attr.aria-disabled]="blocked()"
         [attr.aria-pressed]="picked()"
-        [attr.aria-label]="e.name"
+        [attr.aria-label]="e | contentName"
         [tp]="tooltip.template()"
         (click)="toggled.emit()"
         [ffSfx]="blocked() ? 'ui-error' : 'ui-click'"
