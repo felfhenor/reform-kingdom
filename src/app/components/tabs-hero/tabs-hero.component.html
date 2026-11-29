@@ -1,15 +1,16 @@
-<div role="tablist" class="tabs tabs-box flex-nowrap">
+<div
+  ffTabs
+  [ffTabsActive]="selectedId()"
+  (ffTabsActiveChange)="selected.emit($event)"
+  class="flex-nowrap"
+>
   @for (character of party(); track character.id) {
     @let job = jobFor(character.jobId);
 
     <button
-      type="button"
-      role="tab"
-      [attr.aria-selected]="character.id === selectedId()"
-      class="tab w-64 min-w-0 gap-2"
-      [class.tab-active]="character.id === selectedId()"
+      class="w-64 min-w-0 gap-2"
       [class.font-bold]="character.id === selectedId()"
-      (click)="selected.emit(character.id)"
+      [ffTab]="character.id"
       ffButton="ui-click"
       [ffSoundOffset]="$index"
     >

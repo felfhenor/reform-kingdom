@@ -21,27 +21,11 @@
     <span title>{{ 'modalChangelog.changelog' | t }}</span>
 
     <div body>
-      <div role="tablist" class="tabs tabs-box mt-1">
-        <button
-          type="button"
-          role="tab"
-          class="tab"
-          [class.tab-active]="currentView() === 'recent'"
-          [attr.aria-selected]="currentView() === 'recent'"
-          (click)="currentView.set('recent')"
-          ffButton="ui-click"
-        >
+      <div ffTabs [(ffTabsActive)]="currentView" class="mt-1">
+        <button [ffTab]="'recent'" ffButton="ui-click">
           {{ 'modalChangelog.recent' | t }}
         </button>
-        <button
-          type="button"
-          role="tab"
-          class="tab"
-          [class.tab-active]="currentView() === 'all'"
-          [attr.aria-selected]="currentView() === 'all'"
-          (click)="currentView.set('all')"
-          ffButton="ui-click"
-        >
+        <button [ffTab]="'all'" ffButton="ui-click">
           {{ 'modalChangelog.all' | t }}
         </button>
       </div>

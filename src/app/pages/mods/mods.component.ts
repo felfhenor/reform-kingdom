@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { t } from '@helpers/i18n/i18n';
 import type { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { DragDropModule } from '@angular/cdk/drag-drop';
@@ -80,6 +82,8 @@ import { FFAlertComponent } from '@ff/components/alert/alert.component';
   selector: 'app-mods',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFAlertComponent,
     FFBlankSlateComponent,
     FFButtonExternalLinkComponent,

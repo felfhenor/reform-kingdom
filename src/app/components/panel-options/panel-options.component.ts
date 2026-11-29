@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -20,6 +22,8 @@ import type { OptionsTab, OptionsTabLink } from '@interfaces';
 @Component({
   selector: 'app-panel-options',
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFButtonComponent,
     TPipe,
     FFTriggerTabsDirective,

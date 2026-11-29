@@ -9,15 +9,16 @@
     <ff-button-close ffModalClose [showBackPrompt]="true"></ff-button-close>
   </div>
 
-  <div role="tablist" ffTriggerTabs class="tabs tabs-box">
+  <div
+    ffTabs
+    ffTriggerTabs
+    [ffTabsActive]="currentTab"
+    (ffTabsActiveChange)="changeActiveTab($event)"
+  >
     @for (tab of tabs; track $index) {
       <button
-        role="tab"
-        class="tab"
-        [class.tab-active]="currentTab === tab.link"
-        [attr.aria-selected]="currentTab === tab.link"
         [class.tab-debug]="tab.link === 'Debug'"
-        (click)="changeActiveTab(tab.link)"
+        [ffTab]="tab.link"
         (keydown)="changeActiveTab(tab.link)"
         [appAnalyticsClick]="'Options:Navigate:' + tab.link"
         [class.hidden]="!tab.showIf()"

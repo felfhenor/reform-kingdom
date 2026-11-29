@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
@@ -46,6 +48,8 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
   selector: 'app-play-kingdom-museum',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFButtonComponent,
     FFBadgeCountComponent,
     ButtonKingdomBackComponent,

@@ -105,6 +105,11 @@
   --btn-border: color-mix(in oklab, var(--color-base-content) 35%, transparent);
 }
 
+// Error text on the dark bases is under 4.5:1 contrast, so an outlined error button rests a tint lighter.
+.btn-error.btn-outline {
+  --btn-rest-fg: color-mix(in oklab, var(--color-error) 75%, white);
+}
+
 // ffDisabledText's overlay still takes hover on a disabled button (which doesn't), so its tooltip can say why.
 @layer components {
   .ff-disabled-tip {

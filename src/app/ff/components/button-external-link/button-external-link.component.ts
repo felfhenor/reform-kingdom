@@ -14,7 +14,7 @@ import { TippyDirective } from '@ngneat/helipopper';
       [class.btn-square]="!text()"
       [class]="buttonClass()"
       [tp]="label()"
-      [attr.aria-label]="label()"
+      [attr.aria-label]="text() ? null : label()"
       (click)="open()"
       ffButton="ui-click"
     >

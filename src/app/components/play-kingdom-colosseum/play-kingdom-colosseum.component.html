@@ -557,17 +557,9 @@
           </button>
         </div>
 
-        <div role="tablist" class="tabs tabs-box shrink-0">
+        <div ffTabs [(ffTabsActive)]="heroTab" class="shrink-0">
           @for (t of heroTabs; track t.id) {
-            <button
-              type="button"
-              role="tab"
-              class="tab"
-              [class.tab-active]="heroTab() === t.id"
-              [attr.aria-selected]="heroTab() === t.id"
-              (click)="heroTab.set(t.id)"
-              ffButton="ui-click"
-            >
+            <button [ffTab]="t.id" ffButton="ui-click">
               {{ t.label }}
             </button>
           }

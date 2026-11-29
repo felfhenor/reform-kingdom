@@ -8,19 +8,19 @@
     [class.my-4]="!isEmbeddedInModal()"
   >
     <div class="card-body h-full">
-      <h1 class="type-page-title grid grid-cols-[1fr_auto_1fr] gap-4 min-h-8">
+      <div class="type-page-title grid grid-cols-[1fr_auto_1fr] gap-4 min-h-8">
         <div class="justify-self-start">
           <ng-content select="[pageactions]"></ng-content>
         </div>
 
-        <div class="text-xl">
+        <h1 class="text-xl empty:invisible">
           <ng-content select="[header]"></ng-content>
-        </div>
+        </h1>
 
         <div class="justify-self-end text-sm font-normal">
           <ng-content select="[pageactionssecondary]"></ng-content>
         </div>
-      </h1>
+      </div>
 
       <div class="card-content h-full">
         <ng-content></ng-content>

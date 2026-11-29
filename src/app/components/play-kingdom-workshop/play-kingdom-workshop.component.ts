@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import {
   ChangeDetectionStrategy,
@@ -64,6 +66,8 @@ const WORKSHOP_TABS: WorkshopTabOption[] = [
   selector: 'app-play-kingdom-workshop',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFButtonComponent,
     TPipe,
     TPluralPipe,
@@ -125,5 +129,9 @@ export class PlayKingdomWorkshopComponent {
 
   public slotCountFor(item: EquipmentItem): number {
     return equipmentItemSlotCount(item);
+  }
+
+  public selectTab(id: string): void {
+    this.activeTab.set(this.tabs().find((tab) => tab.id === id));
   }
 }

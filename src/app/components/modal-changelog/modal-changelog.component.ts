@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import type { ElementRef } from '@angular/core';
@@ -27,6 +29,8 @@ import type { JSAnimation } from 'animejs';
 @Component({
   selector: 'app-modal-changelog',
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFButtonComponent,
     TPipe,
     NgIconComponent,

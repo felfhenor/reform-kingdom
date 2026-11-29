@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
@@ -29,6 +31,8 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
   selector: 'app-modal-hero-teachings',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFButtonComponent,
     FFBadgeCountComponent,
     TPipe,

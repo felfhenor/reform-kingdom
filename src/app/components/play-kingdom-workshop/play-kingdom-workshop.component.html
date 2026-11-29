@@ -47,19 +47,21 @@
       </ng-template>
 
       <div class="flex flex-col gap-2 h-full min-h-0 pl-2">
-        <div role="tablist" ffTriggerTabs class="tabs tabs-box shrink-0">
+        <div
+          ffTabs
+          ffTriggerTabs
+          [ffTabsActive]="tab?.id"
+          (ffTabsActiveChange)="selectTab($event)"
+          class="shrink-0"
+        >
           @for (option of tabs(); track option.id) {
             @let active = tab?.id === option.id;
 
             <button
-              type="button"
-              role="tab"
-              class="tab flex gap-2 items-center"
-              [class.tab-active]="active"
-              [attr.aria-selected]="active"
+              class="flex gap-2 items-center"
               [class.font-bold]="active"
               [ffSpotlightTarget]="option.tutorialTarget"
-              (click)="activeTab.set(option)"
+              [ffTab]="option.id"
               ffButton="ui-click"
               [ffSoundOffset]="$index"
             >

@@ -117,16 +117,9 @@
 
       @let currentTab = activeTab();
       @if (hasModio) {
-        <div role="tablist" ffTriggerTabs class="tabs tabs-box">
+        <div ffTabs ffTriggerTabs [(ffTabsActive)]="activeTab">
           @for (tab of tabs; track tab.id) {
-            <button
-              role="tab"
-              class="tab"
-              [class.tab-active]="currentTab === tab.id"
-              [attr.aria-selected]="currentTab === tab.id"
-              (click)="activeTab.set(tab.id)"
-              ffButton="ui-click"
-            >
+            <button [ffTab]="tab.id" ffButton="ui-click">
               {{ tab.name }}
             </button>
           }

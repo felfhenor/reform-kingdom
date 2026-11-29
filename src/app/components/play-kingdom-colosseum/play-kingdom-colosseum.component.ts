@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { t, tPlural } from '@helpers/i18n/i18n';
@@ -168,6 +170,8 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ColosseumFightService],
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFButtonComponent,
     FFIconHelpComponent,
     TPluralPipe,

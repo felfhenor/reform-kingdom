@@ -13,9 +13,9 @@
       <app-button-kingdom-back pageactions />
       <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
-      <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
+      <ng-container ngProjectAs="[before-toolbar]">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>
-      </div>
+      </ng-container>
 
       @for (
         entry of collectiblesGrid.pagedEntries();
@@ -38,9 +38,9 @@
       <app-button-kingdom-back pageactions />
       <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
-      <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
+      <ng-container ngProjectAs="[before-toolbar]">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>
-      </div>
+      </ng-container>
 
       @for (entry of recipesGrid.pagedEntries(); track entry.recipe.id) {
         <app-slot-museum-recipe
@@ -63,9 +63,9 @@
       <app-button-kingdom-back pageactions />
       <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
-      <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
+      <ng-container ngProjectAs="[before-toolbar]">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>
-      </div>
+      </ng-container>
 
       @for (entry of itemsGrid.pagedEntries(); track entry.item.id) {
         <app-slot-museum-item [entry]="entry" />
@@ -85,9 +85,9 @@
       <app-button-kingdom-back pageactions />
       <span header>{{ 'playKingdomMuseum.museum' | t }}</span>
 
-      <div before-toolbar role="tablist" ffTriggerTabs class="tabs tabs-box">
+      <ng-container ngProjectAs="[before-toolbar]">
         <ng-container *ngTemplateOutlet="tabs"></ng-container>
-      </div>
+      </ng-container>
 
       @for (entry of equipmentGrid.pagedEntries(); track entry.equipment.id) {
         <app-slot-museum-equipment [entry]="entry" />
@@ -97,69 +97,44 @@
 }
 
 <ng-template #tabs>
-  <button
-    type="button"
-    role="tab"
-    class="tab gap-2"
-    [class.tab-active]="tab === 'collectibles'"
-    [attr.aria-selected]="tab === 'collectibles'"
-    (click)="setTab('collectibles')"
-    ffButton="ui-click"
+  <div
+    ffTabs
+    ffTriggerTabs
+    [ffTabsActive]="tab"
+    (ffTabsActiveChange)="setTab($event)"
   >
-    {{ 'playKingdomMuseum.collectibles' | t }}
-    <ff-badge-count
-      [current]="collectibleDiscoveredCount()"
-      [max]="collectibleEntries().length"
-    />
-  </button>
-
-  <button
-    type="button"
-    role="tab"
-    class="tab gap-2"
-    [class.tab-active]="tab === 'recipes'"
-    [attr.aria-selected]="tab === 'recipes'"
-    (click)="setTab('recipes')"
-    ffButton="ui-click"
-  >
-    {{ 'playKingdomMuseum.recipes' | t }}
-    <ff-badge-count
-      [current]="recipeDiscoveredCount()"
-      [max]="recipeEntries().length"
-    />
-  </button>
-
-  @if (shouldShowSpoilerTabs()) {
-    <button
-      type="button"
-      role="tab"
-      class="tab gap-2"
-      [class.tab-active]="tab === 'items'"
-      [attr.aria-selected]="tab === 'items'"
-      (click)="setTab('items')"
-      ffButton="ui-click"
-    >
-      {{ 'playKingdomMuseum.materials' | t }}
+    <button class="gap-2" [ffTab]="'collectibles'" ffButton="ui-click">
+      {{ 'playKingdomMuseum.collectibles' | t }}
       <ff-badge-count
-        [current]="itemDiscoveredCount()"
-        [max]="itemEntries().length"
+        [current]="collectibleDiscoveredCount()"
+        [max]="collectibleEntries().length"
       />
     </button>
 
-    <button
-      type="button"
-      role="tab"
-      class="tab gap-2"
-      [class.tab-active]="tab === 'equipment'"
-      [attr.aria-selected]="tab === 'equipment'"
-      (click)="setTab('equipment')"
-      ffButton="ui-click"
-    >
-      {{ 'playKingdomMuseum.equipment' | t }}
+    <button class="gap-2" [ffTab]="'recipes'" ffButton="ui-click">
+      {{ 'playKingdomMuseum.recipes' | t }}
       <ff-badge-count
-        [current]="equipmentDiscoveredCount()"
-        [max]="equipmentEntries().length"
+        [current]="recipeDiscoveredCount()"
+        [max]="recipeEntries().length"
       />
     </button>
-  }
+
+    @if (shouldShowSpoilerTabs()) {
+      <button class="gap-2" [ffTab]="'items'" ffButton="ui-click">
+        {{ 'playKingdomMuseum.materials' | t }}
+        <ff-badge-count
+          [current]="itemDiscoveredCount()"
+          [max]="itemEntries().length"
+        />
+      </button>
+
+      <button class="gap-2" [ffTab]="'equipment'" ffButton="ui-click">
+        {{ 'playKingdomMuseum.equipment' | t }}
+        <ff-badge-count
+          [current]="equipmentDiscoveredCount()"
+          [max]="equipmentEntries().length"
+        />
+      </button>
+    }
+  </div>
 </ng-template>

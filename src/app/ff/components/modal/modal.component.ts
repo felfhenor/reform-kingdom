@@ -3,7 +3,9 @@ import type { ElementRef } from '@angular/core';
 import {
   Component,
   computed,
+  DestroyRef,
   effect,
+  inject,
   input,
   output,
   viewChild,
@@ -52,6 +54,26 @@ export class FFModalComponent {
 
       this.modal()?.nativeElement.show();
     });
+
+    // show() isn't modal, so the browser never closes the dialog on Esc; capture runs before host hotkeys.
+    const onKeydown = (event: KeyboardEvent) => {
+      if (
+        event.key !== 'Escape' ||
+        !this.allowEscToClose() ||
+        !this.isTopmost()
+      )
+        return;
+      const target = event.target as Element | null;
+      if (target?.closest?.('.swal2-container, .ng-select-opened')) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      this.closeModal();
+    };
+    window.addEventListener('keydown', onKeydown, { capture: true });
+    inject(DestroyRef).onDestroy(() =>
+      window.removeEventListener('keydown', onKeydown, { capture: true }),
+    );
   }
 
   public closeModal() {

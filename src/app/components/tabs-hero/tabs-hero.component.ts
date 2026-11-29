@@ -1,3 +1,5 @@
+import { FFTabDirective } from '@ff/controls/ff-tab.directive';
+import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import {
   ChangeDetectionStrategy,
@@ -17,6 +19,8 @@ import type { Character, CharacterId, JobContent, JobId } from '@interfaces';
   host: { class: 'block min-w-0' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFTabsDirective,
+    FFTabDirective,
     FFButtonComponent,
     BadgeSkillPointsComponent,
     IconJobComponent,
