@@ -8,6 +8,7 @@
     class="ff-disabled-tip btn btn-sm btn-neutral"
     ffButtonGlow
     [tp]="'buttonRunEnd.finishThisRun' | t"
+    [attr.aria-label]="'buttonRunEnd.finishThisRun' | t"
     [tpTriggerTarget]="[tipHost, tipTarget]"
     [disabled]="isBusy()"
     [swal]="endSwal"

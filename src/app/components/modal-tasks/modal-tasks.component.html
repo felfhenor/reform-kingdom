@@ -69,6 +69,7 @@
               type="button"
               class="btn btn-sm btn-neutral"
               [tp]="'modalTasks.locateOnMap' | t"
+              [attr.aria-label]="'modalTasks.locateOnMap' | t"
               [disabled]="!!locate.disabledReason"
               [ffDisabledText]="locate.disabledReason"
               (click)="locateNode(locate.node)"

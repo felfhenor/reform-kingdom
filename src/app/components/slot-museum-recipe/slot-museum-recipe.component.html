@@ -24,6 +24,7 @@
     type="button"
     class="museum-recipe-slot ff-focus-outset"
     [tp]="tooltip"
+    [attr.aria-label]="'slotMuseumRecipe.clickToUnlock' | t"
     [tpPlacement]="'top'"
     (click)="unlock.emit()"
     ffSfx="ui-success"

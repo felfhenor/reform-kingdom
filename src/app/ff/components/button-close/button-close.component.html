@@ -1,6 +1,7 @@
 <button
   class="btn btn-sm btn-circle btn-clear btn-untextured btn-ghost text-lg"
   ffButton="ui-error"
+  [attr.aria-label]="label()"
 >
   @if (showBackPrompt() && isGamepadMode()) {
     <ff-input-prompt action="back" />

@@ -130,6 +130,7 @@
           <button
             class="btn btn-sm btn-neutral"
             [tp]="panel.name + ' [' + panel.hotkey + ']'"
+            [attr.aria-label]="panel.name"
             (click)="panel.clickCb()"
             [ffHotkey]="panel.hotkey"
             ffButton="ui-click"
@@ -145,6 +146,7 @@
           class="btn btn-sm btn-neutral"
           ffButtonGlow
           [tp]="currentTownName() + ' [T]'"
+          [attr.aria-label]="currentTownName()"
           (click)="openCurrentTown()"
           ffButton="ui-click"
           [ffSoundOffset]="5"
@@ -164,6 +166,7 @@
             class="btn btn-sm btn-neutral"
             ffButtonGlow
             [tp]="'navbar.tradeWithTheCaravan' | t"
+            [attr.aria-label]="'navbar.tradeWithTheCaravan' | t"
             (click)="openCaravanTrade()"
             ffButton="ui-click"
             ffHotkey="t"
@@ -183,6 +186,7 @@
             class="btn btn-sm btn-neutral"
             ffButtonGlow
             [tp]="'navbar.visitTheTrainerT' | t"
+            [attr.aria-label]="'navbar.visitTheTrainerT' | t"
             (click)="openCurrentTrainer()"
             ffButton="ui-click"
             ffHotkey="t"
@@ -201,6 +205,7 @@
           <button
             class="btn btn-sm btn-neutral"
             [tp]="'navbar.recenterOnHeroR' | t"
+            [attr.aria-label]="'navbar.recenterOnHeroR' | t"
             (click)="recenterCamera()"
             ffButton="ui-click"
             [ffSoundOffset]="panelConfigs.length + 3"
@@ -234,6 +239,11 @@
               ? ('navbar.resumeGameSpace' | t)
               : ('navbar.pauseGameSpace' | t)
           "
+          [attr.aria-label]="
+            isPaused()
+              ? ('navbar.resumeGameSpace' | t)
+              : ('navbar.pauseGameSpace' | t)
+          "
           (click)="togglePause()"
           ffButton="ui-click"
           [ffSoundOffset]="panelConfigs.length + 2"
@@ -256,6 +266,7 @@
           class="btn btn-sm btn-neutral btn-outline"
           [swal]="leaveSwal"
           [tp]="'navbar.goBackQ' | t"
+          [attr.aria-label]="'navbar.goBackQ' | t"
           ffButton="ui-error"
           [ffSoundOffset]="panelConfigs.length + 1"
           ffHotkey="q"
@@ -272,6 +283,7 @@
         <button
           class="btn btn-sm btn-neutral"
           [tp]="'navbar.openMenuEsc' | t"
+          [attr.aria-label]="'navbar.openMenuEsc' | t"
           (click)="closeAllMenus()"
           ffButton="ui-click"
           [ffSoundOffset]="panelConfigs.length + 2"

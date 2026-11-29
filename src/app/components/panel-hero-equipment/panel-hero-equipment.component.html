@@ -89,6 +89,7 @@
           (click)="promote()"
           ffButton="ui-click"
           [tp]="'panelHeroEquipment.moveEarlierInThe' | t"
+          [attr.aria-label]="'panelHeroEquipment.moveEarlierInThe' | t"
         >
           <ff-icon name="tablerChevronLeft" />
         </button>
@@ -105,6 +106,7 @@
           (click)="demote()"
           ffButton="ui-click"
           [tp]="'panelHeroEquipment.moveLaterInThe' | t"
+          [attr.aria-label]="'panelHeroEquipment.moveLaterInThe' | t"
         >
           <ff-icon name="tablerChevronRight" />
         </button>

@@ -25,6 +25,7 @@ import { TippyDirective } from '@ngneat/helipopper';
       class="btn btn-sm btn-neutral btn-outline text-neutral-content"
       [class.hidden]="isGamepadMode()"
       [tp]="'buttonKingdomBack.goBackBackspace' | t"
+      [attr.aria-label]="'buttonKingdomBack.goBackBackspace' | t"
       (click)="back()"
       ffButton="ui-error"
       ffHotkey="BACKSPACE"
