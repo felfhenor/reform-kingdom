@@ -1,9 +1,9 @@
 @let summary = run();
 
 <div class="flex flex-col h-[100vh] p-4 gap-4">
-  <div class="flex flex-col gap-4 flex-1 min-h-0 overflow-y-auto">
+  <div class="ff-focus-zone flex flex-col gap-4 flex-1 min-h-0 overflow-y-auto">
     @if (summary) {
-      <div class="card bg-base-100 shrink-0">
+      <div class="card bg-base-100 shrink-0" ffFocusRow>
         <div class="card-body flex-row flex-wrap items-center gap-4">
           <div class="flex flex-col gap-2 flex-1 min-w-0">
             <h1 class="type-page-title">
@@ -23,7 +23,7 @@
 
           <div class="flex flex-col items-end gap-2">
             @if (modsLabel(); as mods) {
-              <span class="badge badge-data" [tp]="mods">
+              <span class="badge badge-data ff-focus-tip" [tp]="mods">
                 {{ 'runSummary.modded' | t }}
               </span>
             }
@@ -56,7 +56,7 @@
 
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
               @for (hero of party(); track $index) {
-                <div class="flex flex-col gap-4 p-4 bg-base-200">
+                <div class="flex flex-col gap-4 p-4 bg-base-200" ffFocusRow>
                   <div class="flex items-center gap-4">
                     <app-icon-job [job]="hero.job" />
                     <div class="flex flex-col min-w-0">
@@ -168,7 +168,7 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="h-full flex flex-col gap-4">
-            <div class="card bg-base-100">
+            <div class="card bg-base-100" ffFocusRow>
               <div class="card-body gap-4">
                 <h2 class="type-section-title">
                   {{ 'runSummary.journey' | t }}
@@ -227,7 +227,7 @@
               </div>
             </div>
 
-            <div class="card bg-base-100">
+            <div class="card bg-base-100" ffFocusRow>
               <div class="card-body gap-4">
                 @let overall = completionOverall();
                 <div class="flex justify-between items-center gap-4">
@@ -278,14 +278,14 @@
 
                 @for (entry of edicts(); track entry.id) {
                   @if (entry.edict; as edict) {
-                    <app-row-edict [edict]="edict" />
+                    <app-row-edict ffFocusRow [edict]="edict" />
                   } @else {
                     <p class="type-muted">
                       {{ 'runSummary.unknownEdict' | t }}
                     </p>
                   }
                 } @empty {
-                  <ff-blank-slate>
+                  <ff-blank-slate ffFocusRow>
                     {{ 'runSummary.noEdicts' | t }}
                   </ff-blank-slate>
                 }
@@ -295,7 +295,7 @@
 
           <div class="h-full flex flex-col gap-4">
             @if (score(); as scored) {
-              <div class="card bg-base-100 flex-1">
+              <div class="card bg-base-100 flex-1" ffFocusRow>
                 <div class="card-body gap-4">
                   <div class="flex justify-between items-center gap-4">
                     <h2 class="type-section-title">
@@ -428,6 +428,7 @@
                         [achievement]="achievement"
                       />
                       <ff-atlas-image
+                        tabindex="0"
                         spritesheet="achievement"
                         [assetName]="achievement.sprite"
                         [tp]="tooltip.template()"
@@ -455,8 +456,9 @@
         type="button"
         class="btn btn-neutral"
         (click)="goHome()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
+        ffPadAction="back"
+        [ffPadLabel]="'runSummary.mainMenu' | t"
       >
         {{ 'runSummary.mainMenu' | t }}
       </button>
@@ -465,8 +467,7 @@
         type="button"
         class="btn btn-neutral"
         (click)="openLegacy()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ 'runSummary.legacy' | t }}
       </button>
@@ -476,8 +477,9 @@
           type="button"
           class="btn btn-primary"
           (click)="startNewRun()"
-          ffSfx="ui-success"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-success"
+          ffPadAction="menu"
+          [ffPadLabel]="'runSummary.startANewRun' | t"
         >
           {{ 'runSummary.startANewRun' | t }}
         </button>
