@@ -1,3 +1,4 @@
+import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -18,6 +19,7 @@ import type { OutpostTeleportRow } from '@interfaces';
   selector: 'app-modal-outpost-teleport',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    NodeNamePipe,
     TPipe,
     FFFocusRowDirective,
     FFButtonComponent,

@@ -1,4 +1,4 @@
-import { contentName } from '@helpers/i18n/i18n-content';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import {
   categoryMessageLog,
@@ -119,7 +119,9 @@ export function gatheringStart(nodeName: string): boolean {
   categoryMessageLog(
     'Gather',
     nodeName,
-    t('gathering.thePartyBeginsGathering', { nodeName }),
+    t('gathering.thePartyBeginsGathering', {
+      nodeName: nodeNameText(nodeName),
+    }),
   );
 
   return true;

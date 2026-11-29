@@ -1,3 +1,5 @@
+import { contentName } from '@helpers/i18n/i18n-content';
+import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
@@ -23,6 +25,7 @@ import type { CostItem, ItemContent } from '@interfaces';
   selector: 'app-modal-improvements',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    NodeNamePipe,
     TPipe,
     FFBlankSlateComponent,
     ButtonTravelHereComponent,
@@ -51,7 +54,8 @@ export class ModalImprovementsComponent {
   }
 
   public costTooltip(cost: CostItem): string {
-    const name = this.costContent(cost)?.name ?? 'Unknown';
+    const content = this.costContent(cost);
+    const name = content ? contentName(content) : '???';
     const owned = formatNumber(this.costOwned(cost), this.locale);
     const quantity = formatNumber(cost.required, this.locale);
     return `${name} (${owned}/${quantity})`;

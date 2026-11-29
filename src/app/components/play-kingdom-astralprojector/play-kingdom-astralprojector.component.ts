@@ -1,6 +1,6 @@
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { contentDescription } from '@helpers/i18n/i18n-content';
+import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { formatNumber } from '@angular/common';
 import {
@@ -112,7 +112,7 @@ export class PlayKingdomAstralProjectorComponent {
 
     if (overwritten && !skipConfirm) {
       this.pendingCastId.set(content.id);
-      this.overwriteTargetName.set(overwritten.name);
+      this.overwriteTargetName.set(contentName(overwritten));
       this.overwriteSwal()?.fire();
       return;
     }
@@ -121,7 +121,7 @@ export class PlayKingdomAstralProjectorComponent {
 
     notifySuccess(
       t('playKingdomAstralprojector.youVeCast', {
-        spell: content?.name ?? 'a spell',
+        spell: content ? contentName(content) : '???',
       }),
     );
   }
@@ -137,16 +137,18 @@ export class PlayKingdomAstralProjectorComponent {
 
     notifySuccess(
       t('playKingdomAstralprojector.youVeCast', {
-        spell: content?.name ?? 'a spell',
+        spell: content ? contentName(content) : '???',
       }),
     );
   }
 
   public materialTooltip(entry: AstralProjectorMaterialEntry): string {
-    if (!entry.discovered) return 'A material yet to be discovered.';
+    if (!entry.discovered)
+      return t('playKingdomAstralprojector.undiscoveredMaterial');
 
     const owned = formatNumber(entry.owned, this.locale);
     const quantity = formatNumber(entry.quantity, this.locale);
-    return `${entry.content?.name ?? 'Unknown'} (${owned}/${quantity})`;
+    const name = entry.content ? contentName(entry.content) : '???';
+    return `${name} (${owned}/${quantity})`;
   }
 }

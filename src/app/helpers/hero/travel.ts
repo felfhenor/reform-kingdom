@@ -1,3 +1,5 @@
+import { regionNameForMap } from '@helpers/lore/region-intro';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { caravanMarkVisited } from '@helpers/caravan/caravan';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
@@ -119,8 +121,8 @@ function travelRecoverFromPathingFailure(destinationNodeName: string): void {
     'Travel',
     location.mapName,
     t('travel.pathingErrorRecalled', {
-      destinationNodeName,
-      mapName: location.mapName,
+      destinationNodeName: nodeNameText(destinationNodeName),
+      mapName: regionNameForMap(location.mapName),
       x: location.x,
       y: location.y,
     }),
@@ -203,8 +205,12 @@ export function travelStart(
     'Travel',
     worldCurrentLocationState().mapName,
     wasTraveling
-      ? t('travel.thePartyChangedCourse', { destinationNodeName })
-      : t('travel.thePartyLeftFor', { destinationNodeName }),
+      ? t('travel.thePartyChangedCourse', {
+          destinationNodeName: nodeNameText(destinationNodeName),
+        })
+      : t('travel.thePartyLeftFor', {
+          destinationNodeName: nodeNameText(destinationNodeName),
+        }),
   );
 
   return true;
@@ -245,7 +251,9 @@ function travelArriveAtNode(
   categoryMessageLog(
     'Travel',
     tile.mapName,
-    t('travel.thePartyHasArrived', { destinationNodeName }),
+    t('travel.thePartyHasArrived', {
+      destinationNodeName: nodeNameText(destinationNodeName),
+    }),
   );
 
   const node = worldNodeByName(destinationNodeName);

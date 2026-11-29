@@ -1,3 +1,4 @@
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { combatResolveAutoWin } from '@helpers/combat/combat-end';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
@@ -23,7 +24,7 @@ export function encounterAutoWin(
     worldCurrentLocationState().mapName,
     t('encounterAutoWin.intimidatedTheEnemiesAt', {
       name: intimidator.name,
-      nodeName,
+      nodeName: nodeNameText(nodeName),
     }),
   );
 

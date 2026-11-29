@@ -5,7 +5,7 @@ import {
   formatDurationDelta,
   ticksToDurationParts,
 } from '@helpers/engine/timer.ui';
-import { contentNameById } from '@helpers/i18n/i18n-content';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import {
@@ -31,7 +31,7 @@ import { achievementsEarnedByRun } from '@helpers/achievement/achievement.ui';
 import { getEntry } from '@helpers/content/content';
 import { edictEntry } from '@helpers/edict/edict';
 import { formatDuration } from '@helpers/engine/timer';
-import { skillFamilyEntry } from '@helpers/hero/skill';
+import { skillFamilyEntry, skillFamilyText } from '@helpers/hero/skill';
 import { legacyRunById } from '@helpers/legacy/legacy';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { modsListLabel } from '@helpers/mod/mod-registry.ui';
@@ -56,7 +56,11 @@ import { TippyDirective } from '@ngneat/helipopper';
 
 function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   return used
-    ? { ...used, skill: skillFamilyEntry(used.skillFamily) }
+    ? {
+        ...used,
+        skill: skillFamilyEntry(used.skillFamily),
+        familyName: skillFamilyText(used.skillFamily),
+      }
     : undefined;
 }
 
@@ -206,7 +210,7 @@ export class RunSummaryComponent {
     (this.score()?.seals ?? []).map((seal) => {
       const parDelta = seal.region.seal.parTicks - seal.tick;
       return {
-        name: seal.region.name,
+        name: contentName(seal.region),
         sealedAt: ticksToDurationParts(seal.tick),
         parDelta: ticksToDurationParts(Math.abs(parDelta)),
         isUnderPar: parDelta >= 0,

@@ -1,3 +1,4 @@
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import {
   analyticsSafeSegment,
@@ -25,7 +26,11 @@ export function worldNodeDiscover(nodeName: string): void {
 }
 
 export function worldNodeDiscoverAnnounce(nodeName: string): void {
-  notifySuccess(t('worldNodeDiscovery.youDiscovered', { nodeName }));
+  notifySuccess(
+    t('worldNodeDiscovery.youDiscovered', {
+      nodeName: nodeNameText(nodeName),
+    }),
+  );
   analyticsSendDesignEvent(
     `World:Node:Discover:${analyticsSafeSegment(nodeName)}`,
   );

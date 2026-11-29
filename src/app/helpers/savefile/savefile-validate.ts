@@ -9,17 +9,18 @@ export function savefileValidationErrors(state: unknown): string[] {
   const errors: string[] = [];
 
   if (!isPlainObject(state['meta']))
-    errors.push('Savefile metadata is missing.');
-  if (typeof state['gameId'] !== 'string') errors.push('Game id is missing.');
+    errors.push(t('savefileValidate.metadataMissing'));
+  if (typeof state['gameId'] !== 'string')
+    errors.push(t('savefileValidate.gameIdMissing'));
 
   const clock = state['clock'];
   if (!isPlainObject(clock) || typeof clock['numTicks'] !== 'number') {
-    errors.push('Game clock is missing or corrupt.');
+    errors.push(t('savefileValidate.clockMissing'));
   }
 
   const world = state['world'];
   if (!isPlainObject(world)) {
-    errors.push('World data is missing.');
+    errors.push(t('savefileValidate.worldMissing'));
   } else if (world['party'] !== undefined && !Array.isArray(world['party'])) {
     errors.push(t('savefileValidate.partyDataIsCorrupt'));
   }

@@ -213,7 +213,7 @@ function savefileImportProblem(state: unknown): string | undefined {
     return t('savefileLoad.thatFileIsNot', { problems: problems[0] });
   }
   if (isDemoBuild() && (state as GameState).meta.isDemo !== true) {
-    return 'The demo can only import savefiles made in the demo.';
+    return t('savefileLoad.demoOnlyImportsDemo');
   }
   const missingMods = savefileModsMissing(state as GameState);
   if (missingMods.length > 0) {

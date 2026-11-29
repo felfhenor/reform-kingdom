@@ -1,3 +1,4 @@
+import { enumLabel } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe, formatNumber } from '@angular/common';
@@ -48,6 +49,11 @@ export class DetailSkillPreviewComponent {
   public characterWeaponTypes = input<EquipmentItemType[]>([]);
   public skillTooltip = input<TemplateRef<unknown>>();
 
+  public requiredWeaponTypesLabel = computed(() =>
+    this.skill()
+      .requiredWeaponTypes.map((type) => enumLabel('equipmentType', type))
+      .join(', '),
+  );
   public description = computed(() =>
     skillDescriptionWithPreview(this.combatant(), this.skill()),
   );

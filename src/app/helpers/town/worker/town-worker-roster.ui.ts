@@ -58,7 +58,7 @@ export function townWorkerStatusDisplay(
       );
       return {
         label: t('townWorkerRoster.travelingToRemaining', {
-          nodeName: status.nodeName,
+          nodeName: nodeNameText(status.nodeName),
           remaining: formatDuration(remaining),
         }),
         locationEntry: worldNodeByName(status.nodeName),

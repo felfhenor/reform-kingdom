@@ -49,7 +49,7 @@
   <div class="text-xs mt-2" [class.type-blocker]="!usable()">
     {{
       'detailSkillPreview.skillOnlyUsableWith'
-        | t: { requiredWeaponTypes: skillData.requiredWeaponTypes.join(', ') }
+        | t: { requiredWeaponTypes: requiredWeaponTypesLabel() }
     }}
   </div>
 }

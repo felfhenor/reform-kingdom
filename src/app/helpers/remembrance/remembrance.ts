@@ -1,4 +1,3 @@
-import { i18nLabels } from '@helpers/i18n/i18n';
 import { getEntriesByType } from '@helpers/content/content';
 import { exchangeEdictRewardCollectibleIds } from '@helpers/exchange/exchange';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
@@ -38,8 +37,13 @@ import type {
 import { WORLD_NODE_TYPE_BY_CONTENT_TYPE } from '@interfaces';
 import { sumBy } from 'es-toolkit/compat';
 
+// Stored on run records, so these stay English and are translated for display.
 const REMEMBRANCE_DEVELOPMENT_NAMES: Record<WorldNodeDevelopableType, string> =
-  i18nLabels('remembrance.developmentName', ['shrine', 'outpost', 'gathering']);
+  {
+    shrine: 'Shrine Development',
+    outpost: 'Outpost Development',
+    gathering: 'Gather Location Development',
+  };
 
 function findable<T extends { id: string; unobtainable?: boolean }>(
   entries: T[],

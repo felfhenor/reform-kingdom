@@ -1,3 +1,4 @@
+import { enumLabel } from '@helpers/i18n/i18n';
 import {
   SCORE_COMPLETION_POINTS,
   SCORE_REMEMBRANCE_POINTS,
@@ -41,7 +42,7 @@ function legacyRunSeals(run: RunRecord): RunScoreSeal[] {
 
 function legacyRunRemembrance(run: RunRecord): RunScoreRemembrance[] {
   return run.stats.completion.map(({ name, current, max }) => ({
-    name,
+    name: enumLabel('remembranceCategory', name),
     points:
       max > 0
         ? Math.floor(SCORE_REMEMBRANCE_POINTS * clamp(current / max, 0, 1))

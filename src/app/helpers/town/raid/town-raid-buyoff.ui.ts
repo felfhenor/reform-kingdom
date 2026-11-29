@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
@@ -98,7 +99,7 @@ export async function raidBuyoff(
   categoryMessageLog(
     'Raid',
     town.name,
-    RAID_BUYOFF_LOG_MESSAGES[kind](town.name),
+    RAID_BUYOFF_LOG_MESSAGES[kind](contentName(town)),
   );
   await townReputationGainAndRefresh(
     townId,

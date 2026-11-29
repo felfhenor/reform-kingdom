@@ -22,7 +22,13 @@ import {
   worldNodeDevelopmentTimerText,
 } from '@helpers/world-node/world-node-development-state';
 import { worldNodeDevelopStart } from '@helpers/world-node/world-node-development.ui';
-import type { WorldNodeEntry } from '@interfaces';
+import { i18nLabels } from '@helpers/i18n/i18n';
+import type { WorldNodeDevelopSubject, WorldNodeEntry } from '@interfaces';
+
+const FULLY_DEVELOPED_LABELS = i18nLabels<WorldNodeDevelopSubject>(
+  'buttonWorldNodeDevelop.fullyDeveloped',
+  ['location', 'shrine', 'outpost'],
+);
 
 @Component({
   selector: 'app-button-world-node-develop',
@@ -35,7 +41,11 @@ export class ButtonWorldNodeDevelopComponent {
   // Shrines keep X for praying, so their develop moves to Y.
   public padAction = input<FFGamepadAction>('context');
   public entry = input.required<WorldNodeEntry>();
-  public subject = input('location');
+  public subject = input<WorldNodeDevelopSubject>('location');
+
+  public fullyDevelopedText = computed(
+    () => FULLY_DEVELOPED_LABELS[this.subject()],
+  );
 
   private content = computed(() => worldNodeDevelopable(this.entry().nodeName));
 

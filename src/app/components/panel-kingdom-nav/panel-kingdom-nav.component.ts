@@ -116,7 +116,8 @@ export class PanelKingdomNavComponent {
   private tradeskillTooltip(label: string, tradeskill: Tradeskill): string {
     const building = tradeskillBuilding(tradeskill);
     const level = formatNumber(building.level, this.locale);
-    if (building.queue.length === 0) return `${label} Lv. ${level} (idle)`;
+    if (building.queue.length === 0)
+      return t('panelKingdomNav.lvIdle', { label, level });
 
     const units = formatNumber(
       craftQueueUnitsRemaining(tradeskill),

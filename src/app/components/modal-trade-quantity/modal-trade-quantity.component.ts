@@ -32,7 +32,9 @@ export class ModalTradeQuantityComponent {
     if (prompt.maxQuantity <= 0) return 0;
     if (skipConfirm) return 1;
 
-    const gold = `${formatNumber(prompt.price, this.locale)}g`;
+    const gold = t('modalTradeQuantity.gold', {
+      gold: formatNumber(prompt.price, this.locale),
+    });
     const price = prompt.tokenPrice
       ? t('modalTradeQuantity.andTraderScrip', {
           gold,
@@ -51,7 +53,14 @@ export class ModalTradeQuantityComponent {
     const swal = this.confirmSwal();
     if (!swal) return 0;
 
-    swal.swalOptions = { text: `${prompt.verb} ${prompt.name} for ${price}?` };
+    swal.swalOptions = {
+      text: t(
+        prompt.verb === 'Buy'
+          ? 'modalTradeQuantity.buyOneFor'
+          : 'modalTradeQuantity.sellOneFor',
+        { name: prompt.name, price },
+      ),
+    };
     const result = await swal.fire();
     return result.isConfirmed ? 1 : 0;
   }
@@ -63,16 +72,21 @@ export class ModalTradeQuantityComponent {
     const swal = this.quantitySwal();
     if (!swal) return 0;
 
+    const isBuy = prompt.verb === 'Buy';
     swal.swalOptions = {
-      text: t('modalTradeQuantity.howManyWouldYou', {
-        name: prompt.name,
-        verb: prompt.verb.toLowerCase(),
-        price,
-      }),
+      text: t(
+        isBuy
+          ? 'modalTradeQuantity.howManyBuy'
+          : 'modalTradeQuantity.howManySell',
+        { name: prompt.name, price },
+      ),
       inputValue: 1,
       inputAttributes: { min: '0', max: `${prompt.maxQuantity}` },
       showDenyButton: !!prompt.allowMax,
-      denyButtonText: `${prompt.verb} max (${formatNumber(prompt.maxQuantity, this.locale)})`,
+      denyButtonText: t(
+        isBuy ? 'modalTradeQuantity.buyMax' : 'modalTradeQuantity.sellMax',
+        { count: formatNumber(prompt.maxQuantity, this.locale) },
+      ),
     };
     const result = await swal.fire();
     if (result.isDenied) return prompt.maxQuantity;

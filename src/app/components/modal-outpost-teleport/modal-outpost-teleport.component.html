@@ -21,7 +21,7 @@
 
         <div class="flex flex-col flex-1 min-w-0">
           <span class="type-entity-name truncate">
-            {{ row.entry.nodeName }} +{{ row.level | number }}
+            {{ row.entry.nodeName | nodeName }} +{{ row.level | number }}
           </span>
 
           <span class="type-meta">

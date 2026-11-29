@@ -494,6 +494,16 @@ enum:
   affixPosition:
     Prefix: Prefix
     Suffix: Suffix
+  remembranceCategory:
+    Collectibles: Collectibles
+    Materials: Materials
+    Equipment: Equipment
+    Bestiary: Bestiary
+    Workers Rescued: Workers Rescued
+    Shrine Development: Shrine Development
+    Outpost Development: Outpost Development
+    Gather Location Development: Gather Location Development
+    Tasks: Tasks
 badgeSkillPoints:
   sp: '{{ sp }} SP'
   spAvailable: '{{ sp }} SP available'
@@ -551,7 +561,10 @@ buttonWishlist:
   wishlistOnSteam: Wishlist on Steam
 buttonWorldNodeDevelop:
   develop: Develop
-  thisIsFullyDeveloped: This {{ subject }} is fully developed
+  fullyDeveloped:
+    location: This location is fully developed
+    shrine: This shrine is fully developed
+    outpost: This outpost is fully developed
   currentlyDeveloping: Currently developing ({{ remaining }})
   developFor: Develop for
 cardAchievement:
@@ -802,7 +815,13 @@ modalTradeQuantity:
   cancel: Cancel
   confirm: Confirm
   andTraderScrip: '{{ gold }} and {{ scrip }} Trader Scrip'
-  howManyWouldYou: How many {{ name }} would you like to {{ verb }}? ({{ price }} each)
+  howManyBuy: How many {{ name }} would you like to buy? ({{ price }} each)
+  howManySell: How many {{ name }} would you like to sell? ({{ price }} each)
+  buyOneFor: Buy {{ name }} for {{ price }}?
+  sellOneFor: Sell {{ name }} for {{ price }}?
+  buyMax: Buy Max ({{ count }})
+  sellMax: Sell Max ({{ count }})
+  gold: '{{ gold }}g'
 modalTrainerVisit:
   train: Train
   thisTrainerDoesnT: This trainer doesn't teach {{ selectedJobName }} heroes.
@@ -998,6 +1017,7 @@ panelKingdomNav:
   kingdom: Kingdom
   lvItemsCraftingRemaining: '{{ label }} Lv. {{ level }} ({{ units }} items crafting, {{ remaining }} remaining)'
   idleWorkers: '{{ label }} ({{ idle }} idle)'
+  lvIdle: '{{ label }} Lv. {{ level }} (idle)'
 panelKingdomWorkersAssignmentCraft:
   crafting: Crafting
   onReturn: On Return
@@ -1394,6 +1414,7 @@ playKingdomArmory:
   searchByNameOr: Search by name or description...
   noEquipmentFound: No equipment found.
 playKingdomAstralprojector:
+  undiscoveredMaterial: A material yet to be discovered.
   astralProjector: Astral Projector
   cast: Cast
   noSpellsHaveBeen: No spells have been unlocked yet.
@@ -1753,7 +1774,8 @@ runSummary:
   thisRunBeganBefore2: This run began before seals were tracked, so only regions sealed in the last
   ofPlayCount: of play count.
   sealedAt: Sealed at
-  par: '{{ over }} par'
+  underPar: under par
+  overPar: over par
   notSealed: Not Sealed
   killedFel: Killed Fel
   baseScore: Base Score
@@ -1786,6 +1808,7 @@ colosseumRun:
 combatAnalyze:
   learnedTheStrengthsAnd: '**{{ caster }}** learned the strengths and weaknesses of **{{ target }}**!'
 combatDamage:
+  criticalHit: '**Critical hit (2x)!**'
   dodgesS: "**{{ target }}** dodges **{{ combatant }}**'s **{{ name }}**!"
   tookDamageInRetaliation: '**{{ combatant }}** took {{ damage }} damage in retaliation {{ combatant2 }}!'
   hasBeenDefeated: '**{{ target }}** has been defeated!'
@@ -1927,6 +1950,7 @@ founderWhisper:
 modNewgame:
   yourEnabledModsCould: Your enabled mods could not be applied. This run will start without them. {{ errors }}
 savefileLoad:
+  demoOnlyImportsDemo: The demo can only import savefiles made in the demo.
   itHasNotBeen: '{{ reason }} It has not been overwritten - open Settings > Savefile to recover a backup.'
   couldNotBackUp: Could not back up your savefile before loading it. If this keeps happening, reset unreadable backups in Settings > Savefile.
   couldNotRestoreThe: 'Could not restore the backup from {{ backup }}: {{ failures }}'
@@ -2123,10 +2147,6 @@ worldNodeType:
     TeleportNode: Teleports
     CollectibleGate: Gates
 remembrance:
-  developmentName:
-    shrine: Shrine Development
-    outpost: Outpost Development
-    gathering: Gather Location Development
   overall: Overall
 kingdomNav:
   storage: Storage
@@ -2246,6 +2266,7 @@ rumor:
   wordOfSomethingHidden: Word of something hidden in {{ name }}.
   sourceUnknown: Source Unknown
   fromUnmetTrader: 'From: an unmet trader in {{ regions }}'
+  fromTraders: 'From: {{ names }}'
   wordOfSomethingHiddenNowhere: Word of something hidden.
 savefileMods:
   missingMod: 'Missing mod: {{ ref }}'
@@ -2254,6 +2275,10 @@ savefileMods:
 savefileValidate:
   theSavefileIsNot: The savefile is not a game state.
   partyDataIsCorrupt: Party data is corrupt.
+  metadataMissing: Savefile metadata is missing.
+  gameIdMissing: Game id is missing.
+  clockMissing: Game clock is missing or corrupt.
+  worldMissing: World data is missing.
 taskClaim:
   claimedTheRewardFor: Claimed the reward for {{ name }}!
   claimedTheRewardsFor: Claimed the rewards for {{ count }} tasks!

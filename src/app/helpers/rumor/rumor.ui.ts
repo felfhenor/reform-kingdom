@@ -45,8 +45,9 @@ function rumorSourceLabel(rumor: RumorContent): string {
   const traders = rumorTraders(rumor.id);
   const metNames = traders
     .filter((trader) => isTraderDiscovered(trader.id))
-    .map((trader) => trader.name);
-  if (metNames.length > 0) return `From: ${metNames.join(', ')}`;
+    .map((trader) => contentName(trader));
+  if (metNames.length > 0)
+    return t('rumor.fromTraders', { names: metNames.join(', ') });
 
   const regionNames = uniq(
     traders

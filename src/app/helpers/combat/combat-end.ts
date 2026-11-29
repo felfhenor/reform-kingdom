@@ -1,4 +1,9 @@
-import { contentName, contentText } from '@helpers/i18n/i18n-content';
+import {
+  contentName,
+  contentNameById,
+  contentText,
+  nodeNameText,
+} from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
@@ -461,7 +466,9 @@ export function combatHandleDefeat(combat: Combat): void {
     combatMessageLog(
       combat,
       t('combatEnd.theRaidersStillThreaten', {
-        locationName: combat.locationName,
+        locationName:
+          contentNameById(combat.raidTownId) ??
+          nodeNameText(combat.locationName),
       }),
     );
   }

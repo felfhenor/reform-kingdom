@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { getEntriesByType } from '@helpers/content/content';
 import { ledgerHas } from '@helpers/engine/ledger';
 import { globalEffectSumsState, regionIntrosState } from '@helpers/state-game';
@@ -19,7 +20,8 @@ export function regionSealedBy(
 
 // Falls back to the raw map name for maps with no region.
 export function regionNameForMap(mapName: string): string {
-  return regionForMap(mapName)?.name ?? mapName;
+  const region = regionForMap(mapName);
+  return region ? contentName(region) : mapName;
 }
 
 export function isRegionIntroSeen(mapName: string): boolean {

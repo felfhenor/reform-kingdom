@@ -162,7 +162,7 @@ export class PlayKingdomWorkersComponent {
           status.ticksIntoStep,
         );
         return t('playKingdomWorkers.travelingToRemaining', {
-          nodeName: status.nodeName,
+          nodeName: nodeNameText(status.nodeName),
           remaining: formatDuration(remaining),
         });
       }

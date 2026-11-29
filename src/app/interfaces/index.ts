@@ -133,3 +133,4 @@ export * from './worker-trip';
 export * from './workshop.ui';
 export * from './world-node-improvement.ui';
 export * from './world-nodes';
+export * from './world-nodes.ui';

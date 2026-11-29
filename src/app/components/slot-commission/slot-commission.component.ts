@@ -1,3 +1,4 @@
+import { contentName } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -70,7 +71,7 @@ export class SlotCommissionComponent {
   );
 
   public requirementTooltip(entry: CommissionRequirementEntry): string {
-    const name = entry.content?.name ?? 'Unknown';
+    const name = entry.content ? contentName(entry.content) : '???';
     const owned = formatNumber(entry.owned, this.locale);
     const quantity = formatNumber(entry.quantity, this.locale);
     return `${name} (${owned}/${quantity})`;

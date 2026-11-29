@@ -342,9 +342,10 @@
                               }"
                             />
                             {{
-                              'runSummary.par'
-                                | t
-                                  : { over: seal.isUnderPar ? 'under' : 'over' }
+                              (seal.isUnderPar
+                                ? 'runSummary.underPar'
+                                : 'runSummary.overPar'
+                              ) | t
                             }}
                           </span>
                         </span>
@@ -502,6 +503,6 @@
         />
       </span>
     }
-    {{ used.skillFamily }}
+    {{ used.familyName }}
   </span>
 </ng-template>

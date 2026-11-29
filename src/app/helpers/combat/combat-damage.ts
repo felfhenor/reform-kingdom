@@ -221,7 +221,9 @@ function combatLogTechniqueMessage(
     combatantStatus: combatantStatusText(combatant),
     targetStatus: combatantStatusText(target),
   });
-  const critSuffix = outcome.isCriticalHit ? ' **Critical hit (2x)!**' : '';
+  const critSuffix = outcome.isCriticalHit
+    ? ` ${t('combatDamage.criticalHit')}`
+    : '';
   combatMessageLog(combat, `${message}${critSuffix}`, target);
 }
 

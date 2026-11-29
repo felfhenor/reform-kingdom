@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import { exchangeEdictRewardCollectibleIds } from '@helpers/exchange/exchange';
 import { isFelDefeated } from '@helpers/lore/outro';
 import { remembranceCategories } from '@helpers/remembrance/remembrance';
@@ -14,6 +14,7 @@ export function remembranceRow(category: RemembranceCategory): RemembranceRow {
   const isComplete = category.current >= category.max;
   return {
     ...category,
+    name: enumLabel('remembranceCategory', category.name),
     isComplete,
     percent: isComplete
       ? 100

@@ -1,3 +1,4 @@
+import { contentDescription } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
@@ -54,12 +55,13 @@ export class CardRegionIntroComponent {
   );
 
   // Every grapheme is laid out from the start and only its visibility flips, so wrapping never shifts mid-reveal.
-  public characters = computed(() =>
-    Array.from(
-      graphemeSegmenter.segment(this.region()?.description ?? ''),
+  public characters = computed(() => {
+    const region = this.region();
+    return Array.from(
+      graphemeSegmenter.segment(region ? contentDescription(region) : ''),
       ({ segment }) => segment,
-    ),
-  );
+    );
+  });
 
   constructor() {
     effect((onCleanup) => {

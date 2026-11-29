@@ -10,9 +10,7 @@
   [ffPadLabel]="'buttonWorldNodeDevelop.develop' | t"
 >
   @if (isMaxLevel()) {
-    {{
-      'buttonWorldNodeDevelop.thisIsFullyDeveloped' | t: { subject: subject() }
-    }}
+    {{ fullyDevelopedText() }}
   } @else if (remaining) {
     {{
       'buttonWorldNodeDevelop.currentlyDeveloping' | t: { remaining: remaining }

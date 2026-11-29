@@ -1,3 +1,4 @@
+import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
@@ -15,7 +16,7 @@ import type { ItemId } from '@interfaces';
 @Component({
   selector: 'app-detail-material-sources',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, SpriteNodeComponent],
+  imports: [NodeNamePipe, TPipe, SpriteNodeComponent],
   template: `
     @if (nodes().length > 0 || isCrafted()) {
       <div class="type-meta mt-2">
@@ -25,7 +26,7 @@ import type { ItemId } from '@interfaces';
             @for (node of nodes(); track node.nodeName) {
               <div class="flex items-center gap-2">
                 <app-sprite-node class="zoom-inline" [entry]="node" />
-                {{ node.nodeName }}
+                {{ node.nodeName | nodeName }}
               </div>
             }
           </div>

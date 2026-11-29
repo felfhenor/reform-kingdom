@@ -1,3 +1,4 @@
+import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
@@ -50,6 +51,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   selector: 'app-panel-kingdom-workers-assignment-node',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    NodeNamePipe,
     TPipe,
     FFSelectDirective,
     FFStepperDirective,

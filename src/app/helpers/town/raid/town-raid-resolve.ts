@@ -1,3 +1,4 @@
+import { contentNameById } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import {
   categoryMessageLog,
@@ -173,12 +174,13 @@ function logRaidLossMessages(
   townName: string,
   summary: TownRaidLossSummary,
 ): void {
+  const displayName = contentNameById(townName) ?? townName;
   if (summary.stolenItems.length > 0) {
     categoryMessageLog(
       'Raid',
       townName,
       t('townRaidResolve.lostTheFollowingItems', {
-        townName,
+        townName: displayName,
         stolenItems: displayNamesHtml(summary.stolenItems),
       }),
     );
@@ -189,7 +191,7 @@ function logRaidLossMessages(
       'Raid',
       townName,
       t('townRaidResolve.lostTheFollowingIn', {
-        townName,
+        townName: displayName,
         cancelledCrafts: displayNamesHtml(summary.cancelledCrafts),
       }),
     );
@@ -204,7 +206,7 @@ function logRaidLossMessages(
       'Raid',
       townName,
       t('townRaidResolve.lostTheFollowingResources', {
-        townName,
+        townName: displayName,
         descriptions: descriptions.join(', '),
       }),
       summary.lostMaterials.map(({ item }) => ({
@@ -218,7 +220,7 @@ function logRaidLossMessages(
     'Raid',
     townName,
     t('townRaidResolve.sCraftingIsSlowed', {
-      townName,
+      townName: displayName,
       duration: formatDuration(RAID_LOSS_CRAFT_DEBUFF_TICKS),
     }),
   );

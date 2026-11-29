@@ -19,6 +19,7 @@ export type I18nEnumGroup =
   | 'desktopNotificationKind'
   | 'monsterType'
   | 'affixPosition'
+  | 'remembranceCategory'
   | 'rewardKind';
 
 export type I18nFlatStrings = Record<string, string>;

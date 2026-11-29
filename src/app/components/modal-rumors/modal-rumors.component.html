@@ -30,7 +30,7 @@
             <span class="type-meta flex items-center gap-1 mt-2">
               {{ 'modalRumors.leadsTo' | t }}
               <app-sprite-node class="zoom-inline" [entry]="destination.node" />
-              <strong>{{ destination.node.nodeName }}</strong>
+              <strong>{{ destination.node.nodeName | nodeName }}</strong>
               {{ 'modalRumors.in' | t: { regionName: destination.regionName } }}
             </span>
           }
