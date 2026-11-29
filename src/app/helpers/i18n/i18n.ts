@@ -1,6 +1,6 @@
 import type { Signal } from '@angular/core';
 import { signal } from '@angular/core';
-import { i18nFill } from '@helpers/i18n/i18n-text';
+import { ffFillPlaceholders } from '@ff/input/ff-defaults';
 import type {
   I18nContentTranslations,
   I18nEnumGroup,
@@ -33,7 +33,8 @@ export function i18nLayersApply(layers: I18nLanguageData[]): void {
 }
 
 export function t(key: I18nKey, params?: I18nParams): string {
-  return i18nFill(_i18nUi()[key] ?? key, params);
+  // Content prose with Mustache sections still goes through combatFormatMessage.
+  return ffFillPlaceholders(_i18nUi()[key] ?? key, params);
 }
 
 // Label tables are created when their module loads, before any language does, so each read looks its text up then.
@@ -82,7 +83,10 @@ export function tPlural(
   const ui = _i18nUi();
   const form = i18nPluralRules().select(count);
   const template = ui[`${key}.${form}`] ?? ui[`${key}.other`] ?? key;
-  return i18nFill(template, { count: count.toLocaleString(), ...params });
+  return ffFillPlaceholders(template, {
+    count: count.toLocaleString(),
+    ...params,
+  });
 }
 
 export function i18nList(items: string[], type: I18nListType): string {

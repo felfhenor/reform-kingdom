@@ -22,14 +22,14 @@
           </button>
 
           @if (hasModio) {
-            <app-button-external-link
+            <ff-button-external-link
               [url]="modioGameUrl"
               [label]="'mods.viewOnModIo' | t"
               text="mod.io"
             />
           }
 
-          <app-button-menu
+          <ff-button-menu
             [label]="'mods.actions' | t"
             [menuAriaLabel]="'mods.actions' | t"
           >
@@ -66,7 +66,7 @@
                 </button>
               </li>
             }
-          </app-button-menu>
+          </ff-button-menu>
 
           <input
             #zipInput
@@ -191,7 +191,7 @@
                         {{ sourceLabels[row.mod.source] }}
                       </span>
                       @if (row.mod.profileUrl; as profileUrl) {
-                        <app-button-external-link
+                        <ff-button-external-link
                           [url]="profileUrl"
                           [label]="'mods.viewOnModIo' | t"
                           buttonClass="btn-ghost btn-xs"

@@ -1,5 +1,6 @@
 import {
   FF_I18N_DEFAULTS,
+  ffFillPlaceholders,
   ffReducedMotionDefault,
   ffSelectSearchTextDefault,
   ffTranslateDefault,
@@ -28,6 +29,33 @@ describe('ffTranslateDefault', () => {
       expect(ffTranslateDefault(key)).not.toBe('');
       expect(ffTranslateDefault(key)).not.toBe(key);
     }
+  });
+});
+
+describe('ffFillPlaceholders', () => {
+  it('fills known placeholders, with or without inner spaces', () => {
+    expect(
+      ffFillPlaceholders('Page {{ page }} / {{totalPages}}', {
+        page: 2,
+        totalPages: 5,
+      }),
+    ).toBe('Page 2 / 5');
+  });
+
+  it('keeps placeholders that have no param', () => {
+    expect(ffFillPlaceholders('Hi {{ name }}', {})).toBe('Hi {{ name }}');
+  });
+
+  it('fills a present null or undefined param as empty', () => {
+    expect(
+      ffFillPlaceholders('[{{ a }}][{{ b }}]', { a: null, b: undefined }),
+    ).toBe('[][]');
+  });
+
+  it('translates defaults with params', () => {
+    expect(
+      ffTranslateDefault('pagePagedGrid.page2', { page: 1, totalPages: 3 }),
+    ).toBe('Page 1 / 3');
   });
 });
 

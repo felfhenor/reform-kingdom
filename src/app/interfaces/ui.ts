@@ -6,11 +6,6 @@ export type ArmoryFillColor = Extract<
   'muted' | 'success' | 'warning' | 'error'
 >;
 
-export interface SplitButtonOption<T> {
-  value: T;
-  label: string;
-}
-
 export type GamePlayView =
   'world' | 'kingdom' | 'adventurelog' | 'heroes' | 'decree' | 'town';
 

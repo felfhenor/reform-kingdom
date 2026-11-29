@@ -1,5 +1,5 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
+import { FFTranslatePipe } from '@ff/pipes/ff-translate.pipe';
 import { FFKeyboardDirective } from '@ff/controls/ff-keyboard.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
@@ -17,7 +17,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
@@ -26,29 +25,29 @@ import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 const CELL_FOOTPRINT_PX = 80;
 
 @Component({
-  selector: 'app-page-paged-grid',
+  selector: 'ff-page-paged-grid',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    TPipe,
+    FFTranslatePipe,
     FFKeyboardDirective,
     FFButtonComponent,
     FFBlankSlateComponent,
     FFCardPageComponent,
-    ButtonKingdomBackComponent,
     FFIconComponent,
     FFListReflowDirective,
   ],
   templateUrl: './page-paged-grid.component.html',
   styleUrl: './page-paged-grid.component.scss',
 })
-export class PagePagedGridComponent<T> implements OnDestroy {
+export class FFPagePagedGridComponent<T> implements OnDestroy {
   private readonly injector = inject(Injector);
   private readonly focus = inject(FFFocusService);
+  private readonly t = inject(FF_TRANSLATE);
 
   public entries = input.required<T[]>();
   public filterFn = input.required<(entries: T[], searchText: string) => T[]>();
-  public searchPlaceholder = input(t('pagePagedGrid.searchByNameOr'));
-  public emptyMessage = input(t('pagePagedGrid.noResultsFound'));
+  public searchPlaceholder = input(this.t('pagePagedGrid.searchByNameOr'));
+  public emptyMessage = input(this.t('pagePagedGrid.noResultsFound'));
   public showToolbar = input(true);
   public showGrid = input(true);
   public reflow = input(false);

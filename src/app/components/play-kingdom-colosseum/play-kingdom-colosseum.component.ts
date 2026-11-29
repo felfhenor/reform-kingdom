@@ -19,7 +19,7 @@ import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.c
 import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { ButtonSplitComponent } from '@components/button-split/button-split.component';
+import { FFButtonSplitComponent } from '@ff/components/button-split/button-split.component';
 import { CardEquipmentItemComponent } from '@components/card-equipment-item/card-equipment-item.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
@@ -106,8 +106,8 @@ import type {
   MonsterContent,
   SkillTreeNodeContent,
   SkillTreeNodeId,
-  SplitButtonOption,
 } from '@interfaces';
+import type { FFSplitButtonOption } from '@ff/interfaces/ff-ui';
 import { TippyDirective } from '@ngneat/helipopper';
 import { ColosseumFightService } from '@services/colosseum-fight.service';
 
@@ -176,7 +176,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     FFBarProgressComponent,
     FFBlankSlateComponent,
     ButtonKingdomBackComponent,
-    ButtonSplitComponent,
+    FFButtonSplitComponent,
     CardEquipmentItemComponent,
     FFCardPageComponent,
     DecimalPipe,
@@ -213,11 +213,11 @@ export class PlayKingdomColosseumComponent {
   public readonly heroTabs = HERO_TABS;
   public readonly speeds = [1, 2, 4];
   public readonly defaultSimulateCount = DEFAULT_SIMULATE_COUNT;
-  public readonly fightOptions: SplitButtonOption<ColosseumFightMode>[] = [
+  public readonly fightOptions: FFSplitButtonOption<ColosseumFightMode>[] = [
     { value: 'auto', label: t('playKingdomColosseum.auto') },
     { value: 'manual', label: t('playKingdomColosseum.turnBased') },
   ];
-  public readonly simulateOptions: SplitButtonOption<number>[] =
+  public readonly simulateOptions: FFSplitButtonOption<number>[] =
     SIMULATE_COUNTS.map((count) => ({
       value: count,
       label: tPlural('playKingdomColosseum.fights', count, {

@@ -89,7 +89,7 @@
         >
           {{ 'playKingdomColosseum.backToSetup' | t }}
         </button>
-        <app-button-split
+        <ff-button-split
           [label]="simulateLabel"
           [options]="simulateOptions"
           menuAriaLabel="Choose how many fights to simulate"
@@ -98,14 +98,14 @@
         />
       }
     } @else {
-      <app-button-split
+      <ff-button-split
         [label]="simulateLabel"
         [options]="simulateOptions"
         menuAriaLabel="Choose how many fights to simulate"
         (main)="simulate(defaultSimulateCount)"
         (picked)="simulate($event)"
       />
-      <app-button-split
+      <ff-button-split
         label="Fight"
         color="primary"
         [options]="fightOptions"

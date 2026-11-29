@@ -1,8 +1,6 @@
-import type { I18nParams } from '@interfaces';
+import { FF_PLACEHOLDER_PATTERN } from '@ff/input/ff-defaults';
 import mustache from 'mustache';
 import { sortBy, uniq } from 'es-toolkit/compat';
-
-const PLACEHOLDER_PATTERN = /\{\{\s*([\w.]+)\s*\}\}/g;
 
 // Log lines are HTML with `**bold**` and `@@id@@` tokens; names get bolded, so they can't carry `**` themselves.
 const FORBIDDEN_TEXT_PATTERN = /<\/?[A-Za-z!]|@@/;
@@ -41,19 +39,14 @@ export function i18nIsValidTemplate(text: string): boolean {
 }
 
 export function i18nPlaceholders(text: string): string[] {
-  return sortBy(uniq([...text.matchAll(PLACEHOLDER_PATTERN)].map((m) => m[1])));
+  return sortBy(
+    uniq([...text.matchAll(FF_PLACEHOLDER_PATTERN)].map((m) => m[1])),
+  );
 }
 
 export function i18nPlaceholdersMatch(english: string, text: string): boolean {
   return (
     i18nPlaceholders(english).join(',') === i18nPlaceholders(text).join(',')
-  );
-}
-
-// Plain substitution; content prose with Mustache sections still goes through combatFormatMessage.
-export function i18nFill(template: string, params: I18nParams = {}): string {
-  return template.replace(PLACEHOLDER_PATTERN, (match, key: string) =>
-    key in params ? String(params[key] ?? '') : match,
   );
 }
 

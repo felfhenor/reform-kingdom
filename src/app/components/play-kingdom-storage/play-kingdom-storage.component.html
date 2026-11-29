@@ -1,4 +1,4 @@
-<app-page-paged-grid
+<ff-page-paged-grid
   #grid
   [entries]="materials()"
   [filterFn]="filterFn"
@@ -6,9 +6,10 @@
   emptyMessage="No materials found."
   [reflow]="true"
 >
+  <app-button-kingdom-back pageactions />
   <span header>{{ 'playKingdomStorage.storage' | t }}</span>
 
   @for (entry of grid.pagedEntries(); track entry.item.id) {
     <app-slot-storage-item [entry]="entry" />
   }
-</app-page-paged-grid>
+</ff-page-paged-grid>

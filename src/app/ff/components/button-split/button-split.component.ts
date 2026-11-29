@@ -5,20 +5,20 @@ import {
   input,
   output,
 } from '@angular/core';
-import { ButtonMenuComponent } from '@components/button-menu/button-menu.component';
-import { SFXDirective } from '@directives/sfx.directive';
-import type { SplitButtonOption } from '@interfaces';
+import { FFButtonMenuComponent } from '@ff/components/button-menu/button-menu.component';
+import { FFButtonComponent } from '@ff/components/button/button.component';
+import type { FFSplitButtonOption } from '@ff/interfaces/ff-ui';
 
 @Component({
-  selector: 'app-button-split',
+  selector: 'ff-button-split',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ButtonMenuComponent, SFXDirective],
+  imports: [FFButtonMenuComponent, FFButtonComponent],
   templateUrl: './button-split.component.html',
 })
-export class ButtonSplitComponent<T> {
+export class FFButtonSplitComponent<T> {
   public label = input.required<string>();
   public color = input<'primary' | 'neutral'>('neutral');
-  public options = input.required<SplitButtonOption<T>[]>();
+  public options = input.required<FFSplitButtonOption<T>[]>();
   public menuAriaLabel = input.required<string>();
 
   public main = output<void>();

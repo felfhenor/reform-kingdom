@@ -1,7 +1,17 @@
 import type { FFIconName, FFIconSize } from '@ff/interfaces/ff-icon';
-import { tablerX } from '@ng-icons/tabler-icons';
+import {
+  tablerChevronDown,
+  tablerChevronLeft,
+  tablerChevronRight,
+  tablerExternalLink,
+  tablerX,
+} from '@ng-icons/tabler-icons';
 
 export const FF_DEFAULT_ICONS: Partial<Record<FFIconName, string>> = {
+  tablerChevronDown,
+  tablerChevronLeft,
+  tablerChevronRight,
+  tablerExternalLink,
   tablerX,
 };
 

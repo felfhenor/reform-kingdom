@@ -1,6 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { PagePagedGridComponent } from '@components/page-paged-grid/page-paged-grid.component';
+import { FFPagePagedGridComponent } from '@ff/components/page-paged-grid/page-paged-grid.component';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotStorageItemComponent } from '@components/slot-storage-item/slot-storage-item.component';
 import {
   filterStorageMaterials,
@@ -10,7 +11,12 @@ import {
 @Component({
   selector: 'app-play-kingdom-storage',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, PagePagedGridComponent, SlotStorageItemComponent],
+  imports: [
+    ButtonKingdomBackComponent,
+    TPipe,
+    FFPagePagedGridComponent,
+    SlotStorageItemComponent,
+  ],
   templateUrl: './play-kingdom-storage.component.html',
   styleUrl: './play-kingdom-storage.component.scss',
 })

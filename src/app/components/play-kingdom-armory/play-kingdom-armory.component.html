@@ -1,4 +1,4 @@
-<app-page-paged-grid
+<ff-page-paged-grid
   #grid
   [entries]="entries()"
   [filterFn]="filterFn"
@@ -6,6 +6,7 @@
   emptyMessage="No equipment found."
   [reflow]="true"
 >
+  <app-button-kingdom-back pageactions />
   <span header class="flex items-center gap-2">
     {{ 'playKingdomArmory.armory' | t }}
     <span class="badge badge-sm tabular-nums {{ badgeColor() }}">
@@ -114,6 +115,6 @@
       (toggleSelect)="toggleSelected(entry.item.id, $event)"
     />
   }
-</app-page-paged-grid>
+</ff-page-paged-grid>
 
 <app-modal-loot-filters />

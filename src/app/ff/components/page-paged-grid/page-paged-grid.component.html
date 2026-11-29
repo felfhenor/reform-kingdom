@@ -3,7 +3,9 @@
     <ng-content select="[header]" />
   </span>
 
-  <app-button-kingdom-back pageactions />
+  <ng-container ngProjectAs="[pageactions]">
+    <ng-content select="[pageactions]" />
+  </ng-container>
 
   @if (showToolbar()) {
     <div pageactionssecondary>
@@ -32,12 +34,12 @@
             <button
               type="button"
               class="btn btn-xs"
-              [aria-label]="'pagePagedGrid.previousPage' | t"
+              [aria-label]="'pagePagedGrid.previousPage' | ffT"
               [disabled]="page() === 0"
               (click)="prevPage()"
               ffButton="ui-click"
               ffPadAction="subPrev"
-              [ffPadLabel]="'pagePagedGrid.page' | t"
+              [ffPadLabel]="'pagePagedGrid.page' | ffT"
             >
               <ff-icon name="tablerChevronLeft" size="row" />
             </button>
@@ -45,19 +47,19 @@
             <span class="min-w-[100px]">
               {{
                 'pagePagedGrid.page2'
-                  | t: { page: page() + 1, totalPages: totalPages() }
+                  | ffT: { page: page() + 1, totalPages: totalPages() }
               }}
             </span>
 
             <button
               type="button"
               class="btn btn-xs"
-              [aria-label]="'pagePagedGrid.nextPage' | t"
+              [aria-label]="'pagePagedGrid.nextPage' | ffT"
               [disabled]="page() >= totalPages() - 1"
               (click)="nextPage()"
               ffButton="ui-click"
               ffPadAction="subNext"
-              [ffPadLabel]="'pagePagedGrid.page' | t"
+              [ffPadLabel]="'pagePagedGrid.page' | ffT"
             >
               <ff-icon name="tablerChevronRight" size="row" />
             </button>

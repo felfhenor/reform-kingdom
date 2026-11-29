@@ -1,6 +1,6 @@
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { ButtonExternalLinkComponent } from '@components/button-external-link/button-external-link.component';
+import { FFButtonExternalLinkComponent } from '@ff/components/button-external-link/button-external-link.component';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -40,7 +40,7 @@ import { ModsService } from '@services/mods.service';
     TPipe,
     IconModLogoComponent,
     FFBlankSlateComponent,
-    ButtonExternalLinkComponent,
+    FFButtonExternalLinkComponent,
     DecimalPipe,
     FormsModule,
     FFIconComponent,

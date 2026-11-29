@@ -1,12 +1,11 @@
-<app-button-menu [color]="color()" [menuAriaLabel]="menuAriaLabel()" #menu>
+<ff-button-menu [color]="color()" [menuAriaLabel]="menuAriaLabel()" #menu>
   <button
     menuLead
     type="button"
     class="btn btn-sm join-item tabular-nums"
     [class]="colorClass()"
     (click)="menu.close(); main.emit()"
-    appSfx="ui-click"
-    [sfxTrigger]="['click', 'hover']"
+    ffButton="ui-click"
   >
     {{ label() }}
   </button>
@@ -16,11 +15,10 @@
         type="button"
         class="tabular-nums"
         (click)="picked.emit(option.value)"
-        appSfx="ui-click"
-        [sfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ option.label }}
       </button>
     </li>
   }
-</app-button-menu>
+</ff-button-menu>

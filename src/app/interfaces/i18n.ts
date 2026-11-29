@@ -1,4 +1,6 @@
-export type I18nParams = Record<string, string | number | null | undefined>;
+import type { FFI18nParams } from '@ff/interfaces/ff-input';
+
+export type I18nParams = FFI18nParams;
 
 export type I18nListType = 'and' | 'or';
 

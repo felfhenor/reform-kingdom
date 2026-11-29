@@ -10,7 +10,8 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { PagePagedGridComponent } from '@components/page-paged-grid/page-paged-grid.component';
+import { FFPagePagedGridComponent } from '@ff/components/page-paged-grid/page-paged-grid.component';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotMuseumCollectibleComponent } from '@components/slot-museum-collectible/slot-museum-collectible.component';
 import { SlotMuseumEquipmentComponent } from '@components/slot-museum-equipment/slot-museum-equipment.component';
 import { SlotMuseumItemComponent } from '@components/slot-museum-item/slot-museum-item.component';
@@ -44,11 +45,12 @@ import {
   selector: 'app-play-kingdom-museum',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ButtonKingdomBackComponent,
     TPipe,
     FFTriggerTabsDirective,
     SlotMuseumCollectibleComponent,
     SlotMuseumRecipeComponent,
-    PagePagedGridComponent,
+    FFPagePagedGridComponent,
     SFXDirective,
     NgTemplateOutlet,
     SlotMuseumItemComponent,
@@ -62,17 +64,17 @@ export class PlayKingdomMuseumComponent {
   // type - each tab's slot component expects its own concrete entry shape,
   // and only one grid is ever in the DOM at a time via the tab `@if`/`@else`.
   private collectiblesGrid =
-    viewChild<PagePagedGridComponent<MuseumCollectibleEntry>>(
+    viewChild<FFPagePagedGridComponent<MuseumCollectibleEntry>>(
       'collectiblesGrid',
     );
   private recipesGrid =
-    viewChild<PagePagedGridComponent<MuseumRecipeEntry>>('recipesGrid');
+    viewChild<FFPagePagedGridComponent<MuseumRecipeEntry>>('recipesGrid');
 
   private itemsGrid =
-    viewChild<PagePagedGridComponent<MuseumItemEntry>>('itemsGrid');
+    viewChild<FFPagePagedGridComponent<MuseumItemEntry>>('itemsGrid');
 
   private equipmentGrid =
-    viewChild<PagePagedGridComponent<MuseumEquipmentEntry>>('equipmentGrid');
+    viewChild<FFPagePagedGridComponent<MuseumEquipmentEntry>>('equipmentGrid');
 
   public activeTab = signal<MuseumTab>('collectibles');
 

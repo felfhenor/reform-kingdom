@@ -15,8 +15,8 @@ import { i18nCoverageCheckZip } from '@helpers/i18n/i18n-coverage.ui';
 import { AnimationService } from '@services/animation.service';
 import { Router } from '@angular/router';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { ButtonExternalLinkComponent } from '@components/button-external-link/button-external-link.component';
-import { ButtonMenuComponent } from '@components/button-menu/button-menu.component';
+import { FFButtonExternalLinkComponent } from '@ff/components/button-external-link/button-external-link.component';
+import { FFButtonMenuComponent } from '@ff/components/button-menu/button-menu.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
@@ -80,9 +80,9 @@ import { sortBy } from 'es-toolkit/compat';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FFBlankSlateComponent,
-    ButtonExternalLinkComponent,
+    FFButtonExternalLinkComponent,
     ButtonKingdomBackComponent,
-    ButtonMenuComponent,
+    FFButtonMenuComponent,
     FFButtonComponent,
     FFFocusRowDirective,
     FFPadActionDirective,

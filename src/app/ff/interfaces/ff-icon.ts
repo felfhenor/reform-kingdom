@@ -1,5 +1,9 @@
 // Hosts augment this with their own icon set so icon names stay type-checked.
 export interface FFIconRegistry {
+  tablerChevronDown: string;
+  tablerChevronLeft: string;
+  tablerChevronRight: string;
+  tablerExternalLink: string;
   tablerX: string;
 }
 

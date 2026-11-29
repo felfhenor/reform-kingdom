@@ -112,9 +112,18 @@ export type FFI18nKey =
   | 'gamepad.select'
   | 'gamepad.type'
   | 'numberPopup.done'
-  | 'ffTriggerTabsDirective.switchTab';
+  | 'ffTriggerTabsDirective.switchTab'
+  | 'gamepad.close'
+  | 'pagePagedGrid.previousPage'
+  | 'pagePagedGrid.nextPage'
+  | 'pagePagedGrid.page'
+  | 'pagePagedGrid.page2'
+  | 'pagePagedGrid.searchByNameOr'
+  | 'pagePagedGrid.noResultsFound';
 
-export type FFTranslate = (key: FFI18nKey) => string;
+export type FFI18nParams = Record<string, string | number | null | undefined>;
+
+export type FFTranslate = (key: FFI18nKey, params?: FFI18nParams) => string;
 
 export type FFReducedMotion = () => boolean;
 

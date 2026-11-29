@@ -16,7 +16,8 @@ import {
 } from '@angular/core';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ModalLootFiltersComponent } from '@components/modal-loot-filters/modal-loot-filters.component';
-import { PagePagedGridComponent } from '@components/page-paged-grid/page-paged-grid.component';
+import { FFPagePagedGridComponent } from '@ff/components/page-paged-grid/page-paged-grid.component';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { SFXDirective } from '@directives/sfx.directive';
@@ -50,6 +51,7 @@ import { sum } from 'es-toolkit/compat';
   selector: 'app-play-kingdom-armory',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ButtonKingdomBackComponent,
     TPipe,
     TPluralPipe,
     FFButtonComponent,
@@ -57,7 +59,7 @@ import { sum } from 'es-toolkit/compat';
     FFSlotButtonContainerComponent,
     CurrencyCostComponent,
     ModalLootFiltersComponent,
-    PagePagedGridComponent,
+    FFPagePagedGridComponent,
     SweetAlert2Module,
     DecimalPipe,
     SFXDirective,
@@ -71,7 +73,7 @@ export class PlayKingdomArmoryComponent {
   private locale = inject(LOCALE_ID);
 
   private grid =
-    viewChild<PagePagedGridComponent<EquipmentArmoryEntry>>('grid');
+    viewChild<FFPagePagedGridComponent<EquipmentArmoryEntry>>('grid');
 
   public filterFn = filterArmoryEntries;
 

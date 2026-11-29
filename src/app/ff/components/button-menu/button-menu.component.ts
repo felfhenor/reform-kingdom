@@ -1,4 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -12,20 +11,22 @@ import {
   viewChild,
 } from '@angular/core';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { SFXDirective } from '@directives/sfx.directive';
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { AnimationService } from '@services/animation.service';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
+import { FFMotionService } from '@ff/motion/ff-motion.service';
 
 @Component({
-  selector: 'app-button-menu',
+  selector: 'ff-button-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FFIconComponent, SFXDirective],
+  imports: [FFIconComponent, FFButtonComponent],
   templateUrl: './button-menu.component.html',
 })
-export class ButtonMenuComponent {
-  private anim = inject(AnimationService);
+export class FFButtonMenuComponent {
+  private anim = inject(FFMotionService);
+  private t = inject(FF_TRANSLATE);
   private focus = inject(FFFocusService);
 
   public label = input<string>('');
@@ -47,7 +48,7 @@ export class ButtonMenuComponent {
     const onPointerDown = (event: PointerEvent) => {
       if (!host.contains(event.target as Node)) this.close();
     };
-    // Stopped so the navbar's ESCAPE hotkey doesn't also open the pause menu.
+    // Stopped so host-level Escape handlers don't also fire.
     const onKeydown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !this.isOpen()) return;
       event.stopImmediatePropagation();
@@ -58,7 +59,7 @@ export class ButtonMenuComponent {
       element: host,
       priority: FF_GAMEPAD_PRIORITY.popover,
       enabled: () => this.isOpen(),
-      label: () => t('gamepad.close'),
+      label: () => this.t('gamepad.close'),
     });
 
     document.addEventListener('pointerdown', onPointerDown, { capture: true });

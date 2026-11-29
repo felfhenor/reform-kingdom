@@ -4,7 +4,7 @@ import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
-  selector: 'app-button-external-link',
+  selector: 'ff-button-external-link',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FFButtonComponent, FFIconComponent, TippyDirective],
   template: `
@@ -23,7 +23,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     </button>
   `,
 })
-export class ButtonExternalLinkComponent {
+export class FFButtonExternalLinkComponent {
   public url = input.required<string>();
   public label = input.required<string>();
   public text = input<string>('');
