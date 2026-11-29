@@ -66,19 +66,3 @@
   filter: grayscale(1);
   opacity: 0.2;
 }
-
-// Game-only card page heights, registered in interfaces/ff-registry.ts.
-.card-page-container.size-heroes {
-  min-height: 650px;
-  max-height: 650px;
-}
-
-.card-page-container.size-heroes-sub {
-  max-height: calc(100vh - 650px);
-
-  @media (max-height: 1000px) {
-    max-height: 35vh;
-    position: absolute;
-    bottom: 4px;
-  }
-}
