@@ -116,6 +116,8 @@ export type FFI18nKey =
 
 export type FFTranslate = (key: FFI18nKey) => string;
 
+export type FFReducedMotion = () => boolean;
+
 // Text an ng-select option is searched by; lets the host search translated labels.
 export type FFSelectSearchText = (
   option: unknown,

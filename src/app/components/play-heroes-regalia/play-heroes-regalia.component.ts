@@ -25,7 +25,7 @@ import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-conta
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
@@ -94,7 +94,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     DecimalPipe,
     IconComponent,
     IconItemPreviewComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
     FFListRowDirective,
     NgTemplateOutlet,
     RowCombatOrderClauseComponent,

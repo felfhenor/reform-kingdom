@@ -3,7 +3,7 @@ import {
   combatEventKey,
   combatEventsMuted,
 } from '@helpers/combat/combat-event-scope';
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import { rngUuid } from '@helpers/rng';
 import type { CombatantDamageEvent, DamageEventVariant } from '@interfaces';
 
@@ -15,7 +15,7 @@ export function combatantDamageEventEmit(
   amount: number,
   variant?: DamageEventVariant,
 ): void {
-  if (!isPageVisible() || combatEventsMuted()) return;
+  if (!ffIsPageVisible() || combatEventsMuted()) return;
 
   combatantDamageEvents.update((events) => [
     ...events,

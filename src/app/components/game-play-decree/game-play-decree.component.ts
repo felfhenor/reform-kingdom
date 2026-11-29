@@ -34,8 +34,8 @@ import { IconComponent } from '@components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { OptionWorldNodeComponent } from '@components/option-world-node/option-world-node.component';
 import { RowDecreeClauseComponent } from '@components/row-decree-clause/row-decree-clause.component';
-import { ListReflowDragDirective } from '@directives/list-reflow-drag.directive';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { HIGH_RISK_LEVELS_ABOVE_PARTY } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
@@ -242,8 +242,8 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
     FFStepperDirective,
     FFSelectDirective,
     FFCardPageComponent,
-    ListReflowDirective,
-    ListReflowDragDirective,
+    FFListReflowDirective,
+    FFListReflowDragDirective,
     DecimalPipe,
     FormsModule,
     NgSelectComponent,

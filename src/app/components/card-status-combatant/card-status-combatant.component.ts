@@ -12,11 +12,12 @@ import {
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { IconSkillChargingComponent } from '@components/icon-skill-charging/icon-skill-charging.component';
 import { IconStatusEffectComponent } from '@components/icon-statuseffect/icon-statuseffect.component';
-import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
+import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
+import { statusCardBarFillClass } from '@helpers/combat/combat-combatant-hp.ui';
 import { damageNumberScale } from '@helpers/combat/combat-damage-events.ui';
 import { heroLevelUpVfx$ } from '@helpers/engine/hero-level-up-vfx';
 import type {
@@ -41,10 +42,10 @@ const COLLAPSED_X_JITTER_PERCENT = 18;
     TPipe,
     DecimalPipe,
     IconSpecComponent,
-    TextNumberTweenComponent,
+    FFTextNumberTweenComponent,
     AtlasAnimationComponent,
     AtlasImageComponent,
-    BarProgressComponent,
+    FFBarProgressComponent,
     IconStatusEffectComponent,
     IconSkillChargingComponent,
     UpperCasePipe,
@@ -71,6 +72,8 @@ export class CardStatusCombatantComponent {
   private card = viewChild<ElementRef<HTMLElement>>('card');
 
   private levelUpAnimation?: JSAnimation;
+
+  protected readonly statusCardBarFillClass = statusCardBarFillClass;
 
   public damageNumbersByCombatant = this.playback.damageNumbersByCombatant;
   public skillCastByCombatant = this.playback.skillCastByCombatant;

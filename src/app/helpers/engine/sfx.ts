@@ -1,5 +1,5 @@
 import { GAME_SFX_MIN_INTERVAL_MS } from '@helpers/config';
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import type { SFX } from '@interfaces';
 import { Subject } from 'rxjs';
 
@@ -16,7 +16,7 @@ export function playSFX(sfxName: SFX, shiftIndex: number): void {
 }
 
 export function playGameSFX(sfxName: SFX): void {
-  if (!isPageVisible()) return;
+  if (!ffIsPageVisible()) return;
 
   const now = Date.now();
   if (now - (lastGameSFXAt[sfxName] ?? 0) < GAME_SFX_MIN_INTERVAL_MS) return;

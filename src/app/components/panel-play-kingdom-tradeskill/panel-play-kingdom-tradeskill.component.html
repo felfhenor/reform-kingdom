@@ -51,17 +51,17 @@
         }
       </div>
 
-      <app-bar-progress
-        color="xp"
+      <ff-bar-progress
+        fillClass="text-xp"
         [value]="buildingData.xp.current"
         [max]="buildingData.xp.maximum"
       >
-        <app-text-number-tween [value]="buildingData.xp.current" />
+        <ff-text-number-tween [value]="buildingData.xp.current" />
         {{
           'panelPlayKingdomTradeskill.xp'
             | t: { maximum: (buildingData.xp.maximum | number) }
         }}
-      </app-bar-progress>
+      </ff-bar-progress>
     </div>
 
     <div class="flex gap-2 overflow-x-auto p-2 flex-shrink-0">
@@ -132,7 +132,7 @@
 
     <div
       class="flex-1 flex flex-col gap-2 overflow-y-auto pb-8 pr-2"
-      appListReflow
+      ffListReflow
     >
       @for (entry of entries; track entry.recipe.id) {
         @let quantity = displayQuantity(entry.recipe.id, entry.maxQueueable);

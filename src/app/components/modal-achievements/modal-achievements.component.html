@@ -8,14 +8,14 @@
   <span title>{{ 'modalAchievements.achievements' | t }}</span>
 
   <div body class="flex flex-col gap-4">
-    <app-bar-progress
+    <ff-bar-progress
       size="md"
       [color]="unlocked() === total() ? 'success' : 'primary'"
       [value]="unlocked()"
       [max]="total()"
     >
       {{ unlocked() | number }}/{{ total() | number }}
-    </app-bar-progress>
+    </ff-bar-progress>
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
       @for (tile of tiles(); track tile.achievement.id) {
@@ -73,13 +73,13 @@
                 }
               </div>
             } @else if (tile.progress; as progress) {
-              <app-bar-progress
+              <ff-bar-progress
                 size="sm"
                 [value]="progress.current"
                 [max]="progress.max"
               >
                 {{ progress.current | number }}/{{ progress.max | number }}
-              </app-bar-progress>
+              </ff-bar-progress>
             }
           </div>
         </div>

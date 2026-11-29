@@ -21,7 +21,7 @@
           </span>
         </div>
 
-        <app-bar-progress
+        <ff-bar-progress
           size="md"
           [color]="total.isComplete ? 'success' : 'primary'"
           [value]="total.current"
@@ -34,7 +34,7 @@
           <div class="flex items-center gap-4 p-3 bg-base-200">
             <span class="w-52 shrink-0 type-entity-name">{{ row.name }}</span>
 
-            <app-bar-progress
+            <ff-bar-progress
               class="flex-1"
               [color]="row.isComplete ? 'success' : 'primary'"
               [value]="row.current"
@@ -43,7 +43,7 @@
               {{ row.current | number }}/{{ row.max | number }} ({{
                 row.percent | number
               }}%)
-            </app-bar-progress>
+            </ff-bar-progress>
           </div>
         }
       </div>

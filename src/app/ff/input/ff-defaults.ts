@@ -21,6 +21,10 @@ export function ffTranslateDefault(key: FFI18nKey): string {
   return FF_I18N_DEFAULTS[key];
 }
 
+export function ffReducedMotionDefault(): boolean {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 export function ffSelectSearchTextDefault(
   option: unknown,
   bindLabel?: string,

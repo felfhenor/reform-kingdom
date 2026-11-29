@@ -59,7 +59,7 @@
   gap: 2px;
 
   // The inline <progress> otherwise leaves a line-box descender gap under each bar.
-  app-bar-progress {
+  ff-bar-progress {
     @apply flex;
   }
 }

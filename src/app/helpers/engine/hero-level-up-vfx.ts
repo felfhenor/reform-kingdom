@@ -1,11 +1,11 @@
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import { Subject } from 'rxjs';
 
 const heroLevelUpVfx = new Subject<string>();
 export const heroLevelUpVfx$ = heroLevelUpVfx.asObservable();
 
 export function heroLevelUpVfxEmit(characterId: string): void {
-  if (!isPageVisible()) return;
+  if (!ffIsPageVisible()) return;
 
   heroLevelUpVfx.next(characterId);
 }

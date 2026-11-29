@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { ScreenLoadingBackdropComponent } from '@components/screen-loading-backdrop/screen-loading-backdrop.component';
 import { getEntriesByType } from '@helpers/content/content';
 import { LOADING_HERO_CYCLE_MS } from '@helpers/config';
@@ -29,7 +29,7 @@ import { ModsService } from '@services/mods.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     AtlasAnimationComponent,
-    BarProgressComponent,
+    FFBarProgressComponent,
     ScreenLoadingBackdropComponent,
   ],
   templateUrl: './screen-loading.component.html',

@@ -6,7 +6,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import {
   worldNodeExploreRandomIsAvailable,
   worldNodeExploreRandomTimerText,
@@ -18,7 +18,7 @@ import type { WorldNodeEntry } from '@interfaces';
 @Component({
   selector: 'app-panel-map-node-status-encounter',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, DecimalPipe, BarProgressComponent],
+  imports: [TPipe, DecimalPipe, FFBarProgressComponent],
   templateUrl: './panel-map-node-status-encounter.component.html',
   styleUrl: './panel-map-node-status-encounter.component.scss',
 })

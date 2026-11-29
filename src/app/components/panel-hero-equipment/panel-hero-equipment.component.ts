@@ -9,9 +9,9 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { BadgeSkillPointsComponent } from '@components/badge-skill-points/badge-skill-points.component';
-import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
+import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { ButtonHeroCombatOrdersComponent } from '@components/button-hero-combat-orders/button-hero-combat-orders.component';
 import { ButtonHeroTeachingsComponent } from '@components/button-hero-teachings/button-hero-teachings.component';
 import { IconComponent } from '@components/icon/icon.component';
@@ -72,8 +72,8 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     ModalHeroCombatOrdersComponent,
     ModalHeroTeachingsComponent,
     ModalHeroBurstSkillsComponent,
-    BarProgressComponent,
-    TextNumberTweenComponent,
+    FFBarProgressComponent,
+    FFTextNumberTweenComponent,
     HideUntilLevelDirective,
     FFSlotButtonContainerComponent,
     SFXDirective,

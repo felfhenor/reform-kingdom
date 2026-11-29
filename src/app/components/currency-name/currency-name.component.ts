@@ -9,13 +9,13 @@ import {
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
-import { FloatDeltaDirective } from '@directives/float-delta.directive';
+import { FFFloatDeltaDirective } from '@ff/motion/ff-float-delta.directive';
 import { getEntry } from '@helpers/content/content';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import type { ItemContent, ItemId } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { injectTweenedNumber } from '@services/animation.service';
+import { ffInjectTweenedNumber } from '@ff/motion/ff-tweened-number';
 
 @Component({
   selector: 'app-currency-name',
@@ -26,7 +26,7 @@ import { injectTweenedNumber } from '@services/animation.service';
     DetailItemPreviewComponent,
     DetailMaterialSourcesComponent,
     TippyDirective,
-    FloatDeltaDirective,
+    FFFloatDeltaDirective,
   ],
   host: {
     class: 'inline-flex gap-2 align-baseline',
@@ -50,8 +50,8 @@ import { injectTweenedNumber } from '@services/animation.service';
           class="inline-block text-right tabular-nums relative"
           [class.text-error]="isMissing()"
           [style.min-width]="minWidth()"
-          [appFloatDelta]="amount()"
-          [appFloatDeltaEnabled]="animate()"
+          [ffFloatDelta]="amount()"
+          [ffFloatDeltaEnabled]="animate()"
         >
           {{ displayAmount() | number: numberFormat() }}
         </span>
@@ -87,7 +87,7 @@ export class CurrencyNameComponent {
   public detailed = input(false);
   public showOwned = input(false);
 
-  public displayAmount = injectTweenedNumber(
+  public displayAmount = ffInjectTweenedNumber(
     () => this.amount(),
     () => this.animate(),
   );

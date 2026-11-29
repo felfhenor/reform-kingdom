@@ -21,9 +21,9 @@ import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/butt
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { PanelModsModioComponent } from '@components/panel-mods-modio/panel-mods-modio.component';
-import { FadeInDirective } from '@directives/fade-in.directive';
-import { ListReflowDragDirective } from '@directives/list-reflow-drag.directive';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
+import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
 import { FFPadActionDirective } from '@ff/controls/ff-pad-action.directive';
@@ -91,17 +91,17 @@ import { sortBy } from 'es-toolkit/compat';
     FFReorderListDirective,
     FFInputPromptComponent,
     IconComponent,
-    ListReflowDragDirective,
+    FFListReflowDragDirective,
     DragDropModule,
     IconModLogoComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
     PanelModsModioComponent,
     PanelModsTranslationCheckComponent,
     SweetAlert2Module,
     TippyDirective,
     TPipe,
   ],
-  hostDirectives: [FadeInDirective],
+  hostDirectives: [FFFadeInDirective],
   host: { class: 'block' },
   templateUrl: './mods.component.html',
 })

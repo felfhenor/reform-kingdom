@@ -20,7 +20,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
@@ -28,9 +28,9 @@ import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-ite
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
-import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
+import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { getCraftableRecipeEntries } from '@helpers/crafting/crafting';
@@ -85,11 +85,11 @@ import { chunk, clamp } from 'es-toolkit/compat';
     FFStepperDirective,
     FFButtonComponent,
     AtlasImageComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
     SlotRequirementComponent,
     FFBlankSlateComponent,
-    BarProgressComponent,
-    TextNumberTweenComponent,
+    FFBarProgressComponent,
+    FFTextNumberTweenComponent,
     FFCardPageComponent,
     DecimalPipe,
     IconItemPreviewComponent,

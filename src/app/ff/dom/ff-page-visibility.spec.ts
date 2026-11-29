@@ -1,7 +1,7 @@
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import { afterEach, describe, expect, it } from 'vitest';
 
-describe('isPageVisible', () => {
+describe('ffIsPageVisible', () => {
   afterEach(() => {
     Object.defineProperty(document, 'hidden', {
       configurable: true,
@@ -15,7 +15,7 @@ describe('isPageVisible', () => {
       value: false,
     });
 
-    expect(isPageVisible()).toBe(true);
+    expect(ffIsPageVisible()).toBe(true);
   });
 
   it('returns false when the document is hidden', () => {
@@ -24,6 +24,6 @@ describe('isPageVisible', () => {
       value: true,
     });
 
-    expect(isPageVisible()).toBe(false);
+    expect(ffIsPageVisible()).toBe(false);
   });
 });

@@ -3,7 +3,7 @@ import {
   combatEventKey,
   combatEventsMuted,
 } from '@helpers/combat/combat-event-scope';
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import { rngUuid } from '@helpers/rng';
 import type { CombatantSkillCastEvent } from '@interfaces';
 
@@ -16,7 +16,7 @@ export function combatantSkillCastEventEmit(
   skillName: string,
   skillSprite: string,
 ): void {
-  if (!isPageVisible() || combatEventsMuted()) return;
+  if (!ffIsPageVisible() || combatEventsMuted()) return;
 
   combatantSkillCastEvents.update((events) => [
     ...events,

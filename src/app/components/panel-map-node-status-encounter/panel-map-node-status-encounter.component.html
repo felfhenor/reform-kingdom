@@ -1,7 +1,7 @@
 @if (progress(); as progressValue) {
   <div class="card bg-base-100 shadow-xl pointer-events-auto">
     <div class="card-body gap-2 p-3">
-      <app-bar-progress color="primary" [value]="progressPercent()">
+      <ff-bar-progress color="primary" [value]="progressPercent()">
         {{
           'panelMapNodeStatusEncounter.encounter'
             | t
@@ -10,7 +10,7 @@
                   total: (progressValue.total | number),
                 }
         }}
-      </app-bar-progress>
+      </ff-bar-progress>
     </div>
   </div>
 }

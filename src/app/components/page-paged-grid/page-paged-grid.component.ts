@@ -20,7 +20,7 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { IconComponent } from '@components/icon/icon.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 
 // 64px cell + 16px gap; p-2 padding (16) cancels the missing trailing gap.
 const CELL_FOOTPRINT_PX = 80;
@@ -36,7 +36,7 @@ const CELL_FOOTPRINT_PX = 80;
     FFCardPageComponent,
     ButtonKingdomBackComponent,
     IconComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
   ],
   templateUrl: './page-paged-grid.component.html',
   styleUrl: './page-paged-grid.component.scss',

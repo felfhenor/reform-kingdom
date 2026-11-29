@@ -12,7 +12,7 @@ import { ButtonTravelHereComponent } from '@components/button-travel-here/button
 import { ModalComponent } from '@components/modal/modal.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { getEntry } from '@helpers/content/content';
 import { modalIsOpen } from '@helpers/engine/modal-stack';
 import { getMaterialQuantity } from '@helpers/item/materials';
@@ -27,7 +27,7 @@ import type { CostItem, ItemContent } from '@interfaces';
     FFBlankSlateComponent,
     ButtonTravelHereComponent,
     DecimalPipe,
-    ListReflowDirective,
+    FFListReflowDirective,
     ModalComponent,
     SlotRequirementComponent,
     SpriteNodeComponent,

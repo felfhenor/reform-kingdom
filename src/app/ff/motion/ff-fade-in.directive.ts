@@ -1,12 +1,12 @@
 import { DestroyRef, Directive, ElementRef, inject } from '@angular/core';
-import { AnimationService } from '@services/animation.service';
+import { FFMotionService } from '@ff/motion/ff-motion.service';
 
 @Directive({
-  selector: '[appFadeIn]',
+  selector: '[ffFadeIn]',
 })
-export class FadeInDirective {
+export class FFFadeInDirective {
   constructor() {
-    const anim = inject(AnimationService).fadeIn(
+    const anim = inject(FFMotionService).fadeIn(
       inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
     );
     inject(DestroyRef).onDestroy(() => anim.pause());

@@ -71,8 +71,8 @@
     @if (sourceItems.length > 0) {
       <div
         class="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto"
-        appListReflow
-        [appListReflowEnabled]="armorySelected"
+        ffListReflow
+        [ffListReflowEnabled]="armorySelected"
       >
         @for (sourceItem of sourceItems; track sourceItem.id) {
           @let enabled = enabledFn(sourceItem);

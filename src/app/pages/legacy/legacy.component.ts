@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
-import { FadeInDirective } from '@directives/fade-in.directive';
+import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { getEntry } from '@helpers/content/content';
@@ -44,7 +44,7 @@ import { sortBy } from 'es-toolkit/compat';
     SFXDirective,
     TippyDirective,
   ],
-  hostDirectives: [FadeInDirective],
+  hostDirectives: [FFFadeInDirective],
   host: { class: 'block' },
   templateUrl: './legacy.component.html',
 })

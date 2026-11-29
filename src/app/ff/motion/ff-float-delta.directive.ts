@@ -7,22 +7,22 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { isPageVisible } from '@helpers/engine/page-visibility';
-import { AnimationService } from '@services/animation.service';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { FFMotionService } from '@ff/motion/ff-motion.service';
 import type { JSAnimation } from 'animejs';
 
 // Watches a numeric value and spawns a floating "+N"/"-N" indicator on the host whenever it changes.
-// `appFloatDeltaEnabled` guards a component reused for unrelated values (e.g. an @for
+// `ffFloatDeltaEnabled` guards a component reused for unrelated values (e.g. an @for
 // row tracked by index) from playing a popup as if its own value changed.
 @Directive({
-  selector: '[appFloatDelta]',
+  selector: '[ffFloatDelta]',
 })
-export class FloatDeltaDirective {
-  private anim = inject(AnimationService);
+export class FFFloatDeltaDirective {
+  private anim = inject(FFMotionService);
   private el = inject(ElementRef<HTMLElement>);
 
-  public appFloatDelta = input.required<number>();
-  public appFloatDeltaEnabled = input(true);
+  public ffFloatDelta = input.required<number>();
+  public ffFloatDeltaEnabled = input(true);
 
   private hasInitialized = false;
   private previous = 0;
@@ -32,7 +32,7 @@ export class FloatDeltaDirective {
     inject(DestroyRef).onDestroy(() => this.currentAnim?.pause());
 
     effect(() => {
-      const value = this.appFloatDelta();
+      const value = this.ffFloatDelta();
       untracked(() => {
         if (!this.hasInitialized) {
           this.hasInitialized = true;
@@ -41,7 +41,7 @@ export class FloatDeltaDirective {
         }
         const delta = value - this.previous;
         this.previous = value;
-        if (delta === 0 || !this.appFloatDeltaEnabled() || !isPageVisible())
+        if (delta === 0 || !this.ffFloatDeltaEnabled() || !ffIsPageVisible())
           return;
         this.currentAnim = this.anim.floatDelta(this.el.nativeElement, delta);
       });

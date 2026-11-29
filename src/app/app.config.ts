@@ -1,11 +1,17 @@
 import {
   FF_BUTTON_FEEDBACK,
   FF_CONTROLLER_FAMILY_RESOLVER,
+  FF_REDUCED_MOTION,
   FF_SELECT_SEARCH_TEXT,
   FF_TEXT_KEYBOARD,
   FF_TRANSLATE,
 } from '@ff/input/ff-tokens';
-import type { FFSelectSearchText, FFTranslate } from '@ff/interfaces/ff-input';
+import type {
+  FFReducedMotion,
+  FFSelectSearchText,
+  FFTranslate,
+} from '@ff/interfaces/ff-input';
+import { isMotionReduced } from '@helpers/engine/motion';
 import {
   ffButtonFeedbackSfx,
   ffSteamControllerFamily,
@@ -84,6 +90,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: FF_SELECT_SEARCH_TEXT,
       useValue: selectOptionSearchText satisfies FFSelectSearchText,
+    },
+    {
+      provide: FF_REDUCED_MOTION,
+      useValue: isMotionReduced satisfies FFReducedMotion,
     },
     {
       provide: EVENT_MANAGER_PLUGINS,

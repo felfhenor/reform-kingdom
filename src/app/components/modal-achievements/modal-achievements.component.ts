@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { achievementsAll } from '@helpers/achievement/achievement';
@@ -34,7 +34,7 @@ import type { GameId } from '@interfaces';
     FFFocusRowDirective,
     FFButtonComponent,
     AtlasImageComponent,
-    BarProgressComponent,
+    FFBarProgressComponent,
     DatePipe,
     DecimalPipe,
     IconUnknownComponent,

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@helpers/engine/page-visibility', () => ({
-  isPageVisible: () => true,
+vi.mock('@ff/dom/ff-page-visibility', () => ({
+  ffIsPageVisible: () => true,
 }));
 
 import {

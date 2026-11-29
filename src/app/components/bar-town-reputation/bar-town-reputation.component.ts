@@ -5,19 +5,19 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
-import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
+import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { townReputationDisplay } from '@helpers/town/reputation/town-reputation.ui';
 import type { TownId } from '@interfaces';
 
 @Component({
   selector: 'app-bar-town-reputation',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BarProgressComponent, DecimalPipe, TextNumberTweenComponent],
+  imports: [FFBarProgressComponent, DecimalPipe, FFTextNumberTweenComponent],
   template: `
     @if (display(); as repDisplay) {
-      <app-bar-progress
-        color="reputation"
+      <ff-bar-progress
+        fillClass="text-reputation"
         [value]="repDisplay.reputation"
         [max]="repDisplay.nextThreshold ?? repDisplay.reputation"
       >
@@ -25,10 +25,10 @@ import type { TownId } from '@interfaces';
           {{ repDisplay.tierName }}
         } @else {
           {{ repDisplay.tierName }} [
-          <app-text-number-tween [value]="repDisplay.reputation" />
+          <ff-text-number-tween [value]="repDisplay.reputation" />
           /{{ repDisplay.nextThreshold | number }}]
         }
-      </app-bar-progress>
+      </ff-bar-progress>
     }
   `,
 })

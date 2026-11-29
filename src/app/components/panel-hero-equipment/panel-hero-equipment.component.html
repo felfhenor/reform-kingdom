@@ -61,17 +61,17 @@
           }
         </div>
 
-        <app-bar-progress
+        <ff-bar-progress
           class="w-full"
-          color="xp"
+          fillClass="text-xp"
           [value]="char.xp.current"
           [max]="char.xp.maximum"
         >
-          <app-text-number-tween [value]="char.xp.current" />
+          <ff-text-number-tween [value]="char.xp.current" />
           {{
             'panelHeroEquipment.xp' | t: { maximum: (char.xp.maximum | number) }
           }}
-        </app-bar-progress>
+        </ff-bar-progress>
       </div>
     </div>
 

@@ -11,7 +11,7 @@
   <div
     body
     class="flex flex-col gap-2 max-h-[60vh] overflow-y-auto"
-    appListReflow
+    ffListReflow
   >
     @for (row of rows(); track row.taskId) {
       <div
@@ -29,14 +29,14 @@
           <span class="type-entity-name">{{ row.name }}</span>
           <span class="type-meta">{{ row.description }}</span>
           @if (row.progress; as progress) {
-            <app-bar-progress
+            <ff-bar-progress
               class="mt-2"
               [value]="progress.current"
               [max]="progress.target"
             >
-              <app-text-number-tween [value]="progress.current" />
+              <ff-text-number-tween [value]="progress.current" />
               /{{ progress.target | number }}
-            </app-bar-progress>
+            </ff-bar-progress>
           }
         </div>
 

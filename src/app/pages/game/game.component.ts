@@ -8,7 +8,7 @@ import { NavbarComponent } from '@components/navbar/navbar.component';
 import { OverlayCombatOrdersComponent } from '@components/overlay-combat-orders/overlay-combat-orders.component';
 import { combatManualOverlayVisible } from '@helpers/combat/combat-manual.ui';
 import { ScreenTitleCrawlComponent } from '@components/screen-title-crawl/screen-title-crawl.component';
-import { FadeInDirective } from '@directives/fade-in.directive';
+import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
 import { isDemoEndPending } from '@helpers/demo/demo.ui';
 import { discordUpdateStatus } from '@helpers/engine/discord';
 import { windowAttentionBind } from '@helpers/engine/window-attention.ui';
@@ -35,7 +35,7 @@ import {
     CardRunLostComponent,
     CardDemoEndComponent,
   ],
-  hostDirectives: [FadeInDirective],
+  hostDirectives: [FFFadeInDirective],
   templateUrl: './game.component.html',
   styleUrl: './game.component.scss',
 })

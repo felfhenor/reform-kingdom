@@ -9,8 +9,8 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { isMotionReduced } from '@helpers/engine/motion';
-import { AnimationService } from '@services/animation.service';
+import { FF_REDUCED_MOTION } from '@ff/input/ff-tokens';
+import { FFMotionService } from '@ff/motion/ff-motion.service';
 import { clamp } from 'es-toolkit/compat';
 
 type Position = { x: number; y: number };
@@ -18,15 +18,16 @@ type Position = { x: number; y: number };
 // FLIP for a container's direct children: the ones that stay glide from their old spot when siblings are added, removed or reordered.
 // Positions are transform-free layout offsets paired with the scroll offset, so a glide in flight or a scroll clamp during the change can't skew the next one.
 @Directive({
-  selector: '[appListReflow]',
+  selector: '[ffListReflow]',
 })
-export class ListReflowDirective {
+export class FFListReflowDirective {
   private container = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private anim = inject(AnimationService);
+  private anim = inject(FFMotionService);
+  private isMotionReduced = inject(FF_REDUCED_MOTION);
   private injector = inject(Injector);
 
-  public appListReflowEnabled = input(true);
-  public appListReflowEnter = input(true);
+  public ffListReflowEnabled = input(true);
+  public ffListReflowEnter = input(true);
 
   private isHeld = false;
 
@@ -43,7 +44,7 @@ export class ListReflowDirective {
 
   constructor() {
     effect(() => {
-      if (this.appListReflowEnabled()) untracked(() => this.start());
+      if (this.ffListReflowEnabled()) untracked(() => this.start());
       else this.stop();
     });
 
@@ -201,12 +202,12 @@ export class ListReflowDirective {
   private glide(child: HTMLElement, next: Position, nextScroll: Position) {
     const previous = this.positions.get(child);
     if (!previous) {
-      if (this.appListReflowEnter()) {
+      if (this.ffListReflowEnter()) {
         this.track(this.fading, child, this.anim.reflowEnter(child));
       }
       return;
     }
-    if (isMotionReduced()) return;
+    if (this.isMotionReduced()) return;
 
     const offset = this.currentOffset(child);
     this.running.get(child)?.cancel();

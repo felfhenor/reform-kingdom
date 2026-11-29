@@ -173,14 +173,14 @@
             }}
           </span>
           <div class="w-1/2">
-            <app-bar-progress
+            <ff-bar-progress
               color="primary"
               [value]="batchDone()"
               [max]="batchTotal()"
               [shimmer]="true"
             >
               {{ batchDone() | number }}/{{ batchTotal() | number }}
-            </app-bar-progress>
+            </ff-bar-progress>
           </div>
           <button
             type="button"
@@ -281,7 +281,7 @@
                           | t: { index: ($index + 1 | number) }
                       }}
                     </span>
-                    <app-bar-progress
+                    <ff-bar-progress
                       class="flex-1"
                       color="error"
                       [value]="losses"
@@ -291,7 +291,7 @@
                         'playKingdomColosseum.losses'
                           | t: { losses: (losses | number) }
                       }}
-                    </app-bar-progress>
+                    </ff-bar-progress>
                   </div>
                 }
               </div>

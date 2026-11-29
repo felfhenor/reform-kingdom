@@ -17,7 +17,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
@@ -25,7 +25,7 @@ import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
 import { IconComponent } from '@components/icon/icon.component';
 import { TooltipAchievementComponent } from '@components/tooltip-achievement/tooltip-achievement.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
-import { FadeInDirective } from '@directives/fade-in.directive';
+import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { achievementsEarnedByRun } from '@helpers/achievement/achievement.ui';
 import { getEntry } from '@helpers/content/content';
@@ -67,7 +67,7 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
     TPipe,
     ContentNamePipe,
     AtlasImageComponent,
-    BarProgressComponent,
+    FFBarProgressComponent,
     FFBlankSlateComponent,
     DatePipe,
     DecimalPipe,
@@ -81,7 +81,7 @@ function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
     TippyDirective,
     TooltipAchievementComponent,
   ],
-  hostDirectives: [FadeInDirective],
+  hostDirectives: [FFFadeInDirective],
   host: { class: 'block' },
   templateUrl: './run-summary.component.html',
 })

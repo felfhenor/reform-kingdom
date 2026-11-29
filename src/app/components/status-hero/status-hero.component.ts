@@ -14,7 +14,7 @@ import { combatantHealthBar } from '@helpers/combat/combat-combatant-hp.ui';
 import { combatantChargingSkillPreviews } from '@helpers/combat/combat-skill-delay.ui';
 import { combatantStatusEffectPreviews } from '@helpers/combat/combat-statuseffects.ui';
 import { getEntry } from '@helpers/content/content';
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import { characterVitalsGain } from '@helpers/hero/resting.ui';
 import { worldCombatState, worldPartyState } from '@helpers/state-game';
 import type {
@@ -101,7 +101,7 @@ export class StatusHeroComponent {
 
   // Combat HP already has its own events, and the sync at combat end isn't a gain worth showing.
   private emitVitalsGains(party: Character[], inCombat: boolean): void {
-    const canEmit = !inCombat && !this.wasInCombat && isPageVisible();
+    const canEmit = !inCombat && !this.wasInCombat && ffIsPageVisible();
 
     party.forEach((character) => {
       if (canEmit) {

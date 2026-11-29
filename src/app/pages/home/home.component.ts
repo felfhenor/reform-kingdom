@@ -12,7 +12,7 @@ import { ButtonSettingsComponent } from '@components/button-settings/button-sett
 import { ButtonUpdateComponent } from '@components/button-update/button-update.component';
 import { PanelDebugButtonsComponent } from '@components/panel-debug-buttons/panel-debug-buttons.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { FadeInDirective } from '@directives/fade-in.directive';
+import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { discordSetStatus } from '@helpers/engine/discord';
@@ -51,7 +51,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     PanelDebugButtonsComponent,
   ],
   providers: [],
-  hostDirectives: [FadeInDirective],
+  hostDirectives: [FFFadeInDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })

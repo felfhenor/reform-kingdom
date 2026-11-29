@@ -105,17 +105,17 @@
                 </span>
               </div>
 
-              <app-bar-progress
-                color="xp"
+              <ff-bar-progress
+                fillClass="text-xp"
                 [value]="entry.state.xp.current"
                 [max]="entry.state.xp.maximum"
               >
-                <app-text-number-tween [value]="entry.state.xp.current" />
+                <ff-text-number-tween [value]="entry.state.xp.current" />
                 {{
                   'playKingdomWorkers.xp'
                     | t: { maximum: (entry.state.xp.maximum | number) }
                 }}
-              </app-bar-progress>
+              </ff-bar-progress>
 
               <span class="flex items-center gap-2 text-sm">
                 <app-icon name="gameHeartBeats" size="row" />

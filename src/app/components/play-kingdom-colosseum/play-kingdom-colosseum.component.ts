@@ -16,7 +16,7 @@ import {
 } from '@angular/core';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { ButtonSplitComponent } from '@components/button-split/button-split.component';
@@ -173,7 +173,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     FFFocusOnChangeDirective,
     AtlasAnimationComponent,
     BackdropNodeComponent,
-    BarProgressComponent,
+    FFBarProgressComponent,
     FFBlankSlateComponent,
     ButtonKingdomBackComponent,
     ButtonSplitComponent,

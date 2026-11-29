@@ -4,8 +4,8 @@ import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { AtlasImageComponent } from '@components/atlas-image/atlas-image.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
-import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
+import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
@@ -80,8 +80,8 @@ import { clamp } from 'es-toolkit/compat';
     DecimalPipe,
     IconKingdomComponent,
     SFXDirective,
-    BarProgressComponent,
-    TextNumberTweenComponent,
+    FFBarProgressComponent,
+    FFTextNumberTweenComponent,
     FFSlotButtonContainerComponent,
   ],
   templateUrl: './play-kingdom-home.component.html',

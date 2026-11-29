@@ -152,19 +152,19 @@
 
   <div class="entry-bars">
     @for (bar of data.bars; track bar.variant) {
-      <app-bar-progress
-        [color]="bar.variant"
+      <ff-bar-progress
+        [fillClass]="statusCardBarFillClass(bar.variant)"
         [size]="isExpanded ? 'md' : 'sm'"
         [value]="bar.current"
         [max]="bar.max"
       >
         @if (isExpanded) {
           <span class="text-xs text-white">
-            <app-text-number-tween [value]="bar.current" />
+            <ff-text-number-tween [value]="bar.current" />
             / {{ bar.max | number }} {{ bar.variant | uppercase }}
           </span>
         }
-      </app-bar-progress>
+      </ff-bar-progress>
     }
   </div>
 

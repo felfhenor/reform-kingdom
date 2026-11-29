@@ -53,7 +53,7 @@
           class="glass flex items-center h-[72px] pr-3 shrink-0 overflow-hidden"
           [class.invisible]="isReview()"
           [class.turn-bar-instant]="isMotionReduced()"
-          appListReflow
+          ffListReflow
         >
           @for (slot of turnOrder(); track slot.key; let first = $first) {
             <div

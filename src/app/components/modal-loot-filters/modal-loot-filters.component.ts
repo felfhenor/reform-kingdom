@@ -12,7 +12,7 @@ import { AtlasImageComponent } from '@components/atlas-image/atlas-image.compone
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { ModalComponent } from '@components/modal/modal.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
@@ -73,7 +73,7 @@ const RARITIES: DropRarity[] = [
     SlotRarityOutlineComponent,
     DetailItemPreviewComponent,
     TippyDirective,
-    ListReflowDirective,
+    FFListReflowDirective,
   ],
   templateUrl: './modal-loot-filters.component.html',
 })

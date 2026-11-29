@@ -16,7 +16,7 @@ import { IconComponent } from '@components/icon/icon.component';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { equippedItemsByPrimarySlot } from '@helpers/item/equipment';
@@ -40,7 +40,7 @@ import type {
     FFFocusOnChangeDirective,
     FFBlankSlateComponent,
     IconComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
     FFListRowDirective,
     NgTemplateOutlet,
     RowEquipmentItemSummaryComponent,

@@ -37,8 +37,8 @@ import { IconComponent } from '@components/icon/icon.component';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
-import { ListReflowDragDirective } from '@directives/list-reflow-drag.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
+import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { isCombatOrderTargetModeAllowedForCondition } from '@helpers/combat/combat-order-target-mode';
@@ -239,8 +239,8 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
     FFStepperDirective,
     FFSelectDirective,
     FFBlankSlateComponent,
-    ListReflowDirective,
-    ListReflowDragDirective,
+    FFListReflowDirective,
+    FFListReflowDragDirective,
     IconComponent,
     RowCombatOrderClauseComponent,
     DragDropModule,

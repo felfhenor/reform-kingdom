@@ -145,7 +145,7 @@
             <div
               cdkDropList
               class="flex flex-col gap-2"
-              appListReflow
+              ffListReflow
               [cdkDropListSortPredicate]="canDropAt"
               (cdkDropListDropped)="onDrop($event)"
               [ffReorderPriority]="reorderPriority"
@@ -161,7 +161,7 @@
                   ffReorderItem
                   [ffReorderItemDisabled]="!isOrdered"
                   ffFocusRow
-                  appListReflowDrag
+                  ffListReflowDrag
                   class="flex items-center gap-4 p-2 bg-base-200"
                 >
                   @if (isOrdered) {

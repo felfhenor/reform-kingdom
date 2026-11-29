@@ -33,7 +33,7 @@
             <app-icon-kingdom [name]="nav.armory.icon" class="zoom-tile" />
             <span class="text-base font-bold">{{ nav.armory.label }}</span>
 
-            <app-bar-progress
+            <ff-bar-progress
               [value]="armoryTotal"
               [max]="armoryCapValue()"
               [color]="armoryColor()"
@@ -46,7 +46,7 @@
                         armoryCapValue: armoryCapValue(),
                       }
               }}
-            </app-bar-progress>
+            </ff-bar-progress>
           </button>
 
           @if (isFeatureAvailable('astralprojector')) {
@@ -102,7 +102,7 @@
             <app-icon-kingdom [name]="nav.museum.icon" class="zoom-tile" />
             <span class="text-base font-bold">{{ nav.museum.label }}</span>
 
-            <app-bar-progress
+            <ff-bar-progress
               color="muted"
               [value]="foundCollectibles"
               [max]="museumEntries.length"
@@ -115,9 +115,9 @@
                         total: museumEntries.length,
                       }
               }}
-            </app-bar-progress>
+            </ff-bar-progress>
 
-            <app-bar-progress
+            <ff-bar-progress
               color="muted"
               [value]="foundRecipes"
               [max]="recipeEntries.length"
@@ -130,7 +130,7 @@
                         total: recipeEntries.length,
                       }
               }}
-            </app-bar-progress>
+            </ff-bar-progress>
           </button>
 
           <button
@@ -146,7 +146,7 @@
             <app-icon-kingdom [name]="nav.bestiary.icon" class="zoom-tile" />
             <span class="text-base font-bold">{{ nav.bestiary.label }}</span>
 
-            <app-bar-progress
+            <ff-bar-progress
               color="muted"
               [value]="discovered"
               [max]="bestiaryList.length"
@@ -155,7 +155,7 @@
                 'playKingdomHome.discovered'
                   | t: { discovered: discovered, total: bestiaryList.length }
               }}
-            </app-bar-progress>
+            </ff-bar-progress>
           </button>
 
           @if (showRemembrance) {
@@ -172,7 +172,7 @@
                 {{ 'playKingdomHome.remembrance' | t }}
               </span>
 
-              <app-bar-progress
+              <ff-bar-progress
                 [color]="remembrance.isComplete ? 'success' : 'muted'"
                 [value]="remembrance.current"
                 [max]="remembrance.max"
@@ -181,7 +181,7 @@
                   'playKingdomHome.remembered'
                     | t: { percent: (remembrance.percent | number) }
                 }}
-              </app-bar-progress>
+              </ff-bar-progress>
             </button>
           }
         </div>
@@ -259,17 +259,17 @@
                   }}
                 </span>
 
-                <app-bar-progress
-                  color="xp"
+                <ff-bar-progress
+                  fillClass="text-xp"
                   [value]="tradeskill.xpCurrent"
                   [max]="tradeskill.xpMaximum"
                 >
-                  <app-text-number-tween [value]="tradeskill.xpCurrent" />
+                  <ff-text-number-tween [value]="tradeskill.xpCurrent" />
                   /{{ tradeskill.xpMaximum | number }}
-                </app-bar-progress>
+                </ff-bar-progress>
 
                 @if (tradeskill.hasQueue) {
-                  <app-bar-progress
+                  <ff-bar-progress
                     color="primary"
                     [value]="tradeskill.overallPercent"
                     [max]="tradeskill.activePercent"
@@ -285,7 +285,7 @@
                     }}
                     ·
                     {{ tradeskill.totalRemainingLabel }}
-                  </app-bar-progress>
+                  </ff-bar-progress>
                 } @else {
                   <div class="relative w-full h-4 type-meta text-shadow-black">
                     {{ 'playKingdomHome.notCurrentlyCrafting' | t }}

@@ -1,4 +1,4 @@
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import type { NotificationCategory } from '@interfaces';
 import { Subject } from 'rxjs';
 
@@ -11,22 +11,22 @@ const notification = new Subject<{
 export const notification$ = notification.asObservable();
 
 export function notify(category: NotificationCategory, message: string): void {
-  if (!isPageVisible()) return;
+  if (!ffIsPageVisible()) return;
 
   notification.next({ message, type: 'info', category });
 }
 
 export function notifyError(message: string): void {
-  if (!isPageVisible()) return;
+  if (!ffIsPageVisible()) return;
   notification.next({ message, type: 'error', category: 'Error' });
 }
 
 export function notifyWarning(message: string): void {
-  if (!isPageVisible()) return;
+  if (!ffIsPageVisible()) return;
   notification.next({ message, type: 'warning', category: 'Warning' });
 }
 
 export function notifySuccess(message: string, onClick?: () => void): void {
-  if (!isPageVisible()) return;
+  if (!ffIsPageVisible()) return;
   notification.next({ message, type: 'success', category: 'Success', onClick });
 }

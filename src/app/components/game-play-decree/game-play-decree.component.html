@@ -393,7 +393,7 @@
         <ul
           cdkDropList
           class="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto py-1"
-          appListReflow
+          ffListReflow
           [cdkDropListSortPredicate]="canDropAt"
           (cdkDropListDropped)="onDrop($event)"
           [ffReorderMin]="pinnedClauseCount()"
@@ -411,7 +411,7 @@
               ffFocusRow
               [ffReorderItemDisabled]="isPinned"
               [cdkDragScale]="uiScale()"
-              appListReflowDrag
+              ffListReflowDrag
               class="flex flex-row items-center gap-2 p-2 mx-1 bg-base-200"
               [class.outline-2]="
                 isActiveClause || editingClauseId() === clause.id

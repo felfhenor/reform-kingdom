@@ -1,18 +1,10 @@
+import type { FFProgressColor } from '@ff/interfaces/ff-ui';
 import type { Tradeskill } from '@interfaces/tradeskill';
 
-export type DaisyColor =
-  'primary' | 'neutral' | 'info' | 'success' | 'warning' | 'error';
-
-export type ResourceBarColor = 'hp' | 'ep' | 'xp' | 'reputation' | 'shield';
-
-export type ProgressBarColor = DaisyColor | ResourceBarColor | 'muted';
-
 export type ArmoryFillColor = Extract<
-  ProgressBarColor,
+  FFProgressColor,
   'muted' | 'success' | 'warning' | 'error'
 >;
-
-export type ProgressBarSize = 'default' | 'sm' | 'md';
 
 export interface SplitButtonOption<T> {
   value: T;

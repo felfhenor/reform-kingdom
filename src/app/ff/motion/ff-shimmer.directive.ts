@@ -1,12 +1,12 @@
 import { DestroyRef, Directive, ElementRef, inject } from '@angular/core';
-import { AnimationService } from '@services/animation.service';
+import { FFMotionService } from '@ff/motion/ff-motion.service';
 
 @Directive({
-  selector: '[appShimmer]',
+  selector: '[ffShimmer]',
 })
-export class ShimmerDirective {
+export class FFShimmerDirective {
   constructor() {
-    const anim = inject(AnimationService).shimmer(
+    const anim = inject(FFMotionService).shimmer(
       inject(ElementRef<HTMLElement>).nativeElement,
     );
     inject(DestroyRef).onDestroy(() => anim.cancel());

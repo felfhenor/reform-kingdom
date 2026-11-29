@@ -31,7 +31,7 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { SlotEdictComponent } from '@components/slot-edict/slot-edict.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { PARTY_SIZE_MAX } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
@@ -134,7 +134,7 @@ const heroPickSchema = schema<HeroPick>((hero) => {
     RowEdictComponent,
     SlotEdictComponent,
     DecimalPipe,
-    ListReflowDirective,
+    FFListReflowDirective,
   ],
   templateUrl: './game-setup-world.component.html',
   styleUrl: './game-setup-world.component.scss',

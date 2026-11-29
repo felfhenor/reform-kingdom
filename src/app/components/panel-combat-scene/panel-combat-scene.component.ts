@@ -37,7 +37,7 @@ import { IconComponent } from '@components/icon/icon.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { StatusElementPoolComponent } from '@components/status-element-pool/status-element-pool.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import {
   combatManualAction,
@@ -82,7 +82,7 @@ import { AnimationService } from '@services/animation.service';
     CardStatusCombatantComponent,
     DecimalPipe,
     IconComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
     SFXDirective,
     FFSlotIconBlankComponent,
     StatusElementPoolComponent,

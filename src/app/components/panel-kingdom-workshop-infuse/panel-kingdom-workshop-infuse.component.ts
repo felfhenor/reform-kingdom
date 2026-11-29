@@ -27,7 +27,7 @@ import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { FFSlotButtonContainerComponent } from '@ff/components/slot-button-container/slot-button-container.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -68,7 +68,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     FFKeyboardDirective,
     FFFocusOnChangeDirective,
     FFBlankSlateComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
     FFSlotButtonContainerComponent,
     CurrencyCostComponent,
     RowInfusedMaterialsComponent,

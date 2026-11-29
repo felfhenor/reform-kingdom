@@ -16,7 +16,7 @@ import {
 import { electronWindowOnSaveBeforeClose } from '@helpers/engine/electron-window.ui';
 import { notifyError } from '@helpers/engine/notify';
 import { steamAchievementsSync } from '@helpers/engine/steam';
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import { gameloop } from '@helpers/gameloop';
 import { migrateOptionsState } from '@helpers/migrate';
 import { savefileLoad } from '@helpers/savefile/savefile-load';
@@ -117,7 +117,7 @@ export class GamestateService {
   private saveWhenHidden() {
     const onVisibilityChange = () => {
       // Hidden-tab loop runs skip the repaint (see doGameloop), so catch the UI up the moment it can be seen again.
-      if (isPageVisible()) {
+      if (ffIsPageVisible()) {
         this.applicationRef.tick();
         return;
       }
@@ -162,7 +162,7 @@ export class GamestateService {
       }
 
       // Nothing can see a hidden page, so skip the full-app change detection pass; becoming visible forces one.
-      if (isPageVisible()) applicationRef.tick();
+      if (ffIsPageVisible()) applicationRef.tick();
     }
 
     void runLoop(1);
@@ -170,7 +170,7 @@ export class GamestateService {
     interval(GAMELOOP_INTERVAL_MS).subscribe(() => {
       if (lastRunTime <= 0 || !this.hasLoaded() || isRunning) return;
 
-      if (!isPageVisible() && !getOption('runInBackground')) {
+      if (!ffIsPageVisible() && !getOption('runInBackground')) {
         return;
       }
 

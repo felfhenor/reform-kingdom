@@ -16,7 +16,7 @@ import { DetailBestiaryMonsterComponent } from '@components/detail-bestiary-mons
 import { IconComponent } from '@components/icon/icon.component';
 import { IconUnknownComponent } from '@components/icon-unknown/icon-unknown.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
-import { ListReflowDirective } from '@directives/list-reflow.directive';
+import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { TippyDirective } from '@ngneat/helipopper';
 import { SFXDirective } from '@directives/sfx.directive';
@@ -41,7 +41,7 @@ import type { BestiaryEntry, MonsterId } from '@interfaces';
     IconComponent,
     IconUnknownComponent,
     ButtonKingdomBackComponent,
-    ListReflowDirective,
+    FFListReflowDirective,
     FFListRowDirective,
     SFXDirective,
     FFSlotIconBlankComponent,

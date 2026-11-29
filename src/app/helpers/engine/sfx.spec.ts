@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@helpers/engine/page-visibility', () => ({
-  isPageVisible: vi.fn(),
+vi.mock('@ff/dom/ff-page-visibility', () => ({
+  ffIsPageVisible: vi.fn(),
 }));
 
 import { GAME_SFX_MIN_INTERVAL_MS } from '@helpers/config';
-import { isPageVisible } from '@helpers/engine/page-visibility';
+import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
 import { playGameSFX, sfx$ } from '@helpers/engine/sfx';
 import type { SFX } from '@interfaces';
 
@@ -27,7 +27,7 @@ describe('playGameSFX', () => {
   });
 
   it('drops the sound while the page is hidden', () => {
-    vi.mocked(isPageVisible).mockReturnValue(false);
+    vi.mocked(ffIsPageVisible).mockReturnValue(false);
     const { played, stop } = capturePlayed();
 
     playGameSFX('victory');
@@ -37,7 +37,7 @@ describe('playGameSFX', () => {
   });
 
   it('plays a sound once per interval, throttling each sound separately', () => {
-    vi.mocked(isPageVisible).mockReturnValue(true);
+    vi.mocked(ffIsPageVisible).mockReturnValue(true);
     const { played, stop } = capturePlayed();
 
     playGameSFX('item-get-major');

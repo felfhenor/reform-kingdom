@@ -12,7 +12,7 @@ import {
   inject,
 } from '@angular/core';
 import { AtlasAnimationComponent } from '@components/atlas-animation/atlas-animation.component';
-import { BarProgressComponent } from '@components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
 import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
@@ -22,7 +22,7 @@ import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-ki
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
-import { TextNumberTweenComponent } from '@components/text-number-tween/text-number-tween.component';
+import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { SFXDirective } from '@directives/sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
@@ -84,8 +84,8 @@ type EntryStatusDisplay = {
     FFCardPageComponent,
     ButtonKingdomBackComponent,
     AtlasAnimationComponent,
-    BarProgressComponent,
-    TextNumberTweenComponent,
+    FFBarProgressComponent,
+    FFTextNumberTweenComponent,
     IconComponent,
     SpriteNodeComponent,
     DecimalPipe,

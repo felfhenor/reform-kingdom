@@ -1,10 +1,26 @@
 import {
   FF_I18N_DEFAULTS,
+  ffReducedMotionDefault,
   ffSelectSearchTextDefault,
   ffTranslateDefault,
 } from '@ff/input/ff-defaults';
 import type { FFI18nKey } from '@ff/interfaces/ff-input';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+describe('ffReducedMotionDefault', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('follows the prefers-reduced-motion media query', () => {
+    const matchMedia = vi.fn((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+    }));
+    vi.stubGlobal('matchMedia', matchMedia);
+    expect(ffReducedMotionDefault()).toBe(true);
+
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    expect(ffReducedMotionDefault()).toBe(false);
+  });
+});
 
 describe('ffTranslateDefault', () => {
   it('returns non-empty English for every key', () => {

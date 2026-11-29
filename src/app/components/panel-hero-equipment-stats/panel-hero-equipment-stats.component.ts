@@ -40,7 +40,7 @@ import {
   type StatusEffectTag,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { injectTweenedNumber } from '@services/animation.service';
+import { ffInjectTweenedNumber } from '@ff/motion/ff-tweened-number';
 
 @Component({
   selector: 'app-panel-hero-equipment-stats',
@@ -71,46 +71,46 @@ export class PanelHeroEquipmentStatsComponent {
   public monsterTypeDimension = MonsterTypeDimension;
 
   // Fixed key sets, so each stat's tween is created once here rather than per
-  // @for row - injectTweenedNumber needs a stable injection context to attach to.
+  // @for row - ffInjectTweenedNumber needs a stable injection context to attach to.
   private tweenedStats = Object.fromEntries(
     StatOrder.map((stat) => [
       stat,
-      injectTweenedNumber(() => this.character().stats[stat]),
+      ffInjectTweenedNumber(() => this.character().stats[stat]),
     ]),
   ) as Record<BaseStat, Signal<number>>;
 
   private tweenedCombatStats = Object.fromEntries(
     CombatStatDimension.order.map((stat) => [
       stat,
-      injectTweenedNumber(() => this.combatStats()[stat] ?? 0),
+      ffInjectTweenedNumber(() => this.combatStats()[stat] ?? 0),
     ]),
   ) as Record<CombatStat, Signal<number>>;
 
   private tweenedResistances = Object.fromEntries(
     StatusEffectTagDimension.order.map((stat) => [
       stat,
-      injectTweenedNumber(() => this.resistances()[stat] ?? 0),
+      ffInjectTweenedNumber(() => this.resistances()[stat] ?? 0),
     ]),
   ) as Record<StatusEffectTag, Signal<number>>;
 
   private tweenedElementalResistances = Object.fromEntries(
     ElementResistanceDimension.order.map((element) => [
       element,
-      injectTweenedNumber(() => this.elementalResistances()[element]),
+      ffInjectTweenedNumber(() => this.elementalResistances()[element]),
     ]),
   ) as Record<GameElement, Signal<number>>;
 
   private tweenedElementalBoons = Object.fromEntries(
     ElementBoonDimension.order.map((element) => [
       element,
-      injectTweenedNumber(() => this.elementalBoons()[element]),
+      ffInjectTweenedNumber(() => this.elementalBoons()[element]),
     ]),
   ) as Record<GameElement, Signal<number>>;
 
   private tweenedMonsterTypeDamage = Object.fromEntries(
     MonsterTypeDimension.order.map((type) => [
       type,
-      injectTweenedNumber(() => this.monsterTypeDamage()[type]),
+      ffInjectTweenedNumber(() => this.monsterTypeDamage()[type]),
     ]),
   ) as Record<MonsterType, Signal<number>>;
 
