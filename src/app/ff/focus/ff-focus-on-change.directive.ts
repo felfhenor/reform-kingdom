@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
 import {
   afterNextRender,
   Directive,
@@ -21,6 +21,7 @@ const STEP_BACK_PRIORITY = 5;
   selector: '[ffFocusOnChange]',
 })
 export class FFFocusOnChangeDirective {
+  private readonly t = inject(FF_TRANSLATE);
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
@@ -51,7 +52,7 @@ export class FFFocusOnChangeDirective {
         element: this.host,
         priority: this.ffFocusOnChangePriority(),
         enabled: () => this.canStepBack(),
-        label: t('gamepad.back'),
+        label: () => this.t('gamepad.back'),
       });
       onCleanup(unregister);
     });

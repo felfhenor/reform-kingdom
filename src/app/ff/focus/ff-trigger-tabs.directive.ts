@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
 import { Directive, ElementRef, inject } from '@angular/core';
 import { FFFocusService } from '@ff/focus/ff-focus.service';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
@@ -14,6 +14,7 @@ const SELECTED_TAB_SELECTOR =
   selector: '[ffTriggerTabs]',
 })
 export class FFTriggerTabsDirective {
+  private readonly t = inject(FF_TRANSLATE);
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly focus = inject(FFFocusService);
@@ -23,7 +24,7 @@ export class FFTriggerTabsDirective {
       element: this.host,
       priority: TAB_STRIP_PRIORITY,
       enabled: () => this.tabs().length > 1,
-      label: t('ffTriggerTabsDirective.switchTab'),
+      label: () => this.t('ffTriggerTabsDirective.switchTab'),
     };
     ffGamepadOn('subPrev', () => this.step(-1), options);
     ffGamepadOn('subNext', () => this.step(1), options);

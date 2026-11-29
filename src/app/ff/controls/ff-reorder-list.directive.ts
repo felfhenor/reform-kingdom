@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
 import {
   contentChildren,
   DestroyRef,
@@ -42,6 +42,7 @@ const BLOCKED_ACTIONS: FFGamepadAction[] = [
   host: { '(focusout)': 'onFocusOut($event)' },
 })
 export class FFReorderListDirective {
+  private readonly t = inject(FF_TRANSLATE);
   private readonly ffInput = inject(FFInputService);
   private readonly focus = inject(FFFocusService);
   private readonly host =
@@ -92,19 +93,19 @@ export class FFReorderListDirective {
     return [
       this.ffInput.register('up', () => this.move(-1), {
         ...options,
-        label: t('gamepad.move'),
+        label: () => this.t('gamepad.move'),
       }),
       this.ffInput.register('down', () => this.move(1), {
         ...options,
-        label: t('gamepad.move'),
+        label: () => this.t('gamepad.move'),
       }),
       this.ffInput.register('confirm', () => this.drop(), {
         ...options,
-        label: t('gamepad.drop'),
+        label: () => this.t('gamepad.drop'),
       }),
       this.ffInput.register('back', () => this.cancel(), {
         ...options,
-        label: t('gamepad.cancel'),
+        label: () => this.t('gamepad.cancel'),
       }),
       ...BLOCKED_ACTIONS.map((action) =>
         this.ffInput.register(action, () => undefined, options),

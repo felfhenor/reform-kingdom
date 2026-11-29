@@ -99,6 +99,29 @@ export interface FFButtonFeedback {
   hover: (offset: number) => void;
 }
 
+export type FFI18nKey =
+  | 'gamepad.adjust'
+  | 'gamepad.back'
+  | 'gamepad.cancel'
+  | 'gamepad.choose'
+  | 'gamepad.drop'
+  | 'gamepad.edit'
+  | 'gamepad.move'
+  | 'gamepad.none'
+  | 'gamepad.page'
+  | 'gamepad.select'
+  | 'gamepad.type'
+  | 'numberPopup.done'
+  | 'ffTriggerTabsDirective.switchTab';
+
+export type FFTranslate = (key: FFI18nKey) => string;
+
+// Text an ng-select option is searched by; lets the host search translated labels.
+export type FFSelectSearchText = (
+  option: unknown,
+  bindLabel?: string,
+) => string;
+
 export type FFControllerFamilyResolver = () => Promise<
   FFControllerFamily | undefined
 >;

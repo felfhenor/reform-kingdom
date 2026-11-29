@@ -1,9 +1,8 @@
-import { t } from '@helpers/i18n/i18n';
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { FF_DIRECTIONS } from '@ff/input/ff-action-map';
 import { FFInputService } from '@ff/input/ff-input.service';
 import { ffNearestInDirection, ffNearestTo } from '@ff/input/ff-spatial-nav';
-import { FF_BUTTON_FEEDBACK } from '@ff/input/ff-tokens';
+import { FF_BUTTON_FEEDBACK, FF_TRANSLATE } from '@ff/input/ff-tokens';
 import type {
   FFDirection,
   FFRect,
@@ -57,6 +56,7 @@ function hasSize(element: HTMLElement): boolean {
 
 @Injectable({ providedIn: 'root' })
 export class FFFocusService {
+  private readonly t = inject(FF_TRANSLATE);
   private readonly input = inject(FFInputService);
   private readonly feedback = inject(FF_BUTTON_FEEDBACK, { optional: true });
 
@@ -81,7 +81,7 @@ export class FFFocusService {
       this.input.register('confirm', () => this.focusedInScope()?.click(), {
         priority: FOCUS_PRIORITY,
         enabled: () => !!this.focusedInScope(),
-        label: t('gamepad.select'),
+        label: () => this.t('gamepad.select'),
       }),
       this.input.onRefresh(() => this.syncScope()),
       this.input.setElementFilter((element) =>

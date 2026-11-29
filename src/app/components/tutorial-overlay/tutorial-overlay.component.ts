@@ -187,7 +187,7 @@ export class TutorialOverlayComponent {
       ...whileShown,
       enabled: () =>
         this.isReadyToRender() && this.stepView()?.totalSteps === 1,
-      label: t('gamepad.close'),
+      label: () => t('gamepad.close'),
     });
   }
 

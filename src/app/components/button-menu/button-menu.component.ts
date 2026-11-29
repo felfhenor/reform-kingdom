@@ -58,7 +58,7 @@ export class ButtonMenuComponent {
       element: host,
       priority: GAMEPAD_PRIORITY.popover,
       enabled: () => this.isOpen(),
-      label: t('gamepad.close'),
+      label: () => t('gamepad.close'),
     });
 
     document.addEventListener('pointerdown', onPointerDown, { capture: true });

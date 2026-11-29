@@ -360,7 +360,7 @@ export class PanelMapNodeComponent {
       element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
       priority: GAMEPAD_PRIORITY.pageMode,
       enabled: () => !!this.node(),
-      label: t('gamepad.close'),
+      label: () => t('gamepad.close'),
     });
   }
 

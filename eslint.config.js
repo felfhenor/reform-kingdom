@@ -69,6 +69,29 @@ module.exports = defineConfig([
     },
   },
   {
+    // ff/ ships as its own library, so it may not reach into app aliases; bare scopes must be negated too.
+    files: ['src/app/ff/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            '..*',
+            '@*',
+            '!@ff',
+            '!@ff/**',
+            '!@angular',
+            '!@angular/**',
+            '!@ng-select',
+            '!@ng-select/**',
+            '!@ngneat',
+            '!@ngneat/**',
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.html'],
     extends: [
       angular.configs.templateRecommended,

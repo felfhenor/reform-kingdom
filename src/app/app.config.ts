@@ -1,12 +1,17 @@
 import {
   FF_BUTTON_FEEDBACK,
   FF_CONTROLLER_FAMILY_RESOLVER,
+  FF_SELECT_SEARCH_TEXT,
   FF_TEXT_KEYBOARD,
+  FF_TRANSLATE,
 } from '@ff/input/ff-tokens';
+import type { FFSelectSearchText, FFTranslate } from '@ff/interfaces/ff-input';
 import {
   ffButtonFeedbackSfx,
   ffSteamControllerFamily,
 } from '@helpers/engine/ff-bridge.ui';
+import { t } from '@helpers/i18n/i18n';
+import { selectOptionSearchText } from '@helpers/i18n/i18n-content.ui';
 import type { ApplicationConfig } from '@angular/core';
 import {
   APP_INITIALIZER,
@@ -73,6 +78,12 @@ export const appConfig: ApplicationConfig = {
     {
       provide: FF_TEXT_KEYBOARD,
       useFactory: () => (steamCanShowKeyboard() ? steamShowKeyboard : null),
+    },
+    // useValue is untyped; satisfies keeps FF keys checked against the app's i18n keys.
+    { provide: FF_TRANSLATE, useValue: t satisfies FFTranslate },
+    {
+      provide: FF_SELECT_SEARCH_TEXT,
+      useValue: selectOptionSearchText satisfies FFSelectSearchText,
     },
     {
       provide: EVENT_MANAGER_PLUGINS,

@@ -129,7 +129,7 @@ export class SlotEquipmentComponent {
         this.showUnequipHint() &&
         !!this.equippedItem() &&
         host.contains(document.activeElement),
-      label: t('gamepad.unequip'),
+      label: () => t('gamepad.unequip'),
     });
   }
 

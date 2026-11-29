@@ -200,7 +200,7 @@ export class NavbarComponent {
   constructor() {
     const viewCycle = {
       enabled: () => isSetup() && !modalHasAnyOpen(),
-      label: t('navbar.switchView'),
+      label: () => t('navbar.switchView'),
     };
     ffGamepadOn('tabPrev', () => this.cycleGamePlayView(-1), viewCycle);
     ffGamepadOn('tabNext', () => this.cycleGamePlayView(1), viewCycle);
@@ -217,12 +217,12 @@ export class NavbarComponent {
     ffGamepadOn('back', () => void this.leaveSwal()?.fire(), {
       priority: GAMEPAD_PRIORITY.page,
       enabled: () => !isSetup(),
-      label: t('gamepad.back'),
+      label: () => t('gamepad.back'),
     });
     ffGamepadOn('back', () => this.closePauseMenu(), {
       priority: GAMEPAD_PRIORITY.pauseMenu,
       enabled: () => modalIsTopmost('pause-menu'),
-      label: t('gamepad.resume'),
+      label: () => t('gamepad.resume'),
     });
   }
 

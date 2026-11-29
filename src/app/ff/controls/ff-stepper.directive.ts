@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
 import {
   DestroyRef,
   Directive,
@@ -23,6 +23,7 @@ function ffNumberAttribute(value: string): number | undefined {
   selector: 'input[ffStepper]',
 })
 export class FFStepperDirective {
+  private readonly t = inject(FF_TRANSLATE);
   private readonly host =
     inject<ElementRef<HTMLInputElement>>(ElementRef).nativeElement;
   private readonly popup = inject(FFNumberPopupService);
@@ -42,7 +43,7 @@ export class FFStepperDirective {
         (row
           ? row.contains(document.activeElement)
           : document.activeElement === host),
-      label: t('gamepad.edit'),
+      label: () => this.t('gamepad.edit'),
     });
     inject(DestroyRef).onDestroy(() => {
       if (this.request) this.popup.closeIf(this.request);

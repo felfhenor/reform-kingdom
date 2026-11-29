@@ -1,5 +1,5 @@
-import { t } from '@helpers/i18n/i18n';
-import { selectOptionMatches } from '@helpers/i18n/i18n-content.ui';
+import { FF_SELECT_SEARCH_TEXT, FF_TRANSLATE } from '@ff/input/ff-tokens';
+import { ffSelectSearchMatches } from '@ff/controls/ff-select-search';
 import {
   DestroyRef,
   Directive,
@@ -23,6 +23,8 @@ import { NgSelectComponent } from '@ng-select/ng-select';
   host: { class: 'ff-select ff-focus-host' },
 })
 export class FFSelectDirective {
+  private readonly t = inject(FF_TRANSLATE);
+  private readonly searchText = inject(FF_SELECT_SEARCH_TEXT);
   private readonly select = inject(NgSelectComponent);
   private readonly popup = inject(FFSelectPopupService);
   private readonly element =
@@ -36,7 +38,10 @@ export class FFSelectDirective {
   constructor() {
     // A bound [searchFn] still wins: it replaces this when its input is set.
     this.select.searchFn.set((term: string, option: unknown) =>
-      selectOptionMatches(term, option, this.select.bindLabel()),
+      ffSelectSearchMatches(
+        term,
+        this.searchText(option, this.select.bindLabel()),
+      ),
     );
 
     const element = this.element;
@@ -44,7 +49,7 @@ export class FFSelectDirective {
       element,
       enabled: () =>
         element.contains(document.activeElement) && !this.select.disabled(),
-      label: t('gamepad.choose'),
+      label: () => this.t('gamepad.choose'),
     });
     inject(DestroyRef).onDestroy(() => {
       if (this.request) this.popup.closeIf(this.request);
@@ -79,7 +84,7 @@ export class FFSelectDirective {
     const select = this.select;
     if (!select.clearable() || !select.hasValue) return undefined;
     return {
-      label: select.placeholder() || t('gamepad.none'),
+      label: select.placeholder() || this.t('gamepad.none'),
       run: () => select.handleClearClick(),
     };
   }

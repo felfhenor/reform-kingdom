@@ -1,9 +1,25 @@
 import { InjectionToken } from '@angular/core';
+import {
+  ffSelectSearchTextDefault,
+  ffTranslateDefault,
+} from '@ff/input/ff-defaults';
 import type {
   FFButtonFeedback,
   FFControllerFamilyResolver,
+  FFSelectSearchText,
   FFTextKeyboard,
+  FFTranslate,
 } from '@ff/interfaces/ff-input';
+
+export const FF_TRANSLATE = new InjectionToken<FFTranslate>('FF_TRANSLATE', {
+  providedIn: 'root',
+  factory: () => ffTranslateDefault,
+});
+
+export const FF_SELECT_SEARCH_TEXT = new InjectionToken<FFSelectSearchText>(
+  'FF_SELECT_SEARCH_TEXT',
+  { providedIn: 'root', factory: () => ffSelectSearchTextDefault },
+);
 
 export const FF_BUTTON_FEEDBACK = new InjectionToken<FFButtonFeedback>(
   'FF_BUTTON_FEEDBACK',

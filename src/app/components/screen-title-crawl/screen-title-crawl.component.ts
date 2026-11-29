@@ -83,7 +83,7 @@ export class ScreenTitleCrawlComponent {
     ffGamepadOn('confirm', () => this.startSkipHold(), {
       priority: GAMEPAD_PRIORITY.overlay,
       enabled: () => !modalHasAnyOpen(),
-      label: t('screenTitleCrawl.holdToSkip2'),
+      label: () => t('screenTitleCrawl.holdToSkip2'),
       onRelease: () => this.cancelSkipHold(),
     });
     inject(DestroyRef).onDestroy(() => {

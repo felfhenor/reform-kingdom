@@ -46,7 +46,7 @@ export class ButtonKingdomBackComponent {
     ffGamepadOn('back', () => this.back(), {
       priority: GAMEPAD_PRIORITY.page,
       element: inject<ElementRef<HTMLElement>>(ElementRef).nativeElement,
-      label: t('gamepad.back'),
+      label: () => t('gamepad.back'),
     });
   }
 

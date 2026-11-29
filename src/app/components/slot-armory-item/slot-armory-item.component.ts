@@ -72,7 +72,7 @@ export class SlotArmoryItemComponent {
     ffGamepadOn('details', () => this.toggleSelect.emit(true), {
       element: host,
       enabled: () => this.sellMode() && host.contains(document.activeElement),
-      label: t('slotArmoryItem.selectRange'),
+      label: () => t('slotArmoryItem.selectRange'),
     });
   }
 }

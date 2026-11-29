@@ -83,7 +83,7 @@ export function gamepadBindHeroCycle(
   const options = {
     element,
     enabled: () => partyIds().length > 1 && !modalHasAnyOpen(),
-    label: t('gamepad.switchHero'),
+    label: () => t('gamepad.switchHero'),
   };
   const step = (direction: 1 | -1) => {
     const id = currentId();
@@ -184,13 +184,13 @@ export function gamepadBindInspectTips(
   });
   ffGamepadOn('back', () => show(undefined), {
     ...options,
-    label: t('gamepad.close'),
+    label: () => t('gamepad.close'),
   });
   FF_DIRECTIONS.forEach((direction) => {
     const step = direction === 'left' || direction === 'up' ? -1 : 1;
     ffGamepadOn(direction, () => show(cycleStep(stops(), shown, step)), {
       ...options,
-      label: t('gamepad.browse'),
+      label: () => t('gamepad.browse'),
     });
   });
 }

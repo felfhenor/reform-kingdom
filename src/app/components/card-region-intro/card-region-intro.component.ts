@@ -94,7 +94,7 @@ export class CardRegionIntroComponent {
     ffGamepadOn('back', () => this.dismiss(), {
       priority: GAMEPAD_PRIORITY.overlay,
       enabled: () => !!this.region() && !this.isDismissing,
-      label: t('gamepad.dismiss'),
+      label: () => t('gamepad.dismiss'),
     });
     const onVisibilityChange = () => this.isPageShown.set(!document.hidden);
 

@@ -370,7 +370,7 @@ export class PanelCombatSceneComponent {
     ffGamepadOn('back', () => this.cancelPick(), {
       priority: GAMEPAD_PRIORITY.popover,
       enabled: () => !!this.pendingSkillId(),
-      label: t('gamepad.cancel'),
+      label: () => t('gamepad.cancel'),
     });
     // After Cancel, so B closes an open inspect before it drops the picked skill.
     gamepadBindInspectTips('.scene-combatant', () => !this.isResolving());

@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
 import {
   computed,
   Directive,
@@ -16,6 +16,7 @@ import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
   host: { '[class.ff-reorder-grabbed]': 'isGrabbed()' },
 })
 export class FFReorderItemDirective {
+  private readonly t = inject(FF_TRANSLATE);
   private readonly list = inject(forwardRef(() => FFReorderListDirective));
   private readonly host =
     inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -33,7 +34,7 @@ export class FFReorderItemDirective {
         !this.ffReorderItemDisabled() &&
         !this.list.grab() &&
         host.contains(document.activeElement),
-      label: t('gamepad.move'),
+      label: () => this.t('gamepad.move'),
     });
   }
 }

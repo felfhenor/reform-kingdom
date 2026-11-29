@@ -1,8 +1,8 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
+import { FF_TRANSLATE } from '@ff/input/ff-tokens';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
+  computed,
   Component,
   effect,
   inject,
@@ -36,7 +36,6 @@ const BLOCKED_ACTIONS: FFGamepadAction[] = [
   selector: 'ff-number-popup',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    TPipe,
     DecimalPipe,
     FFButtonComponent,
     FFInputPromptComponent,
@@ -83,9 +82,9 @@ const BLOCKED_ACTIONS: FFGamepadAction[] = [
             ffButton="ui-success"
             ffPadAction="confirm"
             [ffPadPriority]="priority()"
-            [ffPadLabel]="'numberPopup.done' | t"
+            [ffPadLabel]="doneLabel()"
           >
-            {{ 'numberPopup.done' | t }}
+            {{ doneLabel() }}
           </button>
         </div>
       </div>
@@ -93,11 +92,15 @@ const BLOCKED_ACTIONS: FFGamepadAction[] = [
   `,
 })
 export class FFNumberPopupComponent {
+  private readonly t = inject(FF_TRANSLATE);
   protected readonly popup = inject(FFNumberPopupService);
   private readonly ffInput = inject(FFInputService);
 
   // Must outrank modal-close and page bindings, since the popup can open over either.
   public priority = input<number>(0);
+
+  // Built before the language loads, so it must re-read once it does.
+  protected readonly doneLabel = computed(() => this.t('numberPopup.done'));
 
   protected draft = linkedSignal(() => this.popup.request()?.value ?? 0);
 
@@ -109,11 +112,11 @@ export class FFNumberPopupComponent {
       const unregisters = [
         this.ffInput.register('left', () => this.adjust(-1), {
           ...options,
-          label: t('gamepad.adjust'),
+          label: () => this.t('gamepad.adjust'),
         }),
         this.ffInput.register('right', () => this.adjust(1), {
           ...options,
-          label: t('gamepad.adjust'),
+          label: () => this.t('gamepad.adjust'),
         }),
         this.ffInput.register('subPrev', () => this.step(-FAST_STEPS), {
           ...options,
@@ -125,7 +128,7 @@ export class FFNumberPopupComponent {
         }),
         this.ffInput.register('back', () => this.cancel(), {
           ...options,
-          label: t('gamepad.cancel'),
+          label: () => this.t('gamepad.cancel'),
         }),
         ...BLOCKED_ACTIONS.map((action) =>
           this.ffInput.register(action, () => undefined, options),
