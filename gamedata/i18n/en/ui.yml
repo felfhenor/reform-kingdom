@@ -2260,7 +2260,7 @@ skillTreeLayout:
   combatOrdersTurnedOff: Combat Orders that use a forgotten skill will be turned off.
   willForgetEverySkillSpec: '{{ name }} will forget every {{ name2 }} skill, ability and bonus they learned, including their {{ spec }} specialization, and get all {{ refund }} SP back.'
 museum:
-  unmetTrader: an unmet trader
+  unmetTrader: an unmet {{ category }} trader
   craftingSource: Crafting ({{ tradeskill }} Lv. {{ level }})
   unknownTradeskill: Unknown
   unknownSource: Unknown

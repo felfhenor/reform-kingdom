@@ -11,4 +11,14 @@ describe('i18nContentFields', () => {
     });
     expect(i18nContentFields(entry, 'affix')).toEqual({ name: 'Cure II' });
   });
+
+  it('lists a category only for caravan traders', () => {
+    const entry = { name: 'Juke Itos', category: 'Goblem' };
+
+    expect(i18nContentFields(entry, 'caravantrader')).toEqual({
+      name: 'Juke Itos',
+      category: 'Goblem',
+    });
+    expect(i18nContentFields(entry, 'skill')).toEqual({ name: 'Juke Itos' });
+  });
 });

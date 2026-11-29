@@ -1,5 +1,6 @@
 import {
   I18N_CONTENT_FIELDS,
+  I18N_TYPE_FIELDS,
   i18nContentFieldText,
 } from '@helpers/i18n/i18n-fields';
 import { i18nPlaceholdersMatch } from '@helpers/i18n/i18n-text';
@@ -61,7 +62,8 @@ function i18nValidateEntry(
   Object.entries(fields).forEach(([path, text]) => {
     const english = i18nContentFieldText(entry, path, type);
     const field = path.split('.').pop() ?? '';
-    const isField = I18N_CONTENT_FIELDS.includes(field) || path === 'family';
+    const isField =
+      I18N_CONTENT_FIELDS.includes(field) || path === I18N_TYPE_FIELDS[type];
     if (english === undefined || !isField) {
       result.warnings.push(`${where} ${path}: not translatable text.`);
       return;

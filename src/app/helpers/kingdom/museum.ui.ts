@@ -3,8 +3,9 @@ import {
   contentDescription,
   contentName,
   contentNameById,
+  contentText,
 } from '@helpers/i18n/i18n-content';
-import { getEntriesByType } from '@helpers/content/content';
+import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
 import { isRecipeDiscovered } from '@helpers/crafting/recipes';
 import {
@@ -33,6 +34,8 @@ import {
   worldNodeLocationHint,
 } from '@helpers/world-node/world-nodes';
 import type {
+  CaravanTraderContent,
+  CaravanTraderId,
   CollectibleContent,
   CollectibleId,
   CollectibleSource,
@@ -92,6 +95,11 @@ export function getMuseumCollectibleEntries(): MuseumCollectibleEntry[] {
   return orderBy(entries, [(entry) => contentName(entry.collectible)], ['asc']);
 }
 
+function traderCategory(traderId: CaravanTraderId): string {
+  const trader = getEntry<CaravanTraderContent>(traderId);
+  return trader ? contentText(trader, 'category') : '';
+}
+
 // Node sources always hint their region; other unknown sources stay hidden, except an unmet trader is hinted at without a name.
 function museumCollectibleSource(
   collectibleId: CollectibleId,
@@ -105,7 +113,12 @@ function museumCollectibleSource(
   if (known || isCollectibleSourceKnown(source)) return source;
 
   return source.type === 'trader'
-    ? { ...source, name: t('museum.unmetTrader') }
+    ? {
+        ...source,
+        name: t('museum.unmetTrader', {
+          category: traderCategory(source.traderId),
+        }),
+      }
     : undefined;
 }
 
