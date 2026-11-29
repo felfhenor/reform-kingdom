@@ -1,11 +1,11 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 
 @Component({
   selector: 'app-button-icons',
-  imports: [TPipe, FFSfxDirective],
+  imports: [FFButtonComponent, TPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './button-icons.component.html',
   styleUrl: './button-icons.component.scss',

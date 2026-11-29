@@ -1,9 +1,9 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ModalAchievementsComponent } from '@components/modal-achievements/modal-achievements.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 
 @Component({
@@ -11,11 +11,11 @@ import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
   host: { class: 'w-full' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     AnalyticsClickDirective,
     ModalAchievementsComponent,
     FFModalOpenDirective,
-    FFSfxDirective,
     FFTeleportToDirective,
   ],
   template: `
@@ -23,8 +23,7 @@ import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
       class="btn btn-neutral btn-block"
       ffModalOpen="achievements"
       appAnalyticsClick="Meta:Achievements"
-      ffSfx="ui-click"
-      [ffSfxTrigger]="['hover', 'click']"
+      ffButton="ui-click"
     >
       {{ 'buttonAchievements.achievements' | t }}
     </button>

@@ -28,7 +28,6 @@ import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-s
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { getEntry } from '@helpers/content/content';
@@ -77,7 +76,6 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     SweetAlert2Module,
     SlotRarityOutlineComponent,
     FFListRowDirective,
-    FFSfxDirective,
     FFButtonComponent,
     FFTeleportToDirective,
     RowCurrencyCostComponent,

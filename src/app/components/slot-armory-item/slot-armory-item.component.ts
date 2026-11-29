@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import {
   ChangeDetectionStrategy,
@@ -12,7 +13,6 @@ import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-v
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import {
   equipmentItemBonusCombatStats,
@@ -29,13 +29,13 @@ import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
   selector: 'app-slot-armory-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFAllowFocusDirective,
     RowEquipmentSellValueComponent,
     RowInfusedMaterialsComponent,
     TooltipItemPreviewComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
-    FFSfxDirective,
   ],
   templateUrl: './slot-armory-item.component.html',
   styleUrl: './slot-armory-item.component.scss',

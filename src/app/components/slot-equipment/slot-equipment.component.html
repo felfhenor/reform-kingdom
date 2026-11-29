@@ -8,8 +8,7 @@
   [class.outline-2]="!isSelected()"
   [class.outline-4]="isSelected()"
   (click)="slotClick.emit()"
-  ffSfx="ui-click"
-  [ffSfxTrigger]="['click', 'hover']"
+  ffButton="ui-click"
 >
   @if (!content) {
     <ff-slot-icon-blank>

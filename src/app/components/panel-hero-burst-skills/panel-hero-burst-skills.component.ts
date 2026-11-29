@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe } from '@angular/common';
@@ -13,7 +14,6 @@ import { RowElementChargesComponent } from '@components/row-element-charges/row-
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import {
   characterBurstSkillOptions,
@@ -29,13 +29,13 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-2' },
   imports: [
+    FFButtonComponent,
     TPipe,
     ContentNamePipe,
     FFBlankSlateComponent,
     DecimalPipe,
     FFListRowDirective,
     RowElementChargesComponent,
-    FFSfxDirective,
     SlotRarityOutlineComponent,
     TippyDirective,
     TooltipSkillPreviewComponent,

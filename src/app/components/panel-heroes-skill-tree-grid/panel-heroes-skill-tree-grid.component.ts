@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { contentShortName } from '@helpers/i18n/i18n-content';
@@ -18,7 +19,6 @@ import {
   viewChildren,
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFInputService } from '@ff/input/ff-input.service';
 import {
   SKILL_TREE_COLUMN_GAP,
@@ -50,12 +50,12 @@ import { TippyDirective } from '@ngneat/helipopper';
   selector: 'app-panel-heroes-skill-tree-grid',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     EnumLabelPipe,
     TPipe,
     DecimalPipe,
     IconItemPreviewComponent,
     NgTemplateOutlet,
-    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-heroes-skill-tree-grid.component.html',

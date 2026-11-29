@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
@@ -13,7 +14,6 @@ import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { heroTeachingsModalCharacterId } from '@helpers/engine/ui';
 import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
 import { worldPartyState } from '@helpers/state-game';
@@ -29,6 +29,7 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
   selector: 'app-modal-hero-teachings',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFBadgeCountComponent,
     TPipe,
     ContentNamePipe,
@@ -37,7 +38,6 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
     IconJobComponent,
     FFModalComponent,
     RowTrainerTeachingComponent,
-    FFSfxDirective,
     RowCurrencyCostComponent,
   ],
   templateUrl: './modal-hero-teachings.component.html',

@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe } from '@angular/common';
@@ -14,7 +15,6 @@ import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-ic
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipJobAbilityComponent } from '@components/tooltip-job-ability/tooltip-job-ability.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { combatOrderBlockedFamilies } from '@helpers/combat/combat-order-evaluation.ui';
@@ -42,6 +42,7 @@ import { skillEpCost } from '@helpers/hero/skill';
   selector: 'app-panel-hero-equipment-skills',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     ContentNamePipe,
     FFBlankSlateComponent,
@@ -51,7 +52,6 @@ import { skillEpCost } from '@helpers/hero/skill';
     TooltipJobAbilityComponent,
     FFButtonGlowDirective,
     FFSlotIconBlankComponent,
-    FFSfxDirective,
     FFSpotlightTargetDirective,
     DecimalPipe,
     FFIconComponent,

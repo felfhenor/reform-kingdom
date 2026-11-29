@@ -9,8 +9,7 @@
     [tpPlacement]="'right'"
     [aria-label]="'panelKingdomNav.kingdom' | t"
     (click)="kingdomSubviewClear()"
-    ffSfx="ui-click"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-click"
   >
     <app-icon-kingdom name="kingdom" class="zoom-row" />
   </button>
@@ -33,8 +32,7 @@
         [attr.aria-label]="item.entry.label"
         [attr.aria-current]="isActive ? 'page' : null"
         (click)="kingdomSubviewShow(item.entry.subview)"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         @if (item.entry.kind === 'tradeskill') {
           <div class="zoom-row">

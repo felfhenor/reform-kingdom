@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -8,7 +9,6 @@ import {
 } from '@angular/core';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { TooltipEdictComponent } from '@components/tooltip-edict/tooltip-edict.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { edictShortName } from '@helpers/edict/edict.ui';
 import type { EdictContent } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -18,10 +18,10 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
   selector: 'app-slot-edict',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     ContentNamePipe,
     FFAtlasImageComponent,
     NgTemplateOutlet,
-    FFSfxDirective,
     TippyDirective,
     TooltipEdictComponent,
   ],
@@ -61,8 +61,7 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
         [attr.aria-label]="e | contentName"
         [tp]="tooltip.template()"
         (click)="toggled.emit()"
-        [ffSfx]="blocked() ? 'ui-error' : 'ui-click'"
-        [ffSfxTrigger]="['click', 'hover']"
+        [ffButton]="blocked() ? 'ui-error' : 'ui-click'"
       >
         <ng-container [ngTemplateOutlet]="tile" />
       </button>

@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -14,7 +15,6 @@ import { FormsModule } from '@angular/forms';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { workersState } from '@helpers/state-game';
 import {
@@ -51,6 +51,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   selector: 'app-panel-kingdom-workers-assignment-node',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     NodeNamePipe,
     TPipe,
     FFSelectDirective,
@@ -63,7 +64,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     NgLabelTemplateDirective,
     OptionRewardComponent,
     SpriteNodeComponent,
-    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-kingdom-workers-assignment-node.component.html',

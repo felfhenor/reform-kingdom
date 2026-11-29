@@ -6,9 +6,8 @@
   (mouseenter)="currentColor = color"
   (mouseleave)="currentColor = '#ccc'"
   ffModalOpen="changelog"
-  ffSfx="ui-click"
-  [ffSfxOffset]="4"
-  [ffSfxTrigger]="['click', 'hover']"
+  ffButton="ui-click"
+  [ffSoundOffset]="4"
 >
   <ng-icon [name]="'tablerPackage'" [color]="currentColor || '#ccc'"></ng-icon>
 </button>
@@ -30,8 +29,7 @@
           [class.tab-active]="currentView() === 'recent'"
           [attr.aria-selected]="currentView() === 'recent'"
           (click)="currentView.set('recent')"
-          ffSfx="ui-click"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-click"
         >
           {{ 'modalChangelog.recent' | t }}
         </button>
@@ -42,8 +40,7 @@
           [class.tab-active]="currentView() === 'all'"
           [attr.aria-selected]="currentView() === 'all'"
           (click)="currentView.set('all')"
-          ffSfx="ui-click"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-click"
         >
           {{ 'modalChangelog.all' | t }}
         </button>

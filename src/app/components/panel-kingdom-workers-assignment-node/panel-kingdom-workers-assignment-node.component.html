@@ -231,9 +231,8 @@
       class="btn btn-sm btn-primary w-fit"
       [disabled]="!canConfirm()"
       (click)="confirm()"
-      ffSfx="ui-click"
-      [ffSfxOffset]="0"
-      [ffSfxTrigger]="['click', 'hover']"
+      ffButton="ui-click"
+      [ffSoundOffset]="0"
     >
       {{ 'panelKingdomWorkersAssignmentNode.confirm' | t }}
     </button>

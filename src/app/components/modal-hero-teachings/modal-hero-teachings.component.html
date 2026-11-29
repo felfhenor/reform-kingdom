@@ -22,8 +22,7 @@
           [class.font-bold]="tab.job.id === selectedJobId()"
           [class.tab-active]="tab.job.id === selectedJobId()"
           (click)="selectJob(tab.job.id)"
-          ffSfx="ui-click"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-click"
         >
           <div class="zoom-row">
             <app-icon-job [job]="tab.job" />

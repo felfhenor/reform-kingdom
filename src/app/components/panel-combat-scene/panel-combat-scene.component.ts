@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import type { FFAlertColor } from '@ff/interfaces/ff-ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
@@ -37,7 +38,6 @@ import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-ic
 import { StatusElementPoolComponent } from '@components/status-element-pool/status-element-pool.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   combatManualAction,
   combatManualActiveHero,
@@ -75,6 +75,7 @@ import { FFAlertComponent } from '@ff/components/alert/alert.component';
   selector: 'app-panel-combat-scene',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFAlertComponent,
     FFDisallowFocusDirective,
     TPipe,
@@ -86,7 +87,6 @@ import { FFAlertComponent } from '@ff/components/alert/alert.component';
     DecimalPipe,
     FFIconComponent,
     FFListReflowDirective,
-    FFSfxDirective,
     FFSlotIconBlankComponent,
     StatusElementPoolComponent,
     TippyDirective,

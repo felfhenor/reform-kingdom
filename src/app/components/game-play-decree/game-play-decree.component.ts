@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
@@ -33,7 +34,6 @@ import { OptionWorldNodeComponent } from '@components/option-world-node/option-w
 import { RowDecreeClauseComponent } from '@components/row-decree-clause/row-decree-clause.component';
 import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { HIGH_RISK_LEVELS_ABOVE_PARTY } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -232,6 +232,7 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
   selector: 'app-game-play-decree',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFCardSectionComponent,
     FFBadgeCountComponent,
     FFIconHelpComponent,
@@ -257,7 +258,6 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
     OptionWorldNodeComponent,
     FFIconComponent,
     TippyDirective,
-    FFSfxDirective,
   ],
   templateUrl: './game-play-decree.component.html',
 })

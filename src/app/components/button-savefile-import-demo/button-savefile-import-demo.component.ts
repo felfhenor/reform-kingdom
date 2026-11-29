@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
@@ -6,22 +7,20 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { savefileImportDemo } from '@helpers/savefile/savefile-load.ui';
 
 @Component({
   selector: 'app-button-savefile-import-demo',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFSfxDirective],
+  imports: [FFButtonComponent, TPipe],
   template: `
     <button
       type="button"
       class="btn btn-primary"
       [disabled]="isImporting()"
       (click)="importDemo()"
-      ffSfx="ui-success"
-      [ffSfxTrigger]="['click', 'hover']"
+      ffButton="ui-success"
     >
       {{ 'buttonSavefileImportDemo.importDemoSave' | t }}
     </button>

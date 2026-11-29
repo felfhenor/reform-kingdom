@@ -15,7 +15,6 @@ import {
 } from '@angular/core';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatOrderClauseSummary } from '@helpers/combat/combat-order.ui';
 import {
   isCombatOrderFamilyEquipmentOnly,
@@ -48,7 +47,6 @@ import { FFIconNoteComponent } from '@ff/components/icon-note/icon-note.componen
     FFButtonComponent,
     FFAtlasImageComponent,
     TippyDirective,
-    FFSfxDirective,
     TooltipSkillPreviewComponent,
   ],
   templateUrl: './row-combat-order-clause.component.html',

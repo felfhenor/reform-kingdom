@@ -83,8 +83,7 @@
               "
               (click.shift)="requestRemoveQueueEntry($event, q.entry.id, true)"
               (contextmenu)="requestRemoveQueueEntry($event, q.entry.id)"
-              ffSfx="ui-error"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-error"
             >
               @if (q.resultContent) {
                 <app-slot-rarity-outline
@@ -283,9 +282,8 @@
                   (click)="
                     stepQuantity(entry.recipe.id, entry.maxQueueable, -10)
                   "
-                  ffSfx="ui-click"
-                  [ffSfxOffset]="0"
-                  [ffSfxTrigger]="['click', 'hover']"
+                  ffButton="ui-click"
+                  [ffSoundOffset]="0"
                 >
                   -10
                 </button>
@@ -296,9 +294,8 @@
                   (click)="
                     stepQuantity(entry.recipe.id, entry.maxQueueable, -1)
                   "
-                  ffSfx="ui-click"
-                  [ffSfxOffset]="1"
-                  [ffSfxTrigger]="['click', 'hover']"
+                  ffButton="ui-click"
+                  [ffSoundOffset]="1"
                 >
                   -1
                 </button>
@@ -327,9 +324,8 @@
                     uncraftable || full || quantity === entry.maxQueueable
                   "
                   (click)="stepQuantity(entry.recipe.id, entry.maxQueueable, 1)"
-                  ffSfx="ui-click"
-                  [ffSfxOffset]="2"
-                  [ffSfxTrigger]="['click', 'hover']"
+                  ffButton="ui-click"
+                  [ffSoundOffset]="2"
                 >
                   +1
                 </button>
@@ -342,9 +338,8 @@
                   (click)="
                     stepQuantity(entry.recipe.id, entry.maxQueueable, 10)
                   "
-                  ffSfx="ui-click"
-                  [ffSfxOffset]="3"
-                  [ffSfxTrigger]="['click', 'hover']"
+                  ffButton="ui-click"
+                  [ffSoundOffset]="3"
                 >
                   +10
                 </button>

@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
@@ -13,13 +14,13 @@ import { PanelOptionsUIComponent } from '@components/panel-options-ui/panel-opti
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import { FFModalCloseDirective } from '@ff/modal/ff-modal-close.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { options } from '@helpers/state-options';
 import type { OptionsTab, OptionsTabLink } from '@interfaces';
 
 @Component({
   selector: 'app-panel-options',
   imports: [
+    FFButtonComponent,
     TPipe,
     FFTriggerTabsDirective,
     FFCardPageComponent,
@@ -32,7 +33,6 @@ import type { OptionsTab, OptionsTabLink } from '@interfaces';
     PanelOptionsUIComponent,
     FFButtonCloseComponent,
     FFModalCloseDirective,
-    FFSfxDirective,
   ],
   templateUrl: './panel-options.component.html',
   styleUrl: './panel-options.component.scss',

@@ -19,8 +19,7 @@
             ffListRow
             [ffListRowSelected]="selectedCharacter()?.id === character.id"
             (click)="selectCharacter(character)"
-            ffSfx="ui-click"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-click"
           >
             <ff-slot-icon-blank>
               <app-icon-job [job]="job" />

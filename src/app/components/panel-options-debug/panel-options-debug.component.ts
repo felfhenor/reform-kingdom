@@ -1,8 +1,8 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   CHARACTER_MAX_LEVEL,
   TRADESKILL_MAX_LEVEL,
@@ -71,11 +71,11 @@ import { FFCardSectionComponent } from '@ff/components/card-section/card-section
 @Component({
   selector: 'app-panel-options-debug',
   imports: [
+    FFButtonComponent,
     FFCardSectionComponent,
     AnalyticsClickDirective,
     FormsModule,
     NgSelectComponent,
-    FFSfxDirective,
   ],
   templateUrl: './panel-options-debug.component.html',
   styleUrl: './panel-options-debug.component.scss',

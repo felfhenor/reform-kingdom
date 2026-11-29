@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -16,7 +17,6 @@ import { SlotMuseumCollectibleComponent } from '@components/slot-museum-collecti
 import { SlotMuseumEquipmentComponent } from '@components/slot-museum-equipment/slot-museum-equipment.component';
 import { SlotMuseumItemComponent } from '@components/slot-museum-item/slot-museum-item.component';
 import { SlotMuseumRecipeComponent } from '@components/slot-museum-recipe/slot-museum-recipe.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { recipeUnlockWithTokens } from '@helpers/crafting/recipes.ui';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
@@ -46,6 +46,7 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
   selector: 'app-play-kingdom-museum',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFBadgeCountComponent,
     ButtonKingdomBackComponent,
     TPipe,
@@ -53,7 +54,6 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
     SlotMuseumCollectibleComponent,
     SlotMuseumRecipeComponent,
     FFPagePagedGridComponent,
-    FFSfxDirective,
     NgTemplateOutlet,
     SlotMuseumItemComponent,
     SlotMuseumEquipmentComponent,

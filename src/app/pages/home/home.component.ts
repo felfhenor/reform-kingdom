@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ButtonSavefileImportDemoComponent } from '@components/button-savefile-import-demo/button-savefile-import-demo.component';
 import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
@@ -13,7 +14,6 @@ import { ButtonUpdateComponent } from '@components/button-update/button-update.c
 import { PanelDebugButtonsComponent } from '@components/panel-debug-buttons/panel-debug-buttons.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { discordSetStatus } from '@helpers/engine/discord';
 import { ffModalOpen } from '@ff/modal/ff-modal-stack';
@@ -37,6 +37,7 @@ import { FFAlertComponent } from '@ff/components/alert/alert.component';
 @Component({
   selector: 'app-home',
   imports: [
+    FFButtonComponent,
     FFAlertComponent,
     TPipe,
     SweetAlert2Module,
@@ -44,7 +45,6 @@ import { FFAlertComponent } from '@ff/components/alert/alert.component';
     ButtonSavefileImportDemoComponent,
     ButtonConnectComponent,
     AnalyticsClickDirective,
-    FFSfxDirective,
     ButtonUpdateComponent,
     ButtonQuitComponent,
     FFTeleportOutletDirective,

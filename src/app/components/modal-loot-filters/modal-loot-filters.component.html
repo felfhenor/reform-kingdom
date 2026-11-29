@@ -21,8 +21,7 @@
             class="flex-1 btn btn-neutral btn-sm justify-start gap-2"
             [class.btn-outline]="!filters().sellFromSources[source]"
             (click)="toggleSource(source)"
-            ffSfx="ui-click"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-click"
           >
             <input
               type="checkbox"
@@ -47,8 +46,7 @@
             class="flex-1 btn btn-sm justify-start gap-2 bg-{{ rarity }}"
             [class.btn-outline]="filters().keepRarities[rarity]"
             (click)="toggleRarity(rarity)"
-            ffSfx="ui-click"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-click"
           >
             <input
               type="checkbox"
@@ -88,8 +86,7 @@
             class="btn btn-neutral btn-sm justify-start gap-2"
             [class.btn-outline]="filters().keepEquipmentTypes[type]"
             (click)="toggleType(type)"
-            ffSfx="ui-click"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-click"
           >
             <input
               type="checkbox"
@@ -145,8 +142,7 @@
           class="btn btn-sm btn-primary"
           [disabled]="!selectedExceptionId()"
           (click)="addException()"
-          ffSfx="ui-click"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-click"
         >
           {{ 'modalLootFilters.add' | t }}
         </button>
@@ -167,8 +163,7 @@
               [tpPlacement]="'top'"
               (click)="removeException(entry.content.id)"
               (animate.leave)="onLeave($event)"
-              ffSfx="ui-click"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-click"
             >
               <app-slot-rarity-outline
                 [entry]="entry.content"

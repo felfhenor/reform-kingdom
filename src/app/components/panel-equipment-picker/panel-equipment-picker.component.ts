@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
@@ -18,7 +19,6 @@ import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-s
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { equippedItemsByPrimarySlot } from '@helpers/item/equipment';
 import { getArmoryEntries } from '@helpers/kingdom/armory';
 import { filterArmoryEntries } from '@helpers/kingdom/armory.ui';
@@ -36,6 +36,7 @@ import type {
   selector: 'app-panel-equipment-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     FFFocusOnChangeDirective,
     FFBlankSlateComponent,
@@ -45,7 +46,6 @@ import type {
     NgTemplateOutlet,
     RowEquipmentItemSummaryComponent,
     RowHeroSummaryComponent,
-    FFSfxDirective,
     FFSlotIconBlankComponent,
   ],
   host: { class: 'contents' },

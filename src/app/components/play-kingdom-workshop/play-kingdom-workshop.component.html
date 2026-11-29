@@ -60,9 +60,8 @@
               [class.font-bold]="active"
               [ffSpotlightTarget]="option.tutorialTarget"
               (click)="activeTab.set(option)"
-              ffSfx="ui-click"
-              [ffSfxOffset]="$index"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-click"
+              [ffSoundOffset]="$index"
             >
               <ff-icon [name]="option.icon" size="row" />
               {{ option.label }}

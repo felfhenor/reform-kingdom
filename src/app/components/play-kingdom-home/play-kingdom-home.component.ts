@@ -11,7 +11,6 @@ import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { isCaravanDiscovered } from '@helpers/caravan/caravan';
 import { commissionCanFulfill } from '@helpers/commission/commission-fulfill';
 import { getEntry } from '@helpers/content/content';
@@ -82,7 +81,6 @@ import { FFCardSectionComponent } from '@ff/components/card-section/card-section
     FFCardPageComponent,
     DecimalPipe,
     IconKingdomComponent,
-    FFSfxDirective,
     FFBarProgressComponent,
     FFTextNumberTweenComponent,
     FFButtonComponent,

@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import {
@@ -37,6 +38,7 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
   selector: 'app-panel-town-shop',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFBadgeCountComponent,
     TPipe,
     FFBlankSlateComponent,

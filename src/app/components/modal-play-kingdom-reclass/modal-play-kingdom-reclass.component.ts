@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
 import { contentName } from '@helpers/i18n/i18n-content';
@@ -22,7 +23,6 @@ import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import {
@@ -70,6 +70,7 @@ const reclassPickSchema = schema<ReclassPick>((pick) => {
   selector: 'app-modal-play-kingdom-reclass',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     ContentShorthandPipe,
     FFSelectDirective,
@@ -83,7 +84,6 @@ const reclassPickSchema = schema<ReclassPick>((pick) => {
     FormField,
     DecimalPipe,
     SweetAlert2Module,
-    FFSfxDirective,
   ],
   templateUrl: './modal-play-kingdom-reclass.component.html',
 })

@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,7 +14,6 @@ import { PanelEquipmentPickerComponent } from '@components/panel-equipment-picke
 import { PanelKingdomWorkshopInfuseComponent } from '@components/panel-kingdom-workshop-infuse/panel-kingdom-workshop-infuse.component';
 import { PanelKingdomWorkshopReforgeComponent } from '@components/panel-kingdom-workshop-reforge/panel-kingdom-workshop-reforge.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
@@ -64,6 +64,7 @@ const WORKSHOP_TABS: WorkshopTabOption[] = [
   selector: 'app-play-kingdom-workshop',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     TPluralPipe,
     FFTriggerTabsDirective,
@@ -74,7 +75,6 @@ const WORKSHOP_TABS: WorkshopTabOption[] = [
     PanelKingdomWorkshopInfuseComponent,
     PanelKingdomWorkshopReforgeComponent,
     RowInfusedMaterialsComponent,
-    FFSfxDirective,
     FFTeleportOutletDirective,
     FFSpotlightTargetDirective,
     FFIconComponent,

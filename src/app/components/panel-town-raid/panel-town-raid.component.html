@@ -62,8 +62,7 @@
         class="btn btn-sm btn-primary"
         [disabled]="!canEngage()"
         (click)="engageRaid()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ 'panelTownRaid.engageRaid' | t }}
       </button>
@@ -75,8 +74,7 @@
             class="btn btn-sm btn-block btn-neutral shrink-0"
             [disabled]="!option.canBuyoff || isBuyoffPending()"
             (click)="buyoff(option.kind)"
-            ffSfx="ui-click"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-click"
           >
             {{ option.label }}
 

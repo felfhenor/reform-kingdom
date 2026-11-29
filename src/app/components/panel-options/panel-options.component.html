@@ -21,8 +21,7 @@
         (keydown)="changeActiveTab(tab.link)"
         [appAnalyticsClick]="'Options:Navigate:' + tab.link"
         [class.hidden]="!tab.showIf()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ tab.name }}
       </button>

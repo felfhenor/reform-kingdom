@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { durationText } from '@helpers/engine/timer.ui';
@@ -20,7 +21,6 @@ import { ButtonSavefileImportComponent } from '@components/button-savefile-impor
 import { ButtonSavefileImportDemoComponent } from '@components/button-savefile-import-demo/button-savefile-import-demo.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   SAVEFILE_BACKUP_MAX,
   SAVEFILE_BACKUP_PERIODIC_MAX,
@@ -63,6 +63,7 @@ type AutosaveIntervalChoice = { label: string; value: number };
 @Component({
   selector: 'app-panel-options-savefile',
   imports: [
+    FFButtonComponent,
     FFAlertComponent,
     FFCardSectionComponent,
     TPipe,
@@ -75,7 +76,6 @@ type AutosaveIntervalChoice = { label: string; value: number };
     ButtonSavefileImportComponent,
     ButtonSavefileImportDemoComponent,
     AnalyticsClickDirective,
-    FFSfxDirective,
     FormsModule,
     NgSelectComponent,
   ],

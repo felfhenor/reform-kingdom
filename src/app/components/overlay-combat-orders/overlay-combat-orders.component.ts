@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
@@ -9,7 +10,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { PanelCombatSceneComponent } from '@components/panel-combat-scene/panel-combat-scene.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { combatLog } from '@helpers/combat/combat-log';
 import { combatIsManual } from '@helpers/combat/combat-manual';
 import {
@@ -32,10 +32,10 @@ import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.componen
   selector: 'app-overlay-combat-orders',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFIconHelpComponent,
     TPipe,
     PanelCombatSceneComponent,
-    FFSfxDirective,
     SweetAlert2Module,
   ],
   templateUrl: './overlay-combat-orders.component.html',

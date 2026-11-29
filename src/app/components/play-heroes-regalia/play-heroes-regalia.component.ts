@@ -27,7 +27,6 @@ import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { REGALIA_MAX_PER_JOB, REGALIA_NAME_MAX_LENGTH } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
@@ -100,7 +99,6 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     RowCombatOrderClauseComponent,
     RowEquipmentItemSummaryComponent,
     RowHeroSummaryComponent,
-    FFSfxDirective,
     FFButtonComponent,
     FFSlotIconBlankComponent,
     SlotRarityOutlineComponent,

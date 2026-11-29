@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
@@ -9,7 +10,6 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   recipeBackdropSprite,
   recipeCanUnlockWithTokens,
@@ -31,13 +31,13 @@ import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown
   selector: 'app-slot-museum-recipe',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFIconUnknownComponent,
     FFAllowFocusDirective,
     TPipe,
     CurrencyCostComponent,
     TippyDirective,
     SlotRarityOutlineComponent,
-    FFSfxDirective,
     TooltipRecipePreviewComponent,
   ],
   templateUrl: './slot-museum-recipe.component.html',

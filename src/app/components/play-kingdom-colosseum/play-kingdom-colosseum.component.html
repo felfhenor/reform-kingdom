@@ -9,8 +9,7 @@
         type="button"
         class="btn btn-sm btn-neutral btn-outline"
         (click)="backToSetup()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ 'playKingdomColosseum.backToSetup' | t }}
       </button>
@@ -18,8 +17,7 @@
         type="button"
         class="btn btn-sm btn-primary"
         (click)="fightAgain()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ 'playKingdomColosseum.fightAgain' | t }}
       </button>
@@ -40,8 +38,7 @@
               : ('playKingdomColosseum.pause' | t)
           "
           (click)="fight.isPaused.set(!fight.isPaused())"
-          ffSfx="ui-click"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-click"
         >
           <ff-icon
             [name]="fight.isPaused() ? 'gamePlayButton' : 'gamePauseButton'"
@@ -53,8 +50,7 @@
             class="btn btn-sm btn-neutral join-item tabular-nums"
             [class.btn-outline]="fight.speed() !== speed"
             (click)="fight.speed.set(speed)"
-            ffSfx="ui-click"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-click"
           >
             {{ speed | number }}x
           </button>
@@ -64,8 +60,7 @@
         type="button"
         class="btn btn-sm btn-neutral"
         (click)="fight.skipToEnd()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ 'playKingdomColosseum.skipToEnd' | t }}
       </button>
@@ -73,8 +68,7 @@
         type="button"
         class="btn btn-sm btn-error btn-outline"
         (click)="backToSetup()"
-        ffSfx="ui-error"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-error"
       >
         {{ 'playKingdomColosseum.stop' | t }}
       </button>
@@ -84,8 +78,7 @@
           type="button"
           class="btn btn-sm btn-neutral btn-outline"
           (click)="backToSetup()"
-          ffSfx="ui-click"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-click"
         >
           {{ 'playKingdomColosseum.backToSetup' | t }}
         </button>
@@ -148,8 +141,7 @@
             class="btn btn-error cursor-pointer"
             [disabled]="scene.isResolving()"
             (click)="fight.confirm(scene.combat(), undefined, true)"
-            ffSfx="ui-error"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-error"
           >
             {{ 'playKingdomColosseum.flee' | t }}
           </button>
@@ -180,8 +172,7 @@
             type="button"
             class="btn btn-sm btn-neutral btn-outline"
             (click)="cancelSimulate()"
-            ffSfx="ui-error"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-error"
           >
             {{ 'playKingdomColosseum.cancel' | t }}
           </button>
@@ -372,8 +363,7 @@
               class="relative overflow-hidden"
               [ffListRowSelected]="enc?.id === row.encounter.id"
               (click)="pickEncounter(row.encounter.id)"
-              ffSfx="ui-click"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-click"
             >
               @if (row.background; as bg) {
                 <app-backdrop-node
@@ -444,8 +434,7 @@
               ffListRow
               [ffListRowSelected]="fightIndex() === undefined"
               (click)="pickFight(undefined)"
-              ffSfx="ui-click"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-click"
             >
               <ff-slot-icon-blank class="shrink-0">
                 <ff-icon name="gameCrossedSwords" size="nav" />
@@ -461,8 +450,7 @@
                 ffListRow
                 [ffListRowSelected]="fightIndex() === i"
                 (click)="pickFight(i)"
-                ffSfx="ui-click"
-                [ffSfxTrigger]="['click', 'hover']"
+                ffButton="ui-click"
               >
                 @if (monsters[0]; as lead) {
                   <app-tooltip-monster-preview
@@ -537,8 +525,7 @@
             class="btn btn-sm btn-neutral btn-outline"
             [disabled]="setup().heroes.length === 0"
             (click)="resetAll()"
-            ffSfx="ui-error"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-error"
           >
             {{ 'playKingdomColosseum.resetAll' | t }}
           </button>
@@ -564,8 +551,7 @@
             class="btn btn-sm btn-neutral btn-outline"
             [disabled]="!isHeroEdited()"
             (click)="resetHero()"
-            ffSfx="ui-error"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-error"
           >
             {{ 'playKingdomColosseum.reset' | t }}
           </button>
@@ -580,8 +566,7 @@
               [class.tab-active]="heroTab() === t.id"
               [attr.aria-selected]="heroTab() === t.id"
               (click)="heroTab.set(t.id)"
-              ffSfx="ui-click"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-click"
             >
               {{ t.label }}
             </button>
@@ -598,8 +583,7 @@
                     ffListRow
                     [ffListRowSelected]="job.id === char.jobId"
                     (click)="pickJob(job.id)"
-                    ffSfx="ui-click"
-                    [ffSfxTrigger]="['click', 'hover']"
+                    ffButton="ui-click"
                   >
                     <ff-slot-icon-blank class="shrink-0">
                       <app-icon-job [job]="job" />

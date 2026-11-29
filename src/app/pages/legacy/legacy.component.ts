@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import {
   durationPartText,
@@ -17,7 +18,6 @@ import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/butt
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntry } from '@helpers/content/content';
 import { legacy } from '@helpers/legacy/legacy';
 import { legacyRunScore } from '@helpers/legacy/legacy-score.ui';
@@ -32,6 +32,7 @@ import { sortBy } from 'es-toolkit/compat';
   selector: 'app-legacy',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     TPluralPipe,
     FFBlankSlateComponent,
@@ -41,7 +42,6 @@ import { sortBy } from 'es-toolkit/compat';
     IconJobComponent,
     FFListRowDirective,
     NgTemplateOutlet,
-    FFSfxDirective,
     TippyDirective,
   ],
   hostDirectives: [FFFadeInDirective],

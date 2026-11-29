@@ -1,8 +1,8 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { Component } from '@angular/core';
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerCertificate } from '@ng-icons/tabler-icons';
@@ -11,10 +11,10 @@ import { TippyDirective } from '@ngneat/helipopper';
 @Component({
   selector: 'app-modal-credits',
   imports: [
+    FFButtonComponent,
     TPipe,
     NgIconComponent,
     TippyDirective,
-    FFSfxDirective,
     FFModalComponent,
     FFModalOpenDirective,
     FFTeleportToDirective,

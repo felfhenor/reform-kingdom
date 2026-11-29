@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
@@ -10,7 +11,6 @@ import {
 import { Router } from '@angular/router';
 import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { gameReset } from '@helpers/game-init';
 import { legacyEndRun, legacyRunOutcome } from '@helpers/legacy/legacy.ui';
@@ -22,10 +22,10 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
   selector: 'app-button-run-end',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     FFButtonGlowDirective,
     FFIconComponent,
-    FFSfxDirective,
     SweetAlert2Module,
     TippyDirective,
   ],

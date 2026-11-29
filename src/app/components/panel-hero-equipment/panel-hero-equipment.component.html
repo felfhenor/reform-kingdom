@@ -50,9 +50,8 @@
                   (animate.leave)="onLeave($event)"
                   (click)="$event.shiftKey || requestRegaliaUpdate()"
                   (click.shift)="requestRegaliaUpdate(true)"
-                  ffSfx="ui-click"
+                  ffButton="ui-click"
                   [tp]="'panelHeroEquipment.updateThisRegaliaTo' | t"
-                  [ffSfxTrigger]="['click', 'hover']"
                 >
                   {{ 'panelHeroEquipment.update' | t }}
                 </button>
@@ -130,9 +129,8 @@
           class="btn btn-sm btn-neutral"
           (click)="openSkillTree()"
           ffSpotlightTarget="hero-skill-tree"
-          ffSfx="ui-click"
+          ffButton="ui-click"
           [tp]="'panelHeroEquipment.spendSkillPointsOn' | t"
-          [ffSfxTrigger]="['click', 'hover']"
         >
           {{ 'panelHeroEquipment.skillTree' | t }}
           <app-badge-skill-points [character]="char" />
@@ -165,9 +163,8 @@
           class="btn btn-sm btn-neutral"
           [appHideUntilLevel]="15"
           (click)="openRegalias()"
-          ffSfx="ui-click"
+          ffButton="ui-click"
           [tp]="'panelHeroEquipment.viewStoredConfigurationsFor' | t"
-          [ffSfxTrigger]="['click', 'hover']"
         >
           {{ 'panelHeroEquipment.regalias' | t }}
         </button>

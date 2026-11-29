@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
@@ -14,7 +15,6 @@ import { DetailItemPreviewComponent } from '@components/detail-item-preview/deta
 import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
 import { allEquipmentItemTypes } from '@helpers/item/equipment-types';
@@ -61,6 +61,7 @@ const RARITIES: DropRarity[] = [
   selector: 'app-modal-loot-filters',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFDisallowFocusDirective,
     EnumLabelPipe,
     TPipe,
@@ -68,7 +69,6 @@ const RARITIES: DropRarity[] = [
     FFStepperDirective,
     FFSelectDirective,
     FFModalComponent,
-    FFSfxDirective,
     FormsModule,
     NgSelectComponent,
     NgOptionTemplateDirective,

@@ -15,9 +15,8 @@
       ffListRow
       [ffListRowSelected]="currentSource === hero.id"
       (click)="selectSource(hero.id)"
-      ffSfx="ui-click"
-      [ffSfxOffset]="$index"
-      [ffSfxTrigger]="['click', 'hover']"
+      ffButton="ui-click"
+      [ffSoundOffset]="$index"
     >
       <app-row-hero-summary [hero]="hero" />
     </button>
@@ -27,9 +26,8 @@
     ffListRow
     [ffListRowSelected]="armorySelected"
     (click)="selectSource('armory')"
-    ffSfx="ui-click"
-    [ffSfxOffset]="heroes.length"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-click"
+    [ffSoundOffset]="heroes.length"
   >
     <ff-slot-icon-blank>
       <ff-icon name="gameCrossedSwords" size="nav" />
@@ -82,9 +80,8 @@
             [ffListRowSelected]="selectedId === sourceItem.id"
             [disabled]="!enabled"
             (click)="selectedItemId.set(sourceItem.id)"
-            ffSfx="ui-click"
-            [ffSfxOffset]="$index"
-            [ffSfxTrigger]="['click', 'hover']"
+            ffButton="ui-click"
+            [ffSoundOffset]="$index"
           >
             <app-row-equipment-item-summary [item]="sourceItem">
               <ng-container

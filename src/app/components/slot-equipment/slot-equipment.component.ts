@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { enumLabel, t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
@@ -15,7 +16,6 @@ import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-v
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -42,6 +42,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   selector: 'app-slot-equipment',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     EnumLabelPipe,
     FFAtlasImageComponent,
@@ -50,7 +51,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     RowInfusedMaterialsComponent,
     TippyDirective,
     TooltipItemPreviewComponent,
-    FFSfxDirective,
   ],
   templateUrl: './slot-equipment.component.html',
   styleUrl: './slot-equipment.component.scss',

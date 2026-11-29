@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { enumLabel, t } from '@helpers/i18n/i18n';
 import { skillFamilyText } from '@helpers/hero/skill';
 import { TPipe } from '@pipes/t.pipe';
@@ -37,7 +38,6 @@ import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { isCombatOrderTargetModeAllowedForCondition } from '@helpers/combat/combat-order-target-mode';
 import {
@@ -229,6 +229,7 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'flex flex-col gap-4' },
   imports: [
+    FFButtonComponent,
     FFBadgeCountComponent,
     FFCardSectionComponent,
     TPipe,
@@ -253,7 +254,6 @@ const DEFAULT_DRAFT_HEALTH_DIRECTION: CombatOrderHealthDirection = 'Below';
     FFAtlasImageComponent,
     IconJobComponent,
     IconElementChargeComponent,
-    FFSfxDirective,
   ],
   templateUrl: './panel-hero-combat-orders.component.html',
 })

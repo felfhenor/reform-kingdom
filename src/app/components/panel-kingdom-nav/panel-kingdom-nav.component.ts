@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { formatNumber } from '@angular/common';
@@ -12,7 +13,6 @@ import {
 } from '@angular/core';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { craftQueueTicksRemaining } from '@helpers/crafting/crafting';
 import { craftQueueUnitsRemaining } from '@helpers/crafting/crafting.ui';
 import { tradeskillBuilding } from '@helpers/crafting/tradeskill';
@@ -35,10 +35,10 @@ import { AnimationService } from '@services/animation.service';
   selector: 'app-panel-kingdom-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     FFAtlasImageComponent,
     IconKingdomComponent,
-    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-kingdom-nav.component.html',

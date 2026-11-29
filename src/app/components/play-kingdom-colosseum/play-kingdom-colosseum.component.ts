@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { t, tPlural } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -38,7 +39,6 @@ import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.compone
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   colosseumEncounterOptions,
   colosseumGearPool,
@@ -168,6 +168,7 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ColosseumFightService],
   imports: [
+    FFButtonComponent,
     FFIconHelpComponent,
     TPluralPipe,
     TPipe,
@@ -194,7 +195,6 @@ const HERO_TABS: { id: ColosseumHeroTab; label: string }[] = [
     PanelHeroesSkillTreeDetailComponent,
     PanelHeroesSkillTreeGridComponent,
     PercentPipe,
-    FFSfxDirective,
     SlotEquipmentComponent,
     FFSlotIconBlankComponent,
     SpriteNodeComponent,

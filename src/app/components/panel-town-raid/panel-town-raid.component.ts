@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -13,7 +14,6 @@ import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.co
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { notifyError } from '@helpers/engine/notify';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
 import { setGamePlayView } from '@helpers/engine/ui';
@@ -45,12 +45,12 @@ import type {
   selector: 'app-panel-town-raid',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     DecimalPipe,
     RowRaidCombatantsComponent,
     FFBlankSlateComponent,
     SlotCompletionRewardComponent,
-    FFSfxDirective,
     RowCurrencyCostComponent,
   ],
   host: { class: 'card shadow-sm' },

@@ -32,7 +32,6 @@ import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { SlotEdictComponent } from '@components/slot-edict/slot-edict.component';
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { PARTY_SIZE_MAX } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -100,7 +99,6 @@ const heroPickSchema = schema<HeroPick>((hero) => {
     FFButtonComponent,
     FFSelectDirective,
     SweetAlert2Module,
-    FFSfxDirective,
     IconJobComponent,
     NgSelectComponent,
     NgOptionTemplateDirective,

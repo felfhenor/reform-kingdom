@@ -36,8 +36,7 @@
         type="button"
         class="btn btn-neutral btn-sm"
         (click)="rename()"
-        ffSfx="ui-click"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-click"
       >
         {{ 'playHeroesRegalia.rename' | t }}
       </button>
@@ -46,8 +45,7 @@
         type="button"
         class="btn btn-error btn-outline btn-sm"
         [swal]="removeSwal"
-        ffSfx="ui-error"
-        [ffSfxTrigger]="['click', 'hover']"
+        ffButton="ui-error"
       >
         {{ 'playHeroesRegalia.remove' | t }}
       </button>
@@ -65,9 +63,8 @@
           ffListRow
           [ffListRowSelected]="character?.id === hero.id"
           (click)="selectCharacter(hero.id)"
-          ffSfx="ui-click"
-          [ffSfxOffset]="$index"
-          [ffSfxTrigger]="['click', 'hover']"
+          ffButton="ui-click"
+          [ffSoundOffset]="$index"
         >
           <app-row-hero-summary [hero]="hero" />
         </button>
@@ -88,9 +85,8 @@
               ffListRow
               [ffListRowSelected]="regalia?.id === entry.id"
               (click)="selectRegalia(entry)"
-              ffSfx="ui-click"
-              [ffSfxOffset]="$index"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-click"
+              [ffSoundOffset]="$index"
             >
               <ff-slot-icon-blank>
                 <ff-icon name="gameCrown" size="nav" />
@@ -126,9 +122,8 @@
             <button
               ffListRow
               (click)="create()"
-              ffSfx="ui-click"
-              [ffSfxOffset]="regaliaList.length"
-              [ffSfxTrigger]="['click', 'hover']"
+              ffButton="ui-click"
+              [ffSoundOffset]="regaliaList.length"
             >
               <ff-slot-icon-blank>
                 <ff-icon name="tablerPlus" size="nav" />

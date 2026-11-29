@@ -104,8 +104,7 @@
     [class.tab-active]="tab === 'collectibles'"
     [attr.aria-selected]="tab === 'collectibles'"
     (click)="setTab('collectibles')"
-    ffSfx="ui-click"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-click"
   >
     {{ 'playKingdomMuseum.collectibles' | t }}
     <ff-badge-count
@@ -121,8 +120,7 @@
     [class.tab-active]="tab === 'recipes'"
     [attr.aria-selected]="tab === 'recipes'"
     (click)="setTab('recipes')"
-    ffSfx="ui-click"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-click"
   >
     {{ 'playKingdomMuseum.recipes' | t }}
     <ff-badge-count
@@ -139,8 +137,7 @@
       [class.tab-active]="tab === 'items'"
       [attr.aria-selected]="tab === 'items'"
       (click)="setTab('items')"
-      ffSfx="ui-click"
-      [ffSfxTrigger]="['click', 'hover']"
+      ffButton="ui-click"
     >
       {{ 'playKingdomMuseum.materials' | t }}
       <ff-badge-count
@@ -156,8 +153,7 @@
       [class.tab-active]="tab === 'equipment'"
       [attr.aria-selected]="tab === 'equipment'"
       (click)="setTab('equipment')"
-      ffSfx="ui-click"
-      [ffSfxTrigger]="['click', 'hover']"
+      ffButton="ui-click"
     >
       {{ 'playKingdomMuseum.equipment' | t }}
       <ff-badge-count

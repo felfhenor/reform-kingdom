@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { FFKeyboardDirective } from '@ff/controls/ff-keyboard.directive';
@@ -18,7 +19,6 @@ import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-ic
 import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import {
   filterBestiaryEntries,
   getBestiaryEntries,
@@ -31,6 +31,7 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
   selector: 'app-play-kingdom-bestiary',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     FFBadgeCountComponent,
     FFIconUnknownComponent,
     TPipe,
@@ -45,7 +46,6 @@ import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.co
     ButtonKingdomBackComponent,
     FFListReflowDirective,
     FFListRowDirective,
-    FFSfxDirective,
     FFSlotIconBlankComponent,
     TippyDirective,
   ],

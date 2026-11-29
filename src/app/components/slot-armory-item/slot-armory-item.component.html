@@ -27,8 +27,7 @@
     [tp]="preview.template()"
     [tpPlacement]="'top'"
     (click)="toggleSelect.emit($event.shiftKey)"
-    ffSfx="ui-click"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-click"
   >
     <app-slot-rarity-outline
       [entry]="item"

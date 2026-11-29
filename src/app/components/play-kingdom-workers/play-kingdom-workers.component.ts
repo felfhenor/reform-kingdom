@@ -24,7 +24,6 @@ import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-ic
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { FFButtonComponent } from '@ff/components/button/button.component';
 import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { getEntry } from '@helpers/content/content';
@@ -92,7 +91,6 @@ type EntryStatusDisplay = {
     TippyDirective,
     FFSlotIconBlankComponent,
     FFListRowDirective,
-    FFSfxDirective,
     FFButtonComponent,
     FFSpotlightTargetDirective,
     RowCurrencyCostComponent,

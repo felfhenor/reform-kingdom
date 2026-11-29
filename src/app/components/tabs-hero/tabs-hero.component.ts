@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,7 +8,6 @@ import {
 import { BadgeSkillPointsComponent } from '@components/badge-skill-points/badge-skill-points.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { TippyDirective } from '@ngneat/helipopper';
 import { getEntry } from '@helpers/content/content';
 import type { Character, CharacterId, JobContent, JobId } from '@interfaces';
@@ -17,10 +17,10 @@ import type { Character, CharacterId, JobContent, JobId } from '@interfaces';
   host: { class: 'block min-w-0' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     BadgeSkillPointsComponent,
     IconJobComponent,
     LabelJobComponent,
-    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './tabs-hero.component.html',

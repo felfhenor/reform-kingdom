@@ -1,16 +1,16 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';
 import { DisableOutsideElectronDirective } from '@directives/disable-outside-electron.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { MetaService } from '@services/meta.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @Component({
   selector: 'app-button-quit',
   imports: [
+    FFButtonComponent,
     TPipe,
     SweetAlert2Module,
-    FFSfxDirective,
     DisableOutsideElectronDirective,
   ],
   templateUrl: './button-quit.component.html',

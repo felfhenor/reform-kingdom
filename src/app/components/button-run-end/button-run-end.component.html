@@ -3,20 +3,17 @@
 
 @if (compact()) {
   <button
-    #tipHost
     type="button"
-    class="ff-disabled-tip btn btn-sm btn-neutral"
+    class="btn btn-sm btn-neutral"
     ffButtonGlow
     [tp]="'buttonRunEnd.finishThisRun' | t"
     [attr.aria-label]="'buttonRunEnd.finishThisRun' | t"
-    [tpTriggerTarget]="[tipHost, tipTarget]"
+    [ffDisabledText]="'buttonRunEnd.finishThisRun' | t"
     [disabled]="isBusy()"
     [swal]="endSwal"
-    ffSfx="ui-success"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-success"
   >
     <ff-icon name="gameTrophyCup" size="nav"></ff-icon>
-    <span #tipTarget class="ff-disabled-tip-target"></span>
   </button>
 } @else if (lost) {
   <!-- A lost run has nothing left to play, so there's nothing to confirm. -->
@@ -26,8 +23,7 @@
     [class.btn-block]="block()"
     [disabled]="isBusy()"
     (click)="endRun()"
-    ffSfx="ui-error"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-error"
   >
     {{ 'buttonRunEnd.endRun' | t }}
   </button>
@@ -41,8 +37,7 @@
     [class.btn-outline]="!finished"
     [disabled]="isBusy()"
     [swal]="endSwal"
-    [ffSfx]="finished ? 'ui-success' : 'ui-error'"
-    [ffSfxTrigger]="['click', 'hover']"
+    [ffButton]="finished ? 'ui-success' : 'ui-error'"
   >
     {{
       finished

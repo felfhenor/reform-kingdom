@@ -25,8 +25,7 @@
     (dblclick)="learnRequested.emit(node.id)"
     (contextmenu)="unlearnRequested.emit(node.id)"
     (focus)="onNodeFocus(node.id)"
-    ffSfx="ui-click"
-    [ffSfxTrigger]="['click', 'hover']"
+    ffButton="ui-click"
   >
     <app-icon-item-preview
       [sprite]="nodeArt.sprite"

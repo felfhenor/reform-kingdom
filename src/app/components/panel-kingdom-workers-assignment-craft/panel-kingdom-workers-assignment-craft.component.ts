@@ -1,3 +1,4 @@
+import { FFButtonComponent } from '@ff/components/button/button.component';
 import { TPipe } from '@pipes/t.pipe';
 import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { FFSelectDirective } from '@ff/controls/ff-select.directive';
@@ -13,7 +14,6 @@ import {
 import { FormsModule } from '@angular/forms';
 import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { recipeResultOwnedQuantity } from '@helpers/crafting/recipes';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
@@ -68,6 +68,7 @@ type RecipeOption = {
   selector: 'app-panel-kingdom-workers-assignment-craft',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFButtonComponent,
     TPipe,
     FFSelectDirective,
     FFStepperDirective,
@@ -78,7 +79,6 @@ type RecipeOption = {
     NgSelectComponent,
     NgOptionTemplateDirective,
     NgLabelTemplateDirective,
-    FFSfxDirective,
     TippyDirective,
   ],
   templateUrl: './panel-kingdom-workers-assignment-craft.component.html',
