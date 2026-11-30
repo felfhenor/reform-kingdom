@@ -1,4 +1,11 @@
 
+## 0.18.7 (2026-11-30)
+
+
+### Bug Fixes
+
+* **i18n:** more fixes for dates, global effects (outposts tooltip)
+
 ## 0.18.6 (2026-11-30)
 
 ## 0.18.5 (2026-11-30)
