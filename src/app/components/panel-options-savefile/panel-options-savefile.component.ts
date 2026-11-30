@@ -101,12 +101,8 @@ export class PanelOptionsSavefileComponent
 
   // Values are game ticks, which are seconds at normal speed.
   public readonly autosaveIntervalChoices: AutosaveIntervalChoice[] = [
-    { label: '5 seconds', value: 5 },
-    { label: '15 seconds', value: 15 },
-    { label: '30 seconds', value: 30 },
-    { label: '1 minute', value: 60 },
-    { label: '5 minutes', value: 300 },
-  ];
+    5, 15, 30, 60, 300,
+  ].map((value) => ({ label: durationText(value), value }));
 
   public autosaveInterval = signal<number>(this.getOption('autosaveInterval'));
   public readonly writesToDisk = isInElectron();

@@ -14,6 +14,7 @@ import {
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
 import { getEntry } from '@helpers/content/content';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import type { ItemContent, ItemId } from '@interfaces';
@@ -96,7 +97,7 @@ export class CurrencyNameComponent {
 
   public itemData = computed(() => getEntry<ItemContent>(this.type())!);
   public icon = computed(() => this.itemData().sprite);
-  public label = computed(() => this.itemData().name);
+  public label = computed(() => contentName(this.itemData()));
   public previewDisplay = computed(() =>
     itemPreviewDisplay('item', this.itemData()),
   );
