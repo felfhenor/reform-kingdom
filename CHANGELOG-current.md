@@ -1,10 +1,8 @@
 
-## 0.18.4 (2026-11-29)
+## 0.18.5 (2026-11-30)
 
 
-### Features
+### Bug Fixes
 
-* **controller:** run summary is navigable with controller
-* **hero:** more clarity surrounding why skills are not usable
-* **museum:** trader collectibles now show which category of trader it originates from
-* **ui:** better design handling for controller rows
+* **i18n:** fix some more popup sites for i18n...
+* **ui:** cleanup some ui work around progress bars & disabled button tooltips
