@@ -23,6 +23,12 @@ export type CommissionOfferSlot = {
   persistent?: boolean;
 };
 
+// Paying to reroll the commission early costs goldCost * costMultiplier^(rerolls since the daily reset).
+export type CaravanCommissionReroll = {
+  goldCost: number;
+  costMultiplier: number;
+};
+
 export type CaravanContent = IsContentItem &
   HasDescription &
   WorldNodeHideable &
@@ -50,4 +56,6 @@ export type CaravanContent = IsContentItem &
 
     // Forced as the caravan's first-ever commission, so a new game opens on an easy one - 'UNKNOWN' to roll from the pool as usual.
     startingCommissionOfferId: CommissionOfferId;
+
+    commissionReroll: CaravanCommissionReroll;
   };

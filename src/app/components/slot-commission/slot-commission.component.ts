@@ -3,6 +3,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { FFButtonComponent, FFFocusRowDirective } from '@felfhenor/ui';
 import { DecimalPipe, formatNumber } from '@angular/common';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +13,7 @@ import {
   LOCALE_ID,
   output,
 } from '@angular/core';
+import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
@@ -21,6 +23,7 @@ import { getEntry } from '@helpers/content';
 import { recipesProducing } from '@helpers/crafting/recipes';
 import { kingdomSubviewShow } from '@helpers/engine';
 import { playSFX } from '@helpers/engine/sfx';
+import { goldCoinId } from '@helpers/item/materials';
 import { bestiaryDropQuantityLabel } from '@helpers/kingdom/bestiary.ui';
 import type {
   CommissionRequirementEntry,
@@ -45,6 +48,8 @@ import type {
     SlotCompletionRewardComponent,
     FFButtonComponent,
     FFFocusRowDirective,
+    CurrencyCostComponent,
+    SweetAlert2Module,
   ],
   templateUrl: './slot-commission.component.html',
 })
@@ -59,7 +64,12 @@ export class SlotCommissionComponent {
   // Which system to call (caravan vs. town) - supplied by the caller so this component stays generic.
   public fulfill = input.required<() => Promise<boolean>>();
 
+  // Caravan rows only - omitted where a commission can't be rerolled (towns).
+  public reroll = input<() => Promise<boolean>>();
+
   public turnIn = output<void>();
+
+  public goldCoinItemId = goldCoinId();
 
   public commissionName = computed(() =>
     commissionDisplayName(this.row().commission?.name ?? 'Commission'),
@@ -85,6 +95,10 @@ export class SlotCommissionComponent {
     if (!(await this.fulfill()())) return;
     playSFX('item-get-minor', 0);
     this.turnIn.emit();
+  }
+
+  public async doReroll(): Promise<void> {
+    await this.reroll()?.();
   }
 
   public tradeskillForRequirement(

@@ -18,6 +18,10 @@
     - Elfheim
     - Fel
 
+  commissionReroll:
+    goldCost: 2500
+    costMultiplier: 4
+
   commissionOffers:
     - commissionOfferId: Commission - Batch of Raw Metals
       weight: 1

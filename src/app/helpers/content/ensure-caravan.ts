@@ -48,6 +48,10 @@ export function ensureCaravan(
     ),
     startingCommissionOfferId:
       caravan.startingCommissionOfferId ?? ('UNKNOWN' as CommissionOfferId),
+    commissionReroll: {
+      goldCost: caravan.commissionReroll?.goldCost ?? 1000,
+      costMultiplier: caravan.commissionReroll?.costMultiplier ?? 3,
+    },
     hidden: caravan.hidden ?? false,
     ...ensureNodeBackground(caravan),
     frames: caravan.frames ?? 0,

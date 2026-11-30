@@ -58,6 +58,10 @@
   traderCategories:
     - Elfheim
 
+  commissionReroll:
+    goldCost: 2500
+    costMultiplier: 4
+
   commissionOffers:
     - commissionOfferId: Commission - Case of Azurite
       weight: 1
@@ -95,6 +99,10 @@
     - Goblem
 
   startingCommissionOfferId: Commission - Bundle of Wergen Sticks
+
+  commissionReroll:
+    goldCost: 500
+    costMultiplier: 2
 
   commissionOffers:
     - commissionOfferId: Commission - Bundle of Wergen Sticks

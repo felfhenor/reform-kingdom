@@ -10,14 +10,31 @@ import {
   commissionRewards,
   commissionState,
 } from '@helpers/commission/commission-fulfill';
+import {
+  commissionCanReroll,
+  commissionRerollCost,
+} from '@helpers/commission/commission-reroll';
 import { getEntry } from '@helpers/content/content';
+import { hasGold } from '@helpers/item/materials';
 import { canPartyTravel, travelEtaSecondsTo } from '@helpers/hero/travel';
 import { worldNodeCaravan } from '@helpers/world-node/world-nodes';
 import type {
+  CaravanContent,
   CommissionOfferContent,
   CommissionRowViewModel,
+  CommissionSlotDisplay,
   WorldNodeEntry,
 } from '@interfaces';
+
+function commissionRerollDisplay(
+  caravan: CaravanContent,
+): Pick<CommissionSlotDisplay, 'rerollGoldCost' | 'canAffordReroll'> {
+  const node = commissionState(caravan.id);
+  if (!commissionCanReroll(caravan, node)) return {};
+
+  const rerollGoldCost = commissionRerollCost(caravan, node);
+  return { rerollGoldCost, canAffordReroll: hasGold(rerollGoldCost) };
+}
 
 export function commissionRowViewModel(
   entry: WorldNodeEntry,
@@ -44,5 +61,6 @@ export function commissionRowViewModel(
     isPartyHere: isPartyAtCaravan(caravan.id),
     canTravel: canPartyTravel(),
     travelEtaSeconds: travelEtaSecondsTo(entry.nodeName),
+    ...commissionRerollDisplay(caravan),
   };
 }

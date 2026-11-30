@@ -39,6 +39,7 @@ import {
   caravanTradeUnlockOwned,
 } from '@helpers/caravan/caravan-trade-quantity';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
+import { commissionReroll } from '@helpers/commission/commission-reroll.ui';
 import { commissionRowViewModel } from '@helpers/commission/commission-fulfill.ui';
 import { getEntry } from '@helpers/content/content';
 import { notifySuccess } from '@helpers/engine/notify';
@@ -155,6 +156,11 @@ export class ModalCaravanTradeComponent {
   public fulfillCommission(): Promise<boolean> {
     const row = this.commission();
     return row ? commissionFulfill(row.caravanId) : Promise.resolve(false);
+  }
+
+  public rerollCommission(): Promise<boolean> {
+    const row = this.commission();
+    return row ? commissionReroll(row.caravanId) : Promise.resolve(false);
   }
 
   public async requestTrade(

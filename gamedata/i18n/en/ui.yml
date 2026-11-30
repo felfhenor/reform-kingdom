@@ -1646,6 +1646,12 @@ slotCommission:
   reputation: +{{ reputationReward }} Reputation
   turnIn: Turn In
   turnInCommission: Turn In Commission
+  reroll: Reroll
+  notEnoughGold: Not enough gold.
+  rerollThisCommission: Reroll This Commission?
+  rerollWarning: This will cost {{ cost }} gold and replace the current commission, losing any progress toward it.
+  yesReroll: Yes, Reroll
+  noCancel: No, Cancel
 slotCompletionReward:
   quantity: 'Quantity: {{ qty }}'
   aRewardYetTo: A reward yet to be discovered.

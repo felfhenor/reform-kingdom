@@ -46,6 +46,9 @@ export type CommissionNodeState = {
   generatedAt: number;
   // Survives daily resets until fulfilled.
   isStartingCommission?: boolean;
+  // Paid rerolls since `rerollResetAt` (a daily reset boundary) - stale once that boundary passes.
+  rerollCount?: number;
+  rerollResetAt?: number;
 };
 
 export type GameStateCommissions = {
@@ -73,6 +76,9 @@ export type CommissionSlotDisplay = {
   travelEtaSeconds?: number;
   // Town rows only - granted instead of `rewards`, which towns never pay out.
   reputationReward?: number;
+  // Caravan rows only - absent when the commission can't be rerolled right now.
+  rerollGoldCost?: number;
+  canAffordReroll?: boolean;
 
   commission?: CommissionOfferContent;
 };

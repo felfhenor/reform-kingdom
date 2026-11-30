@@ -8,6 +8,7 @@ import {
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
+import { commissionReroll } from '@helpers/commission/commission-reroll.ui';
 import { commissionRowViewModel } from '@helpers/commission/commission-fulfill.ui';
 import { nextCommissionResetAt } from '@helpers/commission/commission-reset.ui';
 import { formatDuration } from '@helpers/engine/timer';
@@ -57,6 +58,10 @@ export class PlayKingdomCommissionsComponent {
 
   public fulfillCaravan(row: CommissionRowViewModel): Promise<boolean> {
     return commissionFulfill(row.caravanId);
+  }
+
+  public rerollCaravan(row: CommissionRowViewModel): Promise<boolean> {
+    return commissionReroll(row.caravanId);
   }
 
   public fulfillTown(row: TownCommissionRowViewModel): Promise<boolean> {

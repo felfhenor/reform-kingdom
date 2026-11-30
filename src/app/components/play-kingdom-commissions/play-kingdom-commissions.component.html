@@ -25,6 +25,7 @@
         <app-slot-commission
           [row]="row"
           [fulfill]="() => fulfillCaravan(row)"
+          [reroll]="() => rerollCaravan(row)"
         />
       } @empty {
         <ff-blank-slate>

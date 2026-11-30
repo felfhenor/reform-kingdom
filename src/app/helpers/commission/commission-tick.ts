@@ -15,6 +15,7 @@ import type {
   CaravanId,
   CommissionNodeState,
   CommissionOfferContent,
+  CommissionOfferId,
   GameStateCommissions,
 } from '@interfaces';
 
@@ -28,37 +29,52 @@ function isDueForRegeneration(
   return state.generatedAt < mostRecentCommissionResetAt(now);
 }
 
+// Skips `excludeOfferId` unless it's the only eligible offer.
 function rollCommissionOffer(
   caravan: CaravanContent,
+  excludeOfferId?: CommissionOfferId,
 ): CommissionOfferContent | undefined {
+  const eligible = eligibleCommissionOffers(caravan.commissionOffers);
+  const others = eligible.filter((s) => s.offer.id !== excludeOfferId);
   return rngChoiceWeighted(
-    eligibleCommissionOffers(caravan.commissionOffers),
+    others.length > 0 ? others : eligible,
     (s) => s.weight,
   )?.offer;
 }
 
-// Leaves state untouched (rather than writing an empty stub) when no offer
-// resolves, so the next visit/tick retries instead of waiting a full day -
-// e.g. content hadn't finished loading yet when this first ran.
+// Undefined when no offer resolves, e.g. content hadn't finished loading yet.
+export function commissionBuildNode(
+  caravan: CaravanContent,
+  now: number,
+  isFirst: boolean,
+  excludeOfferId?: CommissionOfferId,
+): CommissionNodeState | undefined {
+  const starting = isFirst
+    ? getEntry<CommissionOfferContent>(caravan.startingCommissionOfferId)
+    : undefined;
+  const offer = starting ?? rollCommissionOffer(caravan, excludeOfferId);
+  if (!offer) return undefined;
+
+  return {
+    commissionOfferId: offer.id,
+    requirements: rollCommissionRequirements(offer),
+    completed: false,
+    generatedAt: now,
+    ...(starting ? { isStartingCommission: true } : {}),
+  };
+}
+
+// Leaves state untouched (rather than writing an empty stub) when no offer resolves, so the next visit/tick retries instead of waiting a full day.
 function regenerateCommissionNode(
   caravan: CaravanContent,
   now: number,
   isFirst: boolean,
 ): void {
-  const starting = isFirst
-    ? getEntry<CommissionOfferContent>(caravan.startingCommissionOfferId)
-    : undefined;
-  const offer = starting ?? rollCommissionOffer(caravan);
-  if (!offer) return;
+  const node = commissionBuildNode(caravan, now, isFirst);
+  if (!node) return;
 
   updateGamestate((state) => {
-    state.world.commissions[caravan.id] = {
-      commissionOfferId: offer.id,
-      requirements: rollCommissionRequirements(offer),
-      completed: false,
-      generatedAt: now,
-      ...(starting ? { isStartingCommission: true } : {}),
-    };
+    state.world.commissions[caravan.id] = node;
     return state;
   });
 }

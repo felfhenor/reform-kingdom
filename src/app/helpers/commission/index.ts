@@ -4,6 +4,8 @@ export * from './commission-kill-progress';
 export * from './commission-offer-ids';
 export * from './commission-requirement';
 export * from './commission-requirement.ui';
+export * from './commission-reroll';
+export * from './commission-reroll.ui';
 export * from './commission-reset';
 export * from './commission-reset.ui';
 export * from './commission-tick';

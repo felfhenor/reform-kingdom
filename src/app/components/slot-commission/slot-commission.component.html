@@ -39,8 +39,8 @@
     }
   </div>
 
-  @if (!r.completed) {
-    <div class="flex flex-col items-end gap-2 shrink-0">
+  <div class="flex flex-col items-end gap-2 shrink-0">
+    @if (!r.completed) {
       <div class="flex gap-2">
         @if (r.reputationReward) {
           <div class="badge badge-data">
@@ -62,8 +62,31 @@
           </div>
         }
       </div>
+    }
 
-      <div class="flex gap-2">
+    <div class="flex gap-2">
+      @if (reroll() && r.rerollGoldCost !== undefined) {
+        <button
+          type="button"
+          class="btn btn-xs btn-warning"
+          [disabled]="!r.canAffordReroll"
+          (click)="
+            $event.shiftKey || r.completed ? doReroll() : rerollSwal.fire()
+          "
+          ffPadAction="details"
+          [ffPadLabel]="'slotCommission.reroll' | t"
+          ffButton="ui-click"
+          [ffDisabledText]="'slotCommission.notEnoughGold' | t"
+        >
+          {{ 'slotCommission.reroll' | t }}
+          <app-currency-cost
+            [type]="goldCoinItemId"
+            [amount]="r.rerollGoldCost"
+          />
+        </button>
+      }
+
+      @if (!r.completed) {
         @if (!isInLocationModal() && !r.isPartyHere) {
           <app-button-travel-here
             padAction="context"
@@ -85,7 +108,19 @@
         >
           {{ 'slotCommission.turnInCommission' | t }}
         </button>
-      </div>
+      }
     </div>
-  }
+  </div>
 </div>
+
+<swal
+  #rerollSwal
+  [title]="'slotCommission.rerollThisCommission' | t"
+  [text]="
+    'slotCommission.rerollWarning' | t: { cost: (r.rerollGoldCost | number) }
+  "
+  icon="warning"
+  [confirmButtonText]="'slotCommission.yesReroll' | t"
+  [cancelButtonText]="'slotCommission.noCancel' | t"
+  (confirm)="doReroll()"
+></swal>
