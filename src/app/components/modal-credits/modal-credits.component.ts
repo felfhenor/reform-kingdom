@@ -41,5 +41,7 @@ export class ModalCreditsComponent {
     { type: 'Art', name: 'Battle backgrounds for RPG, JRPG, IDLE' },
     { type: 'Art', name: '16x16 Puny World Tileset' },
     { type: 'Art', name: 'Kenney Input Prompts' },
+    { type: 'Font', name: 'Geist Pixel (SIL Open Font License 1.1)' },
+    { type: 'Font', name: 'Montserrat (SIL Open Font License 1.1)' },
   ];
 }
