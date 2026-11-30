@@ -1,25 +1,6 @@
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
-import { contentName } from '@helpers/i18n/i18n-content';
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import {
-  FFAlertComponent,
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFListReflowDirective,
-  FFSelectDirective,
-} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent, OnInit } from '@angular/core';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  effect,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import {
   apply,
   applyEach,
@@ -35,6 +16,14 @@ import { Router } from '@angular/router';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { SlotEdictComponent } from '@components/slot-edict/slot-edict.component';
+import {
+  FFAlertComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusRowDirective,
+  FFListReflowDirective,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import { PARTY_SIZE_MAX } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -56,6 +45,7 @@ import { globalEffectSumsOf } from '@helpers/hero/global-effect-state';
 import { heroNamesPick } from '@helpers/hero/hero-names.ui';
 import { getUnlockedJobs, jobIdsShared } from '@helpers/hero/job';
 import { createCharacter, setParty } from '@helpers/hero/party';
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   legacyClearedEdictIds,
   legacyClearedEdictsCopyToRun,
@@ -71,6 +61,10 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy, uniq } from 'es-toolkit/compat';
@@ -90,10 +84,7 @@ const heroPickSchema = schema<HeroPick>((hero) => {
 });
 
 @Component({
-  selector: 'app-game-setup-world',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    FFAlertComponent,
     TPipe,
     ContentNamePipe,
     ContentShorthandPipe,
@@ -111,6 +102,10 @@ const heroPickSchema = schema<HeroPick>((hero) => {
     SlotEdictComponent,
     DecimalPipe,
     FFListReflowDirective,
+    FFFocusRowDirective,
+    DecimalPipe,
+    FFListReflowDirective,
+    FFAlertComponent,
   ],
   templateUrl: './game-setup-world.component.html',
   styleUrl: './game-setup-world.component.scss',

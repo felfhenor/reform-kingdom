@@ -157,6 +157,7 @@
         >
           @for (edict of pickedEdicts(); track edict.id) {
             <app-row-edict
+              ffFocusRow
               [edict]="edict"
               (animate.leave)="onFadeLeave($event)"
             />
