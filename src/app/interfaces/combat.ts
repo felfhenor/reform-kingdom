@@ -158,6 +158,8 @@ export type Combat = {
   encounterId?: EncounterId;
   encounterRandomId?: EncounterRandomId;
   fightIndex?: number;
+  // Rolled on an encounter's first fight and reused by the rest; optional so mid-combat saves still load.
+  encounterLevel?: number;
   // Raw kill XP from this node's earlier fights, only paid out once the whole node is cleared.
   heldXp?: number[];
   // Untyped (not TownId) to avoid a circular import.

@@ -28,13 +28,17 @@ export function encounterAutoWin(
     }),
   );
 
+  let level: number | undefined;
   encounter.fights.forEach((_, fightIndex) => {
     const combat = encounterCreateFightCombat(
       encounter.id,
       fightIndex,
       nodeName,
+      undefined,
+      level,
     );
     if (!combat) return;
+    level = combat.encounterLevel;
 
     // Reward helpers treat guardians at 0 HP as defeated.
     combat.guardians.forEach((guardian) => (guardian.hp = 0));

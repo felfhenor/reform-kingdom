@@ -1,4 +1,5 @@
 import type * as LootHelper from '@helpers/item/loot';
+import type * as RngHelper from '@helpers/rng';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/combat/combat-rewards');
@@ -12,6 +13,10 @@ vi.mock('@helpers/item/loot', async (importOriginal) => ({
   ...(await importOriginal<typeof LootHelper>()),
   rollDroppedRewards: vi.fn(),
 }));
+vi.mock('@helpers/rng', async (importOriginal) => {
+  const actual = await importOriginal<typeof RngHelper>();
+  return { ...actual, rngNumberRange: vi.fn(actual.rngNumberRange) };
+});
 
 import { grantResolvedDrops } from '@helpers/combat/combat-rewards';
 import { INTIMIDATION_COOLDOWN_TICKS } from '@helpers/config';
@@ -27,7 +32,9 @@ import {
   syncPartyHpFromCombat,
 } from '@helpers/hero/character-progress';
 import { dropPityRollCompletionRewards } from '@helpers/item/drop-pity';
+import { monsterRecordKill } from '@helpers/kingdom/bestiary';
 import { rollDroppedRewards } from '@helpers/item/loot';
+import { rngNumberRange } from '@helpers/rng';
 import { gamestate, worldPartyState } from '@helpers/state-game';
 import { taskRecordEncounterClear } from '@helpers/task/task-progress';
 import type {
@@ -146,5 +153,21 @@ describe('encounterTryIntimidate', () => {
     expect(syncPartyHpFromCombat).not.toHaveBeenCalled();
     expect(worldPartyState()[0]).toMatchObject({ hp: 40, ep: 10 });
     expect(gamestate().world.combat).toBeUndefined();
+  });
+
+  it('fights every fight at one level, rolled once', () => {
+    seed([buildAbilityHero('Warrior', 30)]);
+    const content = encounter(18);
+    seedContent([goblin, content, ...warriorJob]);
+
+    tryAt(content);
+
+    const levelRolls = vi
+      .mocked(rngNumberRange)
+      .mock.calls.filter(([min, max]) => min === 1 && max === 18);
+    const killLevels = vi.mocked(monsterRecordKill).mock.calls.map((c) => c[1]);
+    expect(levelRolls).toHaveLength(1);
+    expect(killLevels).toHaveLength(2);
+    expect(new Set(killLevels).size).toBe(1);
   });
 });

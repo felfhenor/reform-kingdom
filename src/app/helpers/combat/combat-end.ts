@@ -399,6 +399,7 @@ function handleCombatVictory(combat: Combat): boolean {
     combat.locationName,
     heldXp,
     fight?.postFightDelay ?? 0,
+    combat.encounterLevel,
   );
   return true;
 }

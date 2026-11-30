@@ -37,11 +37,15 @@ export function colosseumLiveFight(
   encounterId: EncounterId,
   fightIndex: number,
   manual: boolean,
+  level?: number,
 ): Combat | undefined {
-  const combat = colosseumCreateFight(party, encounterId, fightIndex, {
-    manual,
-    quiet: false,
-  });
+  const combat = colosseumCreateFight(
+    party,
+    encounterId,
+    fightIndex,
+    { manual, quiet: false },
+    level,
+  );
   if (combat) {
     combatMessageLog(
       combat,
@@ -112,7 +116,13 @@ export function colosseumLiveNext(
   const manual = !!finished.simulation?.manual;
   const encounterId = finished.encounterId;
   const combat = encounterId
-    ? colosseumLiveFight(carried, encounterId, nextIndex, manual)
+    ? colosseumLiveFight(
+        carried,
+        encounterId,
+        nextIndex,
+        manual,
+        finished.encounterLevel,
+      )
     : undefined;
   return { party: carried, combat };
 }

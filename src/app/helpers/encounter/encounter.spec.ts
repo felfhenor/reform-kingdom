@@ -57,6 +57,7 @@ describe('encounterStartFight', () => {
       locationName: 'Field Ruins',
       encounterId: ruins.id,
       fightIndex: 1,
+      encounterLevel: ruins.levelRange.max,
     });
     expect(combat?.heroes.map((hero) => hero.name)).toEqual(['Ada']);
     expect(
@@ -90,6 +91,14 @@ describe('encounterStartFight', () => {
     start(0);
 
     expect(worldCombatState()?.guardians[0].level).toBe(ruins.levelRange.min);
+  });
+
+  it("reuses an earlier fight's level instead of rolling a new one", () => {
+    inTick(() => encounterStartFight(ruins.id, 1, 'Field Ruins', [], 0, 2));
+
+    const combat = worldCombatState();
+    expect(combat?.encounterLevel).toBe(2);
+    expect(combat?.guardians.map(({ level }) => level)).toEqual([2, 2]);
   });
 
   it('starts nothing for an unknown encounter or a fight it does not have', () => {

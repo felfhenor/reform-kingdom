@@ -245,7 +245,7 @@ describe('combatCheckIfOver', () => {
         encounter({ fights: [{ monsters: [] }, { monsters: [] }] }),
         ...items,
       ]);
-      const combat = fight({ encounterId, fightIndex: 0 });
+      const combat = fight({ encounterId, fightIndex: 0, encounterLevel: 68 });
 
       endFight(combat);
 
@@ -255,6 +255,7 @@ describe('combatCheckIfOver', () => {
         'Field Ruins',
         [100],
         0,
+        68,
       );
       expect(gamestate().materials[oreId]?.quantity).toBe(3);
       expect(gamestate().world.combat).toEqual(combat);
@@ -288,6 +289,7 @@ describe('combatCheckIfOver', () => {
         'Field Ruins',
         [100],
         5,
+        undefined,
       );
     });
 
@@ -484,6 +486,7 @@ describe('combatCheckIfOver', () => {
         'Field Ruins',
         [40, 100],
         0,
+        undefined,
       );
 
       const xp = xpAtLevel(fight({ encounterId, fightIndex: 1, heldXp: [40] }));

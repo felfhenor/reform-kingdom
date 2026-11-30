@@ -1,3 +1,4 @@
+import type * as RngHelper from '@helpers/rng';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/task/task-events');
@@ -5,6 +6,10 @@ vi.mock('@felfhenor/ui/core', async (importOriginal) => ({
   ...(await importOriginal<Record<string, unknown>>()),
   ffIsPageVisible: () => true,
 }));
+vi.mock('@helpers/rng', async (importOriginal) => {
+  const actual = await importOriginal<typeof RngHelper>();
+  return { ...actual, rngNumberRange: vi.fn(actual.rngNumberRange) };
+});
 
 import {
   colosseumCreateFight,
@@ -38,6 +43,7 @@ import {
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
 import { defaultEquipment, defaultStats } from '@helpers/defaults';
 import { legacy } from '@helpers/legacy/legacy';
+import { rngNumberRange } from '@helpers/rng';
 import { gamestate } from '@helpers/state-game';
 import type {
   Character,
@@ -283,6 +289,20 @@ describe('colosseum runs', () => {
     expect(combatLog()).toEqual([]);
     expect(combatantDamageEvents()).toEqual([]);
     expect(events).toEqual([]);
+  });
+
+  it('rolls one level for a whole encounter', () => {
+    const wide = ensureEncounter({ ...arena, levelRange: { min: 2, max: 3 } });
+    seedContent([attack, job(warriorId, 'Warrior', ['Sword']), rat, wide]);
+    const party = [hero('Jo')];
+    seedGamestate((state) => (state.world.party = party));
+    const sim = colosseumPartyFromSetup(party, { heroes: [] }, []);
+
+    expect(colosseumRunOne(sim, wide.id)?.outcome).toBe('Won');
+    const levelRolls = vi
+      .mocked(rngNumberRange)
+      .mock.calls.filter(([min, max]) => min === 2 && max === 3);
+    expect(levelRolls).toHaveLength(1);
   });
 });
 

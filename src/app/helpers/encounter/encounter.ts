@@ -19,6 +19,7 @@ export function encounterCreateFightCombat(
   fightIndex: number,
   locationName: string,
   party: Character[] = worldPartyState(),
+  level?: number,
 ): Combat | undefined {
   const encounter = getEntry<EncounterContent>(encounterId);
   if (!encounter) return undefined;
@@ -30,15 +31,14 @@ export function encounterCreateFightCombat(
     .map((entry) => getEntry<MonsterContent>(entry.monsterId))
     .filter((monster): monster is MonsterContent => !!monster);
 
-  const encounterLevel = rngNumberRange(
-    encounter.levelRange.min,
-    encounter.levelRange.max,
-  );
+  const encounterLevel =
+    level ?? rngNumberRange(encounter.levelRange.min, encounter.levelRange.max);
 
   return {
     ...combatCreateForEncounter(party, monsters, encounterLevel, locationName),
     encounterId,
     fightIndex,
+    encounterLevel,
   };
 }
 
@@ -48,11 +48,14 @@ export function encounterStartFight(
   locationName: string,
   heldXp: number[] = [],
   startDelayTicks = 0,
+  level?: number,
 ): void {
   const created = encounterCreateFightCombat(
     encounterId,
     fightIndex,
     locationName,
+    undefined,
+    level,
   );
   if (!created) return;
 

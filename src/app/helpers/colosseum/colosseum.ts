@@ -176,6 +176,7 @@ export function colosseumCreateFight(
   encounterId: EncounterId,
   fightIndex: number,
   simulation: CombatSimulation,
+  level?: number,
 ): Combat | undefined {
   const name = contentNameById(encounterId) ?? 'Colosseum';
   const created = encounterCreateFightCombat(
@@ -183,6 +184,7 @@ export function colosseumCreateFight(
     fightIndex,
     name,
     party,
+    level,
   );
   if (!created) return undefined;
 

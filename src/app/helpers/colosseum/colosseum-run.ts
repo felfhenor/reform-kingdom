@@ -85,6 +85,7 @@ function colosseumRunFights(
   const heroes: ColosseumHeroStats = {};
   let current = party;
   let rounds = 0;
+  let level: number | undefined;
 
   for (const index of fightIndexes) {
     const simulation = { manual: false, quiet: true };
@@ -93,8 +94,10 @@ function colosseumRunFights(
       encounter.id,
       index,
       simulation,
+      level,
     );
     if (!combat) continue;
+    level = combat.encounterLevel;
 
     const outcome = colosseumPlayOut(combat, heroes);
     rounds += combat.rounds;
