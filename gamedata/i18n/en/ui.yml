@@ -173,7 +173,7 @@ legacy:
     one: '{{ count }} edict'
     other: '{{ count }} edicts'
   legacy: Legacy
-  noEdicts: No edicts
+  noEdicts: No Edicts
   modded: Modded
   noRunsInYour: No runs in your Legacy yet.
   couldNotSaveThis: Could not save this run to your Legacy, so it was not ended.
@@ -566,7 +566,7 @@ buttonWorldNodeDevelop:
     location: This location is fully developed
     shrine: This shrine is fully developed
     outpost: This outpost is fully developed
-  currentlyDeveloping: Currently developing ({{ remaining }})
+  currentlyDeveloping: Currently Developing ({{ remaining }})
   developFor: Develop for
 cardAchievement:
   achievementsUnlocked: '{{ count }} achievements unlocked'
@@ -1111,9 +1111,9 @@ panelMapNodeActionsOutpost:
   teleport: Teleport
   theNextDevelopmentUnlocks: The next development unlocks teleporting to other +{{ teleportLevel }} outposts.
   setHome: Set Home
-  thisOutpostIsYour: This outpost is your home
+  thisOutpostIsYour: This Outpost Is Your Home
   setAsHome: Set as Home
-  buildToSetHome: Build to set home here
+  buildToSetHome: Build to Set Home Here
 panelMapNodeActionsShrine:
   pray: Pray
   prayFor: Pray for
@@ -1394,7 +1394,7 @@ playHeroesSkillTree:
   skillTree: Skill Tree
   confirm: Confirm
   discard: Discard
-  resetTreeFor: Reset Tree for
+  resetTreeFor: Reset tree for
   spRemaining: '{{ sp }} SP remaining'
   eachJobStartsWith: Each job starts with their first skill and a passive that can be improved upon. You can click on skills to read what they do.
   pressXOnA: Press X on a skill to mark it to be learned (Y to unmark it) (indicated by orange outlines and arrows). Some skills can be learned multiple times. To confirm your choices, you must press R3 (the Confirm button).
