@@ -739,7 +739,7 @@ modalHeroBurstSkills:
   unset: Unset
   burstSkillsSpendElements: Burst skills spend elements built up during combat.
   thisHeroHasnT: This hero hasn't learned any burst skills.
-modalHeroCombatOrders:
+playHeroesCombatOrders:
   combatOrders: Combat Orders
   underTaskmasterSIntervention: Under Taskmaster's Intervention, orders only apply when the Decree fights on a sealed map.
   noHeroSelected: No hero selected.

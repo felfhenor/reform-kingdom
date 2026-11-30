@@ -9,7 +9,7 @@ export type ArmoryFillColor = Extract<
 export type GamePlayView =
   'world' | 'kingdom' | 'adventurelog' | 'heroes' | 'decree' | 'town';
 
-export type HeroesSubview = '' | 'regalia' | 'skilltree';
+export type HeroesSubview = '' | 'regalia' | 'skilltree' | 'combatorders';
 
 export type KingdomSubview =
   | 'storage'

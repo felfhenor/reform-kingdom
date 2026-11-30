@@ -1,0 +1,36 @@
+<ff-card-page heightProfile="full">
+  <span header>{{ 'playHeroesCombatOrders.combatOrders' | t }}</span>
+
+  <app-button-kingdom-back pageactions [onBack]="back" />
+
+  <div class="h-full flex flex-col gap-4 min-h-0">
+    <app-tabs-hero
+      [party]="party()"
+      [selectedId]="character()?.id"
+      (selected)="selectHero($event)"
+    />
+
+    @if (isManualCombat()) {
+      <ff-alert color="info" role="status">
+        {{ 'playHeroesCombatOrders.underTaskmasterSIntervention' | t }}
+      </ff-alert>
+    }
+    @if (character(); as hero) {
+      <app-panel-hero-combat-orders
+        class="flex-1 min-h-0 overflow-y-auto"
+        [character]="hero"
+        [party]="party()"
+        [clauses]="clauses()"
+        (add)="add(hero, $event)"
+        (update)="update(hero, $event)"
+        (remove)="remove(hero, $event)"
+        (reorder)="reorder(hero, $event)"
+        (toggleEnabled)="toggleEnabled(hero, $event)"
+      />
+    } @else {
+      <ff-blank-slate size="page">
+        {{ 'playHeroesCombatOrders.noHeroSelected' | t }}
+      </ff-blank-slate>
+    }
+  </div>
+</ff-card-page>

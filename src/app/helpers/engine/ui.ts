@@ -80,16 +80,6 @@ export function workerPageOpen(workerId: WorkerId): void {
 }
 
 // Not cleared on close - clearing it would collapse the modal's DOM mid-transition.
-export const combatOrdersModalCharacterId = signal<CharacterId | undefined>(
-  undefined,
-);
-
-export function combatOrdersModalOpen(characterId: CharacterId): void {
-  combatOrdersModalCharacterId.set(characterId);
-  ffModalOpen('combat-orders');
-}
-
-// Not cleared on close - clearing it would collapse the modal's DOM mid-transition.
 export const heroTeachingsModalCharacterId = signal<CharacterId | undefined>(
   undefined,
 );
@@ -121,6 +111,11 @@ export function regaliaPageOpen(characterId: CharacterId): void {
 export function skillTreePageOpen(characterId: CharacterId): void {
   heroesSelectCharacter(characterId);
   heroesSubview.set('skilltree');
+}
+
+export function combatOrdersPageOpen(characterId: CharacterId): void {
+  heroesSelectCharacter(characterId);
+  heroesSubview.set('combatorders');
 }
 
 // Set by a page holding unconfirmed work; navigating away asks it first, and it calls `proceed` if the player agrees.

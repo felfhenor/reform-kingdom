@@ -8,6 +8,7 @@ import {
   FFPageBlankComponent,
 } from '@felfhenor/ui';
 import { PanelHeroEquipmentComponent } from '@components/panel-hero-equipment/panel-hero-equipment.component';
+import { PlayHeroesCombatOrdersComponent } from '@components/play-heroes-combat-orders/play-heroes-combat-orders.component';
 import { PlayHeroesRegaliaComponent } from '@components/play-heroes-regalia/play-heroes-regalia.component';
 import { PlayHeroesSkillTreeComponent } from '@components/play-heroes-skill-tree/play-heroes-skill-tree.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
@@ -34,6 +35,7 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFPageBlankComponent,
     PlayHeroesRegaliaComponent,
     PlayHeroesSkillTreeComponent,
+    PlayHeroesCombatOrdersComponent,
     TabsHeroComponent,
     TippyDirective,
     FFFocusSkipDirective,

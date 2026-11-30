@@ -1,7 +1,7 @@
 import { FFButtonComponent, FFSpotlightTargetDirective } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { combatOrdersModalOpen } from '@helpers/engine/ui';
+import { combatOrdersPageOpen } from '@helpers/engine/ui';
 import type { CharacterId } from '@interfaces';
 
 @Component({
@@ -24,6 +24,6 @@ export class ButtonHeroCombatOrdersComponent {
   public characterId = input.required<CharacterId>();
 
   public open(): void {
-    combatOrdersModalOpen(this.characterId());
+    combatOrdersPageOpen(this.characterId());
   }
 }

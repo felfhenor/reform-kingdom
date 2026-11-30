@@ -10,6 +10,12 @@
   } @placeholder {
     <ff-page-blank />
   }
+} @else if (activeSubview() === 'combatorders') {
+  @defer (on immediate) {
+    <app-play-heroes-combat-orders />
+  } @placeholder {
+    <ff-page-blank />
+  }
 } @else {
   <ff-card-page heightProfile="full">
     <span header>{{ 'gamePlayHeroes.heroes' | t }}</span>

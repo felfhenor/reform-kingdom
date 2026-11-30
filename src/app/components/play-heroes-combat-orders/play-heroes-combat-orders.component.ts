@@ -1,15 +1,11 @@
 import { TPipe } from '@pipes/t.pipe';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  viewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import {
   FFAlertComponent,
   FFBlankSlateComponent,
-  FFModalComponent,
+  FFCardPageComponent,
 } from '@felfhenor/ui';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { PanelHeroCombatOrdersComponent } from '@components/panel-hero-combat-orders/panel-hero-combat-orders.component';
 import {
   combatOrderClauseAdd,
@@ -19,7 +15,13 @@ import {
   combatOrderClauseSetEnabled,
   combatOrderClauseUpdate,
 } from '@helpers/combat/combat-order.ui';
-import { combatOrdersModalCharacterId } from '@helpers/engine/ui';
+import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
+import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
+import {
+  heroesSelectCharacter,
+  heroesSelectedCharacterId,
+  heroesSubviewClear,
+} from '@helpers/engine/ui';
 import { globalEffectSumsState, worldPartyState } from '@helpers/state-game';
 import type {
   Character,
@@ -30,31 +32,40 @@ import type {
 } from '@interfaces';
 
 @Component({
-  selector: 'app-modal-hero-combat-orders',
+  selector: 'app-play-heroes-combat-orders',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FFAlertComponent,
     TPipe,
     FFBlankSlateComponent,
-    FFModalComponent,
+    FFCardPageComponent,
+    ButtonKingdomBackComponent,
+    TabsHeroComponent,
     PanelHeroCombatOrdersComponent,
   ],
-  templateUrl: './modal-hero-combat-orders.component.html',
+  templateUrl: './play-heroes-combat-orders.component.html',
 })
-export class ModalHeroCombatOrdersComponent {
-  private panel = viewChild(PanelHeroCombatOrdersComponent);
+export class PlayHeroesCombatOrdersComponent {
+  public readonly back = heroesSubviewClear;
+  public readonly selectHero = heroesSelectCharacter;
 
   public isManualCombat = computed(() => globalEffectSumsState().manualCombat);
   public party = computed<Character[]>(() => worldPartyState());
 
-  public character = computed<Character | undefined>(() =>
-    this.party().find((c) => c.id === combatOrdersModalCharacterId()),
+  public character = computed<Character | undefined>(
+    () =>
+      this.party().find((c) => c.id === heroesSelectedCharacterId()) ??
+      this.party()[0],
   );
 
   public clauses = computed<CombatOrderClause[]>(() => {
     const character = this.character();
     return character ? combatOrderClauses(character.id, character.jobId) : [];
   });
+
+  constructor() {
+    gamepadBindHeroCycle(() => this.character()?.id, heroesSelectCharacter);
+  }
 
   public add(
     character: Character,
@@ -111,9 +122,5 @@ export class ModalHeroCombatOrdersComponent {
       event.clauseId,
       event.enabled,
     );
-  }
-
-  public resetProps(): void {
-    this.panel()?.cancelEditClause();
   }
 }
