@@ -48,9 +48,9 @@
           (animate.enter)="onAffixEnter($event, $index)"
         />
       } @empty {
-        <span class="type-flavor">
+        <ff-blank-slate>
           {{ 'panelKingdomWorkshopReforge.noAffixesRolled' | t }}
-        </span>
+        </ff-blank-slate>
       }
     </div>
   } @else {

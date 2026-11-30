@@ -1,7 +1,11 @@
 import { TPipe } from '@pipes/t.pipe';
 import { t } from '@helpers/i18n/i18n';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { FFInputService, FFSelectDirective } from '@felfhenor/ui';
+import {
+  FFInputService,
+  FFSelectDirective,
+  FFBlankSlateComponent,
+} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -40,6 +44,7 @@ type LevelOption = { value: number; label: string };
   selector: 'app-detail-bestiary-monster',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFBlankSlateComponent,
     TPipe,
     ContentDescriptionPipe,
     FFSelectDirective,

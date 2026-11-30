@@ -71,9 +71,9 @@
                   (animate.enter)="onSkillEnter($event, $index)"
                 />
               } @empty {
-                <span class="type-flavor">
+                <ff-blank-slate>
                   {{ 'detailBestiaryMonster.noSkills' | t }}
-                </span>
+                </ff-blank-slate>
               }
             }
           </div>
@@ -90,7 +90,9 @@
               [rewardTextSmall]="drop.label"
             />
           } @empty {
-            <div>{{ 'detailBestiaryMonster.none' | t }}</div>
+            <ff-blank-slate>
+              {{ 'detailBestiaryMonster.none' | t }}
+            </ff-blank-slate>
           }
         </div>
       </div>
