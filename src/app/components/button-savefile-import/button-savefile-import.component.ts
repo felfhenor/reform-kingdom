@@ -1,4 +1,4 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';

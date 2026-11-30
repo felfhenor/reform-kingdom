@@ -1,8 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
+import { FFBarProgressComponent, FFModalComponent } from '@felfhenor/ui';
 import { isFelDefeated } from '@helpers/lore/outro';
 import {
   remembranceOverall,

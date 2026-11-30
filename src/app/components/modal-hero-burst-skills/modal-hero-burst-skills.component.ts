@@ -1,8 +1,10 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFModalComponent,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { PanelHeroBurstSkillsComponent } from '@components/panel-hero-burst-skills/panel-hero-burst-skills.component';
 import { heroBurstSkillsModalCharacterId } from '@helpers/engine/ui';
 import { burstSkillSet, burstSkillUnset } from '@helpers/hero/burst-skill.ui';

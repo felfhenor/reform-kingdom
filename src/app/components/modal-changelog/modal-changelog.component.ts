@@ -1,6 +1,12 @@
-import { FFTabDirective } from '@ff/controls/ff-tab.directive';
-import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFModalComponent,
+  ffModalIsOpen,
+  FFModalOpenDirective,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTeleportToDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import type { ElementRef } from '@angular/core';
 import {
@@ -14,11 +20,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
-import { FFModalOpenDirective } from '@ff/modal/ff-modal-open.directive';
-import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { changelogSplitSections } from '@helpers/engine/changelog.ui';
-import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerPackage } from '@ng-icons/tabler-icons';
 import { TippyDirective } from '@ngneat/helipopper';

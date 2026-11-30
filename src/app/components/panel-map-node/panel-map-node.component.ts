@@ -1,10 +1,13 @@
 import { t } from '@helpers/i18n/i18n';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
-import { FFPadActionDirective } from '@ff/controls/ff-pad-action.directive';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFButtonCloseComponent,
+  FFButtonComponent,
+  ffGamepadOn,
+  FFPadActionDirective,
+} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,7 +16,6 @@ import {
   inject,
 } from '@angular/core';
 import { BarTownReputationComponent } from '@components/bar-town-reputation/bar-town-reputation.component';
-import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
 import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { ButtonWorldNodeDevelopComponent } from '@components/button-world-node-develop/button-world-node-develop.component';

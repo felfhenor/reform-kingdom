@@ -1,23 +1,21 @@
+import type {
+  FFReducedMotion,
+  FFSelectSearchText,
+  FFSpotlightTargetClick,
+  FFSpriteFrameResolver,
+  FFTranslate,
+} from '@felfhenor/ui';
 import {
   FF_BUTTON_FEEDBACK,
   FF_CONTROLLER_FAMILY_RESOLVER,
   FF_ICONS,
-  FF_SPOTLIGHT_TARGET_CLICK,
-  FF_SPRITE_FRAMES,
   FF_REDUCED_MOTION,
   FF_SELECT_SEARCH_TEXT,
+  FF_SPOTLIGHT_TARGET_CLICK,
+  FF_SPRITE_FRAMES,
   FF_TEXT_KEYBOARD,
   FF_TRANSLATE,
-} from '@ff/input/ff-tokens';
-import type {
-  FFSpotlightTargetClick,
-  FFSpriteFrameResolver,
-} from '@ff/interfaces/ff-ui';
-import type {
-  FFReducedMotion,
-  FFSelectSearchText,
-  FFTranslate,
-} from '@ff/interfaces/ff-input';
+} from '@felfhenor/ui';
 import { ALL_ICONS } from '@helpers/engine/icons';
 import { isMotionReduced } from '@helpers/engine/motion';
 import {

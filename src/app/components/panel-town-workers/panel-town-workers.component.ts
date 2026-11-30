@@ -5,9 +5,12 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import {
+  FFAtlasAnimationComponent,
+  FFBadgeCountComponent,
+  FFBlankSlateComponent,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   townWorkerRosterEntries,
@@ -18,7 +21,6 @@ import type {
   TownWorkerRosterEntry,
   TownWorkerStatusDisplay,
 } from '@interfaces';
-import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-workers',

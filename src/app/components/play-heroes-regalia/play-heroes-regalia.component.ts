@@ -1,7 +1,16 @@
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFFocusOnChangeDirective,
+  FFIconComponent,
+  FFListReflowDirective,
+  FFListRowDirective,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { DecimalPipe, formatNumber, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -13,20 +22,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { REGALIA_MAX_PER_JOB, REGALIA_NAME_MAX_LENGTH } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';

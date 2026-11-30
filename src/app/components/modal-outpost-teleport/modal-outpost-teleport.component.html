@@ -14,7 +14,7 @@
     }}
   </p>
 
-  <div body class="flex flex-col gap-2 max-h-[60vh] overflow-y-auto pr-2">
+  <div body class="flex flex-col gap-2">
     @for (row of rows(); track row.entry.nodeName) {
       <div ffFocusRow class="flex items-center gap-3 p-3 bg-base-200">
         <app-sprite-node [entry]="row.entry" />

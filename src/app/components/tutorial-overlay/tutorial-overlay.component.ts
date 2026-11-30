@@ -12,11 +12,14 @@ import {
 } from '@angular/core';
 import type { Event } from '@angular/router';
 import { NavigationEnd, Router } from '@angular/router';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFSpotlightComponent } from '@ff/components/spotlight/spotlight.component';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import type { FFGamepadAction } from '@ff/interfaces/ff-input';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import type { FFGamepadAction } from '@felfhenor/ui';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFButtonComponent,
+  ffGamepadOn,
+  FFSpotlightComponent,
+  ffSpotlightTargetRect,
+} from '@felfhenor/ui';
 import { gameloopShouldRun } from '@helpers/gameloop';
 import {
   activeTutorialStepView,
@@ -26,7 +29,6 @@ import {
   tutorialSkip,
   tutorialRestoreActiveTarget,
 } from '@helpers/tutorial/tutorial-engine.ui';
-import { ffSpotlightTargetRect } from '@ff/spotlight/ff-spotlight-targets';
 import type { TutorialId } from '@interfaces';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';

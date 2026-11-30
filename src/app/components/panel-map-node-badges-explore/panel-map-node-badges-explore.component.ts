@@ -20,7 +20,7 @@ import { worldNodeCompletionRewardProgress } from '@helpers/world-node/world-nod
 import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFAllowFocusDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-panel-map-node-badges-explore',

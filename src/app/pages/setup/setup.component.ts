@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from '@components/navbar/navbar.component';
-import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
+import { FFFadeInDirective } from '@felfhenor/ui';
 import { modsApplyForNewGame } from '@helpers/mod/mod-newgame.ui';
 
 @Component({

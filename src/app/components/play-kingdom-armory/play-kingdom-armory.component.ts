@@ -1,8 +1,12 @@
 import { TPipe } from '@pipes/t.pipe';
 import { t, tPlural } from '@helpers/i18n/i18n';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFButtonComponent,
+  ffModalOpen,
+  FFPagePagedGridComponent,
+} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -16,10 +20,8 @@ import {
 } from '@angular/core';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ModalLootFiltersComponent } from '@components/modal-loot-filters/modal-loot-filters.component';
-import { FFPagePagedGridComponent } from '@ff/components/page-paged-grid/page-paged-grid.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
-import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifySuccess, notifyWarning } from '@helpers/engine/notify';
 import { equipArmoryItems } from '@helpers/hero/character-equipment.ui';
 import { canModifyEquipment } from '@helpers/item/equipment';

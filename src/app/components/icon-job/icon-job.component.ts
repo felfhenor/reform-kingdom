@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent } from '@felfhenor/ui';
 import type { JobContent } from '@interfaces';
 
 @Component({

@@ -1,6 +1,14 @@
-import { FFTabDirective } from '@ff/controls/ff-tab.directive';
-import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFIconComponent,
+  FFSpotlightTargetDirective,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTeleportOutletDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,17 +16,11 @@ import {
   linkedSignal,
   signal,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelEquipmentPickerComponent } from '@components/panel-equipment-picker/panel-equipment-picker.component';
 import { PanelKingdomWorkshopInfuseComponent } from '@components/panel-kingdom-workshop-infuse/panel-kingdom-workshop-infuse.component';
 import { PanelKingdomWorkshopReforgeComponent } from '@components/panel-kingdom-workshop-reforge/panel-kingdom-workshop-reforge.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
-import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
-import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
 import { ownedEquipmentItem } from '@helpers/hero/character-equipment.ui';
 import { t } from '@helpers/i18n/i18n';
 import { canModifyEquipment } from '@helpers/item/equipment';

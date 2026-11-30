@@ -2,11 +2,10 @@
 
 <button
   type="button"
-  class="relative flex items-center justify-center cursor-pointer overflow-hidden bg-gray-400 {{
+  class="relative flex items-center justify-center cursor-pointer overflow-hidden bg-gray-400 outline-2 {{
     content ? 'outline-' + content.rarity : 'outline-gray-500'
   }}"
-  [class.outline-2]="!isSelected()"
-  [class.outline-4]="isSelected()"
+  [ffTileSelected]="isSelected()"
   (click)="slotClick.emit()"
   ffButton="ui-click"
 >

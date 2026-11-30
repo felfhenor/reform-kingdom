@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import { FFAtlasImageComponent, FFSlotIconBlankComponent } from '@felfhenor/ui';
 import type { RewardContentInfo } from '@interfaces';
 
 @Component({

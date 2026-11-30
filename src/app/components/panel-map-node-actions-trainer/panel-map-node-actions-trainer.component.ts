@@ -1,5 +1,5 @@
 import { TPipe } from '@pipes/t.pipe';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 
 @Component({

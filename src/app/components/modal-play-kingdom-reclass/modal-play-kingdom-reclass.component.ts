@@ -1,8 +1,12 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFModalComponent,
+  ffModalIsOpen,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
 import { contentName } from '@helpers/i18n/i18n-content';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -22,9 +26,7 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { getEntry } from '@helpers/content/content';
-import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import {
   characterReclassCost,
   charactersReclass,

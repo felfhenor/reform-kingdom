@@ -4,7 +4,7 @@ Renders Steam capsule images from existing game art:
 
 - background: a world map rendered from its own tiles, centered on an explore node
 - party and whirl: raw sprites from `gameassets/` (frame 0)
-- title: Geist Pixel from `src/app/ff/assets/fonts/`
+- title: Geist Pixel from `node_modules/@felfhenor/ui/assets/fonts/`
 
 ## Requirements
 

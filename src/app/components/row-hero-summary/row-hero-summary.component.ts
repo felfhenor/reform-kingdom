@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import type { Character, JobContent } from '@interfaces';
 

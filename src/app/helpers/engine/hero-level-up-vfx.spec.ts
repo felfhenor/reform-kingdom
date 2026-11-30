@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@ff/dom/ff-page-visibility', () => ({
+vi.mock('@felfhenor/ui/core', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   ffIsPageVisible: vi.fn(),
 }));
 
@@ -8,7 +9,7 @@ import {
   heroLevelUpVfx$,
   heroLevelUpVfxEmit,
 } from '@helpers/engine/hero-level-up-vfx';
-import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 
 describe('heroLevelUpVfxEmit', () => {
   afterEach(() => {

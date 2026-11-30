@@ -1,4 +1,4 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { formatNumber } from '@angular/common';
@@ -11,7 +11,6 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { craftQueueTicksRemaining } from '@helpers/crafting/crafting';
 import { craftQueueUnitsRemaining } from '@helpers/crafting/crafting.ui';

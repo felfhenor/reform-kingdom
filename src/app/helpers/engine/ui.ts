@@ -4,7 +4,7 @@ import {
   ffModalCloseAll,
   ffModalHasAnyOpen,
   ffModalOpen,
-} from '@ff/modal/ff-modal-stack';
+} from '@felfhenor/ui/core';
 import { localStorageSignal } from '@helpers/engine/signal';
 import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';

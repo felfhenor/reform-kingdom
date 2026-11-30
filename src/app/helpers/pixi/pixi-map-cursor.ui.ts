@@ -1,5 +1,5 @@
-import { ffNearestInDirection } from '@ff/input/ff-spatial-nav';
-import type { FFDirection, FFRect } from '@ff/interfaces/ff-input';
+import type { FFDirection, FFRect } from '@felfhenor/ui/core';
+import { ffNearestInDirection } from '@felfhenor/ui/core';
 import type { CameraPosition, MapCursorNode } from '@interfaces';
 import { clamp, minBy } from 'es-toolkit/compat';
 

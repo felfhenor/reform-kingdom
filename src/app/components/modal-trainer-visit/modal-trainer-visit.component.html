@@ -9,8 +9,10 @@
     {{ (trainer() | contentName) || ('modalTrainerVisit.trainer' | t) }}
   </span>
 
-  <div body class="flex flex-col gap-4">
-    <div class="grid grid-cols-[220px_minmax(0,1fr)] gap-4">
+  <div body class="flex flex-col gap-4 min-h-0">
+    <div
+      class="grid grid-cols-[220px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4 min-h-0"
+    >
       <div class="flex flex-col gap-2">
         @for (character of party(); track character.id) {
           @let job = jobFor(character);
@@ -38,7 +40,7 @@
       </div>
 
       <div
-        class="flex flex-col gap-2 max-h-[60vh] overflow-y-auto pr-2"
+        class="flex flex-col gap-2 overflow-y-auto pr-2"
         [ffFocusOnChange]="heroPicks()"
         [ffFocusOnChangePriority]="stepBackPriority"
       >

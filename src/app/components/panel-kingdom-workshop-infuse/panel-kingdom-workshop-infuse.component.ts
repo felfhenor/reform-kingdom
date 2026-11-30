@@ -2,8 +2,15 @@ import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FFKeyboardDirective } from '@ff/controls/ff-keyboard.directive';
-import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusOnChangeDirective,
+  FFKeyboardDirective,
+  FFListReflowDirective,
+  FFListRowDirective,
+  FFTeleportToDirective,
+} from '@felfhenor/ui';
 import { formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -17,7 +24,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
@@ -26,10 +32,6 @@ import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/
 import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses/row-skill-stat-bonuses.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFTeleportToDirective } from '@ff/portal/ff-teleport-to.directive';
 import { getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { equipmentInfuse } from '@helpers/hero/character-equipment';

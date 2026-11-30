@@ -1,6 +1,8 @@
-import { FFTabDirective } from '@ff/controls/ff-tab.directive';
-import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFTabDirective,
+  FFTabsDirective,
+} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,

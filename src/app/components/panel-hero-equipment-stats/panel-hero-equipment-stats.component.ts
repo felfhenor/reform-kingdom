@@ -40,7 +40,7 @@ import {
   type StatusEffectTag,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { ffInjectTweenedNumber } from '@ff/motion/ff-tweened-number';
+import { ffInjectTweenedNumber } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-panel-hero-equipment-stats',

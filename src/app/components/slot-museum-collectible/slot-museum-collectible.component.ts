@@ -13,8 +13,7 @@ import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
 import { remembranceShowsCollectibleExcluded } from '@helpers/remembrance/remembrance.ui';
 import type { MuseumCollectibleEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
+import { FFAllowFocusDirective, FFIconUnknownComponent } from '@felfhenor/ui';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 

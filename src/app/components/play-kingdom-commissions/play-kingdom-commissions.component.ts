@@ -1,10 +1,12 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import {
+  FFBlankSlateComponent,
+  FFCardPageComponent,
+  FFSpotlightTargetDirective,
+} from '@felfhenor/ui';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
 import { commissionRowViewModel } from '@helpers/commission/commission-fulfill.ui';
 import { nextCommissionResetAt } from '@helpers/commission/commission-reset.ui';

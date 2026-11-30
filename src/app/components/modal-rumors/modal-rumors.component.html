@@ -8,7 +8,7 @@
   <span title>{{ 'modalRumors.rumors' | t }}</span>
   <p subtitle>{{ 'modalRumors.rumorsSoldByCaravans' | t }}</p>
 
-  <div body class="flex flex-col gap-2 max-h-[60vh] overflow-y-auto">
+  <div body class="flex flex-col gap-2">
     @for (row of rows(); track row.rumorId) {
       <div class="flex items-center gap-4 p-3 bg-base-200">
         @if (row.destination) {

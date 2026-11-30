@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@ff/dom/ff-page-visibility', () => ({
+vi.mock('@felfhenor/ui/core', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   ffIsPageVisible: vi.fn(),
 }));
 
 import { GAME_SFX_MIN_INTERVAL_MS } from '@helpers/config';
-import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 import { playGameSFX, sfx$ } from '@helpers/engine/sfx';
 import type { SFX } from '@interfaces';
 

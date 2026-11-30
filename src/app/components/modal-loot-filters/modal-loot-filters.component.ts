@@ -1,4 +1,12 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFDisallowFocusDirective,
+  FFListReflowDirective,
+  FFModalComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+} from '@felfhenor/ui';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
@@ -10,13 +18,8 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
-import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
 import { allEquipmentItemTypes } from '@helpers/item/equipment-types';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
@@ -47,7 +50,6 @@ import {
 import { TippyDirective } from '@ngneat/helipopper';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { AnimationService } from '@services/animation.service';
-import { FFDisallowFocusDirective } from '@ff/focus/ff-disallow-focus.directive';
 
 const RARITIES: DropRarity[] = [
   'Common',

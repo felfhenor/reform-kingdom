@@ -7,12 +7,11 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAllowFocusDirective, FFAtlasImageComponent } from '@felfhenor/ui';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { edictsActive, edictsFragmentTotal } from '@helpers/edict/edict';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-status-edicts',

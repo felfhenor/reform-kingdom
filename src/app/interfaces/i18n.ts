@@ -1,4 +1,4 @@
-import type { FFI18nParams } from '@ff/interfaces/ff-input';
+import type { FFI18nParams } from '@felfhenor/ui/core';
 
 export type I18nParams = FFI18nParams;
 

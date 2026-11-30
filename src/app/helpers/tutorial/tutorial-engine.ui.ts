@@ -1,6 +1,5 @@
 import { signal, untracked } from '@angular/core';
-import { ffSpotlightTargetHas } from '@ff/spotlight/ff-spotlight-targets';
-import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
+import { ffModalHasAnyOpen, ffSpotlightTargetHas } from '@felfhenor/ui/core';
 import {
   gamePlayView,
   kingdomSubview,

@@ -8,8 +8,10 @@ import {
   inject,
 } from '@angular/core';
 import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
-import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
-import { ffHotkeysBlockOutside } from '@ff/input/ff-hotkeys-block';
+import {
+  ffGamepadBlockBehindOverlay,
+  ffHotkeysBlockOutside,
+} from '@felfhenor/ui';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { saveGameState } from '@helpers/state-game';
 import { AnimationService } from '@services/animation.service';

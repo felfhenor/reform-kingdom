@@ -1,4 +1,11 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBadgeCountComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFListRowDirective,
+  ffModalOpen,
+  FFSfxDirective,
+} from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import {
@@ -8,14 +15,10 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
-import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { getGoldQuantity, goldCoinId } from '@helpers/item/materials';
 import { globalEffectSumsState } from '@helpers/state-game';
@@ -32,7 +35,6 @@ import { townStockAffordable } from '@helpers/town/shop/town-trade';
 import { townExecuteTrade } from '@helpers/town/shop/town-trade.ui';
 import type { TownContent, TownStockEntry, TownStockRow } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-shop',

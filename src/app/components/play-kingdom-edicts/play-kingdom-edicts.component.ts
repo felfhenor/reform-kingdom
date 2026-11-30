@@ -1,15 +1,17 @@
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
-import { FFFocusRowDirective } from '@/app/ff/focus/ff-focus-row.directive';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import {
+  FFAtlasImageComponent,
+  FFBlankSlateComponent,
+  FFCardPageComponent,
+  FFFocusRowDirective,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import {
   edictScoreMultiplier,
   edictsActive,

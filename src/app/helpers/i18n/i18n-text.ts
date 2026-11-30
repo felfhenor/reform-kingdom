@@ -1,4 +1,4 @@
-import { FF_PLACEHOLDER_PATTERN } from '@ff/input/ff-defaults';
+import { FF_PLACEHOLDER_PATTERN } from '@felfhenor/ui/core';
 import mustache from 'mustache';
 import { sortBy, uniq } from 'es-toolkit/compat';
 

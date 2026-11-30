@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { FFMotionService } from '@ff/motion/ff-motion.service';
+import { FFMotionService } from '@felfhenor/ui';
 import type { DamageEventVariant } from '@interfaces';
 import { sumBy } from 'es-toolkit/compat';
 import { animate, type DOMTarget, type JSAnimation } from 'animejs';

@@ -1,7 +1,6 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonComponent, FFSpotlightTargetDirective } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { heroTeachingsModalOpen } from '@helpers/engine/ui';
 import type { CharacterId } from '@interfaces';
 

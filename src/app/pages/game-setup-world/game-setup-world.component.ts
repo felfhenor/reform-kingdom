@@ -3,8 +3,13 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
+import {
+  FFAlertComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFListReflowDirective,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent, OnInit } from '@angular/core';
 import {
@@ -27,11 +32,9 @@ import {
   schema,
 } from '@angular/forms/signals';
 import { Router } from '@angular/router';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { SlotEdictComponent } from '@components/slot-edict/slot-edict.component';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { PARTY_SIZE_MAX } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -71,7 +74,6 @@ import {
 import { AnimationService } from '@services/animation.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy, uniq } from 'es-toolkit/compat';
-import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 const STARTING_JOB_NAMES = ['Warrior', 'Magician', 'Healer', 'Ranger'];
 

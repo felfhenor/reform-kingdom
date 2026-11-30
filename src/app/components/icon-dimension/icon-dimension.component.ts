@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
-import type { FFIconSize } from '@ff/interfaces/ff-icon';
+import type { FFIconSize } from '@felfhenor/ui';
+import { FFIconComponent } from '@felfhenor/ui';
 import type { StatDisplayDimension } from '@interfaces';
 
 @Component({

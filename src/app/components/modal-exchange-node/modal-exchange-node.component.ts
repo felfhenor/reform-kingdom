@@ -1,7 +1,13 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAtlasImageComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusRowDirective,
+  FFIconComponent,
+  FFModalComponent,
+} from '@felfhenor/ui';
 import { formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -10,11 +16,7 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';

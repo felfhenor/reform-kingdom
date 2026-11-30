@@ -1,4 +1,4 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFBlankSlateComponent, FFButtonComponent } from '@felfhenor/ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -10,7 +10,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';

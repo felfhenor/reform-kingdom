@@ -1,4 +1,4 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -7,7 +7,6 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { TooltipEdictComponent } from '@components/tooltip-edict/tooltip-edict.component';
 import { edictShortName } from '@helpers/edict/edict.ui';
 import type { EdictContent } from '@interfaces';

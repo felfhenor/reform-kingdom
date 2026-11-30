@@ -10,9 +10,14 @@ import {
   input,
   LOCALE_ID,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import {
+  FFAllowFocusDirective,
+  FFAtlasImageComponent,
+  FFBadgeCountComponent,
+  FFCardSectionComponent,
+  FFIconComponent,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
 import {
@@ -26,9 +31,6 @@ import type {
   TownTradeskillLevelRow,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
-import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
-import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-crafting',

@@ -1,12 +1,15 @@
-import { FFTabDirective } from '@ff/controls/ff-tab.directive';
-import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonCloseComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFModalCloseDirective,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
 import { Component, computed } from '@angular/core';
-import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { ButtonConnectComponent } from '@components/button-connect/button-connect.component';
 import { PanelOptionsAccessibilityComponent } from '@components/panel-options-accessibility/panel-options-accessibility.component';
 import { PanelOptionsDebugComponent } from '@components/panel-options-debug/panel-options-debug.component';
@@ -15,7 +18,6 @@ import { PanelOptionsSavefileComponent } from '@components/panel-options-savefil
 import { PanelOptionsUIComponent } from '@components/panel-options-ui/panel-options-ui.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { FFModalCloseDirective } from '@ff/modal/ff-modal-close.directive';
 import { options } from '@helpers/state-options';
 import type { OptionsTab, OptionsTabLink } from '@interfaces';
 

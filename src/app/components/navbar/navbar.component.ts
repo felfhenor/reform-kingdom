@@ -5,42 +5,42 @@ import { NgOptimizedImage } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { isDemoBuild } from '@helpers/demo/demo';
-import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFButtonComponent,
+  FFButtonGlowDirective,
+  ffCycleStep,
+  FFFocusSkipDirective,
+  ffGamepadOn,
+  FFIconComponent,
+  FFInputPromptComponent,
+  FFInputService,
+  ffModalClose,
+  ffModalCloseTop,
+  FFModalComponent,
+  ffModalHasAnyOpen,
+  ffModalIsOpen,
+  ffModalIsTopmost,
+  ffModalOpen,
+  FFSpotlightTargetDirective,
+} from '@felfhenor/ui';
 import { ButtonQuitComponent } from '@components/button-quit/button-quit.component';
 import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
 import { ButtonAchievementsComponent } from '@components/button-achievements/button-achievements.component';
 import { ButtonSettingsComponent } from '@components/button-settings/button-settings.component';
 import { ButtonUpdateComponent } from '@components/button-update/button-update.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { ModalCaravanTradeComponent } from '@components/modal-caravan-trade/modal-caravan-trade.component';
 import { ModalExchangeNodeComponent } from '@components/modal-exchange-node/modal-exchange-node.component';
 import { ModalOutpostTeleportComponent } from '@components/modal-outpost-teleport/modal-outpost-teleport.component';
 import { ModalTasksComponent } from '@components/modal-tasks/modal-tasks.component';
 import { ModalTownMaterialSaleComponent } from '@components/modal-town-material-sale/modal-town-material-sale.component';
 import { ModalTrainerVisitComponent } from '@components/modal-trainer-visit/modal-trainer-visit.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
 import { RequireNotSetupDirective } from '@directives/no-setup.directive';
 import { RequireSetupDirective } from '@directives/require-setup.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
-import { FFFocusSkipDirective } from '@ff/focus/ff-focus-skip.directive';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { FFInputService } from '@ff/input/ff-input.service';
 import { DECREE_REVEAL_LEVEL } from '@helpers/config';
 import { isRevealedAtLevel } from '@helpers/engine/feature-reveal';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { ffCycleStep } from '@ff/input/ff-cycle-step';
 import { gamePlayViewsCyclable } from '@helpers/engine/gameplay-view-cycle.ui';
-import {
-  ffModalClose,
-  ffModalCloseTop,
-  ffModalHasAnyOpen,
-  ffModalIsOpen,
-  ffModalIsTopmost,
-  ffModalOpen,
-} from '@ff/modal/ff-modal-stack';
 import {
   caravanTradeOpen,
   closeAllMenus,
@@ -206,7 +206,9 @@ export class NavbarComponent {
       enabled: () =>
         isSetup() && (ffModalIsTopmost('pause-menu') || !ffModalHasAnyOpen()),
       label: () =>
-        ffModalIsTopmost('pause-menu') ? t('gamepad.resume') : t('gamepad.menu'),
+        ffModalIsTopmost('pause-menu')
+          ? t('gamepad.resume')
+          : t('gamepad.menu'),
     });
     ffGamepadOn('pause', () => this.togglePause(), {
       enabled: () => isSetup() && !ffModalHasAnyOpen(),

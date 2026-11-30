@@ -31,8 +31,7 @@ import type {
   WorkerContent,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
+import { FFAllowFocusDirective, FFIconUnknownComponent } from '@felfhenor/ui';
 
 type RewardContent = {
   name: string;

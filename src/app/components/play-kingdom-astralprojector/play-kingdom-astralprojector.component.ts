@@ -12,13 +12,16 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import {
+  FFAllowFocusDirective,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFFocusRowDirective,
+} from '@felfhenor/ui';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { getEntry } from '@helpers/content/content';
 import { notifySuccess } from '@helpers/engine/notify';
 import { formatDuration } from '@helpers/engine/timer';
@@ -47,7 +50,6 @@ import type {
 } from '@interfaces';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 type AstralProjectorRowViewModel = {
   content: AstralProjectorContent;

@@ -10,13 +10,16 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
-import { FFInputService } from '@ff/input/ff-input.service';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
-import { ffModalHasAnyOpen, ffModalIsOpen } from '@ff/modal/ff-modal-stack';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFButtonComponent,
+  ffGamepadBlockBehindOverlay,
+  ffGamepadOn,
+  FFInputPromptComponent,
+  FFInputService,
+  ffModalHasAnyOpen,
+  ffModalIsOpen,
+} from '@felfhenor/ui';
 import { isGameloopPaused } from '@helpers/gameloop';
 import { setOption } from '@helpers/state-options';
 

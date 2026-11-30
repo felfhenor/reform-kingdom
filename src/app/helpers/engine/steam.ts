@@ -1,4 +1,4 @@
-import type { FFRect } from '@ff/interfaces/ff-input';
+import type { FFRect } from '@felfhenor/ui/core';
 import { getEntry } from '@helpers/content/content';
 import { error } from '@helpers/engine/logging';
 import { legacy } from '@helpers/legacy/legacy';

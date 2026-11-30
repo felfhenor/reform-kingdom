@@ -74,28 +74,48 @@ module.exports = defineConfig([
     },
   },
   {
-    // ff/ ships as its own library, so it may not reach into app aliases; bare scopes must be negated too.
-    files: ['src/app/ff/**/*.ts'],
+    // Game logic stays off the Angular UI bundle (its specs run without Angular's compiler); only the core entry is allowed.
+    files: ['src/app/helpers/**/*.ts', 'src/app/interfaces/**/*.ts'],
+    ignores: ['src/app/helpers/engine/gamepad.ui.ts'],
     rules: {
       'no-restricted-imports': [
         'error',
         {
-          patterns: [
-            '..*',
-            '@*',
-            '!@ff',
-            '!@ff/**',
-            '!@angular',
-            '!@angular/**',
-            '!@ng-select',
-            '!@ng-select/**',
-            '!@ngneat',
-            '!@ngneat/**',
-            '!@ng-icons',
-            '!@ng-icons/**',
-            '!@sweetalert2',
-            '!@sweetalert2/**',
+          paths: [
+            {
+              name: '@felfhenor/ui',
+              message: 'Import from @felfhenor/ui/core in game logic.',
+            },
           ],
+          patterns: ['..*'],
+        },
+      ],
+    },
+  },
+  {
+    // These barrels reach gamepad.ui.ts, which loads the Angular UI bundle; specs can't load it.
+    files: ['src/app/helpers/**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: '@felfhenor/ui',
+              message: 'Import from @felfhenor/ui/core in game logic.',
+            },
+            {
+              name: '@helpers',
+              message:
+                'Import the specific helper folder; this barrel loads the UI bundle.',
+            },
+            {
+              name: '@helpers/engine',
+              message:
+                'Import the specific helper file; this barrel loads the UI bundle.',
+            },
+          ],
+          patterns: ['..*'],
         },
       ],
     },

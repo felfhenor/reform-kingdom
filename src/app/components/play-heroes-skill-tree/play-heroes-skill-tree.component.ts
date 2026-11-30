@@ -13,14 +13,17 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFIconHelpComponent,
+} from '@felfhenor/ui';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { PanelHeroesSkillTreeDetailComponent } from '@components/panel-heroes-skill-tree-detail/panel-heroes-skill-tree-detail.component';
 import { PanelHeroesSkillTreeGridComponent } from '@components/panel-heroes-skill-tree-grid/panel-heroes-skill-tree-grid.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
 import { getEntry } from '@helpers/content/content';
 import {
   heroesSelectCharacter,
@@ -54,7 +57,6 @@ import type {
 import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
 
 @Component({
   selector: 'app-play-heroes-skill-tree',

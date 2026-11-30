@@ -1,4 +1,10 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAlertComponent,
+  FFButtonComponent,
+  FFFadeInDirective,
+  ffModalOpen,
+  FFTeleportOutletDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ButtonSavefileImportDemoComponent } from '@components/button-savefile-import-demo/button-savefile-import-demo.component';
 import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
@@ -13,10 +19,7 @@ import { ButtonSettingsComponent } from '@components/button-settings/button-sett
 import { ButtonUpdateComponent } from '@components/button-update/button-update.component';
 import { PanelDebugButtonsComponent } from '@components/panel-debug-buttons/panel-debug-buttons.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
-import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
 import { discordSetStatus } from '@helpers/engine/discord';
-import { ffModalOpen } from '@ff/modal/ff-modal-stack';
 import { gameReset } from '@helpers/game-init';
 import { legacy } from '@helpers/legacy/legacy';
 import { legacyHasUnfinishedBackup } from '@helpers/legacy/legacy.ui';
@@ -32,7 +35,6 @@ import { MetaService } from '@services/meta.service';
 import type { SavefileBackup } from '@interfaces';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 @Component({
   selector: 'app-home',

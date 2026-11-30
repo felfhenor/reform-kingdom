@@ -2,7 +2,7 @@ import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
 import type { EdictContent } from '@interfaces';
 

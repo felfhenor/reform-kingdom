@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { achievementCardIsHeld } from '@helpers/achievement/achievement-announce.ui';
 import type { AchievementCard } from '@interfaces';
 import { AchievementService } from '@services/achievement.service';

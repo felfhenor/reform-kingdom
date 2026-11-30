@@ -1,4 +1,9 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFSlotIconBlankComponent,
+  FFTileSelectedDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
@@ -8,9 +13,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { type ItemContent, type ItemId } from '@interfaces';
@@ -21,6 +24,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FFButtonComponent,
+    FFTileSelectedDirective,
     TPipe,
     ContentNamePipe,
     FFAtlasImageComponent,

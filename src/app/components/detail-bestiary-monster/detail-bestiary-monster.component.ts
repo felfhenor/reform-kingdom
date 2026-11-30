@@ -1,8 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { t } from '@helpers/i18n/i18n';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
-import { FFInputService } from '@ff/input/ff-input.service';
+import { FFInputService, FFSelectDirective } from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {

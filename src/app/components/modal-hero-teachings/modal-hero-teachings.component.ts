@@ -1,6 +1,11 @@
-import { FFTabDirective } from '@ff/controls/ff-tab.directive';
-import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBadgeCountComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFModalComponent,
+  FFTabDirective,
+  FFTabsDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
@@ -10,10 +15,8 @@ import {
   linkedSignal,
   untracked,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
 import { heroTeachingsModalCharacterId } from '@helpers/engine/ui';
@@ -25,7 +28,6 @@ import {
 } from '@helpers/trainer/trainer.ui';
 import type { JobId, TrainerTeachingRow } from '@interfaces';
 import { sumBy } from 'es-toolkit/compat';
-import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-modal-hero-teachings',

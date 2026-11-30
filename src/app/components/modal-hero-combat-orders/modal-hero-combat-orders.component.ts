@@ -5,8 +5,11 @@ import {
   computed,
   viewChild,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
+import {
+  FFAlertComponent,
+  FFBlankSlateComponent,
+  FFModalComponent,
+} from '@felfhenor/ui';
 import { PanelHeroCombatOrdersComponent } from '@components/panel-hero-combat-orders/panel-hero-combat-orders.component';
 import {
   combatOrderClauseAdd,
@@ -25,7 +28,6 @@ import type {
   CombatOrderClauseId,
   CombatOrderCondition,
 } from '@interfaces';
-import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 @Component({
   selector: 'app-modal-hero-combat-orders',

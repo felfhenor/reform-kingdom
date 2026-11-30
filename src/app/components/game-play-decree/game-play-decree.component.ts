@@ -1,20 +1,29 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import type { FFReorderMove } from '@felfhenor/ui';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFBadgeCountComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFCardSectionComponent,
+  FFFocusRowDirective,
+  ffGamepadConfirmFirst,
+  FFIconComponent,
+  FFIconHelpComponent,
+  FFInputPromptComponent,
+  FFInputService,
+  FFListReflowDirective,
+  FFListReflowDragDirective,
+  FFReorderItemDirective,
+  FFReorderListDirective,
+  FFSelectDirective,
+  FFStepperDirective,
+} from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
-import { FFInputService } from '@ff/input/ff-input.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
-import type { FFReorderMove } from '@ff/interfaces/ff-input';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { ffGamepadConfirmFirst } from '@ff/input/ff-gamepad-helpers';
-import { FFReorderItemDirective } from '@ff/controls/ff-reorder-item.directive';
-import { FFReorderListDirective } from '@ff/controls/ff-reorder-list.directive';
-import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import type { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import type { AnimationCallbackEvent } from '@angular/core';
@@ -27,13 +36,9 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { OptionWorldNodeComponent } from '@components/option-world-node/option-world-node.component';
 import { RowDecreeClauseComponent } from '@components/row-decree-clause/row-decree-clause.component';
-import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { HIGH_RISK_LEVELS_ABOVE_PARTY } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -104,9 +109,6 @@ import {
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import { sortBy } from 'es-toolkit/compat';
-import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
-import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
-import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 // Alternate pick orders for existing clauses: GatherFromNode is node-first GatherMaterial, FarmMaterial is reward-first FarmNode.
 // AutoFarmNode is node-panel only, never drafted here.

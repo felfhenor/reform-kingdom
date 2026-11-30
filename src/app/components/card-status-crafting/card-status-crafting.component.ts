@@ -1,12 +1,11 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAllowFocusDirective, FFAtlasImageComponent } from '@felfhenor/ui';
 import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import { formatDuration } from '@helpers/engine/timer';
 import { formatDurationBadge } from '@helpers/engine/timer.ui';
 import { kingdomSubviewShow, setGamePlayView } from '@helpers/engine/ui';
 import type { CraftingStatusEntry, KingdomSubview } from '@interfaces';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-card-status-crafting',

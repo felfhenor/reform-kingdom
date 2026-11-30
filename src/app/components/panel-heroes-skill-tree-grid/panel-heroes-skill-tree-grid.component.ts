@@ -1,4 +1,8 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFInputService,
+  FFTileSelectedDirective,
+} from '@felfhenor/ui';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { contentShortName } from '@helpers/i18n/i18n-content';
@@ -19,7 +23,6 @@ import {
   viewChildren,
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { FFInputService } from '@ff/input/ff-input.service';
 import {
   SKILL_TREE_COLUMN_GAP,
   SKILL_TREE_NODE_SIZE,
@@ -51,6 +54,7 @@ import { TippyDirective } from '@ngneat/helipopper';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     FFButtonComponent,
+    FFTileSelectedDirective,
     EnumLabelPipe,
     TPipe,
     DecimalPipe,

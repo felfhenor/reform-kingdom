@@ -5,7 +5,7 @@ import {
   input,
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import { FFSlotIconBlankComponent } from '@felfhenor/ui';
 import type { AtlasedImage, HasRarity, HasSprite } from '@interfaces';
 
 @Component({

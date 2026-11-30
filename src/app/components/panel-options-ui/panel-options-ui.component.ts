@@ -1,7 +1,11 @@
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { t } from '@helpers/i18n/i18n';
-import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
+import {
+  FFCardSectionComponent,
+  FFIconHelpComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import {
   Component,
@@ -37,8 +41,6 @@ import type {
 } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { TPipe } from '@pipes/t.pipe';
-import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
-import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 type FrameRateChoice = { label: string; value: number };
 type DisplayModeChoice = { label: string; value: WindowDisplayMode };

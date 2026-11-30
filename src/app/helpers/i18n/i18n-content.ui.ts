@@ -1,4 +1,4 @@
-import { ffSelectSearchTextDefault } from '@ff/input/ff-defaults';
+import { ffSelectSearchTextDefault } from '@felfhenor/ui/core';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import type { IsContentItem } from '@interfaces';
 

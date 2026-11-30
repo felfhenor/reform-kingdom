@@ -1,4 +1,4 @@
-import type { FFSpriteFrame } from '@ff/interfaces/ff-ui';
+import type { FFSpriteFrame } from '@felfhenor/ui/core';
 import type { I18nLanguageData } from '@interfaces/i18n';
 import type { IsContentItem } from '@interfaces/identifiable';
 import type { GameState } from '@interfaces/state-game';

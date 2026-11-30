@@ -5,8 +5,10 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
-import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
+import {
+  FFBarProgressComponent,
+  FFTextNumberTweenComponent,
+} from '@felfhenor/ui';
 import { townReputationDisplay } from '@helpers/town/reputation/town-reputation.ui';
 import type { TownId } from '@interfaces';
 

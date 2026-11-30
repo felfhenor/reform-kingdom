@@ -4,7 +4,7 @@ import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import type { Combatant, EquipmentSkillContent } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFAllowFocusDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-row-bestiary-skill',

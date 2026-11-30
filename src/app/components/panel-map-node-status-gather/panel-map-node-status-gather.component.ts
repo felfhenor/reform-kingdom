@@ -1,6 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-panel-map-node-status-gather',

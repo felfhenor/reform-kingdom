@@ -1,5 +1,23 @@
-import { FFTabDirective } from '@ff/controls/ff-tab.directive';
-import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFAlertComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFButtonExternalLinkComponent,
+  FFButtonMenuComponent,
+  FFFadeInDirective,
+  FFFocusRowDirective,
+  FFIconComponent,
+  FFInputPromptComponent,
+  FFListReflowDirective,
+  FFListReflowDragDirective,
+  FFPadActionDirective,
+  FFReorderItemDirective,
+  FFReorderListDirective,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import type { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { DragDropModule } from '@angular/cdk/drag-drop';
@@ -16,24 +34,9 @@ import { PanelModsTranslationCheckComponent } from '@components/panel-mods-trans
 import { i18nCoverageCheckZip } from '@helpers/i18n/i18n-coverage.ui';
 import { AnimationService } from '@services/animation.service';
 import { Router } from '@angular/router';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFButtonExternalLinkComponent } from '@ff/components/button-external-link/button-external-link.component';
-import { FFButtonMenuComponent } from '@ff/components/button-menu/button-menu.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelModsModioComponent } from '@components/panel-mods-modio/panel-mods-modio.component';
-import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
-import { FFListReflowDragDirective } from '@ff/motion/ff-list-reflow-drag.directive';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
-import { FFPadActionDirective } from '@ff/controls/ff-pad-action.directive';
-import { FFReorderItemDirective } from '@ff/controls/ff-reorder-item.directive';
-import { FFReorderListDirective } from '@ff/controls/ff-reorder-list.directive';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
-import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { uiScaleCurrent } from '@helpers/engine/ui-scale.ui';
 import {
@@ -76,7 +79,6 @@ import { ModsService } from '@services/mods.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy } from 'es-toolkit/compat';
-import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 @Component({
   selector: 'app-mods',

@@ -1,8 +1,12 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFIconComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
-import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -12,8 +16,6 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { recipeResultOwnedQuantity } from '@helpers/crafting/recipes';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';

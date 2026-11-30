@@ -9,14 +9,16 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import {
+  FFBlankSlateComponent,
+  FFListReflowDirective,
+  FFModalComponent,
+  ffModalIsOpen,
+} from '@felfhenor/ui';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import { getEntry } from '@helpers/content/content';
-import { ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { worldNodeImprovementRows } from '@helpers/world-node/world-node-improvement.ui';
 import type { CostItem, ItemContent } from '@interfaces';

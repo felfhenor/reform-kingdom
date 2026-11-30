@@ -5,7 +5,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { TooltipStatusEffectComponent } from '@components/tooltip-statuseffect/tooltip-statuseffect.component';
 import type { StatusEffectPreview } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';

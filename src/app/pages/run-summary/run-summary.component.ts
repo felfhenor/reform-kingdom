@@ -16,18 +16,21 @@ import {
   input,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import {
+  FFAllowFocusDirective,
+  FFAtlasImageComponent,
+  FFBarProgressComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFadeInDirective,
+  FFFocusRowDirective,
+  FFIconComponent,
+} from '@felfhenor/ui';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { TooltipAchievementComponent } from '@components/tooltip-achievement/tooltip-achievement.component';
 import { RowEdictComponent } from '@components/row-edict/row-edict.component';
-import { FFFadeInDirective } from '@ff/motion/ff-fade-in.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { achievementsEarnedByRun } from '@helpers/achievement/achievement.ui';
 import { getEntry } from '@helpers/content/content';
 import { edictEntry } from '@helpers/edict/edict';
@@ -54,7 +57,6 @@ import {
 import { isSetup } from '@helpers/setup';
 import type { GameId, JobContent } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   return used

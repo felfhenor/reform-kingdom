@@ -1,4 +1,8 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAllowFocusDirective,
+  FFButtonComponent,
+  FFIconUnknownComponent,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
@@ -24,8 +28,6 @@ import type {
   MuseumRecipeEntry,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-slot-museum-recipe',

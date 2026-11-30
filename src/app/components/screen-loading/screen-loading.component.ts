@@ -10,8 +10,10 @@ import {
   linkedSignal,
   viewChild,
 } from '@angular/core';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
+import {
+  FFAtlasAnimationComponent,
+  FFBarProgressComponent,
+} from '@felfhenor/ui';
 import { ScreenLoadingBackdropComponent } from '@components/screen-loading-backdrop/screen-loading-backdrop.component';
 import { getEntriesByType } from '@helpers/content/content';
 import { LOADING_HERO_CYCLE_MS } from '@helpers/config';

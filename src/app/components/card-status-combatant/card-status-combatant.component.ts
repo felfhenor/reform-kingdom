@@ -10,12 +10,14 @@ import {
   viewChild,
 } from '@angular/core';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
+import {
+  FFAtlasAnimationComponent,
+  FFAtlasImageComponent,
+  FFBarProgressComponent,
+  FFTextNumberTweenComponent,
+} from '@felfhenor/ui';
 import { IconSkillChargingComponent } from '@components/icon-skill-charging/icon-skill-charging.component';
 import { IconStatusEffectComponent } from '@components/icon-statuseffect/icon-statuseffect.component';
-import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import { statusCardBarFillClass } from '@helpers/combat/combat-combatant-hp.ui';
 import { damageNumberScale } from '@helpers/combat/combat-damage-events.ui';

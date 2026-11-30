@@ -9,8 +9,7 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
+import { FFIconComponent, FFTextNumberTweenComponent } from '@felfhenor/ui';
 import type { TaskRowViewModel } from '@interfaces';
 import { AnimationService } from '@services/animation.service';
 import type { JSAnimation } from 'animejs';

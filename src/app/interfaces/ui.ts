@@ -1,4 +1,4 @@
-import type { FFProgressColor } from '@ff/interfaces/ff-ui';
+import type { FFProgressColor } from '@felfhenor/ui/core';
 import type { Tradeskill } from '@interfaces/tradeskill';
 
 export type ArmoryFillColor = Extract<

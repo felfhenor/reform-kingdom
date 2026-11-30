@@ -6,10 +6,8 @@ import {
   inject,
   Injector,
 } from '@angular/core';
-import { FFFocusService } from '@ff/focus/ff-focus.service';
-import { ffCycleStep } from '@ff/input/ff-cycle-step';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
+import { FFFocusService, ffGamepadOn } from '@felfhenor/ui';
+import { ffCycleStep, ffModalHasAnyOpen } from '@felfhenor/ui/core';
 import { worldPartyState } from '@helpers/state-game';
 import type { CharacterId } from '@interfaces';
 

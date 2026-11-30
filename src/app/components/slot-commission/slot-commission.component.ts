@@ -1,8 +1,7 @@
 import { contentName } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
+import { FFButtonComponent, FFFocusRowDirective } from '@felfhenor/ui';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,

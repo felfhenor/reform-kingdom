@@ -6,7 +6,11 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import {
+  FFAllowFocusDirective,
+  FFAtlasImageComponent,
+  FFIconUnknownComponent,
+} from '@felfhenor/ui';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { getEntry } from '@helpers/content/content';
@@ -23,8 +27,6 @@ import type {
   WorldNodeEntry,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-slot-gather-material',

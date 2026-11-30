@@ -1,8 +1,7 @@
 import { StatShorthand } from '@helpers/hero/stat-dimension';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import { FFAtlasImageComponent, FFSlotIconBlankComponent } from '@felfhenor/ui';
 import type { SkillStatBonusDisplay } from '@interfaces';
 
 // Shared by the equipment tooltip and the infusion screen.

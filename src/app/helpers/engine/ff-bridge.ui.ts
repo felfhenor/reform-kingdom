@@ -2,7 +2,7 @@ import type {
   FFButtonFeedback,
   FFControllerFamily,
   FFControllerFamilyResolver,
-} from '@ff/interfaces/ff-input';
+} from '@felfhenor/ui/core';
 import { playSFX } from '@helpers/engine/sfx';
 import { steamInputType } from '@helpers/engine/steam';
 

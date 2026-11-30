@@ -1,6 +1,14 @@
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { FFButtonExternalLinkComponent } from '@ff/components/button-external-link/button-external-link.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFButtonExternalLinkComponent,
+  FFFocusRowDirective,
+  FFIconComponent,
+  FFKeyboardDirective,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,13 +18,7 @@ import {
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFKeyboardDirective } from '@ff/controls/ff-keyboard.directive';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { modsInstalled } from '@helpers/mod/mod-registry';
 import {

@@ -1,7 +1,14 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusOnChangeDirective,
+  FFIconComponent,
+  FFListReflowDirective,
+  FFListRowDirective,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
 import { NgTemplateOutlet } from '@angular/common';
 import type { TemplateRef } from '@angular/core';
 import {
@@ -12,13 +19,8 @@ import {
   model,
   signal,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
-import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { equippedItemsByPrimarySlot } from '@helpers/item/equipment';
 import { getArmoryEntries } from '@helpers/kingdom/armory';
 import { filterArmoryEntries } from '@helpers/kingdom/armory.ui';

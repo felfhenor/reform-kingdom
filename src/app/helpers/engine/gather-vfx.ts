@@ -1,4 +1,4 @@
-import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 import type { GatherVfxEvent } from '@interfaces';
 import { Subject } from 'rxjs';
 

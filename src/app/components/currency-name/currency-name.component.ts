@@ -6,16 +6,18 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import {
+  FFAtlasImageComponent,
+  FFFloatDeltaDirective,
+  ffInjectTweenedNumber,
+} from '@felfhenor/ui';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
-import { FFFloatDeltaDirective } from '@ff/motion/ff-float-delta.directive';
 import { getEntry } from '@helpers/content/content';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import type { ItemContent, ItemId } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { ffInjectTweenedNumber } from '@ff/motion/ff-tweened-number';
 
 @Component({
   selector: 'app-currency-name',

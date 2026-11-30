@@ -1,6 +1,5 @@
 import { DestroyRef, effect, inject, Injectable } from '@angular/core';
-import { ffBindDocumentTheme } from '@ff/dom/ff-document-theme';
-import { ffCssColorCacheClear } from '@ff/dom/ff-css-color';
+import { ffBindDocumentTheme, ffCssColorCacheClear } from '@felfhenor/ui';
 import {
   FONT_FAMILY_CLEAN,
   FONT_FAMILY_DEFAULT,

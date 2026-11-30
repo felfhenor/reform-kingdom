@@ -8,11 +8,13 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { FFInputService } from '@ff/input/ff-input.service';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFButtonComponent,
+  ffGamepadOn,
+  FFIconComponent,
+  FFInputService,
+} from '@felfhenor/ui';
 import { kingdomSubviewClear } from '@helpers/engine/ui';
 import { TippyDirective } from '@ngneat/helipopper';
 

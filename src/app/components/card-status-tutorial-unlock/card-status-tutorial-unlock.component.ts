@@ -1,9 +1,11 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFButtonGlowDirective,
+  FFIconComponent,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { tutorialStart } from '@helpers/tutorial/tutorial-engine.ui';
 import type { TutorialUnlockStatusEntry } from '@interfaces';
 

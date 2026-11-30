@@ -1,4 +1,11 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFButtonGlowDirective,
+  FFIconComponent,
+  FFSlotIconBlankComponent,
+  FFSpotlightTargetDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe } from '@angular/common';
@@ -8,14 +15,9 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipJobAbilityComponent } from '@components/tooltip-job-ability/tooltip-job-ability.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { combatOrderBlockedFamilies } from '@helpers/combat/combat-order-evaluation.ui';
 import { combatantSkills } from '@helpers/combat/combat-targetting';

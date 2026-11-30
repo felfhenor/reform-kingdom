@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@felfhenor/ui';
 import type { AtlasedImage } from '@interfaces';
 
 @Component({

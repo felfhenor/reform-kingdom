@@ -25,7 +25,7 @@ import { TippyDirective } from '@ngneat/helipopper';
 import { ContentService } from '@services/content.service';
 import { mapValues } from 'es-toolkit/compat';
 import { linkedQueryParam } from 'ngxtension/linked-query-param';
-import { FFAlertComponent } from '@ff/components/alert/alert.component';
+import { FFAlertComponent } from '@felfhenor/ui';
 
 type ScriptResultState = {
   result: AnalysisRunResult | null;

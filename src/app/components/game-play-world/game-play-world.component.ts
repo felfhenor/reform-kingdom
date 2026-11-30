@@ -1,11 +1,13 @@
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { FFFocusService } from '@ff/focus/ff-focus.service';
-import { FFInputService } from '@ff/input/ff-input.service';
-import { FF_DIRECTIONS } from '@ff/input/ff-action-map';
-import type { FFDirection } from '@ff/interfaces/ff-input';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
+import type { FFDirection } from '@felfhenor/ui';
+import {
+  FF_DIRECTIONS,
+  FF_GAMEPAD_PRIORITY,
+  FFFocusService,
+  FFInputService,
+  ffModalHasAnyOpen,
+} from '@felfhenor/ui';
 import type { OnDestroy } from '@angular/core';
 import {
   afterNextRender,
@@ -1502,15 +1504,19 @@ export class GamePlayWorldComponent implements OnDestroy {
       ...(['context', 'details'] as const).map((action) =>
         this.ffInput.register(action, () => undefined, inHud),
       ),
-      this.ffInput.register('leftStick', () => this.setHudZone(this.nextHudZone()), {
-        priority: FF_GAMEPAD_PRIORITY.pageMode,
-        enabled: () =>
-          this.canToggleHud() && (this.hudMode() || !!this.nextHudZone()),
-        label: () => {
-          const next = this.nextHudZone();
-          return HUD_ZONE_LABELS[next ?? 'map'];
+      this.ffInput.register(
+        'leftStick',
+        () => this.setHudZone(this.nextHudZone()),
+        {
+          priority: FF_GAMEPAD_PRIORITY.pageMode,
+          enabled: () =>
+            this.canToggleHud() && (this.hudMode() || !!this.nextHudZone()),
+          label: () => {
+            const next = this.nextHudZone();
+            return HUD_ZONE_LABELS[next ?? 'map'];
+          },
         },
-      }),
+      ),
       this.ffInput.register('back', () => this.setHudZone(undefined), {
         priority: FF_GAMEPAD_PRIORITY.pageMode,
         enabled: () => this.hudMode() && this.canToggleHud(),

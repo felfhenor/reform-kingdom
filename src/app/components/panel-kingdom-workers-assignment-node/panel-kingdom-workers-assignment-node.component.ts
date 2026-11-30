@@ -1,9 +1,12 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFIconComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+} from '@felfhenor/ui';
 import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
-import { FFStepperDirective } from '@ff/controls/ff-stepper.directive';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,7 +15,6 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { getEntry } from '@helpers/content/content';

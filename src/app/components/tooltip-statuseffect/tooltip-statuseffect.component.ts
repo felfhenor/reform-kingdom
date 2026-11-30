@@ -12,9 +12,8 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent, FFIconComponent } from '@felfhenor/ui';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import type { StatusEffectPreview } from '@interfaces';
 
 @Component({

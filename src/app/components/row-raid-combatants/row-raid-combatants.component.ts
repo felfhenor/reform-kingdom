@@ -5,13 +5,15 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import {
+  FFAllowFocusDirective,
+  FFAtlasAnimationComponent,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import { raidCombatantCount } from '@helpers/town/raid/town-raid-state.ui';
 import type { TownRaidCombatantRow } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
 
 @Component({
   selector: 'app-row-raid-combatants',

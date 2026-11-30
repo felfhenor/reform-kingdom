@@ -13,18 +13,21 @@ import { CardAchievementComponent } from '@components/card-achievement/card-achi
 import { BannerAnalyticsConsentComponent } from '@components/banner-analytics-consent/banner-analytics-consent.component';
 import { ScreenLoadingComponent } from '@components/screen-loading/screen-loading.component';
 import { TutorialOverlayComponent } from '@components/tutorial-overlay/tutorial-overlay.component';
-import { FFBarPromptsComponent } from '@ff/components/bar-prompts/bar-prompts.component';
-import { FFSelectPopupComponent } from '@ff/controls/select-popup.component';
-import { FFNumberPopupComponent } from '@ff/controls/number-popup.component';
-import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
-import { FFTeleportOutletDirective } from '@ff/portal/ff-teleport-outlet.directive';
-import { FFFocusService } from '@ff/focus/ff-focus.service';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFBarPromptsComponent,
+  ffBindSwalGamepad,
+  FFButtonCloseComponent,
+  FFFocusService,
+  ffGamepadBindFocusTips,
+  ffGamepadOn,
+  ffModalCloseTop,
+  ffModalHasAnyOpen,
+  FFNumberPopupComponent,
+  FFSelectPopupComponent,
+  FFTeleportOutletDirective,
+} from '@felfhenor/ui';
 import { isDemoBuild } from '@helpers/demo/demo';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { ffGamepadBindFocusTips } from '@ff/input/ff-gamepad-helpers';
-import { ffBindSwalGamepad } from '@ff/controls/ff-swal-gamepad';
-import { ffModalCloseTop, ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';
 

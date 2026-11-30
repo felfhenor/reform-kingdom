@@ -1,4 +1,4 @@
-import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
+import { ffModalHasAnyOpen } from '@felfhenor/ui/core';
 import { worldCombatState, worldTravelState } from '@helpers/state-game';
 import { getOption } from '@helpers/state-options';
 import type { BGM } from '@interfaces';

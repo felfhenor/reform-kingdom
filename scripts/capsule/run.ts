@@ -10,7 +10,7 @@ import { CAPSULE_SIZES } from './types';
 
 const OUTPUT_DIR = path.resolve('scripts/capsule/output');
 const FONT_PATH = path.resolve(
-  'src/app/ff/assets/fonts/GeistPixel-Square.woff2',
+  'node_modules/@felfhenor/ui/assets/fonts/GeistPixel-Square.woff2',
 );
 
 const dataUrl = (file: string, mime = 'image/png') =>

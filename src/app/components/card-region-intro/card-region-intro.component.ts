@@ -13,9 +13,11 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
+import {
+  FF_GAMEPAD_PRIORITY,
+  ffGamepadOn,
+  ffModalHasAnyOpen,
+} from '@felfhenor/ui';
 import { gamePlayView } from '@helpers/engine/ui';
 import { regionIntroPending } from '@helpers/lore/region-intro';
 import { regionIntroMarkSeen } from '@helpers/lore/region-intro.ui';

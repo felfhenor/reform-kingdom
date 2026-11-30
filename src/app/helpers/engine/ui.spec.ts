@@ -1,6 +1,6 @@
 vi.mock('@helpers/town/town-visit');
 
-import { ffModalCloseAll, ffModalOpen } from '@ff/modal/ff-modal-stack';
+import { ffModalCloseAll, ffModalOpen } from '@felfhenor/ui/core';
 import {
   activeTownNode,
   gamePlayView,

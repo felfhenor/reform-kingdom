@@ -1,4 +1,8 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFListRowDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe } from '@angular/common';
@@ -9,11 +13,9 @@ import {
   input,
   output,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { RowElementChargesComponent } from '@components/row-element-charges/row-element-charges.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import {
   characterBurstSkillOptions,

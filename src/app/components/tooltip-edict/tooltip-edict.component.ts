@@ -10,7 +10,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
+import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { CurrencyNameComponent } from '@components/currency-name/currency-name.component';
 import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
 import { edictKindLabel } from '@helpers/edict/edict.ui';

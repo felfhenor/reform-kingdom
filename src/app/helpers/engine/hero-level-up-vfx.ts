@@ -1,4 +1,4 @@
-import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 import { Subject } from 'rxjs';
 
 const heroLevelUpVfx = new Subject<string>();

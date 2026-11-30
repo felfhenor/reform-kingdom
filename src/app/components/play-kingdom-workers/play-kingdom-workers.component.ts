@@ -3,7 +3,19 @@ import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
+import {
+  FFAtlasAnimationComponent,
+  FFBarProgressComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFFocusOnChangeDirective,
+  FFIconComponent,
+  FFListRowDirective,
+  FFSlotIconBlankComponent,
+  FFSpotlightTargetDirective,
+  FFTextNumberTweenComponent,
+} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -11,21 +23,11 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { PanelKingdomWorkersAssignmentCraftComponent } from '@components/panel-kingdom-workers-assignment-craft/panel-kingdom-workers-assignment-craft.component';
 import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-kingdom-workers-assignment-node/panel-kingdom-workers-assignment-node.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
-import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
-import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration } from '@helpers/engine/timer';
 import { workersSelectedWorkerId } from '@helpers/engine/ui';

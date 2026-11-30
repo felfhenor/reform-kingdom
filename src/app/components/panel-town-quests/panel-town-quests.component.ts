@@ -5,14 +5,13 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import { FFBadgeCountComponent, FFBlankSlateComponent } from '@felfhenor/ui';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
 import {
   townCommissionFulfill,
   townCommissionRowViewModels,
 } from '@helpers/town/town-commission-fulfill.ui';
 import type { TownCommissionRowViewModel, WorldNodeEntry } from '@interfaces';
-import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-panel-town-quests',

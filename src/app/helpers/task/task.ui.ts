@@ -8,7 +8,7 @@ import { isTaskUnavailableThisRun } from '@helpers/item/obtainable-this-run';
 import { combatOrdersMostEnabled } from '@helpers/combat/combat-order';
 import { TASK_WIDGET_ENTRY_COUNT } from '@helpers/config';
 import { bestiaryAnalyzedCount } from '@helpers/kingdom/bestiary';
-import { ffModalClose } from '@ff/modal/ff-modal-stack';
+import { ffModalClose } from '@felfhenor/ui/core';
 import { setGamePlayView, worldCameraFocus } from '@helpers/engine/ui';
 import { regionNameForMap } from '@helpers/lore/region-intro';
 import {

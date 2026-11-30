@@ -1,4 +1,8 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  ffGamepadBlockBehindOverlay,
+  ffHotkeysBlockOutside,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import {
   afterNextRender,
@@ -12,8 +16,6 @@ import {
 } from '@angular/core';
 import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
 import { demoEndDismiss } from '@helpers/demo/demo.ui';
-import { ffGamepadBlockBehindOverlay } from '@ff/input/ff-gamepad-helpers';
-import { ffHotkeysBlockOutside } from '@ff/input/ff-hotkeys-block';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

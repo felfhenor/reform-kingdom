@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
+import { FFIconComponent } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-badge-infusable',

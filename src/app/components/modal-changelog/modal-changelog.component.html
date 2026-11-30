@@ -20,7 +20,7 @@
   >
     <span title>{{ 'modalChangelog.changelog' | t }}</span>
 
-    <div body>
+    <div body class="flex flex-col min-h-0">
       <div ffTabs [(ffTabsActive)]="currentView" class="mt-1">
         <button [ffTab]="'recent'" ffButton="ui-click">
           {{ 'modalChangelog.recent' | t }}
@@ -30,7 +30,7 @@
         </button>
       </div>
 
-      <div class="changelog p-1 my-4 overflow-hidden overflow-y-auto max-h-72">
+      <div class="changelog p-1 my-4 overflow-y-auto">
         @for (section of sections(); track section.key) {
           <section #section [innerHTML]="section.html"></section>
         }

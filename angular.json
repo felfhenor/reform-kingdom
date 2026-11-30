@@ -53,7 +53,7 @@
               },
               {
                 "glob": "**/*",
-                "input": "src/app/ff/assets/textures",
+                "input": "node_modules/@felfhenor/ui/assets/textures",
                 "output": "ff/textures"
               }
             ],
@@ -92,7 +92,7 @@
                 },
                 {
                   "glob": "**/*",
-                  "input": "src/app/ff/assets/textures",
+                  "input": "node_modules/@felfhenor/ui/assets/textures",
                   "output": "ff/textures"
                 }
               ]
@@ -113,7 +113,7 @@
                 },
                 {
                   "glob": "**/*",
-                  "input": "src/app/ff/assets/textures",
+                  "input": "node_modules/@felfhenor/ui/assets/textures",
                   "output": "ff/textures"
                 },
                 {

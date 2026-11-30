@@ -1,6 +1,6 @@
 import type { Signal } from '@angular/core';
 import { signal } from '@angular/core';
-import { ffFillPlaceholders } from '@ff/input/ff-defaults';
+import { ffFillPlaceholders } from '@felfhenor/ui/core';
 import type {
   I18nContentTranslations,
   I18nEnumGroup,

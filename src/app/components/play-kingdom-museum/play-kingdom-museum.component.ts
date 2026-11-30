@@ -1,10 +1,14 @@
-import { FFTabDirective } from '@ff/controls/ff-tab.directive';
-import { FFTabsDirective } from '@ff/controls/ff-tabs.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFBadgeCountComponent,
+  FFButtonComponent,
+  FFPagePagedGridComponent,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { FFTriggerTabsDirective } from '@ff/focus/ff-trigger-tabs.directive';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -13,7 +17,6 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { FFPagePagedGridComponent } from '@ff/components/page-paged-grid/page-paged-grid.component';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotMuseumCollectibleComponent } from '@components/slot-museum-collectible/slot-museum-collectible.component';
 import { SlotMuseumEquipmentComponent } from '@components/slot-museum-equipment/slot-museum-equipment.component';
@@ -42,7 +45,6 @@ import {
   type RecipeContent,
   type RecipeId,
 } from '@interfaces';
-import { FFBadgeCountComponent } from '@ff/components/badge-count/badge-count.component';
 
 @Component({
   selector: 'app-play-kingdom-museum',

@@ -1,6 +1,6 @@
 import { TPipe } from '@pipes/t.pipe';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import type { FFGamepadAction } from '@ff/interfaces/ff-input';
+import type { FFGamepadAction } from '@felfhenor/ui';
+import { FFButtonComponent } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,

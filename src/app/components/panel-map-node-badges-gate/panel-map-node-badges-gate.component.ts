@@ -11,7 +11,7 @@ import { worldNodeGateProgress } from '@helpers/world-node/world-node-gate';
 import { worldNodeGateMissingCollectibleEntries } from '@helpers/world-node/world-node-gate.ui';
 import type { WorldNodeEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFAllowFocusDirective } from '@felfhenor/ui';
 
 // Keeps the tooltip from growing taller than the screen on a gate with dozens of requirements.
 const MAX_TOOLTIP_ROWS = 5;

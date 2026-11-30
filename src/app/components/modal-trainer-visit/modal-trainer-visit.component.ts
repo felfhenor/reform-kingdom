@@ -2,24 +2,26 @@ import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { FFFocusOnChangeDirective } from '@ff/focus/ff-focus-on-change.directive';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusOnChangeDirective,
+  FFFocusRowDirective,
+  FFListRowDirective,
+  FFModalComponent,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   signal,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
-import { FFListRowDirective } from '@ff/controls/ff-list-row.directive';
 import { getEntry } from '@helpers/content/content';
 import { activeTrainerNode } from '@helpers/engine/ui';
 import { worldPartyState } from '@helpers/state-game';

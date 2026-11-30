@@ -1,7 +1,7 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
-import { FFSfxDirective } from '@ff/controls/ff-sfx.directive';
+import { FFSfxDirective } from '@felfhenor/ui';
 import { STEAM_STORE_URL } from '@helpers/demo/demo.ui';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerBrandSteam } from '@ng-icons/tabler-icons';

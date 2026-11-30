@@ -1,4 +1,4 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonComponent, FFCardSectionComponent } from '@felfhenor/ui';
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
@@ -66,7 +66,6 @@ import type {
 import { ALL_TRADESKILLS } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { sortBy } from 'es-toolkit/compat';
-import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
 
 @Component({
   selector: 'app-panel-options-debug',

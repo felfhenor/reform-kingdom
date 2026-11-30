@@ -14,7 +14,7 @@ import { combatantHealthBar } from '@helpers/combat/combat-combatant-hp.ui';
 import { combatantChargingSkillPreviews } from '@helpers/combat/combat-skill-delay.ui';
 import { combatantStatusEffectPreviews } from '@helpers/combat/combat-statuseffects.ui';
 import { getEntry } from '@helpers/content/content';
-import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { ffIsPageVisible } from '@felfhenor/ui';
 import { characterVitalsGain } from '@helpers/hero/resting.ui';
 import { worldCombatState, worldPartyState } from '@helpers/state-game';
 import type {

@@ -4,8 +4,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
+import { FFButtonGlowDirective, FFIconComponent } from '@felfhenor/ui';
 import type { GameElement } from '@interfaces';
 import { GameElementIcon } from '@interfaces';
 

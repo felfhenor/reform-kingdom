@@ -1,4 +1,4 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonComponent, FFIconComponent } from '@felfhenor/ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -8,7 +8,6 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { notifySuccess } from '@helpers/engine/notify';
 import { canSetHomeNode, homeNodeGet } from '@helpers/town/town-spawn';
 import { homeNodeSet } from '@helpers/town/town-spawn.ui';

@@ -11,15 +11,17 @@ import {
   input,
   LOCALE_ID,
 } from '@angular/core';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
+import {
+  FFAtlasAnimationComponent,
+  FFIconUnknownComponent,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import {
   bestiaryEntryLevels,
   bestiarySourceNodeNamesAtLevel,
   bestiaryXpLabel,
 } from '@helpers/kingdom/bestiary.ui';
 import type { BestiaryEntry } from '@interfaces';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-detail-monster-summary',

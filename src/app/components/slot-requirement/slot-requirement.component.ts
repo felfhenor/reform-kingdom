@@ -19,7 +19,7 @@ import type {
   ItemPreviewContent,
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
+import { FFIconUnknownComponent } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-slot-requirement',

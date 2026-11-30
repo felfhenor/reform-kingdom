@@ -1,15 +1,24 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import type { FFAlertColor } from '@ff/interfaces/ff-ui';
+import type { FFAlertColor } from '@felfhenor/ui';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFAlertComponent,
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFDisallowFocusDirective,
+  FFFocusMemoryDirective,
+  FFFocusService,
+  ffGamepadBindInspectTips,
+  ffGamepadOn,
+  FFIconComponent,
+  FFListReflowDirective,
+  ffModalHasAnyOpen,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FFFocusMemoryDirective } from '@ff/focus/ff-focus-memory.directive';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
-import { FFFocusService } from '@ff/focus/ff-focus.service';
-import { ffGamepadOn } from '@ff/input/ff-gamepad-on';
-import { FF_GAMEPAD_PRIORITY } from '@ff/input/ff-gamepad-priority';
-import { ffGamepadBindInspectTips } from '@ff/input/ff-gamepad-helpers';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -30,14 +39,10 @@ import {
   viewChild,
 } from '@angular/core';
 import { AdventureLogMessageComponent } from '@components/adventure-log-message/adventure-log-message.component';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { StatusElementPoolComponent } from '@components/status-element-pool/status-element-pool.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { FFListReflowDirective } from '@ff/motion/ff-list-reflow.directive';
 import {
   combatManualAction,
   combatManualActiveHero,
@@ -54,7 +59,6 @@ import {
   COMBAT_MANUAL_TURN_HOLD_MS,
 } from '@helpers/config';
 import { isMotionReduced } from '@helpers/engine/motion';
-import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
 import { playGameSFX, playSFX } from '@helpers/engine/sfx';
 import { combatNodeBackground } from '@helpers/world-node/world-node-background.ui';
 import type {
@@ -67,8 +71,6 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
-import { FFDisallowFocusDirective } from '@ff/focus/ff-disallow-focus.directive';
-import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 // The battle view of a manual fight: shows `liveCombat`, holds each resolved turn on screen, and emits the player's picks.
 @Component({

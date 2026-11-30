@@ -1,5 +1,9 @@
 import { TPipe } from '@pipes/t.pipe';
-import { FFKeyboardDirective } from '@ff/controls/ff-keyboard.directive';
+import {
+  FFBlankSlateComponent,
+  FFCardPageComponent,
+  FFKeyboardDirective,
+} from '@felfhenor/ui';
 import type { AnimationCallbackEvent, ElementRef } from '@angular/core';
 import {
   afterRenderEffect,
@@ -13,8 +17,6 @@ import {
   viewChild,
 } from '@angular/core';
 import { AdventureLogMessageComponent } from '@components/adventure-log-message/adventure-log-message.component';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
 import { combatLog } from '@helpers/combat/combat-log';
 import { adventureLogTimestampTooltip } from '@helpers/combat/combat-log.ui';
 import {

@@ -12,14 +12,13 @@ import {
   LOCALE_ID,
   output,
 } from '@angular/core';
-import { FFBlankSlateComponent } from '@ff/components/blank-slate/blank-slate.component';
+import { FFBlankSlateComponent, FFButtonComponent } from '@felfhenor/ui';
 import { DetailSkillPreviewComponent } from '@components/detail-skill-preview/detail-skill-preview.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { RowItemStatsComponent } from '@components/row-item-stats/row-item-stats.component';
 import { RowSkillModifierComponent } from '@components/row-skill-modifier/row-skill-modifier.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { SKILL_TREE_NODE_SIZE } from '@helpers/config';
 import { skillEpCost } from '@helpers/hero/skill';

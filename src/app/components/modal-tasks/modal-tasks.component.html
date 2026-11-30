@@ -8,11 +8,7 @@
   <span title>{{ 'modalTasks.tasks' | t }}</span>
   <p subtitle>{{ 'modalTasks.completeTasksToEarn' | t }}</p>
 
-  <div
-    body
-    class="flex flex-col gap-2 max-h-[60vh] overflow-y-auto"
-    ffListReflow
-  >
+  <div body class="flex flex-col gap-2 min-h-0 overflow-y-auto" ffListReflow>
     @for (row of rows(); track row.taskId) {
       <div
         ffFocusRow

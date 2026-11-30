@@ -1,7 +1,6 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonCloseComponent, FFButtonComponent } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { FFButtonCloseComponent } from '@ff/components/button-close/button-close.component';
 import { canAnalyticsActivate } from '@helpers/engine';
 import { setOption } from '@helpers/state-options';
 import { shouldShowAnalyticsConsentBanner } from '@helpers/state-options.ui';

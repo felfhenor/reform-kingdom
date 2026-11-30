@@ -13,7 +13,7 @@ import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { StorageMaterialEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
+import { FFAllowFocusDirective } from '@felfhenor/ui';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 

@@ -10,7 +10,7 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
-import { ffModalHasAnyOpen } from '@ff/modal/ff-modal-stack';
+import { ffModalHasAnyOpen } from '@felfhenor/ui/core';
 import { gamePlayView } from '@helpers/engine/ui';
 import { gameloopShouldRun } from '@helpers/gameloop';
 import { isStoryScreenPending } from '@helpers/lore/outro';

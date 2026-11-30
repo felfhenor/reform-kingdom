@@ -7,7 +7,7 @@ import {
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import type { StatDisplayDimension } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFSignedNumberPipe } from '@ff/pipes/ff-signed-number.pipe';
+import { FFSignedNumberPipe } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-row-labeled-values',

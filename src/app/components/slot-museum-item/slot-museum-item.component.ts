@@ -11,8 +11,7 @@ import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { MuseumItemEntry } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@ff/focus/ff-allow-focus.directive';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
+import { FFAllowFocusDirective, FFIconUnknownComponent } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-slot-museum-item',

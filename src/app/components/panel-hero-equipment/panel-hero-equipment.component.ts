@@ -9,12 +9,17 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
+import {
+  FFBarProgressComponent,
+  FFButtonComponent,
+  FFIconComponent,
+  FFSlotIconBlankComponent,
+  FFSpotlightTargetDirective,
+  FFTextNumberTweenComponent,
+} from '@felfhenor/ui';
 import { BadgeSkillPointsComponent } from '@components/badge-skill-points/badge-skill-points.component';
-import { FFTextNumberTweenComponent } from '@ff/components/text-number-tween/text-number-tween.component';
 import { ButtonHeroCombatOrdersComponent } from '@components/button-hero-combat-orders/button-hero-combat-orders.component';
 import { ButtonHeroTeachingsComponent } from '@components/button-hero-teachings/button-hero-teachings.component';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { ModalHeroCombatOrdersComponent } from '@components/modal-hero-combat-orders/modal-hero-combat-orders.component';
@@ -23,10 +28,7 @@ import { ModalHeroTeachingsComponent } from '@components/modal-hero-teachings/mo
 import { PanelHeroEquipmentEquipmentComponent } from '@components/panel-hero-equipment-equipment/panel-hero-equipment-equipment.component';
 import { PanelHeroEquipmentSkillsComponent } from '@components/panel-hero-equipment-skills/panel-hero-equipment-skills.component';
 import { PanelHeroEquipmentStatsComponent } from '@components/panel-hero-equipment-stats/panel-hero-equipment-stats.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
-import { FFSlotIconBlankComponent } from '@ff/components/slot-icon-blank/slot-icon-blank.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { getEntry } from '@helpers/content/content';
 import {
   heroBurstSkillsModalOpen,

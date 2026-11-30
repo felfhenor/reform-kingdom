@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@ff/dom/ff-page-visibility', () => ({
+vi.mock('@felfhenor/ui/core', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   ffIsPageVisible: () => true,
 }));
 

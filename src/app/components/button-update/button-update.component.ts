@@ -1,7 +1,6 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonComponent, FFButtonGlowDirective } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';
-import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
 import { isInElectron } from '@helpers/engine/electron';
 import { MetaService } from '@services/meta.service';
 

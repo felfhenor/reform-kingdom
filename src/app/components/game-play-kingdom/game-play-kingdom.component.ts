@@ -4,7 +4,7 @@ import { ModalRaidDefenseComponent } from '@components/modal-raid-defense/modal-
 import { ModalRemembranceComponent } from '@components/modal-remembrance/modal-remembrance.component';
 import { ModalImprovementsComponent } from '@components/modal-improvements/modal-improvements.component';
 import { ModalRumorsComponent } from '@components/modal-rumors/modal-rumors.component';
-import { FFPageBlankComponent } from '@ff/components/page-blank/page-blank.component';
+import { FFPageBlankComponent } from '@felfhenor/ui';
 import { PanelKingdomNavComponent } from '@components/panel-kingdom-nav/panel-kingdom-nav.component';
 import { PlayKingdomArmoryComponent } from '@components/play-kingdom-armory/play-kingdom-armory.component';
 import { PlayKingdomAstralProjectorComponent } from '@components/play-kingdom-astralprojector/play-kingdom-astralprojector.component';

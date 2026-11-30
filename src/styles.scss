@@ -1,21 +1,24 @@
 @use 'tailwindcss';
 
 @use './styles/global';
-@use './app/ff/styles/ff-fonts';
+@use '@felfhenor/ui/styles/ff-fonts';
 @use './styles/helpers';
-@use './app/ff/styles/ff-theme';
-@use './app/ff/styles/ff-palette';
-@use './app/ff/styles/ff-base';
+@use '@felfhenor/ui/styles/ff-theme';
+@use '@felfhenor/ui/styles/ff-palette';
+@use '@felfhenor/ui/styles/ff-base';
 @use './styles/tailwind';
-@use './app/ff/styles/ff-tabs';
-@use './app/ff/styles/ff-ng-select';
+@use '@felfhenor/ui/styles/ff-tabs';
+@use '@felfhenor/ui/styles/ff-ng-select';
 @use './styles/rarity';
 @use './styles/difficulty';
 @use './styles/element';
 @use './styles/colorblind';
-@use './app/ff/styles/ff-button-glow';
-@use './app/ff/styles/ff-reduce-motion';
+@use '@felfhenor/ui/styles/ff-button-glow';
+@use '@felfhenor/ui/styles/ff-reduce-motion';
 @use './styles/reduce-motion';
-@use './app/ff/styles/ff-toastr';
-@use './app/ff/styles/ff-sweetalert2';
-@use './app/ff/styles/ff-input';
+@use '@felfhenor/ui/styles/ff-toastr';
+@use '@felfhenor/ui/styles/ff-sweetalert2';
+@use '@felfhenor/ui/styles/ff-input';
+
+// The library's templates live in node_modules, outside the PostCSS base, so Tailwind has to be pointed at them.
+@source '../node_modules/@felfhenor/ui';

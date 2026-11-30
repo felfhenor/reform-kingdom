@@ -1,7 +1,11 @@
 import { TPipe } from '@pipes/t.pipe';
-import { FFPadActionDirective } from '@ff/controls/ff-pad-action.directive';
-import { FFInputPromptComponent } from '@ff/components/input-prompt/input-prompt.component';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFIconNoteComponent,
+  FFInputPromptComponent,
+  FFPadActionDirective,
+} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,7 +17,6 @@ import {
   output,
   untracked,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { combatOrderClauseSummary } from '@helpers/combat/combat-order.ui';
 import {
@@ -33,7 +36,6 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
-import { FFIconNoteComponent } from '@ff/components/icon-note/icon-note.component';
 
 @Component({
   selector: 'app-row-combat-order-clause',

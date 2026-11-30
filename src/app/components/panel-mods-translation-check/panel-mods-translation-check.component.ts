@@ -7,7 +7,7 @@ import {
   output,
   signal,
 } from '@angular/core';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { i18nCoveragePatchDownload } from '@helpers/i18n/i18n-coverage.ui';
 import type {
   I18nCoverageLine,

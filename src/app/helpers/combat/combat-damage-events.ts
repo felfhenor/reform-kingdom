@@ -3,7 +3,7 @@ import {
   combatEventKey,
   combatEventsMuted,
 } from '@helpers/combat/combat-event-scope';
-import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 import { rngUuid } from '@helpers/rng';
 import type { CombatantDamageEvent, DamageEventVariant } from '@interfaces';
 

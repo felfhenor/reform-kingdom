@@ -10,13 +10,12 @@ import {
 } from '@angular/core';
 import { BarTownReputationComponent } from '@components/bar-town-reputation/bar-town-reputation.component';
 import { ButtonTownHomeComponent } from '@components/button-town-home/button-town-home.component';
-import { FFCardPageComponent } from '@ff/components/card-page/card-page.component';
+import { FFCardPageComponent, FFSpotlightTargetDirective } from '@felfhenor/ui';
 import { PanelTownCraftingComponent } from '@components/panel-town-crafting/panel-town-crafting.component';
 import { PanelTownQuestsComponent } from '@components/panel-town-quests/panel-town-quests.component';
 import { PanelTownRaidComponent } from '@components/panel-town-raid/panel-town-raid.component';
 import { PanelTownShopComponent } from '@components/panel-town-shop/panel-town-shop.component';
 import { PanelTownWorkersComponent } from '@components/panel-town-workers/panel-town-workers.component';
-import { FFSpotlightTargetDirective } from '@ff/spotlight/ff-spotlight-target.directive';
 import { activeTownNode, setGamePlayView } from '@helpers/engine/ui';
 
 import { worldNodeTown } from '@helpers/world-node/world-nodes';

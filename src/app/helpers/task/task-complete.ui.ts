@@ -6,7 +6,7 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
-import { ffModalOpen } from '@ff/modal/ff-modal-stack';
+import { ffModalOpen } from '@felfhenor/ui/core';
 import { notifySuccess } from '@helpers/engine/notify';
 import { founderWhisperLog } from '@helpers/lore/founder-whisper';
 import type { TaskContent } from '@interfaces';

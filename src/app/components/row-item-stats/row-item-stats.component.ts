@@ -7,7 +7,7 @@ import {
 } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import { StatOrder, type BaseStat, type StatBlock } from '@interfaces';
-import { FFSignedNumberPipe } from '@ff/pipes/ff-signed-number.pipe';
+import { FFSignedNumberPipe } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-row-item-stats',

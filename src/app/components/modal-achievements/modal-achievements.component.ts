@@ -1,8 +1,16 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAtlasImageComponent,
+  FFBarProgressComponent,
+  FFButtonComponent,
+  FFFocusRowDirective,
+  FFIconUnknownComponent,
+  ffModalCloseAll,
+  FFModalComponent,
+  ffModalIsOpen,
+} from '@felfhenor/ui';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -11,18 +19,13 @@ import {
   inject,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { FFAtlasImageComponent } from '@ff/components/atlas-image/atlas-image.component';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { achievementsAll } from '@helpers/achievement/achievement';
 import {
   achievementTiles,
   achievementsUnlockedCount,
 } from '@helpers/achievement/achievement.ui';
-import { ffModalCloseAll, ffModalIsOpen } from '@ff/modal/ff-modal-stack';
 import { isSetup } from '@helpers/setup';
 import type { GameId } from '@interfaces';
-import { FFIconUnknownComponent } from '@ff/components/icon-unknown/icon-unknown.component';
 
 @Component({
   selector: 'app-modal-achievements',

@@ -5,7 +5,7 @@ import {
   output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFAtlasAnimationComponent } from '@ff/components/atlas-animation/atlas-animation.component';
+import { FFAtlasAnimationComponent, FFIconHelpComponent } from '@felfhenor/ui';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { getEntriesByType } from '@helpers/content/content';
 import type {
@@ -20,7 +20,6 @@ import {
   NgSelectComponent,
 } from '@ng-select/ng-select';
 import { sortBy } from 'es-toolkit/compat';
-import { FFIconHelpComponent } from '@ff/components/icon-help/icon-help.component';
 
 @Component({
   selector: 'app-input-analysis',

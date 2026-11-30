@@ -6,7 +6,7 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFBarProgressComponent } from '@ff/components/bar-progress/bar-progress.component';
+import { FFBarProgressComponent } from '@felfhenor/ui';
 import {
   worldNodeExploreRandomIsAvailable,
   worldNodeExploreRandomTimerText,

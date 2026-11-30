@@ -1,4 +1,8 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFButtonGlowDirective,
+  FFIconComponent,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
@@ -9,8 +13,6 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { FFButtonGlowDirective } from '@ff/motion/ff-button-glow.directive';
-import { FFIconComponent } from '@ff/components/icon/icon.component';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { gameReset } from '@helpers/game-init';
 import { legacyEndRun, legacyRunOutcome } from '@helpers/legacy/legacy.ui';

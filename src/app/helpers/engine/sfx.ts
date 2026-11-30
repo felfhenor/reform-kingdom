@@ -1,5 +1,5 @@
 import { GAME_SFX_MIN_INTERVAL_MS } from '@helpers/config';
-import { ffIsPageVisible } from '@ff/dom/ff-page-visibility';
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 import type { SFX } from '@interfaces';
 import { Subject } from 'rxjs';
 

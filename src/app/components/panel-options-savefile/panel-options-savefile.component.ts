@@ -1,8 +1,12 @@
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFAlertComponent,
+  FFButtonComponent,
+  FFCardSectionComponent,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { durationText } from '@helpers/engine/timer.ui';
-import { FFSelectDirective } from '@ff/controls/ff-select.directive';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import type { OnInit } from '@angular/core';
 import {
@@ -55,8 +59,6 @@ import type { SavefileBackup, SavefileBackupReason } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import { FFCardSectionComponent } from '@ff/components/card-section/card-section.component';
-import { FFAlertComponent } from '@ff/components/alert/alert.component';
 
 type AutosaveIntervalChoice = { label: string; value: number };
 

@@ -1,13 +1,15 @@
 import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
-import { FFFocusRowDirective } from '@ff/focus/ff-focus-row.directive';
-import { FFButtonComponent } from '@ff/components/button/button.component';
+import {
+  FFButtonComponent,
+  FFFocusRowDirective,
+  ffModalClose,
+  FFModalComponent,
+} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { FFModalComponent } from '@ff/components/modal/modal.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
-import { ffModalClose } from '@ff/modal/ff-modal-stack';
 import { activeOutpostTeleportNode } from '@helpers/engine/ui';
 import {
   outpostTeleport,
