@@ -68,7 +68,7 @@
       @if (reroll() && r.rerollGoldCost !== undefined) {
         <button
           type="button"
-          class="btn btn-xs btn-warning"
+          class="btn btn-xs btn-neutral"
           [disabled]="!r.canAffordReroll"
           (click)="
             $event.shiftKey || r.completed ? doReroll() : rerollSwal.fire()
