@@ -1,4 +1,3 @@
-import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -8,6 +7,7 @@ import {
   output,
 } from '@angular/core';
 import { TooltipEdictComponent } from '@components/tooltip-edict/tooltip-edict.component';
+import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
 import { edictShortName } from '@helpers/edict/edict.ui';
 import type { EdictContent } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
@@ -52,7 +52,7 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
     @if (interactive()) {
       <button
         type="button"
-        class="flex flex-col items-center gap-2 w-[72px]"
+        class="flex flex-col items-center gap-2 p-2 w-[96px] text-center"
         [class.cursor-pointer]="!blocked()"
         [class.cursor-not-allowed]="blocked()"
         [attr.aria-disabled]="blocked()"
