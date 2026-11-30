@@ -2,13 +2,12 @@
 @let buff = isBuff();
 @let turns = e.turnsRemaining;
 
-<div class="flex flex-col gap-2 p-2 max-w-[300px]">
-  <div class="flex items-center gap-2">
-    <ff-atlas-image
-      class="zoom-row shrink-0"
-      spritesheet="statuseffect"
-      [assetName]="e.sprite"
-    />
+<div class="flex flex-row gap-4 p-2 max-w-[400px]">
+  <div class="w-[64px] h-[64px] min-w-[64px] min-h-[64px] shrink-0">
+    <ff-atlas-image spritesheet="statuseffect" [assetName]="e.sprite" />
+  </div>
+
+  <div class="flex flex-col gap-2">
     <div class="flex flex-col">
       <span
         class="type-entity-name"
@@ -19,110 +18,110 @@
       </span>
       <span class="type-meta">{{ typeLabel() }}</span>
     </div>
-  </div>
 
-  @if (turns !== undefined) {
-    <div class="text-xs">
-      <span class="font-semibold tabular-nums">
-        {{ turns | number }}
-      </span>
-      {{ 'statusEffect.turnsRemaining' | tPlural: turns }}
-    </div>
-  }
-
-  @if (e.damagePerTurn > 0) {
-    <div class="text-xs">
-      {{ 'tooltipStatuseffect.takes' | t }}
-      <span class="font-semibold text-error tabular-nums">
-        {{ e.damagePerTurn | number }}
-      </span>
-      {{ 'tooltipStatuseffect.damagePerTurn' | t }}
-      @if (turns !== undefined) {
-        <span class="text-lighter">
-          {{
-            'tooltipStatuseffect.total'
-              | t: { turns: (e.damagePerTurn * turns | number) }
-          }}
+    @if (turns !== undefined) {
+      <div class="text-xs">
+        <span class="font-semibold tabular-nums">
+          {{ turns | number }}
         </span>
-      }
-    </div>
-  }
+        {{ 'statusEffect.turnsRemaining' | tPlural: turns }}
+      </div>
+    }
 
-  @if (e.healingPerTurn > 0) {
-    <div class="text-xs">
-      {{ 'tooltipStatuseffect.heals' | t }}
-      <span class="font-semibold text-success tabular-nums">
-        {{ e.healingPerTurn | number }}
-      </span>
-      {{ 'tooltipStatuseffect.hpPerTurn' | t }}
-      @if (turns !== undefined) {
-        <span class="text-lighter">
-          {{
-            'tooltipStatuseffect.total'
-              | t: { turns: (e.healingPerTurn * turns | number) }
-          }}
+    @if (e.damagePerTurn > 0) {
+      <div class="text-xs">
+        {{ 'tooltipStatuseffect.takes' | t }}
+        <span class="font-semibold text-error tabular-nums">
+          {{ e.damagePerTurn | number }}
         </span>
-      }
-    </div>
-  }
+        {{ 'tooltipStatuseffect.damagePerTurn' | t }}
+        @if (turns !== undefined) {
+          <span class="text-lighter">
+            {{
+              'tooltipStatuseffect.total'
+                | t: { turns: (e.damagePerTurn * turns | number) }
+            }}
+          </span>
+        }
+      </div>
+    }
 
-  @if (e.modifiers.length > 0) {
-    <div class="flex flex-col gap-2">
-      @for (mod of e.modifiers; track $index) {
-        <div class="flex flex-col">
-          <div class="flex items-center gap-2 text-xs">
-            @if (mod.stat) {
-              <app-icon-dimension
-                [dimension]="statDimension"
-                [key]="mod.stat"
-                size="inline"
-              />
-            } @else if (mod.icon) {
-              <ff-icon [name]="mod.icon" size="inline" />
-            }
-            <span>{{ mod.label }}</span>
-            @if (mod.amount !== undefined) {
-              <span class="font-semibold tabular-nums">
-                {{ mod.amount > 0 ? '+' : '' }}{{ mod.amount | number
-                }}{{ mod.isPercent ? '%' : '' }}
-              </span>
-            }
-            @if (mod.timing === 'PerTurn') {
-              <span class="text-lighter">
-                {{ 'tooltipStatuseffect.perTurn' | t }}
-              </span>
+    @if (e.healingPerTurn > 0) {
+      <div class="text-xs">
+        {{ 'tooltipStatuseffect.heals' | t }}
+        <span class="font-semibold text-success tabular-nums">
+          {{ e.healingPerTurn | number }}
+        </span>
+        {{ 'tooltipStatuseffect.hpPerTurn' | t }}
+        @if (turns !== undefined) {
+          <span class="text-lighter">
+            {{
+              'tooltipStatuseffect.total'
+                | t: { turns: (e.healingPerTurn * turns | number) }
+            }}
+          </span>
+        }
+      </div>
+    }
+
+    @if (e.modifiers.length > 0) {
+      <div class="flex flex-col gap-2">
+        @for (mod of e.modifiers; track $index) {
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2 text-xs">
+              @if (mod.stat) {
+                <app-icon-dimension
+                  [dimension]="statDimension"
+                  [key]="mod.stat"
+                  size="inline"
+                />
+              } @else if (mod.icon) {
+                <ff-icon [name]="mod.icon" size="inline" />
+              }
+              <span>{{ mod.label }}</span>
+              @if (mod.amount !== undefined) {
+                <span class="font-semibold tabular-nums">
+                  {{ mod.amount > 0 ? '+' : '' }}{{ mod.amount | number
+                  }}{{ mod.isPercent ? '%' : '' }}
+                </span>
+              }
+              @if (mod.timing === 'PerTurn') {
+                <span class="text-lighter">
+                  {{ 'tooltipStatuseffect.perTurn' | t }}
+                </span>
+              }
+            </div>
+            @if (mod.description) {
+              <span class="text-xs text-lighter">{{ mod.description }}</span>
             }
           </div>
-          @if (mod.description) {
-            <span class="text-xs text-lighter">{{ mod.description }}</span>
-          }
-        </div>
-      }
-    </div>
-  }
-
-  @if (e.scaling) {
-    <div class="type-meta">{{ e.scaling }}</div>
-  }
-
-  @if (e.tags.length > 0) {
-    <div class="type-meta">
-      {{ 'tooltipStatuseffect.resistedBy' | t }}
-
-      <ul>
-        @for (tag of e.tags; track tag) {
-          <li class="pl-2">
-            <span class="flex items-center gap-2">
-              <app-icon-dimension
-                [dimension]="tagDimension"
-                [key]="tag"
-                size="inline"
-              />
-              {{ tagLabels[tag] }}
-            </span>
-          </li>
         }
-      </ul>
-    </div>
-  }
+      </div>
+    }
+
+    @if (e.scaling) {
+      <div class="type-meta">{{ e.scaling }}</div>
+    }
+
+    @if (e.tags.length > 0) {
+      <div class="type-meta">
+        {{ 'tooltipStatuseffect.resistedBy' | t }}
+
+        <ul>
+          @for (tag of e.tags; track tag) {
+            <li class="pl-2">
+              <span class="flex items-center gap-2">
+                <app-icon-dimension
+                  [dimension]="tagDimension"
+                  [key]="tag"
+                  size="inline"
+                />
+                {{ tagLabels[tag] }}
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
 </div>

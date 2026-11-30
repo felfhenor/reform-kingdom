@@ -5,6 +5,7 @@ import {
   FFModalComponent,
   FFTabDirective,
   FFTabsDirective,
+  FFTriggerTabsDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
@@ -35,6 +36,7 @@ import { sumBy } from 'es-toolkit/compat';
   imports: [
     FFTabsDirective,
     FFTabDirective,
+    FFTriggerTabsDirective,
     FFButtonComponent,
     FFBadgeCountComponent,
     TPipe,

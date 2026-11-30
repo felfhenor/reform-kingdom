@@ -21,7 +21,7 @@
     <span title>{{ 'modalChangelog.changelog' | t }}</span>
 
     <div body class="flex flex-col min-h-0">
-      <div ffTabs [(ffTabsActive)]="currentView" class="mt-1">
+      <div ffTabs ffTriggerTabs [(ffTabsActive)]="currentView" class="mt-1">
         <button [ffTab]="'recent'" ffButton="ui-click">
           {{ 'modalChangelog.recent' | t }}
         </button>

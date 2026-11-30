@@ -53,12 +53,16 @@ export class ModalTradeQuantityComponent {
     const swal = this.confirmSwal();
     if (!swal) return 0;
 
+    const isBuy = prompt.verb === 'Buy';
     swal.swalOptions = {
       text: t(
-        prompt.verb === 'Buy'
+        isBuy
           ? 'modalTradeQuantity.buyOneFor'
           : 'modalTradeQuantity.sellOneFor',
         { name: prompt.name, price },
+      ),
+      confirmButtonText: t(
+        isBuy ? 'modalTradeQuantity.yesBuyIt' : 'modalTradeQuantity.yesSellIt',
       ),
     };
     const result = await swal.fire();

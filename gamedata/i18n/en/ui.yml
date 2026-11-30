@@ -63,11 +63,11 @@ mods:
   noModsInstalledYet: No mods installed yet.
   addThisModTo: Add This Mod to Your Run?
   yourCurrentRunWill: Your current run will need this mod from now on. It can be updated later, but cannot be removed from this run.
-  yesAddIt: Yes, add it
-  noCancel: No, cancel
+  yesAddIt: Yes, Add It
+  noCancel: No, Cancel
   removeThisMod: Remove This Mod?
   anySavefileThatUses: Any savefile that uses it won't load until it's installed again.
-  yesRemoveIt: Yes, remove it
+  yesRemoveIt: Yes, Remove It
   couldNotInstallThat: Could not install that mod. {{ errors }}
   modInstalled: Mod installed.
   couldNotAddThat: Could not add that mod. {{ failures }}
@@ -82,6 +82,7 @@ mods:
   couldNotReadZip: 'Could not read that zip: {{ error }}'
   actions: Actions
   viewOnModIo: View on mod.io
+  noKeepIt: No, Keep It
 duration:
   shortHours: '{{ count }}h'
   shortMinutes: '{{ count }}m'
@@ -526,20 +527,20 @@ buttonQuit:
   quit: Quit
   quitReFormKingdom: Quit re:Form Kingdom?
   booWillMissYou: Boo will miss you!
-  yesQuitGame: Yes, quit game
-  noCancel: No, cancel
+  yesQuitGame: Yes, Quit Game
+  noCancel: No, Cancel
 buttonRunEnd:
   finishThisRun: Finish This Run
   endRun: End Run
-  noKeepPlaying: No, keep playing
+  noKeepPlaying: No, Keep Playing
   finishRun: Finish Run
   abandonRun: Abandon Run
   finishThisRun2: Finish This Run?
   abandonThisRun: Abandon This Run?
   thisRunIsAdded: This run is added to your Legacy as completed, and your savefile is reset so you can start a new one.
   thisRunIsAdded2: This run is added to your Legacy as abandoned, and your savefile is reset. This cannot be undone.
-  yesFinishRun: Yes, finish run
-  yesAbandonRun: Yes, abandon run
+  yesFinishRun: Yes, Finish Run
+  yesAbandonRun: Yes, Abandon Run
 buttonSavefileExport:
   export: Export
 buttonSavefileImport:
@@ -669,8 +670,8 @@ gamePlayDecree:
   pinnedToTheTop: Pinned to the top until the party leaves.
   returnHomeAndHeal: Return home ({{ homeDisplayName }}) and heal
   removeThisClause: Remove This Clause?
-  yesRemoveIt: Yes, remove it
-  noKeepIt: No, keep it
+  yesRemoveIt: Yes, Remove It
+  noKeepIt: No, Keep It
   theDuchy: the Duchy
   gatherMaterial: Gather Material
   gatherFromLocation: Gather from Location
@@ -780,7 +781,8 @@ modalPlayKingdomReclass:
   reclassAllChangedHeroes: Reclass All Changed Heroes?
   reclassAllWarning: Any hero whose class you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold.
   reclassAllWarningUnsavedRegalia: Any hero whose class you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold. Some heroes have unsaved regalia changes.
-  cancel: Cancel
+  yesReclassThem: Yes, Reclass Them
+  noCancel: No, Cancel
 modalRaidDefense:
   requestedDefenses: Requested Defenses
   noTownsCurrentlyNeed: No towns currently need defending.
@@ -812,7 +814,6 @@ modalTownMaterialSale:
   youBought: You bought {{ name }}{{ qtyLabel }}!
   town: Town
 modalTradeQuantity:
-  'yes': 'Yes'
   cancel: Cancel
   confirm: Confirm
   andTraderScrip: '{{ gold }} and {{ scrip }} Trader Scrip'
@@ -823,6 +824,9 @@ modalTradeQuantity:
   buyMax: Buy Max ({{ count }})
   sellMax: Sell Max ({{ count }})
   gold: '{{ gold }}g'
+  yesBuyIt: Yes, Buy It
+  yesSellIt: Yes, Sell It
+  noCancel: No, Cancel
 modalTrainerVisit:
   train: Train
   thisTrainerDoesnT: This trainer doesn't teach {{ selectedJobName }} heroes.
@@ -852,8 +856,8 @@ navbar:
   goBackQ: Go Back [Q]
   openMenuEsc: Open Menu [ESC]
   goBackToMain: Go Back to Main Menu?
-  yesGoBack: Yes, go back
-  noStayHere: No, stay here
+  yesGoBack: Yes, Go Back
+  noStayHere: No, Stay Here
   gamePaused: Game Paused
   resume: Resume
   quitToMainMenu: Quit to Main Menu
@@ -871,8 +875,8 @@ overlayCombatOrders:
   previouslyUsedSkillsHave: Previously-used skills have a unique highlight color. Press enter to choose it again. If the previously-selected target doesn't exist, a new one will be chosen automatically.
   fleeThisFight: Flee This Fight?
   yourHeroesSkipThe: Your heroes skip the rest of this round and try to escape after it. If they all fall before then, it'll be game over.
-  yesFlee: Yes, flee
-  noKeepFighting: No, keep fighting
+  yesFlee: Yes, Flee
+  noKeepFighting: No, Keep Fighting
 pagePagedGrid:
   previousPage: Previous Page
   page: Page
@@ -929,8 +933,8 @@ panelHeroCombatOrders:
   remove: Remove
   orders: Orders
   removeThisClause: Remove This Clause?
-  yesRemoveIt: Yes, remove it
-  noKeepIt: No, keep it
+  yesRemoveIt: Yes, Remove It
+  noKeepIt: No, Keep It
   always: Always
   myHealth: My Health %
   myEnergy: My Energy %
@@ -968,14 +972,14 @@ panelHeroEquipment:
   regalias: Regalias
   updateThisRegalia: Update This Regalia?
   itWillBeOverwritten: It will be overwritten with this hero's current gear, combat orders and burst skill.
-  yesUpdateIt: Yes, update it
-  cancel: Cancel
+  yesUpdateIt: Yes, Update It
   someOfThisRegalia: Some of this regalia's gear is unavailable.
   currentRegalia: Current regalia.
   promoteAHeroTo: Promote a hero to be higher in the party order. This must be done at the Duchy.
   demoteAHeroTo: Demote a hero to be lower in the party order. This must be done at the Duchy.
   optimizeThisHerosGear: Optimize this hero's gear. This cannot be done in combat.
   changeTheBurstSkill: Change the burst skill for this hero. This cannot be done in combat.
+  noCancel: No, Cancel
 panelHeroEquipmentEquipment:
   gear: Gear
   unequip: Unequip
@@ -1061,13 +1065,13 @@ panelKingdomWorkshopInfuse:
   noInfusableMaterialsOwned: No infusable materials owned.
   thisItemHasNo: This item has no infusion slots.
   infuseThisSlot: Infuse This Slot?
-  yesInfuseIt: Yes, infuse it
-  cancel: Cancel
+  yesInfuseIt: Yes, Infuse It
   thisSlotIsAlready: '{{ base }} This slot is already infused - doing this will replace it, and the existing items will not be refunded.'
   equippedGearCannotBe: Equipped gear cannot be infused in combat.
   selectASlotTo: Select a slot to choose what to infuse into it.
   infuseForCost: Infuse {{ material }} for {{ cost }}g?
   thisMaterial: this material
+  noCancel: No, Cancel
 panelKingdomWorkshopReforge:
   reforge: Reforge
   affixes: Affixes
@@ -1076,11 +1080,11 @@ panelKingdomWorkshopReforge:
   reforgingMayDestroyGems: Reforging may destroy gems in sockets added by affixes.
   youCannotAffordThis: You cannot afford this reforge.
   reforgeThisItem: Reforge This Item?
-  yesReforgeIt: Yes, reforge it
-  cancel: Cancel
+  yesReforgeIt: Yes, Reforge It
   equippedGearCannotBe: Equipped gear cannot be reforged in combat.
   rerollDestroysGems: Its affixes will be rerolled and the current ones lost. Gems in sockets added by affixes may be destroyed; other infusions are kept.
   rerollKeepsInfusions: Its affixes will be rerolled and the current ones lost. Infusions are kept.
+  noCancel: No, Cancel
 panelMapNode:
   continuouslyFarmThisLocation: Continuously farm this location until your party leaves.
   autoFarm: Auto Farm
@@ -1241,7 +1245,6 @@ panelOptionsSavefile:
   thisCannotBeUndone: This cannot be undone. You really want to make sure you want to do this. You will not be able to get this back!
   resetUnreadableBackups2: Reset Unreadable Backups?
   backupsThatCanT: Backups that can't be read will be permanently cleared so new ones can be made. Backups that can still be read are kept.
-  reset: Reset
   restoreBackup: Restore Backup?
   yourCurrentSavefileWill: Your current savefile will be backed up first, then replaced with this backup.
   couldNotOpenThe: Could not open the logs folder.
@@ -1252,8 +1255,11 @@ panelOptionsSavefile:
   beforeRestoring: Before Restoring
   duringPlay: During Play
   beforeModChanges: Before Mod Changes
-  delete: Delete
-  cancel: Cancel
+  yesDeleteIt: Yes, Delete It
+  noKeepIt: No, Keep It
+  yesResetThem: Yes, Reset Them
+  yesRestoreIt: Yes, Restore It
+  noCancel: No, Cancel
 panelOptionsUi:
   gameplay: Gameplay
   runInBackground: Run in Background
@@ -1310,8 +1316,8 @@ panelPlayKingdomTradeskill:
   noRecipesAvailableYet: No recipes available yet.
   removeFromQueue: Remove from Queue?
   thisWillRemoveThe: This will remove the item from the queue. Unused materials will be refunded.
-  yesRemoveIt: Yes, remove it
-  noKeepIt: No, keep it
+  yesRemoveIt: Yes, Remove It
+  noKeepIt: No, Keep It
   notConsumed: '{{ name }} (not consumed)'
   chanceToGainTradeskill: '{{ xpChanceTier }} - {{ xpChance }}% chance to gain tradeskill XP. This will reduce in probability as your tradeskill level gets higher.'
   youCanTCraft: You can't craft this until {{ tradeskill }} Lv. {{ minTradeskillLevel }}.
@@ -1372,16 +1378,18 @@ playHeroesRegalia:
   renameRegalia: Rename Regalia
   cancel: Cancel
   replaceThisSkillTree: Replace This Skill Tree?
-  equipAnyway: Equip Anyway
   removeThisRegalia: Remove This Regalia?
   gearTheHeroIs: Gear the hero is wearing stays equipped. Stored gear only this regalia uses returns to the armory.
-  yesRemoveIt: Yes, remove it
+  yesRemoveIt: Yes, Remove It
   sCurrentSkillTree: '{{ name }}''s current skill tree isn''t saved in any regalia. Equipping "{{ name2 }}" replaces it, and rebuilding it later would cost a Memory Flux.'
   someOfThisRegalia: Some of this regalia's gear is unavailable.
   setThisRegaliaAs: Set this regalia as active. This cannot be done in combat.
   itemGone: This item is no longer available. It may have been sold or otherwise destroyed.
   itemUnequippable: This hero can no longer equip this item.
   itemDisplaced: Conflicts with another item in this regalia.
+  noKeepIt: No, Keep It
+  yesEquipAnyway: Yes, Equip Anyway
+  noCancel: No, Cancel
 playHeroesSkillTree:
   skillTree: Skill Tree
   confirm: Confirm
@@ -1397,10 +1405,10 @@ playHeroesSkillTree:
   saveChanges: Save Changes
   discardChanges: Discard Changes
   keepEditing: Keep Editing
-  yesResetIt: Yes, reset it
-  cancel: Cancel
+  yesResetIt: Yes, Reset It
   resetSSkillTree: Reset {{ name }}'s {{ name2 }} skill tree?
   thereIsNothingTo: There is nothing to reset.
+  noCancel: No, Cancel
 playKingdomArmory:
   armory: Armory
   sell: Sell
@@ -1417,17 +1425,19 @@ playKingdomArmory:
   searchByNameOr: Search by name or description...
   noEquipmentFound: No equipment found.
   sellConfirm: Are you sure you want to sell {{ count }} items for {{ gold }} gold?
+  yesSellThem: Yes, Sell Them
+  noCancel: No, Cancel
 playKingdomAstralprojector:
   undiscoveredMaterial: A material yet to be discovered.
   astralProjector: Astral Projector
   cast: Cast
   noSpellsHaveBeen: No spells have been unlocked yet.
   overwriteActiveSpell: Overwrite Active Spell?
-  yesCastIt: Yes, cast it
-  cancel: Cancel
+  yesCastIt: Yes, Cast It
   youVeCast: You've cast {{ spell }}!
   castingThisWillEnd: Casting this will end {{ spell }}. Continue?
   theActiveSpell: the active spell
+  noCancel: No, Cancel
 playKingdomBestiary:
   bestiary: Bestiary
   searchByNameDrop: Search by name, drop, or location...
@@ -1591,8 +1601,8 @@ rowDecreeClause:
   edit: Edit
   remove: Remove
   removeThisClause: Remove This Clause?
-  yesRemoveIt: Yes, remove it
-  noKeepIt: No, keep it
+  yesRemoveIt: Yes, Remove It
+  noKeepIt: No, Keep It
 rowEquipmentSellValue:
   sellValue: 'Sell value:'
 rowGatherYieldBonuses:
@@ -1739,11 +1749,11 @@ home:
   analyticsOn: 'Analytics: On'
   analyticsOff: 'Analytics: Off'
   resetYourGame: Reset Your Game?
-  yesResetGame: Yes, reset game
-  noCancel: No, cancel
+  yesResetGame: Yes, Reset Game
+  noCancel: No, Cancel
   replaceYourSavefile: Replace Your Savefile?
   yourExistingSavefileCouldn: Your existing savefile couldn't be loaded. Starting a new game will overwrite it - try Recover Savefile first.
-  yesStartANew: Yes, start a new game
+  yesStartANew: Yes, Start a New Game
 icons:
   iconCatalog: Icon Catalog
   combatStats: Combat Stats

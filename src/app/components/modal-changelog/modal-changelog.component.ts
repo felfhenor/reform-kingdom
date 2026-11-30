@@ -6,6 +6,7 @@ import {
   FFTabDirective,
   FFTabsDirective,
   FFTeleportToDirective,
+  FFTriggerTabsDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import type { ElementRef } from '@angular/core';
@@ -33,6 +34,7 @@ import type { JSAnimation } from 'animejs';
   imports: [
     FFTabsDirective,
     FFTabDirective,
+    FFTriggerTabsDirective,
     FFButtonComponent,
     TPipe,
     NgIconComponent,

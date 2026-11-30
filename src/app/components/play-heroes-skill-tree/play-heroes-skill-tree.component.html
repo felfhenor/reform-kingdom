@@ -127,9 +127,8 @@
 <swal
   #leaveSwal
   [title]="'playHeroesSkillTree.stopWithoutConfirming' | t"
-  icon="warning"
+  icon="question"
   [showDenyButton]="true"
-  [showCancelButton]="true"
   [confirmButtonText]="'playHeroesSkillTree.saveChanges' | t"
   [denyButtonText]="'playHeroesSkillTree.discardChanges' | t"
   [cancelButtonText]="'playHeroesSkillTree.keepEditing' | t"
@@ -138,7 +137,6 @@
 <swal
   #resetSwal
   icon="warning"
-  [showCancelButton]="true"
   [confirmButtonText]="'playHeroesSkillTree.yesResetIt' | t"
-  [cancelButtonText]="'playHeroesSkillTree.cancel' | t"
+  [cancelButtonText]="'playHeroesSkillTree.noCancel' | t"
 ></swal>

@@ -15,16 +15,12 @@
   <div body class="flex flex-col gap-2 min-h-0">
     <div
       ffTabs
+      ffTriggerTabs
       [ffTabsActive]="selectedJobId()"
       (ffTabsActiveChange)="selectJob($event)"
     >
       @for (tab of tabs(); track tab.job.id) {
-        <button
-          class="gap-2"
-          [class.font-bold]="tab.job.id === selectedJobId()"
-          [ffTab]="tab.job.id"
-          ffButton="ui-click"
-        >
+        <button class="gap-2" [ffTab]="tab.job.id" ffButton="ui-click">
           <div class="zoom-row">
             <app-icon-job [job]="tab.job" />
           </div>

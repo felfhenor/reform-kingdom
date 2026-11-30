@@ -9,7 +9,9 @@
 
   <button
     class="btn btn-primary btn-sm"
-    [disabled]="!modifiable() || !selected || !canAffordMaterial(selected.item.id)"
+    [disabled]="
+      !modifiable() || !selected || !canAffordMaterial(selected.item.id)
+    "
     [ffDisabledText]="
       modifiable() && selected
         ? undefined
@@ -55,7 +57,7 @@
   @if (slotIndex !== undefined) {
     <div class="flex flex-col flex-1 min-h-0">
       <div class="flex items-center justify-between gap-2 mb-2 shrink-0">
-        <div class="type-label">
+        <div class="type-section-title">
           {{
             'panelKingdomWorkshopInfuse.infuseSlot'
               | t: { slotIndex: slotIndex + 1 }
@@ -168,6 +170,6 @@
   [title]="'panelKingdomWorkshopInfuse.infuseThisSlot' | t"
   icon="warning"
   [confirmButtonText]="'panelKingdomWorkshopInfuse.yesInfuseIt' | t"
-  [cancelButtonText]="'panelKingdomWorkshopInfuse.cancel' | t"
+  [cancelButtonText]="'panelKingdomWorkshopInfuse.noCancel' | t"
   (confirm)="confirmInfuse()"
 ></swal>

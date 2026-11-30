@@ -24,3 +24,9 @@ app-game {
   display: block;
   height: 100vh;
 }
+
+// A warning icon marks a destructive confirm, so its confirm button turns red to match.
+.swal2-popup:has(.swal2-icon.swal2-warning) .swal2-confirm {
+  --btn-color: var(--color-error);
+  --btn-fg: var(--color-error-content);
+}

@@ -150,7 +150,7 @@
     <div class="flex flex-col gap-4 h-full min-h-0 overflow-y-auto pl-2">
       @if (regalia && regaliaHero && skillContext) {
         <div class="flex flex-col gap-2 shrink-0">
-          <span class="type-label">
+          <span class="type-section-title">
             {{ 'playHeroesRegalia.equipment' | t }}
           </span>
 
@@ -191,7 +191,7 @@
         </div>
 
         <div class="flex flex-col gap-2 shrink-0">
-          <span class="type-label">
+          <span class="type-section-title">
             {{ 'playHeroesRegalia.burstSkill' | t }}
           </span>
 
@@ -221,7 +221,7 @@
         </div>
 
         <div class="flex flex-col gap-2 shrink-0">
-          <span class="type-label">
+          <span class="type-section-title">
             {{ 'playHeroesRegalia.combatOrders' | t }}
           </span>
 
@@ -250,7 +250,7 @@
 
         @if (treeSummary(); as tree) {
           <div class="flex flex-col gap-2 shrink-0">
-            <span class="type-label">
+            <span class="type-section-title">
               {{ 'playHeroesRegalia.skillTree' | t }}
             </span>
 
@@ -330,9 +330,8 @@
   #equipSwal
   [title]="'playHeroesRegalia.replaceThisSkillTree' | t"
   icon="warning"
-  [showCancelButton]="true"
-  [confirmButtonText]="'playHeroesRegalia.equipAnyway' | t"
-  [cancelButtonText]="'playHeroesRegalia.cancel' | t"
+  [confirmButtonText]="'playHeroesRegalia.yesEquipAnyway' | t"
+  [cancelButtonText]="'playHeroesRegalia.noCancel' | t"
 ></swal>
 
 <swal
@@ -341,7 +340,7 @@
   [text]="'playHeroesRegalia.gearTheHeroIs' | t"
   icon="warning"
   [confirmButtonText]="'playHeroesRegalia.yesRemoveIt' | t"
-  [cancelButtonText]="'playHeroesRegalia.cancel' | t"
+  [cancelButtonText]="'playHeroesRegalia.noKeepIt' | t"
   (confirm)="remove()"
 ></swal>
 
