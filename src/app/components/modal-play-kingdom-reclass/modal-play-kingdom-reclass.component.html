@@ -107,5 +107,7 @@
     ) | t: { cost: (totalReclassCost() | number) }
   "
   icon="warning"
+  [confirmButtonText]="'modalPlayKingdomReclass.reclassAll' | t"
+  [cancelButtonText]="'modalPlayKingdomReclass.cancel' | t"
   (confirm)="applyReclassAll()"
 ></swal>

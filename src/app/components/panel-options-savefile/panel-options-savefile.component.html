@@ -306,6 +306,8 @@
     [title]="'panelOptionsSavefile.deleteSavefile' | t"
     [text]="'panelOptionsSavefile.thisCannotBeUndone' | t"
     icon="warning"
+    [confirmButtonText]="'panelOptionsSavefile.delete' | t"
+    [cancelButtonText]="'panelOptionsSavefile.cancel' | t"
     (confirm)="deleteSavefile()"
   ></swal>
 
@@ -315,6 +317,7 @@
     [text]="'panelOptionsSavefile.backupsThatCanT' | t"
     icon="warning"
     [confirmButtonText]="'panelOptionsSavefile.reset' | t"
+    [cancelButtonText]="'panelOptionsSavefile.cancel' | t"
     (confirm)="resetUnreadableBackups()"
   ></swal>
 
@@ -324,6 +327,7 @@
     [text]="'panelOptionsSavefile.yourCurrentSavefileWill' | t"
     icon="warning"
     [confirmButtonText]="'panelOptionsSavefile.restore' | t"
+    [cancelButtonText]="'panelOptionsSavefile.cancel' | t"
     (confirm)="restorePendingBackup()"
   ></swal>
 </div>

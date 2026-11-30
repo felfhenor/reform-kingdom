@@ -53,10 +53,17 @@
       <swal
         #sellSwal
         [title]="'playKingdomArmory.sellItems' | t"
-        text="Are you sure you want to sell {{ selectedCount() }} items for {{
-          selectedGoldTotal() | number
-        }} gold?"
+        [text]="
+          'playKingdomArmory.sellConfirm'
+            | t
+              : {
+                  count: (selectedCount() | number),
+                  gold: (selectedGoldTotal() | number),
+                }
+        "
         icon="warning"
+        [confirmButtonText]="'playKingdomArmory.sell' | t"
+        [cancelButtonText]="'playKingdomArmory.cancel' | t"
         (confirm)="confirmSell()"
       ></swal>
     } @else {

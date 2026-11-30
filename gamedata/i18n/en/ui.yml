@@ -780,6 +780,7 @@ modalPlayKingdomReclass:
   reclassAllChangedHeroes: Reclass All Changed Heroes?
   reclassAllWarning: Any hero whose class you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold.
   reclassAllWarningUnsavedRegalia: Any hero whose class you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold. Some heroes have unsaved regalia changes.
+  cancel: Cancel
 modalRaidDefense:
   requestedDefenses: Requested Defenses
   noTownsCurrentlyNeed: No towns currently need defending.
@@ -1251,6 +1252,8 @@ panelOptionsSavefile:
   beforeRestoring: Before Restoring
   duringPlay: During Play
   beforeModChanges: Before Mod Changes
+  delete: Delete
+  cancel: Cancel
 panelOptionsUi:
   gameplay: Gameplay
   runInBackground: Run in Background
@@ -1413,6 +1416,7 @@ playKingdomArmory:
   thisCannotBeDone: This cannot be done in combat.
   searchByNameOr: Search by name or description...
   noEquipmentFound: No equipment found.
+  sellConfirm: Are you sure you want to sell {{ count }} items for {{ gold }} gold?
 playKingdomAstralprojector:
   undiscoveredMaterial: A material yet to be discovered.
   astralProjector: Astral Projector
