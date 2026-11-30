@@ -50,6 +50,9 @@ export const COMBAT_MANUAL_REPEAT_DELAY_MS = 2000;
 export const STATUS_EFFECT_DEBUFF_MIN_AMOUNT = 1;
 // Added to a completion reward's chance per clear of its node that didn't drop it.
 export const COMBAT_DROP_PITY_PERCENT_PER_MISS = 1;
+// Extra enemy Agility per level they have over the party's average.
+export const MONSTER_INITIATIVE_PERCENT_PER_LEVEL = 5;
+export const MONSTER_INITIATIVE_MAX_PERCENT = 50;
 
 // A weakness can at most double incoming damage.
 export const ELEMENT_RESISTANCE_MAX = 100;

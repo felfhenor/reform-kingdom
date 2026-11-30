@@ -60,7 +60,7 @@
     Strength: 40
     Vitality: 61
     Resistance: 46
-    Agility: 2
+    Agility: 2.3
 
   statsPerLevel:
     Health: 13.36
@@ -70,7 +70,7 @@
     Strength: 0.7
     Vitality: 1.06
     Resistance: 0.93
-    Agility: 0.2
+    Agility: 0.23
 
 - id: 475cde21-b3cb-4e05-907b-21026d9225d5
   name: Vengeful Spirit
@@ -129,7 +129,7 @@
     Strength: 12
     Vitality: 23
     Resistance: 53
-    Agility: 9
+    Agility: 10.35
 
   statsPerLevel:
     Health: 11.38
@@ -139,7 +139,7 @@
     Strength: 0.2
     Vitality: 0.4
     Resistance: 0.93
-    Agility: 0.5
+    Agility: 0.57
 
 - id: fc9788b2-a1cc-438b-9799-c4cdb36d110e
   name: Frost Toad
@@ -194,7 +194,7 @@
     Strength: 35
     Vitality: 46
     Resistance: 30
-    Agility: 12
+    Agility: 13.8
 
   statsPerLevel:
     Health: 11.38
@@ -204,7 +204,7 @@
     Strength: 0.7
     Vitality: 0.79
     Resistance: 0.79
-    Agility: 0.6
+    Agility: 0.69
 
 - id: 0a45b058-e1fa-43a5-8428-133d1bcbbeda
   name: Deathchill Akroki Shaman
@@ -257,7 +257,7 @@
     Strength: 8
     Vitality: 16
     Resistance: 0
-    Agility: 9
+    Agility: 10.35
 
   statsPerLevel:
     Health: 21.95
@@ -267,7 +267,7 @@
     Strength: 0.1
     Vitality: 0.53
     Resistance: 0
-    Agility: 0.3
+    Agility: 0.35
 
 - id: a3b7baa7-0558-495d-a8db-7485bd4e010b
   name: Deathchill Akroki Bastion
@@ -319,7 +319,7 @@
     Strength: 28
     Vitality: 54
     Resistance: 41
-    Agility: 3
+    Agility: 3.45
 
   statsPerLevel:
     Health: 31.35
@@ -329,4 +329,4 @@
     Strength: 0.9
     Vitality: 1.32
     Resistance: 1.32
-    Agility: 0.1
+    Agility: 0.12

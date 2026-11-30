@@ -1,5 +1,6 @@
 import {
   isXpTrivialAtOverLevel,
+  monsterInitiativeBonusPercent,
   monsterSkillsAtLevel,
   monstersFromFights,
   monsterStatsAtLevel,
@@ -8,6 +9,8 @@ import {
 } from '@helpers/combat/monster';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
+  MONSTER_INITIATIVE_MAX_PERCENT,
+  MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
   OVERLEVEL_XP_DEGRADE_FLOOR,
   OVERLEVEL_XP_DEGRADE_PER_LEVEL,
   OVERLEVEL_XP_HARD_CAP_LEVELS,
@@ -165,6 +168,25 @@ describe('Monster Helper Functions', () => {
     it('is true from the xp hard cap onward', () => {
       expect(isXpTrivialAtOverLevel(capLevel, 5)).toBe(true);
       expect(isXpTrivialAtOverLevel(capLevel + 10, 5)).toBe(true);
+    });
+  });
+
+  describe('monsterInitiativeBonusPercent', () => {
+    it('is zero at or below the party level', () => {
+      expect(monsterInitiativeBonusPercent(10, 10)).toBe(0);
+      expect(monsterInitiativeBonusPercent(5, 10)).toBe(0);
+    });
+
+    it('grows per level over the party, up to the cap', () => {
+      expect(monsterInitiativeBonusPercent(12, 10)).toBe(
+        2 * MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
+      );
+      expect(monsterInitiativeBonusPercent(10.5, 10)).toBe(
+        0.5 * MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
+      );
+      expect(monsterInitiativeBonusPercent(99, 1)).toBe(
+        MONSTER_INITIATIVE_MAX_PERCENT,
+      );
     });
   });
 

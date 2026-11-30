@@ -7,6 +7,7 @@ import {
   combatApplyStatDeltaToCombatant,
 } from '@helpers/combat/combat-statuseffects';
 import {
+  monsterInitiativeBonusPercent,
   monsterSkillsAtLevel,
   monsterStatsAtLevel,
 } from '@helpers/combat/monster';
@@ -38,7 +39,7 @@ import {
 import { equipmentSkillStatBonuses } from '@helpers/item/equipment-skill-bonus';
 import { rngUuid } from '@helpers/rng';
 import { globalEffectSumsState } from '@helpers/state-game';
-import { partition } from 'es-toolkit/compat';
+import { meanBy, partition } from 'es-toolkit/compat';
 import type {
   Character,
   Combat,
@@ -264,6 +265,22 @@ export function combatantFromMonster(
   };
 }
 
+export function combatantApplyInitiativeBonus(
+  combatant: Combatant,
+  heroes: Combatant[],
+): void {
+  if (heroes.length === 0) return;
+
+  const percent = monsterInitiativeBonusPercent(
+    combatant.level,
+    meanBy(heroes, (hero) => hero.level),
+  );
+  if (percent === 0) return;
+
+  const agility = (combatant.totalStats.Agility * percent) / 100;
+  combatApplyStatDeltaToCombatant(combatant, 'Agility', agility);
+}
+
 export function combatantsFromTownGuardians(
   entries: TownDefenseGuardianEntry[],
   level: number,
@@ -293,6 +310,9 @@ export function combatCreateForEncounter(
 
   const guardians: Combatant[] = monsters.map((monster, i) =>
     combatantFromMonster(monster, encounterLevel, i),
+  );
+  guardians.forEach((guardian) =>
+    combatantApplyInitiativeBonus(guardian, heroes),
   );
 
   return {

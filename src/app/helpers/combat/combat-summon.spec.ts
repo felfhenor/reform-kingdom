@@ -77,6 +77,23 @@ describe('combatSummonMonster', () => {
     );
   });
 
+  it('gives only enemy summons the level-lead initiative bonus', () => {
+    const lynx = ensureMonster({
+      id: 'lynx' as MonsterId,
+      baseStats: { ...defaultStats(), Agility: 20 },
+    });
+    seedContent([lynx]);
+    const hero = buildTestCombatant({ id: 'hero-1', level: 5 });
+    const enemy = buildMonsterCombatant(lynx, { id: 'enemy-1', level: 7 });
+    const combat = buildCombat({ heroes: [hero], guardians: [enemy] });
+
+    const ally = combatSummonMonster(combat, hero, lynx.id);
+    const foe = combatSummonMonster(combat, enemy, lynx.id);
+
+    expect(ally?.statBoosts.Agility).toBe(0);
+    expect(foe?.statBoosts.Agility).toBeGreaterThan(0);
+  });
+
   it("replaces only the caster's own previous summon", () => {
     const hero = buildTestCombatant({ id: 'hero-1' });
     const other = buildTestCombatant({ id: 'hero-2' });

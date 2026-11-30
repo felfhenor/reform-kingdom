@@ -1,5 +1,7 @@
 import { contentName } from '@helpers/i18n/i18n-content';
 import {
+  MONSTER_INITIATIVE_MAX_PERCENT,
+  MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
   OVERLEVEL_XP_DEGRADE_FLOOR,
   OVERLEVEL_XP_DEGRADE_PER_LEVEL,
   OVERLEVEL_XP_HARD_CAP_LEVELS,
@@ -13,7 +15,7 @@ import type {
   MonsterSkill,
   StatBlock,
 } from '@interfaces';
-import { sortBy } from 'es-toolkit/compat';
+import { clamp, sortBy } from 'es-toolkit/compat';
 
 export function monsterStatsAtLevel(
   monster: MonsterContent,
@@ -26,6 +28,17 @@ export function monsterStatsAtLevel(
   });
 
   return stats;
+}
+
+export function monsterInitiativeBonusPercent(
+  monsterLevel: number,
+  partyLevel: number,
+): number {
+  return clamp(
+    (monsterLevel - partyLevel) * MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
+    0,
+    MONSTER_INITIATIVE_MAX_PERCENT,
+  );
 }
 
 export function monsterSkillsAtLevel(

@@ -80,7 +80,7 @@
     Strength: 23
     Vitality: 44
     Resistance: 21
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.7
@@ -90,7 +90,7 @@
     Strength: 0.6
     Vitality: 0.75
     Resistance: 0.88
-    Agility: 0.5
+    Agility: 0.57
 
 - id: c14f8831-ebfc-45ed-8132-2548ea07e506
   name: Fel Villager
@@ -152,7 +152,7 @@
     Strength: 23
     Vitality: 44
     Resistance: 36
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.7
@@ -162,7 +162,7 @@
     Strength: 0.7
     Vitality: 0.88
     Resistance: 0.75
-    Agility: 0.5
+    Agility: 0.57
 
 - id: db10b14b-4bd9-4b97-9930-b7de956f97b0
   name: Beholder
@@ -223,7 +223,7 @@
     Strength: 17
     Vitality: 21
     Resistance: 58
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.7
@@ -233,7 +233,7 @@
     Strength: 0.3
     Vitality: 0.38
     Resistance: 0.88
-    Agility: 0.2
+    Agility: 0.23
 
 - id: dc21bc0b-8a21-4a22-8949-a0e15d9cc9bd
   name: Pixie
@@ -297,7 +297,7 @@
     Strength: 6
     Vitality: 29
     Resistance: 29
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.7
@@ -307,7 +307,7 @@
     Strength: 0.3
     Vitality: 0.88
     Resistance: 0.62
-    Agility: 0.2
+    Agility: 0.23
 
 - id: 5ae12695-4cc0-4392-a3be-3ec379f28662
   name: Demon Knight
@@ -370,7 +370,7 @@
     Strength: 35
     Vitality: 44
     Resistance: 15
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 10.35
@@ -380,7 +380,7 @@
     Strength: 0.6
     Vitality: 0.62
     Resistance: 0.88
-    Agility: 0.9
+    Agility: 1.03
 
 - id: 3dd5e36a-cfb9-4163-8441-cf5089af2c3b
   name: Demon Berserker
@@ -434,7 +434,7 @@
     Strength: 42
     Vitality: 150
     Resistance: 5
-    Agility: 19
+    Agility: 21.85
 
   statsPerLevel:
     Health: 27
@@ -444,4 +444,4 @@
     Strength: 1.4
     Vitality: 4.88
     Resistance: 0.12
-    Agility: 0.7
+    Agility: 0.81

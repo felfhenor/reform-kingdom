@@ -36,7 +36,7 @@
     Strength: 17
     Vitality: 12
     Resistance: 12
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 5.8
@@ -46,7 +46,7 @@
     Strength: 1
     Vitality: 0.9
     Resistance: 0.6
-    Agility: 0.3
+    Agility: 0.35
 
 - id: 117491b9-6f30-481c-b3b3-acecb71aa6bc
   name: Larsian Guard
@@ -86,7 +86,7 @@
     Strength: 23
     Vitality: 12
     Resistance: 12
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.1
@@ -96,4 +96,4 @@
     Strength: 1
     Vitality: 0.9
     Resistance: 0.6
-    Agility: 0.3
+    Agility: 0.35

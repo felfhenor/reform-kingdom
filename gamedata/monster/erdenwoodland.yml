@@ -47,7 +47,7 @@
     Strength: 29
     Vitality: 14
     Resistance: 14
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 4.73
@@ -57,7 +57,7 @@
     Strength: 0.8
     Vitality: 0.12
     Resistance: 0.35
-    Agility: 0.9
+    Agility: 1.03
 
 - id: 6bf11f29-73af-4713-852d-65720ddb173b
   name: Darkbat
@@ -102,7 +102,7 @@
     Strength: 17
     Vitality: 34
     Resistance: 14
-    Agility: 40
+    Agility: 46
 
   statsPerLevel:
     Health: 3.1
@@ -112,7 +112,7 @@
     Strength: 0.7
     Vitality: 1.06
     Resistance: 0.35
-    Agility: 0.7
+    Agility: 0.81
 
 - id: c7bc7139-2ad2-486b-839a-1e0a479cecdc
   name: Woodwolf
@@ -152,7 +152,7 @@
     Strength: 29
     Vitality: 27
     Resistance: 34
-    Agility: 23
+    Agility: 26.45
 
   statsPerLevel:
     Health: 9.32
@@ -162,7 +162,7 @@
     Strength: 0.6
     Vitality: 0.59
     Resistance: 0.82
-    Agility: 0.8
+    Agility: 0.92
 
 - id: c8cbbcdc-1160-473f-a7ca-512583830f03
   name: Elf Ritualist
@@ -240,7 +240,7 @@
     Strength: 29
     Vitality: 20
     Resistance: 41
-    Agility: 12
+    Agility: 13.8
 
   statsPerLevel:
     Health: 15.53
@@ -250,7 +250,7 @@
     Strength: 0.9
     Vitality: 0.82
     Resistance: 0.7
-    Agility: 0.3
+    Agility: 0.35
 
 - id: 3af18a16-f8b1-41ac-8e98-71547e2c1caa
   name: Conflict
@@ -301,7 +301,7 @@
     Strength: 37
     Vitality: 31
     Resistance: 6
-    Agility: 16
+    Agility: 18.4
 
   statsPerLevel:
     Health: 59.4
@@ -311,7 +311,7 @@
     Strength: 1.5
     Vitality: 1.29
     Resistance: 0.35
-    Agility: 0.7
+    Agility: 0.81
 
 - id: 03321126-2439-4c80-8b1f-928b5444c239
   name: Harmony

@@ -1,5 +1,8 @@
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
-import { combatantFromMonster } from '@helpers/combat/combat-create';
+import {
+  combatantApplyInitiativeBonus,
+  combatantFromMonster,
+} from '@helpers/combat/combat-create';
 import { getEntry } from '@helpers/content/content';
 import type { Combat, Combatant, MonsterContent } from '@interfaces';
 
@@ -32,6 +35,7 @@ export function combatSummonMonster(
     ),
     summonerId: summoner.id,
   };
+  if (summoner.isEnemy) combatantApplyInitiativeBonus(summon, combat.heroes);
 
   combat[side] = [...kept, summon];
   combat.summonCount = (combat.summonCount ?? 0) + 1;

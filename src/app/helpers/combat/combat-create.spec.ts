@@ -15,7 +15,10 @@ import {
   combatantsFromTownGuardians,
   combatCreateForEncounter,
 } from '@helpers/combat/combat-create';
-import { DEBUFF_POTENCY_PER_RANK } from '@helpers/config';
+import {
+  DEBUFF_POTENCY_PER_RANK,
+  MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
+} from '@helpers/config';
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
@@ -392,6 +395,22 @@ describe('combatCreateForEncounter', () => {
       'Larsian Citizen Lv. 12 [A]',
       'Larsian Guard Lv. 12 [B]',
     ]);
+  });
+
+  it('speeds up monsters by their level lead over the party average', () => {
+    const lynx = ensureMonster({
+      id: 'lynx' as MonsterId,
+      baseStats: { ...defaultStats(), Agility: 20 },
+    });
+    const party = [ranger({ level: 8 }), ranger({ level: 12 })];
+
+    const [even] = combatCreateForEncounter(party, [lynx], 10).guardians;
+    const [ahead] = combatCreateForEncounter(party, [lynx], 13).guardians;
+
+    expect(even.statBoosts.Agility).toBe(0);
+    expect(ahead.statBoosts.Agility).toBeCloseTo(
+      ahead.baseStats.Agility * 3 * MONSTER_INITIATIVE_PERCENT_PER_LEVEL * 0.01,
+    );
   });
 });
 

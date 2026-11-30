@@ -60,7 +60,7 @@
     Strength: 15
     Vitality: 40
     Resistance: 50
-    Agility: 10
+    Agility: 11.5
 
   statsPerLevel:
     Health: 150
@@ -70,7 +70,7 @@
     Strength: 0.3
     Vitality: 1.4
     Resistance: 1.6
-    Agility: 0.4
+    Agility: 0.46
 
 - id: e4fd6686-8d2a-40c8-a71a-bfbe4297bae7
   name: Forgetter of the Frost
@@ -134,7 +134,7 @@
     Strength: 35
     Vitality: 60
     Resistance: 30
-    Agility: 4
+    Agility: 4.6
 
   statsPerLevel:
     Health: 190
@@ -144,7 +144,7 @@
     Strength: 1.0
     Vitality: 1.4
     Resistance: 1
-    Agility: 0.3
+    Agility: 0.35
 
 - id: 3e4ef347-b30b-419c-8df2-4f7c99cd761d
   name: Forgetter of the Sands
@@ -208,7 +208,7 @@
     Strength: 20
     Vitality: 45
     Resistance: 45
-    Agility: 20
+    Agility: 23
 
   statsPerLevel:
     Health: 160
@@ -218,7 +218,7 @@
     Strength: 0.6
     Vitality: 1.4
     Resistance: 1.4
-    Agility: 1
+    Agility: 1.15
 
 - id: 03e33bc6-cb0c-4384-a7e3-c5481f0cb3c3
   name: Forgetter of the Mire
@@ -284,7 +284,7 @@
     Strength: 10
     Vitality: 25
     Resistance: 70
-    Agility: 8
+    Agility: 9.2
 
   statsPerLevel:
     Health: 170
@@ -294,7 +294,7 @@
     Strength: 0.2
     Vitality: 0.8
     Resistance: 2
-    Agility: 0.4
+    Agility: 0.46
 
 - id: f1ab7785-afdc-4166-92d5-36f5ea021ad4
   name: Forgetter of the Forest
@@ -365,7 +365,7 @@
     Strength: 35
     Vitality: 50
     Resistance: 40
-    Agility: 20
+    Agility: 23
 
   statsPerLevel:
     Health: 220
@@ -375,7 +375,7 @@
     Strength: 1.1
     Vitality: 1.7
     Resistance: 1.2
-    Agility: 1
+    Agility: 1.15
 
 - id: 80aac97f-ea40-4dd3-ba95-957ed6c77778
   name: Fragment of Fel
@@ -439,7 +439,7 @@
     Strength: 15
     Vitality: 30
     Resistance: 50
-    Agility: 10
+    Agility: 11.5
 
   statsPerLevel:
     Health: 120
@@ -449,7 +449,7 @@
     Strength: 0.3
     Vitality: 1.4
     Resistance: 1.8
-    Agility: 0.5
+    Agility: 0.57
 
 - id: c9b066a4-51b4-4e8a-8c11-c77529be204c
   name: Fel, the Forgetter
@@ -516,7 +516,7 @@
     Strength: 18
     Vitality: 40
     Resistance: 35
-    Agility: 15
+    Agility: 17.25
 
   statsPerLevel:
     Health: 176
@@ -526,7 +526,7 @@
     Strength: 0.55
     Vitality: 1.2
     Resistance: 1.3
-    Agility: 0.8
+    Agility: 0.92
 
 - id: 37ade470-fa2e-42a6-a9e4-c84dd7b00fdc
   name: Fel Fhenor
@@ -584,7 +584,7 @@
     Strength: 18
     Vitality: 40
     Resistance: 30
-    Agility: 15
+    Agility: 17.25
 
   statsPerLevel:
     Health: 250
@@ -594,4 +594,4 @@
     Strength: 0.6
     Vitality: 1.2
     Resistance: 1.0
-    Agility: 0.8
+    Agility: 0.92

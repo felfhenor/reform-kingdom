@@ -39,7 +39,7 @@
     Strength: 46
     Vitality: 35
     Resistance: 6
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.1
@@ -49,4 +49,4 @@
     Strength: 0.6
     Vitality: 0.6
     Resistance: 0.7
-    Agility: 0.5
+    Agility: 0.57

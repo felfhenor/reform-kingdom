@@ -46,7 +46,7 @@
     Strength: 12
     Vitality: 5
     Resistance: 12
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.1
@@ -56,7 +56,7 @@
     Strength: 0.5
     Vitality: 0.2
     Resistance: 0.9
-    Agility: 0.6
+    Agility: 0.69
 
 - id: 0148e305-80ae-4da7-9409-7a15fbb132b7
   name: Banshee
@@ -107,7 +107,7 @@
     Strength: 15
     Vitality: 15
     Resistance: 21
-    Agility: 6
+    Agility: 6.9
 
   statsPerLevel:
     Health: 8.1
@@ -117,7 +117,7 @@
     Strength: 0.5
     Vitality: 0.4
     Resistance: 1.1
-    Agility: 1
+    Agility: 1.15
 
 - id: d430f23e-4731-45bc-87e4-5404a09a89eb
   name: Poison Dartfrog
@@ -168,7 +168,7 @@
     Strength: 9
     Vitality: 5
     Resistance: 15
-    Agility: 10
+    Agility: 11.5
 
   statsPerLevel:
     Health: 5.8
@@ -178,7 +178,7 @@
     Strength: 0.7
     Vitality: 0.5
     Resistance: 0.6
-    Agility: 0.9
+    Agility: 1.03
 
 - id: b1067f91-f48a-4548-a91b-25a5df8fd533
   name: Toxic Toad
@@ -229,7 +229,7 @@
     Strength: 9
     Vitality: 5
     Resistance: 15
-    Agility: 10
+    Agility: 11.5
 
   statsPerLevel:
     Health: 9.2
@@ -239,7 +239,7 @@
     Strength: 0.7
     Vitality: 0.5
     Resistance: 0.6
-    Agility: 0.9
+    Agility: 1.03
 
 - id: f9b1c79e-0167-4b2b-bbcc-09c0098e07e5
   name: Ancient Mummy
@@ -292,7 +292,7 @@
     Strength: 14
     Vitality: 14
     Resistance: 20
-    Agility: 8
+    Agility: 9.2
 
   statsPerLevel:
     Health: 64.4
@@ -302,4 +302,4 @@
     Strength: 0.9
     Vitality: 0.9
     Resistance: 1.2
-    Agility: 0.6
+    Agility: 0.69
