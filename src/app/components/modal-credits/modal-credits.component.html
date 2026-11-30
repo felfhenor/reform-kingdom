@@ -1,6 +1,6 @@
 <button
   class="btn btn-ghost btn-untextured social-icon"
-  [tp]="'modalCredits.credits' | t"
+  [ffTooltip]="'modalCredits.credits' | t"
   [attr.aria-label]="'modalCredits.credits' | t"
   [style.--social-color]="color"
   (mouseenter)="currentColor = color"
@@ -16,11 +16,7 @@
 </button>
 
 <div *ffTeleportTo="'credits-modal'">
-  <ff-modal
-    modalId="credits"
-    [allowEscToClose]="true"
-    [showCloseButton]="true"
-  >
+  <ff-modal modalId="credits" [allowEscToClose]="true" [showCloseButton]="true">
     <span title>{{ 'modalCredits.credits' | t }}</span>
 
     <div body>

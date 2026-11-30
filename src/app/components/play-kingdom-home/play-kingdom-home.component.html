@@ -392,7 +392,7 @@
           <button
             class="btn btn-neutral btn-sm"
             [disabled]="!isAtKingdomCurrently()"
-            [ffDisabledText]="'playKingdomHome.reclassHeroesThisMust' | t"
+            [ffTooltipDisabled]="'playKingdomHome.reclassHeroesThisMust' | t"
             (click)="openReclassModal()"
             ffButton="ui-click"
             [ffSoundOffset]="1"
@@ -406,7 +406,7 @@
           <button
             class="btn btn-neutral btn-sm"
             [disabled]="!isAtKingdomCurrently()"
-            [ffDisabledText]="'playKingdomHome.setTheDuchyAs' | t"
+            [ffTooltipDisabled]="'playKingdomHome.setTheDuchyAs' | t"
             (click)="resetHome()"
             ffButton="ui-click"
             [ffSoundOffset]="4"

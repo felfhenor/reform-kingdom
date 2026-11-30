@@ -7,10 +7,13 @@ import {
   output,
 } from '@angular/core';
 import { TooltipEdictComponent } from '@components/tooltip-edict/tooltip-edict.component';
-import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { edictShortName } from '@helpers/edict/edict.ui';
 import type { EdictContent } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 
 @Component({
@@ -58,7 +61,7 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
         [attr.aria-disabled]="blocked()"
         [attr.aria-pressed]="picked()"
         [attr.aria-label]="e | contentName"
-        [tp]="tooltip.template()"
+        [ffTooltip]="tooltip.template()"
         (click)="toggled.emit()"
         [ffButton]="blocked() ? 'ui-error' : 'ui-click'"
       >

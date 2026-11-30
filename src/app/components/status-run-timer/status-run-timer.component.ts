@@ -16,7 +16,7 @@ import {
   globalEffectSumsState,
   runStatsState,
 } from '@helpers/state-game';
-import { TippyDirective } from '@ngneat/helipopper';
+import { TippyDirective } from '@felfhenor/ui';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

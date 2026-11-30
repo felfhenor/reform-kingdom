@@ -13,6 +13,7 @@ import {
   FFListReflowDirective,
   ffModalHasAnyOpen,
   FFSlotIconBlankComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
@@ -69,7 +70,6 @@ import type {
   CombatManualSkillOption,
   ElementVerdict,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 // The battle view of a manual fight: shows `liveCombat`, holds each resolved turn on screen, and emits the player's picks.

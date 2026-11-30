@@ -24,8 +24,8 @@
     class="relative w-[64px] h-[64px] transition-opacity cursor-pointer select-none ff-focus-outset"
     [class.opacity-50]="!selected()"
     [ffTileSelected]="selected()"
-    [tp]="preview.template()"
-    [tpPlacement]="'top'"
+    [ffTooltip]="preview.template()"
+    [ffTooltipPlacement]="'top'"
     (click)="toggleSelect.emit($event.shiftKey)"
     ffButton="ui-click"
   >

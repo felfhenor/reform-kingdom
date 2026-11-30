@@ -1,6 +1,10 @@
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +25,6 @@ import {
 import { shrineBuffStrength } from '@helpers/world-node/world-node-shrine.ui';
 import { worldNodeShrine } from '@helpers/world-node/world-nodes';
 import type { GlobalEffectContent, WorldNodeEntry } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-panel-map-node-actions-shrine',

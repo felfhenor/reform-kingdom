@@ -10,10 +10,9 @@ import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import type { FFIconSize } from '@felfhenor/ui';
-import { FF_ICON_SIZE_VALUES } from '@felfhenor/ui';
+import { FF_ICON_SIZE_VALUES, TippyDirective } from '@felfhenor/ui';
 import type { BaseStat } from '@interfaces';
 import { StatOrder } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 // Every FFIconSize token, small to large - 'badge' is skipped since it's
 // indistinguishable from 'inline' at a glance.

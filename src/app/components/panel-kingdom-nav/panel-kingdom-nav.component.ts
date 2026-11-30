@@ -27,7 +27,6 @@ import { armoryStatusDotClass } from '@helpers/kingdom/armory.ui';
 import { kingdomNavSections } from '@helpers/kingdom/kingdom-nav.ui';
 import { workersIdleStatusEntries } from '@helpers/worker/worker-progression.ui';
 import type { KingdomNavEntry, KingdomNavGroup, Tradeskill } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 @Component({
@@ -38,7 +37,6 @@ import { AnimationService } from '@services/animation.service';
     TPipe,
     FFAtlasImageComponent,
     IconKingdomComponent,
-    TippyDirective,
   ],
   templateUrl: './panel-kingdom-nav.component.html',
 })

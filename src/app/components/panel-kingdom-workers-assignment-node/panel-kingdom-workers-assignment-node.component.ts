@@ -3,6 +3,7 @@ import {
   FFIconComponent,
   FFSelectDirective,
   FFStepperDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { NodeNamePipe } from '@pipes/node-name.pipe';
 import { t } from '@helpers/i18n/i18n';
@@ -47,7 +48,6 @@ import {
   NgSelectComponent,
 } from '@ng-select/ng-select';
 import { DecimalPipe } from '@angular/common';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-panel-kingdom-workers-assignment-node',

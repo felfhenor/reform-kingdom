@@ -9,7 +9,7 @@ import {
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
 import { elementBlockCharges } from '@helpers/combat/combat-element-pool.ui';
 import type { ElementBlock } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
+import { TippyDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-row-element-charges',

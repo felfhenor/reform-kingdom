@@ -22,7 +22,6 @@ import { optimizeCharacterEquipment } from '@helpers/hero/character-equipment';
 import { canModifyEquipment } from '@helpers/item/equipment';
 import { worldPartyState } from '@helpers/state-game';
 import type { CharacterId } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-game-play-heroes',
@@ -37,7 +36,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     PlayHeroesSkillTreeComponent,
     PlayHeroesCombatOrdersComponent,
     TabsHeroComponent,
-    TippyDirective,
     FFFocusSkipDirective,
     FFButtonComponent,
   ],

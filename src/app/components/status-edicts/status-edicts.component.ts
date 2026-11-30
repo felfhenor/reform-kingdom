@@ -7,10 +7,13 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { FFAllowFocusDirective, FFAtlasImageComponent } from '@felfhenor/ui';
+import {
+  FFAllowFocusDirective,
+  FFAtlasImageComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { edictsActive, edictsFragmentTotal } from '@helpers/edict/edict';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

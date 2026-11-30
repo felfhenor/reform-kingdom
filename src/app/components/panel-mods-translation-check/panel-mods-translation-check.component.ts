@@ -14,7 +14,6 @@ import type {
   I18nCoverageReport,
   I18nKey,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { TPipe } from '@pipes/t.pipe';
 import { sortBy } from 'es-toolkit/compat';
 
@@ -46,7 +45,7 @@ const SECTIONS = [
 @Component({
   selector: 'app-panel-mods-translation-check',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, DecimalPipe, FFButtonComponent, TippyDirective],
+  imports: [TPipe, DecimalPipe, FFButtonComponent],
   templateUrl: './panel-mods-translation-check.component.html',
 })
 export class PanelModsTranslationCheckComponent {

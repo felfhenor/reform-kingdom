@@ -13,6 +13,7 @@ import {
   FFSlotIconBlankComponent,
   FFTabDirective,
   FFTabsDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { t, tPlural } from '@helpers/i18n/i18n';
@@ -113,7 +114,6 @@ import type {
   SkillTreeNodeContent,
   SkillTreeNodeId,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { ColosseumFightService } from '@services/colosseum-fight.service';
 
 const GEAR_SLOTS: EquipmentSlot[] = [

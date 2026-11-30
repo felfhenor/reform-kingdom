@@ -17,6 +17,7 @@ import {
   FFTabDirective,
   FFTabsDirective,
   FFTriggerTabsDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import type { CdkDragDrop } from '@angular/cdk/drag-drop';
@@ -73,7 +74,6 @@ import type {
   ModSource,
   ModsTab,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { TPipe } from '@pipes/t.pipe';
 import { ModsService } from '@services/mods.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';

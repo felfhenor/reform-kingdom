@@ -12,17 +12,13 @@
 </app-tooltip-item-preview>
 
 <button
-  #tipHost
   ffListRow
-  class="ff-disabled-tip py-0.5"
+  class="py-0.5"
   [disabled]="entry.soldOut || entry.maxQuantity === 0 || hasEnoughGoldToBuy()"
-  [tp]="item ? preview.template() : undefined"
-  [tpTriggerTarget]="[tipHost, tipTarget]"
-  [tpPlacement]="'top'"
+  [ffTooltip]="item ? preview.template() : undefined"
   (click)="$event.shiftKey || activate.emit(false)"
   (click.shift)="activate.emit(true)"
-  ffSfx="ui-click"
-  [ffSfxTrigger]="['click', 'hover']"
+  ffButton="ui-click"
 >
   @if (item) {
     <div class="flex flex-col items-center gap-2 shrink-0">
@@ -88,5 +84,4 @@
       }
     </div>
   }
-  <span #tipTarget class="ff-disabled-tip-target"></span>
 </button>

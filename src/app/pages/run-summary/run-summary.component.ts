@@ -25,6 +25,7 @@ import {
   FFFadeInDirective,
   FFFocusRowDirective,
   FFIconComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
@@ -56,7 +57,6 @@ import {
 } from '@helpers/remembrance/remembrance.ui';
 import { isSetup } from '@helpers/setup';
 import type { GameId, JobContent } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   return used

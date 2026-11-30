@@ -15,6 +15,7 @@ import {
   FFSlotIconBlankComponent,
   FFSpotlightTargetDirective,
   FFTextNumberTweenComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import {
@@ -59,7 +60,6 @@ import type {
   WorkerStatusCrafting,
   WorldNodeEntry,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 type WorkerEntry = {

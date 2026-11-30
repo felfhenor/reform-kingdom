@@ -4,6 +4,7 @@ import {
   ffGamepadOn,
   FFSlotIconBlankComponent,
   FFTileSelectedDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { enumLabel, t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -39,7 +40,6 @@ import {
   type EquipmentItem,
   type EquipmentSlot,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-slot-equipment',

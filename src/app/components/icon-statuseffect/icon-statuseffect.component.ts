@@ -5,10 +5,9 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@felfhenor/ui';
+import { FFAtlasImageComponent, TippyDirective } from '@felfhenor/ui';
 import { TooltipStatusEffectComponent } from '@components/tooltip-statuseffect/tooltip-statuseffect.component';
 import type { StatusEffectPreview } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-icon-statuseffect',

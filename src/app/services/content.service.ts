@@ -1,7 +1,7 @@
+import { ffInjectTooltipLoader } from '@felfhenor/ui';
 import { HttpClient } from '@angular/common/http';
 import type { WritableSignal } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { TIPPY_LOADER } from '@ngneat/helipopper/config';
 import { SweetAlert2LoaderService } from '@sweetalert2/ngx-sweetalert2';
 import { LOADING_PRELOAD_FONTS, LOADING_PRELOAD_IMAGES } from '@helpers/config';
 import { contentSnapshotBase, unfurlContent } from '@helpers/content/content';
@@ -46,7 +46,7 @@ export class ContentService {
   private metaService = inject(MetaService);
   private logger = inject(LoggerService);
   private http = inject(HttpClient);
-  private tippyLoader = inject(TIPPY_LOADER);
+  private tippyLoader = ffInjectTooltipLoader();
   private swalLoader = inject(SweetAlert2LoaderService);
 
   private artSignals: Array<WritableSignal<boolean>> = [];

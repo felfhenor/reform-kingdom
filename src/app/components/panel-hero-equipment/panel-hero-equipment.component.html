@@ -51,7 +51,7 @@
                   (click)="$event.shiftKey || requestRegaliaUpdate()"
                   (click.shift)="requestRegaliaUpdate(true)"
                   ffButton="ui-click"
-                  [tp]="'panelHeroEquipment.updateThisRegaliaTo' | t"
+                  [ffTooltip]="'panelHeroEquipment.updateThisRegaliaTo' | t"
                 >
                   {{ 'panelHeroEquipment.update' | t }}
                 </button>
@@ -80,14 +80,14 @@
           type="button"
           class="btn btn-sm btn-square"
           [disabled]="!isAtKingdomCurrently() || !canPromote()"
-          [ffDisabledText]="
+          [ffTooltipDisabled]="
             isAtKingdomCurrently()
               ? undefined
               : ('panelHeroEquipment.promoteAHeroTo' | t)
           "
           (click)="promote()"
           ffButton="ui-click"
-          [tp]="'panelHeroEquipment.moveEarlierInThe' | t"
+          [ffTooltip]="'panelHeroEquipment.moveEarlierInThe' | t"
           [attr.aria-label]="'panelHeroEquipment.moveEarlierInThe' | t"
         >
           <ff-icon name="tablerChevronLeft" />
@@ -97,14 +97,14 @@
           type="button"
           class="btn btn-sm btn-square"
           [disabled]="!isAtKingdomCurrently() || !canDemote()"
-          [ffDisabledText]="
+          [ffTooltipDisabled]="
             isAtKingdomCurrently()
               ? undefined
               : ('panelHeroEquipment.demoteAHeroTo' | t)
           "
           (click)="demote()"
           ffButton="ui-click"
-          [tp]="'panelHeroEquipment.moveLaterInThe' | t"
+          [ffTooltip]="'panelHeroEquipment.moveLaterInThe' | t"
           [attr.aria-label]="'panelHeroEquipment.moveLaterInThe' | t"
         >
           <ff-icon name="tablerChevronRight" />
@@ -116,10 +116,10 @@
           type="button"
           class="btn btn-sm btn-neutral"
           [disabled]="!equipmentModifiable()"
-          [ffDisabledText]="'panelHeroEquipment.optimizeThisHerosGear' | t"
+          [ffTooltipDisabled]="'panelHeroEquipment.optimizeThisHerosGear' | t"
           (click)="optimize()"
           ffButton="ui-click"
-          [tp]="'panelHeroEquipment.optimizingYourEquipmentWill' | t"
+          [ffTooltip]="'panelHeroEquipment.optimizingYourEquipmentWill' | t"
         >
           {{ 'panelHeroEquipment.optimize' | t }}
         </button>
@@ -130,7 +130,7 @@
           (click)="openSkillTree()"
           ffSpotlightTarget="hero-skill-tree"
           ffButton="ui-click"
-          [tp]="'panelHeroEquipment.spendSkillPointsOn' | t"
+          [ffTooltip]="'panelHeroEquipment.spendSkillPointsOn' | t"
         >
           {{ 'panelHeroEquipment.skillTree' | t }}
           <app-badge-skill-points [character]="char" />
@@ -150,7 +150,7 @@
             type="button"
             class="btn btn-sm btn-neutral"
             [disabled]="!equipmentModifiable()"
-            [ffDisabledText]="'panelHeroEquipment.changeTheBurstSkill' | t"
+            [ffTooltipDisabled]="'panelHeroEquipment.changeTheBurstSkill' | t"
             (click)="openBurstPicker()"
             ffButton="ui-click"
           >
@@ -164,7 +164,7 @@
           [appHideUntilLevel]="15"
           (click)="openRegalias()"
           ffButton="ui-click"
-          [tp]="'panelHeroEquipment.viewStoredConfigurationsFor' | t"
+          [ffTooltip]="'panelHeroEquipment.viewStoredConfigurationsFor' | t"
         >
           {{ 'panelHeroEquipment.regalias' | t }}
         </button>

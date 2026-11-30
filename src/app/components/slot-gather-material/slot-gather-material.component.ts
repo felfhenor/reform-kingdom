@@ -10,6 +10,7 @@ import {
   FFAllowFocusDirective,
   FFAtlasImageComponent,
   FFIconUnknownComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
@@ -26,7 +27,6 @@ import type {
   TradeskillContent,
   WorldNodeEntry,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-slot-gather-material',

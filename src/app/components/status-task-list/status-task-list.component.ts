@@ -1,4 +1,9 @@
-import { FFButtonComponent, FFIconComponent, ffModalOpen } from '@felfhenor/ui';
+import {
+  FFButtonComponent,
+  FFIconComponent,
+  ffModalOpen,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -9,7 +14,6 @@ import {
 } from '@angular/core';
 import { RowTaskStatusComponent } from '@components/row-task-status/row-task-status.component';
 import { tasksWidgetEntries } from '@helpers/task/task.ui';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

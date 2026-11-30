@@ -11,8 +11,8 @@
   <button
     ffListRow
     [ffListRowSelected]="skill.id === chosenId()"
-    [tp]="preview.template()"
-    [tpPlacement]="'left'"
+    [ffTooltip]="preview.template()"
+    [ffTooltipPlacement]="'left'"
     (click)="chooseSkill(skill)"
     ffButton="ui-click"
   >

@@ -24,7 +24,6 @@ import {
 import { skillEpCost } from '@helpers/hero/skill';
 import { equippedItemTypes } from '@helpers/item/equipment';
 import type { Character, EquipmentSkillContent } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-panel-hero-burst-skills',
@@ -39,7 +38,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFListRowDirective,
     RowElementChargesComponent,
     SlotRarityOutlineComponent,
-    TippyDirective,
     TooltipSkillPreviewComponent,
   ],
   templateUrl: './panel-hero-burst-skills.component.html',

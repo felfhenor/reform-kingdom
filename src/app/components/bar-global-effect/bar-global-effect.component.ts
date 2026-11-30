@@ -5,7 +5,11 @@ import {
   computed,
   inject,
 } from '@angular/core';
-import { FFAllowFocusDirective, FFAtlasImageComponent } from '@felfhenor/ui';
+import {
+  FFAllowFocusDirective,
+  FFAtlasImageComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { TooltipGlobalEffectComponent } from '@components/tooltip-global-effect/tooltip-global-effect.component';
 import { autoModeStatusLabel } from '@helpers/decree/auto-mode.ui';
 import {
@@ -13,7 +17,6 @@ import {
   globalEffectDurationLabel,
 } from '@helpers/hero/global-effects';
 import type { GlobalEffect } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

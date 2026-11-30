@@ -16,6 +16,7 @@ import {
   FFSlotIconBlankComponent,
   FFSpotlightTargetDirective,
   FFTextNumberTweenComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { BadgeSkillPointsComponent } from '@components/badge-skill-points/badge-skill-points.component';
 import { ButtonHeroCombatOrdersComponent } from '@components/button-hero-combat-orders/button-hero-combat-orders.component';
@@ -48,7 +49,6 @@ import { armoryState, regaliasState } from '@helpers/state-game';
 import { isPlayerAtKingdom, worldPartyState } from '@helpers/index';
 import { isAnyTrainerDiscovered } from '@helpers/trainer/trainer';
 import type { Character, JobContent } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';

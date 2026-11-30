@@ -67,7 +67,6 @@ import {
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
 import type { GamePlayView, Icon } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { MetaService } from '@services/meta.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
@@ -88,7 +87,6 @@ import {
   imports: [
     TPipe,
     NgOptimizedImage,
-    TippyDirective,
     StatusRunTimerComponent,
     RequireSetupDirective,
     FFIconComponent,

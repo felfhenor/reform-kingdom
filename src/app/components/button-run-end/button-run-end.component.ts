@@ -17,7 +17,6 @@ import { closeAllMenus } from '@helpers/engine/ui';
 import { gameReset } from '@helpers/game-init';
 import { legacyEndRun, legacyRunOutcome } from '@helpers/legacy/legacy.ui';
 import { getOption, setOption } from '@helpers/state-options';
-import { TippyDirective } from '@ngneat/helipopper';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @Component({
@@ -29,7 +28,6 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     FFButtonGlowDirective,
     FFIconComponent,
     SweetAlert2Module,
-    TippyDirective,
   ],
   templateUrl: './button-run-end.component.html',
 })

@@ -10,6 +10,7 @@ import {
   FFAtlasImageComponent,
   FFFloatDeltaDirective,
   ffInjectTweenedNumber,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
@@ -18,7 +19,6 @@ import { contentName } from '@helpers/i18n/i18n-content';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import type { ItemContent, ItemId } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-currency-name',

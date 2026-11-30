@@ -4,6 +4,7 @@ import {
   FFIconComponent,
   FFSelectDirective,
   FFStepperDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
@@ -50,7 +51,6 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
-import { TippyDirective } from '@ngneat/helipopper';
 import { sortBy } from 'es-toolkit/compat';
 
 type RecipeOption = {

@@ -16,8 +16,7 @@
             ffButton="ui-click"
             ffHotkey="r"
             [attr.aria-label]="'mods.reloadMods' | t"
-            [tp]="'mods.reReadsEveryMod' | t"
-            [ffDisabledText]="'mods.reReadsEveryMod' | t"
+            [ffTooltip]="'mods.reReadsEveryMod' | t"
           >
             <ff-icon name="tablerRefresh" />
           </button>
@@ -50,9 +49,8 @@
                 [disabled]="isBusy()"
                 (click)="checkInput.click()"
                 ffButton="ui-click"
-                [tp]="'mods.checkTranslationTip' | t"
-                [ffDisabledText]="'mods.checkTranslationTip' | t"
-                tpPlacement="left"
+                [ffTooltip]="'mods.checkTranslationTip' | t"
+                ffTooltipPlacement="left"
               >
                 {{ 'mods.checkTranslation' | t }}
               </button>

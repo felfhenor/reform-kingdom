@@ -159,8 +159,8 @@
             <button
               type="button"
               class="zoom-row cursor-pointer"
-              [tp]="tooltip"
-              [tpPlacement]="'top'"
+              [ffTooltip]="tooltip"
+              [ffTooltipPlacement]="'top'"
               (click)="removeException(entry.content.id)"
               (animate.leave)="onLeave($event)"
               ffButton="ui-click"

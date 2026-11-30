@@ -19,8 +19,7 @@ import {
 import { worldNodeCompletionRewardProgress } from '@helpers/world-node/world-node-rewards';
 import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@felfhenor/ui';
+import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-panel-map-node-badges-explore',

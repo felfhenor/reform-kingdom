@@ -1,10 +1,9 @@
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { FFAtlasImageComponent } from '@felfhenor/ui';
+import { FFAtlasImageComponent, TippyDirective } from '@felfhenor/ui';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import type { ChargingSkillPreview } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-icon-skill-charging',

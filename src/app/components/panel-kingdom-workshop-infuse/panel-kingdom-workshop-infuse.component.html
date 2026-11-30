@@ -12,7 +12,7 @@
     [disabled]="
       !modifiable() || !selected || !canAffordMaterial(selected.item.id)
     "
-    [ffDisabledText]="
+    [ffTooltipDisabled]="
       modifiable() && selected
         ? undefined
         : ('panelKingdomWorkshopInfuse.equippedGearCannotBe' | t)

@@ -15,7 +15,11 @@ import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/
 import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses/row-skill-stat-bonuses.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { FFListRowDirective, FFSfxDirective } from '@felfhenor/ui';
+import {
+  FFListRowDirective,
+  FFSfxDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
@@ -31,7 +35,6 @@ import type {
   EquipmentItem,
   ItemPreviewDisplay,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-card-equipment-item',

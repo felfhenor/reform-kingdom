@@ -12,8 +12,7 @@ import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/to
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { StorageMaterialEntry } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@felfhenor/ui';
+import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 

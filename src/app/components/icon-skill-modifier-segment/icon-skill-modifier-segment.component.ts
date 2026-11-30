@@ -9,7 +9,7 @@ import {
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { TooltipStatusEffectComponent } from '@components/tooltip-statuseffect/tooltip-statuseffect.component';
 import type { SkillModifierLineSegment } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
+import { TippyDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-icon-skill-modifier-segment',

@@ -9,7 +9,7 @@ import {
   input,
 } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
-import { TippyDirective } from '@ngneat/helipopper';
+import { TippyDirective } from '@felfhenor/ui';
 import { characterSkillTreeAvailableSp } from '@helpers/hero/skill-tree';
 import { AnimationService } from '@services/animation.service';
 import type { Character } from '@interfaces';

@@ -16,17 +16,16 @@ import {
   FFInputService,
 } from '@felfhenor/ui';
 import { kingdomSubviewClear } from '@helpers/engine/ui';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-button-kingdom-back',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, TippyDirective, FFButtonComponent, FFIconComponent],
+  imports: [TPipe, FFButtonComponent, FFIconComponent],
   template: `
     <button
       class="btn btn-sm btn-neutral btn-outline text-neutral-content"
       [class.hidden]="isGamepadMode()"
-      [tp]="'buttonKingdomBack.goBackBackspace' | t"
+      [ffTooltip]="'buttonKingdomBack.goBackBackspace' | t"
       [attr.aria-label]="'buttonKingdomBack.goBackBackspace' | t"
       (click)="back()"
       ffButton="ui-error"

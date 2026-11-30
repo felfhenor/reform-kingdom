@@ -7,7 +7,7 @@
   <button
     class="btn btn-primary btn-sm"
     [disabled]="!canReforge()"
-    [ffDisabledText]="
+    [ffTooltipDisabled]="
       modifiable()
         ? undefined
         : ('panelKingdomWorkshopReforge.equippedGearCannotBe' | t)

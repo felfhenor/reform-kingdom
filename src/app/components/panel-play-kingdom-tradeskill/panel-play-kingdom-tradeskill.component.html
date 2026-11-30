@@ -76,8 +76,8 @@
           @if (q) {
             <button
               type="button"
-              [tp]="'panelPlayKingdomTradeskill.clickToRemoveFrom' | t"
-              [tpPlacement]="'top'"
+              [ffTooltip]="'panelPlayKingdomTradeskill.clickToRemoveFrom' | t"
+              [ffTooltipPlacement]="'top'"
               (click)="
                 $event.shiftKey || requestRemoveQueueEntry($event, q.entry.id)
               "

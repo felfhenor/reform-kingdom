@@ -12,7 +12,7 @@ import {
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
 import { elementalKindLabel } from '@helpers/combat/combat-element';
 import { t } from '@helpers/i18n/i18n';
-import { TippyDirective } from '@ngneat/helipopper';
+import { TippyDirective } from '@felfhenor/ui';
 import type { SkillTechniqueKind, SkillTechniquePreview } from '@interfaces';
 
 const kindClasses: Record<SkillTechniqueKind, string> = {

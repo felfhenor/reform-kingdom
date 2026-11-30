@@ -47,7 +47,6 @@ import type {
   SkillTreeNodeRank,
   SkillTreeNodeState,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-panel-heroes-skill-tree-grid',
@@ -60,7 +59,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     DecimalPipe,
     IconItemPreviewComponent,
     NgTemplateOutlet,
-    TippyDirective,
   ],
   templateUrl: './panel-heroes-skill-tree-grid.component.html',
   styleUrl: './panel-heroes-skill-tree-grid.component.scss',

@@ -7,6 +7,7 @@ import {
   FFFocusRowDirective,
   FFIconComponent,
   FFModalComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { formatNumber } from '@angular/common';
 import {
@@ -38,7 +39,6 @@ import { getMaterialQuantity } from '@helpers/index';
 import { isPartyAtNode } from '@helpers/world';
 import { worldNodeExchange } from '@helpers/world-node/world-nodes';
 import type { ExchangeItemRow, ExchangeRow, ItemContent } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-modal-exchange-node',

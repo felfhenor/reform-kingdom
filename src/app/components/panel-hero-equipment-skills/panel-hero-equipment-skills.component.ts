@@ -5,6 +5,7 @@ import {
   FFIconComponent,
   FFSlotIconBlankComponent,
   FFSpotlightTargetDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
@@ -37,7 +38,6 @@ import type {
   JobAbilityRow,
   JobContent,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { skillEpCost } from '@helpers/hero/skill';
 
 @Component({

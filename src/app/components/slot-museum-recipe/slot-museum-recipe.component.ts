@@ -2,6 +2,7 @@ import {
   FFAllowFocusDirective,
   FFButtonComponent,
   FFIconUnknownComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import {
@@ -27,7 +28,6 @@ import type {
   ItemContent,
   MuseumRecipeEntry,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-slot-museum-recipe',

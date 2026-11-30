@@ -3,8 +3,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import type { Combatant, EquipmentSkillContent } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective } from '@felfhenor/ui';
+import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-row-bestiary-skill',

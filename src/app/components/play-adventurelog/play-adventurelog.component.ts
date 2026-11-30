@@ -3,6 +3,7 @@ import {
   FFBlankSlateComponent,
   FFCardPageComponent,
   FFKeyboardDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import type { AnimationCallbackEvent, ElementRef } from '@angular/core';
 import {
@@ -23,7 +24,6 @@ import {
   ADVENTURE_LOG_LOAD_MORE_THRESHOLD_PX,
   ADVENTURE_LOG_PAGE_SIZE,
 } from '@helpers/config';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import { TimeagoPipe } from 'ngx-timeago';
 

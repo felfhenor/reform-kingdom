@@ -21,11 +21,10 @@ import type {
   AnalysisScriptCategory,
   AnalysisScriptDefinition,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { ContentService } from '@services/content.service';
 import { mapValues } from 'es-toolkit/compat';
 import { linkedQueryParam } from 'ngxtension/linked-query-param';
-import { FFAlertComponent } from '@felfhenor/ui';
+import { FFAlertComponent, TippyDirective } from '@felfhenor/ui';
 
 type ScriptResultState = {
   result: AnalysisRunResult | null;

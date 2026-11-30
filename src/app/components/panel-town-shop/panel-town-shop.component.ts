@@ -4,7 +4,6 @@ import {
   FFButtonComponent,
   FFListRowDirective,
   ffModalOpen,
-  FFSfxDirective,
 } from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -34,7 +33,6 @@ import {
 import { townStockAffordable } from '@helpers/town/shop/town-trade';
 import { townExecuteTrade } from '@helpers/town/shop/town-trade.ui';
 import type { TownContent, TownStockEntry, TownStockRow } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-panel-town-shop',
@@ -46,11 +44,9 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFBlankSlateComponent,
     CurrencyCostComponent,
     ModalTradeQuantityComponent,
-    TippyDirective,
     TooltipItemPreviewComponent,
     SlotRarityOutlineComponent,
     FFListRowDirective,
-    FFSfxDirective,
   ],
   host: { class: 'card shadow-sm flex flex-col min-h-0' },
   templateUrl: './panel-town-shop.component.html',

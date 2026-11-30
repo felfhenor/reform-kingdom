@@ -24,7 +24,6 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { changelogSplitSections } from '@helpers/engine/changelog.ui';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerPackage } from '@ng-icons/tabler-icons';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import { MetaService } from '@services/meta.service';
 import type { JSAnimation } from 'animejs';
@@ -38,7 +37,6 @@ import type { JSAnimation } from 'animejs';
     FFButtonComponent,
     TPipe,
     NgIconComponent,
-    TippyDirective,
     FFModalComponent,
     FFModalOpenDirective,
     FFTeleportToDirective,

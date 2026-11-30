@@ -7,6 +7,7 @@ import {
   FFButtonComponent,
   ffGamepadOn,
   FFPadActionDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
@@ -102,7 +103,6 @@ import {
   worldNodeTown,
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
-import { TippyDirective } from '@ngneat/helipopper';
 import { sortBy } from 'es-toolkit/compat';
 
 @Component({

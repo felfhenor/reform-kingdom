@@ -3,6 +3,7 @@ import {
   FFButtonComponent,
   FFSlotIconBlankComponent,
   FFTileSelectedDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
@@ -17,7 +18,6 @@ import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-s
 import { getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { type ItemContent, type ItemId } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-row-infused-materials',

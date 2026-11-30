@@ -3,6 +3,7 @@ import {
   FFButtonComponent,
   ffGamepadOn,
   FFTileSelectedDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { t } from '@helpers/i18n/i18n';
 import {
@@ -26,7 +27,6 @@ import {
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { EquipmentContent, EquipmentItem } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-slot-armory-item',

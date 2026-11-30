@@ -19,7 +19,6 @@ import {
   tasksClaimableIds,
 } from '@helpers/task/task.ui';
 import type { TaskId, WorldNodeEntry } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-modal-tasks',
@@ -36,7 +35,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFIconComponent,
     FFModalComponent,
     FFTextNumberTweenComponent,
-    TippyDirective,
   ],
   templateUrl: './modal-tasks.component.html',
 })

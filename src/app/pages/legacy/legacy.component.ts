@@ -3,6 +3,7 @@ import {
   FFButtonComponent,
   FFFadeInDirective,
   FFListRowDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import {
@@ -26,7 +27,6 @@ import { legacyRunScore } from '@helpers/legacy/legacy-score.ui';
 import { legacyRunOutcomeTitle } from '@helpers/legacy/legacy.ui';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { modsListLabel } from '@helpers/mod/mod-registry.ui';
-import { TippyDirective } from '@ngneat/helipopper';
 import type { GameId, JobContent } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 

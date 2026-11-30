@@ -8,7 +8,6 @@ import { TPipe } from '@pipes/t.pipe';
 import { Component } from '@angular/core';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerCertificate } from '@ng-icons/tabler-icons';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-modal-credits',
@@ -16,7 +15,6 @@ import { TippyDirective } from '@ngneat/helipopper';
     FFButtonComponent,
     TPipe,
     NgIconComponent,
-    TippyDirective,
     FFModalComponent,
     FFModalOpenDirective,
     FFTeleportToDirective,

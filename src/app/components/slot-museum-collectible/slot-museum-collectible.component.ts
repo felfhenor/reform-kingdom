@@ -12,8 +12,11 @@ import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
 import { remembranceShowsCollectibleExcluded } from '@helpers/remembrance/remembrance.ui';
 import type { MuseumCollectibleEntry } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective, FFIconUnknownComponent } from '@felfhenor/ui';
+import {
+  FFAllowFocusDirective,
+  FFIconUnknownComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 

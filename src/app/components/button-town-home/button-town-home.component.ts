@@ -1,4 +1,8 @@
-import { FFButtonComponent, FFIconComponent } from '@felfhenor/ui';
+import {
+  FFButtonComponent,
+  FFIconComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
@@ -12,7 +16,6 @@ import { notifySuccess } from '@helpers/engine/notify';
 import { canSetHomeNode, homeNodeGet } from '@helpers/town/town-spawn';
 import { homeNodeSet } from '@helpers/town/town-spawn.ui';
 import type { TownContent, WorldNodeEntry } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-button-town-home',

@@ -97,14 +97,14 @@
           type="button"
           class="btn btn-sm btn-neutral"
           [disabled]="!equipmentModifiable() || equipping()"
-          [ffDisabledText]="
+          [ffTooltipDisabled]="
             equipmentModifiable()
               ? undefined
               : ('playKingdomArmory.thisCannotBeDone' | t)
           "
           (click)="equipFiltered()"
           ffButton="ui-success"
-          [tp]="'playKingdomArmory.equipTheMatchingItems' | t"
+          [ffTooltip]="'playKingdomArmory.equipTheMatchingItems' | t"
         >
           {{ 'playKingdomArmory.equipThese' | t }}
         </button>

@@ -47,7 +47,6 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
-import { TippyDirective } from '@ngneat/helipopper';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { AnimationService } from '@services/animation.service';
 
@@ -78,7 +77,6 @@ const RARITIES: DropRarity[] = [
     FFAtlasImageComponent,
     SlotRarityOutlineComponent,
     DetailItemPreviewComponent,
-    TippyDirective,
     FFListReflowDirective,
   ],
   templateUrl: './modal-loot-filters.component.html',

@@ -17,6 +17,7 @@ import {
   FFCardSectionComponent,
   FFIconComponent,
   FFSlotIconBlankComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
@@ -30,7 +31,6 @@ import type {
   TownCraftQueueRow,
   TownTradeskillLevelRow,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 @Component({
   selector: 'app-panel-town-crafting',

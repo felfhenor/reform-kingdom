@@ -1,12 +1,10 @@
 @let content = equipment();
 
 <button
-  #tipHost
-  class="ff-disabled-tip pl-2 pb-2 items-start"
+  class="pl-2 pb-2 items-start"
   ffListRow
   [disabled]="disabled()"
   [tp]="tooltip"
-  [tpTriggerTarget]="[tipHost, tipTarget]"
   [tpVariation]="equippedDisplay() ? 'itemComparison' : undefined"
   (click)="emitEquip()"
   ffSfx="ui-click"
@@ -55,7 +53,6 @@
       <span class="text-xs text-value-positive">{{ desc }}</span>
     }
   </span>
-  <span #tipTarget class="ff-disabled-tip-target"></span>
 </button>
 
 <ng-template #tooltip>

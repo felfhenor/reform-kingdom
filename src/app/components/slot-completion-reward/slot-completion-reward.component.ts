@@ -30,8 +30,11 @@ import type {
   RecipeContent,
   WorkerContent,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective, FFIconUnknownComponent } from '@felfhenor/ui';
+import {
+  FFAllowFocusDirective,
+  FFIconUnknownComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 
 type RewardContent = {
   name: string;

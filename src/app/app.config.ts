@@ -15,6 +15,7 @@ import {
   FF_SPRITE_FRAMES,
   FF_TEXT_KEYBOARD,
   FF_TRANSLATE,
+  provideFFTooltips,
 } from '@felfhenor/ui';
 import { ALL_ICONS } from '@helpers/engine/icons';
 import { isMotionReduced } from '@helpers/engine/motion';
@@ -52,13 +53,6 @@ import { steamCanShowKeyboard, steamShowKeyboard } from '@helpers/engine/steam';
 
 import { provideNgIconsConfig } from '@ng-icons/core';
 import { NgSelectConfig } from '@ng-select/ng-select';
-import {
-  popperVariation,
-  provideTippyConfig,
-  provideTippyLoader,
-  tooltipVariation,
-  withContextMenuVariation,
-} from '@ngneat/helipopper/config';
 import { routes } from '@routes/app.routes';
 import { AnalyticsService } from '@services/analytics.service';
 import { APIService } from '@services/api.service';
@@ -176,19 +170,7 @@ export const appConfig: ApplicationConfig = {
       closeButton: true,
       maxOpened: 1,
     }),
-    provideTippyLoader(() => import('tippy.js')),
-    provideTippyConfig({
-      defaultVariation: 'tooltip',
-      variations: {
-        tooltip: tooltipVariation,
-        popper: popperVariation,
-        contextMenu: {
-          ...withContextMenuVariation(popperVariation),
-          theme: 'translucent',
-        },
-        itemComparison: { ...tooltipVariation },
-      },
-    }),
+    provideFFTooltips({ variations: { itemComparison: {} } }),
     {
       provide: ErrorHandler,
       useClass: RollbarErrorHandler,

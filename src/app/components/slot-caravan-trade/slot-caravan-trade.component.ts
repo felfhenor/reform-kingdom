@@ -10,11 +10,10 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { FFListRowDirective, FFSfxDirective } from '@felfhenor/ui';
+import { FFListRowDirective, FFButtonComponent } from '@felfhenor/ui';
 import { caravanTradeDisplay } from '@helpers/caravan/caravan-trade-display.ui';
 import { goldCoinId, hasGold, traderTokenId } from '@helpers/item/materials';
 import type { CaravanTradeRow } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 
 const MERCHANT_NOTE_KEYS = {
   caravan: {
@@ -34,10 +33,9 @@ const MERCHANT_NOTE_KEYS = {
     TPipe,
     CurrencyCostComponent,
     TooltipItemPreviewComponent,
-    TippyDirective,
+    FFButtonComponent,
     SlotRarityOutlineComponent,
     FFListRowDirective,
-    FFSfxDirective,
     DecimalPipe,
   ],
   templateUrl: './slot-caravan-trade.component.html',

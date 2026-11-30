@@ -19,7 +19,7 @@
     [ffTileSelected]="isSelected"
     [style.width.px]="nodeSize"
     [style.height.px]="nodeSize"
-    [tp]="name(node)"
+    [ffTooltip]="name(node)"
     (click)="selected.emit(node.id)"
     (dblclick)="learnRequested.emit(node.id)"
     (contextmenu)="unlearnRequested.emit(node.id)"

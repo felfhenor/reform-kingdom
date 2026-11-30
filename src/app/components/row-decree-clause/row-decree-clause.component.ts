@@ -12,6 +12,7 @@ import {
   FFInputService,
   FFPadActionDirective,
   FFSlotIconBlankComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { DecimalPipe } from '@angular/common';
@@ -34,7 +35,6 @@ import { decreeClauseSummary } from '@helpers/decree/decree.ui';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import type { DecreeClause, ItemContent, RewardContentInfo } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 const FAILURE_WARNING_THRESHOLD = 3;

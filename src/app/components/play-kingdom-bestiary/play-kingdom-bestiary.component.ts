@@ -11,6 +11,7 @@ import {
   FFListReflowDirective,
   FFListRowDirective,
   FFSlotIconBlankComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
@@ -22,7 +23,6 @@ import {
 } from '@angular/core';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { DetailBestiaryMonsterComponent } from '@components/detail-bestiary-monster/detail-bestiary-monster.component';
-import { TippyDirective } from '@ngneat/helipopper';
 import {
   filterBestiaryEntries,
   getBestiaryEntries,

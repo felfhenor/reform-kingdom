@@ -172,7 +172,7 @@
             @if (canRecall()) {
               <button
                 class="btn btn-sm btn-error btn-outline w-fit"
-                [tp]="'playKingdomWorkers.cancelThisWorkersCurrent' | t"
+                [ffTooltip]="'playKingdomWorkers.cancelThisWorkersCurrent' | t"
                 (click)="recall()"
                 ffButton="ui-error"
                 [ffSoundOffset]="0"

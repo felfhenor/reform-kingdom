@@ -12,8 +12,7 @@
       [disabled]="needsWork() === 0 || isDownloading()"
       (click)="download()"
       ffButton="ui-success"
-      [tp]="'panelModsTranslationCheck.downloadPatchTip' | t"
-      [ffDisabledText]="'panelModsTranslationCheck.downloadPatchTip' | t"
+      [ffTooltip]="'panelModsTranslationCheck.downloadPatchTip' | t"
     >
       {{ 'panelModsTranslationCheck.downloadPatch' | t }}
     </button>

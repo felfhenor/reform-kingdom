@@ -10,8 +10,11 @@ import { DetailItemPreviewComponent } from '@components/detail-item-preview/deta
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { MuseumItemEntry } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
-import { FFAllowFocusDirective, FFIconUnknownComponent } from '@felfhenor/ui';
+import {
+  FFAllowFocusDirective,
+  FFIconUnknownComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 
 @Component({
   selector: 'app-slot-museum-item',

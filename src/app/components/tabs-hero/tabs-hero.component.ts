@@ -2,6 +2,7 @@ import {
   FFButtonComponent,
   FFTabDirective,
   FFTabsDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
@@ -12,7 +13,6 @@ import {
 import { BadgeSkillPointsComponent } from '@components/badge-skill-points/badge-skill-points.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
-import { TippyDirective } from '@ngneat/helipopper';
 import { getEntry } from '@helpers/content/content';
 import type { Character, CharacterId, JobContent, JobId } from '@interfaces';
 

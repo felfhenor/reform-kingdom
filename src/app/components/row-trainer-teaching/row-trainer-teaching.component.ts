@@ -11,7 +11,7 @@ import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-s
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import type { SkillPreviewContext, TrainerTeachingRow } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
+import { TippyDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-row-trainer-teaching',

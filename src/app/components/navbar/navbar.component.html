@@ -18,7 +18,7 @@
         <button
           class="btn btn-sm btn-neutral btn-outline"
           [class.here]="activeGamePlayView() === 'world'"
-          [tp]="'navbar.world1' | t"
+          [ffTooltip]="'navbar.world1' | t"
           (click)="changeGamePlayView('world')"
           ffButton="ui-click"
           [ffSoundOffset]="0"
@@ -31,7 +31,7 @@
         <button
           class="btn btn-sm btn-neutral btn-outline"
           [class.here]="activeGamePlayView() === 'kingdom'"
-          [tp]="'navbar.kingdom2' | t"
+          [ffTooltip]="'navbar.kingdom2' | t"
           (click)="setKingdomPlayView()"
           ffButton="ui-click"
           [ffSoundOffset]="1"
@@ -44,7 +44,7 @@
         <button
           class="btn btn-sm btn-neutral btn-outline"
           [class.here]="activeGamePlayView() === 'heroes'"
-          [tp]="'navbar.heroes3' | t"
+          [ffTooltip]="'navbar.heroes3' | t"
           (click)="setHeroesPlayView()"
           ffButton="ui-click"
           [ffSoundOffset]="3"
@@ -57,7 +57,7 @@
         <button
           class="btn btn-sm btn-neutral btn-outline"
           [class.here]="activeGamePlayView() === 'adventurelog'"
-          [tp]="'navbar.adventureLog4' | t"
+          [ffTooltip]="'navbar.adventureLog4' | t"
           (click)="changeGamePlayView('adventurelog')"
           ffButton="ui-click"
           [ffSoundOffset]="2"
@@ -70,7 +70,7 @@
         <button
           class="btn btn-sm btn-neutral btn-outline"
           [class.here]="activeGamePlayView() === 'decree'"
-          [tp]="decreeTooltip"
+          [ffTooltip]="decreeTooltip"
           (click)="changeGamePlayView('decree')"
           (contextmenu)="toggleAutoMode()"
           ffButton="ui-click"
@@ -129,7 +129,7 @@
         <li class="action-button" appRequireSetup>
           <button
             class="btn btn-sm btn-neutral"
-            [tp]="panel.name + ' [' + panel.hotkey + ']'"
+            [ffTooltip]="panel.name + ' [' + panel.hotkey + ']'"
             [attr.aria-label]="panel.name"
             (click)="panel.clickCb()"
             [ffHotkey]="panel.hotkey"
@@ -145,7 +145,7 @@
         <button
           class="btn btn-sm btn-neutral"
           ffButtonGlow
-          [tp]="currentTownName() + ' [T]'"
+          [ffTooltip]="currentTownName() + ' [T]'"
           [attr.aria-label]="currentTownName()"
           (click)="openCurrentTown()"
           ffButton="ui-click"
@@ -165,7 +165,7 @@
           <button
             class="btn btn-sm btn-neutral"
             ffButtonGlow
-            [tp]="'navbar.tradeWithTheCaravan' | t"
+            [ffTooltip]="'navbar.tradeWithTheCaravan' | t"
             [attr.aria-label]="'navbar.tradeWithTheCaravan' | t"
             (click)="openCaravanTrade()"
             ffButton="ui-click"
@@ -185,7 +185,7 @@
           <button
             class="btn btn-sm btn-neutral"
             ffButtonGlow
-            [tp]="'navbar.visitTheTrainerT' | t"
+            [ffTooltip]="'navbar.visitTheTrainerT' | t"
             [attr.aria-label]="'navbar.visitTheTrainerT' | t"
             (click)="openCurrentTrainer()"
             ffButton="ui-click"
@@ -204,7 +204,7 @@
         <li class="action-button" appRequireSetup>
           <button
             class="btn btn-sm btn-neutral"
-            [tp]="'navbar.recenterOnHeroR' | t"
+            [ffTooltip]="'navbar.recenterOnHeroR' | t"
             [attr.aria-label]="'navbar.recenterOnHeroR' | t"
             (click)="recenterCamera()"
             ffButton="ui-click"
@@ -234,7 +234,7 @@
       >
         <button
           class="btn btn-sm btn-neutral"
-          [tp]="
+          [ffTooltip]="
             isPaused()
               ? ('navbar.resumeGameSpace' | t)
               : ('navbar.pauseGameSpace' | t)
@@ -265,7 +265,7 @@
           type="button"
           class="btn btn-sm btn-neutral btn-outline"
           [swal]="leaveSwal"
-          [tp]="'navbar.goBackQ' | t"
+          [ffTooltip]="'navbar.goBackQ' | t"
           [attr.aria-label]="'navbar.goBackQ' | t"
           ffButton="ui-error"
           [ffSoundOffset]="panelConfigs.length + 1"
@@ -282,7 +282,7 @@
       >
         <button
           class="btn btn-sm btn-neutral"
-          [tp]="'navbar.openMenuEsc' | t"
+          [ffTooltip]="'navbar.openMenuEsc' | t"
           [attr.aria-label]="'navbar.openMenuEsc' | t"
           (click)="closeAllMenus()"
           ffButton="ui-click"

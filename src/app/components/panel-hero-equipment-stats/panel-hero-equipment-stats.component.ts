@@ -39,8 +39,7 @@ import {
   type StatDisplayDimension,
   type StatusEffectTag,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
-import { ffInjectTweenedNumber } from '@felfhenor/ui';
+import { ffInjectTweenedNumber, TippyDirective } from '@felfhenor/ui';
 
 @Component({
   selector: 'app-panel-hero-equipment-stats',

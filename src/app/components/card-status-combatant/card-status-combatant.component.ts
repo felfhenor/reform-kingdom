@@ -15,6 +15,7 @@ import {
   FFAtlasImageComponent,
   FFBarProgressComponent,
   FFTextNumberTweenComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { IconSkillChargingComponent } from '@components/icon-skill-charging/icon-skill-charging.component';
 import { IconStatusEffectComponent } from '@components/icon-statuseffect/icon-statuseffect.component';
@@ -27,7 +28,6 @@ import type {
   ElementVerdict,
   StatusCardEntry,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import type { JSAnimation } from 'animejs';
 import { CombatStatusPlaybackService } from '@services/combat-status-playback.service';

@@ -10,6 +10,7 @@ import {
   FFListReflowDirective,
   FFListRowDirective,
   FFSlotIconBlankComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { DecimalPipe, formatNumber, NgTemplateOutlet } from '@angular/common';
 import {
@@ -77,7 +78,6 @@ import type {
   JobContent,
 } from '@interfaces';
 import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
-import { TippyDirective } from '@ngneat/helipopper';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 

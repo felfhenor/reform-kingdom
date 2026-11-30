@@ -64,10 +64,10 @@
             <button
               type="button"
               class="btn btn-sm btn-neutral"
-              [tp]="'modalTasks.locateOnMap' | t"
+              [ffTooltip]="'modalTasks.locateOnMap' | t"
               [attr.aria-label]="'modalTasks.locateOnMap' | t"
               [disabled]="!!locate.disabledReason"
-              [ffDisabledText]="locate.disabledReason"
+              [ffTooltipDisabled]="locate.disabledReason"
               (click)="locateNode(locate.node)"
               ffButton="ui-click"
               [ffSoundOffset]="$index"

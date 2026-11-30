@@ -61,9 +61,9 @@
               "./node_modules/@ng-select/ng-select/themes/default.theme.css",
               "./node_modules/sweetalert2/dist/sweetalert2.min.css",
               "./node_modules/ngx-toastr/toastr.css",
-              "./node_modules/tippy.js/dist/tippy.css",
-              "./node_modules/tippy.js/themes/translucent.css",
-              "./node_modules/tippy.js/animations/scale.css",
+              "./node_modules/@felfhenor/ui/styles/tippy/dist/tippy.css",
+              "./node_modules/@felfhenor/ui/styles/tippy/themes/translucent.css",
+              "./node_modules/@felfhenor/ui/styles/tippy/animations/scale.css",
               "src/styles.scss"
             ],
             "scripts": []

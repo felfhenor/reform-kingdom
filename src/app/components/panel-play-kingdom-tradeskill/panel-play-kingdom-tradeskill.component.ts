@@ -16,6 +16,7 @@ import {
   FFSlotIconBlankComponent,
   FFStepperDirective,
   FFTextNumberTweenComponent,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
@@ -69,7 +70,6 @@ import type {
   RecipeId,
   Tradeskill,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';

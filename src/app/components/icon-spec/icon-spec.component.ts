@@ -9,7 +9,7 @@ import {
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { skillTreeNodeShortName } from '@helpers/hero/skill-tree-content';
 import type { SkillTreeNodeContent } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
+import { TippyDirective } from '@felfhenor/ui';
 
 // The slot is always drawn, so labels line up whether or not the hero has a spec yet.
 @Component({

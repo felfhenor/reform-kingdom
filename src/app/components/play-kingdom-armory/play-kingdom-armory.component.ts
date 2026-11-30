@@ -42,7 +42,6 @@ import {
   lootFilterSettings,
 } from '@helpers/kingdom/loot-filter.ui';
 import type { EquipmentArmoryEntry, EquipmentItemId } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sum } from 'es-toolkit/compat';
@@ -61,7 +60,6 @@ import { sum } from 'es-toolkit/compat';
     FFPagePagedGridComponent,
     SweetAlert2Module,
     DecimalPipe,
-    TippyDirective,
   ],
   templateUrl: './play-kingdom-armory.component.html',
   styleUrl: './play-kingdom-armory.component.scss',

@@ -23,7 +23,7 @@
         type="button"
         class="btn btn-primary btn-sm"
         [disabled]="!canModify || (regalia.id === currentId && matches)"
-        [ffDisabledText]="
+        [ffTooltipDisabled]="
           canModify ? undefined : ('playHeroesRegalia.setThisRegaliaAs' | t)
         "
         (click)="equip()"

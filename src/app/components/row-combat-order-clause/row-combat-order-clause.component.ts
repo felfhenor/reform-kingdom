@@ -5,6 +5,7 @@ import {
   FFIconNoteComponent,
   FFInputPromptComponent,
   FFPadActionDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
@@ -34,7 +35,6 @@ import type {
   CombatOrderClause,
   SkillPreviewContext,
 } from '@interfaces';
-import { TippyDirective } from '@ngneat/helipopper';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

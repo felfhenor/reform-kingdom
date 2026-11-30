@@ -6,8 +6,8 @@
         class="relative w-8 h-8 shrink-0 cursor-pointer ff-focus-outset"
         [ffTileSelected]="selectedSlotIndex() === slot.index"
         [attr.data-slot-index]="slot.index"
-        [tp]="slotTooltip"
-        [tpPlacement]="'top'"
+        [ffTooltip]="slotTooltip"
+        [ffTooltipPlacement]="'top'"
         (click)="slotClick.emit(slot.index)"
         ffButton="ui-click"
       >
