@@ -2,7 +2,7 @@ import { TPipe } from '@pipes/t.pipe';
 import { enumLabel, t } from '@helpers/i18n/i18n';
 import { sortBy } from 'es-toolkit/compat';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { DecimalPipe, formatNumber } from '@angular/common';
+import { DecimalPipe, formatNumber, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,9 +18,10 @@ import {
 } from '@felfhenor/ui';
 import {
   bestiaryEntryLevels,
-  bestiarySourceNodeNamesAtLevel,
+  bestiarySourceLocationsAtLevel,
   bestiaryXpLabel,
 } from '@helpers/kingdom/bestiary.ui';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import type { BestiaryEntry } from '@interfaces';
 
 @Component({
@@ -33,6 +34,8 @@ import type { BestiaryEntry } from '@interfaces';
     FFAtlasAnimationComponent,
     DecimalPipe,
     FFSlotIconBlankComponent,
+    NgTemplateOutlet,
+    SpriteNodeComponent,
   ],
   templateUrl: './detail-monster-summary.component.html',
 })
@@ -67,8 +70,10 @@ export class DetailMonsterSummaryComponent {
   );
 
   public foundIn = computed(() =>
-    bestiarySourceNodeNamesAtLevel(this.entry(), this.level()),
+    bestiarySourceLocationsAtLevel(this.entry(), this.level()),
   );
+
+  public sources = computed(() => bestiarySourceLocationsAtLevel(this.entry()));
 
   public xpLabel = computed(() => {
     const level = this.level();

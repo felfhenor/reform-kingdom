@@ -33,9 +33,13 @@
 
       @let nodes = foundIn();
       @if (showLocations() && e.foundAtNodes.length > 0 && nodes.length > 0) {
-        <span class="type-meta">
-          {{ 'detailMonsterSummary.foundIn' | t: { nodes: nodes.join(', ') } }}
-        </span>
+        <ng-container
+          [ngTemplateOutlet]="locationLine"
+          [ngTemplateOutletContext]="{
+            label: 'detailMonsterSummary.foundIn' | t,
+            locations: nodes,
+          }"
+        />
       } @else {
         <span class="min-h-[16px]"></span>
       }
@@ -54,13 +58,15 @@
       <span class="type-entity-heading type-unknown">???</span>
 
       @if (showLocations()) {
-        @if (e.sourceNodeNames.length > 0) {
-          <span class="type-meta">
-            {{
-              'detailMonsterSummary.source'
-                | t: { sourceNodeNames: e.sourceNodeNames.join(', ') }
-            }}
-          </span>
+        @let sourceNames = sources();
+        @if (sourceNames.length > 0) {
+          <ng-container
+            [ngTemplateOutlet]="locationLine"
+            [ngTemplateOutletContext]="{
+              label: 'detailMonsterSummary.source' | t,
+              locations: sourceNames,
+            }"
+          />
         } @else {
           <span class="type-meta">
             {{ 'detailMonsterSummary.locationUnknown' | t }}
@@ -70,3 +76,19 @@
     </div>
   }
 </div>
+
+<ng-template #locationLine let-label="label" let-locations="locations">
+  <span class="type-meta flex flex-wrap items-center gap-x-2">
+    {{ label }}
+    @for (location of locations; track $index) {
+      <span class="flex items-center gap-2">
+        @if (location.node) {
+          <app-sprite-node class="zoom-inline" [entry]="location.node" />
+        }
+        <span
+          [textContent]="$last ? location.label : location.label + ','"
+        ></span>
+      </span>
+    }
+  </span>
+</ng-template>

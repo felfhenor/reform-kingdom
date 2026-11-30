@@ -1997,6 +1997,7 @@ export type I18nKey =
   | 'worldNodeType.pluralLabel.Shrine'
   | 'worldNodeType.pluralLabel.TeleportNode'
   | 'worldNodeType.pluralLabel.Trainer'
+  | 'worldNodes.nameInRegion'
   | 'worldNodes.somewhereIn'
   | 'worldNodes.unvisitedRegion'
   | 'worldNodes.youDiscovered';

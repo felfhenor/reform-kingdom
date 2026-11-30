@@ -638,9 +638,9 @@ detailMaterialSources:
   sourceCrafting: 'Source: Crafting'
 detailMonsterSummary:
   killed: '{{ levelLabel }} {{ types }} · {{ kills }} killed'
-  foundIn: 'Found in: {{ nodes }}'
+  foundIn: 'Found in:'
   xp: 'XP: {{ xp }}'
-  source: 'Source: {{ sourceNodeNames }}'
+  source: 'Source:'
   locationUnknown: Location Unknown
   lv: Lv. {{ level }}
   lvRange: Lv. {{ min }}-{{ max }}
@@ -2054,6 +2054,7 @@ worldNodes:
   youDiscovered: You discovered **{{ nodeName }}**!
   unvisitedRegion: Unvisited Region
   somewhereIn: Somewhere in {{ mapName }}
+  nameInRegion: '{{ name }} ({{ region }})'
 gamestateService:
   yourGameCouldNot: Your game could not be saved. Close again to quit without saving.
 modsService:

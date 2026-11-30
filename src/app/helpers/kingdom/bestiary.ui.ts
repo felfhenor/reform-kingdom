@@ -17,9 +17,15 @@ import {
   isRewardDiscovered,
   rewardContentInfo,
 } from '@helpers/world-node/world-node-rewards';
-import { worldNodeDisplayName } from '@helpers/world-node/world-nodes';
+import {
+  isWorldNodeVisible,
+  worldNodeByName,
+  worldNodeDisplayName,
+  worldNodeDisplayNameWithRegion,
+} from '@helpers/world-node/world-nodes';
 import type {
   BestiaryEntry,
+  BestiaryLocation,
   Combatant,
   DroppedReward,
   EncounterContent,
@@ -56,9 +62,7 @@ export function bestiaryEntry(monster: MonsterContent): BestiaryEntry {
     kills,
     levelRange: getMonsterLevelRangeFound(monster.id),
     foundAtNodes: getMonsterFoundAtNodes(monster.id).map(worldNodeDisplayName),
-    sourceNodeNames: monsterSourceNodeNames(monster.id).map(
-      worldNodeDisplayName,
-    ),
+    sourceNodeNames: monsterSourceNodeNames(monster.id),
     drops: sortBy(monster.drops, [rewardDisplayOrder]).map((reward) => ({
       reward,
       discovered: isRewardDiscovered(reward),
@@ -102,18 +106,26 @@ export function bestiaryEntryLevels(entry: BestiaryEntry): number[] {
   return sortBy(uniq(ranges.flatMap(({ min, max }) => range(min, max + 1))));
 }
 
+function bestiaryLocation(nodeName: string): BestiaryLocation {
+  const node = worldNodeByName(nodeName);
+  return {
+    label: worldNodeDisplayNameWithRegion(nodeName),
+    node: node && isWorldNodeVisible(node) ? node : undefined,
+  };
+}
+
 // Without a level, every node it spawns in.
-export function bestiarySourceNodeNamesAtLevel(
+export function bestiarySourceLocationsAtLevel(
   entry: BestiaryEntry,
   level?: number,
-): string[] {
+): BestiaryLocation[] {
   return bestiarySourceNodes(entry)
     .filter(
       ({ levelRange }) =>
         level === undefined ||
         (level >= levelRange.min && level <= levelRange.max),
     )
-    .map((node) => node.name);
+    .map((node) => bestiaryLocation(node.name));
 }
 
 // Undiscovered monsters are still returned so the bestiary can render them as silhouettes instead of omitting them.

@@ -40,6 +40,7 @@ import {
   isWorldNodeMapVisited,
   isWorldNodeVisible,
   worldNodeDisplayName,
+  worldNodeDisplayNameWithRegion,
   worldNodeLocationHint,
   worldNodeMapsBuild,
   worldNodeOverride,
@@ -525,6 +526,53 @@ describe('worldNodeLocationHint', () => {
     found({ node: true });
 
     expect(worldNodeLocationHint('Forest Ruins')).toBe('Forest Ruins');
+  });
+});
+
+describe('worldNodeDisplayNameWithRegion', () => {
+  function seedNode(hidden: boolean): void {
+    seedContent([
+      buildEncounter({ hidden }),
+      ensureRegion({ name: 'Carrina', mapName: 'TestMap' }),
+    ]);
+    seedWorldNodes([{ name: 'Forest Ruins', type: 'ExploreNode' }]);
+  }
+
+  it('names the region once its map is visited', () => {
+    seedNode(false);
+    seedGamestate((state) => {
+      state.discoveredMaps['TestMap'] = { foundAt: 1 };
+    });
+
+    expect(worldNodeDisplayNameWithRegion('Forest Ruins')).toBe(
+      'Forest Ruins (Carrina)',
+    );
+  });
+
+  it('masks the region before the map is visited', () => {
+    seedNode(false);
+    seedGamestate();
+
+    expect(worldNodeDisplayNameWithRegion('Forest Ruins')).toBe(
+      'Forest Ruins (Unvisited Region)',
+    );
+  });
+
+  it('keeps a hidden node masked', () => {
+    seedNode(true);
+    seedGamestate((state) => {
+      state.discoveredMaps['TestMap'] = { foundAt: 1 };
+    });
+
+    expect(worldNodeDisplayNameWithRegion('Forest Ruins')).toBe(
+      '??? (Carrina)',
+    );
+  });
+
+  it('returns the bare name for an unplaced node', () => {
+    seedGamestate();
+
+    expect(worldNodeDisplayNameWithRegion('Nowhere')).toBe('Nowhere');
   });
 });
 

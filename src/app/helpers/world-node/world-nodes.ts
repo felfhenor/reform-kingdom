@@ -318,6 +318,19 @@ export function worldNodeLocationHint(nodeName: string): string {
   });
 }
 
+// The region stays masked until its map is visited, so an unexplored map's name doesn't leak.
+export function worldNodeDisplayNameWithRegion(nodeName: string): string {
+  const entry = worldNodeByName(nodeName);
+  if (!entry) return nodeNameText(nodeName);
+
+  return t('worldNodes.nameInRegion', {
+    name: worldNodeDisplayName(nodeName),
+    region: isWorldMapVisited(entry.mapName)
+      ? regionNameForMap(entry.mapName)
+      : t('worldNodes.unvisitedRegion'),
+  });
+}
+
 // Unplaced names (e.g. caravan traders) have no map to gate on.
 export function isWorldNodeMapVisited(nodeName: string): boolean {
   const entry = worldNodeByName(nodeName);
