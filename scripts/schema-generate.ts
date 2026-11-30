@@ -55,7 +55,7 @@ function fixSchema(schema: any): any {
           type: 'array',
           items: { type: 'string' },
           title: key,
-          description: `Array of ${key.replace('s', '')} IDs`,
+          description: `Array of ${key.replace(/s$/, '')} IDs`,
         };
       }
 
@@ -129,7 +129,8 @@ function relaxSubObjectRequired(schema: any): any {
 
     const result: any = {};
     for (const [key, value] of Object.entries(node)) {
-      if (key === 'required') continue;
+      // Only the keyword (a list); a field named `required` (CostItem) is a property and stays.
+      if (key === 'required' && Array.isArray(value)) continue;
       result[key] = stripAllRequired(value);
     }
 
@@ -247,7 +248,7 @@ function postProcessIdArrays(schema: any): any {
             type: 'array',
             items: { type: 'string' },
             title: key,
-            description: `Array of ${key.replace('s', '')} IDs`,
+            description: `Array of ${key.replace(/s$/, '')} IDs`,
           };
         }
       }

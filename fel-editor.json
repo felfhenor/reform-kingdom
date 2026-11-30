@@ -1,0 +1,368 @@
+{
+  "format": 1,
+  "name": "re:Form Kingdom",
+  "content": {
+    "root": "gamedata",
+    "exclude": ["i18n/**"],
+    "partial": true
+  },
+  "types": [
+    {
+      "type": "achievement",
+      "schema": "schemas/achievement.schema.json"
+    },
+    {
+      "type": "affix",
+      "schema": "schemas/affix.schema.json"
+    },
+    {
+      "type": "astralprojector",
+      "schema": "schemas/astralprojector.schema.json"
+    },
+    {
+      "type": "caravan",
+      "schema": "schemas/caravan.schema.json"
+    },
+    {
+      "type": "caravantrader",
+      "schema": "schemas/caravantrader.schema.json"
+    },
+    {
+      "type": "collectible",
+      "schema": "schemas/collectible.schema.json"
+    },
+    {
+      "type": "collectiblegate",
+      "schema": "schemas/collectiblegate.schema.json"
+    },
+    {
+      "type": "commissionoffer",
+      "schema": "schemas/commissionoffer.schema.json"
+    },
+    {
+      "type": "edict",
+      "schema": "schemas/edict.schema.json"
+    },
+    {
+      "type": "encounter",
+      "schema": "schemas/encounter.schema.json"
+    },
+    {
+      "type": "encounterrandom",
+      "schema": "schemas/encounterrandom.schema.json"
+    },
+    {
+      "type": "equipment",
+      "schema": "schemas/equipment.schema.json"
+    },
+    {
+      "type": "exchangenode",
+      "schema": "schemas/exchangenode.schema.json"
+    },
+    {
+      "type": "gathering",
+      "schema": "schemas/gathering.schema.json"
+    },
+    {
+      "type": "globaleffect",
+      "schema": "schemas/globaleffect.schema.json"
+    },
+    {
+      "type": "item",
+      "schema": "schemas/item.schema.json"
+    },
+    {
+      "type": "job",
+      "schema": "schemas/job.schema.json"
+    },
+    {
+      "type": "jobability",
+      "schema": "schemas/jobability.schema.json"
+    },
+    {
+      "type": "monster",
+      "schema": "schemas/monster.schema.json"
+    },
+    {
+      "type": "nodeoverride",
+      "schema": "schemas/nodeoverride.schema.json"
+    },
+    {
+      "type": "outpost",
+      "schema": "schemas/outpost.schema.json"
+    },
+    {
+      "type": "recipe",
+      "schema": "schemas/recipe.schema.json"
+    },
+    {
+      "type": "region",
+      "schema": "schemas/region.schema.json"
+    },
+    {
+      "type": "rumor",
+      "schema": "schemas/rumor.schema.json"
+    },
+    {
+      "type": "seatboon",
+      "schema": "schemas/seatboon.schema.json"
+    },
+    {
+      "type": "shrine",
+      "schema": "schemas/shrine.schema.json"
+    },
+    {
+      "type": "skill",
+      "schema": "schemas/skill.schema.json"
+    },
+    {
+      "type": "skilltreenode",
+      "schema": "schemas/skilltreenode.schema.json"
+    },
+    {
+      "type": "statuseffect",
+      "schema": "schemas/statuseffect.schema.json"
+    },
+    {
+      "type": "task",
+      "schema": "schemas/task.schema.json"
+    },
+    {
+      "type": "town",
+      "schema": "schemas/town.schema.json"
+    },
+    {
+      "type": "tradeskill",
+      "schema": "schemas/tradeskill.schema.json"
+    },
+    {
+      "type": "tradeskilllevelrequirement",
+      "schema": "schemas/tradeskilllevelrequirement.schema.json"
+    },
+    {
+      "type": "trainer",
+      "schema": "schemas/trainer.schema.json"
+    },
+    {
+      "type": "trainerteaching",
+      "schema": "schemas/trainerteaching.schema.json"
+    },
+    {
+      "type": "worker",
+      "schema": "schemas/worker.schema.json"
+    }
+  ],
+  "refs": {
+    "mode": "keys"
+  },
+  "i18n": {
+    "layout": "split",
+    "root": "gamedata/i18n"
+  },
+  "art": {
+    "sheets": {
+      "achievement": {
+        "atlas": "public/art/spritesheets/achievement.json",
+        "image": "public/art/spritesheets/achievement.webp",
+        "frame": "gameassets/achievement/{name}.png"
+      },
+      "collectible": {
+        "atlas": "public/art/spritesheets/collectible.json",
+        "image": "public/art/spritesheets/collectible.webp",
+        "frame": "gameassets/collectible/{name}.png"
+      },
+      "edict": {
+        "atlas": "public/art/spritesheets/edict.json",
+        "image": "public/art/spritesheets/edict.webp",
+        "frame": "gameassets/edict/{name}.png"
+      },
+      "equipment": {
+        "atlas": "public/art/spritesheets/equipment.json",
+        "image": "public/art/spritesheets/equipment.webp",
+        "frame": "gameassets/equipment/{name}.png"
+      },
+      "globaleffect": {
+        "atlas": "public/art/spritesheets/globaleffect.json",
+        "image": "public/art/spritesheets/globaleffect.webp",
+        "frame": "gameassets/globaleffect/{name}.png"
+      },
+      "item": {
+        "atlas": "public/art/spritesheets/item.json",
+        "image": "public/art/spritesheets/item.webp",
+        "frame": "gameassets/item/{name}.png"
+      },
+      "job": {
+        "atlas": "public/art/spritesheets/job.json",
+        "image": "public/art/spritesheets/job.webp",
+        "frame": "gameassets/job/{name}.png"
+      },
+      "jobability": {
+        "atlas": "public/art/spritesheets/jobability.json",
+        "image": "public/art/spritesheets/jobability.webp",
+        "frame": "gameassets/jobability/{name}.png"
+      },
+      "monster": {
+        "atlas": "public/art/spritesheets/monster.json",
+        "image": "public/art/spritesheets/monster.webp",
+        "frame": "gameassets/monster/{name}.png"
+      },
+      "skill": {
+        "atlas": "public/art/spritesheets/skill.json",
+        "image": "public/art/spritesheets/skill.webp",
+        "frame": "gameassets/skill/{name}.png"
+      },
+      "skilltreenode": {
+        "atlas": "public/art/spritesheets/skilltreenode.json",
+        "image": "public/art/spritesheets/skilltreenode.webp",
+        "frame": "gameassets/skilltreenode/{name}.png"
+      },
+      "statuseffect": {
+        "atlas": "public/art/spritesheets/statuseffect.json",
+        "image": "public/art/spritesheets/statuseffect.webp",
+        "frame": "gameassets/statuseffect/{name}.png"
+      },
+      "tradeskill": {
+        "atlas": "public/art/spritesheets/tradeskill.json",
+        "image": "public/art/spritesheets/tradeskill.webp",
+        "frame": "gameassets/tradeskill/{name}.png"
+      },
+      "worker": {
+        "atlas": "public/art/spritesheets/worker.json",
+        "image": "public/art/spritesheets/worker.webp",
+        "frame": "gameassets/worker/{name}.png"
+      },
+      "nodebg": {
+        "folder": "public/art/nodebg",
+        "file": "{name}.webp"
+      }
+    },
+    "fields": [
+      {
+        "type": "achievement",
+        "field": "sprite",
+        "sheet": "achievement"
+      },
+      {
+        "type": "collectible",
+        "field": "sprite",
+        "sheet": "collectible"
+      },
+      {
+        "type": "edict",
+        "field": "sprite",
+        "sheet": "edict"
+      },
+      {
+        "type": "equipment",
+        "field": "sprite",
+        "sheet": "equipment"
+      },
+      {
+        "type": "globaleffect",
+        "field": "sprite",
+        "sheet": "globaleffect"
+      },
+      {
+        "type": "item",
+        "field": "sprite",
+        "sheet": "item"
+      },
+      {
+        "type": "job",
+        "field": "sprite",
+        "sheet": "job"
+      },
+      {
+        "type": "jobability",
+        "field": "sprite",
+        "sheet": "jobability"
+      },
+      {
+        "type": "monster",
+        "field": "sprite",
+        "sheet": "monster"
+      },
+      {
+        "type": "skill",
+        "field": "sprite",
+        "sheet": "skill"
+      },
+      {
+        "type": "skilltreenode",
+        "field": "sprite",
+        "sheet": "skilltreenode"
+      },
+      {
+        "type": "statuseffect",
+        "field": "sprite",
+        "sheet": "statuseffect"
+      },
+      {
+        "type": "tradeskill",
+        "field": "sprite",
+        "sheet": "tradeskill"
+      },
+      {
+        "type": "worker",
+        "field": "sprite",
+        "sheet": "worker"
+      },
+      {
+        "type": "caravan",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "collectiblegate",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "encounter",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "encounterrandom",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "exchangenode",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "gathering",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "nodeoverride",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "outpost",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "shrine",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "town",
+        "field": "background",
+        "sheet": "nodebg"
+      },
+      {
+        "type": "trainer",
+        "field": "background",
+        "sheet": "nodebg"
+      }
+    ]
+  },
+  "writable": ["gamedata/**"]
+}
