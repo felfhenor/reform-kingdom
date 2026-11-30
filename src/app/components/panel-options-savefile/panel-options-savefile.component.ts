@@ -7,7 +7,8 @@ import {
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
 import { durationText } from '@helpers/engine/timer.ui';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
+import { I18nDatePipe } from '@pipes/i18n-date.pipe';
 import type { OnInit } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -71,7 +72,7 @@ type AutosaveIntervalChoice = { label: string; value: number };
     TPipe,
     FFSelectDirective,
     SweetAlert2Module,
-    DatePipe,
+    I18nDatePipe,
     DecimalPipe,
     ButtonRunEndComponent,
     ButtonSavefileExportComponent,

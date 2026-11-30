@@ -9,3 +9,4 @@ export * from './i18n-language.ui';
 export * from './i18n-parse';
 export * from './i18n-text';
 export * from './i18n-validate';
+export * from './i18n.ui';

@@ -1189,6 +1189,8 @@ export type I18nKey =
   | 'panelModsTranslationCheck.close'
   | 'panelModsTranslationCheck.downloadPatch'
   | 'panelModsTranslationCheck.downloadPatchTip'
+  | 'panelModsTranslationCheck.fileCoverage'
+  | 'panelModsTranslationCheck.files'
   | 'panelModsTranslationCheck.missing'
   | 'panelModsTranslationCheck.outdated'
   | 'panelModsTranslationCheck.problems'

@@ -4,6 +4,8 @@ export type I18nParams = FFI18nParams;
 
 export type I18nListType = 'and' | 'or';
 
+export type I18nDateStyle = 'date' | 'dateTime';
+
 export type I18nEnumGroup =
   | 'rarity'
   | 'element'
@@ -79,8 +81,16 @@ export type I18nCoverageLine = {
   previousEnglish?: string;
 };
 
+export type I18nCoverageFile = {
+  total: number;
+  covered: number;
+  // Lines with an outdated `_en` and no text of their own, usually because the text matched `_en` and was dropped.
+  sourceOnly: number;
+};
+
 export type I18nCoverageReport = I18nLanguageInfo & {
   total: number;
+  files: Record<string, I18nCoverageFile>;
   missing: I18nCoverageLine[];
   unchanged: I18nCoverageLine[];
   outdated: I18nCoverageLine[];

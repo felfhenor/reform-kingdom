@@ -4,7 +4,6 @@ import { timerTicksElapsed } from '@helpers/engine/timer';
 import {
   applyGlobalEffectPush,
   applyGlobalEffectRemove,
-  globalEffectEffectsDescription,
 } from '@helpers/hero/global-effect-state';
 import { updateGamestate } from '@helpers/state-game';
 import { townReputationTierForAmount } from '@helpers/town/reputation/town-reputation';
@@ -70,7 +69,7 @@ function townReputationBuffEffect(
   return {
     ...content,
     effects,
-    extendedDescription: globalEffectEffectsDescription(effects),
+    showEffects: true,
     startTick: currentTick,
     expiresAtTick: currentTick + ONE_YEAR_TICKS,
   };

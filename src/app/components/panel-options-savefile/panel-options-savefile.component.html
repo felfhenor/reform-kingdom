@@ -66,7 +66,7 @@
         <p class="mb-3">
           {{
             'panelOptionsSavefile.youStartedPlayingThis'
-              | t: { startedAt: (startedAt() | date) }
+              | t: { startedAt: (startedAt() | i18nDate) }
           }}
           <br />
           {{
@@ -279,7 +279,7 @@
           <tbody>
             @for (backup of backups(); track backup.id) {
               <tr>
-                <td>{{ backup.createdAt | date: 'medium' }}</td>
+                <td>{{ backup.createdAt | i18nDate: 'dateTime' }}</td>
                 <td>{{ reasonLabels[backup.reason] }}</td>
                 <td>{{ durationText(backup.numTicks) }}</td>
                 <td class="text-right">

@@ -2406,6 +2406,8 @@ panelModsTranslationCheck:
   downloadPatchTip: A zip with only the missing and out-of-date lines, in English with their _en source. Each file and key matches your i18n/ folder; merge the lines into place and translate them.
   close: Close
   problems: Problems ({{ count }})
+  files: Files ({{ count }})
+  fileCoverage: '{{ covered }}/{{ total }}'
   missing: Missing ({{ count }})
   outdated: English Changed ({{ count }})
   unchanged: Same as English ({{ count }})

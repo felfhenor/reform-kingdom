@@ -58,7 +58,7 @@ describe('outpostBuffRefresh', () => {
         name: buff.name,
         startTick: now,
         effects: outpostBuffEffects(2),
-        extendedDescription: expect.any(String),
+        showEffects: true,
       }),
     ]);
     expect(globalEffectSumsState().onPathTravelSpeedBonus).toBeCloseTo(

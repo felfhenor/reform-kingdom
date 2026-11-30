@@ -31,12 +31,35 @@ function i18nCoverageSort(
   text: string | undefined,
   source: string | undefined,
 ): void {
+  const file = (report.files[line.file] ??= {
+    total: 0,
+    covered: 0,
+    sourceOnly: 0,
+  });
   report.total += 1;
-  if (text === undefined && source === undefined) report.missing.push(line);
-  else if (source !== undefined && source !== line.english)
+  file.total += 1;
+  if (text === undefined && source === undefined) {
+    report.missing.push(line);
+    return;
+  }
+  if (source !== undefined && source !== line.english) {
     report.outdated.push({ ...line, previousEnglish: source });
+    if (text === undefined) file.sourceOnly += 1;
+    return;
+  }
+  file.covered += 1;
   // The parser drops copies still matching their `_en`, leaving only the source behind.
-  else if ((text ?? source) === line.english) report.unchanged.push(line);
+  if ((text ?? source) === line.english) report.unchanged.push(line);
+}
+
+// Stale untranslated copies land here, but so does a translated `_en` block, which hides every line.
+function i18nCoverageSourceProblems(report: I18nCoverageReport): string[] {
+  return Object.entries(report.files)
+    .filter(([, counts]) => counts.sourceOnly > 0)
+    .map(
+      ([file, counts]) =>
+        `${file}: ${counts.sourceOnly} lines match their _en text but the English has changed, so they show the new English until translated. If your _en holds translated text instead of the English you translated from, put the English back.`,
+    );
 }
 
 function i18nCoverageUi(
@@ -108,6 +131,7 @@ export function i18nCoverage(
     locale: language.locale,
     languageName: language.languageName,
     total: 0,
+    files: {},
     missing: [],
     unchanged: [],
     outdated: [],
@@ -116,6 +140,7 @@ export function i18nCoverage(
   i18nCoverageUi(language, english.ui, report);
   i18nCoverageContent(language, english.content, report);
   i18nCoverageNodes(language, english.nodes, report);
+  report.problems.push(...i18nCoverageSourceProblems(report));
   return report;
 }
 

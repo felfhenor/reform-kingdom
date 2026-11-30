@@ -449,4 +449,6 @@ export type GlobalEffect = GlobalEffectContent & {
   expiresAtTick: number;
 
   extendedDescription?: string;
+  // Rendered from `effects` at display time, so the line follows the current language.
+  showEffects?: boolean;
 };

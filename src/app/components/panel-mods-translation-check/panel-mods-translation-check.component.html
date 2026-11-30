@@ -69,6 +69,32 @@
       </details>
     }
 
+    <details>
+      <summary class="cursor-pointer font-bold">
+        {{ 'panelModsTranslationCheck.files' | t: { count: files().length } }}
+      </summary>
+      <ul class="flex flex-col pl-6">
+        @for (row of files(); track row.file) {
+          <li
+            class="flex gap-2"
+            [class.text-lighter]="row.covered === row.total"
+          >
+            <span class="type-meta flex-1">{{ row.file }}</span>
+            <span>
+              {{
+                'panelModsTranslationCheck.fileCoverage'
+                  | t
+                    : {
+                        covered: (row.covered | number),
+                        total: (row.total | number),
+                      }
+              }}
+            </span>
+          </li>
+        }
+      </ul>
+    </details>
+
     @for (section of sections(); track section.id) {
       @if (section.count > 0) {
         <details>

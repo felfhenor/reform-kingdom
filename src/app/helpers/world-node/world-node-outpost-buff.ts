@@ -6,7 +6,6 @@ import { getEntry } from '@helpers/content/content';
 import {
   applyGlobalEffectPush,
   applyGlobalEffectRemove,
-  globalEffectEffectsDescription,
 } from '@helpers/hero/global-effect-state';
 import { updateGamestate } from '@helpers/state-game';
 import { worldNodesOfType } from '@helpers/world-node/world-nodes';
@@ -53,7 +52,7 @@ export function applyOutpostBuffRefresh(
   applyGlobalEffectPush(state, {
     ...content,
     effects,
-    extendedDescription: globalEffectEffectsDescription(effects),
+    showEffects: true,
     startTick: currentTick,
     expiresAtTick: currentTick + ONE_YEAR_TICKS,
   });

@@ -55,6 +55,26 @@ describe('i18nCoverage', () => {
       'Carrina',
     ]);
     expect(report.problems).toEqual([]);
+    expect(report.files).toEqual({
+      'ui.yml': { total: 5, covered: 2, sourceOnly: 0 },
+      'content/item.yml': { total: 2, covered: 1, sourceOnly: 0 },
+      'nodes.yml': { total: 1, covered: 1, sourceOnly: 0 },
+    });
+  });
+
+  it('flags lines dropped for matching a translated `_en`', () => {
+    const report = i18nCoverage(
+      i18nLanguageLayer({
+        uiSources: { 'home.play': 'Jouer', 'home.quit': 'Quitter' },
+      }),
+      english,
+      englishEntry,
+    );
+
+    expect(report.files['ui.yml'].sourceOnly).toBe(2);
+    expect(report.problems).toEqual([
+      expect.stringMatching(/^ui\.yml: 2 lines match their _en text/),
+    ]);
   });
 
   it('skips plural forms the language never uses', () => {

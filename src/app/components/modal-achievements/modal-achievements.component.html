@@ -53,8 +53,7 @@
                     'modalAchievements.unlocked'
                       | t
                         : {
-                            unlockedAt:
-                              (unlock.unlockedAt | date: 'mediumDate'),
+                            unlockedAt: (unlock.unlockedAt | i18nDate),
                           }
                   }}
                 </span>

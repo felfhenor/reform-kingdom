@@ -16,6 +16,7 @@ import type {
 } from '@interfaces';
 import { TippyDirective } from '@ngneat/helipopper';
 import { TPipe } from '@pipes/t.pipe';
+import { sortBy } from 'es-toolkit/compat';
 
 // Rendering thousands of rows for a fresh translation would stall the page.
 const SHOWN_LINES = 200;
@@ -69,6 +70,16 @@ export class PanelModsTranslationCheckComponent {
   );
   public hiddenProblems = computed(() =>
     Math.max(0, this.report().problems.length - SHOWN_LINES),
+  );
+
+  public files = computed(() =>
+    sortBy(
+      Object.entries(this.report().files).map(([file, counts]) => ({
+        file,
+        ...counts,
+      })),
+      'file',
+    ),
   );
 
   public needsWork = computed(

@@ -11,7 +11,8 @@ import {
   FFModalComponent,
   ffModalIsOpen,
 } from '@felfhenor/ui';
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DecimalPipe } from '@angular/common';
+import { I18nDatePipe } from '@pipes/i18n-date.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -39,7 +40,7 @@ import type { GameId } from '@interfaces';
     FFButtonComponent,
     FFAtlasImageComponent,
     FFBarProgressComponent,
-    DatePipe,
+    I18nDatePipe,
     DecimalPipe,
     FFModalComponent,
   ],
