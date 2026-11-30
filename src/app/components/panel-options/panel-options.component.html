@@ -19,7 +19,6 @@
       <button
         [class.tab-debug]="tab.link === 'Debug'"
         [ffTab]="tab.link"
-        (keydown)="changeActiveTab(tab.link)"
         [appAnalyticsClick]="'Options:Navigate:' + tab.link"
         [class.hidden]="!tab.showIf()"
         ffButton="ui-click"

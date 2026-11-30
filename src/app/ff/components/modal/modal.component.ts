@@ -55,7 +55,7 @@ export class FFModalComponent {
       this.modal()?.nativeElement.show();
     });
 
-    // show() isn't modal, so the browser never closes the dialog on Esc; capture runs before host hotkeys.
+    // show() isn't modal, so the browser never closes the dialog on Esc.
     const onKeydown = (event: KeyboardEvent) => {
       if (
         event.key !== 'Escape' ||
@@ -70,9 +70,10 @@ export class FFModalComponent {
       event.stopImmediatePropagation();
       this.closeModal();
     };
-    window.addEventListener('keydown', onKeydown, { capture: true });
+    // Document capture: after window-capture popovers (open menus), before host hotkeys.
+    document.addEventListener('keydown', onKeydown, { capture: true });
     inject(DestroyRef).onDestroy(() =>
-      window.removeEventListener('keydown', onKeydown, { capture: true }),
+      document.removeEventListener('keydown', onKeydown, { capture: true }),
     );
   }
 
