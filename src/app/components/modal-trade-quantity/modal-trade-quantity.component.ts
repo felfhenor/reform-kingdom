@@ -1,28 +1,45 @@
 import { t } from '@helpers/i18n/i18n';
 import { TPipe } from '@pipes/t.pipe';
-import { formatNumber } from '@angular/common';
+import { formatNumber, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   inject,
   LOCALE_ID,
+  signal,
   viewChild,
 } from '@angular/core';
+import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { caravanTradeQuantityFromInput } from '@helpers/caravan/caravan-trade-quantity.ui';
-import type { TradeQuantityPrompt } from '@interfaces';
+import { goldCoinId, traderTokenId } from '@helpers/item/materials';
+import type { I18nKey, TradeQuantityPrompt } from '@interfaces';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import {
+  SwalPortalTargets,
+  SweetAlert2Module,
+} from '@sweetalert2/ngx-sweetalert2';
+
+// Placeholder split out of the translated sentence so the price renders as currency icons.
+const PRICE_SLOT = '\u0000';
 
 @Component({
   selector: 'app-modal-trade-quantity',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, SweetAlert2Module],
+  imports: [TPipe, SweetAlert2Module, NgTemplateOutlet, CurrencyCostComponent],
   templateUrl: './modal-trade-quantity.component.html',
 })
 export class ModalTradeQuantityComponent {
   private locale = inject(LOCALE_ID);
+  public swalTargets = inject(SwalPortalTargets);
   private confirmSwal = viewChild<SwalComponent>('confirmSwal');
   private quantitySwal = viewChild<SwalComponent>('quantitySwal');
+
+  public goldItemId = goldCoinId();
+  public traderTokenItemId = traderTokenId();
+  public textBefore = signal('');
+  public textAfter = signal('');
+  public price = signal(0);
+  public tokenPrice = signal(0);
 
   // Resolves to the chosen quantity, 0 if cancelled. A single available unit skips straight to a yes/no.
   public async ask(
@@ -32,35 +49,31 @@ export class ModalTradeQuantityComponent {
     if (prompt.maxQuantity <= 0) return 0;
     if (skipConfirm) return 1;
 
-    const gold = t('modalTradeQuantity.gold', {
-      gold: formatNumber(prompt.price, this.locale),
-    });
-    const price = prompt.tokenPrice
-      ? t('modalTradeQuantity.andTraderScrip', {
-          gold,
-          scrip: formatNumber(prompt.tokenPrice, this.locale),
-        })
-      : gold;
+    this.price.set(prompt.price);
+    this.tokenPrice.set(prompt.tokenPrice ?? 0);
     return prompt.maxQuantity === 1
-      ? this.askSingle(prompt, price)
-      : this.askQuantity(prompt, price);
+      ? this.askSingle(prompt)
+      : this.askQuantity(prompt);
   }
 
-  private async askSingle(
-    prompt: TradeQuantityPrompt,
-    price: string,
-  ): Promise<number> {
+  private setText(key: I18nKey, name: string): void {
+    const [before, after = ''] = t(key, { name, price: PRICE_SLOT }).split(
+      PRICE_SLOT,
+    );
+    this.textBefore.set(before);
+    this.textAfter.set(after);
+  }
+
+  private async askSingle(prompt: TradeQuantityPrompt): Promise<number> {
     const swal = this.confirmSwal();
     if (!swal) return 0;
 
     const isBuy = prompt.verb === 'Buy';
+    this.setText(
+      isBuy ? 'modalTradeQuantity.buyOneFor' : 'modalTradeQuantity.sellOneFor',
+      prompt.name,
+    );
     swal.swalOptions = {
-      text: t(
-        isBuy
-          ? 'modalTradeQuantity.buyOneFor'
-          : 'modalTradeQuantity.sellOneFor',
-        { name: prompt.name, price },
-      ),
       confirmButtonText: t(
         isBuy ? 'modalTradeQuantity.yesBuyIt' : 'modalTradeQuantity.yesSellIt',
       ),
@@ -69,21 +82,18 @@ export class ModalTradeQuantityComponent {
     return result.isConfirmed ? 1 : 0;
   }
 
-  private async askQuantity(
-    prompt: TradeQuantityPrompt,
-    price: string,
-  ): Promise<number> {
+  private async askQuantity(prompt: TradeQuantityPrompt): Promise<number> {
     const swal = this.quantitySwal();
     if (!swal) return 0;
 
     const isBuy = prompt.verb === 'Buy';
+    this.setText(
+      isBuy
+        ? 'modalTradeQuantity.howManyBuy'
+        : 'modalTradeQuantity.howManySell',
+      prompt.name,
+    );
     swal.swalOptions = {
-      text: t(
-        isBuy
-          ? 'modalTradeQuantity.howManyBuy'
-          : 'modalTradeQuantity.howManySell',
-        { name: prompt.name, price },
-      ),
       inputValue: 1,
       inputAttributes: { min: '0', max: `${prompt.maxQuantity}` },
       showDenyButton: !!prompt.allowMax,

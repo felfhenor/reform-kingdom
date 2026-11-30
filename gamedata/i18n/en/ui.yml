@@ -816,14 +816,13 @@ modalTownMaterialSale:
 modalTradeQuantity:
   cancel: Cancel
   confirm: Confirm
-  andTraderScrip: '{{ gold }} and {{ scrip }} Trader Scrip'
+  and: and
   howManyBuy: How many {{ name }} would you like to buy? ({{ price }} each)
   howManySell: How many {{ name }} would you like to sell? ({{ price }} each)
   buyOneFor: Buy {{ name }} for {{ price }}?
   sellOneFor: Sell {{ name }} for {{ price }}?
   buyMax: Buy Max ({{ count }})
   sellMax: Sell Max ({{ count }})
-  gold: '{{ gold }}g'
   yesBuyIt: Yes, Buy It
   yesSellIt: Yes, Sell It
   noCancel: No, Cancel

@@ -1,8 +1,30 @@
+<ng-template #promptText>
+  <span [textContent]="textBefore()"></span>
+  <app-currency-cost
+    class="align-text-bottom"
+    [type]="goldItemId"
+    [amount]="price()"
+  />
+  @if (tokenPrice(); as scrip) {
+    <span class="mx-1" [textContent]="'modalTradeQuantity.and' | t"></span>
+    <app-currency-cost
+      class="align-text-bottom"
+      [type]="traderTokenItemId"
+      [amount]="scrip"
+    />
+  }
+  <span [textContent]="textAfter()"></span>
+</ng-template>
+
 <swal
   #confirmSwal
   icon="question"
   [cancelButtonText]="'modalTradeQuantity.noCancel' | t"
-></swal>
+>
+  <ng-container *swalPortal="swalTargets.content">
+    <ng-container [ngTemplateOutlet]="promptText" />
+  </ng-container>
+</swal>
 
 <swal
   #quantitySwal
@@ -15,4 +37,8 @@
     denyButton: 'btn btn-primary btn-outline',
     cancelButton: 'btn btn-neutral btn-outline',
   }"
-></swal>
+>
+  <ng-container *swalPortal="swalTargets.content">
+    <ng-container [ngTemplateOutlet]="promptText" />
+  </ng-container>
+</swal>
