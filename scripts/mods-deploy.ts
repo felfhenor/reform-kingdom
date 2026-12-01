@@ -14,7 +14,6 @@ const vars = [
   'CLOUDFLARE_API_TOKEN',
   'CLOUDFLARE_ACCOUNT_ID',
   'PAGES_MODKIT_PROJECT',
-  'EDITOR_ORIGIN',
 ];
 const missing = vars.filter((name) => !process.env[name]);
 if (missing.length > 0 && !dryRun)
@@ -25,10 +24,10 @@ if (!fs.existsSync(path.join(KIT, 'editor')))
 fs.emptyDirSync(SITE);
 fs.copySync(path.join(KIT, 'editor'), path.join(SITE, 'editor'));
 fs.copySync(`${KIT}.zip`, path.join(SITE, 'reform-modkit.zip'));
-// Browsers only let the editor's own site read the kit.
+// Any editor may read the kit (local, preview deploys, custom domains); the zip is a public download anyway.
 fs.writeFileSync(
   path.join(SITE, '_headers'),
-  `/editor/*\n  Access-Control-Allow-Origin: ${process.env['EDITOR_ORIGIN'] ?? '<EDITOR_ORIGIN>'}\n`,
+  '/editor/*\n  Access-Control-Allow-Origin: *\n',
 );
 
 const args = [

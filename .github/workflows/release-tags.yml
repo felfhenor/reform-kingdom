@@ -132,7 +132,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PAGES_MODKIT_PROJECT: ${{ vars.PAGES_MODKIT_PROJECT }}
-          EDITOR_ORIGIN: ${{ vars.EDITOR_ORIGIN }}
 
   publish-windows:
     needs: [build]

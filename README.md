@@ -141,10 +141,10 @@ One-time setup:
 3. **Pages project:** Workers & Pages > Create > Pages > Upload assets (not Connect to Git), or run `npx wrangler pages project create <name> --production-branch master`. The name you pick is `PAGES_MODKIT_PROJECT`.
 4. **GitHub:** repo Settings > Secrets and variables > Actions.
    - Secrets tab: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-   - Variables tab: `PAGES_MODKIT_PROJECT`, and `EDITOR_ORIGIN` set to the editor's address (`https://modding.felfhenor.com`). Only that site is allowed to read the kit.
+   - Variables tab: `PAGES_MODKIT_PROJECT`.
 5. **Check it:** push a tag, or run it from your machine first (below). The job prints the `*.pages.dev` address.
 
-To publish from your machine, put the same four values in a `.env` file at the repo root (it's gitignored) and run `npm run deploy:modkit`. `npm run deploy:modkit -- --dry-run` shows the upload command without sending anything.
+To publish from your machine, put the same three values in a `.env` file at the repo root (it's gitignored) and run `npm run deploy:modkit`. `npm run deploy:modkit -- --dry-run` shows the upload command without sending anything.
 
 If it fails:
 
