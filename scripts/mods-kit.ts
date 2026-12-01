@@ -6,6 +6,7 @@ import * as yaml from 'js-yaml';
 import path from 'path';
 import { i18nTemplateFiles } from './i18n-template';
 import { modDirFiles, zipModFiles } from './mods-files';
+import rec from 'recursive-readdir';
 
 // Builds dist/mods/reform-modkit(.zip): the only thing modders get, so it's generated from the game data and never edited by hand.
 const KIT = 'reform-modkit';
@@ -210,6 +211,88 @@ const addTranslationSkeleton = (
   );
 };
 
+// The content editor's read-only base for editing a mod in the browser: rfk's editor descriptor, rewritten to the
+// kit's own paths, with the schemas, the game's content as authored (names, not ids) and its art.
+const EDITOR = 'editor';
+
+type KitArtSheet = {
+  atlas?: string;
+  image: string;
+  frame: string;
+  folder: string;
+  file: string;
+};
+
+const readAuthored = async (): Promise<Record<string, unknown[]>> => {
+  const out: Record<string, unknown[]> = {};
+  const files = sortBy(await rec(path.resolve('gamedata')));
+  files
+    .map((file) =>
+      path.relative(path.resolve('gamedata'), file).replace(/\\/g, '/'),
+    )
+    .filter((file) => /\.ya?ml$/.test(file) && !file.startsWith('i18n/'))
+    .forEach((file) => {
+      const doc = yaml.load(
+        fs.readFileSync(path.resolve('gamedata', file), 'utf-8'),
+      );
+      if (Array.isArray(doc)) (out[file.split('/')[0]] ??= []).push(...doc);
+    });
+  return out;
+};
+
+const addEditorBase = async () => {
+  const game = fs.readJsonSync(path.resolve('fel-editor.json'));
+  const sheets: Record<string, Record<string, string>> = {};
+  Object.entries(
+    (game.art?.sheets ?? {}) as Record<string, KitArtSheet>,
+  ).forEach(([name, sheet]: [string, KitArtSheet]) => {
+    if (sheet.atlas) {
+      copy(`${EDITOR}/art/${name}.json`, path.resolve(sheet.atlas));
+      copy(
+        `${EDITOR}/art/${name}${path.extname(sheet.image)}`,
+        path.resolve(sheet.image),
+      );
+      sheets[name] = {
+        atlas: `art/${name}.json`,
+        image: `art/${name}${path.extname(sheet.image)}`,
+        frame: sheet.frame,
+      };
+      return;
+    }
+    fs.readdirSync(path.resolve(sheet.folder)).forEach((file) =>
+      copy(`${EDITOR}/art/${name}/${file}`, path.resolve(sheet.folder, file)),
+    );
+    sheets[name] = { folder: `art/${name}`, file: sheet.file };
+  });
+  game.types.forEach((type: { schema: string }) =>
+    copy(`${EDITOR}/${type.schema}`, path.resolve(type.schema)),
+  );
+  copy(`${EDITOR}/i18n/template.json`, path.resolve(game.i18n.template));
+  text(`${EDITOR}/base/content.json`, JSON.stringify(await readAuthored()));
+  // A kit's mods are the folder being edited, so there's no mods folder to point at.
+  const mods = { ...game.mods };
+  delete mods.root;
+  const descriptor = {
+    ...game,
+    kind: 'modkit',
+    version: gameVersion(),
+    content: { root: mods.content, partial: game.content.partial },
+    i18n: { ...game.i18n, root: mods.i18n, template: 'i18n/template.json' },
+    art: { ...game.art, sheets },
+    mods,
+    base: { content: 'base/content.json' },
+    writable: ['**'],
+  };
+  delete descriptor.builtContent;
+  text(`${EDITOR}/fel-editor.json`, JSON.stringify(descriptor, null, 2));
+  const listed = files
+    .map((file) => file.path)
+    .filter((file) => file.startsWith(`${EDITOR}/`))
+    .map((file) => file.slice(EDITOR.length + 1))
+    .sort();
+  text(`${EDITOR}/index.json`, JSON.stringify(listed, null, 2));
+};
+
 const run = async () => {
   copy('MODDING.md', path.resolve('MODDING.md'));
   addModSkeleton();
@@ -221,6 +304,7 @@ const run = async () => {
   addMapIndex(maps);
   addArtIndex(all);
   await addExample();
+  await addEditorBase();
 
   const kitDir = path.join(OUT_DIR, KIT);
   fs.removeSync(kitDir);

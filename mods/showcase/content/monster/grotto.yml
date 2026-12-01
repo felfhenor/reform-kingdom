@@ -2,7 +2,7 @@
   name: Crystal Elemental
   description: A crystalline elemental. It's hard to tell if it's naturally pink, or if the lighting makes it look that way.
 
-  types: [Humanoid]
+  types: [ Amalgamation ]
 
   sprite: crystal-elemental
   frames: 4

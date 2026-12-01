@@ -1,5 +1,6 @@
 {
   "format": 1,
+  "kind": "game",
   "name": "re:Form Kingdom",
   "content": {
     "root": "gamedata",
@@ -157,7 +158,10 @@
   },
   "i18n": {
     "layout": "split",
-    "root": "gamedata/i18n"
+    "root": "gamedata/i18n",
+    "base": "en",
+    "template": "public/json/i18n/template.json",
+    "sameAsSource": "untranslated"
   },
   "art": {
     "sheets": {
@@ -364,5 +368,21 @@
       }
     ]
   },
-  "writable": ["gamedata/**"]
+  "mods": {
+    "root": "mods",
+    "content": "content",
+    "patchFile": "patches.yml",
+    "i18n": "i18n",
+    "i18nSingle": true,
+    "sprites": {
+      "folder": "sprites/{folder}",
+      "file": "{name}.png",
+      "folders": {
+        "nodebg": "backgrounds"
+      },
+      "frameWidth": 64,
+      "frames": "frames"
+    }
+  },
+  "writable": ["gamedata/**", "mods/**"]
 }

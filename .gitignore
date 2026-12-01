@@ -75,3 +75,6 @@ scripts/capsule/output/
 
 # Steam specific files
 *.vdf
+
+# Local deploy credentials (README, Publishing the Mod Kit)
+/.env

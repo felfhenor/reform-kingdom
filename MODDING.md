@@ -48,6 +48,16 @@ To rapidly develop mods on desktop, keep your mod folder in the mods folder, sta
 
 If you want to make map edits easier, go to Settings > Misc > Show Map Coordinates to toggle on a tooltip when you hover in the map to see x/y coordinates as well as real x/y (multiplied by 64). This will make placing things on existing maps way, way easier.
 
+## Editing in the Browser
+
+You can also edit mods without touching YAML at [the content editor](https://modding.felfhenor.com).
+
+- Open Mod - re:Form Kingdom picks your mod folder
+- New Mod... - starts a content mod or a translation mod in an empty folder
+- Changing a base-game entry writes only what you changed into `content/<type>/patches.yml`
+- Add Sprite... - lets you add custom art
+- For translation mods, the editor shows each line as missing, untranslated, out of date (the English changed) or done
+
 ## Mods & Savefiles
 
 - Mods that have "New Games" ticked will be used when a new game starts. These can be reordered to specify mod load order. Order is only important when it comes to edits - a later mod will apply it's changes last.

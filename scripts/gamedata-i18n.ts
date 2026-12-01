@@ -8,7 +8,10 @@ import * as yaml from 'js-yaml';
 import path from 'path';
 import rec from 'recursive-readdir';
 import { CONTENT_OUT_DIR } from './content-out-dir';
-import { i18nTiledObjectNames } from '@helpers/i18n/i18n-fields';
+import {
+  i18nContentFields,
+  i18nTiledObjectNames,
+} from '@helpers/i18n/i18n-fields';
 import { writeJsonIfChanged } from './write-json-if-changed';
 
 import { I18N_DIR } from './i18n-dir';
@@ -161,6 +164,28 @@ const pruneContent = (
   };
 };
 
+// Every source string in one file, for the content editor's translation view (it can't run i18nContentFields).
+const writeTemplate = (
+  languages: I18nLanguageData[],
+  allData: Record<string, any[]>,
+) => {
+  const english = languages.find((lang) => lang.locale === BASE_LOCALE);
+  const content = Object.fromEntries(
+    Object.entries(allData).map(([type, entries]) => [
+      type,
+      Object.fromEntries(
+        entries.map((entry) => [entry.name, i18nContentFields(entry, type)]),
+      ),
+    ]),
+  );
+  const nodes = Object.fromEntries(mapNodeNames().map((name) => [name, name]));
+  writeJsonIfChanged(`${I18N_OUT_DIR}/template.json`, {
+    ui: english?.ui ?? {},
+    content,
+    extra: { 'nodes.yml': nodes },
+  });
+};
+
 export const writeI18n = (
   languages: I18nLanguageData[],
   allData: Record<string, any[]>,
@@ -176,6 +201,7 @@ export const writeI18n = (
     ({ locale, languageName }) => ({ locale, languageName }),
   );
   writeJsonIfChanged(`${I18N_OUT_DIR}/languages.json`, index);
+  writeTemplate(languages, allData);
   console.log(
     `Built ${languages.length} language(s): ${languages.map((lang) => lang.locale).join(', ')}`,
   );

@@ -26,6 +26,8 @@
     "mods:kit": "ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/mods-kit",
     "mods:pack": "ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/mods-pack",
     "mods:validate": "ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/mods-validate",
+    "mods:deploy": "ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/mods-deploy",
+    "deploy:modkit": "npm run mods:kit && npm run mods:deploy",
     "i18n:fill": "ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/i18n-fill",
     "i18n:extract-templates": "ts-node --project tsconfig.scripts.json scripts/i18n-extract-templates",
     "i18n:extract-messages": "ts-node --project tsconfig.scripts.json scripts/i18n-extract-messages",

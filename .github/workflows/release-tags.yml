@@ -73,6 +73,12 @@ jobs:
           tag: ${{ github.ref }}
           overwrite: true
 
+      - name: Keep Mod Kit for Cloudflare
+        uses: actions/upload-artifact@v4
+        with:
+          name: reform-modkit
+          path: ./dist/mods/
+
       - name: Build Blog Post for Version Update
         run: npm run build:blogpost
 
@@ -92,6 +98,41 @@ jobs:
           user_name: "seiyria"
           commit_message: "Add version notes"
           destination_branch: master
+
+  # Its own job so a failed upload doesn't hold back the Windows builds. Setup: README, Publishing the Mod Kit.
+  publish-modkit:
+    needs: [build]
+    name: Publish Mod Kit to Cloudflare
+
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        node-version: [26.0.0]
+
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v1
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - run: npm install
+
+      - name: Load Mod Kit
+        uses: actions/download-artifact@v4
+        with:
+          name: reform-modkit
+          path: ./dist/mods/
+
+      - run: npm run mods:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES_MODKIT_PROJECT: ${{ vars.PAGES_MODKIT_PROJECT }}
+          EDITOR_ORIGIN: ${{ vars.EDITOR_ORIGIN }}
 
   publish-windows:
     needs: [build]

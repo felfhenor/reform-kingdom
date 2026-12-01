@@ -130,6 +130,28 @@ This will run the simulator to verify different parties and see how far they get
 
 Scenarios (comp x strategy x trial) run across a pool of worker processes, one per CPU core by default - pass `--workers=1` to run everything serially in a single process instead (useful for debugging with breakpoints, since a forked worker can't be attached to the same way).
 
+## Publishing the Mod Kit
+
+Every release (a `v*` tag) uploads the mod kit to its own Cloudflare Pages project, so the hosted content editor can load the game as a modder's base and link the zip. The release still attaches `reform-modkit.zip` to the GitHub release too. The "Publish Mod Kit to Cloudflare" job in `release-tags.yml` does this, and it fails on its own without holding back the Windows builds.
+
+One-time setup:
+
+1. **Account ID:** in the Cloudflare dashboard, open Workers & Pages and copy "Account ID" from the right sidebar.
+2. **API token:** My Profile > API Tokens > Create Token > Create Custom Token. Give it Account > Cloudflare Pages > Edit, scoped to your account. Copy the token right away, since it's only shown once.
+3. **Pages project:** Workers & Pages > Create > Pages > Upload assets (not Connect to Git), or run `npx wrangler pages project create <name> --production-branch master`. The name you pick is `PAGES_MODKIT_PROJECT`.
+4. **GitHub:** repo Settings > Secrets and variables > Actions.
+   - Secrets tab: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+   - Variables tab: `PAGES_MODKIT_PROJECT`, and `EDITOR_ORIGIN` set to the editor's address (`https://modding.felfhenor.com`). Only that site is allowed to read the kit.
+5. **Check it:** push a tag, or run it from your machine first (below). The job prints the `*.pages.dev` address.
+
+To publish from your machine, put the same four values in a `.env` file at the repo root (it's gitignored) and run `npm run deploy:modkit`. `npm run deploy:modkit -- --dry-run` shows the upload command without sending anything.
+
+If it fails:
+
+- 403 or "Authentication error": the token is missing the Cloudflare Pages Edit permission.
+- "Project not found": `PAGES_MODKIT_PROJECT` doesn't match the project's name.
+- The account looks wrong: `CLOUDFLARE_ACCOUNT_ID` is from a different account than the token.
+
 ## Good-To-Knows
 
 - To see the above, visit `/debug`. It's much more easily digestible than a bunch of CLI scripts.
