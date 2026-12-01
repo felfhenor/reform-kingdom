@@ -382,6 +382,91 @@
       },
       "frameWidth": 64,
       "frames": "frames"
+    },
+    "maps": "maps"
+  },
+  "maps": {
+    "root": "gamemaps",
+    "hidden": ["Template"],
+    "tilesets": "public/mapdata",
+    "nodeLayer": "Explore Nodes",
+    "nodeTypes": {
+      "ExploreNode": {
+        "content": "encounter"
+      },
+      "ExploreRandomNode": {
+        "content": "encounterrandom"
+      },
+      "GatherNode": {
+        "content": "gathering"
+      },
+      "CaravanNode": {
+        "content": "caravan"
+      },
+      "Shrine": {
+        "content": "shrine"
+      },
+      "Outpost": {
+        "content": "outpost"
+      },
+      "Trainer": {
+        "content": "trainer"
+      },
+      "ExchangeNode": {
+        "content": "exchangenode"
+      },
+      "NonPlayerKingdom": {
+        "content": "town"
+      },
+      "CollectibleGate": {
+        "content": "collectiblegate"
+      },
+      "Kingdom": {},
+      "TeleportNode": {}
+    },
+    "overrides": "nodeoverride",
+    "links": [
+      {
+        "nodeType": "TeleportNode",
+        "from": "tag",
+        "to": "toTag"
+      }
+    ],
+    "blocked": {
+      "tiles": ["Dense Tiles"],
+      "objects": ["Dense Objects"]
+    },
+    "refs": [
+      {
+        "type": "region",
+        "field": "mapName",
+        "to": "map"
+      },
+      {
+        "type": "task",
+        "field": "requireMapVisit",
+        "to": "map"
+      },
+      {
+        "type": "rumor",
+        "field": "requireMapVisit",
+        "to": "map"
+      },
+      {
+        "type": "task",
+        "field": "requirement.nodeName",
+        "to": "node"
+      },
+      {
+        "type": "rumor",
+        "field": "subject.nodeName",
+        "to": "node"
+      }
+    ],
+    "template": "Template",
+    "region": {
+      "type": "region",
+      "field": "mapName"
     }
   },
   "writable": ["gamedata/**", "mods/**"]

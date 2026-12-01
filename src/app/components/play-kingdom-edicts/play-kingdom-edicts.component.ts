@@ -56,7 +56,9 @@ import type { EdictKind } from '@interfaces';
         </span>
       }
 
-      <div class="flex flex-col gap-2 h-full overflow-y-auto pb-2">
+      <div
+        class="flex flex-col gap-2 h-full overflow-y-auto pb-2 ff-scroll-gutter"
+      >
         @for (edict of edicts; track edict.id) {
           <div
             ffFocusRow

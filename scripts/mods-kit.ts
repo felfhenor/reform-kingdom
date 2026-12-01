@@ -66,7 +66,7 @@ const addModSkeleton = () => {
 };
 
 // Tiled needs the tilesets on disk to open a map; the game swaps in its own by file name.
-const kitMapJson = (map: { tilesets: { source?: string }[] }) =>
+const kitMapJson = (map: { tilesets: { source?: string }[] }, indent = 1) =>
   JSON.stringify(
     {
       ...map,
@@ -77,7 +77,7 @@ const kitMapJson = (map: { tilesets: { source?: string }[] }) =>
       ),
     },
     null,
-    1,
+    indent,
   );
 
 const addTilesets = (modDir: string) =>
@@ -269,6 +269,16 @@ const addEditorBase = async () => {
   );
   copy(`${EDITOR}/i18n/template.json`, path.resolve(game.i18n.template));
   text(`${EDITOR}/base/content.json`, JSON.stringify(await readAuthored()));
+  // Compact, since the hosted editor downloads them; Tiled opens them all the same.
+  fs.readdirSync(path.resolve(game.maps.root))
+    .filter((file) => file.endsWith('.json'))
+    .forEach((file) =>
+      text(
+        `${EDITOR}/maps/${file}`,
+        kitMapJson(fs.readJsonSync(path.resolve(game.maps.root, file)), 0),
+      ),
+    );
+  addTilesets(EDITOR);
   // A kit's mods are the folder being edited, so there's no mods folder to point at.
   const mods = { ...game.mods };
   delete mods.root;
@@ -279,6 +289,7 @@ const addEditorBase = async () => {
     content: { root: mods.content, partial: game.content.partial },
     i18n: { ...game.i18n, root: mods.i18n, template: 'i18n/template.json' },
     art: { ...game.art, sheets },
+    maps: { ...game.maps, root: 'maps', tilesets: 'maps/tilesets' },
     mods,
     base: { content: 'base/content.json' },
     writable: ['**'],

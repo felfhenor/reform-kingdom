@@ -276,15 +276,15 @@
          "source":"..\/public\/mapdata\/landmarks.tsj"
         }, 
         {
-         "firstgid":452,
+         "firstgid":459,
          "source":"..\/public\/mapdata\/paths.tsj"
         }, 
         {
-         "firstgid":532,
+         "firstgid":539,
          "source":"..\/public\/mapdata\/trees.tsj"
         }, 
         {
-         "firstgid":628,
+         "firstgid":635,
          "source":"..\/public\/mapdata\/water.tsj"
         }],
  "tilewidth":64,

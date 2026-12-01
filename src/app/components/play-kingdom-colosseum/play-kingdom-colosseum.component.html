@@ -183,7 +183,9 @@
         </ff-blank-slate>
       } @else {
         @let result = summary();
-        <div class="flex flex-col gap-4 overflow-y-auto min-h-0">
+        <div
+          class="flex flex-col gap-4 overflow-y-auto min-h-0 ff-scroll-gutter"
+        >
           @let location = batchLocation();
           <div class="card shadow-sm relative">
             @if (location?.background; as bg) {
@@ -565,7 +567,10 @@
           }
         </div>
 
-        <div class="flex-1 min-h-0 overflow-y-auto" [ffFocusOnChange]="char.id">
+        <div
+          class="flex-1 min-h-0 overflow-y-auto ff-scroll-gutter"
+          [ffFocusOnChange]="char.id"
+        >
           @switch (heroTab()) {
             @case ('job') {
               <div class="flex flex-col gap-2">

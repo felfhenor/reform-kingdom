@@ -22,6 +22,7 @@ reform-modkit/
     i18n/nodes.yml           map node names
     i18n/content/<type>.yml  content text, keyed by English name
   examples/showcase/         a complete mod that uses every feature below
+  editor/                    what the content editor reads
   reference/
     content/<type>.yml       the name and id of every base-game entry
     maps.yml                 every base map, its size and its node names
@@ -52,10 +53,12 @@ If you want to make map edits easier, go to Settings > Misc > Show Map Coordinat
 
 You can also edit mods without touching YAML at [the content editor](https://modding.felfhenor.com).
 
-- Open Mod - re:Form Kingdom picks your mod folder
+- Open Folder - pick your mod folder (an unzipped mod.io download works too), then pick re:Form Kingdom as its game
 - New Mod... - starts a content mod or a translation mod in an empty folder
 - Changing a base-game entry writes only what you changed into `content/<type>/patches.yml`
 - Add Sprite... - lets you add custom art
+- Maps (in the menu under the mod's name) - shows the base maps and yours. Add a node to a base map and click where it goes, and the editor writes it into `maps/<map>.patch.yml`
+- New Map... - starts a map from the game's template, copies the tilesets in so Tiled can open it, and adds a region for it
 - For translation mods, the editor shows each line as missing, untranslated, out of date (the English changed) or done
 
 ## Mods & Savefiles
@@ -126,6 +129,7 @@ Maps are made in [Tiled 1.12.2](https://www.mapeditor.org/2026/05/27/tiled-1-12-
 - Other `tsj` files can be your custom art (as above). Do not name them like the existing games `tsj` files.
 - Mod maps cannot use names of existing maps. If you want to patch a map, add content like how the `showcase` mod does it: `<map>.patch.yml` and put the new entries in there.
 - Add a `region` entry with `mapName` set to the maps file name (without `.json`), then give it a description and such.
+- The base maps are in the mod kit's `editor/maps/` folder, if you want to see how something was put together.
 
 ### Map Layers
 
