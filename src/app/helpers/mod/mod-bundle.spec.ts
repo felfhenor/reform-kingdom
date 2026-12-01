@@ -210,6 +210,65 @@ describe('modBundleParse translations', () => {
   });
 });
 
+describe('content mod translations', () => {
+  const CONTENT = text('mod.yml', 'id: grotto\nname: Grotto\nversion: 1');
+
+  it('reads each i18n/<locale>/ folder without a language.yml', () => {
+    const { bundle, errors, warnings } = modBundleParse(
+      [
+        CONTENT,
+        text('i18n/fr/content/item.yml', 'Gem:\n  name: Gemme'),
+        text('i18n/pt-BR/nodes.yml', 'Grotto Mouth: Boca da Gruta'),
+      ],
+      io,
+    );
+
+    expect(errors).toEqual([]);
+    expect(warnings).toEqual([]);
+    expect(bundle?.translations).toBeUndefined();
+    expect(bundle?.localeTranslations?.['fr']?.content).toEqual({
+      item: { Gem: { name: 'Gemme' } },
+    });
+    expect(bundle?.localeTranslations?.['pt-BR']?.nodes).toEqual({
+      'Grotto Mouth': 'Boca da Gruta',
+    });
+  });
+
+  it('skips what the game would misread, with a warning rather than dropping the mod', () => {
+    const { bundle, errors, warnings } = modBundleParse(
+      [
+        CONTENT,
+        text('i18n/language.yml', 'locale: fr\nlanguageName: Français'),
+        text('i18n/content/item.yml', 'Gem:\n  name: Gemme'),
+        text('i18n/pt-br/nodes.yml', 'A: B'),
+        text('i18n/en/nodes.yml', 'A: B'),
+        text('i18n/fr/ui.yml', 'menu:\n  play: Jouer'),
+        text('i18n/.removeme', ''),
+      ],
+      io,
+    );
+
+    expect(errors).toEqual([]);
+    expect(bundle?.localeTranslations).toEqual({});
+    expect(warnings).toEqual([
+      expect.stringContaining('i18n/language.yml: skipped'),
+      'i18n/content/: skipped; "content" isn\'t a locale folder (like fr or pt-BR).',
+      'i18n/pt-br/: skipped; "pt-br" isn\'t a locale folder (like fr or pt-BR).',
+      'i18n/en/: skipped; English comes from the entries.',
+      expect.stringContaining("i18n/fr/ui.yml: skipped; a content mod can't"),
+    ]);
+  });
+
+  it('reports bad lines inside a locale as that locale’s errors', () => {
+    const { errors } = modBundleParse(
+      [CONTENT, text('i18n/fr/content/nothing.yml', 'X:\n  name: Y')],
+      io,
+    );
+
+    expect(errors).toEqual([expect.stringMatching(/^i18n\/fr: /)]);
+  });
+});
+
 describe('modPngWidth', () => {
   it('reads the IHDR width', () => {
     expect(modPngWidth(png('a.png', 64))).toBe(64);

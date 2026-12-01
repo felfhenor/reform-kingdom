@@ -54,11 +54,15 @@ export type ModBundle = {
   mapPatches: ModMapPatch[];
   sprites: ModSprite[];
   translations?: I18nLanguageData;
+  // A content mod's own text in other languages, by locale.
+  localeTranslations?: Record<string, I18nLanguageData>;
 };
 
 export type ModBundleParseResult = {
   bundle?: ModBundle;
   errors: string[];
+  // Files the game skips; the mod still loads.
+  warnings?: string[];
 };
 
 export type ModBundleParseIO = {
@@ -93,6 +97,7 @@ export type ModsLiveSnapshot = {
   maps: Map<string, GameMap>;
   sprites: ModSprite[];
   refs: ModRef[];
+  localeTables: Record<string, I18nLanguageData>[];
 };
 
 export type ModApplyResult = Record<string, string[]>;

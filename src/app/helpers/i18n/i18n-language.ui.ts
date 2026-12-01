@@ -1,5 +1,5 @@
-import { i18nLayersApply } from '@helpers/i18n/i18n';
 import {
+  languageBaseFollow,
   I18N_BASE_LOCALE,
   setI18nBaseLayers,
   setI18nLanguages,
@@ -34,5 +34,5 @@ export function languageBaseApply(
 ): void {
   setI18nLanguages(languages);
   setI18nBaseLayers(layers);
-  i18nLayersApply(layers);
+  languageBaseFollow();
 }

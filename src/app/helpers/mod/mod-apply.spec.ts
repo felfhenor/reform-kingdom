@@ -9,9 +9,11 @@ import { ensureItem } from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { allMaps, mapsSnapshotBase } from '@helpers/maps';
 import { modsApply, modsApplyDryRun, modsReset } from '@helpers/mod/mod-apply';
+import { modLocaleTables } from '@helpers/mod/mod-i18n';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { modSprites } from '@helpers/mod/mod-sprites';
 import type {
+  I18nLanguageData,
   IsContentItem,
   ItemContent,
   ItemId,
@@ -179,6 +181,18 @@ describe('modsApply art checks', () => {
     modsApplyDryRun([bundle({ item: [{ id: 'gem', name: 'Gem' }] })]);
 
     expect(getEntry('Gem')).toBeUndefined();
+  });
+
+  it("carries a mod's translations while applied, and only then", () => {
+    const fr = { locale: 'fr' } as I18nLanguageData;
+    const live = modLocaleTables();
+    modsApplyDryRun([bundle({}, { localeTranslations: { fr } })]);
+    expect(modLocaleTables()).toBe(live);
+
+    modsApply([bundle({}, { localeTranslations: { fr } })]);
+    expect(modLocaleTables()).toEqual([{ fr }]);
+    modsReset();
+    expect(modLocaleTables()).toEqual([]);
   });
 });
 

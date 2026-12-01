@@ -30,3 +30,8 @@ app-game {
   --btn-color: var(--color-error);
   --btn-fg: var(--color-error-content);
 }
+
+// Rarity outlines draw 2px outside each slot, so inset the library's item grid to land them on the header's edges.
+ff-page-paged-grid .ff-focus-zone {
+  padding-inline: calc(0.5rem + 2px);
+}

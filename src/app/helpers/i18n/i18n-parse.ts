@@ -20,7 +20,7 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
-function i18nCanonicalLocale(locale: string): string | undefined {
+export function i18nCanonicalLocale(locale: string): string | undefined {
   try {
     return Intl.getCanonicalLocales(locale)[0];
   } catch {
@@ -181,14 +181,17 @@ function i18nNodesParse(raw: unknown, errors: string[]): I18nFlatStrings {
 }
 
 // Docs are parsed YAML keyed by path inside the language folder: language.yml, ui.yml, nodes.yml, content/<type>.yml.
+// `given` stands in for language.yml: a content mod's locale folders add to a language rather than define one.
 export function i18nLanguageParse(
   docs: Record<string, unknown>,
   contentTypes: string[],
+  given?: I18nLanguageInfo,
 ): I18nParseResult {
   const errors: string[] = [];
-  if (!('language.yml' in docs)) return { errors: ['Missing language.yml.'] };
+  if (!given && !('language.yml' in docs))
+    return { errors: ['Missing language.yml.'] };
 
-  const info = i18nLanguageInfoParse(docs['language.yml'], errors);
+  const info = given ?? i18nLanguageInfoParse(docs['language.yml'], errors);
   if (!info) return { errors };
 
   const { content, sources } = i18nContentParse(docs, contentTypes, errors);

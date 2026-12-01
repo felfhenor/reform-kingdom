@@ -50,7 +50,8 @@
     },
     {
       "type": "encounterrandom",
-      "schema": "schemas/encounterrandom.schema.json"
+      "schema": "schemas/encounterrandom.schema.json",
+      "i18n": ["name", "description", "fights.*.postFightWhisper"]
     },
     {
       "type": "equipment",
@@ -161,7 +162,8 @@
     "root": "gamedata/i18n",
     "base": "en",
     "template": "public/json/i18n/template.json",
-    "sameAsSource": "untranslated"
+    "sameAsSource": "untranslated",
+    "nodes": "nodes.yml"
   },
   "art": {
     "sheets": {

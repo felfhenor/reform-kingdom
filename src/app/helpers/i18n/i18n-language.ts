@@ -1,6 +1,8 @@
 import type { Signal } from '@angular/core';
-import { signal } from '@angular/core';
-import { i18nLayersApply } from '@helpers/i18n/i18n';
+import { computed, signal } from '@angular/core';
+import { i18nLayersFollow } from '@helpers/i18n/i18n';
+import { i18nStaleDrop, i18nStaleFields } from '@helpers/i18n/i18n-stale';
+import { modLocaleTables } from '@helpers/mod/mod-i18n';
 import { getOption, setOption } from '@helpers/state-options';
 import type {
   I18nLanguageData,
@@ -45,10 +47,45 @@ export function setI18nBaseLayers(layers: I18nLanguageData[]): void {
   _i18nBaseLayers.set(layers);
 }
 
+const _i18nModLanguage = signal<I18nLanguageData | undefined>(undefined);
+const _i18nEnglishOnly = signal(false);
+
+// English, the game's own locale, the applied content mods' text in that locale, then a translation mod. A mod's
+// changed text drops the older translations of it, so it shows in the mod's English until the mod translates it.
+const i18nComposedLayers = computed(() => {
+  const englishOnly = _i18nEnglishOnly();
+  const base = englishOnly ? _i18nBaseLayers().slice(0, 1) : _i18nBaseLayers();
+  const translation = englishOnly ? undefined : _i18nModLanguage();
+  const locale = (translation ?? base.at(-1))?.locale ?? I18N_BASE_LOCALE;
+  const own = modLocaleTables().flatMap((tables) =>
+    tables[locale] ? [tables[locale]] : [],
+  );
+  const stale = i18nStaleFields();
+  const drop = (layer: I18nLanguageData) => i18nStaleDrop(layer, stale);
+  return [
+    ...base.map(drop),
+    ...own,
+    ...(translation ? [drop(translation)] : []),
+  ];
+});
+
+function languageFollow(
+  englishOnly: boolean,
+  translation?: I18nLanguageData,
+): void {
+  _i18nEnglishOnly.set(englishOnly);
+  _i18nModLanguage.set(translation);
+  i18nLayersFollow(i18nComposedLayers);
+}
+
+export function languageBaseFollow(): void {
+  languageFollow(false);
+}
+
 export function languageEnglishOnlyApply(): void {
-  i18nLayersApply(_i18nBaseLayers().slice(0, 1));
+  languageFollow(true);
 }
 
 export function languageModApply(translations: I18nLanguageData): void {
-  i18nLayersApply([..._i18nBaseLayers(), translations]);
+  languageFollow(false, translations);
 }

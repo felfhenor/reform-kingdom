@@ -1,11 +1,16 @@
 import fs from 'fs-extra';
 import path from 'path';
-import { modDirFiles, modDirs, zipModFiles } from './mods-files';
+import {
+  modDirFiles,
+  modDirs,
+  modMapsPortable,
+  zipModFiles,
+} from './mods-files';
 
 const OUT_DIR = path.resolve('dist/mods');
 
 const pack = async (name: string) => {
-  const zip = await zipModFiles(await modDirFiles(name));
+  const zip = await zipModFiles(modMapsPortable(await modDirFiles(name)));
   fs.writeFileSync(path.join(OUT_DIR, `${name}.zip`), zip);
   console.log(`Packed ${name} -> dist/mods/${name}.zip`);
 };

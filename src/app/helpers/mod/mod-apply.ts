@@ -14,6 +14,7 @@ import {
   modsAppliedRefs,
   setModsAppliedRefs,
 } from '@helpers/mod/mod-registry';
+import { modLocaleTables, setModLocaleTables } from '@helpers/mod/mod-i18n';
 import { modSprites, setModSprites } from '@helpers/mod/mod-sprites';
 import type { ModApplyResult, ModBundle, ModsLiveSnapshot } from '@interfaces';
 
@@ -21,6 +22,7 @@ export function modsReset(): void {
   contentRestoreBase();
   mapsRestoreBase();
   setModSprites([]);
+  setModLocaleTables([]);
   setModsAppliedRefs([]);
 }
 
@@ -32,6 +34,7 @@ export function modsLiveCapture(): ModsLiveSnapshot {
     maps: allMaps(),
     sprites: [...modSprites().values()],
     refs: modsAppliedRefs(),
+    localeTables: modLocaleTables(),
   };
 }
 
@@ -40,6 +43,7 @@ export function modsLiveRestore(snapshot: ModsLiveSnapshot): void {
   setAllIdsByName(snapshot.idsByName);
   setAllMaps(snapshot.maps);
   setModSprites(snapshot.sprites);
+  setModLocaleTables(snapshot.localeTables);
   setModsAppliedRefs(snapshot.refs);
 }
 
@@ -60,6 +64,7 @@ export function modsApply(bundles: ModBundle[]): ModApplyResult {
     });
 
   setModSprites(bundles.flatMap((bundle) => bundle.sprites));
+  setModLocaleTables(bundles.map((bundle) => bundle.localeTranslations ?? {}));
   setModsAppliedRefs(bundles.map(modRefOf));
   return result;
 }

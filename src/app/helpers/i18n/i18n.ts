@@ -1,5 +1,5 @@
 import type { Signal } from '@angular/core';
-import { signal } from '@angular/core';
+import { computed, signal } from '@angular/core';
 import { ffFillPlaceholders } from '@felfhenor/ui/core';
 import type {
   I18nContentTranslations,
@@ -13,23 +13,33 @@ import type {
 } from '@interfaces';
 import { merge } from 'es-toolkit/compat';
 
-const _i18nLocale = signal<string>('en');
-export const i18nLocale: Signal<string> = _i18nLocale.asReadonly();
+// A fixed list, or one that follows the language and the applied mods; every table below derives from it.
+const _i18nLayerSource = signal<Signal<I18nLanguageData[]>>(signal([]));
+const i18nLayers = computed(() => _i18nLayerSource()());
 
-const _i18nUi = signal<I18nFlatStrings>({});
-const _i18nContent = signal<I18nContentTranslations>({});
-export const i18nContent: Signal<I18nContentTranslations> =
-  _i18nContent.asReadonly();
+const _i18nLocale = computed(() => i18nLayers().at(-1)?.locale ?? 'en');
+export const i18nLocale: Signal<string> = _i18nLocale;
 
-const _i18nNodes = signal<I18nFlatStrings>({});
-export const i18nNodes: Signal<I18nFlatStrings> = _i18nNodes.asReadonly();
+const _i18nUi = computed<I18nFlatStrings>(() =>
+  Object.assign({}, ...i18nLayers().map((layer) => layer.ui)),
+);
+const _i18nContent = computed<I18nContentTranslations>(() =>
+  merge({}, ...i18nLayers().map((layer) => layer.content)),
+);
+export const i18nContent: Signal<I18nContentTranslations> = _i18nContent;
+
+const _i18nNodes = computed<I18nFlatStrings>(() =>
+  Object.assign({}, ...i18nLayers().map((layer) => layer.nodes)),
+);
+export const i18nNodes: Signal<I18nFlatStrings> = _i18nNodes;
 
 // Later layers win, so English goes first and a partial translation falls back to it line by line.
 export function i18nLayersApply(layers: I18nLanguageData[]): void {
-  _i18nUi.set(Object.assign({}, ...layers.map((layer) => layer.ui)));
-  _i18nContent.set(merge({}, ...layers.map((layer) => layer.content)));
-  _i18nNodes.set(Object.assign({}, ...layers.map((layer) => layer.nodes)));
-  _i18nLocale.set(layers.at(-1)?.locale ?? 'en');
+  _i18nLayerSource.set(signal(layers));
+}
+
+export function i18nLayersFollow(layers: Signal<I18nLanguageData[]>): void {
+  _i18nLayerSource.set(layers);
 }
 
 export function t(key: I18nKey, params?: I18nParams): string {

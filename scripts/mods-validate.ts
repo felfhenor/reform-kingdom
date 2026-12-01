@@ -3,7 +3,7 @@ import {
   getEntriesByType,
 } from '@helpers/content/content';
 import { i18nValidate } from '@helpers/i18n/i18n-validate';
-import { baseTilesetGet, mapsSnapshotBase } from '@helpers/maps';
+import { allMaps, baseTilesetGet, mapsSnapshotBase } from '@helpers/maps';
 import { modsApply, modsApplyErrors } from '@helpers/mod/mod-apply';
 import { modBundleParse } from '@helpers/mod/mod-bundle';
 import type {
@@ -32,8 +32,17 @@ const mapNodeNames = (): string[] =>
     fs.readJsonSync('public/json/all-maps.json') as Record<string, TiledMap>,
   ).flatMap(i18nTiledObjectNames);
 
+// The maps as applied, so a content mod's own map nodes count as known names.
+const liveNodeNames = (): string[] =>
+  [...allMaps().values()].flatMap((map) =>
+    i18nTiledObjectNames(map.data as TiledMap),
+  );
+
 // Unknown lines only warn, since a translation can outlive content a game update removed.
-const validateTranslations = (translations: I18nLanguageData): string[] => {
+const validateTranslations = (
+  translations: I18nLanguageData,
+  nodeNames = mapNodeNames(),
+): string[] => {
   const { errors, warnings } = i18nValidate(
     translations,
     englishLanguage().ui,
@@ -41,17 +50,27 @@ const validateTranslations = (translations: I18nLanguageData): string[] => {
       getEntriesByType<IsContentItem>(type as ContentType).find(
         (entry) => entry.name === name,
       ) as Record<string, unknown> | undefined,
-    mapNodeNames(),
+    nodeNames,
   );
   warnings.forEach((warning) => console.log(`  ~ ${warning}`));
   return errors;
 };
 
 const validate = async (name: string): Promise<string[]> => {
-  const { bundle, errors } = modBundleParse(await modDirFiles(name), io);
+  const parsed = modBundleParse(await modDirFiles(name), io);
+  (parsed.warnings ?? []).forEach((warning) => console.log(`  ~ ${warning}`));
+  const { bundle, errors } = parsed;
   if (!bundle || errors.length > 0) return errors;
   if (bundle.translations) return validateTranslations(bundle.translations);
-  return modsApplyErrors(modsApply([bundle]));
+  const applyErrors = modsApplyErrors(modsApply([bundle]));
+  if (applyErrors.length > 0) return applyErrors;
+  // Checked with the mod applied, so its own entries and map nodes are the English they translate.
+  return Object.entries(bundle.localeTranslations ?? {}).flatMap(
+    ([locale, translations]) =>
+      validateTranslations(translations, liveNodeNames()).map(
+        (error) => `i18n/${locale}: ${error}`,
+      ),
+  );
 };
 
 const run = async () => {

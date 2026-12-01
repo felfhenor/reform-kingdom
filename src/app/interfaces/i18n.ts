@@ -38,6 +38,12 @@ export type I18nLanguageInfo = {
   languageName: string;
 };
 
+// Per content type and English name, the field paths a mod changed and their new English.
+export type I18nStaleFields = Record<
+  string,
+  Record<string, Record<string, string>>
+>;
+
 export type I18nLanguageData = I18nLanguageInfo & {
   ui: I18nFlatStrings;
   content: I18nContentTranslations;

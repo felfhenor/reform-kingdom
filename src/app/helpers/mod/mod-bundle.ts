@@ -1,5 +1,9 @@
 import { contentTypeList } from '@helpers/content/content-initializers';
-import { i18nLanguageParse } from '@helpers/i18n/i18n-parse';
+import { modFileText, modParseData } from '@helpers/mod/mod-file-data';
+import {
+  modLocaleTranslationsParse,
+  modTranslationsParse,
+} from '@helpers/mod/mod-bundle-i18n';
 import {
   MOD_BACKGROUND_SHEET,
   MOD_SPRITE_SIZE,
@@ -7,7 +11,6 @@ import {
 import { tiledTilesetInline } from '@helpers/pixi/tiled-map-inline';
 import { sortBy } from 'es-toolkit/compat';
 import type {
-  I18nLanguageData,
   IsContentItem,
   ModBundle,
   ModBundleParseIO,
@@ -25,12 +28,6 @@ import type {
 const MOD_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const TILESET_NAME_PATTERN = /([^/]+)\.tsj$/;
 const BASE_IMAGE_PATTERN = /(?:^|\/)mapdata\/([^/]+\.png)$/;
-const decoder = new TextDecoder();
-
-export function modFileText(file: ModFile): string {
-  return decoder.decode(file.data);
-}
-
 // Zips often wrap everything in one top-level folder; strip it so paths start at the mod root.
 export function modFilesNormalize(files: ModFile[]): ModFile[] {
   const cleaned = files.map((file) => ({
@@ -45,11 +42,6 @@ export function modFilesNormalize(files: ModFile[]): ModFile[] {
   return cleaned
     .filter((file) => file.path.startsWith(prefix))
     .map((file) => ({ ...file, path: file.path.slice(prefix.length) }));
-}
-
-function modParseData(file: ModFile, io: ModBundleParseIO): unknown {
-  const text = modFileText(file);
-  return file.path.endsWith('.json') ? JSON.parse(text) : io.parseYaml(text);
 }
 
 export function modManifestParse(
@@ -269,33 +261,13 @@ function modMapPatchesParse(
   });
 }
 
-// Same layout and parser as the game's own gamedata/i18n/<locale> folders.
-function modTranslationsParse(
-  files: ModFile[],
-  contentTypes: string[],
-  io: ModBundleParseIO,
-  errors: string[],
-): I18nLanguageData | undefined {
-  const docs: Record<string, unknown> = {};
-  files.forEach((file) => {
-    const path = /^i18n\/(.+\.ya?ml)$/.exec(file.path)?.[1];
-    // A translator may leave a file empty; that's "nothing translated", not an error.
-    if (path && modFileText(file).trim() !== '') {
-      docs[path] = modParseData(file, io);
-    }
-  });
-
-  const result = i18nLanguageParse(docs, contentTypes);
-  errors.push(...result.errors.map((error) => `i18n: ${error}`));
-  return result.language;
-}
-
 function modBundleBuild(
   manifest: ModManifest,
   files: ModFile[],
   contentTypes: string[],
   io: ModBundleParseIO,
   errors: string[],
+  warnings: string[],
 ): ModBundle {
   return {
     manifest,
@@ -307,6 +279,10 @@ function modBundleBuild(
       manifest.kind === 'i18n'
         ? modTranslationsParse(files, contentTypes, io, errors)
         : undefined,
+    localeTranslations:
+      manifest.kind === 'i18n'
+        ? undefined
+        : modLocaleTranslationsParse(files, contentTypes, io, errors, warnings),
   };
 }
 
@@ -316,6 +292,7 @@ export function modBundleParse(
 ): ModBundleParseResult {
   const contentTypes: string[] = contentTypeList();
   const errors: string[] = [];
+  const warnings: string[] = [];
   const files = modFilesNormalize(rawFiles);
   const manifestFile = files.find((file) => /^mod\.ya?ml$/.test(file.path));
   if (!manifestFile) return { errors: ['Missing mod.yml.'] };
@@ -324,8 +301,15 @@ export function modBundleParse(
     const manifest = modManifestParse(modParseData(manifestFile, io), errors);
     if (!manifest) return { errors };
 
-    const bundle = modBundleBuild(manifest, files, contentTypes, io, errors);
-    return { bundle, errors };
+    const bundle = modBundleBuild(
+      manifest,
+      files,
+      contentTypes,
+      io,
+      errors,
+      warnings,
+    );
+    return { bundle, errors, warnings };
   } catch (err) {
     errors.push(`Could not read mod: ${(err as Error).message}`);
     return { errors };

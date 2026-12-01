@@ -5,14 +5,18 @@ import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
 import path from 'path';
 import { i18nTemplateFiles } from './i18n-template';
-import { modDirFiles, zipModFiles } from './mods-files';
+import {
+  MAPDATA_DIR,
+  modDirFiles,
+  modMapJson as kitMapJson,
+  zipModFiles,
+} from './mods-files';
 import rec from 'recursive-readdir';
 
 // Builds dist/mods/reform-modkit(.zip): the only thing modders get, so it's generated from the game data and never edited by hand.
 const KIT = 'reform-modkit';
 const OUT_DIR = path.resolve('dist/mods');
 const JSON_DIR = path.resolve('public/json');
-const MAPDATA_DIR = path.resolve('public/mapdata');
 const ART_DIR = path.resolve('gameassets');
 const BACKGROUND_DIR = path.resolve('public/asset/nodebg');
 const SAMPLE_BACKGROUND = 'cave-crystal-red.png';
@@ -63,22 +67,8 @@ const addModSkeleton = () => {
   [...artSheets(), 'backgrounds'].forEach((sheet) =>
     text(`${MOD}/sprites/${sheet}/.removeme`, ''),
   );
+  text(`${MOD}/i18n/.removeme`, '');
 };
-
-// Tiled needs the tilesets on disk to open a map; the game swaps in its own by file name.
-const kitMapJson = (map: { tilesets: { source?: string }[] }, indent = 1) =>
-  JSON.stringify(
-    {
-      ...map,
-      tilesets: map.tilesets.map((tileset) =>
-        tileset.source
-          ? { ...tileset, source: `tilesets/${path.basename(tileset.source)}` }
-          : tileset,
-      ),
-    },
-    null,
-    indent,
-  );
 
 const addTilesets = (modDir: string) =>
   fs

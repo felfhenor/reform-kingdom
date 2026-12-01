@@ -15,6 +15,7 @@ reform-modkit/
     sprites/<sheet>/         one folder per art sheet, plus backgrounds/
     maps/MyMap.json          a blank map to start from
     maps/tilesets/           the game's tilesets, so Tiled can open maps
+    i18n/<locale>/           your mod's own text in other languages (see Translating Your Mod)
   my-translation/            a translation mod, already filled with every English line
     mod.yml                  note `kind: i18n`
     i18n/language.yml        locale (e.g. fr, pt-BR) and languageName, in that language
@@ -78,7 +79,7 @@ version: 1.0.0 # bump for every release
 author: Your Name
 description: What your mod adds or changes.
 gameVersion: '0.16.3' # optional; players on another major.minor version see a warning. Make sure you keep it quoted! Unquoted, 0.20 would read as 0.2, which is not the same.
-kind: i18n # only for translation mods (these mods cannot contain content, art, or maps)
+kind: i18n # only for translation mods (these mods cannot contain content, art, or maps; content mods can still carry their own translations)
 ```
 
 ## Content
@@ -201,6 +202,24 @@ Start in the `my-translation` directory. Rename it, set the properties in `mod.y
 - Plural groups in `ui.yml` will follow your language's plural rules. Add as few or many as needed, and remove the ones you won't use.
 - After the game updates, you can run Check Translation from the mods screen by uploading your mod zip file. Anything missing, you can Download Patch to get the correct content.
 - When publishing, use the `Translation` tag on mod.io. This will also let it show up in the demo (the only mods the demo can use are translation mods).
+
+## Translating Your Mod
+
+A content mod can carry its own text in other languages, so players see your new entries in their language too. Put each language in its own folder under `i18n/`, named by its locale (`fr`, `pt-BR`), laid out like a translation mod but without `language.yml` or `ui.yml`:
+
+```
+my-mod/
+  i18n/
+    fr/
+      content/encounter.yml   your entries' text, keyed by English name
+      nodes.yml               your maps' node names
+    pt-BR/
+      content/encounter.yml
+```
+
+- It's used whenever that language is active, whether the game ships it or a translation mod adds it.
+- If your mod changes the text of one of the game's entries and you don't translate it, players see your English instead of the old translation.
+- The content editor's Translations view lists your mod's text per language and shows what's missing. The game skips folders it can't use (like a misnamed locale) rather than refusing the mod.
 
 ## Publishing on mod.io
 

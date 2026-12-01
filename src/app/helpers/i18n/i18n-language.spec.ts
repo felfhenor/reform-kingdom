@@ -3,7 +3,11 @@ import {
   i18nLanguageLayer,
   i18nResetToEnglish,
 } from '@/testing/i18n';
-import { t } from '@helpers/i18n/i18n';
+import { seedContent } from '@/testing/content';
+import { contentSnapshotBase } from '@helpers/content/content';
+import { i18nLocale, t } from '@helpers/i18n/i18n';
+import { contentText } from '@helpers/i18n/i18n-content';
+import { setModLocaleTables } from '@helpers/mod/mod-i18n';
 import {
   languageChoice,
   languageEnglishOnlyApply,
@@ -11,7 +15,12 @@ import {
   setI18nBaseLayers,
 } from '@helpers/i18n/i18n-language';
 import { setOption } from '@helpers/state-options';
-import type { I18nKey, LanguageChoice } from '@interfaces';
+import type {
+  I18nKey,
+  I18nLanguageData,
+  IsContentItem,
+  LanguageChoice,
+} from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
 const key = (k: string) => k as I18nKey;
@@ -51,5 +60,84 @@ describe('layering', () => {
     languageEnglishOnlyApply();
 
     expect(t(key('b'))).toBe('B');
+  });
+});
+
+describe('content mod translations', () => {
+  const den = {
+    id: 'den',
+    name: 'Den',
+    __type: 'encounter',
+    description: 'Old.',
+  } as unknown as IsContentItem;
+  const changedDen = { ...den, description: 'New.' } as IsContentItem;
+  const translationMod = i18nLanguageLayer({
+    content: { encounter: { Den: { name: 'Antre', description: 'Vieux.' } } },
+  });
+
+  function patchedRun(own: Record<string, I18nLanguageData>) {
+    seedContent([den]);
+    contentSnapshotBase();
+    seedContent([changedDen]);
+    setModLocaleTables([own]);
+  }
+
+  afterEach(() => {
+    setModLocaleTables([]);
+    seedContent([]);
+    contentSnapshotBase();
+  });
+
+  it("shows a mod's changed text in its English until the mod translates it", () => {
+    patchedRun({});
+    setI18nBaseLayers([i18nEnglishLayer()]);
+    languageModApply(translationMod);
+
+    expect(contentText(changedDen, 'description')).toBe('New.');
+    expect(contentText(changedDen, 'name')).toBe('Antre');
+  });
+
+  it("lets the mod's own line beat a translation mod's stale one", () => {
+    patchedRun({
+      fr: i18nLanguageLayer({
+        content: { encounter: { Den: { description: 'Nouveau.' } } },
+      }),
+    });
+    setI18nBaseLayers([i18nEnglishLayer()]);
+    languageModApply(translationMod);
+
+    expect(contentText(changedDen, 'description')).toBe('Nouveau.');
+  });
+
+  it('applies a locale only while it is the active one', () => {
+    patchedRun({
+      fr: i18nLanguageLayer({
+        content: { encounter: { Den: { description: 'Nouveau.' } } },
+      }),
+    });
+    setI18nBaseLayers([i18nEnglishLayer()]);
+    languageEnglishOnlyApply();
+
+    expect(contentText(changedDen, 'description')).toBe('New.');
+    expect(i18nLocale()).toBe('en');
+  });
+
+  it('follows the applied mods as they change', () => {
+    seedContent([den]);
+    contentSnapshotBase();
+    setI18nBaseLayers([i18nEnglishLayer(), i18nLanguageLayer({})]);
+    languageModApply(i18nLanguageLayer({}));
+    expect(contentText(den, 'name')).toBe('Den');
+
+    setModLocaleTables([
+      {
+        fr: i18nLanguageLayer({
+          content: { encounter: { Den: { name: 'Tanière' } } },
+        }),
+      },
+    ]);
+    expect(contentText(den, 'name')).toBe('Tanière');
+    setModLocaleTables([]);
+    expect(contentText(den, 'name')).toBe('Den');
   });
 });
