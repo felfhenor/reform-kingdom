@@ -1,4 +1,5 @@
-import { inject, Injectable } from '@angular/core';
+import { DestroyRef, inject, Injectable } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { environment } from '@environments/environment';
 import {
   analyticsEvent$,
@@ -16,6 +17,7 @@ import gameanalytics from 'gameanalytics';
   providedIn: 'root',
 })
 export class AnalyticsService {
+  private destroyRef = inject(DestroyRef);
   private metaService = inject(MetaService);
 
   private analytics: typeof gameanalytics.GameAnalytics;
@@ -39,9 +41,11 @@ export class AnalyticsService {
 
       info('GameAnalytics', 'Started listening for GA design events.');
 
-      analyticsEvent$.subscribe(({ event, value }) => {
-        this.sendDesignEvent(event, value ?? 1);
-      });
+      analyticsEvent$
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe(({ event, value }) => {
+          this.sendDesignEvent(event, value ?? 1);
+        });
     } else {
       info('GameAnalytics', 'Not starting GA. Missing game id and secret id.');
     }

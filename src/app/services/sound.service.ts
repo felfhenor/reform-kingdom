@@ -1,4 +1,12 @@
-import { computed, effect, Injectable, signal } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  Injectable,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { sfx$ } from '@helpers/engine/sfx';
 import { windowFocused } from '@helpers/engine/ui';
 import { getOption } from '@helpers/state-options';
@@ -48,6 +56,7 @@ const BGM_MUFFLE_TIME_CONSTANT = 0.1;
   providedIn: 'root',
 })
 export class SoundService {
+  private destroyRef = inject(DestroyRef);
   private context = new AudioContext();
   // Every source routes through here so a focus mute also silences fading-out BGM and in-flight SFX.
   private masterGain = this.context.createGain();
@@ -118,7 +127,7 @@ export class SoundService {
     await this.loadSFX();
     await this.loadBGM();
 
-    sfx$.subscribe((sfxData) => {
+    sfx$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((sfxData) => {
       const { sfx, rate } = sfxData;
 
       this.playSound(sfx, rate);
@@ -150,10 +159,13 @@ export class SoundService {
     document.addEventListener('mousemove', enableAudio, { once: true });
 
     const onInput = () => void reenableAudio();
-    document.addEventListener('click', onInput, { capture: true });
-    document.addEventListener('keydown', onInput, { capture: true });
-    document.addEventListener('touchstart', onInput, { capture: true });
-    document.addEventListener('mousemove', onInput, { capture: true });
+    const listening = new AbortController();
+    this.destroyRef.onDestroy(() => listening.abort());
+    for (const event of ['click', 'keydown', 'touchstart', 'mousemove'])
+      document.addEventListener(event, onInput, {
+        capture: true,
+        signal: listening.signal,
+      });
   }
 
   private async loadSFX() {

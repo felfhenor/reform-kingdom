@@ -10,6 +10,7 @@ const typescriptPaths = require('eslint-plugin-typescript-paths');
 const importPlugin = require('eslint-plugin-import');
 const tsParser = require('@typescript-eslint/parser');
 const angularMemberOrder = require('./eslint-rules/angular-member-order');
+const angularTeardown = require('./eslint-rules/angular-teardown');
 const buttonFFButton = require('./eslint-rules/button-ffbutton');
 const noRounded = require('./eslint-rules/no-rounded');
 
@@ -54,7 +55,12 @@ module.exports = defineConfig([
     plugins: {
       'typescript-paths': typescriptPaths,
       imports: importPlugin,
-      local: { rules: { 'angular-member-order': angularMemberOrder } },
+      local: {
+        rules: {
+          'angular-member-order': angularMemberOrder,
+          'angular-teardown': angularTeardown,
+        },
+      },
       'simple-import-sort': simpleImportSort,
     },
     settings: {
@@ -88,6 +94,7 @@ module.exports = defineConfig([
       ],
       '@typescript-eslint/member-ordering': 'off',
       'local/angular-member-order': 'error',
+      'local/angular-teardown': 'error',
       '@typescript-eslint/no-unused-vars': 'error',
       '@typescript-eslint/prefer-for-of': 'off',
       'no-underscore-dangle': 'off',

@@ -167,16 +167,18 @@ export class GamestateService {
 
     void runLoop(1);
 
-    interval(GAMELOOP_INTERVAL_MS).subscribe(() => {
-      if (lastRunTime <= 0 || !this.hasLoaded() || isRunning) return;
+    interval(GAMELOOP_INTERVAL_MS)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        if (lastRunTime <= 0 || !this.hasLoaded() || isRunning) return;
 
-      if (!ffIsPageVisible() && !getOption('runInBackground')) {
-        return;
-      }
+        if (!ffIsPageVisible() && !getOption('runInBackground')) {
+          return;
+        }
 
-      const secondsElapsed = Math.round((Date.now() - lastRunTime) / 1000);
+        const secondsElapsed = Math.round((Date.now() - lastRunTime) / 1000);
 
-      void runLoop(secondsElapsed);
-    });
+        void runLoop(secondsElapsed);
+      });
   }
 }

@@ -7,6 +7,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Event } from '@angular/router';
 import { NavigationEnd, Router } from '@angular/router';
 import type { FFGamepadAction } from '@felfhenor/ui';
@@ -116,7 +117,7 @@ export class TutorialOverlayComponent {
   });
 
   constructor() {
-    this.router.events.subscribe((event: Event) => {
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event: Event) => {
       if (!(event instanceof NavigationEnd)) return;
       this.isInGameRoute.set(event.url.includes('/game'));
     });

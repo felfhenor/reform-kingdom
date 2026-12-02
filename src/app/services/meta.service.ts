@@ -1,4 +1,11 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  inject,
+  Injectable,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { environment } from '@environments/environment';
 import { isInElectron } from '@helpers/engine/electron';
 import {
@@ -14,6 +21,7 @@ import { interval } from 'rxjs';
   providedIn: 'root',
 })
 export class MetaService {
+  private destroyRef = inject(DestroyRef);
   private logger = inject(LoggerService);
 
   public versionString = computed(() => {
@@ -92,9 +100,11 @@ export class MetaService {
 
     void this.checkVersionAgainstLiveVersion();
 
-    interval(15 * 60 * 1000).subscribe(() => {
-      void this.checkVersionAgainstLiveVersion();
-    });
+    interval(15 * 60 * 1000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        void this.checkVersionAgainstLiveVersion();
+      });
   }
 
   // Memoized so content loading can wait on the same fetch that init starts.

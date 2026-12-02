@@ -1,4 +1,12 @@
-import { computed, effect, inject, Injectable, signal } from '@angular/core';
+import {
+  computed,
+  DestroyRef,
+  effect,
+  inject,
+  Injectable,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { Event } from '@angular/router';
 import { NavigationEnd, Router } from '@angular/router';
 import { bgmForWorld, bgmIsMuffled } from '@helpers/engine/bgm.ui';
@@ -14,6 +22,7 @@ const BGM_CASUAL_SETTLE_MS = 3000;
   providedIn: 'root',
 })
 export class BGMService {
+  private destroyRef = inject(DestroyRef);
   private router = inject(Router);
   private soundService = inject(SoundService);
 
@@ -59,12 +68,14 @@ export class BGMService {
   }
 
   init() {
-    this.router.events.subscribe((event: Event) => {
-      if (!(event instanceof NavigationEnd)) return;
+    this.router.events
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((event: Event) => {
+        if (!(event instanceof NavigationEnd)) return;
 
-      const isInGame = event.url.includes('/game');
-      this.currentPlace.set(isInGame ? 'game' : 'menu');
-    });
+        const isInGame = event.url.includes('/game');
+        this.currentPlace.set(isInGame ? 'game' : 'menu');
+      });
   }
 
   private playAppropriateBGM() {

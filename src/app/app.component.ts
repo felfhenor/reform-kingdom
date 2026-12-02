@@ -5,6 +5,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import type { Event } from '@angular/router';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
@@ -63,7 +64,7 @@ export class AppComponent {
     if (isDemoBuild()) inject(Title).setTitle('re:Form Kingdom Demo');
 
     inject(FFFocusService);
-    this.router.events.subscribe((event: Event) => {
+    this.router.events.pipe(takeUntilDestroyed()).subscribe((event: Event) => {
       if (!(event instanceof NavigationEnd)) return;
       this.isHomeRoute.set(event.urlAfterRedirects === '/');
     });

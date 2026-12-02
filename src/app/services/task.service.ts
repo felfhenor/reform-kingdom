@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { DestroyRef, inject, Injectable } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { tasksAnnounceCompleted } from '@helpers/task/task-complete.ui';
 import { tasksCompleted$ } from '@helpers/task/task-completed';
 
@@ -6,7 +7,10 @@ import { tasksCompleted$ } from '@helpers/task/task-completed';
   providedIn: 'root',
 })
 export class TaskService {
+  private destroyRef = inject(DestroyRef);
   init() {
-    tasksCompleted$.subscribe((tasks) => tasksAnnounceCompleted(tasks));
+    tasksCompleted$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((tasks) => tasksAnnounceCompleted(tasks));
   }
 }

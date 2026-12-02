@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   achievementCards,
   achievementsAnnounceLog,
@@ -10,15 +11,18 @@ import type { AchievementCard } from '@interfaces';
   providedIn: 'root',
 })
 export class AchievementService {
+  private destroyRef = inject(DestroyRef);
   private queue = signal<AchievementCard[]>([]);
   public hasQueued = () => this.queue().length > 0;
 
   init() {
-    achievementsAnnounced$.subscribe((announcement) => {
-      achievementsAnnounceLog(announcement);
-      const cards = achievementCards(announcement);
-      this.queue.update((queue) => [...queue, ...cards]);
-    });
+    achievementsAnnounced$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((announcement) => {
+        achievementsAnnounceLog(announcement);
+        const cards = achievementCards(announcement);
+        this.queue.update((queue) => [...queue, ...cards]);
+      });
   }
 
   public next(): AchievementCard | undefined {

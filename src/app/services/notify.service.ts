@@ -1,4 +1,5 @@
-import { inject, Injectable } from '@angular/core';
+import { DestroyRef, inject, Injectable } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { notification$ } from '@helpers/engine/notify';
 import { LoggerService } from '@services/logger.service';
 import { ToastrService } from 'ngx-toastr';
@@ -7,16 +8,22 @@ import { ToastrService } from 'ngx-toastr';
   providedIn: 'root',
 })
 export class NotifyService {
+  private destroyRef = inject(DestroyRef);
   private logger = inject(LoggerService);
   private toast = inject(ToastrService);
 
   async init() {
-    notification$.subscribe((messageData) => {
-      const { message, type, onClick } = messageData;
-      this.logger.debug(`Notify:${type}`, message);
+    notification$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((messageData) => {
+        const { message, type, onClick } = messageData;
+        this.logger.debug(`Notify:${type}`, message);
 
-      const toast = this.toast?.[type]?.(message);
-      if (onClick) toast?.onTap.subscribe(onClick);
-    });
+        const toast = this.toast?.[type]?.(message);
+        if (onClick)
+          toast?.onTap
+            .pipe(takeUntilDestroyed(this.destroyRef))
+            .subscribe(onClick);
+      });
   }
 }
