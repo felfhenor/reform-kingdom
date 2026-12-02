@@ -26,6 +26,7 @@ import {
   backdropStarsGenerate,
 } from '@helpers/pixi/pixi-backdrop-shards';
 import type { BackdropShard } from '@interfaces';
+import { sortBy } from 'es-toolkit/compat';
 import { describe, expect, it } from 'vitest';
 
 const TAU = Math.PI * 2;
@@ -70,7 +71,7 @@ describe('backdropShardsGenerate', () => {
 
   it('orders far shards before near ones so near ones paint on top', () => {
     const depths = backdropShardsGenerate('a').map((shard) => shard.depth);
-    expect(depths).toEqual([...depths].sort((a, b) => a - b));
+    expect(depths).toEqual(sortBy(depths));
   });
 
   it('gives only some shards a capped glint', () => {

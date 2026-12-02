@@ -96,10 +96,7 @@ function travelGlideProgressAdvance(
     progressTicks +
     ((ticksPerLoop + catchUp) * elapsedMs) / GAMELOOP_INTERVAL_MS;
 
-  return Math.max(
-    progressTicks,
-    Math.min(advanced, targetTicks + ticksPerLoop),
-  );
+  return clamp(advanced, progressTicks, targetTicks + ticksPerLoop);
 }
 
 // Only drops steps the tick state has also completed, so the state never ends up behind the cursor's origin.

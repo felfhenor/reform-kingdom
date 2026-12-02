@@ -320,7 +320,7 @@ export class PlayHeroesRegaliaComponent {
     if (regalia) void regaliaRemove(regalia.id);
   }
 
-  public missingTooltip(reason: RegaliaMissingReason | undefined): string {
+  public missingTooltip(reason?: RegaliaMissingReason): string {
     if (reason === 'gone') {
       return t('playHeroesRegalia.itemGone');
     }

@@ -100,7 +100,7 @@ function buildScenario(
 function buildProfile(
   worker: WorkerContent,
   nodeNameToMap: Map<string, string>,
-  kingdom: WorldNodeEntry | undefined,
+  kingdom?: WorldNodeEntry,
 ): WorkerReachabilityProfile {
   return {
     worker,

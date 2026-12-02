@@ -19,9 +19,7 @@ import type {
 import { EquipmentTypeToSlot } from '@interfaces';
 import { uniq } from 'es-toolkit/compat';
 
-export function colosseumHeroIsEdited(
-  edit: ColosseumHeroEdit | undefined,
-): boolean {
+export function colosseumHeroIsEdited(edit?: ColosseumHeroEdit): boolean {
   return (
     !!edit &&
     (!!edit.jobId ||

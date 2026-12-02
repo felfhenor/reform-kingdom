@@ -18,10 +18,7 @@ import type {
   StatusEffectBlock,
 } from '@interfaces';
 
-function mergeBlock<T extends Record<string, number>>(
-  base: T,
-  bonus: T | undefined,
-): T {
+function mergeBlock<T extends Record<string, number>>(base: T, bonus?: T): T {
   const total = { ...base };
   (Object.keys(total) as (keyof T)[]).forEach((key) => {
     total[key] = (total[key] + (bonus?.[key] ?? 0)) as T[keyof T];

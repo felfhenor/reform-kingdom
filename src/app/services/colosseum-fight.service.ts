@@ -32,9 +32,9 @@ export class ColosseumFightService {
 
   private party: Character[] = [];
   private fightIndexes: number[] = [];
-  private timer: ReturnType<typeof setTimeout> | undefined;
+  private timer?: ReturnType<typeof setTimeout>;
   // A finished fight stays on screen for one step, so its killing blow shows before the review.
-  private pendingOutcome: ColosseumFightOutcome | undefined;
+  private pendingOutcome?: ColosseumFightOutcome;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.stop());

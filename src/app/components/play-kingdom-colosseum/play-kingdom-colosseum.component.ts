@@ -406,7 +406,7 @@ export class PlayKingdomColosseumComponent {
     }));
   }
 
-  public pickFight(fightIndex: number | undefined): void {
+  public pickFight(fightIndex?: number): void {
     this.setup.update((setup) => ({ ...setup, fightIndex }));
   }
 

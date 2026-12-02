@@ -46,7 +46,7 @@ function monsterNodesBuild(): Map<MonsterId, WorldNodeEntry[]> {
   return byMonster;
 }
 
-function nodeLocation(entry: WorldNodeEntry | undefined): MaterialSource[] {
+function nodeLocation(entry?: WorldNodeEntry): MaterialSource[] {
   const range = entry ? worldNodeLevelRange(entry) : undefined;
   return entry && range ? [{ mapName: entry.mapName, level: range.min }] : [];
 }

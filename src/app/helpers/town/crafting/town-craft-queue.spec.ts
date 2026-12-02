@@ -147,7 +147,7 @@ function processTick(): void {
   });
 }
 
-function pickReturns(recipe: RecipeContent | undefined): void {
+function pickReturns(recipe?: RecipeContent): void {
   vi.mocked(townPickRecipeToQueue).mockReturnValue(
     recipe ? { tradeskillId: recipe.tradeskillId, recipe } : undefined,
   );

@@ -22,8 +22,8 @@ import {
 } from '@interfaces';
 
 function hasAnyNonzero(
-  base: Partial<Record<string, number>> | undefined,
-  bonus: Partial<Record<string, number>> | undefined,
+  base?: Partial<Record<string, number>>,
+  bonus?: Partial<Record<string, number>>,
 ): boolean {
   return [...Object.values(base ?? {}), ...Object.values(bonus ?? {})].some(
     (value) => (value ?? 0) !== 0,

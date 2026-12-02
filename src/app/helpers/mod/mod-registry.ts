@@ -45,7 +45,7 @@ export function modGameVersionMismatch(
   return minor(gameVersion) !== minor(current);
 }
 
-export function modsAffectGameplay(mods: ModRef[] | undefined): boolean {
+export function modsAffectGameplay(mods?: ModRef[]): boolean {
   return (mods ?? []).some((mod) => mod.kind !== 'i18n');
 }
 
@@ -79,7 +79,7 @@ export function modsDedupe(mods: ModInstalled[]): ModInstalled[] {
   });
 }
 
-export function modBundleUrls(bundle: ModBundle | undefined): string[] {
+export function modBundleUrls(bundle?: ModBundle): string[] {
   if (!bundle) return [];
   return [
     ...bundle.sprites.map((sprite) => sprite.url),

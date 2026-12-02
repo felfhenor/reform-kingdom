@@ -8,6 +8,7 @@ import {
   nodeSparkleMoteState,
   nodeSparkleMoteStill,
 } from '@helpers/pixi/pixi-node-sparkle';
+import { sortBy } from 'es-toolkit/compat';
 import { describe, expect, it } from 'vitest';
 
 describe('nodeSparkleMotePhases', () => {
@@ -15,7 +16,7 @@ describe('nodeSparkleMotePhases', () => {
     const phases = nodeSparkleMotePhases(7);
     expect(phases).toHaveLength(NODE_SPARKLE_MOTE_COUNT);
 
-    const sorted = [...phases].sort((a, b) => a - b);
+    const sorted = sortBy(phases);
     sorted
       .slice(1)
       .forEach((phase, index) =>

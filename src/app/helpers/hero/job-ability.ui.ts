@@ -135,7 +135,7 @@ function jobAbilityRow(
   ability: JobAbilityContent,
   tier: number,
   current: JobAbilityRank,
-  next: JobAbilityRank | undefined,
+  next?: JobAbilityRank,
 ): JobAbilityRow {
   const rarityIndex = clamp(tier - 1, 0, JOB_ABILITY_TIER_RARITIES.length - 1);
 

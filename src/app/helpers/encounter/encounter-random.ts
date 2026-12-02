@@ -16,14 +16,14 @@ export function encounterRandomState(
 // The current cycle's length - stored at generation, so a party change mid-cycle doesn't move it.
 export function encounterRandomResetTime(
   content: EncounterRandomContent,
-  state: EncounterRandomNodeState | undefined,
+  state?: EncounterRandomNodeState,
 ): number {
   return state?.resetTime ?? content.resetTime;
 }
 
 export function encounterRandomTicksUntilReset(
   content: EncounterRandomContent,
-  state: EncounterRandomNodeState | undefined,
+  state?: EncounterRandomNodeState,
 ): number {
   const resetTime = encounterRandomResetTime(content, state);
   if (!state) return resetTime;
@@ -37,14 +37,14 @@ export function encounterRandomTicksUntilReset(
 // monsters left) until the next regeneration.
 export function encounterRandomIsAvailable(
   content: EncounterRandomContent,
-  state: EncounterRandomNodeState | undefined,
+  state?: EncounterRandomNodeState,
 ): boolean {
   return !!state && state.fights.length > 0 && !state.completedThisCycle;
 }
 
 export function encounterRandomTimerLabel(
   content: EncounterRandomContent,
-  state: EncounterRandomNodeState | undefined,
+  state?: EncounterRandomNodeState,
 ): string {
   return formatDuration(encounterRandomTicksUntilReset(content, state));
 }

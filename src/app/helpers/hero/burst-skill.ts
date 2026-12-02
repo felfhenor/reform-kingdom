@@ -17,7 +17,7 @@ export function burstSkillIdFor(ref: string): EquipmentSkillId[] {
 
 // A skill the hero can't currently use is kept, so re-equipping the granting gear restores the choice.
 export function pruneInvalidBurstSkills(
-  burstSkills: Character['burstSkills'] | undefined,
+  burstSkills?: Character['burstSkills'],
 ): Character['burstSkills'] {
   const pruned: Character['burstSkills'] = {};
 

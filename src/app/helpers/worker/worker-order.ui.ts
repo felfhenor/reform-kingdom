@@ -3,8 +3,8 @@ import type { WorkerAssignment } from '@interfaces';
 import { isEqual, omit } from 'es-toolkit/compat';
 
 export function workerAssignmentSameJob(
-  a: WorkerAssignment | null | undefined,
-  b: WorkerAssignment | null | undefined,
+  a?: WorkerAssignment | null,
+  b?: WorkerAssignment | null,
 ): boolean {
   if (!a || !b) return !a && !b;
   return isEqual(omit(a, ['remaining']), omit(b, ['remaining']));

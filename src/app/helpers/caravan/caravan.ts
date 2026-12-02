@@ -91,7 +91,7 @@ export function caravanBusyTraderIds(
 
 export function caravanTicksUntilReset(
   content: CaravanContent,
-  state: CaravanNodeState | undefined,
+  state?: CaravanNodeState,
 ): number {
   if (!state) return content.traderResetTime;
 
@@ -105,7 +105,7 @@ export function caravanTicksUntilReset(
 
 export function caravanTimerLabel(
   content: CaravanContent,
-  state: CaravanNodeState | undefined,
+  state?: CaravanNodeState,
 ): string {
   return formatDuration(caravanTicksUntilReset(content, state));
 }

@@ -34,7 +34,7 @@ export function legacyHeroSnapshot(hero: Character): RunRecordHeroSnapshot {
 
 export function legacyRunHero(
   hero: Character,
-  stats: HeroRunStats | undefined,
+  stats?: HeroRunStats,
 ): RunRecordHero {
   return {
     name: hero.name,

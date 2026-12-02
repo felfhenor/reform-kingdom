@@ -9,7 +9,7 @@ import type {
 } from '@interfaces';
 
 export function commissionRerollsToday(
-  node: CommissionNodeState | undefined,
+  node?: CommissionNodeState,
   now = Date.now(),
 ): number {
   return node?.rerollResetAt === mostRecentCommissionResetAt(now)
@@ -19,7 +19,7 @@ export function commissionRerollsToday(
 
 export function commissionRerollCost(
   caravan: CaravanContent,
-  node: CommissionNodeState | undefined,
+  node?: CommissionNodeState,
   now = Date.now(),
 ): number {
   const { goldCost, costMultiplier } = caravan.commissionReroll;
@@ -31,7 +31,7 @@ export function commissionRerollCost(
 // An unfulfilled starting commission is protected so a new game always opens on the easy one.
 export function commissionCanReroll(
   caravan: CaravanContent,
-  node: CommissionNodeState | undefined,
+  node?: CommissionNodeState,
 ): boolean {
   if (!node?.commissionOfferId) return false;
   if (node.isStartingCommission && !node.completed) return false;

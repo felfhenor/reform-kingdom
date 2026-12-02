@@ -28,8 +28,8 @@ function i18nIsUnusedPluralForm(
 function i18nCoverageSort(
   report: I18nCoverageReport,
   line: I18nCoverageLine,
-  text: string | undefined,
-  source: string | undefined,
+  text?: string,
+  source?: string,
 ): void {
   const file = (report.files[line.file] ??= {
     total: 0,

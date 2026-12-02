@@ -36,7 +36,7 @@ function savefile(gameId: string, savedAt?: number): GameState {
   return state;
 }
 
-function withDisk(disk: GameState | undefined, writeResult = true) {
+function withDisk(disk?: GameState, writeResult = true) {
   const savefileWrite = vi.fn<(json: string) => Promise<boolean>>(
     async () => writeResult,
   );

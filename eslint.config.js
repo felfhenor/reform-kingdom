@@ -13,6 +13,9 @@ const angularMemberOrder = require('./eslint-rules/angular-member-order');
 const angularTeardown = require('./eslint-rules/angular-teardown');
 const buttonFFButton = require('./eslint-rules/button-ffbutton');
 const noRounded = require('./eslint-rules/no-rounded');
+const noTemplateText = require('./eslint-rules/no-template-text');
+const noValueAnd = require('./eslint-rules/no-value-and');
+const preferOptional = require('./eslint-rules/prefer-optional');
 
 const restrictedSyntax = [
   {
@@ -28,6 +31,36 @@ const restrictedSyntax = [
   {
     selector: "Decorator Property[key.name='standalone'][value.value=true]",
     message: 'Components are standalone by default.',
+  },
+  {
+    selector:
+      "UnaryExpression[operator='!'] > MemberExpression.argument[property.name='length'], UnaryExpression[operator='!'] > ChainExpression > MemberExpression[property.name='length']",
+    message:
+      'Compare the length explicitly: `.length === 0` (or `(x?.length ?? 0) === 0`).',
+  },
+  {
+    // Bare as a test, or as one side of a `&&`/`||` test.
+    selector:
+      ":matches(IfStatement, ConditionalExpression, WhileStatement, DoWhileStatement, ForStatement) > MemberExpression.test[property.name='length'], :matches(IfStatement, ConditionalExpression, WhileStatement, DoWhileStatement, ForStatement) > ChainExpression.test > MemberExpression[property.name='length'], :matches(IfStatement, ConditionalExpression, WhileStatement, DoWhileStatement, ForStatement) > LogicalExpression.test > MemberExpression[property.name='length'], :matches(IfStatement, ConditionalExpression, WhileStatement, DoWhileStatement, ForStatement) > LogicalExpression.test > ChainExpression > MemberExpression[property.name='length'], :matches(IfStatement, ConditionalExpression, WhileStatement, DoWhileStatement, ForStatement) > LogicalExpression.test LogicalExpression > MemberExpression[property.name='length'], :matches(IfStatement, ConditionalExpression, WhileStatement, DoWhileStatement, ForStatement) > LogicalExpression.test LogicalExpression > ChainExpression > MemberExpression[property.name='length']",
+    message: 'Compare the length explicitly: `.length > 0`.',
+  },
+];
+// .claude/rules/general-ts.md: es-toolkit replacements for hand-rolled array and number helpers.
+const esToolkitSyntax = [
+  {
+    selector:
+      "CallExpression[callee.property.name=/^(sort|toSorted)$/]:not([callee.object.type='ThisExpression'])",
+    message: "Use sortBy (or orderBy for descending) from 'es-toolkit/compat'.",
+  },
+  {
+    selector:
+      "CallExpression[callee.property.name='reduce'][arguments.1.value=0] > :matches(ArrowFunctionExpression, FunctionExpression) BinaryExpression[operator='+']",
+    message: "Use sum or sumBy from 'es-toolkit/compat'.",
+  },
+  {
+    selector:
+      "CallExpression[callee.object.name='Math'][callee.property.name='max'] > CallExpression.arguments[callee.object.name='Math'][callee.property.name='min'], CallExpression[callee.object.name='Math'][callee.property.name='min'] > CallExpression.arguments[callee.object.name='Math'][callee.property.name='max']",
+    message: "Use clamp from 'es-toolkit/compat'.",
   },
 ];
 const noDefaultExport = {
@@ -59,6 +92,8 @@ module.exports = defineConfig([
         rules: {
           'angular-member-order': angularMemberOrder,
           'angular-teardown': angularTeardown,
+          'no-value-and': noValueAnd,
+          'prefer-optional': preferOptional,
         },
       },
       'simple-import-sort': simpleImportSort,
@@ -95,13 +130,20 @@ module.exports = defineConfig([
       '@typescript-eslint/member-ordering': 'off',
       'local/angular-member-order': 'error',
       'local/angular-teardown': 'error',
+      'local/no-value-and': 'error',
+      'local/prefer-optional': 'error',
       '@typescript-eslint/no-unused-vars': 'error',
       '@typescript-eslint/prefer-for-of': 'off',
       'no-underscore-dangle': 'off',
       'typescript-paths/absolute-import': ['error', { enableAlias: true }],
       eqeqeq: ['error', 'always'],
       'simple-import-sort/imports': 'error',
-      'no-restricted-syntax': ['error', ...restrictedSyntax, noDefaultExport],
+      'no-restricted-syntax': [
+        'error',
+        ...restrictedSyntax,
+        noDefaultExport,
+        ...esToolkitSyntax,
+      ],
       '@angular-eslint/prefer-host-metadata-property': 'error',
       '@typescript-eslint/no-floating-promises': [
         'error',
@@ -189,6 +231,17 @@ module.exports = defineConfig([
         },
       ],
     },
+  },
+  {
+    // Debug pages are dev-only.
+    files: ['src/app/**/*.html'],
+    ignores: [
+      'src/app/pages/debug/**',
+      'src/app/components/panel-options-debug/**',
+      'src/app/components/input-analysis/**',
+    ],
+    plugins: { text: { rules: { 'no-template-text': noTemplateText } } },
+    rules: { 'text/no-template-text': 'error' },
   },
   {
     // scripts/build-barrels.ts writes these with plain `export *`.

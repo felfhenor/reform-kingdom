@@ -35,7 +35,7 @@ function town(
 
 // A raid telegraphed with `assaulters` monsters; undefined = no raid pending.
 function seedRaid(
-  assaulters: number | undefined,
+  assaulters?: number,
   edit?: (state: GameState) => void,
 ): GameState {
   return seedGamestate((state) => {

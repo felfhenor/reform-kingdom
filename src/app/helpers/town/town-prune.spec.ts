@@ -10,6 +10,7 @@ import type {
   TradeskillId,
   WorkerId,
 } from '@interfaces';
+import { sortBy } from 'es-toolkit/compat';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildTownNodeState, buildTownStockEntry } from '@/testing/builders';
@@ -112,7 +113,7 @@ describe('pruneInvalidTowns', () => {
       }),
     }).workers;
 
-    expect(Object.keys(workers).sort()).toEqual([darwinId, newHireId]);
+    expect(sortBy(Object.keys(workers))).toEqual([darwinId, newHireId]);
     expect(workers[darwinId]).toBe(darwin);
   });
 });

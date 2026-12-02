@@ -136,7 +136,7 @@ export function characterApplyTeaching(
 
 // Drops removed jobs/teachings and duplicates; a teaching no longer offered to a job is kept, since it was already paid for.
 export function pruneInvalidCharacterTeachings(
-  teachings: Character['teachings'] | undefined,
+  teachings?: Character['teachings'],
 ): Character['teachings'] {
   const pruned: Character['teachings'] = {};
 

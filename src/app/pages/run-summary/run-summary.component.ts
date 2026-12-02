@@ -58,7 +58,7 @@ import type { GameId, JobContent } from '@interfaces';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 
-function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
+function withSkill<T extends { skillFamily: string }>(used?: T) {
   return used
     ? {
         ...used,

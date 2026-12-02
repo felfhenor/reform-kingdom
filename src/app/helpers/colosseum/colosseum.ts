@@ -118,7 +118,7 @@ function colosseumHeroEquipment(
 
 function colosseumJobEdits(
   hero: Character,
-  edit: ColosseumHeroEdit | undefined,
+  edit?: ColosseumHeroEdit,
 ): Pick<Character, 'skillTreeNodes' | 'combatOrders' | 'burstSkills'> {
   const jobId = hero.jobId;
   const set = <T>(record: Partial<Record<string, T>>, value?: T) =>

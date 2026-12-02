@@ -124,7 +124,7 @@ export class PanelCombatSceneComponent {
   public isSettling = signal(false);
   private seenCombatIds = signal<Set<string>>(new Set());
   // A run can start its next fight and end inside one hold; the review should land on that last fight.
-  private latestLive: Combat | undefined;
+  private latestLive?: Combat;
   public pendingSkillId = signal<string | undefined>(undefined);
 
   public isMotionReduced = isMotionReduced;

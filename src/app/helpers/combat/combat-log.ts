@@ -204,7 +204,7 @@ export function categoryMessageLog(
 }
 
 function logIconList(
-  icons: CombatLogIcon | CombatLogIcon[] | undefined,
+  icons?: CombatLogIcon | CombatLogIcon[],
 ): CombatLogIcon[] | undefined {
   if (!icons) return undefined;
   return Array.isArray(icons) ? icons : [icons];

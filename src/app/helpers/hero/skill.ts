@@ -15,7 +15,7 @@ import type {
   SkillStatScaling,
 } from '@interfaces';
 import { GameElementOrder, ROMAN_NUMERAL_TIERS, StatOrder } from '@interfaces';
-import { clamp, uniq } from 'es-toolkit/compat';
+import { clamp, sortBy, uniq } from 'es-toolkit/compat';
 
 // Heroes need one of requiredWeaponTypes equipped (empty = no requirement); monsters never carry equipment.
 export function skillIsUsableWithEquippedWeapons(
@@ -131,7 +131,7 @@ export function skillTechniqueStatusEffectDuration(
 }
 
 export function skillElements(skill: EquipmentSkill): GameElement[] {
-  return uniq(skill.techniques.flatMap((t) => t.elements)).sort();
+  return sortBy(uniq(skill.techniques.flatMap((t) => t.elements)));
 }
 
 // The pool gains one charge per element per cast, credited to the first technique carrying it.

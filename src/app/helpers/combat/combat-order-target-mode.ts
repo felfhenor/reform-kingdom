@@ -7,7 +7,7 @@ import type {
 
 // These modes can resolve to zero targets, so the engine checks them before committing to a clause.
 export function combatOrderTargetModeNeedsValidityCheck(
-  targetMode: CombatantTargettingType | undefined,
+  targetMode?: CombatantTargettingType,
 ): targetMode is CombatantTargettingType {
   return (
     targetMode === 'Self' ||
@@ -35,7 +35,7 @@ export function isCombatOrderTargetModeAllowedForCondition(
 export function isCombatOrderTargetModeUsable(
   family: string,
   heroSkills: EquipmentSkillContent[],
-  targetMode: CombatantTargettingType | undefined,
+  targetMode?: CombatantTargettingType,
 ): boolean {
   if (!combatOrderTargetModeNeedsValidityCheck(targetMode)) return true;
 

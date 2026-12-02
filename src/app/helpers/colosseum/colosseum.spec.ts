@@ -264,10 +264,11 @@ describe('colosseum runs', () => {
       quiet: true,
     });
 
-    expect(combat && colosseumFightOutcome(combat)).toBeUndefined();
+    expect(combat ? colosseumFightOutcome(combat) : undefined).toBeUndefined();
     expect(
-      combat &&
-        colosseumFightOutcome({ ...combat, rounds: COLOSSEUM_MAX_ROUNDS }),
+      combat
+        ? colosseumFightOutcome({ ...combat, rounds: COLOSSEUM_MAX_ROUNDS })
+        : undefined,
     ).toBe('Stalemate');
   });
 
@@ -318,9 +319,8 @@ describe('live colosseum fights', () => {
       quiet: false,
     });
 
-    combatEventScopeRun(
-      COLOSSEUM_LIVE_EVENT_SCOPE,
-      () => combat && combatStep(combat),
+    combatEventScopeRun(COLOSSEUM_LIVE_EVENT_SCOPE, () =>
+      combat ? combatStep(combat) : undefined,
     );
     expect(combatLog()).toEqual([]);
     expect(combatSimulationLog().length).toBeGreaterThan(0);

@@ -421,7 +421,7 @@ export class GamePlayWorldComponent implements OnDestroy {
   // Indexed by party slot (0 = leader); persists across map transitions like other loaded textures.
   private partyTokenTexturesByIndex: Texture[][] = [];
   // Party job ids the cached textures were built from; a mismatch triggers a reload.
-  private partyTokenJobKey: string | undefined;
+  private partyTokenJobKey?: string;
   private isReloadingPartyTextures = false;
   private isTransitioningMap = false;
   private wasPartyDead = false;

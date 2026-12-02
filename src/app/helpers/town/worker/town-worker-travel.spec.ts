@@ -105,7 +105,7 @@ function noOutpostRoute(allowTeleport: boolean) {
 }
 
 // The real route lookup has its own spec; here every route from the town costs `cost` ticks.
-function routesCost(cost: number | undefined): void {
+function routesCost(cost?: number): void {
   vi.mocked(travelPathFrom).mockReturnValue(
     cost === undefined ? undefined : path,
   );
