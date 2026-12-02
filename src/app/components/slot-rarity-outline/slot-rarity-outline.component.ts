@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  HostBinding,
+  computed,
   input,
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
@@ -14,6 +14,7 @@ import type { AtlasedImage, HasRarity, HasSprite } from '@interfaces';
   imports: [FFSlotIconBlankComponent, IconItemPreviewComponent],
   templateUrl: './slot-rarity-outline.component.html',
   styleUrl: './slot-rarity-outline.component.scss',
+  host: { '[class]': 'classList()' },
 })
 export class SlotRarityOutlineComponent {
   public entry = input.required<HasRarity & HasSprite>();
@@ -21,8 +22,8 @@ export class SlotRarityOutlineComponent {
   public isAnimated = input<boolean>(false);
   public backdropSprite = input<string>();
 
-  @HostBinding('class')
-  public get classList() {
-    return `outline-2 ${this.entry() ? `outline-${this.entry().rarity}` : 'outline-gray-500'}`;
-  }
+  protected classList = computed(
+    () =>
+      `outline-2 ${this.entry() ? `outline-${this.entry().rarity}` : 'outline-gray-500'}`,
+  );
 }

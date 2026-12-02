@@ -7,8 +7,7 @@
   [tp]="tooltip"
   [tpVariation]="equippedDisplay() ? 'itemComparison' : undefined"
   (click)="emitEquip()"
-  ffSfx="ui-click"
-  [ffSfxTrigger]="['click', 'hover']"
+  ffButton="ui-click"
 >
   <app-slot-rarity-outline
     class="shrink-0 mt-2"

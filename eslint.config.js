@@ -10,6 +10,29 @@ const typescriptPaths = require('eslint-plugin-typescript-paths');
 const importPlugin = require('eslint-plugin-import');
 const tsParser = require('@typescript-eslint/parser');
 const angularMemberOrder = require('./eslint-rules/angular-member-order');
+const buttonFFButton = require('./eslint-rules/button-ffbutton');
+const noRounded = require('./eslint-rules/no-rounded');
+
+const restrictedSyntax = [
+  {
+    // Typed consts stay arrows: the annotation is how they satisfy a function type.
+    selector:
+      ':matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator:not([id.typeAnnotation]) > :matches(ArrowFunctionExpression, FunctionExpression)',
+    message: 'Use a function declaration for module-level functions.',
+  },
+  {
+    selector: "CallExpression[callee.property.name='mutate']",
+    message: 'Use update() or set() on signals.',
+  },
+  {
+    selector: "Decorator Property[key.name='standalone'][value.value=true]",
+    message: 'Components are standalone by default.',
+  },
+];
+const noDefaultExport = {
+  selector: 'ExportDefaultDeclaration',
+  message: 'Use a named export.',
+};
 
 module.exports = defineConfig([
   {
@@ -70,15 +93,8 @@ module.exports = defineConfig([
       'typescript-paths/absolute-import': ['error', { enableAlias: true }],
       eqeqeq: ['error', 'always'],
       'simple-import-sort/imports': 'error',
-      // Module-level functions are declarations; typed consts stay arrows to satisfy their function type.
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector:
-            ':matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator:not([id.typeAnnotation]) > :matches(ArrowFunctionExpression, FunctionExpression)',
-          message: 'Use a function declaration for module-level functions.',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...restrictedSyntax, noDefaultExport],
+      '@angular-eslint/prefer-host-metadata-property': 'error',
       '@eslint-community/eslint-comments/require-description': 'error',
       '@eslint-community/eslint-comments/disable-enable-pair': [
         'error',
@@ -140,7 +156,14 @@ module.exports = defineConfig([
       angular.configs.templateRecommended,
       angular.configs.templateAccessibility,
     ],
+    plugins: {
+      local: {
+        rules: { 'button-ffbutton': buttonFFButton, 'no-rounded': noRounded },
+      },
+    },
     rules: {
+      'local/button-ffbutton': 'error',
+      'local/no-rounded': 'error',
       '@angular-eslint/template/interactive-supports-focus': 'off',
       '@angular-eslint/template/click-events-have-key-events': 'off',
       '@angular-eslint/template/label-has-associated-control': 'off',

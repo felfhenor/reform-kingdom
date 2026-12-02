@@ -15,8 +15,8 @@ import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import {
+  FFButtonComponent,
   FFListRowDirective,
-  FFSfxDirective,
   TippyDirective,
 } from '@felfhenor/ui';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
@@ -50,7 +50,7 @@ import { TPipe } from '@pipes/t.pipe';
     DetailItemPreviewComponent,
     TippyDirective,
     FFListRowDirective,
-    FFSfxDirective,
+    FFButtonComponent,
   ],
   templateUrl: './card-equipment-item.component.html',
   styleUrl: './card-equipment-item.component.scss',

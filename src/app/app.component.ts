@@ -2,7 +2,6 @@ import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
   Component,
-  HostListener,
   inject,
   signal,
 } from '@angular/core';
@@ -48,6 +47,7 @@ import { LoadingService } from '@services/loading.service';
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
+  host: { '(document:contextmenu)': 'onContextMenu()' },
 })
 export class AppComponent {
   private anim = inject(AnimationService);
@@ -80,7 +80,6 @@ export class AppComponent {
     });
   }
 
-  @HostListener('document:contextmenu')
   onContextMenu(): boolean {
     return false;
   }

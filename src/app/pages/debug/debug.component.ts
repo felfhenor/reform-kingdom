@@ -6,7 +6,11 @@ import {
   inject,
 } from '@angular/core';
 import { InputAnalysisComponent } from '@components/input-analysis/input-analysis.component';
-import { FFAlertComponent, TippyDirective } from '@felfhenor/ui';
+import {
+  FFAlertComponent,
+  FFButtonComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { CONTENT_DERIVED_DEFAULTS } from '@helpers/debug/analysis-defaults.ui';
 import {
   ALL_ANALYSIS_INPUTS,
@@ -100,7 +104,12 @@ function paramStringify(
 @Component({
   selector: 'app-debug',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FFAlertComponent, InputAnalysisComponent, TippyDirective],
+  imports: [
+    FFAlertComponent,
+    FFButtonComponent,
+    InputAnalysisComponent,
+    TippyDirective,
+  ],
   templateUrl: './debug.component.html',
   styleUrl: './debug.component.scss',
 })
