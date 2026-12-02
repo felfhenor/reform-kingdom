@@ -1,12 +1,12 @@
+import { ensureTown } from '@helpers/content/ensure-town';
+import { TOWN_REPUTATION_THRESHOLDS } from '@helpers/town/reputation/town-reputation';
+import { townShopItemCap } from '@helpers/town/shop/town-shop-access';
+import type { TownId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
 import { buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
-import { ensureTown } from '@helpers/content/ensure-town';
-import { TOWN_REPUTATION_THRESHOLDS } from '@helpers/town/reputation/town-reputation';
-import { townShopItemCap } from '@helpers/town/shop/town-shop-access';
-import type { TownId } from '@interfaces';
 
 const townId = 'larsia' as TownId;
 

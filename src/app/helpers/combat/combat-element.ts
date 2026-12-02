@@ -1,8 +1,8 @@
-import { enumLabel, t } from '@helpers/i18n/i18n';
 import {
   ELEMENT_RESISTANCE_MAX,
   ELEMENT_RESISTANCE_MIN,
 } from '@helpers/config';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import type {
   Combatant,
   ElementBlock,

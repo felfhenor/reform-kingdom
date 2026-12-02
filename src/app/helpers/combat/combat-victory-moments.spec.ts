@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { combatVictoryMoments } from '@helpers/combat/combat-victory-moments';
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import type {
@@ -8,6 +6,8 @@ import type {
   EncounterRandomId,
   EquipmentId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildCharacter,
   buildCombat,
@@ -31,7 +31,9 @@ function won(overrides: Partial<Combat> = {}, ...heroHp: number[]) {
   );
 }
 
-const wonWith = (...heroHp: number[]) => won({}, ...heroHp);
+function wonWith(...heroHp: number[]) {
+  return won({}, ...heroHp);
+}
 
 describe('combatVictoryMoments', () => {
   it('marks nothing for an ordinary win', () => {

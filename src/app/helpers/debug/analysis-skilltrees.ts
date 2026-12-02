@@ -8,15 +8,15 @@ import {
   SKILL_TREE_STARTING_SP,
 } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import {
-  analysisFail,
-  analysisIssueChecks,
-} from '@helpers/debug/analysis-utils';
 import { skillTreeModifierIssues } from '@helpers/debug/analysis-skilltrees-modifiers';
 import {
   skillTreeGrantedSkills,
   skillTreeRankIssues,
 } from '@helpers/debug/analysis-skilltrees-ranks';
+import {
+  analysisFail,
+  analysisIssueChecks,
+} from '@helpers/debug/analysis-utils';
 import {
   skillTreeIsLevelColumn,
   skillTreeIsOath,

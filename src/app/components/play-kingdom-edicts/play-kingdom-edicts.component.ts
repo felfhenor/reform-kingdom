@@ -1,8 +1,7 @@
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
 import {
   FFAtlasImageComponent,
   FFBlankSlateComponent,
@@ -10,15 +9,16 @@ import {
   FFFocusRowDirective,
   FFSlotIconBlankComponent,
 } from '@felfhenor/ui';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
 import {
-  edictScoreMultiplier,
   edictsActive,
+  edictScoreMultiplier,
   edictsFragmentTotal,
 } from '@helpers/edict/edict';
 import { edictKindLabel } from '@helpers/edict/edict.ui';
 import type { EdictKind } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-play-kingdom-edicts',

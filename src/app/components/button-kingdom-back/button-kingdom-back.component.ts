@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -16,6 +14,8 @@ import {
   FFInputService,
 } from '@felfhenor/ui';
 import { kingdomSubviewClear } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-button-kingdom-back',

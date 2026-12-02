@@ -1,7 +1,7 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
 import { canPartyTravel, travelEtaSecondsTo } from '@helpers/hero/travel';
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   raidAssaulterPreview,
   raidDefenderPreview,

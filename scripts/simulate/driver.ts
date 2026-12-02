@@ -21,8 +21,8 @@ import {
   gamestateTickEnd,
   gamestateTickStart,
   updateGamestate,
-  worldPartyState,
   worldCombatState,
+  worldPartyState,
 } from '@helpers/state-game';
 import { isPlayerAtKingdom, worldNodeAtCurrentLocation } from '@helpers/world';
 import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
@@ -32,6 +32,7 @@ import type {
   EquipmentItemId,
   GameState,
 } from '@interfaces';
+
 import {
   DEFAULT_SEED_CHECKPOINT_LEVELS,
   HARD_STONEWALL_TICKS,

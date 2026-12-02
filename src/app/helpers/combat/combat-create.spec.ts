@@ -1,16 +1,7 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-
-import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
-import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
-import { i18nLayersApply } from '@helpers/i18n/i18n';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
-import { buildEffectNode, heroLearning } from '@/testing/skill-tree';
 import {
+  combatantDisplayName,
   combatantFromCharacter,
   combatantFromMonster,
-  combatantDisplayName,
   combatantIndexLabel,
   combatantsFromTownGuardians,
   combatCreateForEncounter,
@@ -36,6 +27,7 @@ import {
   defaultTagResistances,
 } from '@helpers/defaults';
 import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
+import { i18nLayersApply } from '@helpers/i18n/i18n';
 import type {
   Character,
   Combatant,
@@ -50,6 +42,14 @@ import type {
   SkillTreeNodeId,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
+import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
+import { buildEffectNode, heroLearning } from '@/testing/skill-tree';
 
 const rangerId = 'ranger' as JobId;
 const bowId = 'bow' as EquipmentId;

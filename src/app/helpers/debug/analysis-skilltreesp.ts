@@ -3,6 +3,7 @@
 import { SKILL_TREE_MAX_COLUMN_LEVEL } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
+  skillTreeBaseSp,
   skillTreeIsOath,
   skillTreeIsSpecOption,
   skillTreeJobNodes,
@@ -10,7 +11,6 @@ import {
   skillTreeNodeLevel,
   skillTreeNodeShortName,
   skillTreeOptionOath,
-  skillTreeBaseSp,
 } from '@helpers/hero/skill-tree-content';
 import { skillTreeNodeKind } from '@helpers/hero/skill-tree-node';
 import type {

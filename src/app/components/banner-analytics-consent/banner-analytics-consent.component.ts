@@ -1,9 +1,9 @@
-import { FFButtonCloseComponent, FFButtonComponent } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { FFButtonCloseComponent, FFButtonComponent } from '@felfhenor/ui';
 import { canAnalyticsActivate } from '@helpers/engine';
 import { setOption } from '@helpers/state-options';
 import { shouldShowAnalyticsConsentBanner } from '@helpers/state-options.ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-banner-analytics-consent',

@@ -1,8 +1,8 @@
-import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration } from '@helpers/engine/timer';
 import { travelTicksRemaining } from '@helpers/hero/travel-progress';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { worldTownsState } from '@helpers/state-game';
 import { isWorkerCombatNode } from '@helpers/worker/worker-combat';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';

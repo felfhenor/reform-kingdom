@@ -1,5 +1,5 @@
-import { enumLabel, t } from '@helpers/i18n/i18n';
 import { exchangeEdictRewardCollectibleIds } from '@helpers/exchange/exchange';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import { isFelDefeated } from '@helpers/lore/outro';
 import { remembranceCategories } from '@helpers/remembrance/remembrance';
 import type {

@@ -1,3 +1,7 @@
+import { SKILL_MAX_ALLY_TARGETS } from '@helpers/config';
+import { getEntriesByType } from '@helpers/content/content';
+import { ensureElementBlock } from '@helpers/content/ensure-helpers-stats';
+import { i18nContent } from '@helpers/i18n/i18n';
 import type {
   ElementBlock,
   EquipmentItemType,
@@ -10,12 +14,7 @@ import type {
   SkillStatBonus,
   SkillStatScaling,
 } from '@interfaces';
-import { SKILL_MAX_ALLY_TARGETS } from '@helpers/config';
-import { getEntriesByType } from '@helpers/content/content';
-import { i18nContent } from '@helpers/i18n/i18n';
-import { ensureElementBlock } from '@helpers/content/ensure-helpers-stats';
 import { GameElementOrder, ROMAN_NUMERAL_TIERS, StatOrder } from '@interfaces';
-
 import { clamp, uniq } from 'es-toolkit/compat';
 
 // Heroes need one of requiredWeaponTypes equipped (empty = no requirement); monsters never carry equipment.

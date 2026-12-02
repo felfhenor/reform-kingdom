@@ -1,7 +1,7 @@
-import { FFButtonComponent } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';
 import { DisableOutsideElectronDirective } from '@directives/disable-outside-electron.directive';
+import { FFButtonComponent } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 import { MetaService } from '@services/meta.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 

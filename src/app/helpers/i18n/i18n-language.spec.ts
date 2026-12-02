@@ -1,19 +1,13 @@
-import {
-  i18nEnglishLayer,
-  i18nLanguageLayer,
-  i18nResetToEnglish,
-} from '@/testing/i18n';
-import { seedContent } from '@/testing/content';
 import { contentSnapshotBase } from '@helpers/content/content';
 import { i18nLocale, t } from '@helpers/i18n/i18n';
 import { contentText } from '@helpers/i18n/i18n-content';
-import { setModLocaleTables } from '@helpers/mod/mod-i18n';
 import {
   languageChoice,
   languageEnglishOnlyApply,
   languageModApply,
   setI18nBaseLayers,
 } from '@helpers/i18n/i18n-language';
+import { setModLocaleTables } from '@helpers/mod/mod-i18n';
 import { setOption } from '@helpers/state-options';
 import type {
   I18nKey,
@@ -23,7 +17,16 @@ import type {
 } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
-const key = (k: string) => k as I18nKey;
+import { seedContent } from '@/testing/content';
+import {
+  i18nEnglishLayer,
+  i18nLanguageLayer,
+  i18nResetToEnglish,
+} from '@/testing/i18n';
+
+function key(k: string) {
+  return k as I18nKey;
+}
 
 afterEach(() => {
   setOption('language', { source: 'base', locale: 'en' });

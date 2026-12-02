@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import {
   ARMORY_CAP,
   ARMORY_ENCUMBERED_THRESHOLD,
@@ -14,19 +12,23 @@ import {
   syncArmoryGlobalEffects,
 } from '@helpers/kingdom/armory-global-effects';
 import type { EquipmentId, GameState, GlobalEffectId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 
 // Looked up by name, so each stored id differs from it on purpose.
-const tier = (name: string) =>
-  ensureGlobalEffect({ id: `${name}-id` as GlobalEffectId, name });
+function tier(name: string) {
+  return ensureGlobalEffect({ id: `${name}-id` as GlobalEffectId, name });
+}
 const encumbered = tier('Encumbered');
 const overburdened = tier('Overburdened');
 const overCapacity = tier('Over Capacity');
 
 // Smallest armory size at or above `ratio` of the cap.
-const sizeAt = (ratio: number, boost = 0) =>
-  Math.ceil(armoryCapForBoost(boost) * ratio);
+function sizeAt(ratio: number, boost = 0) {
+  return Math.ceil(armoryCapForBoost(boost) * ratio);
+}
 
 function stateWith(
   armorySize: number,

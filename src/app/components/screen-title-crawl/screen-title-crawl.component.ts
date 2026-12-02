@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +19,9 @@ import {
   ffModalIsOpen,
 } from '@felfhenor/ui';
 import { isGameloopPaused } from '@helpers/gameloop';
+import { t } from '@helpers/i18n/i18n';
 import { setOption } from '@helpers/state-options';
+import { TPipe } from '@pipes/t.pipe';
 
 const SECONDS_PER_PARAGRAPH = 10;
 const SKIP_HOLD_MS = 1000;

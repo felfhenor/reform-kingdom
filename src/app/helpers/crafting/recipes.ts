@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName, contentShortName } from '@helpers/i18n/i18n-content';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
 import { isRecipeTownUnique } from '@helpers/crafting/recipe-town-unique';
@@ -8,6 +6,8 @@ import {
   tradeskillNameForId,
 } from '@helpers/crafting/tradeskill';
 import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentShortName } from '@helpers/i18n/i18n-content';
 import { getCollectibleQuantity } from '@helpers/item/collectibles';
 import { equippedItems } from '@helpers/item/equipment';
 import { getMaterialQuantity, traderTokenId } from '@helpers/item/materials';

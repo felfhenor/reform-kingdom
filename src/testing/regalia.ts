@@ -17,6 +17,7 @@ import type {
   RegaliaId,
   SkillTreeNodeId,
 } from '@interfaces';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 
@@ -39,11 +40,13 @@ export const randomClause: CombatOrderClause = {
   action: { type: 'RandomSkill' },
 };
 
-const gear = (
+function gear(
   id: EquipmentId,
   type: EquipmentContent['type'],
   levelRequirement = 0,
-) => ensureEquipment({ id, name: id, type, levelRequirement });
+) {
+  return ensureEquipment({ id, name: id, type, levelRequirement });
+}
 
 // Mage can wear hats and rings, so reclassing keeps some gear usable across both jobs.
 export function seedRegaliaContent(): void {
@@ -119,4 +122,6 @@ export function regaliaStateWith(
   return state;
 }
 
-export const itemIds = (items: EquipmentItem[]) => items.map((item) => item.id);
+export function itemIds(items: EquipmentItem[]) {
+  return items.map((item) => item.id);
+}

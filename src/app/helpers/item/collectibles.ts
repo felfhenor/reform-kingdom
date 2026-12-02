@@ -1,4 +1,3 @@
-import { runStatsRecordFelDefeat } from '@helpers/run-stats/run-stats';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
@@ -6,14 +5,15 @@ import {
 } from '@helpers/engine/analytics';
 import { ledgerHas } from '@helpers/engine/ledger';
 import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
+import { runStatsRecordFelDefeat } from '@helpers/run-stats/run-stats';
 import { collectiblesState, updateGamestate } from '@helpers/state-game';
+import { taskEventCollectibleGained } from '@helpers/task/task-events';
 import type {
   CollectibleContent,
   CollectibleId,
   GameState,
   GameStateCollectibles,
 } from '@interfaces';
-import { taskEventCollectibleGained } from '@helpers/task/task-events';
 
 export function getCollectibleQuantity(collectibleId: CollectibleId): number {
   return collectiblesState()[collectibleId]?.quantity ?? 0;

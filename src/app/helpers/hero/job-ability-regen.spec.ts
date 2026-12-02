@@ -1,10 +1,10 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { applyGlobalEffectAdd } from '@helpers/hero/global-effect-state';
 import { jobAbilityRegenProcessTick } from '@helpers/hero/job-ability-regen';
 import { worldPartyState } from '@helpers/state-game';
 import type { Character, GameState, GlobalEffectId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCombat } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -42,7 +42,9 @@ function seedParty(
   });
 }
 
-const tick = () => inTick(jobAbilityRegenProcessTick);
+function tick() {
+  return inTick(jobAbilityRegenProcessTick);
+}
 
 beforeEach(() => {
   seedContent([

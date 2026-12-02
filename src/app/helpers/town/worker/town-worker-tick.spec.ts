@@ -7,7 +7,6 @@ vi.mock('@helpers/town/worker/town-worker-travel-tick');
 
 import { ensureTown } from '@helpers/content/ensure-town';
 import { worldTownsState } from '@helpers/state-game';
-import { uniq } from 'es-toolkit/compat';
 import { townWorkerAutoAssign } from '@helpers/town/worker/town-worker-auto-assign';
 import { defaultTownWorkerState } from '@helpers/town/worker/town-worker-progression';
 import { townWorkerProcessTick } from '@helpers/town/worker/town-worker-tick';
@@ -24,6 +23,8 @@ import type {
   TownWorkerStatus,
   WorkerId,
 } from '@interfaces';
+import { uniq } from 'es-toolkit/compat';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -77,7 +78,9 @@ const statuses: {
   },
 ];
 
-const processors = () => uniq(statuses.map((s) => s.processor));
+function processors() {
+  return uniq(statuses.map((s) => s.processor));
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

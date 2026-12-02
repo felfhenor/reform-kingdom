@@ -1,11 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-
 import { desktopNotify } from '@helpers/engine/desktop-notify';
 import { defaultOptions, setOption } from '@helpers/state-options';
 import type {
   DesktopNotification,
   WindowWithElectronWindowBridge,
 } from '@interfaces';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const bridgeWindow = window as WindowWithElectronWindowBridge;
 const raid: DesktopNotification = {

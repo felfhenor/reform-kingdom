@@ -1,6 +1,3 @@
-import { contentDescription } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   type AnimationCallbackEvent,
   ChangeDetectionStrategy,
@@ -19,9 +16,12 @@ import {
   ffModalHasAnyOpen,
 } from '@felfhenor/ui';
 import { gamePlayView } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentDescription } from '@helpers/i18n/i18n-content';
+import { isStoryScreenPending } from '@helpers/lore/outro';
 import { regionIntroPending } from '@helpers/lore/region-intro';
 import { regionIntroMarkSeen } from '@helpers/lore/region-intro.ui';
-import { isStoryScreenPending } from '@helpers/lore/outro';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { AnimationService } from '@services/animation.service';
 
 const REVEAL_MS_PER_CHARACTER = 20;

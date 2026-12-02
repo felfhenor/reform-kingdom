@@ -1,10 +1,8 @@
-import { describe, expect, it, vi } from 'vitest';
-
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import {
   defaultLegacy,
-  LEGACY_STORAGE_KEY,
   legacy,
+  LEGACY_STORAGE_KEY,
   legacyAddRun,
   legacyIsValid,
   legacyLoad,
@@ -20,6 +18,8 @@ import type {
   RunRecord,
   TownId,
 } from '@interfaces';
+import { describe, expect, it, vi } from 'vitest';
+
 import { buildCharacter, buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -28,14 +28,16 @@ function run(id: string, outcome: RunRecord['outcome']): RunRecord {
   return { ...legacyRunFromGame(outcome, 0), id: id as GameId };
 }
 
-const bestiaryEntry = (kills: number) => ({
-  foundAt: 0,
-  kills,
-  minLevelFound: 1,
-  maxLevelFound: 1,
-  foundAtNodes: [],
-  analyzed: false,
-});
+function bestiaryEntry(kills: number) {
+  return {
+    foundAt: 0,
+    kills,
+    minLevelFound: 1,
+    maxLevelFound: 1,
+    foundAtNodes: [],
+    analyzed: false,
+  };
+}
 
 describe('legacyRunFromGame', () => {
   it('snapshots the run from gamestate', () => {

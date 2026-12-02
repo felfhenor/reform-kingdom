@@ -1,9 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { buildEffectNode, heroLearning } from '@/testing/skill-tree';
 import {
   CHARACTER_MAX_LEVEL,
   CHARACTER_XP_END,
@@ -47,6 +41,12 @@ import type {
   TradeskillId,
   TrainerTeachingId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { buildEffectNode, heroLearning } from '@/testing/skill-tree';
 
 const jobId = 'job-explorer' as JobId;
 const cloak = ensureEquipment({

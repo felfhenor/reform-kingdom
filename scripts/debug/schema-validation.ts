@@ -30,11 +30,11 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import fs from 'fs-extra';
-import path from 'path';
-import * as yaml from 'js-yaml';
-import rec from 'recursive-readdir';
 import Ajv from 'ajv';
+import fs from 'fs-extra';
+import * as yaml from 'js-yaml';
+import path from 'path';
+import rec from 'recursive-readdir';
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const GAMEDATA_DIR = path.join(ROOT_DIR, 'gamedata');

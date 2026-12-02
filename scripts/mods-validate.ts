@@ -2,6 +2,7 @@ import {
   contentSnapshotBase,
   getEntriesByType,
 } from '@helpers/content/content';
+import { i18nTiledObjectNames } from '@helpers/i18n/i18n-fields';
 import { i18nValidate } from '@helpers/i18n/i18n-validate';
 import { allMaps, baseTilesetGet, mapsSnapshotBase } from '@helpers/maps';
 import { modsApply, modsApplyErrors } from '@helpers/mod/mod-apply';
@@ -14,8 +15,8 @@ import type {
 } from '@interfaces';
 import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
-import { i18nTiledObjectNames } from '@helpers/i18n/i18n-fields';
 import { modDirFiles, modDirs } from './mods-files';
 
 const io = {

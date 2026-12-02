@@ -1,8 +1,3 @@
-import {
-  ACHIEVEMENT_COUNTERS,
-  ACHIEVEMENT_MOMENTS,
-  EDICT_KINDS,
-} from '@interfaces';
 import type {
   AchievementCondition,
   AchievementConditionClearEdicts,
@@ -14,6 +9,11 @@ import type {
   AchievementContent,
   AchievementId,
   MonsterId,
+} from '@interfaces';
+import {
+  ACHIEVEMENT_COUNTERS,
+  ACHIEVEMENT_MOMENTS,
+  EDICT_KINDS,
 } from '@interfaces';
 
 // Unknown types and counters fall back to an unbeatable monster, so a typo can't unlock anything or break the checks.

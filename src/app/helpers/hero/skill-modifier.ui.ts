@@ -1,6 +1,3 @@
-import { StatDimension } from '@helpers/hero/stat-dimension';
-import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { statusEffectContentPreview } from '@helpers/combat/combat-statuseffects.ui';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
@@ -12,6 +9,9 @@ import {
   skillWithModifiers,
 } from '@helpers/hero/skill-modifier';
 import { characterSkillTreeNodeIds } from '@helpers/hero/skill-tree';
+import { StatDimension } from '@helpers/hero/stat-dimension';
+import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { equippedItemTypes } from '@helpers/item/equipment';
 import type {
   Character,

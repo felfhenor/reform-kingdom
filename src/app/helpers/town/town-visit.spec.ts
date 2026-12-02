@@ -4,11 +4,11 @@ vi.mock('@helpers/town/crafting/town-craft-queue');
 vi.mock('@helpers/task/task-events');
 vi.mock('@helpers/world');
 
+import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import {
   TOWN_FIRST_VISIT_COMPLETED_CRAFT_COUNT,
   TOWN_FIRST_VISIT_CRAFT_COUNT,
 } from '@helpers/config';
-import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
 import { worldTownsState } from '@helpers/state-game';
@@ -36,6 +36,7 @@ import type {
   WorkerId,
   WorldNodeEntry,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import {
   buildTownCraftQueueEntry,

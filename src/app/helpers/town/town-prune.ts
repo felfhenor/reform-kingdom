@@ -1,11 +1,11 @@
 import { contentExists, getEntry } from '@helpers/content/content';
 import { recordPrune } from '@helpers/engine/record';
-import { pruneInvalidTownStock } from '@helpers/town/shop/town-stock';
+import { pruneInvalidTownSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
   pruneInvalidTownCraftQueue,
   townTradeskillsMaterialize,
 } from '@helpers/town/crafting/town-craft-tradeskills';
-import { pruneInvalidTownSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
+import { pruneInvalidTownStock } from '@helpers/town/shop/town-stock';
 import { pruneInvalidTownCommissionSlots } from '@helpers/town/town-commission-slots';
 import {
   pruneInvalidTownWorkers,

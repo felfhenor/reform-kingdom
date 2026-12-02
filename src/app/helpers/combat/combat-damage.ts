@@ -1,6 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { getEntry } from '@helpers/content/content';
-import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
 import {
   combatantIsDead,
   combatCombatantTakeDamage,
@@ -23,11 +20,14 @@ import {
 } from '@helpers/combat/combat-log';
 import { combatTryApplyTechniqueStatusEffect } from '@helpers/combat/combat-statuseffects-technique';
 import { combatSummonMonster } from '@helpers/combat/combat-summon';
+import { getEntry } from '@helpers/content/content';
 import { luckRollSucceeds } from '@helpers/hero/luck';
 import {
   skillTechniqueDamageScalingStat,
   skillTechniqueWithStatBonuses,
 } from '@helpers/hero/skill';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
 import { runStatsRecordHit } from '@helpers/run-stats/run-stats-combat';
 import type {
   Combat,

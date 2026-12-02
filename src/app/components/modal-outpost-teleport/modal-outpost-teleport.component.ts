@@ -1,14 +1,12 @@
-import { NodeNamePipe } from '@pipes/node-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   FFButtonComponent,
   FFFocusRowDirective,
   ffModalClose,
   FFModalComponent,
 } from '@felfhenor/ui';
-import { DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
 import { activeOutpostTeleportNode } from '@helpers/engine/ui';
 import {
@@ -16,6 +14,8 @@ import {
   outpostTeleportRows,
 } from '@helpers/world-node/world-node-outpost.ui';
 import type { OutpostTeleportRow } from '@interfaces';
+import { NodeNamePipe } from '@pipes/node-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-outpost-teleport',

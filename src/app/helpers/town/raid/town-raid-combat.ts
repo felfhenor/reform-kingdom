@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { combatRollAmbush } from '@helpers/combat/combat-ambush';
 import {
   combatantsFromTownGuardians,
@@ -13,6 +11,8 @@ import {
 } from '@helpers/engine/analytics';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { canPartyTravel } from '@helpers/hero/travel';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   updateGamestate,
   worldPartyState,

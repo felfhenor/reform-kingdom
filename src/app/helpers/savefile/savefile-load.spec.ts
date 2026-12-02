@@ -11,9 +11,16 @@ vi.mock('@helpers/gameloop');
 vi.mock('@helpers/migrate');
 vi.mock('@helpers/savefile/savefile-backup-storage');
 
+import {
+  contentSnapshotBase,
+  getEntry,
+  unfurlContent,
+} from '@helpers/content/content';
+import { ensureItem } from '@helpers/content/ensure-item';
 import { defaultGameState } from '@helpers/defaults';
 import { gameloopIsProcessing } from '@helpers/gameloop';
 import { migrateGameState } from '@helpers/migrate';
+import { setModsInstalled } from '@helpers/mod/mod-registry';
 import { savefileBackupStore } from '@helpers/savefile/savefile-backup-storage';
 import {
   savefileLoad,
@@ -32,15 +39,9 @@ import {
   setGameState,
   setGameStateSavingBlocked,
 } from '@helpers/state-game';
-import { seedGamestate, storedSave } from '@/testing/gamestate';
+
 import { seedContent } from '@/testing/content';
-import {
-  contentSnapshotBase,
-  getEntry,
-  unfurlContent,
-} from '@helpers/content/content';
-import { ensureItem } from '@helpers/content/ensure-item';
-import { setModsInstalled } from '@helpers/mod/mod-registry';
+import { seedGamestate, storedSave } from '@/testing/gamestate';
 import { captureNotifications } from '@/testing/notify';
 
 const untouched = defaultGameState();

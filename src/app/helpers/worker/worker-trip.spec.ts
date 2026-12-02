@@ -1,13 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import { WORKER_COMBAT_BASE_TICKS } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureItem } from '@helpers/content/ensure-item';
@@ -36,6 +31,11 @@ import type {
   WorkerStatusGathering,
   WorkerTripHost,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const nell = ensureWorker({
   id: 'weaver-nell' as WorkerId,
@@ -105,7 +105,9 @@ function seedWorker(
   });
 }
 
-const worker = () => workersState()[nell.id];
+function worker() {
+  return workersState()[nell.id];
+}
 
 function tickWhile(still: () => boolean, tick: () => void): number {
   let ticks = 0;
@@ -117,17 +119,19 @@ function tickWhile(still: () => boolean, tick: () => void): number {
   return ticks;
 }
 
-const gathering = (itemsGathered = 0): WorkerStatusGathering => ({
-  kind: 'Gathering',
-  ...assignment,
-  itemsGathered,
-  ticksIntoGather: 0,
-});
+function gathering(itemsGathered = 0): WorkerStatusGathering {
+  return {
+    kind: 'Gathering',
+    ...assignment,
+    itemsGathered,
+    ticksIntoGather: 0,
+  };
+}
 
-const itemsGathered = () => {
+function itemsGathered() {
   const { status } = worker();
   return status.kind === 'Gathering' ? status.itemsGathered : -1;
-};
+}
 
 beforeEach(() => {
   seedContent([

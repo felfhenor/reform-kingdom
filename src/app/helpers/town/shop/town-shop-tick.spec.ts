@@ -1,20 +1,21 @@
+import { ensureTown } from '@helpers/content/ensure-town';
+import { worldTownsState } from '@helpers/state-game';
+import { townShopProcessTick } from '@helpers/town/shop/town-shop-tick';
+import type { EquipmentId, TownId, TownNodeState } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
 import { buildTownNodeState, buildTownStockEntry } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
-import { ensureTown } from '@helpers/content/ensure-town';
-import { worldTownsState } from '@helpers/state-game';
-import { townShopProcessTick } from '@helpers/town/shop/town-shop-tick';
-import type { EquipmentId, TownId, TownNodeState } from '@interfaces';
 
 const now = 500;
-const town = (itemExpirationTimer: number) =>
-  ensureTown({
+function town(itemExpirationTimer: number) {
+  return ensureTown({
     id: 'larsia' as TownId,
     name: 'Larsia',
     traders: { itemExpirationTimer },
   });
+}
 
 // One entry per age, named by how many ticks old it is.
 function seedStock(
@@ -35,10 +36,11 @@ function seedStock(
   });
 }
 
-const stockAges = () =>
-  worldTownsState()['larsia' as TownId].stock.map((entry) =>
+function stockAges() {
+  return worldTownsState()['larsia' as TownId].stock.map((entry) =>
     Number(entry.equipmentItem.equipmentId.replace('aged-', '')),
   );
+}
 
 describe('townShopProcessTick', () => {
   it('expires stock once it reaches the towns expiration age', () => {

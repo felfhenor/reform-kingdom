@@ -1,11 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { t } from '@helpers/i18n/i18n';
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import {
-  FFInputService,
-  FFSelectDirective,
-  FFBlankSlateComponent,
-} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -22,7 +14,13 @@ import { DetailMonsterSummaryComponent } from '@components/detail-monster-summar
 import { RowBestiarySkillComponent } from '@components/row-bestiary-skill/row-bestiary-skill.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
+import {
+  FFBlankSlateComponent,
+  FFInputService,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import { combatantFromMonster } from '@helpers/combat/combat-create';
+import { t } from '@helpers/i18n/i18n';
 import {
   bestiaryDropQuantityLabel,
   bestiaryEntryLevels,
@@ -34,8 +32,9 @@ import {
   type EquipmentSkillContent,
   type MonsterId,
 } from '@interfaces';
-
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 type LevelOption = { value: number; label: string };

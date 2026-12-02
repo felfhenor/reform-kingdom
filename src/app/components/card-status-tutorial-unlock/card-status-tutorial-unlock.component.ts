@@ -1,13 +1,13 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import {
   FFButtonComponent,
   FFButtonGlowDirective,
   FFIconComponent,
 } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import { tutorialStart } from '@helpers/tutorial/tutorial-engine.ui';
 import type { TutorialUnlockStatusEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-card-status-tutorial-unlock',

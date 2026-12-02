@@ -1,10 +1,11 @@
 import { ensureRegion } from '@helpers/content/ensure-region';
 import { demoRegionsAllSealed, teleportIsDemoLocked } from '@helpers/demo/demo';
 import type { RegionId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';
-import { describe, expect, it } from 'vitest';
 
 const carrinaId = 'carrina' as RegionId;
 const mireId = 'mire' as RegionId;

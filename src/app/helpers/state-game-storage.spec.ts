@@ -1,8 +1,8 @@
 import { defaultGameState } from '@helpers/defaults';
 import { indexedDbSignal } from '@helpers/engine/signal';
 import {
-  GAMESTATE_STORAGE_KEY,
   gamestate,
+  GAMESTATE_STORAGE_KEY,
   gameStateLoadAlternate,
   gameStateLoadError,
   hasGameStateLoaded,
@@ -14,9 +14,10 @@ import type {
   GameState,
   WindowWithElectronSavefileStoreBridge,
 } from '@interfaces';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { storedSave } from '@/testing/gamestate';
 import { captureNotifications } from '@/testing/notify';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/engine/logging');
 
@@ -46,7 +47,9 @@ function withDisk(disk: GameState | undefined, writeResult = true) {
   return savefileWrite;
 }
 
-const settle = () => new Promise((resolve) => setTimeout(resolve));
+function settle() {
+  return new Promise((resolve) => setTimeout(resolve));
+}
 
 beforeEach(() => {
   setGameStateSavingBlocked(false);

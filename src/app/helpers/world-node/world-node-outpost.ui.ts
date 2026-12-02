@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
   autoModeIsEnabled,
@@ -10,6 +8,8 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { travelRelocateTo } from '@helpers/hero/travel';
+import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import {
   isOutpostTeleportListed,
   isOutpostTeleportUnlocked,

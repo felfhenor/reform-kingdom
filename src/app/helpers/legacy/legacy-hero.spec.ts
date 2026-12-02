@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
 import { legacyHeroSnapshot } from '@helpers/legacy/legacy-hero';
 import type { JobId, SkillTreeNodeId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

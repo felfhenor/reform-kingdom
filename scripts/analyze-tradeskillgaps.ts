@@ -10,6 +10,7 @@
 
 import { runTradeskillGapsAnalysis } from '@helpers/debug/analysis-tradeskillgaps';
 import type { AnalysisParams } from '@interfaces';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 
@@ -27,8 +28,12 @@ function main(): void {
     const result = runTradeskillGapsAnalysis(parseArgs());
     printAnalysisResult('analyze:tradeskillgaps', result, { strict: false });
   } catch (err) {
-    console.error('Usage: ts-node scripts/analyze-tradeskillgaps [--level=<x>] [--expanded]');
-    console.error(`[analyze:tradeskillgaps] FATAL: ${err instanceof Error ? err.message : err}`);
+    console.error(
+      'Usage: ts-node scripts/analyze-tradeskillgaps [--level=<x>] [--expanded]',
+    );
+    console.error(
+      `[analyze:tradeskillgaps] FATAL: ${err instanceof Error ? err.message : err}`,
+    );
     process.exit(1);
   }
 }

@@ -1,10 +1,10 @@
 import { getEntry } from '@helpers/content/content';
 import { contentShortNameEnglish } from '@helpers/content/content-short-name';
+import { i18nContent, i18nNodes } from '@helpers/i18n/i18n';
 import {
   i18nContentFields,
   i18nContentFieldText,
 } from '@helpers/i18n/i18n-fields';
-import { i18nContent, i18nNodes } from '@helpers/i18n/i18n';
 import type { I18nContentFields, IsContentItem, JobContent } from '@interfaces';
 
 // Keyed by English name; `name` itself stays English because content and saves reference it.

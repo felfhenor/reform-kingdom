@@ -6,16 +6,16 @@ import {
   input,
   untracked,
 } from '@angular/core';
-import { contentShorthand } from '@helpers/i18n/i18n-content';
-import { characterSpecNode } from '@helpers/hero/skill-tree';
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
-import { combatantDamageEventEmit } from '@helpers/combat/combat-damage-events';
+import { ffIsPageVisible } from '@felfhenor/ui';
 import { combatantHealthBar } from '@helpers/combat/combat-combatant-hp.ui';
+import { combatantDamageEventEmit } from '@helpers/combat/combat-damage-events';
 import { combatantChargingSkillPreviews } from '@helpers/combat/combat-skill-delay.ui';
 import { combatantStatusEffectPreviews } from '@helpers/combat/combat-statuseffects.ui';
 import { getEntry } from '@helpers/content/content';
-import { ffIsPageVisible } from '@felfhenor/ui';
 import { characterVitalsGain } from '@helpers/hero/resting.ui';
+import { characterSpecNode } from '@helpers/hero/skill-tree';
+import { contentShorthand } from '@helpers/i18n/i18n-content';
 import { worldCombatState, worldPartyState } from '@helpers/state-game';
 import type {
   Character,

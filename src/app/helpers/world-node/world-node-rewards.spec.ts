@@ -1,17 +1,3 @@
-import type {
-  CollectibleId,
-  DroppedReward,
-  IsContentItem,
-  EquipmentId,
-  ItemId,
-  RecipeId,
-  TownId,
-  TradeskillId,
-  WorkerId,
-  WorldNodeEntry,
-} from '@interfaces';
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
@@ -31,6 +17,20 @@ import {
   worldNodeCompletionRewards,
   worldNodeHasObtainableMissingReward,
 } from '@helpers/world-node/world-node-rewards';
+import type {
+  CollectibleId,
+  DroppedReward,
+  EquipmentId,
+  IsContentItem,
+  ItemId,
+  RecipeId,
+  TownId,
+  TradeskillId,
+  WorkerId,
+  WorldNodeEntry,
+} from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';

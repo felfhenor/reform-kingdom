@@ -3,8 +3,8 @@
 // Usage: npm run i18n:extract-templates -- [--write] [path filter]
 import { parseTemplate } from '@angular/compiler';
 import fs from 'fs';
-import path from 'path';
 import * as yaml from 'js-yaml';
+import path from 'path';
 
 const ROOT = path.resolve('src/app');
 const UI_FILE = path.resolve('gamedata/i18n/en/ui.yml');
@@ -409,10 +409,10 @@ function applyEdits(source: string, offset: number, found: Found[]): string {
 function registerPipe(tsFile: string): void {
   let ts = fs.readFileSync(tsFile, 'utf-8');
   if (/\bTPipe\b/.test(ts)) return;
-  if (/\n  imports: \[/.test(ts)) {
-    ts = ts.replace(/\n  imports: \[/, '\n  imports: [\n    TPipe,');
+  if (/\n {2}imports: \[/.test(ts)) {
+    ts = ts.replace(/\n {2}imports: \[/, '\n  imports: [\n    TPipe,');
   } else {
-    ts = ts.replace(/(\n  selector: '[^']+',)/, '$1\n  imports: [TPipe],');
+    ts = ts.replace(/(\n {2}selector: '[^']+',)/, '$1\n  imports: [TPipe],');
   }
   ts = `import { TPipe } from '@pipes/t.pipe';\n${ts}`;
   fs.writeFileSync(tsFile, ts);

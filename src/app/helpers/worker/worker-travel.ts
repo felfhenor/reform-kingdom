@@ -14,6 +14,7 @@ import {
 } from '@helpers/worker/worker-trip';
 import { kingdomWorkerTripHost } from '@helpers/worker/worker-trip-kingdom';
 import type {
+  IsContentItem,
   ItemId,
   WorkerGatherAssignment,
   WorkerId,
@@ -21,7 +22,6 @@ import type {
   WorkerStatusGathering,
   WorkerStatusTravelingTo,
   WorkerTripCargo,
-  IsContentItem,
 } from '@interfaces';
 
 export function workerTurnHome(

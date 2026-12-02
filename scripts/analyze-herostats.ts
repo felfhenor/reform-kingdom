@@ -9,6 +9,7 @@
 
 import { runHeroStatsAnalysis } from '@helpers/debug/analysis-herostats';
 import type { AnalysisParams } from '@interfaces';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 
@@ -24,8 +25,12 @@ function main(): void {
     const result = runHeroStatsAnalysis(parseArgs());
     printAnalysisResult('analyze:herostats', result, { strict: false });
   } catch (err) {
-    console.error('Usage: ts-node scripts/analyze-herostats <level 1-99> [class1,class2,...]');
-    console.error(`[analyze:herostats] FATAL: ${err instanceof Error ? err.message : err}`);
+    console.error(
+      'Usage: ts-node scripts/analyze-herostats <level 1-99> [class1,class2,...]',
+    );
+    console.error(
+      `[analyze:herostats] FATAL: ${err instanceof Error ? err.message : err}`,
+    );
     process.exit(1);
   }
 }

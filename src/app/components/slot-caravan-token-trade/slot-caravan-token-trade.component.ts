@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,10 +8,11 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { FFListRowDirective, FFButtonComponent } from '@felfhenor/ui';
+import { FFButtonComponent, FFListRowDirective } from '@felfhenor/ui';
 import { caravanTokenTradeDisplay } from '@helpers/caravan/caravan-trade-display.ui';
 import { hasTraderTokens, traderTokenId } from '@helpers/item/materials';
 import type { CaravanTokenTrade } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-slot-caravan-token-trade',

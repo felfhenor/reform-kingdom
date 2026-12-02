@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
@@ -37,6 +35,8 @@ import type {
   TaskId,
   TownId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';

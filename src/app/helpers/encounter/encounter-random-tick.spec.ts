@@ -1,6 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { ENCOUNTER_RESET_REDUCTION_MAX } from '@helpers/config';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/encounter/encounter-random-generate');
 
@@ -14,6 +13,7 @@ import type {
   EncounterRandomNodeState,
   GameState,
 } from '@interfaces';
+
 import { buildCombat } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -50,7 +50,9 @@ function shrineState(): EncounterRandomNodeState | undefined {
   return worldExploreRandomState()[shrine.id];
 }
 
-const tick = () => inTick(encounterRandomProcessTick);
+function tick() {
+  return inTick(encounterRandomProcessTick);
+}
 
 beforeEach(() => {
   vi.mocked(generateEncounterRandomFights).mockReturnValue(newFights);

@@ -1,4 +1,5 @@
 import type { KingdomSubview } from '@interfaces';
+
 import { shotClick, shotShowpieceRow, shotWorldPrepare } from './shot-common';
 import type { TrailerContext, TrailerShot } from './types';
 

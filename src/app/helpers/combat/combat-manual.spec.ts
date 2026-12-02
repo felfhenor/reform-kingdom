@@ -1,7 +1,6 @@
-import { describe, expect, it } from 'vitest';
 import {
-  combatAutomationAllowedAt,
   combatantTakesOrders,
+  combatAutomationAllowedAt,
   combatIsManual,
   combatManualAwaitingOrders,
   combatManualEscaped,
@@ -11,6 +10,8 @@ import {
 } from '@helpers/combat/combat-manual';
 import { ensureRegion } from '@helpers/content/ensure-region';
 import type { EquipmentSkillId, RegionId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildCombat,
   buildEquipmentSkill,

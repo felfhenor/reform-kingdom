@@ -1,5 +1,5 @@
-import { tPlural } from '@helpers/i18n/i18n';
 import { formatDuration } from '@helpers/engine/timer';
+import { tPlural } from '@helpers/i18n/i18n';
 import type { DurationPart } from '@interfaces';
 
 export function ticksToDurationParts(ticks: number): DurationPart[] {

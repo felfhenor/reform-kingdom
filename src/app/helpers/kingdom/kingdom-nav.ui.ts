@@ -1,11 +1,11 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { hasAnyCommission } from '@helpers/commission/commission-tick.ui';
 import { COLOSSEUM_UNLOCK_LEVEL } from '@helpers/config';
 import { tradeskillsEnabled } from '@helpers/crafting/tradeskill';
 import { edictsActive } from '@helpers/edict/edict';
 import { isRevealedAtLevel } from '@helpers/engine/feature-reveal';
 import { kingdomSubviewForTradeskill } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { isInfusionUnlocked } from '@helpers/item/infusion';
 import { isReforgeUnlocked } from '@helpers/item/reforge';
 import { unlockedAstralProjectorEntries } from '@helpers/kingdom/astral-projector.ui';

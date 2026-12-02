@@ -11,8 +11,8 @@ import {
   WORKER_COMBAT_BASE_TICKS,
   WORKER_COMBAT_XP_POWER_WINDOW,
 } from '@helpers/config';
-import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
+import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureWorker } from '@helpers/content/ensure-worker';
@@ -33,6 +33,7 @@ import type {
   WorkerId,
   WorkerStatBlock,
 } from '@interfaces';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';
@@ -132,11 +133,12 @@ function seedProgress(opts: { cleared?: boolean; fought?: boolean } = {}) {
   });
 }
 
-const valid = (itemId: ItemId) =>
-  workerGatherAssignmentIsValid('nell' as WorkerId, 1, {
+function valid(itemId: ItemId) {
+  return workerGatherAssignmentIsValid('nell' as WorkerId, 1, {
     nodeName: den,
     itemId,
   });
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

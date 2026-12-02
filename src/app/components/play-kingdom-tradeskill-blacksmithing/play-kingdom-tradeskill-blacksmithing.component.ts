@@ -5,6 +5,8 @@ import { PanelPlayKingdomTradeskillComponent } from '@components/panel-play-king
   selector: 'app-play-kingdom-tradeskill-blacksmithing',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [PanelPlayKingdomTradeskillComponent],
-  template: `<app-panel-play-kingdom-tradeskill tradeskill="Blacksmithing" />`,
+  template: `
+    <app-panel-play-kingdom-tradeskill tradeskill="Blacksmithing" />
+  `,
 })
 export class PlayKingdomTradeskillBlacksmithingComponent {}

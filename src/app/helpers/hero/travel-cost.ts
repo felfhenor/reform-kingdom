@@ -1,9 +1,9 @@
 import { jobAbilityValue } from '@helpers/hero/job-ability';
-import { globalEffectSumsState } from '@helpers/state-game';
 import {
   travelPathSumTicks,
   travelStepTicksCostWithBonus,
 } from '@helpers/hero/travel-cost-base';
+import { globalEffectSumsState } from '@helpers/state-game';
 import type { CurrentLocation, TravelStep } from '@interfaces';
 
 export function travelStepTicksCost(

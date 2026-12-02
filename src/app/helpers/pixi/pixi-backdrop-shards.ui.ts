@@ -1,16 +1,16 @@
 import { BACKDROP_STAR_DEPTH } from '@helpers/config';
 import { isMotionReduced } from '@helpers/engine/motion';
+import { allMaps } from '@helpers/maps';
 import {
   backdropColorShade,
   backdropShardFanIndices,
+  backdropShardsGenerate,
   backdropShardState,
   backdropShardTileUvs,
   backdropShardWrap,
-  backdropShardsGenerate,
   backdropStarAlpha,
   backdropStarsGenerate,
 } from '@helpers/pixi/pixi-backdrop-shards';
-import { allMaps } from '@helpers/maps';
 import { tiledMapHasGaps, tiledMapsNodeTileIds } from '@helpers/pixi/tiled-map';
 import type { BackdropShard, BackdropUpdate, TiledMap } from '@interfaces';
 import type { Texture } from 'pixi.js';

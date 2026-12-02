@@ -1,6 +1,11 @@
-import { TPipe } from '@pipes/t.pipe';
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { DecimalPipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
+import { Router } from '@angular/router';
 import {
   FFAtlasImageComponent,
   FFBarProgressComponent,
@@ -11,22 +16,17 @@ import {
   FFModalComponent,
   ffModalIsOpen,
 } from '@felfhenor/ui';
-import { DecimalPipe } from '@angular/common';
-import { I18nDatePipe } from '@pipes/i18n-date.pipe';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-} from '@angular/core';
-import { Router } from '@angular/router';
 import { achievementsAll } from '@helpers/achievement/achievement';
 import {
-  achievementTiles,
   achievementsUnlockedCount,
+  achievementTiles,
 } from '@helpers/achievement/achievement.ui';
 import { isSetup } from '@helpers/setup';
 import type { GameId } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { I18nDatePipe } from '@pipes/i18n-date.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-achievements',

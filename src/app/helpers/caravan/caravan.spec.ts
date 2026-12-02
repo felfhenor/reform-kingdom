@@ -2,10 +2,6 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 vi.mock('@helpers/commission/commission-tick');
 
-import { buildCaravanNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { locationOf, seedWorldNodes } from '@/testing/world';
 import {
   backfillDiscoveredTraders,
   caravanBrandName,
@@ -37,6 +33,11 @@ import type {
   CaravanTraderContent,
   CaravanTraderId,
 } from '@interfaces';
+
+import { buildCaravanNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { locationOf, seedWorldNodes } from '@/testing/world';
 
 const caravan = ensureCaravan({
   id: 'carrina-duchy' as CaravanId,

@@ -1,12 +1,11 @@
 // Must be the first import - installs shims before any `@helpers` import.
 // Only needed here for the `--workers=1` serial path; each forked worker
 // installs its own copy.
-import { silenceDebugLogging } from './shims';
-
-import { fork, type ChildProcess } from 'child_process';
+import { type ChildProcess, fork } from 'child_process';
 import fs from 'fs-extra';
 import os from 'os';
 import path from 'path';
+
 import { loadCompiledContentFromDisk } from '../debug/load-compiled-content';
 import {
   DEFAULT_SEED_CHECKPOINT_LEVELS,
@@ -27,6 +26,7 @@ import {
 import type { ScenarioOutcome } from './scenario-runner';
 import { executeScenario } from './scenario-runner';
 import { findSeedsAtLevel, resolveSeedsDir, seedsDirFor } from './seeds';
+import { silenceDebugLogging } from './shims';
 import type {
   PartyComp,
   RunOptions,

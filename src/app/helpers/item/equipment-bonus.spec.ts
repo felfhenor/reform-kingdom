@@ -1,3 +1,5 @@
+import { ensureAffix } from '@helpers/content/ensure-affix';
+import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import {
   defaultCombatStats,
   defaultMonsterTypeDamageBonus,
@@ -24,11 +26,9 @@ import type {
   TradeskillId,
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { ensureAffix } from '@helpers/content/ensure-affix';
-import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 
-import { seedContent } from '@/testing/content';
 import { buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const reflectShard = ensureItem({
   id: 'reflect-shard' as ItemId,

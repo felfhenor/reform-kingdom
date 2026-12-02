@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureCollectible } from '@helpers/content/ensure-item';
 import {
   isOutroCrawlPending,
@@ -7,6 +5,8 @@ import {
   isVictoryPopupPending,
 } from '@helpers/lore/outro';
 import type { CollectibleId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 

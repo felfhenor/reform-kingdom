@@ -1,7 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { enumLabel, t } from '@helpers/i18n/i18n';
-import { sortBy } from 'es-toolkit/compat';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe, formatNumber, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -11,18 +7,22 @@ import {
   input,
   LOCALE_ID,
 } from '@angular/core';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   FFAtlasAnimationComponent,
   FFIconUnknownComponent,
   FFSlotIconBlankComponent,
 } from '@felfhenor/ui';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import {
   bestiaryEntryLevels,
   bestiarySourceLocationsAtLevel,
   bestiaryXpLabel,
 } from '@helpers/kingdom/bestiary.ui';
-import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import type { BestiaryEntry } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
+import { sortBy } from 'es-toolkit/compat';
 
 @Component({
   selector: 'app-detail-monster-summary',

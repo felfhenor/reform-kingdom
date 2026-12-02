@@ -1,5 +1,3 @@
-import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import {
   categoryMessageLog,
   ITEM_ICON_TOKEN,
@@ -12,15 +10,17 @@ import { partyGainXp } from '@helpers/hero/character-progress';
 import { jobAbilityHighest } from '@helpers/hero/job-ability';
 import { luckRollSucceeds } from '@helpers/hero/luck';
 import { partyGatherYieldBonuses } from '@helpers/hero/party';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { addMaterial } from '@helpers/item/materials';
 import { rngChoiceWeighted, rngSucceedsChance } from '@helpers/rng';
-import { taskRecordGather } from '@helpers/task/task-progress';
 import {
   globalEffectSumsState,
   updateGamestate,
   worldGatheringState,
   worldPartyState,
 } from '@helpers/state-game';
+import { taskRecordGather } from '@helpers/task/task-progress';
 import {
   gatheringEffectiveGatherTime,
   gatheringResultsAtLevel,
@@ -32,8 +32,8 @@ import {
 } from '@helpers/world-node/world-nodes';
 import type {
   Character,
-  GatherResult,
   GatheringContent,
+  GatherResult,
   ItemContent,
   TradeskillId,
 } from '@interfaces';

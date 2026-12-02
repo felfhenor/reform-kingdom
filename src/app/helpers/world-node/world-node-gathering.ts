@@ -2,7 +2,7 @@ import {
   worldNodeGathering,
   worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
-import type { GatherResult, GatheringContent, MaterialId } from '@interfaces';
+import type { GatheringContent, GatherResult, MaterialId } from '@interfaces';
 
 // Keyed by (content, level) - level only ever increases, so a level-up is just a miss, never stale.
 const resultsAtLevelCache = new WeakMap<

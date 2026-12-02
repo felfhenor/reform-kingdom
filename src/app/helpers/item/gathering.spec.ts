@@ -16,8 +16,8 @@ vi.mock('@helpers/rng', async (importOriginal) => ({
 
 import { combatLog, ITEM_ICON_TOKEN } from '@helpers/combat/combat-log';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { gatherVfx$ } from '@helpers/engine/gather-vfx';
@@ -43,14 +43,15 @@ import { taskRecordGather } from '@helpers/task/task-progress';
 import type {
   Character,
   GameState,
-  GatherResult,
   GatheringContent,
   GatheringId,
+  GatherResult,
   GatherVfxEvent,
   IsContentItem,
   ItemId,
   TradeskillId,
 } from '@interfaces';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

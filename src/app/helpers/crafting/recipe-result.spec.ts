@@ -7,8 +7,9 @@ import type {
 } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
-const recipeWith = (result: RecipeContent['result']) =>
-  ({ result }) as RecipeContent;
+function recipeWith(result: RecipeContent['result']) {
+  return { result } as RecipeContent;
+}
 
 describe('recipeResultQuantity', () => {
   it('returns the item result quantity', () => {

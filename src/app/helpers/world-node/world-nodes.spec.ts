@@ -1,27 +1,3 @@
-import type {
-  CaravanContent,
-  CaravanId,
-  EncounterContent,
-  GameMap,
-  NodeOverrideContent,
-  NodeOverrideId,
-  TiledLayer,
-  TiledMap,
-  TiledObject,
-  TownContent,
-  TrainerContent,
-  TrainerId,
-  TownId,
-  WorldNodeEntry,
-  CollectibleId,
-  EdictId,
-  EncounterId,
-  ExchangeNodeId,
-  TownContentInput,
-  OutpostId,
-} from '@interfaces';
-import { describe, expect, it } from 'vitest';
-
 import { ensureCaravan } from '@helpers/content/ensure-caravan';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
@@ -30,10 +6,7 @@ import { ensureOutpost } from '@helpers/content/ensure-outpost';
 import { ensureRegion } from '@helpers/content/ensure-region';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { ensureTrainer } from '@helpers/content/ensure-trainer';
-import { seedContent } from '@/testing/content';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
-import { seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import {
   isWorldNodeCollectibleGateMet,
   isWorldNodeHidden,
@@ -47,6 +20,33 @@ import {
   worldNodeTown,
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
+import type {
+  CaravanContent,
+  CaravanId,
+  CollectibleId,
+  EdictId,
+  EncounterContent,
+  EncounterId,
+  ExchangeNodeId,
+  GameMap,
+  NodeOverrideContent,
+  NodeOverrideId,
+  OutpostId,
+  TiledLayer,
+  TiledMap,
+  TiledObject,
+  TownContent,
+  TownContentInput,
+  TownId,
+  TrainerContent,
+  TrainerId,
+  WorldNodeEntry,
+} from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 function found({
   node = false,

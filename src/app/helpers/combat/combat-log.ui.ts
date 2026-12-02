@@ -1,7 +1,7 @@
 import {
   adventureLogMessageHtml,
-  combatLogHealthColor,
   COMBATANT_STATUS_MARK,
+  combatLogHealthColor,
   ICON_TOKEN_PATTERN,
 } from '@helpers/combat/combat-log';
 import {

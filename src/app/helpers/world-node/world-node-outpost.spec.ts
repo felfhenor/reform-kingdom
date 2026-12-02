@@ -1,8 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import {
   OUTPOST_DEATH_PENALTY_MAX_LEVEL,
   OUTPOST_DEATH_PENALTY_REDUCTION_PER_LEVEL,
@@ -20,6 +15,11 @@ import {
   worldNodeOutpostLevel,
 } from '@helpers/world-node/world-node-outpost';
 import type { GameState, OutpostId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const carrina = 'Carrina Outpost';
 
@@ -32,8 +32,9 @@ function atLevels(levels: Record<string, number>, visited = true): void {
   });
 }
 
-const atLevel = (level?: number) =>
-  atLevels(level === undefined ? {} : { [carrina]: level });
+function atLevel(level?: number) {
+  return atLevels(level === undefined ? {} : { [carrina]: level });
+}
 
 describe('worldNodeOutpostLevel', () => {
   it('reads the stored level, 0 when unbuilt or on a save from before outposts', () => {

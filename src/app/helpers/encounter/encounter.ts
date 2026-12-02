@@ -1,8 +1,8 @@
-import { t } from '@helpers/i18n/i18n';
 import { combatRollAmbush } from '@helpers/combat/combat-ambush';
 import { combatCreateForEncounter } from '@helpers/combat/combat-create';
 import { combatMessageLog } from '@helpers/combat/combat-log';
 import { getEntry } from '@helpers/content/content';
+import { t } from '@helpers/i18n/i18n';
 import { rngNumberRange } from '@helpers/rng';
 import { updateGamestate, worldPartyState } from '@helpers/state-game';
 import type {

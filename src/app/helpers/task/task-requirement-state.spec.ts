@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureTrainer } from '@helpers/content/ensure-trainer';
 import { defaultEquipment, defaultGameState } from '@helpers/defaults';
 import { taskStateRequirementSatisfied } from '@helpers/task/task-requirement-state';
@@ -21,12 +19,14 @@ import type {
   TrainerTeachingId,
   WorkerId,
 } from '@interfaces';
-import { seedContent } from '@/testing/content';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import {
   buildCharacter,
   buildEquipmentItem,
   buildTownNodeState,
 } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const TRAINER = 'trainer-reyn' as TrainerId;
 const TEACHING = 'teaching-health' as TrainerTeachingId;

@@ -1,12 +1,12 @@
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import {
   FFAllowFocusDirective,
   FFAtlasAnimationComponent,
 } from '@felfhenor/ui';
-import { CardStatusBubbleComponent } from '@components/card-status-bubble/card-status-bubble.component';
 import { workerPageOpen } from '@helpers/engine/ui';
 import type { WorkerIdleStatusEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-card-status-worker-idle',

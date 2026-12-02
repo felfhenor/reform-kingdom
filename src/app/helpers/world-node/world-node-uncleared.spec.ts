@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import { isWorldNodeUncleared } from '@helpers/world-node/world-node-uncleared';
 import type { CollectibleId, ItemId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { explore, mystical, seedDecreeWorld } from '@/testing/decree';
 
 const relic = 'relic' as CollectibleId;

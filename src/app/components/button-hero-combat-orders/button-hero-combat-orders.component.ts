@@ -1,8 +1,8 @@
-import { FFButtonComponent, FFSpotlightTargetDirective } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { FFButtonComponent, FFSpotlightTargetDirective } from '@felfhenor/ui';
 import { combatOrdersPageOpen } from '@helpers/engine/ui';
 import type { CharacterId } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-button-hero-combat-orders',

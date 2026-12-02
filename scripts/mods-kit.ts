@@ -4,6 +4,8 @@ import { sortBy } from 'es-toolkit/compat';
 import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
 import path from 'path';
+import rec from 'recursive-readdir';
+
 import { i18nTemplateFiles } from './i18n-template';
 import {
   MAPDATA_DIR,
@@ -11,7 +13,6 @@ import {
   modMapJson as kitMapJson,
   zipModFiles,
 } from './mods-files';
-import rec from 'recursive-readdir';
 
 // Builds dist/mods/reform-modkit(.zip): the only thing modders get, so it's generated from the game data and never edited by hand.
 const KIT = 'reform-modkit';

@@ -5,6 +5,7 @@ import type { GameState } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 import fs from 'fs-extra';
 import path from 'path';
+
 import { sanitizeForFilename, scenarioLabel } from './logger';
 import type { ScenarioConfig } from './types';
 
@@ -30,7 +31,10 @@ export function writeSeed(
   state: GameState,
 ): void {
   fs.ensureDirSync(seedsDir);
-  fs.writeJsonSync(seedFilePath(seedsDir, scenario, level), formatGameStateForSave(state));
+  fs.writeJsonSync(
+    seedFilePath(seedsDir, scenario, level),
+    formatGameStateForSave(state),
+  );
 }
 
 export function loadSeed(seedPath: string): GameState {

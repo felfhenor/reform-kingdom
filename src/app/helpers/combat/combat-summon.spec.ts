@@ -6,16 +6,17 @@ import { combatTurnCombatant } from '@helpers/combat/combat-turn-queue';
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { defaultStats } from '@helpers/defaults';
+import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
 import type { EdictId, MonsterId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import {
   buildCombat,
   buildMonsterCombatant,
   buildTestCombatant,
 } from '@/testing/builders';
-import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
-import { beforeEach, describe, expect, it } from 'vitest';
 
 const wolf = ensureMonster({
   id: 'wolf' as MonsterId,

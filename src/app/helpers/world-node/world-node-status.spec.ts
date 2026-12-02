@@ -7,6 +7,7 @@ import {
 } from '@helpers/world-node/world-node-status';
 import type { WorldNodeEntry, WorldNodeType } from '@interfaces';
 import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedWorldNodes } from '@/testing/world';
 

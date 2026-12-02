@@ -1,6 +1,6 @@
-import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
 import { gatheringResultsAtLevel } from '@helpers/world-node/world-node-gathering';
 import { worldNodeLevel } from '@helpers/world-node/world-node-level';
+import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
 import {
   isWorldNodeVisible,
   worldNodeGathering,

@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
 import {
   workerAssignmentAfterUnit,
   workerOrderCount,
 } from '@helpers/worker/worker-order';
 import type { RecipeId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
 
 const recipeId = 'recipe' as RecipeId;
 

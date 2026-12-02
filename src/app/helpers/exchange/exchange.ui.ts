@@ -1,9 +1,3 @@
-import { i18nLabels, t } from '@helpers/i18n/i18n';
-import {
-  contentName,
-  contentNameById,
-  contentText,
-} from '@helpers/i18n/i18n-content';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -22,6 +16,12 @@ import {
   exchangeIsOffered,
   exchangeNodeContent,
 } from '@helpers/exchange/exchange';
+import { i18nLabels, t } from '@helpers/i18n/i18n';
+import {
+  contentName,
+  contentNameById,
+  contentText,
+} from '@helpers/i18n/i18n-content';
 import { equipmentItemDisplayName } from '@helpers/item/affix';
 import { equippedItems } from '@helpers/item/equipment';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
@@ -43,8 +43,8 @@ import type {
   ExchangeNodeItemExchange,
   ExchangeResult,
   ExchangeRow,
-  ItemContent,
   IsContentItem,
+  ItemContent,
 } from '@interfaces';
 import { sortBy, uniqBy } from 'es-toolkit/compat';
 

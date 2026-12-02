@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -8,13 +7,14 @@ import {
 } from '@angular/core';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { itemPreviewDisplay } from '@helpers/item/item-preview';
-import type { MuseumItemEntry } from '@interfaces';
 import {
   FFAllowFocusDirective,
   FFIconUnknownComponent,
   TippyDirective,
 } from '@felfhenor/ui';
+import { itemPreviewDisplay } from '@helpers/item/item-preview';
+import type { MuseumItemEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-slot-museum-item',

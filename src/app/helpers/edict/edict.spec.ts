@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { EDICT_SCORE_MULTIPLIER_FLOOR, PARTY_SIZE_MAX } from '@helpers/config';
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureItem } from '@helpers/content/ensure-item';
@@ -7,19 +5,21 @@ import { ensureSeatBoon } from '@helpers/content/ensure-seatboon';
 import {
   applyEdictStartingItems,
   edictIsBlocked,
+  edictsActive,
   edictScoreMultiplier,
   edictSeatBoons,
-  edictsActive,
   edictsFragmentTotal,
   edictsPartySize,
   edictsPickable,
   edictsSanitized,
   pruneInvalidEdicts,
 } from '@helpers/edict/edict';
+import { gamestate, updateGamestate } from '@helpers/state-game';
 import type { EdictContent, EdictId, ItemId, SeatBoonId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
-import { gamestate, updateGamestate } from '@helpers/state-game';
 
 const might = ensureEdict({ id: 'might' as EdictId, name: 'Edict of Might' });
 const famine = ensureEdict({
@@ -76,10 +76,12 @@ describe('pruneInvalidEdicts', () => {
   });
 });
 
-const pickable = (
+function pickable(
   id: string,
   overrides: Partial<EdictContent> = {},
-): EdictContent => ensureEdict({ id: id as EdictId, name: id, ...overrides });
+): EdictContent {
+  return ensureEdict({ id: id as EdictId, name: id, ...overrides });
+}
 
 const frailty = pickable('frailty', {
   kind: 'Challenge',

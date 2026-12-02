@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureItem } from '@helpers/content/ensure-item';
 import { defaultStats } from '@helpers/defaults';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
@@ -8,6 +6,7 @@ import {
   itemPreviewSearchTerms,
 } from '@helpers/item/item-search';
 import type { ItemId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
 
 const ore = ensureItem({
   id: 'ore' as ItemId,

@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -9,15 +8,6 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import {
-  FFBarProgressComponent,
-  FFButtonComponent,
-  FFIconComponent,
-  FFSlotIconBlankComponent,
-  FFSpotlightTargetDirective,
-  FFTextNumberTweenComponent,
-  TippyDirective,
-} from '@felfhenor/ui';
 import { BadgeSkillPointsComponent } from '@components/badge-skill-points/badge-skill-points.component';
 import { ButtonHeroCombatOrdersComponent } from '@components/button-hero-combat-orders/button-hero-combat-orders.component';
 import { ButtonHeroTeachingsComponent } from '@components/button-hero-teachings/button-hero-teachings.component';
@@ -29,6 +19,15 @@ import { PanelHeroEquipmentEquipmentComponent } from '@components/panel-hero-equ
 import { PanelHeroEquipmentSkillsComponent } from '@components/panel-hero-equipment-skills/panel-hero-equipment-skills.component';
 import { PanelHeroEquipmentStatsComponent } from '@components/panel-hero-equipment-stats/panel-hero-equipment-stats.component';
 import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
+import {
+  FFBarProgressComponent,
+  FFButtonComponent,
+  FFIconComponent,
+  FFSlotIconBlankComponent,
+  FFSpotlightTargetDirective,
+  FFTextNumberTweenComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import {
   heroBurstSkillsModalOpen,
@@ -44,11 +43,12 @@ import {
   regaliaMissingItems,
 } from '@helpers/hero/regalia';
 import { regaliaUpdate } from '@helpers/hero/regalia.ui';
+import { isPlayerAtKingdom, worldPartyState } from '@helpers/index';
 import { canModifyEquipment } from '@helpers/item/equipment';
 import { armoryState, regaliasState } from '@helpers/state-game';
-import { isPlayerAtKingdom, worldPartyState } from '@helpers/index';
 import { isAnyTrainerDiscovered } from '@helpers/trainer/trainer';
 import type { Character, JobContent } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';

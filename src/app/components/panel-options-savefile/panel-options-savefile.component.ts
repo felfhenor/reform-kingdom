@@ -1,14 +1,4 @@
-import {
-  FFAlertComponent,
-  FFButtonComponent,
-  FFCardSectionComponent,
-  FFSelectDirective,
-} from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { durationText } from '@helpers/engine/timer.ui';
 import { DecimalPipe } from '@angular/common';
-import { I18nDatePipe } from '@pipes/i18n-date.pipe';
 import type { OnInit } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -27,6 +17,12 @@ import { ButtonSavefileImportDemoComponent } from '@components/button-savefile-i
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import {
+  FFAlertComponent,
+  FFButtonComponent,
+  FFCardSectionComponent,
+  FFSelectDirective,
+} from '@felfhenor/ui';
+import {
   SAVEFILE_BACKUP_MAX,
   SAVEFILE_BACKUP_PERIODIC_MAX,
   SAVEFILE_BACKUP_PERIODIC_MS,
@@ -35,8 +31,10 @@ import { isInElectron } from '@helpers/engine/electron';
 import { electronLogOpenFolder } from '@helpers/engine/electron-log.ui';
 import { notifyError } from '@helpers/engine/notify';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import { durationText } from '@helpers/engine/timer.ui';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { gameReset } from '@helpers/game-init';
+import { t } from '@helpers/i18n/i18n';
 import { savefileBackupsRead } from '@helpers/savefile/savefile-backup-storage';
 import {
   savefileDiskExportWithLogs,
@@ -58,6 +56,8 @@ import { gamestate } from '@helpers/state-game';
 import { setOption } from '@helpers/state-options';
 import type { SavefileBackup, SavefileBackupReason } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { I18nDatePipe } from '@pipes/i18n-date.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 

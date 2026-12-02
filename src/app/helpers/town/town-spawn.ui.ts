@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { nodeNameText } from '@helpers/i18n/i18n-content';
 import {
   categoryMessageLog,
   miscellaneousMessageLog,
@@ -8,6 +6,8 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import { canSetHomeNode } from '@helpers/town/town-spawn';
 import { worldNodeTown } from '@helpers/world-node/world-nodes';

@@ -1,4 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import { GOLD_COIN_NAME } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -7,6 +6,7 @@ import {
   recipeResultSpritesheet,
   recipeStylizedName,
 } from '@helpers/crafting/recipes';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { assertNeverReward, isDropUsable } from '@helpers/item/loot';
 import { isMaterialDiscovered } from '@helpers/item/materials';
@@ -25,8 +25,8 @@ import type {
   RewardContentInfo,
   RewardIdentity,
   WorkerContent,
-  WorldNodeObtainedProgress,
   WorldNodeEntry,
+  WorldNodeObtainedProgress,
 } from '@interfaces';
 
 // Stable de-dupe key. `RewardIdentity` has no `kind` (it also stores a persisted

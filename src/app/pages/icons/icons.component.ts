@@ -1,3 +1,7 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
+import type { FFIconSize } from '@felfhenor/ui';
+import { FF_ICON_SIZE_VALUES, TippyDirective } from '@felfhenor/ui';
 import {
   CombatStatDimension,
   ElementResistanceDimension,
@@ -6,13 +10,9 @@ import {
   StatusEffectTagDimension,
 } from '@helpers/hero/stat-dimension';
 import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
-import type { FFIconSize } from '@felfhenor/ui';
-import { FF_ICON_SIZE_VALUES, TippyDirective } from '@felfhenor/ui';
 import type { BaseStat } from '@interfaces';
 import { StatOrder } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 // Every FFIconSize token, small to large - 'badge' is skipped since it's
 // indistinguishable from 'inline' at a glance.

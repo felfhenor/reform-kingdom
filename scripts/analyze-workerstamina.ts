@@ -9,6 +9,7 @@
  */
 
 import { runWorkerStaminaAnalysis } from '@helpers/debug/analysis-workerstamina';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 

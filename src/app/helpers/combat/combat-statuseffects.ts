@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
 import { combatCombatantTakeDamage } from '@helpers/combat/combat-combatant-hp';
 import {
   elementalDamageText,
@@ -13,6 +11,8 @@ import {
 } from '@helpers/combat/combat-log';
 import { combatCombatantCombatStatSucceedsChance } from '@helpers/combat/combat-stats';
 import { STATUS_EFFECT_DEBUFF_MIN_AMOUNT } from '@helpers/config';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
 import { runStatsRecordHit } from '@helpers/run-stats/run-stats-combat';
 import type { Combat, Combatant, CombatStatBlock } from '@interfaces/combat';
 import type { EquipmentSkill } from '@interfaces/content-skill';

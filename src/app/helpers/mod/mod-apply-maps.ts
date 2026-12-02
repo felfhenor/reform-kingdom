@@ -5,7 +5,6 @@ import {
   tiledObjectTilePosition,
   worldNodeMapsBuild,
 } from '@helpers/world-node/world-nodes';
-import { max } from 'es-toolkit/compat';
 import type {
   GameMap,
   ModBundle,
@@ -13,6 +12,7 @@ import type {
   TiledMap,
   TiledObject,
 } from '@interfaces';
+import { max } from 'es-toolkit/compat';
 
 const NODE_LAYER_NAME = 'Explore Nodes';
 

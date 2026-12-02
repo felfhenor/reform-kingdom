@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { enumLabel } from '@helpers/i18n/i18n';
 import {
   CombatStatDimension,
   ElementBoonDimension,
@@ -8,6 +6,8 @@ import {
   StatDimension,
   StatusEffectTagDimension,
 } from '@helpers/hero/stat-dimension';
+import { enumLabel } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   type ItemPreviewDisplay,
   type StatDisplayDimension,

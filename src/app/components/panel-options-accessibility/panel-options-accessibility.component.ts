@@ -1,10 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import {
-  FFCardSectionComponent,
-  FFIconHelpComponent,
-  FFSelectDirective,
-} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,9 +6,16 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
+import {
+  FFCardSectionComponent,
+  FFIconHelpComponent,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import { isMotionReducedBySystem } from '@helpers/engine/motion';
+import { t } from '@helpers/i18n/i18n';
 import type { MotionPreference, UiScale } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { TPipe } from '@pipes/t.pipe';
 
 type MapZoomChoice = { label: string; value: number };
 type UiScaleChoice = { label: string; value: UiScale };

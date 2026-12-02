@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { commissionRecordMonsterKill } from '@helpers/commission/commission-kill-progress';
 import { worldCommissionsState, worldTownsState } from '@helpers/state-game';
 import type {
@@ -11,6 +9,8 @@ import type {
   TownCommissionSlotId,
   TownId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildCommissionNodeState,
   buildTownNodeState,
@@ -22,11 +22,13 @@ const townId = 'larsia' as TownId;
 const wormId = 'sand-worm' as MonsterId;
 const offerId = 'offer-a' as CommissionOfferId;
 
-const worms = (progress: number, monsterId = wormId) => ({
-  monsterId,
-  quantity: 5,
-  progress,
-});
+function worms(progress: number, monsterId = wormId) {
+  return {
+    monsterId,
+    quantity: 5,
+    progress,
+  };
+}
 
 function seedCommissions(
   caravan: CommissionRequirement[],
@@ -52,8 +54,9 @@ function seedCommissions(
   });
 }
 
-const kill = (count?: number) =>
-  inTick(() => commissionRecordMonsterKill(wormId, count));
+function kill(count?: number) {
+  return inTick(() => commissionRecordMonsterKill(wormId, count));
+}
 
 function caravanRequirements(): CommissionRequirement[] {
   return worldCommissionsState()[caravanId].requirements;

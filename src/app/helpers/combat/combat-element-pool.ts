@@ -1,6 +1,6 @@
-import { enumLabel, t } from '@helpers/i18n/i18n';
 import { COMBAT_ELEMENT_CHARGES_PER_ELEMENT } from '@helpers/config';
 import { defaultAffinities } from '@helpers/defaults';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import type { Combat, ElementBlock, GameElement } from '@interfaces';
 import { GameElementOrder } from '@interfaces';
 import { clamp } from 'es-toolkit/compat';

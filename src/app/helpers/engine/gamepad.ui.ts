@@ -1,4 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
 import {
   afterNextRender,
   DestroyRef,
@@ -8,6 +7,7 @@ import {
 } from '@angular/core';
 import { FFFocusService, ffGamepadOn } from '@felfhenor/ui';
 import { ffCycleStep, ffModalHasAnyOpen } from '@felfhenor/ui/core';
+import { t } from '@helpers/i18n/i18n';
 import { worldPartyState } from '@helpers/state-game';
 import type { CharacterId } from '@interfaces';
 

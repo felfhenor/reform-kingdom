@@ -1,7 +1,7 @@
 import {
-  RARITY_PRIORITY,
   type CommissionRequirementEntry,
   type DropRarity,
+  RARITY_PRIORITY,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 

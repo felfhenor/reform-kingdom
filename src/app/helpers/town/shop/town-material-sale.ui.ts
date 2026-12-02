@@ -11,12 +11,12 @@ import {
   spendGold,
 } from '@helpers/item/materials';
 import { tradeCommit, tradeGoodsLogPart, tradeLog } from '@helpers/item/trade';
-import { applyTownMaterialDelta } from '@helpers/town/town-materials';
 import {
   townMaterialSaleConfig,
   townMaterialSaleMaxQuantity,
   townMaterialSalePrice,
 } from '@helpers/town/shop/town-material-sale';
+import { applyTownMaterialDelta } from '@helpers/town/town-materials';
 import type {
   GameState,
   ItemContent,

@@ -1,4 +1,5 @@
 import '@/testing/reset';
+
 import {
   modGameVersionMismatch,
   modIsLanguage,

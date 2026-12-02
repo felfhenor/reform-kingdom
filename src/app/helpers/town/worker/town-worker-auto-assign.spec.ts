@@ -11,15 +11,11 @@ vi.mock('@helpers/rng', async (importOriginal) => {
   };
 });
 
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import { TOWN_PRIORITY_WEIGHT_PER_FAILURE } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureItem } from '@helpers/content/ensure-item';
@@ -50,6 +46,11 @@ import type {
   TownNodeState,
   WorkerId,
 } from '@interfaces';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const townId = 'larsia' as TownId;
 const workerId = 'darwin' as WorkerId;

@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/town/raid/town-raid-resolve');
 
+import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import {
   HIGH_RISK_LEVELS_ABOVE_PARTY,
   RAID_BASE_WARNING_TICKS,
@@ -10,7 +11,6 @@ import {
   RAID_WARNING_TICKS_PER_MAP_HOP,
   RAID_WARNING_TICKS_PER_REPUTATION_TIER,
 } from '@helpers/config';
-import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { globalEffectsState, worldTownsState } from '@helpers/state-game';
@@ -25,6 +25,7 @@ import type {
   TownId,
   TownNodeState,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import {
   buildCharacter,
@@ -75,7 +76,9 @@ function townState(): TownNodeState {
   return worldTownsState()[larsia.id];
 }
 
-const tick = () => inTick(townRaidProcessTick);
+function tick() {
+  return inTick(townRaidProcessTick);
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

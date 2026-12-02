@@ -1,9 +1,9 @@
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RowGatherYieldBonusesComponent } from '@components/row-gather-yield-bonuses/row-gather-yield-bonuses.component';
 import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses/row-skill-stat-bonuses.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import type { AffixDisplay } from '@interfaces';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 
 @Component({
   selector: 'app-row-affix-effects',

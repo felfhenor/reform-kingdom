@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/engine/logging');
 
-import { seedContent } from '@/testing/content';
 import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import {
   ensureEncounter,
@@ -25,6 +24,8 @@ import type {
   TownId,
 } from '@interfaces';
 
+import { seedContent } from '@/testing/content';
+
 const ruby = 'goblin-ruby' as CollectibleId;
 const flower = 'gobslime-flower' as CollectibleId;
 const card = 'blank-playing-card' as CollectibleId;
@@ -32,8 +33,9 @@ const effigy = 'minor-effigy' as CollectibleId;
 const treasureMap = 'crude-treasure-map' as CollectibleId;
 const houseModel = 'larsian-house-model' as CollectibleId;
 
-const reward = (collectibleId: CollectibleId) =>
-  ensureDroppedReward({ collectibleId, chance: 1 });
+function reward(collectibleId: CollectibleId) {
+  return ensureDroppedReward({ collectibleId, chance: 1 });
+}
 
 function trader(trades: Partial<CaravanTrade>[]): CaravanTraderContent {
   return ensureCaravanTrader({

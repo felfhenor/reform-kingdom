@@ -1,4 +1,3 @@
-import { enumLabel } from '@helpers/i18n/i18n';
 import {
   SCORE_COMPLETION_POINTS,
   SCORE_REMEMBRANCE_POINTS,
@@ -6,6 +5,7 @@ import {
   SCORE_SEAL_SPEED_POINTS,
 } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
+import { enumLabel } from '@helpers/i18n/i18n';
 import type {
   RegionContent,
   RunRecord,

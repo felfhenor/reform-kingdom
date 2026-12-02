@@ -1,5 +1,4 @@
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
-import { clamp } from 'es-toolkit/compat';
 import {
   gatherNodeLevelsState,
   outpostsState,
@@ -31,6 +30,7 @@ import type {
   WorldNodeDevelopmentDue,
 } from '@interfaces';
 import { WORLD_NODE_TYPE_BY_CONTENT_TYPE } from '@interfaces';
+import { clamp } from 'es-toolkit/compat';
 
 export const WORLD_NODE_DEVELOPMENT_SLICES: Record<
   WorldNodeDevelopableType,

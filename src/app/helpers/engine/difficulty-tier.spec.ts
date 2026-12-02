@@ -1,8 +1,8 @@
+import { OVERLEVEL_XP_HARD_CAP_LEVELS } from '@helpers/config';
 import {
   exploreDifficultyTier,
   gatherDifficultyTier,
 } from '@helpers/engine/difficulty-tier';
-import { OVERLEVEL_XP_HARD_CAP_LEVELS } from '@helpers/config';
 import { describe, expect, it } from 'vitest';
 
 describe('exploreDifficultyTier', () => {

@@ -5,47 +5,48 @@
  * one process that loads it once and runs every check in-process.
  */
 
-import type { AnalysisRunResult } from '@interfaces';
-import { runFieldNodesAnalysis } from '@helpers/debug/analysis-fieldnodes';
-import { runTeleportNodesAnalysis } from '@helpers/debug/analysis-teleportnodes';
-import { runNodeNamesAnalysis } from '@helpers/debug/analysis-nodenames';
-import { runNodeTypesAnalysis } from '@helpers/debug/analysis-nodetypes';
-import { runCollectibleGatesAnalysis } from '@helpers/debug/analysis-collectiblegates';
-import { runCompletionRewardsAnalysis } from '@helpers/debug/analysis-completionrewards';
-import { runRecipeRewardsAnalysis } from '@helpers/debug/analysis-reciperewards';
-import { runRecipeNamesAnalysis } from '@helpers/debug/analysis-recipenames';
-import { runObtainabilityAnalysis } from '@helpers/debug/analysis-obtainability';
-import { runTradeskillXpGapsAnalysis } from '@helpers/debug/analysis-tradeskillxpgaps';
-import { runRecipeIngredientOrderAnalysis } from '@helpers/debug/analysis-recipeingredientorder';
-import { runSpritesAnalysis } from '@helpers/debug/analysis-sprites';
-import { runCommissionUsageAnalysis } from '@helpers/debug/analysis-commissionusage';
-import { runCommissionRewardsAnalysis } from '@helpers/debug/analysis-commissionrewards';
-import { runGatherDevelopmentLevelsAnalysis } from '@helpers/debug/analysis-gatherdevelopmentlevels';
-import { runTownMaterialThresholdsAnalysis } from '@helpers/debug/analysis-townmaterialthresholds';
-import { runOutpostsAnalysis } from '@helpers/debug/analysis-outposts';
-import { runNodeDevelopmentTimesAnalysis } from '@helpers/debug/analysis-nodedevelopmenttimes';
-import { runExchangeNodesAnalysis } from '@helpers/debug/analysis-exchangenodes';
-import { runRumorsAnalysis } from '@helpers/debug/analysis-rumors';
-import { runShrinesAnalysis } from '@helpers/debug/analysis-shrines';
-import { runRegionsAnalysis } from '@helpers/debug/analysis-regions';
-import { runNodeBackgroundsAnalysis } from '@helpers/debug/analysis-nodebackgrounds';
-import { runTasksAnalysis } from '@helpers/debug/analysis-tasks';
-import { runTrainersAnalysis } from '@helpers/debug/analysis-trainers';
-import { runSkillBonusesAnalysis } from '@helpers/debug/analysis-skillbonuses';
+import { runAchievementsAnalysis } from '@helpers/debug/analysis-achievements';
 import { runAffixesAnalysis } from '@helpers/debug/analysis-affixes';
-import { runSkillsAnalysis } from '@helpers/debug/analysis-skills';
+import { runCollectibleGatesAnalysis } from '@helpers/debug/analysis-collectiblegates';
+import { runCommissionRewardsAnalysis } from '@helpers/debug/analysis-commissionrewards';
+import { runCommissionUsageAnalysis } from '@helpers/debug/analysis-commissionusage';
+import { runCompletionRewardsAnalysis } from '@helpers/debug/analysis-completionrewards';
+import { runExchangeNodesAnalysis } from '@helpers/debug/analysis-exchangenodes';
+import { runFieldNodesAnalysis } from '@helpers/debug/analysis-fieldnodes';
+import { runGatherDevelopmentLevelsAnalysis } from '@helpers/debug/analysis-gatherdevelopmentlevels';
 import { runJobAbilitiesAnalysis } from '@helpers/debug/analysis-jobabilities';
-import { runSkillTreesAnalysis } from '@helpers/debug/analysis-skilltrees';
 import { runJobStarterAnalysis } from '@helpers/debug/analysis-jobstarter';
 import { runMonsterDropsAnalysis } from '@helpers/debug/analysis-monsterdrops';
-import { runAchievementsAnalysis } from '@helpers/debug/analysis-achievements';
+import { runNodeBackgroundsAnalysis } from '@helpers/debug/analysis-nodebackgrounds';
+import { runNodeDevelopmentTimesAnalysis } from '@helpers/debug/analysis-nodedevelopmenttimes';
+import { runNodeNamesAnalysis } from '@helpers/debug/analysis-nodenames';
+import { runNodeTypesAnalysis } from '@helpers/debug/analysis-nodetypes';
+import { runObtainabilityAnalysis } from '@helpers/debug/analysis-obtainability';
+import { runOutpostsAnalysis } from '@helpers/debug/analysis-outposts';
+import { runRecipeIngredientOrderAnalysis } from '@helpers/debug/analysis-recipeingredientorder';
+import { runRecipeNamesAnalysis } from '@helpers/debug/analysis-recipenames';
+import { runRecipeRewardsAnalysis } from '@helpers/debug/analysis-reciperewards';
+import { runRegionsAnalysis } from '@helpers/debug/analysis-regions';
+import { runRumorsAnalysis } from '@helpers/debug/analysis-rumors';
+import { runShrinesAnalysis } from '@helpers/debug/analysis-shrines';
+import { runSkillBonusesAnalysis } from '@helpers/debug/analysis-skillbonuses';
+import { runSkillsAnalysis } from '@helpers/debug/analysis-skills';
+import { runSkillTreesAnalysis } from '@helpers/debug/analysis-skilltrees';
+import { runSpritesAnalysis } from '@helpers/debug/analysis-sprites';
+import { runTasksAnalysis } from '@helpers/debug/analysis-tasks';
+import { runTeleportNodesAnalysis } from '@helpers/debug/analysis-teleportnodes';
+import { runTownMaterialThresholdsAnalysis } from '@helpers/debug/analysis-townmaterialthresholds';
+import { runTradeskillXpGapsAnalysis } from '@helpers/debug/analysis-tradeskillxpgaps';
+import { runTrainersAnalysis } from '@helpers/debug/analysis-trainers';
+import type { AnalysisRunResult } from '@interfaces';
 import fs from 'fs-extra';
-import { DEMO_UNOBTAINABLE_FILE } from './demo-content';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
+import { runNodeBackgroundFileValidation } from './debug/node-background-file-validation';
 import { printAnalysisResult, STATUS_ICON } from './debug/run-analysis-cli';
 import { runSchemaValidation } from './debug/schema-validation';
 import { runUnusedSpriteValidation } from './debug/unused-sprite-validation';
-import { runNodeBackgroundFileValidation } from './debug/node-background-file-validation';
+import { DEMO_UNOBTAINABLE_FILE } from './demo-content';
 
 const ANALYSIS_CHECKS: Array<{ title: string; run: () => AnalysisRunResult }> =
   [

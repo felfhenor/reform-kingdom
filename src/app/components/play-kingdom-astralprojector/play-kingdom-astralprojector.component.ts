@@ -1,7 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -12,6 +8,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import {
   FFAllowFocusDirective,
   FFBlankSlateComponent,
@@ -19,9 +18,6 @@ import {
   FFCardPageComponent,
   FFFocusRowDirective,
 } from '@felfhenor/ui';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { getEntry } from '@helpers/content/content';
 import { notifySuccess } from '@helpers/engine/notify';
 import { formatDuration } from '@helpers/engine/timer';
@@ -29,6 +25,8 @@ import {
   globalEffectDescription,
   globalEffectEffectsScaled,
 } from '@helpers/hero/global-effect-state';
+import { t } from '@helpers/i18n/i18n';
+import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import {
   astralProjectorDuration,
   astralProjectorSpellToBeOverwritten,
@@ -48,6 +46,8 @@ import type {
   HasRarity,
   HasSprite,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 

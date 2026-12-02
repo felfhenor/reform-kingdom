@@ -1,13 +1,3 @@
-import {
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  FFIconComponent,
-  FFSelectDirective,
-  FFStepperDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -17,10 +7,19 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFIconComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { recipeResultOwnedQuantity } from '@helpers/crafting/recipes';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
 import { rangeLabel } from '@helpers/engine/leveled-range';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { workersState } from '@helpers/state-game';
 import {
   isRecipeWorkerCraftable,
@@ -51,6 +50,7 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
+import { TPipe } from '@pipes/t.pipe';
 import { sortBy } from 'es-toolkit/compat';
 
 type RecipeOption = {

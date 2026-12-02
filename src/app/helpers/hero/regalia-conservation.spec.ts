@@ -34,6 +34,7 @@ import type {
 } from '@interfaces';
 import { EquipmentTypeToSlot } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import {

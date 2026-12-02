@@ -1,5 +1,5 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import { getEntriesByType } from '@helpers/content/content';
+import { contentName } from '@helpers/i18n/i18n-content';
 import type { RegionContent, RunSplit, RunStatsTotals } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 

@@ -19,12 +19,12 @@ import {
   isGlobalEffectActive,
   removeGlobalEffect,
 } from '@helpers/hero/global-effects';
+import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import {
   globalEffectsState,
   worldCurrentLocationState,
   worldPartyState,
 } from '@helpers/state-game';
-import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import { outpostDeathPenaltyMultiplier } from '@helpers/world-node/world-node-outpost';
 import type {
   EdictId,
@@ -33,6 +33,7 @@ import type {
   GlobalEffectId,
   OutpostId,
 } from '@interfaces';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

@@ -1,10 +1,10 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import { isPartyAtNode } from '@helpers/world';
 import {

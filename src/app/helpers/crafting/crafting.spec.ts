@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { MAX_CRAFTABLE_CAP } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
@@ -33,6 +31,8 @@ import type {
   TradeskillBuildingState,
   TradeskillId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCraftQueueEntry, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

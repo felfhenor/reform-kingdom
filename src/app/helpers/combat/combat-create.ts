@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentNameById } from '@helpers/i18n/i18n-content';
 import { elementalResistanceClamp } from '@helpers/combat/combat-element';
 import { combatStatsForCharacter } from '@helpers/combat/combat-stats';
 import {
@@ -14,18 +12,20 @@ import {
 import { DEBUFF_POTENCY_PER_RANK } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
-  monsterSkillsForRun,
-  monsterStatsForRun,
-} from '@helpers/edict/edict-stats';
-import {
   defaultAffinities,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
+import {
+  monsterSkillsForRun,
+  monsterStatsForRun,
+} from '@helpers/edict/edict-stats';
 import { characterDebuffPotency } from '@helpers/hero/hero-effect';
 import { characterCombatSkills } from '@helpers/hero/job';
 import { characterJobAbilityValue } from '@helpers/hero/job-ability';
 import { skillIsUsableWithEquippedWeapons } from '@helpers/hero/skill';
+import { t } from '@helpers/i18n/i18n';
+import { contentNameById } from '@helpers/i18n/i18n-content';
 import {
   characterMonsterTypeDamageTotals,
   characterTagResistances,
@@ -39,7 +39,6 @@ import {
 import { equipmentSkillStatBonuses } from '@helpers/item/equipment-skill-bonus';
 import { rngUuid } from '@helpers/rng';
 import { globalEffectSumsState } from '@helpers/state-game';
-import { meanBy, partition } from 'es-toolkit/compat';
 import type {
   Character,
   Combat,
@@ -54,6 +53,7 @@ import type {
   StatusEffectTag,
   TownDefenseGuardianEntry,
 } from '@interfaces';
+import { meanBy, partition } from 'es-toolkit/compat';
 
 // Skills changed by skill tree oaths travel as full copies; content lookups by id would drop the changes.
 function heroCombatSkills(

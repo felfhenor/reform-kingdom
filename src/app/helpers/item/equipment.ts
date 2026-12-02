@@ -40,7 +40,6 @@ import type {
   StatusEffectBlock,
 } from '@interfaces';
 import { EquipmentTypeToSlot } from '@interfaces';
-
 import { orderBy, uniq, uniqBy } from 'es-toolkit/compat';
 
 // Gear can be swapped freely while gathering, but not mid-fight.

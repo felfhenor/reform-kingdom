@@ -1,16 +1,16 @@
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { PanelHeroBurstSkillsComponent } from '@components/panel-hero-burst-skills/panel-hero-burst-skills.component';
 import {
   FFBlankSlateComponent,
   FFButtonComponent,
   FFModalComponent,
 } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { PanelHeroBurstSkillsComponent } from '@components/panel-hero-burst-skills/panel-hero-burst-skills.component';
 import { heroBurstSkillsModalCharacterId } from '@helpers/engine/ui';
 import { burstSkillSet, burstSkillUnset } from '@helpers/hero/burst-skill.ui';
 import { characterChosenBurstSkills } from '@helpers/hero/job';
 import { worldPartyState } from '@helpers/state-game';
 import type { Character, EquipmentSkillContent } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-hero-burst-skills',

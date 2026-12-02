@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
@@ -7,10 +5,12 @@ import {
   tutorialTriggerSatisfied,
   tutorialTriggerSkipOption,
 } from '@helpers/tutorial/tutorial-triggers';
+import type { EquipmentSkillId, JobId, SkillTreeNodeId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
-import type { EquipmentSkillId, JobId, SkillTreeNodeId } from '@interfaces';
 
 const losingStreak = {
   kind: 'losing-streak',

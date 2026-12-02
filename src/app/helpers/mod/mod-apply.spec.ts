@@ -1,5 +1,3 @@
-import { seedContent } from '@/testing/content';
-import { seedWorldNodes } from '@/testing/world';
 import {
   contentSnapshotBase,
   getEntriesByType,
@@ -23,6 +21,9 @@ import type {
   TiledMap,
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { seedWorldNodes } from '@/testing/world';
 
 const ore = ensureItem({
   id: 'ore' as ItemId,

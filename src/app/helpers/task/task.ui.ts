@@ -1,3 +1,7 @@
+import { ffModalClose } from '@felfhenor/ui/core';
+import { combatOrdersMostEnabled } from '@helpers/combat/combat-order';
+import { TASK_WIDGET_ENTRY_COUNT } from '@helpers/config';
+import { setGamePlayView, worldCameraFocus } from '@helpers/engine/ui';
 import { t } from '@helpers/i18n/i18n';
 import {
   contentDescription,
@@ -5,11 +9,7 @@ import {
   contentNameById,
 } from '@helpers/i18n/i18n-content';
 import { isTaskUnavailableThisRun } from '@helpers/item/obtainable-this-run';
-import { combatOrdersMostEnabled } from '@helpers/combat/combat-order';
-import { TASK_WIDGET_ENTRY_COUNT } from '@helpers/config';
 import { bestiaryAnalyzedCount } from '@helpers/kingdom/bestiary';
-import { ffModalClose } from '@felfhenor/ui/core';
-import { setGamePlayView, worldCameraFocus } from '@helpers/engine/ui';
 import { regionNameForMap } from '@helpers/lore/region-intro';
 import {
   bestiaryState,

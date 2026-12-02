@@ -1,5 +1,3 @@
-import { contentNameById } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
   TRADESKILL_MAX_LEVEL,
@@ -17,6 +15,8 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { roundToNearest10 } from '@helpers/engine/number';
+import { t } from '@helpers/i18n/i18n';
+import { contentNameById } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { rngSucceedsChance } from '@helpers/rng';
 import {
@@ -25,7 +25,6 @@ import {
   updateGamestate,
 } from '@helpers/state-game';
 import { taskEventTradeskillLevel } from '@helpers/task/task-events';
-import { sortBy } from 'es-toolkit/compat';
 import type {
   DifficultyTier,
   GameState,
@@ -38,6 +37,7 @@ import type {
   TradeskillLevelRequirementContent,
 } from '@interfaces';
 import { ALL_TRADESKILLS } from '@interfaces';
+import { sortBy } from 'es-toolkit/compat';
 
 const DEFAULT_BUILDING = defaultTradeskillBuilding();
 

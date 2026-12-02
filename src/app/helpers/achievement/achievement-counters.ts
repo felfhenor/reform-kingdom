@@ -149,19 +149,34 @@ const ACHIEVEMENT_COUNTERS: Record<
 };
 
 // Cheap values standing in for slices that change far more often than the counters reading them.
-const partyLowestLevel = () => partyLevel().current;
-const sealCount = () => Object.keys(runStatsState().seals).length;
-const townTiers = () =>
-  getEntriesByType<TownContent>('town')
+function partyLowestLevel() {
+  return partyLevel().current;
+}
+function sealCount() {
+  return Object.keys(runStatsState().seals).length;
+}
+function townTiers() {
+  return getEntriesByType<TownContent>('town')
     .map((town) => townReputationTier(town.id))
     .join();
-const monstersDiscovered = () => Object.keys(bestiaryState()).length;
-const monstersAnalyzed = () => bestiaryAnalyzedCount(bestiaryState());
-const tradeskillTopLevel = () => tradeskillLevel().current;
-const jobsMasteredCount = () => jobsMastered().current;
-const tasksCompleted = () =>
-  Object.values(tasksState()).filter((task) => task.completedAt !== undefined)
-    .length;
+}
+function monstersDiscovered() {
+  return Object.keys(bestiaryState()).length;
+}
+function monstersAnalyzed() {
+  return bestiaryAnalyzedCount(bestiaryState());
+}
+function tradeskillTopLevel() {
+  return tradeskillLevel().current;
+}
+function jobsMasteredCount() {
+  return jobsMastered().current;
+}
+function tasksCompleted() {
+  return Object.values(tasksState()).filter(
+    (task) => task.completedAt !== undefined,
+  ).length;
+}
 
 export function achievementCollectiblesDiscovered(): number {
   return Object.keys(collectiblesState()).length;

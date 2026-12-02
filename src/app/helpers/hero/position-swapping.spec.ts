@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-
 import { demoteHero, promoteHero } from '@helpers/hero/position-swapping';
 import { worldPartyState } from '@helpers/state-game';
 import type { Character } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
@@ -14,7 +14,9 @@ function seedParty(size: number): Character[] {
   return party;
 }
 
-const partyIds = () => worldPartyState().map((character) => character.id);
+function partyIds() {
+  return worldPartyState().map((character) => character.id);
+}
 
 describe('demoteHero', () => {
   it('swaps a hero with the one behind it', () => {

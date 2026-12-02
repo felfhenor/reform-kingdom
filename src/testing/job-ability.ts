@@ -13,6 +13,7 @@ import type {
   StatBlock,
 } from '@interfaces';
 import { range } from 'es-toolkit/compat';
+
 import { buildCharacter } from '@/testing/builders';
 
 // One ability of `type`, named after it.

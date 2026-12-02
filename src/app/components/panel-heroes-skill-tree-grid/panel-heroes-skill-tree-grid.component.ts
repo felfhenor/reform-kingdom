@@ -1,11 +1,3 @@
-import {
-  FFButtonComponent,
-  FFInputService,
-  FFTileSelectedDirective,
-} from '@felfhenor/ui';
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { TPipe } from '@pipes/t.pipe';
-import { contentShortName } from '@helpers/i18n/i18n-content';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import {
   afterNextRender,
@@ -24,12 +16,18 @@ import {
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import {
+  FFButtonComponent,
+  FFInputService,
+  FFTileSelectedDirective,
+} from '@felfhenor/ui';
+import {
   SKILL_TREE_COLUMN_GAP,
   SKILL_TREE_NODE_SIZE,
   SKILL_TREE_OATH_BORDER,
   SKILL_TREE_OATH_OPTION_GAP,
   SKILL_TREE_OATH_PADDING,
 } from '@helpers/config';
+import { skillTreeOathChoice } from '@helpers/hero/skill-tree.ui';
 import { skillTreeJobNodes } from '@helpers/hero/skill-tree-content';
 import {
   skillTreeArrows,
@@ -37,7 +35,7 @@ import {
   skillTreeNodeArt,
 } from '@helpers/hero/skill-tree-layout.ui';
 import { skillTreeNodeKind } from '@helpers/hero/skill-tree-node';
-import { skillTreeOathChoice } from '@helpers/hero/skill-tree.ui';
+import { contentShortName } from '@helpers/i18n/i18n-content';
 import type {
   JobContent,
   SkillTreeLayoutArrow,
@@ -47,6 +45,8 @@ import type {
   SkillTreeNodeRank,
   SkillTreeNodeState,
 } from '@interfaces';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-heroes-skill-tree-grid',

@@ -1,14 +1,3 @@
-import {
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFButtonGlowDirective,
-  FFIconComponent,
-  FFSlotIconBlankComponent,
-  FFSpotlightTargetDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -19,17 +8,27 @@ import {
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipJobAbilityComponent } from '@components/tooltip-job-ability/tooltip-job-ability.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFButtonGlowDirective,
+  FFIconComponent,
+  FFSlotIconBlankComponent,
+  FFSpotlightTargetDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { combatOrderBlockedFamilies } from '@helpers/combat/combat-order-evaluation.ui';
 import { combatantSkills } from '@helpers/combat/combat-targetting';
 import { getEntry } from '@helpers/content/content';
 import { heroBurstSkillsModalOpen } from '@helpers/engine/ui';
-import { characterJobAbilityRows } from '@helpers/hero/job-ability.ui';
 import {
   characterBurstSkillOptions,
   characterChosenBurstSkills,
   characterNormalSkills,
 } from '@helpers/hero/job';
+import { characterJobAbilityRows } from '@helpers/hero/job-ability.ui';
+import { skillEpCost } from '@helpers/hero/skill';
 import { equippedItemTypes } from '@helpers/item/equipment';
 import type {
   Character,
@@ -38,7 +37,8 @@ import type {
   JobAbilityRow,
   JobContent,
 } from '@interfaces';
-import { skillEpCost } from '@helpers/hero/skill';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-hero-equipment-skills',

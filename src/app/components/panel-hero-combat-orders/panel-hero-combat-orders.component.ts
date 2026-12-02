@@ -1,3 +1,22 @@
+import type { CdkDragDrop } from '@angular/cdk/drag-drop';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import type { AnimationCallbackEvent } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
+import { IconJobComponent } from '@components/icon-job/icon-job.component';
+import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
 import {
   FF_GAMEPAD_PRIORITY,
   FFAtlasImageComponent,
@@ -17,31 +36,6 @@ import {
   FFSelectDirective,
   FFStepperDirective,
 } from '@felfhenor/ui';
-import { enumLabel, t } from '@helpers/i18n/i18n';
-import { skillFamilyText } from '@helpers/hero/skill';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import type { CdkDragDrop } from '@angular/cdk/drag-drop';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import type { AnimationCallbackEvent } from '@angular/core';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  viewChild,
-  computed,
-  effect,
-  inject,
-  input,
-  output,
-  signal,
-  untracked,
-} from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
-import { IconJobComponent } from '@components/icon-job/icon-job.component';
-import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { isCombatOrderTargetModeAllowedForCondition } from '@helpers/combat/combat-order-target-mode';
 import {
@@ -50,7 +44,9 @@ import {
 } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import { characterSkills } from '@helpers/hero/job';
+import { skillFamilyText } from '@helpers/hero/skill';
 import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import type {
   Character,
   CharacterId,
@@ -71,7 +67,11 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
+import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy, uniq } from 'es-toolkit/compat';
 
 type SelectOption<T> = { value: T; label: string };

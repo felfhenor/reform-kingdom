@@ -4,8 +4,8 @@ import type {
 } from '@interfaces/content-collectible';
 import type { JobContent } from '@interfaces/content-job';
 import type { EquipmentSkill } from '@interfaces/content-skill';
-import type { EffectStatSummary } from '@interfaces/equipment-bonus';
 import type { TrainerTeachingContent } from '@interfaces/content-trainer-teaching';
+import type { EffectStatSummary } from '@interfaces/equipment-bonus';
 import type { TrainerTeachingAvailability } from '@interfaces/trainer';
 
 export type TrainerTeachingCollectibleRequirement = {

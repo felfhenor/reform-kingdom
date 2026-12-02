@@ -2,8 +2,8 @@ import type { CollectibleId } from '@interfaces/content-collectible';
 import type { EquipmentId } from '@interfaces/content-equipment';
 import type { ItemId } from '@interfaces/content-item';
 import type { TradeskillId } from '@interfaces/content-tradeskill';
-import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { ItemQuantity } from '@interfaces/cost';
+import type { Branded, IsContentItem } from '@interfaces/identifiable';
 
 export type RecipeId = Branded<string, 'RecipeId'>;
 

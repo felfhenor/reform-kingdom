@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { TOWN_HOME_MIN_REPUTATION_TIER } from '@helpers/config';
 import { ensureOutpost } from '@helpers/content/ensure-outpost';
 import { ensureTown } from '@helpers/content/ensure-town';
@@ -11,6 +9,8 @@ import {
   pruneInvalidHomeNode,
 } from '@helpers/town/town-spawn';
 import type { GameState, OutpostId, TownId, WorldNodeEntry } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -37,8 +37,9 @@ beforeEach(() => {
   ]);
 });
 
-const homeAt = (name?: string) => (state: GameState) =>
-  (state.world.homeNodeName = name);
+function homeAt(name?: string) {
+  return (state: GameState) => (state.world.homeNodeName = name);
+}
 
 describe('homeNodeGet', () => {
   it('falls back to the kingdom when no home is set', () => {

@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import { defaultGameState } from '@helpers/defaults';
@@ -16,6 +14,8 @@ import type {
   TownId,
   TownStockEntry,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import {
   buildEquipmentItem,
   buildTownNodeState,

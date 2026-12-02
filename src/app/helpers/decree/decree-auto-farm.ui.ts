@@ -1,12 +1,12 @@
+import { combatAutomationAllowedAt } from '@helpers/combat/combat-manual';
 import { autoModeToggle } from '@helpers/decree/auto-mode-state';
 import {
   decreeClauseCreate,
   decreeClauses,
   isAutoFarmClause,
 } from '@helpers/decree/decree';
-import { combatAutomationAllowedAt } from '@helpers/combat/combat-manual';
-import { isExploreNodeCleared } from '@helpers/decree/decree-farm-node';
 import { decreeClauseRemove } from '@helpers/decree/decree.ui';
+import { isExploreNodeCleared } from '@helpers/decree/decree-farm-node';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,

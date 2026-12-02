@@ -1,10 +1,10 @@
-import { contentNameById } from '@helpers/i18n/i18n-content';
 import { ONE_YEAR_TICKS } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
   applyGlobalEffectPush,
   applyGlobalEffectRemove,
 } from '@helpers/hero/global-effect-state';
+import { contentNameById } from '@helpers/i18n/i18n-content';
 import type {
   GameState,
   GlobalEffect,

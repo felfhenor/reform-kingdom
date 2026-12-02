@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureOutpost } from '@helpers/content/ensure-outpost';
 import { applyMaterialDelta } from '@helpers/item/materials';
@@ -9,6 +7,8 @@ import {
   worldNodesDevelopedPastStart,
 } from '@helpers/world-node/world-node-development-state';
 import type { GameState, GatheringId, ItemId, OutpostId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';
@@ -33,8 +33,13 @@ function stateWith(goldOwned: number, edit?: (state: GameState) => void) {
 }
 
 // Seeded state is frozen in dev, so mutate a copy like an Immer draft would.
-const begin = (state: GameState) =>
-  worldNodeDevelopmentBegin(structuredClone(state), outpost.name, outpost);
+function begin(state: GameState) {
+  return worldNodeDevelopmentBegin(
+    structuredClone(state),
+    outpost.name,
+    outpost,
+  );
+}
 
 beforeEach(() => {
   seedContent([outpost]);

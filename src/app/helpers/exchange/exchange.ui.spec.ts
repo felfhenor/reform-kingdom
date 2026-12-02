@@ -1,3 +1,7 @@
+import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
+import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import { ledgerMark } from '@helpers/engine/ledger';
+import { exchangeInputHints } from '@helpers/exchange/exchange.ui';
 import type {
   EquipmentId,
   ExchangeNodeId,
@@ -6,10 +10,6 @@ import type {
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
-import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
-import { ledgerMark } from '@helpers/engine/ledger';
-import { exchangeInputHints } from '@helpers/exchange/exchange.ui';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 

@@ -6,13 +6,13 @@ import {
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import { edictsState } from '@helpers/state-game';
-import { EDICT_KINDS } from '@interfaces';
 import type {
   EdictContent,
   EdictId,
   GameState,
   SeatBoonContent,
 } from '@interfaces';
+import { EDICT_KINDS } from '@interfaces';
 import { intersection, sortBy, sumBy, uniq } from 'es-toolkit/compat';
 
 // getEntry also resolves names, so require the id itself to match.

@@ -1,6 +1,6 @@
 import {
-  achievementCounter,
   achievementCollectiblesDiscovered,
+  achievementCounter,
   achievementCounterSources,
   achievementMonstersKilled,
 } from '@helpers/achievement/achievement-counters';

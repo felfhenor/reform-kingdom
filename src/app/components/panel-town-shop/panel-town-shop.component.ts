@@ -1,13 +1,4 @@
 import {
-  FFBadgeCountComponent,
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFListRowDirective,
-  ffModalOpen,
-} from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -18,7 +9,15 @@ import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
+import {
+  FFBadgeCountComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFListRowDirective,
+  ffModalOpen,
+} from '@felfhenor/ui';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
 import { getGoldQuantity, goldCoinId } from '@helpers/item/materials';
 import { globalEffectSumsState } from '@helpers/state-game';
 import { townStockPrice } from '@helpers/town/shop/town-price';
@@ -33,6 +32,7 @@ import {
 import { townStockAffordable } from '@helpers/town/shop/town-trade';
 import { townExecuteTrade } from '@helpers/town/shop/town-trade.ui';
 import type { TownContent, TownStockEntry, TownStockRow } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-town-shop',

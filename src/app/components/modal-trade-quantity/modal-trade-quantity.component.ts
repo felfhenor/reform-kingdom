@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import { formatNumber, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -11,8 +9,10 @@ import {
 } from '@angular/core';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { caravanTradeQuantityFromInput } from '@helpers/caravan/caravan-trade-quantity.ui';
+import { t } from '@helpers/i18n/i18n';
 import { goldCoinId, traderTokenId } from '@helpers/item/materials';
 import type { I18nKey, TradeQuantityPrompt } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import {
   SwalPortalTargets,

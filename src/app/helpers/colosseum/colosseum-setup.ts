@@ -1,5 +1,3 @@
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
-import { t, tPlural } from '@helpers/i18n/i18n';
 import {
   colosseumEncounterOptions,
   colosseumGearPool,
@@ -7,6 +5,8 @@ import {
 import { getEntry } from '@helpers/content/content';
 import { localStorageSignal } from '@helpers/engine/signal';
 import { getUnlockedJobs } from '@helpers/hero/job';
+import { t, tPlural } from '@helpers/i18n/i18n';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import type {
   Character,
   ColosseumGearPick,

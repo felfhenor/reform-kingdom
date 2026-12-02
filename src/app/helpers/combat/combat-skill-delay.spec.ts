@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   combatantAdvanceDelayedSkills,
   combatantClearDelayedSkills,
@@ -8,6 +6,8 @@ import {
 } from '@helpers/combat/combat-skill-delay';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import type { CombatantDelayedSkill, EquipmentSkillId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildTestCombatant } from '@/testing/builders';
 
 function delayed(id: string, delay: number) {

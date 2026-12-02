@@ -1,9 +1,9 @@
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
+import { FFCardSectionComponent, FFIconHelpComponent } from '@felfhenor/ui';
 import { isDemoBuild } from '@helpers/demo/demo';
 import { canAnalyticsActivate } from '@helpers/engine';
-import { FFCardSectionComponent, FFIconHelpComponent } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-options-misc',

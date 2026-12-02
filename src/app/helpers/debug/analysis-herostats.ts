@@ -7,7 +7,6 @@
 import { combatDamageMitigationExpectedValue } from '@helpers/combat/combat-damage-mitigation';
 import { CHARACTER_MAX_LEVEL } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import { defaultEquipment } from '@helpers/defaults';
 import {
   addStats,
   filterByNames,
@@ -15,6 +14,7 @@ import {
   statSum,
   zeroStats,
 } from '@helpers/debug/analysis-utils';
+import { defaultEquipment } from '@helpers/defaults';
 import { heroSkillsWithEquipment } from '@helpers/hero/job';
 import { characterSkillTreeAutoPicks } from '@helpers/hero/skill-tree';
 import {

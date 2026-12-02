@@ -5,15 +5,16 @@ import {
   elementalDamageMultiplier,
   elementalDamageText,
   elementalKindLabel,
-  elementsLabel,
   elementalResistanceClamp,
   elementalResistMultiplier,
+  elementsLabel,
 } from '@helpers/combat/combat-element';
 import { defaultAffinities } from '@helpers/defaults';
-import type { ElementBlock } from '@interfaces';
-import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 import { i18nLayersApply } from '@helpers/i18n/i18n';
+import type { ElementBlock } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
+
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 
 function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
   return { ...defaultAffinities(), ...overrides };

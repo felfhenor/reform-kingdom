@@ -1,5 +1,3 @@
-import { NodeNamePipe } from '@pipes/node-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +10,8 @@ import {
   materialSourceNodes,
 } from '@helpers/item/material-source.ui';
 import type { ItemId } from '@interfaces';
+import { NodeNamePipe } from '@pipes/node-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-detail-material-sources',

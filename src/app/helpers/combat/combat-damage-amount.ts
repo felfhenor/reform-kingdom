@@ -10,8 +10,8 @@ import { getEntry } from '@helpers/content/content';
 import { percentOf } from '@helpers/math';
 import type {
   Combat,
-  CombatHpChange,
   Combatant,
+  CombatHpChange,
   CombatTechniqueDamage,
   EquipmentSkillAttribute,
   EquipmentSkillContentTechnique,

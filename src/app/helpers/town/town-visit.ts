@@ -1,17 +1,18 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
+import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
   TOWN_FIRST_VISIT_COMPLETED_CRAFT_COUNT,
   TOWN_FIRST_VISIT_CRAFT_COUNT,
 } from '@helpers/config';
-import { categoryMessageLog } from '@helpers/combat/combat-log';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { updateGamestate, worldTownsState } from '@helpers/state-game';
+import { taskEventTownVisited } from '@helpers/task/task-events';
 import {
   townCompleteInitialCrafts,
   townQueueInitialCrafts,
@@ -22,7 +23,6 @@ import { townWorkerRosterMaterialize } from '@helpers/town/worker/town-worker-ro
 import { worldNodeAtCurrentLocation } from '@helpers/world';
 import { worldNodeTown } from '@helpers/world-node/world-nodes';
 import type { TownContent, TownId } from '@interfaces';
-import { taskEventTownVisited } from '@helpers/task/task-events';
 
 export function isPartyAtTown(townId: TownId): boolean {
   const entry = worldNodeAtCurrentLocation();

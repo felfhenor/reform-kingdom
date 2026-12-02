@@ -1,7 +1,7 @@
-import { t } from '@helpers/i18n/i18n';
 import { heroesSelectCharacter } from '@helpers/engine/ui';
 import { partyFirstBurstSkillHero } from '@helpers/hero/job';
 import { partyFirstHeroWithFreeSp } from '@helpers/hero/skill-tree';
+import { t } from '@helpers/i18n/i18n';
 import { worldPartyState } from '@helpers/state-game';
 import type { TutorialDefinition } from '@interfaces';
 

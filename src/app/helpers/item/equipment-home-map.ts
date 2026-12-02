@@ -3,8 +3,8 @@ import {
   getEntriesByType,
   getEntry,
 } from '@helpers/content/content';
-import { isRecipeTownUnique } from '@helpers/crafting/recipe-town-unique';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
+import { isRecipeTownUnique } from '@helpers/crafting/recipe-town-unique';
 import {
   baseContentSources,
   isCraftedOnly,

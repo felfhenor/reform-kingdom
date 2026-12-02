@@ -1,7 +1,6 @@
-import { describe, expect, it } from 'vitest';
-
 import { NODE_ANIMATION_CYCLE_MS } from '@helpers/config';
 import { nodeAnimationFrameIndex } from '@helpers/pixi/pixi-node-animation';
+import { describe, expect, it } from 'vitest';
 
 describe('nodeAnimationFrameIndex', () => {
   it('steps through every frame once per cycle', () => {

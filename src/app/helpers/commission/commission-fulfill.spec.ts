@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 vi.mock('@helpers/task/task-events');
 vi.mock('@helpers/task/task-progress');
 
+import { combatLog } from '@helpers/combat/combat-log';
 import {
   commissionCanFulfill,
   commissionExists,
@@ -10,7 +11,6 @@ import {
   commissionRequirementEntries,
   commissionRewards,
 } from '@helpers/commission/commission-fulfill';
-import { combatLog } from '@helpers/combat/combat-log';
 import { ensureCaravan } from '@helpers/content/ensure-caravan';
 import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
@@ -43,6 +43,7 @@ import type {
   MonsterId,
   WorkerId,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import {
   buildCommissionNodeState,
@@ -102,10 +103,10 @@ function seedCommission(
   });
 }
 
-const ownSticks =
-  (quantity: number) =>
-  (state: GameState): void =>
+function ownSticks(quantity: number) {
+  return (state: GameState): void =>
     applyMaterialDelta(state, stick.id, quantity);
+}
 
 function commission() {
   return worldCommissionsState()[caravan.id];

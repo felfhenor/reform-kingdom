@@ -1,7 +1,7 @@
-import { FFButtonComponent } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { FFButtonComponent } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-button-icons',

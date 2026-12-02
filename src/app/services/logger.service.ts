@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any -- log arguments mirror console */
 import type { ErrorHandler } from '@angular/core';
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { environment } from '@environments/environment';

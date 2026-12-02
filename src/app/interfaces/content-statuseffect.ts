@@ -1,8 +1,8 @@
-import type { CharacterId } from '@interfaces/character';
 import type { HasSprite } from '@interfaces/artable';
+import type { CharacterId } from '@interfaces/character';
 import type {
-  CombatStatBlock,
   CombatantStatusEffectData,
+  CombatStatBlock,
 } from '@interfaces/combat';
 import type { GameElement } from '@interfaces/element';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';

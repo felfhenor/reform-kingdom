@@ -1,11 +1,11 @@
-import { i18nLocale, t } from '@helpers/i18n/i18n';
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { i18nLocale, t } from '@helpers/i18n/i18n';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { gamestate, updateGamestate, workersState } from '@helpers/state-game';
 import {
   workerCraftAssignmentIsValid,
@@ -16,6 +16,7 @@ import { workerOrderCount } from '@helpers/worker/worker-order';
 import { kingdomWorkerStatsForLevel } from '@helpers/worker/worker-progression';
 import { workerTurnHome } from '@helpers/worker/worker-travel';
 import type {
+  IsContentItem,
   ItemContent,
   RecipeContent,
   RecipeId,
@@ -24,7 +25,6 @@ import type {
   WorkerCraftAssignment,
   WorkerCraftSlot,
   WorkerId,
-  IsContentItem,
 } from '@interfaces';
 
 // A worker that's out gathering turns home with its haul and starts the craft there.

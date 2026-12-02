@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
 import { combatAnalyzeTarget } from '@helpers/combat/combat-analyze';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import {
@@ -24,6 +22,8 @@ import {
 } from '@helpers/combat/combat-targetting';
 import { getEntry } from '@helpers/content/content';
 import { skillTechniqueNumTargets } from '@helpers/hero/skill';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { rngSucceedsChance } from '@helpers/rng';
 import type {
   Combat,

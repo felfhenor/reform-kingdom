@@ -1,14 +1,3 @@
-import {
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFFocusOnChangeDirective,
-  FFIconComponent,
-  FFListReflowDirective,
-  FFListRowDirective,
-  FFSlotIconBlankComponent,
-} from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import { NgTemplateOutlet } from '@angular/common';
 import type { TemplateRef } from '@angular/core';
 import {
@@ -21,6 +10,16 @@ import {
 } from '@angular/core';
 import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
 import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusOnChangeDirective,
+  FFIconComponent,
+  FFListReflowDirective,
+  FFListRowDirective,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
+import { t } from '@helpers/i18n/i18n';
 import { equippedItemsByPrimarySlot } from '@helpers/item/equipment';
 import { getArmoryEntries } from '@helpers/kingdom/armory';
 import { filterArmoryEntries } from '@helpers/kingdom/armory.ui';
@@ -32,6 +31,7 @@ import type {
   EquipmentPickerMetaContext,
   EquipmentPickerSource,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 // Renders two grid columns (sources, then items) - the host is display: contents so a parent grid lays them out.
 @Component({

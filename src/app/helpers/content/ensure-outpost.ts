@@ -1,7 +1,7 @@
 import {
   ensureArray,
-  ensureWorldNodeDevelopmentLevel,
   ensureNodeBackground,
+  ensureWorldNodeDevelopmentLevel,
 } from '@helpers/content/ensure-helpers-core';
 import type { OutpostContent, OutpostId } from '@interfaces';
 

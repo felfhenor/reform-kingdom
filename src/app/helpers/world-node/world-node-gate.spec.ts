@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureCollectibleGate } from '@helpers/content/ensure-collectiblegate';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import {
@@ -8,6 +6,8 @@ import {
   worldNodeGateRequiredIds,
 } from '@helpers/world-node/world-node-gate';
 import type { CollectibleGateId, CollectibleId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';
@@ -28,10 +28,11 @@ function seedGate() {
   ]);
 }
 
-const grant = (ids: CollectibleId[]) =>
-  seedGamestate((state) =>
+function grant(ids: CollectibleId[]) {
+  return seedGamestate((state) =>
     ids.forEach((id) => applyCollectibleGrant(state, id, 1)),
   );
+}
 
 describe('worldNodeGateRequiredIds', () => {
   it("returns the gate's required collectibles", () => {

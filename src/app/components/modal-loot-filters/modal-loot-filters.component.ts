@@ -1,14 +1,3 @@
-import {
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  FFDisallowFocusDirective,
-  FFListReflowDirective,
-  FFModalComponent,
-  FFSelectDirective,
-  FFStepperDirective,
-} from '@felfhenor/ui';
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -20,6 +9,15 @@ import {
 import { FormsModule } from '@angular/forms';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFDisallowFocusDirective,
+  FFListReflowDirective,
+  FFModalComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+} from '@felfhenor/ui';
 import { allEquipmentItemTypes } from '@helpers/item/equipment-types';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
@@ -48,6 +46,8 @@ import {
   NgSelectComponent,
 } from '@ng-select/ng-select';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 const RARITIES: DropRarity[] = [

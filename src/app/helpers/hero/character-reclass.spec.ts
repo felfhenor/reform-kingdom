@@ -7,13 +7,13 @@ import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
 import { defaultEquipment, defaultStats } from '@helpers/defaults';
-import { characterJobLevel } from '@helpers/hero/job';
 import {
   characterReclass,
   characterReclassCost,
   characterReclassedTo,
   charactersReclass,
 } from '@helpers/hero/character-reclass';
+import { characterJobLevel } from '@helpers/hero/job';
 import {
   characterStatsForLevel,
   characterXpForLevel,
@@ -41,6 +41,7 @@ import type {
   RegaliaId,
   SkillTreeNodeId,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
@@ -56,13 +57,14 @@ const swordId = 'sword' as EquipmentId;
 const spearId = 'spear' as EquipmentId;
 const shieldId = 'shield' as EquipmentId;
 
-const gear = (id: EquipmentId, type: EquipmentContent['type'], Strength = 0) =>
-  ensureEquipment({
+function gear(id: EquipmentId, type: EquipmentContent['type'], Strength = 0) {
+  return ensureEquipment({
     id,
     name: id,
     type,
     baseStats: { ...defaultStats(), Strength },
   });
+}
 
 function seedJobs(warrior: Partial<JobContent> = {}): void {
   const content: IsContentItem[] = [

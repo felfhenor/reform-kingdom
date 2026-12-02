@@ -11,8 +11,8 @@ import { uiTextFontFamily, uiTextLetterSpacing } from '@helpers/engine/font.ui';
 import { isMotionReduced } from '@helpers/engine/motion';
 import { easeOutBack } from '@helpers/pixi/pixi-node-reveal';
 import type { GatherVfxEvent } from '@interfaces';
-import type { Texture } from 'pixi.js';
 import { clamp } from 'es-toolkit/compat';
+import type { Texture } from 'pixi.js';
 import { Container, Sprite, Text } from 'pixi.js';
 
 // Elapsed-time -> visual state. Returns undefined once the effect's lifetime has passed (caller destroys it).

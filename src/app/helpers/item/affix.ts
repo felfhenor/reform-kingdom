@@ -1,6 +1,6 @@
+import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
-import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { rngChoiceWeighted } from '@helpers/rng';
 import type {
   AffixContent,

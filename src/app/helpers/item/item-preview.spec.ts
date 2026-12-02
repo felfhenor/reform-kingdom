@@ -1,7 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildEquipmentItem } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import {
   ensureCollectible,
@@ -35,6 +31,10 @@ import type {
   TradeskillId,
   WorkerId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const ore = ensureItem({
   id: 'ore' as ItemId,

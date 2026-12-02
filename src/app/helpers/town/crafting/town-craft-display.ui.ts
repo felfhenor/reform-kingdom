@@ -1,7 +1,7 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import { RAID_LOSS_CRAFT_DEBUFF_MULTIPLIER } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration } from '@helpers/engine/timer';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { resolveRewardDisplay } from '@helpers/item/item-preview';
 import { worldTownsState } from '@helpers/state-game';
 import { townCraftTimeFor } from '@helpers/town/crafting/town-craft-time';

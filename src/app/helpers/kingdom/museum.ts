@@ -1,8 +1,8 @@
 import { isTraderDiscovered } from '@helpers/caravan/caravan';
 import { getEntry } from '@helpers/content/content';
-import { isMonsterDiscovered } from '@helpers/kingdom/bestiary';
 import { isSourceAvailableThisRun } from '@helpers/item/obtainable-this-run';
 import { regionContentSources } from '@helpers/item/region-sources';
+import { isMonsterDiscovered } from '@helpers/kingdom/bestiary';
 import { isTownVisited } from '@helpers/town/town-visit';
 import { isWorldMapVisited } from '@helpers/world-node/world-map-discovery';
 import { isWorldNodeMapVisited } from '@helpers/world-node/world-nodes';

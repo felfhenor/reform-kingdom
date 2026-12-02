@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-
 import { worldNodeLevel } from '@helpers/world-node/world-node-level';
 import type { GameState } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedGamestate } from '@/testing/gamestate';
 
 const mines = 'Carrina Copper Mines';

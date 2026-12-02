@@ -1,10 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import {
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  TippyDirective,
-} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,6 +7,11 @@ import {
 } from '@angular/core';
 import { ButtonWorldNodeDevelopComponent } from '@components/button-world-node-develop/button-world-node-develop.component';
 import { TooltipGlobalEffectComponent } from '@components/tooltip-global-effect/tooltip-global-effect.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration } from '@helpers/engine/timer';
 import { globalEffectEffectsScaled } from '@helpers/hero/global-effect-state';
@@ -25,6 +23,8 @@ import {
 import { shrineBuffStrength } from '@helpers/world-node/world-node-shrine.ui';
 import { worldNodeShrine } from '@helpers/world-node/world-nodes';
 import type { GlobalEffectContent, WorldNodeEntry } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-actions-shrine',

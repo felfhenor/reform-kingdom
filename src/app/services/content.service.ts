@@ -1,8 +1,7 @@
-import { ffInjectTooltipLoader } from '@felfhenor/ui';
 import { HttpClient } from '@angular/common/http';
 import type { WritableSignal } from '@angular/core';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { SweetAlert2LoaderService } from '@sweetalert2/ngx-sweetalert2';
+import { ffInjectTooltipLoader } from '@felfhenor/ui';
 import { LOADING_PRELOAD_FONTS, LOADING_PRELOAD_IMAGES } from '@helpers/config';
 import { contentSnapshotBase, unfurlContent } from '@helpers/content/content';
 import {
@@ -15,7 +14,6 @@ import {
   languageBaseLocaleToLoad,
   languageHasBaseLocale,
 } from '@helpers/i18n/i18n-language.ui';
-import { nodeBackgroundURLs } from '@helpers/world-node/world-node-background.ui';
 import { kingdomIconURLs } from '@helpers/kingdom/kingdom-nav.ui';
 import {
   allMaps,
@@ -25,6 +23,7 @@ import {
 } from '@helpers/maps';
 import { spriteFrameFor } from '@helpers/mod/mod-sprites.ui';
 import { tiledMapsTilesetImagePaths } from '@helpers/pixi/tiled-map';
+import { nodeBackgroundURLs } from '@helpers/world-node/world-node-background.ui';
 import type {
   ArtAtlases,
   GameMap,
@@ -37,6 +36,7 @@ import type {
 } from '@interfaces';
 import { LoggerService } from '@services/logger.service';
 import { MetaService } from '@services/meta.service';
+import { SweetAlert2LoaderService } from '@sweetalert2/ngx-sweetalert2';
 import { lastValueFrom } from 'rxjs';
 
 @Injectable({

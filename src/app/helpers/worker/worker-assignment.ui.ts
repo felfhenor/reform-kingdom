@@ -1,7 +1,6 @@
 import { WORKER_MAX_LEVEL } from '@helpers/config';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
 import { rangeLabel } from '@helpers/engine/leveled-range';
-import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
 import {
   getMaterialQuantity,
   isMaterialDiscovered,
@@ -17,6 +16,7 @@ import {
 import { workerStatsForLevel } from '@helpers/worker/worker-progression';
 import { worldNodeGatherMaterialIds } from '@helpers/world-node/world-node-gathering-discovery';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
+import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
 import {
   worldNodeByName,
   worldNodeGathering,

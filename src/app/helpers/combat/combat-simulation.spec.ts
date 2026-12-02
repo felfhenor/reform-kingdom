@@ -18,6 +18,7 @@ import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import { isMonsterAnalyzed } from '@helpers/kingdom/bestiary';
 import type { Combat, MonsterId } from '@interfaces';
+
 import {
   buildCombat,
   buildMonsterCombatant,

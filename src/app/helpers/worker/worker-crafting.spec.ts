@@ -24,10 +24,10 @@ import {
 } from '@helpers/item/materials';
 import { rngSucceedsChance } from '@helpers/rng';
 import {
+  runStatsState,
   tradeskillsState,
   updateGamestate,
   workersState,
-  runStatsState,
 } from '@helpers/state-game';
 import { taskRecordCraft } from '@helpers/task/task-progress';
 import {
@@ -53,6 +53,7 @@ import type {
   WorkerState,
   WorkerStatusCrafting,
 } from '@interfaces';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
@@ -163,10 +164,18 @@ function giveOre(quantity: number): void {
   );
 }
 
-const current = (): WorkerState => workersState()[workerId];
-const tick = () => inTick(() => workerCraftingProcessTick(workerId));
-const ore = () => getMaterialQuantity(oreId);
-const ingots = () => getMaterialQuantity(ingotId);
+function current(): WorkerState {
+  return workersState()[workerId];
+}
+function tick() {
+  return inTick(() => workerCraftingProcessTick(workerId));
+}
+function ore() {
+  return getMaterialQuantity(oreId);
+}
+function ingots() {
+  return getMaterialQuantity(ingotId);
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

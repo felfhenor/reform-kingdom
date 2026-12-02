@@ -3,8 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@helpers/pathfinding/pathfinding-travel');
 
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureWorker } from '@helpers/content/ensure-worker';
@@ -30,6 +30,7 @@ import type {
   WorkerState,
   WorldNodeEntry,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

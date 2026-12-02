@@ -3,7 +3,6 @@ import { partyFirstHeroWithFreeSp } from '@helpers/hero/skill-tree';
 import { partyMaxLevel } from '@helpers/item/gathering';
 import { isInfusionUnlocked } from '@helpers/item/infusion';
 import { isReforgeUnlocked } from '@helpers/item/reforge';
-import { isAnyTrainerDiscovered } from '@helpers/trainer/trainer';
 import {
   discoveredCaravansState,
   discoveredWorkersState,
@@ -11,6 +10,7 @@ import {
   worldPartyState,
   worldTownsState,
 } from '@helpers/state-game';
+import { isAnyTrainerDiscovered } from '@helpers/trainer/trainer';
 import type { GameOption, TutorialTrigger } from '@interfaces';
 import { sum } from 'es-toolkit';
 

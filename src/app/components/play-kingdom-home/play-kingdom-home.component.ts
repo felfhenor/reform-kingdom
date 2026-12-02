@@ -1,9 +1,6 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
-import { TPipe } from '@pipes/t.pipe';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import {
   FFAtlasImageComponent,
   FFBarProgressComponent,
@@ -14,16 +11,15 @@ import {
   ffModalOpen,
   FFTextNumberTweenComponent,
 } from '@felfhenor/ui';
-import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { isCaravanDiscovered } from '@helpers/caravan/caravan';
 import { commissionCanFulfill } from '@helpers/commission/commission-fulfill';
 import { getEntry } from '@helpers/content/content';
 import { craftQueueTicksRemaining } from '@helpers/crafting/crafting';
-import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
 import {
   craftQueueTotalTicks,
   craftQueueUnitsRemaining,
 } from '@helpers/crafting/crafting.ui';
+import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
 import {
   tradeskillBuilding,
   tradeskillsEnabled,
@@ -35,6 +31,8 @@ import {
   kingdomSubviewShow,
   uiClockTick,
 } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { armoryCap, armoryGet } from '@helpers/kingdom/armory';
 import { armoryFillColor } from '@helpers/kingdom/armory.ui';
 import { unlockedAstralProjectorEntries } from '@helpers/kingdom/astral-projector.ui';
@@ -47,20 +45,20 @@ import {
   getMuseumCollectibleEntries,
   getMuseumRecipeEntries,
 } from '@helpers/kingdom/museum.ui';
+import { isFelDefeated } from '@helpers/lore/outro';
+import {
+  remembranceOverall,
+  remembranceRows,
+} from '@helpers/remembrance/remembrance.ui';
+import { rumorsBought } from '@helpers/rumor/rumor.ui';
 import {
   globalEffectSumsState,
   materialsState,
   workersState,
   worldHomeNodeNameState,
 } from '@helpers/state-game';
-import { raidDefenseRowViewModels } from '@helpers/town/raid/town-raid-defense.ui';
-import { rumorsBought } from '@helpers/rumor/rumor.ui';
-import { isFelDefeated } from '@helpers/lore/outro';
-import {
-  remembranceOverall,
-  remembranceRows,
-} from '@helpers/remembrance/remembrance.ui';
 import { tasksClaimableIds } from '@helpers/task/task.ui';
+import { raidDefenseRowViewModels } from '@helpers/town/raid/town-raid-defense.ui';
 import { homeNodeResetToDuchy } from '@helpers/town/town-spawn.ui';
 import { workersLevelUpStatusEntries } from '@helpers/worker/worker-progression.ui';
 import { isPlayerAtKingdom } from '@helpers/world';
@@ -69,6 +67,8 @@ import {
   worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
 import type { KingdomSubview, RecipeContent, Tradeskill } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { clamp } from 'es-toolkit/compat';
 
 @Component({

@@ -6,6 +6,7 @@ import {
   inject,
 } from '@angular/core';
 import { InputAnalysisComponent } from '@components/input-analysis/input-analysis.component';
+import { FFAlertComponent, TippyDirective } from '@felfhenor/ui';
 import { CONTENT_DERIVED_DEFAULTS } from '@helpers/debug/analysis-defaults.ui';
 import {
   ALL_ANALYSIS_INPUTS,
@@ -24,7 +25,6 @@ import type {
 import { ContentService } from '@services/content.service';
 import { mapValues } from 'es-toolkit/compat';
 import { linkedQueryParam } from 'ngxtension/linked-query-param';
-import { FFAlertComponent, TippyDirective } from '@felfhenor/ui';
 
 type ScriptResultState = {
   result: AnalysisRunResult | null;

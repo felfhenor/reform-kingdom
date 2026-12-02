@@ -16,9 +16,9 @@ import { updateGamestate } from '@helpers/state-game';
 import type {
   CharacterId,
   GameState,
+  IsContentItem,
   JobId,
   RegaliaId,
-  IsContentItem,
 } from '@interfaces';
 
 function sendRegaliaAnalytics(action: string, jobId?: JobId): void {

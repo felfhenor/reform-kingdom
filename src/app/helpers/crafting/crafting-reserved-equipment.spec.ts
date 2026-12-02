@@ -1,6 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildCraftQueueEntry, buildEquipmentItem } from '@/testing/builders';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import {
   backfillReservedEquipment,
@@ -20,6 +17,9 @@ import type {
   RecipeId,
   TradeskillId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildCraftQueueEntry, buildEquipmentItem } from '@/testing/builders';
 
 const infusedDagger = buildEquipmentItem('dagger' as EquipmentId, {
   id: 'dagger-1' as EquipmentItemId,

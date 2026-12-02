@@ -1,15 +1,14 @@
 import { contentTypeList } from '@helpers/content/content-initializers';
-import { modFileText, modParseData } from '@helpers/mod/mod-file-data';
 import {
   modLocaleTranslationsParse,
   modTranslationsParse,
 } from '@helpers/mod/mod-bundle-i18n';
+import { modFileText, modParseData } from '@helpers/mod/mod-file-data';
 import {
   MOD_BACKGROUND_SHEET,
   MOD_SPRITE_SIZE,
 } from '@helpers/mod/mod-sprites';
 import { tiledTilesetInline } from '@helpers/pixi/tiled-map-inline';
-import { sortBy } from 'es-toolkit/compat';
 import type {
   IsContentItem,
   ModBundle,
@@ -24,6 +23,7 @@ import type {
   TiledTileset,
   TiledTilesetInlineIO,
 } from '@interfaces';
+import { sortBy } from 'es-toolkit/compat';
 
 const MOD_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 const TILESET_NAME_PATTERN = /([^/]+)\.tsj$/;

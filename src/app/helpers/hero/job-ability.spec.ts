@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   characterJobAbilities,
   characterJobAbilityValue,
@@ -10,6 +8,8 @@ import {
   jobAbilityValue,
 } from '@helpers/hero/job-ability';
 import type { Character, JobAbilityId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import {

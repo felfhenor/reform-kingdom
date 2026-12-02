@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureTown } from '@helpers/content/ensure-town';
 import {
   townMaterialSaleAvailable,
@@ -13,6 +11,8 @@ import type {
   TownId,
   TownMaterialThreshold,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedGamestate } from '@/testing/gamestate';
 

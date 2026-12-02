@@ -2,13 +2,13 @@ import { SPECIALTY_RECIPE_WEIGHT } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
 import { rngChoiceWeighted } from '@helpers/rng';
 import { isRecipeCraftableByTown } from '@helpers/town/crafting/town-craft-eligibility';
+import { townSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
   townFailureHoldWeightFromMap,
-  townItemPriorityWeightFromMap,
   townItemPriorityMap,
+  townItemPriorityWeightFromMap,
   townRecipeRespectsReservationsFromMap,
 } from '@helpers/town/crafting/town-craft-priority-weight';
-import { townSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import type {
   RecipeContent,
   TownContent,

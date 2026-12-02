@@ -1,7 +1,7 @@
 import { TOWN_RECIPE_OUTPUT_DUPLICATE_CAP } from '@helpers/config';
 import { globalEffectSumsState, worldTownsState } from '@helpers/state-game';
-import { townMaterialAtOrAboveThreshold } from '@helpers/town/town-resource-thresholds';
 import { townMaterialQuantity } from '@helpers/town/town-materials';
+import { townMaterialAtOrAboveThreshold } from '@helpers/town/town-resource-thresholds';
 import type {
   RecipeContent,
   RecipeRequirement,

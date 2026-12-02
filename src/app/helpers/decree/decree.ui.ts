@@ -1,7 +1,7 @@
-import { enumLabel, t } from '@helpers/i18n/i18n';
-import { contentNameById, nodeNameText } from '@helpers/i18n/i18n-content';
 import { decreeClauseConflicts, decreeClauses } from '@helpers/decree/decree';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
+import { enumLabel, t } from '@helpers/i18n/i18n';
+import { contentNameById, nodeNameText } from '@helpers/i18n/i18n-content';
 import { updateGamestate, worldAutoModeState } from '@helpers/state-game';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import type {

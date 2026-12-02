@@ -1,9 +1,4 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { FFButtonComponent, FFFocusRowDirective } from '@felfhenor/ui';
 import { DecimalPipe, formatNumber } from '@angular/common';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,16 +8,18 @@ import {
   LOCALE_ID,
   output,
 } from '@angular/core';
-import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
+import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
+import { FFButtonComponent, FFFocusRowDirective } from '@felfhenor/ui';
 import { commissionRarity } from '@helpers/commission/commission-requirement.ui';
 import { commissionDisplayName } from '@helpers/commission/commission-turn-in';
 import { getEntry } from '@helpers/content';
 import { recipesProducing } from '@helpers/crafting/recipes';
 import { kingdomSubviewShow } from '@helpers/engine';
 import { playSFX } from '@helpers/engine/sfx';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { goldCoinId } from '@helpers/item/materials';
 import { bestiaryDropQuantityLabel } from '@helpers/kingdom/bestiary.ui';
 import type {
@@ -35,6 +32,9 @@ import type {
   TradeskillContent,
   TradeskillId,
 } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { TPipe } from '@pipes/t.pipe';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @Component({
   selector: 'app-slot-commission',

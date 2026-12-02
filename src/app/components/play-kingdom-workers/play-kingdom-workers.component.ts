@@ -1,8 +1,15 @@
-import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { DecimalPipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { PanelKingdomWorkersAssignmentCraftComponent } from '@components/panel-kingdom-workers-assignment-craft/panel-kingdom-workers-assignment-craft.component';
+import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-kingdom-workers-assignment-node/panel-kingdom-workers-assignment-node.component';
+import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   FFAtlasAnimationComponent,
   FFBarProgressComponent,
@@ -17,22 +24,12 @@ import {
   FFTextNumberTweenComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { DecimalPipe } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-} from '@angular/core';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { PanelKingdomWorkersAssignmentCraftComponent } from '@components/panel-kingdom-workers-assignment-craft/panel-kingdom-workers-assignment-craft.component';
-import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-kingdom-workers-assignment-node/panel-kingdom-workers-assignment-node.component';
-import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
-import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { getEntry } from '@helpers/content/content';
 import { formatDuration } from '@helpers/engine/timer';
 import { workersSelectedWorkerId } from '@helpers/engine/ui';
 import { travelTicksRemaining } from '@helpers/hero/travel-progress';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { goldCoinId } from '@helpers/item/materials';
 import { discoveredWorkersState, workersState } from '@helpers/state-game';
 import { isWorkerCombatNode } from '@helpers/worker/worker-combat';
@@ -60,6 +57,9 @@ import type {
   WorkerStatusCrafting,
   WorldNodeEntry,
 } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 type WorkerEntry = {

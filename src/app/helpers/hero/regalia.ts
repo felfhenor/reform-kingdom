@@ -1,4 +1,3 @@
-import { contentNameById } from '@helpers/i18n/i18n-content';
 import {
   HERO_BURST_SKILL_SLOTS,
   REGALIA_NAME_MAX_LENGTH,
@@ -7,6 +6,7 @@ import { getEntry } from '@helpers/content/content';
 import { defaultEquipment } from '@helpers/defaults';
 import { burstSkillIdFor } from '@helpers/hero/burst-skill';
 import { regaliaSkillTreeMigrate } from '@helpers/hero/skill-tree';
+import { contentNameById } from '@helpers/i18n/i18n-content';
 import {
   backfillEquipmentItem,
   canEquipItem,

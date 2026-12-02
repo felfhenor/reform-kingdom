@@ -1,23 +1,25 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureTown } from '@helpers/content/ensure-town';
 import { townCraftQueueSize } from '@helpers/town/crafting/town-craft-queue-size';
 import { TOWN_REPUTATION_THRESHOLDS } from '@helpers/town/reputation/town-reputation';
 import type { TownId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedGamestate } from '@/testing/gamestate';
 
 const townId = 'larsia' as TownId;
-const town = (maxQueueSize: { tier: number; value: number }[]) =>
-  ensureTown({ id: townId, crafting: { maxQueueSize } });
+function town(maxQueueSize: { tier: number; value: number }[]) {
+  return ensureTown({ id: townId, crafting: { maxQueueSize } });
+}
 
-const atTier = (tier: number) =>
-  seedGamestate(
+function atTier(tier: number) {
+  return seedGamestate(
     (state) =>
       (state.world.towns[townId] = buildTownNodeState({
         reputation: TOWN_REPUTATION_THRESHOLDS[tier],
       })),
   );
+}
 
 describe('townCraftQueueSize', () => {
   it('uses the size of the reputation tier, or the nearest listed tier below it', () => {

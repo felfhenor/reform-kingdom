@@ -1,16 +1,18 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { pruneInvalidTownCommissionSlots } from '@helpers/town/town-commission-slots';
 import type { CommissionOfferId, TownCommissionSlotId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 
-const slotFor = (offerId: string) => ({
-  id: `slot-${offerId}` as TownCommissionSlotId,
-  commissionOfferId: offerId as CommissionOfferId,
-  requirements: [],
-  generatedAtTick: 0,
-});
+function slotFor(offerId: string) {
+  return {
+    id: `slot-${offerId}` as TownCommissionSlotId,
+    commissionOfferId: offerId as CommissionOfferId,
+    requirements: [],
+    generatedAtTick: 0,
+  };
+}
 
 describe('pruneInvalidTownCommissionSlots', () => {
   it('drops slots whose offer is gone from content', () => {

@@ -1,11 +1,11 @@
-import { i18nLabels } from '@helpers/i18n/i18n';
-import { contentShortName } from '@helpers/i18n/i18n-content';
+import { edictsActive, edictsSanitized } from '@helpers/edict/edict';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { edictsActive, edictsSanitized } from '@helpers/edict/edict';
 import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
+import { i18nLabels } from '@helpers/i18n/i18n';
+import { contentShortName } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import type { EdictContent, EdictId, EdictKind } from '@interfaces';
 

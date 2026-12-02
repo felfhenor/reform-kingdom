@@ -1,16 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import {
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFFocusOnChangeDirective,
-  FFKeyboardDirective,
-  FFListReflowDirective,
-  FFListRowDirective,
-  FFTeleportToDirective,
-} from '@felfhenor/ui';
 import { formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -18,9 +5,9 @@ import {
   computed,
   ElementRef,
   inject,
-  LOCALE_ID,
   input,
   linkedSignal,
+  LOCALE_ID,
   signal,
   viewChild,
 } from '@angular/core';
@@ -32,9 +19,20 @@ import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/
 import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses/row-skill-stat-bonuses.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusOnChangeDirective,
+  FFKeyboardDirective,
+  FFListReflowDirective,
+  FFListRowDirective,
+  FFTeleportToDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
-import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { equipmentInfuse } from '@helpers/hero/character-equipment';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
+import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import {
   canInfuseEquipmentItem,
   equipmentItemSlotCount,
@@ -55,6 +53,8 @@ import type {
   ItemPreviewDisplay,
   StorageMaterialEntry,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';

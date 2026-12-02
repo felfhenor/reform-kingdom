@@ -1,11 +1,11 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { notifySuccess } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { applyMaterialIncome } from '@helpers/item/materials';
 import { tradeGoodsLogPart, tradeLog } from '@helpers/item/trade';
 import { updateGamestate } from '@helpers/state-game';

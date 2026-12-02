@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import {
   elementBlockText,
   elementPoolFill,
@@ -15,6 +13,8 @@ import {
   skillElements,
   skillHasElementCosts,
 } from '@helpers/hero/skill';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import type { Combat, Combatant, EquipmentSkill } from '@interfaces';
 
 // Runs on the cast turn, so a delayed skill pays up front and keeps its cost if the caster dies before release.

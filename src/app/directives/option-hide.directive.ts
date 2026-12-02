@@ -1,7 +1,7 @@
 import { computed, Directive, input } from '@angular/core';
-import { hostBinding } from 'ngxtension/host-binding';
 import { getOption } from '@helpers/state-options';
 import type { GameOption } from '@interfaces';
+import { hostBinding } from 'ngxtension/host-binding';
 
 @Directive({
   selector: '[appShowIfOption]',

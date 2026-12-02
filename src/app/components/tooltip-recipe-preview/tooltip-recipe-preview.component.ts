@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import type { TemplateRef } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -11,6 +10,7 @@ import { DetailItemPreviewComponent } from '@components/detail-item-preview/deta
 import { resolveRewardDisplay } from '@helpers/item/item-preview';
 import { recipeKnownSourceNames } from '@helpers/kingdom/museum.ui';
 import type { RecipeContent } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-tooltip-recipe-preview',

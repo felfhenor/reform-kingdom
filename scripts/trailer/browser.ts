@@ -3,6 +3,7 @@ import os from 'os';
 import path from 'path';
 import type { BrowserContext, Page } from 'playwright';
 import { chromium } from 'playwright';
+
 import type {
   TrailerApi,
   TrailerBrowser,

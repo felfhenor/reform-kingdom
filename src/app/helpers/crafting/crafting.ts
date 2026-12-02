@@ -1,5 +1,3 @@
-import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
-import { recipeKingdomRequirements } from '@helpers/crafting/recipe-requirements';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
   craftMaxCraftableQuantity,
@@ -7,6 +5,8 @@ import {
   requirementAvailable,
 } from '@helpers/crafting/crafting-queue';
 import { backfillReservedEquipment } from '@helpers/crafting/crafting-reserved-equipment';
+import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
+import { recipeKingdomRequirements } from '@helpers/crafting/recipe-requirements';
 import { recipeResultQuantity } from '@helpers/crafting/recipe-result';
 import {
   isRecipeKnown,

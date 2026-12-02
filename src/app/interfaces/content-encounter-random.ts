@@ -1,9 +1,9 @@
 import type { EncounterFight } from '@interfaces/content-encounter';
 import type { MonsterId } from '@interfaces/content-monster';
-import type { HasNodeBackground } from '@interfaces/node-background';
 import type { DroppedReward } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { LevelRange } from '@interfaces/level-range';
+import type { HasNodeBackground } from '@interfaces/node-background';
 import type { HasDescription } from '@interfaces/traits';
 import type {
   WorldNodeAnimatable,

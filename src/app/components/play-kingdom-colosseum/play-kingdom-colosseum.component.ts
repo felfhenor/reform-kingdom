@@ -1,25 +1,3 @@
-import type { FFSplitButtonOption } from '@felfhenor/ui';
-import {
-  FFAtlasAnimationComponent,
-  FFBarProgressComponent,
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFButtonSplitComponent,
-  FFCardPageComponent,
-  FFFocusOnChangeDirective,
-  FFIconComponent,
-  FFIconHelpComponent,
-  FFListRowDirective,
-  FFSlotIconBlankComponent,
-  FFTabDirective,
-  FFTabsDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
-import { t, tPlural } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import { DecimalPipe, formatNumber, PercentPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -46,11 +24,29 @@ import { SlotEquipmentComponent } from '@components/slot-equipment/slot-equipmen
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
+import type { FFSplitButtonOption } from '@felfhenor/ui';
+import {
+  FFAtlasAnimationComponent,
+  FFBarProgressComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFButtonSplitComponent,
+  FFCardPageComponent,
+  FFFocusOnChangeDirective,
+  FFIconComponent,
+  FFIconHelpComponent,
+  FFListRowDirective,
+  FFSlotIconBlankComponent,
+  FFTabDirective,
+  FFTabsDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import {
   colosseumEncounterOptions,
   colosseumGearPool,
   colosseumPartyFromSetup,
 } from '@helpers/colosseum/colosseum';
+import { colosseumGearWornBy } from '@helpers/colosseum/colosseum.ui';
 import {
   COLOSSEUM_LIVE_EVENT_SCOPE,
   colosseumBatchSummarize,
@@ -69,7 +65,6 @@ import {
   colosseumTreeLearn,
   colosseumTreeUnlearn,
 } from '@helpers/colosseum/colosseum-setup.ui';
-import { colosseumGearWornBy } from '@helpers/colosseum/colosseum.ui';
 import { combatSimulationLog } from '@helpers/combat/combat-log';
 import {
   combatOrderClausesAdd,
@@ -79,12 +74,14 @@ import {
   combatOrderClausesUpdate,
 } from '@helpers/combat/combat-order';
 import { getEntry } from '@helpers/content/content';
+import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import { characterJobLevel, getUnlockedJobs } from '@helpers/hero/job';
 import { characterSkillTreeAvailableSp } from '@helpers/hero/skill-tree';
 import {
   characterSkillTreeNodeRanks,
   characterSkillTreeNodeStates,
 } from '@helpers/hero/skill-tree.ui';
+import { t, tPlural } from '@helpers/i18n/i18n';
 import {
   canEquipItem,
   equipmentEntriesForSlot,
@@ -114,6 +111,9 @@ import type {
   SkillTreeNodeContent,
   SkillTreeNodeId,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { ColosseumFightService } from '@services/colosseum-fight.service';
 
 const GEAR_SLOTS: EquipmentSlot[] = [

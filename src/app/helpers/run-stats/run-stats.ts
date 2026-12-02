@@ -1,8 +1,7 @@
-import { runStatsState, updateGamestate } from '@helpers/state-game';
 import { defaultHeroRunStats } from '@helpers/defaults';
 import { legacyRunHero } from '@helpers/legacy/legacy-hero';
 import { regionSealedBy } from '@helpers/lore/region-intro';
-import { current, isDraft } from 'immer';
+import { runStatsState, updateGamestate } from '@helpers/state-game';
 import type {
   CharacterId,
   Combat,
@@ -11,6 +10,7 @@ import type {
   GameStateRunStats,
   RegionContent,
 } from '@interfaces';
+import { current, isDraft } from 'immer';
 
 // Mutate `state` directly, for callers already inside their own `updateGamestate`.
 

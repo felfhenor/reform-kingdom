@@ -1,4 +1,3 @@
-import { sortBy } from 'es-toolkit/compat';
 import { ensureAchievement } from '@helpers/content/ensure-achievement';
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureAstralProjector } from '@helpers/content/ensure-astralprojector';
@@ -46,9 +45,10 @@ import {
 } from '@helpers/content/ensure-trainer';
 import { ensureWorker } from '@helpers/content/ensure-worker';
 import type { ContentType, IsContentItem } from '@interfaces';
+import { sortBy } from 'es-toolkit/compat';
 
 // eat my ass, typescript
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- each initializer takes its own content type
 const initializers: Record<ContentType, (entry: any) => any> = {
   achievement: ensureAchievement,
   affix: ensureAffix,

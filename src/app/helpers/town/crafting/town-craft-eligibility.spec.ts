@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { TOWN_RECIPE_OUTPUT_DUPLICATE_CAP } from '@helpers/config';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
@@ -17,6 +15,8 @@ import type {
   TownNodeState,
   TownStockEntry,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildTownCraftQueueEntry,
   buildTownNodeState,

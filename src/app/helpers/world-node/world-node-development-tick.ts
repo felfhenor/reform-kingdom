@@ -1,4 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import {
   analyticsSafeSegment,
@@ -7,6 +6,7 @@ import {
 import { desktopNotify } from '@helpers/engine/desktop-notify';
 import { notifySuccess } from '@helpers/engine/notify';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import { t } from '@helpers/i18n/i18n';
 import { updateGamestate } from '@helpers/state-game';
 import { taskEventShrineLevel } from '@helpers/task/task-events';
 import {

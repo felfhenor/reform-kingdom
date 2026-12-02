@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-
-import { locationOf, seedWorldNodes } from '@/testing/world';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { defaultTownWorkerState } from '@helpers/town/worker/town-worker-progression';
 import type { TownId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { locationOf, seedWorldNodes } from '@/testing/world';
 
 const town = ensureTown({ id: 'larsia' as TownId, name: 'Larsia' });
 

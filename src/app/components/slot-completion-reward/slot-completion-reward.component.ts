@@ -1,7 +1,3 @@
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -11,30 +7,34 @@ import {
 } from '@angular/core';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
+import {
+  FFAllowFocusDirective,
+  FFIconUnknownComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import {
   recipeBackdropSprite,
   recipeResultContent,
   recipeResultSpritesheet,
 } from '@helpers/crafting/recipes';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { getMaterialQuantity } from '@helpers/item';
 import { resolveRewardDisplay } from '@helpers/item/item-preview';
 import { assertNeverReward } from '@helpers/item/loot';
 import { isRewardDiscovered } from '@helpers/world-node/world-node-rewards';
 import type {
   CollectibleContent,
-  DropRarity,
   DroppedReward,
+  DropRarity,
   EquipmentContent,
   ItemContent,
   RecipeContent,
   WorkerContent,
 } from '@interfaces';
-import {
-  FFAllowFocusDirective,
-  FFIconUnknownComponent,
-  TippyDirective,
-} from '@felfhenor/ui';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 type RewardContent = {
   name: string;

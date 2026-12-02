@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
@@ -17,6 +15,8 @@ import type {
   MonsterId,
   WorldNodeEntry,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';

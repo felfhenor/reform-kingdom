@@ -1,18 +1,16 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   viewChild,
 } from '@angular/core';
-import { FFBlankSlateComponent, FFModalComponent } from '@felfhenor/ui';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotCaravanTradeComponent } from '@components/slot-caravan-trade/slot-caravan-trade.component';
+import { FFBlankSlateComponent, FFModalComponent } from '@felfhenor/ui';
 import { caravanTradeDisplay } from '@helpers/caravan/caravan-trade-display.ui';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { activeTownNode } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
 import { getGoldQuantity, getMaterialQuantity } from '@helpers/item/materials';
 import {
   townMaterialSaleAvailable,
@@ -22,6 +20,8 @@ import {
 import { townExecuteMaterialSale } from '@helpers/town/shop/town-material-sale.ui';
 import { worldNodeTown } from '@helpers/world-node/world-nodes';
 import type { CaravanTradeRow } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-town-material-sale',

@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureTown } from '@helpers/content/ensure-town';
 import { defaultGameState } from '@helpers/defaults';
 import {
@@ -16,6 +14,8 @@ import type {
   TownId,
   TownMaterials,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedGamestate } from '@/testing/gamestate';
 
@@ -28,7 +28,9 @@ function stateWith(materials: TownMaterials): GameState {
   return state;
 }
 
-const materialsOf = (state: GameState) => state.world.towns[townId].materials;
+function materialsOf(state: GameState) {
+  return state.world.towns[townId].materials;
+}
 
 describe('applyTownMaterialDelta', () => {
   it('adds to the stash, dropping an entry once it runs out', () => {

@@ -1,5 +1,3 @@
-import { t, tPlural } from '@helpers/i18n/i18n';
-import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { DEBUFF_POTENCY_PER_RANK } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -15,6 +13,8 @@ import {
   skillTreeJobNodes,
   skillTreeNodeLevel,
 } from '@helpers/hero/skill-tree-content';
+import { t, tPlural } from '@helpers/i18n/i18n';
+import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import type {
   Character,
   DropRarity,
@@ -32,7 +32,9 @@ import { clamp, sortBy } from 'es-toolkit/compat';
 // Indexed by tier - 1; tiers past the end reuse the last rarity.
 const JOB_ABILITY_TIER_RARITIES: DropRarity[] = ['Common', 'Uncommon'];
 
-const percent = (value: number) => `${Math.round(value * 100)}%`;
+function percent(value: number) {
+  return `${Math.round(value * 100)}%`;
+}
 
 // How a rank's raw value reads to the player, per ability type.
 const JOB_ABILITY_VALUE_LABELS: Record<

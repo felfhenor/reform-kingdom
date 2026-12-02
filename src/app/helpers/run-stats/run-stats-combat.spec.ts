@@ -12,11 +12,10 @@ vi.mock('@helpers/rng', async (importOriginal) => {
 
 import { combatApplySkillToTarget } from '@helpers/combat/combat-damage';
 import { combatTickCombatantStatusEffects } from '@helpers/combat/combat-statuseffects';
-import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
-import { rngSucceedsChance } from '@helpers/rng';
-import { seedContent } from '@/testing/content';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
+import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import { defaultHeroRunStats, defaultStats } from '@helpers/defaults';
+import { rngSucceedsChance } from '@helpers/rng';
 import {
   runStatsCombatBegin,
   runStatsCombatFlush,
@@ -33,11 +32,13 @@ import type {
   HeroRunStats,
   StatusEffectId,
 } from '@interfaces';
+
 import {
   buildCombat,
   buildEquipmentSkill,
   buildTestCombatant,
 } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
 const heroId = 'hero-1' as CharacterId;
@@ -82,9 +83,11 @@ function flushed(): HeroRunStats | undefined {
   return gamestate().runStats.heroes[heroId];
 }
 
-const hit = (hpDelta: number, extra = {}) => ({
-  change: { hpDelta, absorbed: 0, died: false, ...extra },
-});
+function hit(hpDelta: number, extra = {}) {
+  return {
+    change: { hpDelta, absorbed: 0, died: false, ...extra },
+  };
+}
 
 beforeEach(() => {
   runStatsCombatBegin();

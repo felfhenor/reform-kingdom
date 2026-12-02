@@ -1,5 +1,3 @@
-import { i18nLabels, t } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
 import {
   categoryMessageLog,
   ITEM_ICON_TOKEN,
@@ -7,11 +5,14 @@ import {
 } from '@helpers/combat/combat-log';
 import { resolvedDropLogPart } from '@helpers/combat/combat-rewards';
 import { getEntry } from '@helpers/content/content';
-import { equipmentItemDisplayName } from '@helpers/item/affix';
 import { notifyError } from '@helpers/engine/notify';
+import { i18nLabels, t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
+import { equipmentItemDisplayName } from '@helpers/item/affix';
 import { armoryHasRoom } from '@helpers/kingdom/armory';
 import { rumorSprite } from '@helpers/rumor/rumor';
 import { updateGamestate } from '@helpers/state-game';
+import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import type {
   AdventureLogRewardPart,
   EquipmentContent,
@@ -24,7 +25,6 @@ import type {
   TradeGoods,
   TradeLogVerb,
 } from '@interfaces';
-import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import { compact } from 'es-toolkit/compat';
 
 const TRADE_FAILURE_MESSAGES: Partial<Record<TradeCommitOutcome, string>> =

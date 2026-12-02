@@ -1,12 +1,12 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { defaultGameState } from '@helpers/defaults';
 import { applyTownAccrueHiddenGold } from '@helpers/town/town-gold';
 import type { GameState, ItemId, TownId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const goldCoin = ensureItem({ id: 'gold-coin' as ItemId, name: 'Gold Coin' });
 const town = ensureTown({
@@ -21,7 +21,9 @@ function stateWith(hiddenGold: number): GameState {
   return state;
 }
 
-const hiddenGold = (state: GameState) => state.world.towns[town.id].hiddenGold;
+function hiddenGold(state: GameState) {
+  return state.world.towns[town.id].hiddenGold;
+}
 
 describe('applyTownAccrueHiddenGold', () => {
   it('adds to the towns hidden gold up to its gold cap', () => {

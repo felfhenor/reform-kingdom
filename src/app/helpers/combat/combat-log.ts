@@ -1,8 +1,5 @@
-import { enumLabel, i18nNodes, tPlural, t } from '@helpers/i18n/i18n';
-import { combatantDisplayName } from '@helpers/combat/combat-create';
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
-import { regionForMap } from '@helpers/lore/region-intro';
 import { signal } from '@angular/core';
+import { combatantDisplayName } from '@helpers/combat/combat-create';
 import {
   COMBAT_LOG_MAX_ENTRIES,
   COMBAT_LOG_PERSIST_DELAY_MS,
@@ -10,6 +7,9 @@ import {
 import { recipeStylizedName } from '@helpers/crafting/recipes';
 import { localStorageSignal } from '@helpers/engine/signal';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import { enumLabel, i18nNodes, t, tPlural } from '@helpers/i18n/i18n';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
+import { regionForMap } from '@helpers/lore/region-intro';
 import { rngUuid } from '@helpers/rng';
 import type {
   AdventureLogEntryKind,

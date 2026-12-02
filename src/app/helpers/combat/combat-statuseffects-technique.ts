@@ -1,8 +1,6 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import {
-  combatMessageLog,
   combatantMessageToken,
+  combatMessageLog,
 } from '@helpers/combat/combat-log';
 import {
   combatApplyStatusEffectToTarget,
@@ -15,6 +13,8 @@ import {
   skillTechniqueStatusEffectChance,
   skillTechniqueStatusEffectDuration,
 } from '@helpers/hero/skill';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { rngSucceedsChance } from '@helpers/rng';
 import {
   runStatsCreditHeroId,

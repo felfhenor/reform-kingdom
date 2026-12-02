@@ -1,10 +1,3 @@
-import {
-  contentName,
-  contentNameById,
-  contentText,
-  nodeNameText,
-} from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import {
@@ -40,6 +33,13 @@ import {
   syncPartyHpFromCombat,
 } from '@helpers/hero/character-progress';
 import { travelBeginDeathsDoor } from '@helpers/hero/travel';
+import { t } from '@helpers/i18n/i18n';
+import {
+  contentName,
+  contentNameById,
+  contentText,
+  nodeNameText,
+} from '@helpers/i18n/i18n-content';
 import { dropPityRollCompletionRewards } from '@helpers/item/drop-pity';
 import {
   gatherLuckyHauler,

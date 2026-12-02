@@ -8,14 +8,14 @@ import {
   worldMapReady,
 } from '@helpers/engine/ui';
 import { gameloopShouldRun } from '@helpers/gameloop';
-import { regionIntroPending } from '@helpers/lore/region-intro';
 import { isStoryScreenPending } from '@helpers/lore/outro';
-import { getOption, setOption } from '@helpers/state-options';
+import { regionIntroPending } from '@helpers/lore/region-intro';
 import {
   globalEffectSumsState,
   isGameStateReady,
   worldCurrentLocationState,
 } from '@helpers/state-game';
+import { getOption, setOption } from '@helpers/state-options';
 import { TUTORIAL_CATALOG } from '@helpers/tutorial/tutorial-catalog';
 import {
   isTutorialSeen,

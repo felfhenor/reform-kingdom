@@ -1,8 +1,8 @@
-import { FFButtonComponent, FFCardSectionComponent } from '@felfhenor/ui';
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
+import { FFButtonComponent, FFCardSectionComponent } from '@felfhenor/ui';
 import {
   CHARACTER_MAX_LEVEL,
   TRADESKILL_MAX_LEVEL,
@@ -21,8 +21,8 @@ import {
   debugRescueWorker,
   debugResetAllTutorials,
   debugResetBestiary,
-  debugResetHeroTeachings,
   debugResetCommissions,
+  debugResetHeroTeachings,
   debugSetCharacterLevel,
   debugSetGatherNodeLevel,
   debugSetTownReputation,
@@ -33,13 +33,13 @@ import {
   debugUndiscoverRecipe,
   debugVisitWorldNode,
 } from '@helpers/debug/debug.ui';
+import { debugResetAchievements } from '@helpers/debug/debug-achievements.ui';
 import {
   debugResetIntroCrawl,
   debugResetOutroCrawl,
   debugResetVictoryCard,
   debugShowDemoEnd,
 } from '@helpers/debug/debug-story.ui';
-import { debugResetAchievements } from '@helpers/debug/debug-achievements.ui';
 import { debugResetTasks } from '@helpers/debug/debug-tasks.ui';
 import { isDemoBuild } from '@helpers/demo/demo';
 import { worldPartyState } from '@helpers/state-game';

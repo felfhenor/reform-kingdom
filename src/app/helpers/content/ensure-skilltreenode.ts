@@ -5,10 +5,10 @@ import {
   ensureEnumValue,
 } from '@helpers/content/ensure-helpers-core';
 import {
-  SkillTreeNodeEffectKinds,
   type JobId,
   type SkillTreeNodeContent,
   type SkillTreeNodeEffect,
+  SkillTreeNodeEffectKinds,
   type SkillTreeNodeId,
   type SkillTreeRow,
 } from '@interfaces';

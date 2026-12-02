@@ -1,12 +1,12 @@
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { FFPagePagedGridComponent } from '@felfhenor/ui';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { SlotStorageItemComponent } from '@components/slot-storage-item/slot-storage-item.component';
+import { FFPagePagedGridComponent } from '@felfhenor/ui';
 import {
   filterStorageMaterials,
   getStorageMaterials,
 } from '@helpers/kingdom/storage.ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-play-kingdom-storage',

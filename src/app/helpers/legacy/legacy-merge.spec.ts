@@ -1,5 +1,3 @@
-import { describe, expect, it, vi } from 'vitest';
-
 import { defaultLegacy, LEGACY_STORAGE_KEY } from '@helpers/legacy/legacy';
 import {
   legacyMergeAchievements,
@@ -15,6 +13,7 @@ import type {
   RunOutcome,
   RunRecord,
 } from '@interfaces';
+import { describe, expect, it, vi } from 'vitest';
 
 function run(id: string, outcome: RunOutcome, endedAt = 1): RunRecord {
   return {

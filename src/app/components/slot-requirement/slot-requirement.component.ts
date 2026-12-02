@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -9,6 +8,7 @@ import {
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import { FFIconUnknownComponent, TippyDirective } from '@felfhenor/ui';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type {
   AtlasedImage,
@@ -18,7 +18,7 @@ import type {
   ItemId,
   ItemPreviewContent,
 } from '@interfaces';
-import { FFIconUnknownComponent, TippyDirective } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-slot-requirement',

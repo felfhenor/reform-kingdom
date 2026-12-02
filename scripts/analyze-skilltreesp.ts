@@ -8,6 +8,7 @@
  */
 
 import { runSkillTreeSpAnalysis } from '@helpers/debug/analysis-skilltreesp';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 

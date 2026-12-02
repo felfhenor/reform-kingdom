@@ -1,9 +1,4 @@
 import {
-  i18nEnglishLayer,
-  i18nLanguageLayer,
-  i18nResetToEnglish,
-} from '@/testing/i18n';
-import {
   enumLabel,
   i18nLabels,
   i18nLayersApply,
@@ -15,8 +10,18 @@ import {
 import type { I18nKey, I18nPluralKey } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
-const key = (k: string) => k as I18nKey;
-const pluralKey = (k: string) => k as I18nPluralKey;
+import {
+  i18nEnglishLayer,
+  i18nLanguageLayer,
+  i18nResetToEnglish,
+} from '@/testing/i18n';
+
+function key(k: string) {
+  return k as I18nKey;
+}
+function pluralKey(k: string) {
+  return k as I18nPluralKey;
+}
 
 afterEach(() => i18nResetToEnglish());
 

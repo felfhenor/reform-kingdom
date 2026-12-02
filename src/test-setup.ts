@@ -1,6 +1,7 @@
-import { i18nResetToEnglish } from '@/testing/i18n';
 // Mock Angular core to prevent JIT compilation issues in tests
 import { vi } from 'vitest';
+
+import { i18nResetToEnglish } from '@/testing/i18n';
 
 // Mock @angular/core before any imports that might use it
 vi.mock('@angular/core', () => {

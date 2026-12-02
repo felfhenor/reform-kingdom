@@ -12,6 +12,7 @@ import { setAllMaps, setBaseTilesets } from '@helpers/maps';
 import type { GameMap, IsContentItem, TiledTileset } from '@interfaces';
 import fs from 'fs-extra';
 import path from 'path';
+
 import { CONTENT_OUT_DIR } from '../content-out-dir';
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');

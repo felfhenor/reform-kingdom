@@ -1,9 +1,9 @@
 import { isMotionReduced } from '@helpers/engine/motion';
-import { nodeAnimationFrameIndex } from '@helpers/pixi/pixi-node-animation';
 import {
   pixiNodeSprite,
   tiledGidOrientationRead,
 } from '@helpers/pixi/pixi-map-render';
+import { nodeAnimationFrameIndex } from '@helpers/pixi/pixi-node-animation';
 import {
   isWorldNodeForgotten,
   worldNodeByName,

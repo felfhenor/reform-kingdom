@@ -1,11 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import {
   jobAbilityGatherLuckOnMonsters,
   jobAbilityShrineBoostAstralDuration,
   jobAbilityShrineBoostStrength,
 } from '@helpers/hero/job-ability-edict';
 import type { GameState } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';

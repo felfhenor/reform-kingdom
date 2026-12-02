@@ -1,10 +1,10 @@
-import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
-
 import { ensureTask } from '@helpers/content/ensure-task';
 import { tasksState } from '@helpers/state-game';
 import { tasksCompleted$ } from '@helpers/task/task-completed';
 import { tasksRecord } from '@helpers/task/task-record';
 import type { TaskContent, TaskId } from '@interfaces';
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
@@ -14,8 +14,9 @@ const levelTask = ensureTask({
   requirement: { kind: 'ReachLevel', level: 3 },
 });
 
-const reachedLevel = () =>
-  tasksRecord((requirement) => requirement.kind === 'ReachLevel');
+function reachedLevel() {
+  return tasksRecord((requirement) => requirement.kind === 'ReachLevel');
+}
 
 function captureAnnouncements(): TaskContent[][] {
   const announced: TaskContent[][] = [];

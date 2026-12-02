@@ -34,6 +34,7 @@ import type {
   JobContent,
   JobId,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { buildCharacter, buildHeroCombatant } from '@/testing/builders';
 import { seedContent } from '@/testing/content';

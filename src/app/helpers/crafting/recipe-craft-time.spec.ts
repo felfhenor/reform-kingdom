@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
+import { describe, expect, it } from 'vitest';
+
 import { seedGamestate } from '@/testing/gamestate';
 
 function withBonus(bonus: number, craftTime: number) {

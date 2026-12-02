@@ -1,6 +1,7 @@
 import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
 import path from 'path';
+
 import { i18nTemplateFiles } from './i18n-template';
 
 // Usage: npm run i18n:fill -- <locale>. Adds every missing line to gamedata/i18n/<locale> in English, keeping translated ones.

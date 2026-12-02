@@ -1,7 +1,3 @@
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
-import { recipeKingdomRequirements } from '@helpers/crafting/recipe-requirements';
 import {
   categoryMessageLog,
   collectibleDropHtml,
@@ -16,6 +12,8 @@ import {
   reservedEquipmentIdsFor,
   splitReservedEquipment,
 } from '@helpers/crafting/crafting-reserved-equipment';
+import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
+import { recipeKingdomRequirements } from '@helpers/crafting/recipe-requirements';
 import {
   recipeResultQuantity,
   recipeResultRollSucceeds,
@@ -32,6 +30,8 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import {
   collectiblesAdd,
   isCollectibleDiscovered,
@@ -47,8 +47,8 @@ import {
   equipmentAutoSells,
 } from '@helpers/kingdom/loot-filter';
 import { rngUuid } from '@helpers/rng';
-import { updateGamestate } from '@helpers/state-game';
 import { runStatsRecordCraft } from '@helpers/run-stats/run-stats';
+import { updateGamestate } from '@helpers/state-game';
 import { taskRecordCraft } from '@helpers/task/task-progress';
 import type {
   CollectibleContent,

@@ -1,5 +1,6 @@
-import { seedContent } from '@/testing/content';
-import { buildEquipmentItem } from '@/testing/builders';
+import { ensureAffix } from '@helpers/content/ensure-affix';
+import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import { defaultCombatStats, defaultStats } from '@helpers/defaults';
 import {
   equipmentItemBonusCombatStats,
   equipmentItemBonusElementalBoons,
@@ -17,9 +18,9 @@ import type {
   ItemId,
 } from '@interfaces';
 import { describe, expect, it } from 'vitest';
-import { ensureAffix } from '@helpers/content/ensure-affix';
-import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
-import { defaultStats, defaultCombatStats } from '@helpers/defaults';
+
+import { buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const strengthAffix = ensureAffix({
   id: 'affix-str' as AffixId,

@@ -1,5 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import type { TemplateRef } from '@angular/core';
 import {
@@ -26,6 +24,8 @@ import {
   skillTechniquePreviews,
 } from '@helpers/hero/skill-preview';
 import type { Combatant, EquipmentItemType, EquipmentSkill } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 
 // Single skill's preview body, reused by the headless tooltip and the skill tree detail panel.
 @Component({

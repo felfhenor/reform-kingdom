@@ -11,10 +11,10 @@ import {
   applyWorkerGatherProgress,
   applyWorkerGatherUnit,
   applyWorkerTravelAdvance,
+  workerGatheringStatusStart,
   workerGatherNodeContent,
   workerGatherRate,
   workerGatherTickOutcome,
-  workerGatheringStatusStart,
 } from '@helpers/worker/worker-shared';
 import { gatheringEffectiveGatherTime } from '@helpers/world-node/world-node-gathering';
 import { worldNodeLevel } from '@helpers/world-node/world-node-level';

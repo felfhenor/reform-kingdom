@@ -1,9 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureTown } from '@helpers/content/ensure-town';
 import {
@@ -23,6 +17,12 @@ import type {
   TownId,
   TownReputationBuffTier,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const desert = 'LarsianDesert';
 const now = 500;
@@ -75,8 +75,9 @@ function activeBuffs() {
   return globalEffectsState().filter(({ id }) => id === buff.id);
 }
 
-const refresh = (mapName: string) =>
-  inTick(() => townReputationBuffRefresh(mapName));
+function refresh(mapName: string) {
+  return inTick(() => townReputationBuffRefresh(mapName));
+}
 
 describe('townReputationBuffEffects', () => {
   it('lists only the non-zero stats, combat stats and resistances', () => {

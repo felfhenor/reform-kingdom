@@ -1,5 +1,6 @@
 // IPC message shapes between run.ts (coordinator) and worker.ts.
 import type { GameState } from '@interfaces';
+
 import type { RuntimeErrorKind } from './logger';
 import type { ScenarioConfig, SimResult, StonewallEvent } from './types';
 
@@ -16,8 +17,7 @@ export type LoggedRuntimeError = {
 };
 
 export type WorkerRequest =
-  | { type: 'run'; scenario: ScenarioConfig }
-  | { type: 'shutdown' };
+  { type: 'run'; scenario: ScenarioConfig } | { type: 'shutdown' };
 
 // `done` batches a scenario's stonewalls/errors - only run.ts writes the log
 // files, avoiding concurrent-append corruption across workers.

@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
@@ -25,6 +23,8 @@ import type {
   SkillTreeNodeContent,
   SkillTreeNodeId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -47,7 +47,9 @@ function node(
   });
 }
 
-const ids = (...names: string[]) => names as SkillTreeNodeId[];
+function ids(...names: string[]) {
+  return names as SkillTreeNodeId[];
+}
 
 const strikeSkill = ensureSkill({
   id: 'strike-skill' as EquipmentSkillId,

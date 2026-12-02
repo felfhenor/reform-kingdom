@@ -1,12 +1,10 @@
 // Runs one scenario end to end; shared by run.ts's serial path and worker.ts.
 // Must be the first import - installs shims before any `@helpers` import.
-import { settle } from './shims';
-
 import { getEntry } from '@helpers/content/content';
-import { gameReset, gameStart } from '@helpers/game-init';
 import { ledgerBackfill } from '@helpers/engine/ledger';
-import { migrateGameState } from '@helpers/migrate';
+import { gameReset, gameStart } from '@helpers/game-init';
 import { createCharacter, setParty } from '@helpers/hero/party';
+import { migrateGameState } from '@helpers/migrate';
 import { gamestate, setGameState, updateGamestate } from '@helpers/state-game';
 import { worldNodeDiscover } from '@helpers/world-node/world-node-discovery';
 import {
@@ -15,8 +13,10 @@ import {
   worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
 import type { JobContent, JobId } from '@interfaces';
+
 import { runScenario } from './driver';
 import { loadSeed, writeSeed } from './seeds';
+import { settle } from './shims';
 import { configureStrategyDecree } from './strategy';
 import type { PartyComp, ScenarioConfig, SimResult } from './types';
 import type { LoggedRuntimeError, LoggedStonewall } from './worker-protocol';

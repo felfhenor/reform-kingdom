@@ -1,21 +1,20 @@
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { PanelHeroCombatOrdersComponent } from '@components/panel-hero-combat-orders/panel-hero-combat-orders.component';
+import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import {
   FFAlertComponent,
   FFBlankSlateComponent,
   FFCardPageComponent,
 } from '@felfhenor/ui';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { PanelHeroCombatOrdersComponent } from '@components/panel-hero-combat-orders/panel-hero-combat-orders.component';
 import {
   combatOrderClauseAdd,
-  combatOrderClauses,
   combatOrderClauseRemove,
   combatOrderClauseReorder,
+  combatOrderClauses,
   combatOrderClauseSetEnabled,
   combatOrderClauseUpdate,
 } from '@helpers/combat/combat-order.ui';
-import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import {
   heroesSelectCharacter,
@@ -30,6 +29,7 @@ import type {
   CombatOrderClauseId,
   CombatOrderCondition,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-play-heroes-combat-orders',

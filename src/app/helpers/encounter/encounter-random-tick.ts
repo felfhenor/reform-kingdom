@@ -12,11 +12,11 @@ import {
   worldNodeEncounterRandom,
   worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
-import { clamp } from 'es-toolkit/compat';
 import type {
   EncounterRandomContent,
   EncounterRandomNodeState,
 } from '@interfaces';
+import { clamp } from 'es-toolkit/compat';
 
 function isDueForRegeneration(
   content: EncounterRandomContent,

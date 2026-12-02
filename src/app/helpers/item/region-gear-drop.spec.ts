@@ -15,8 +15,8 @@ import {
 } from '@helpers/content/ensure-shrine';
 import {
   regionGearCandidates,
-  rollRegionGearDrop,
   regionMaterialWeights,
+  rollRegionGearDrop,
   rollRegionMaterialDrop,
 } from '@helpers/item/region-gear-drop';
 import { rngNumberRange } from '@helpers/rng';
@@ -27,6 +27,7 @@ import type {
   RecipeId,
   ShrineId,
 } from '@interfaces';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';

@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,6 +11,7 @@ import {
 } from '@helpers/world-node/world-node-shrine.ui';
 import { worldNodeShrine } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-legend-shrine',

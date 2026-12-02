@@ -25,8 +25,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 import fs from 'fs-extra';
-import path from 'path';
 import * as yaml from 'js-yaml';
+import path from 'path';
 import rec from 'recursive-readdir';
 
 const ROOT_DIR = path.resolve(__dirname, '..', '..');

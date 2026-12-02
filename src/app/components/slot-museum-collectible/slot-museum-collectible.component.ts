@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -8,15 +7,16 @@ import {
 } from '@angular/core';
 import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { itemPreviewDisplay } from '@helpers/item/item-preview';
-import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
-import { remembranceShowsCollectibleExcluded } from '@helpers/remembrance/remembrance.ui';
-import type { MuseumCollectibleEntry } from '@interfaces';
 import {
   FFAllowFocusDirective,
   FFIconUnknownComponent,
   TippyDirective,
 } from '@felfhenor/ui';
+import { itemPreviewDisplay } from '@helpers/item/item-preview';
+import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
+import { remembranceShowsCollectibleExcluded } from '@helpers/remembrance/remembrance.ui';
+import type { MuseumCollectibleEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 

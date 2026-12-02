@@ -6,6 +6,7 @@ import {
   pickSkillFromCombatOrders,
   resolveFamilyToSkill,
 } from '@helpers/combat/combat-order-evaluation';
+import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import type {
   CharacterId,
   Combatant,
@@ -17,14 +18,14 @@ import type {
   EquipmentSkillId,
   StatusEffectId,
 } from '@interfaces';
-import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildCombat,
   buildEquipmentSkill,
   buildStatusEffect,
   buildTestCombatant,
 } from '@/testing/builders';
-import { describe, expect, it } from 'vitest';
 
 function buildTechnique(
   overrides: Partial<EquipmentSkillContentTechnique> = {},

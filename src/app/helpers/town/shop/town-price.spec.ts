@@ -1,25 +1,26 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildTownStockEntry } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { defaultStats } from '@helpers/defaults';
 import { equipmentSellValue } from '@helpers/kingdom/armory';
 import { townShopPrice, townStockPrice } from '@helpers/town/shop/town-price';
 import type { EquipmentId, TownId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildTownStockEntry } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
 
 const sword = ensureEquipment({
   id: 'sword' as EquipmentId,
   name: 'Sword',
   baseStats: { ...defaultStats(), Strength: 40 },
 });
-const townWithMarkup = (sell: number) =>
-  ensureTown({
+function townWithMarkup(sell: number) {
+  return ensureTown({
     id: 'larsia' as TownId,
     traders: { markupPercentages: { sell, buy: 0 } },
   });
+}
 
 describe('townStockPrice', () => {
   it('marks up the items sell value by the towns sell markup, never below 1 gold', () => {

@@ -1,11 +1,10 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   presenceActivityText,
   steamPresenceTokens,
   steamPresenceVdf,
   steamRichPresence,
 } from '@helpers/engine/presence';
+import { describe, expect, it } from 'vitest';
 
 describe('presenceActivityText', () => {
   it('fills in the name, or leaves a nameless activity as-is', () => {

@@ -1,31 +1,4 @@
-import type {
-  FFReducedMotion,
-  FFSelectSearchText,
-  FFSpotlightTargetClick,
-  FFSpriteFrameResolver,
-  FFTranslate,
-} from '@felfhenor/ui';
-import {
-  FF_BUTTON_FEEDBACK,
-  FF_CONTROLLER_FAMILY_RESOLVER,
-  FF_ICONS,
-  FF_REDUCED_MOTION,
-  FF_SELECT_SEARCH_TEXT,
-  FF_SPOTLIGHT_TARGET_CLICK,
-  FF_SPRITE_FRAMES,
-  FF_TEXT_KEYBOARD,
-  FF_TRANSLATE,
-  provideFFTooltips,
-} from '@felfhenor/ui';
-import { ALL_ICONS } from '@helpers/engine/icons';
-import { isMotionReduced } from '@helpers/engine/motion';
-import {
-  ffButtonFeedbackSfx,
-  ffSteamControllerFamily,
-} from '@helpers/engine/ff-bridge.ui';
-import { t } from '@helpers/i18n/i18n';
-import { selectOptionSearchText } from '@helpers/i18n/i18n-content.ui';
-import { tutorialTargetClicked } from '@helpers/tutorial/tutorial-engine.ui';
+import { provideHttpClient } from '@angular/common/http';
 import type { ApplicationConfig } from '@angular/core';
 import {
   APP_INITIALIZER,
@@ -45,33 +18,58 @@ import {
   withRouterConfig,
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
-
-import { provideHttpClient } from '@angular/common/http';
+import type {
+  FFReducedMotion,
+  FFSelectSearchText,
+  FFSpotlightTargetClick,
+  FFSpriteFrameResolver,
+  FFTranslate,
+} from '@felfhenor/ui';
+import {
+  FF_BUTTON_FEEDBACK,
+  FF_CONTROLLER_FAMILY_RESOLVER,
+  FF_ICONS,
+  FF_REDUCED_MOTION,
+  FF_SELECT_SEARCH_TEXT,
+  FF_SPOTLIGHT_TARGET_CLICK,
+  FF_SPRITE_FRAMES,
+  FF_TEXT_KEYBOARD,
+  FF_TRANSLATE,
+  provideFFTooltips,
+} from '@felfhenor/ui';
 import { isInElectron } from '@helpers/engine/electron';
+import {
+  ffButtonFeedbackSfx,
+  ffSteamControllerFamily,
+} from '@helpers/engine/ff-bridge.ui';
+import { ALL_ICONS } from '@helpers/engine/icons';
 import { error } from '@helpers/engine/logging';
+import { isMotionReduced } from '@helpers/engine/motion';
 import { steamCanShowKeyboard, steamShowKeyboard } from '@helpers/engine/steam';
-
+import { t } from '@helpers/i18n/i18n';
+import { selectOptionSearchText } from '@helpers/i18n/i18n-content.ui';
+import { tutorialTargetClicked } from '@helpers/tutorial/tutorial-engine.ui';
 import { provideNgIconsConfig } from '@ng-icons/core';
 import { NgSelectConfig } from '@ng-select/ng-select';
 import { routes } from '@routes/app.routes';
+import { AchievementService } from '@services/achievement.service';
 import { AnalyticsService } from '@services/analytics.service';
 import { APIService } from '@services/api.service';
 import { BGMService } from '@services/bgm.service';
 import { ClickModifiersPlugin } from '@services/click-modifiers.plugin';
 import { ContentService } from '@services/content.service';
 import { GamestateService } from '@services/gamestate.service';
-import { ModsService } from '@services/mods.service';
 import { LoggerService, RollbarErrorHandler } from '@services/logger.service';
 import { MetaService } from '@services/meta.service';
+import { ModsService } from '@services/mods.service';
 import { NotifyService } from '@services/notify.service';
-import { AchievementService } from '@services/achievement.service';
-import { TaskService } from '@services/task.service';
 import { SoundService } from '@services/sound.service';
+import { TaskService } from '@services/task.service';
 import { ThemeService } from '@services/theme.service';
 import { AdventureLogTimeagoFormatter } from '@services/timeago-formatter.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { NG_EVENT_PLUGINS } from '@taiga-ui/event-plugins';
-import { TimeagoFormatter, provideTimeago } from 'ngx-timeago';
+import { provideTimeago, TimeagoFormatter } from 'ngx-timeago';
 import { provideToastr } from 'ngx-toastr';
 
 export const appConfig: ApplicationConfig = {

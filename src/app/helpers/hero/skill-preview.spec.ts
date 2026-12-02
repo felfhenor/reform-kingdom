@@ -17,6 +17,7 @@ import type {
   StatusEffectId,
 } from '@interfaces';
 import { describe, expect, it } from 'vitest';
+
 import { buildEquipmentSkill, buildTestCombatant } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 

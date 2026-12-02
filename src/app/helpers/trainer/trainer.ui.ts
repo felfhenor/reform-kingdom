@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
@@ -9,9 +7,12 @@ import {
 import { notifySuccess } from '@helpers/engine/notify';
 import { characterJobLevel, getUnlockedJobs } from '@helpers/hero/job';
 import { characterSkillPreview } from '@helpers/hero/skill-modifier.ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { affixEffectsStatSummary } from '@helpers/item/equipment-bonus';
 import { updateGamestate, worldPartyState } from '@helpers/state-game';
+import { taskEventTeachingLearned } from '@helpers/task/task-events';
 import {
   characterApplyTeaching,
   isPartyAtTrainer,
@@ -45,7 +46,6 @@ import type {
   TrainerTeachingRow,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
-import { taskEventTeachingLearned } from '@helpers/task/task-events';
 
 const UNKNOWN_NAME = '???';
 

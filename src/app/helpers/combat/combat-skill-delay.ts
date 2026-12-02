@@ -1,10 +1,10 @@
+import { rngUuid } from '@helpers/rng';
 import type {
   Combatant,
   CombatantDelayedSkill,
   CombatOrderPick,
   EquipmentSkill,
 } from '@interfaces';
-import { rngUuid } from '@helpers/rng';
 
 // Matching* overrides can't be replayed without their cast-time matches.
 export function combatantQueueDelayedSkill(

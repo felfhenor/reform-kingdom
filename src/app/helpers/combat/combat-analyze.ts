@@ -1,9 +1,9 @@
-import { t } from '@helpers/i18n/i18n';
 import { techniqueHasAttribute } from '@helpers/combat/combat-damage-amount';
 import {
   combatantMessageToken,
   combatMessageLog,
 } from '@helpers/combat/combat-log';
+import { t } from '@helpers/i18n/i18n';
 import { monsterRecordAnalyze } from '@helpers/kingdom/bestiary';
 import type {
   Combat,

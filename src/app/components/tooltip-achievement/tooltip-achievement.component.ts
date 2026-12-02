@@ -1,5 +1,3 @@
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import type { TemplateRef } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -9,6 +7,8 @@ import {
 } from '@angular/core';
 import { FFAtlasImageComponent } from '@felfhenor/ui';
 import type { AchievementContent } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 
 @Component({
   selector: 'app-tooltip-achievement',

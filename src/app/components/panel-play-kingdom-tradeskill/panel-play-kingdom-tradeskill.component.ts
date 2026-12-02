@@ -1,23 +1,3 @@
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import {
-  FFAllowFocusDirective,
-  FFAtlasImageComponent,
-  FFBarProgressComponent,
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFCardPageComponent,
-  FFFocusRowDirective,
-  FFInputPromptComponent,
-  FFKeyboardDirective,
-  FFListReflowDirective,
-  FFSlotIconBlankComponent,
-  FFStepperDirective,
-  FFTextNumberTweenComponent,
-  TippyDirective,
-} from '@felfhenor/ui';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -35,6 +15,22 @@ import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-ite
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
+import {
+  FFAllowFocusDirective,
+  FFAtlasImageComponent,
+  FFBarProgressComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFFocusRowDirective,
+  FFInputPromptComponent,
+  FFKeyboardDirective,
+  FFListReflowDirective,
+  FFSlotIconBlankComponent,
+  FFStepperDirective,
+  FFTextNumberTweenComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import { getCraftableRecipeEntries } from '@helpers/crafting/crafting';
 import {
@@ -60,6 +56,8 @@ import {
   craftingHideUncraftableToggle,
   uiClockTick,
 } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { workerCraftSlots } from '@helpers/worker/worker-crafting.ui';
 import type {
   CollectibleContent,
@@ -70,6 +68,8 @@ import type {
   RecipeId,
   Tradeskill,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';

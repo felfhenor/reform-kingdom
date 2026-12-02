@@ -1,4 +1,7 @@
-import { applyMaterialDelta, getMaterialQuantity } from '@helpers/item/materials';
+import {
+  applyMaterialDelta,
+  getMaterialQuantity,
+} from '@helpers/item/materials';
 import type { CostItem, GameState } from '@interfaces';
 
 // Shared by every leveled world node (gather nodes, shrines) that spends materials to upgrade.

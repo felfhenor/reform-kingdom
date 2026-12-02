@@ -1,10 +1,10 @@
+import { statusEffectDamage } from '@helpers/combat/combat-statuseffects';
 import {
   CombatStatDimension,
   StatDimension,
 } from '@helpers/hero/stat-dimension';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
-import { statusEffectDamage } from '@helpers/combat/combat-statuseffects';
 import type {
   Combatant,
   CombatantStatusEffectData,

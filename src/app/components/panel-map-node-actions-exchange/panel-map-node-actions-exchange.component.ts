@@ -1,5 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { FFButtonComponent } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,8 +5,10 @@ import {
   input,
   output,
 } from '@angular/core';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { exchangeNodeActionLabel } from '@helpers/exchange/exchange.ui';
 import type { ExchangeNodeContent } from '@interfaces/content-exchangenode';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-actions-exchange',

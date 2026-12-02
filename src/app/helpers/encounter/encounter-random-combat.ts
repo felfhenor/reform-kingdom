@@ -1,4 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
 import { combatRollAmbush } from '@helpers/combat/combat-ambush';
 import { combatCreateForEncounter } from '@helpers/combat/combat-create';
 import { combatMessageLog } from '@helpers/combat/combat-log';
@@ -9,6 +8,7 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { t } from '@helpers/i18n/i18n';
 import { dropPityRollCompletionRewards } from '@helpers/item/drop-pity';
 import { updateGamestate, worldPartyState } from '@helpers/state-game';
 import { taskRecordEncounterClear } from '@helpers/task/task-progress';

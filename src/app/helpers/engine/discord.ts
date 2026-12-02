@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentNameById } from '@helpers/i18n/i18n-content';
 import { caravanBrandName, caravanState } from '@helpers/caravan/caravan';
 import { getEntry } from '@helpers/content/content';
 import { isDemoBuild } from '@helpers/demo/demo';
@@ -10,13 +8,15 @@ import {
 } from '@helpers/engine/presence';
 import { activeTownNode, gamePlayView } from '@helpers/engine/ui';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
+import { t } from '@helpers/i18n/i18n';
+import { contentNameById } from '@helpers/i18n/i18n-content';
 import { isStoryScreenPending } from '@helpers/lore/outro';
 import { isTitleCrawlPending } from '@helpers/lore/title-crawl';
 import {
-  worldGatheringState,
-  worldTravelState,
-  worldPartyState,
   worldCombatState,
+  worldGatheringState,
+  worldPartyState,
+  worldTravelState,
 } from '@helpers/state-game';
 import { getOption } from '@helpers/state-options';
 import { worldNodeAtCurrentLocation } from '@helpers/world';
@@ -36,7 +36,7 @@ import { sumBy } from 'es-toolkit/compat';
 
 export function discordSetStatus(status: PresenceStatus) {
   const activityText = presenceActivityText(status.activity);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- read by the Electron main process
   (window as any).discordRPCStatus = {
     state: status.paused
       ? t('presence.paused', { text: activityText })

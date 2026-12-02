@@ -37,7 +37,6 @@ import type {
   StatBlock,
   StatusEffectBlock,
 } from '@interfaces';
-
 import { sumBy } from 'es-toolkit/compat';
 
 export function equipmentItemInfusionBonus(

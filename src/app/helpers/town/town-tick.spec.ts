@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-
 import { worldTownsState } from '@helpers/state-game';
 import {
   isTownDueForUpdate,
   markTownSubsystemProcessed,
 } from '@helpers/town/town-tick';
 import type { TownId, TownNodeState } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 

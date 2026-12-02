@@ -1,3 +1,18 @@
+import type { CdkDragDrop } from '@angular/cdk/drag-drop';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import type { AnimationCallbackEvent } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
+import { OptionWorldNodeComponent } from '@components/option-world-node/option-world-node.component';
+import { RowDecreeClauseComponent } from '@components/row-decree-clause/row-decree-clause.component';
 import type { FFReorderMove } from '@felfhenor/ui';
 import {
   FF_GAMEPAD_PRIORITY,
@@ -19,27 +34,7 @@ import {
   FFStepperDirective,
   TippyDirective,
 } from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-import type { CdkDragDrop } from '@angular/cdk/drag-drop';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import type { AnimationCallbackEvent } from '@angular/core';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  viewChild,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
-import { OptionWorldNodeComponent } from '@components/option-world-node/option-world-node.component';
-import { RowDecreeClauseComponent } from '@components/row-decree-clause/row-decree-clause.component';
+import { combatAutomationLockedReason } from '@helpers/combat/combat-manual.ui';
 import { HIGH_RISK_LEVELS_ABOVE_PARTY } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -60,21 +55,23 @@ import {
   isAutoFarmClause,
 } from '@helpers/decree/decree';
 import {
-  exploreNodeFarmOptions,
-  exploreNodeFarmOptionsFor,
-  farmableRewardOptions,
-  farmNodeActiveWarning,
-  farmNodeRewardOptions,
-} from '@helpers/decree/decree-farm-node.ui';
-import {
   decreeActiveClauseId,
   decreeClauseRemove,
   decreeClauseUpdate,
   decreeSetWaitForFullEnergyBeforeCombat,
   decreeSetWaitForFullHealthBeforeCombat,
 } from '@helpers/decree/decree.ui';
+import {
+  exploreNodeFarmOptions,
+  exploreNodeFarmOptionsFor,
+  farmableRewardOptions,
+  farmNodeActiveWarning,
+  farmNodeRewardOptions,
+} from '@helpers/decree/decree-farm-node.ui';
 import { RISK_BAND_DIFFICULTY } from '@helpers/engine/difficulty-tier';
 import { uiScaleCurrent } from '@helpers/engine/ui-scale.ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { homeNodeGet } from '@helpers/town/town-spawn';
 import { visitedTowns } from '@helpers/town/town-visit.ui';
 import {
@@ -84,7 +81,6 @@ import {
   gatherNodeMaterialIds,
 } from '@helpers/world-node/world-node-gathering-discovery.ui';
 import { rewardKey } from '@helpers/world-node/world-node-rewards';
-import { combatAutomationLockedReason } from '@helpers/combat/combat-manual.ui';
 import {
   isWorldNodeTypeRemoved,
   worldNodeByName,
@@ -107,7 +103,11 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
+import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy } from 'es-toolkit/compat';
 
 // Alternate pick orders for existing clauses: GatherFromNode is node-first GatherMaterial, FarmMaterial is reward-first FarmNode.

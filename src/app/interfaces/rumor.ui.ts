@@ -1,5 +1,5 @@
-import type { DropRarity } from '@interfaces/droppable';
 import type { RumorId } from '@interfaces/content-rumor';
+import type { DropRarity } from '@interfaces/droppable';
 import type { WorldNodeEntry } from '@interfaces/world-nodes';
 
 export type RumorCatalogDestination = {

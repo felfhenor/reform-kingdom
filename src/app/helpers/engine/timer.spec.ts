@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
-
 import { formatDuration } from '@helpers/engine/timer';
+import { describe, expect, it } from 'vitest';
 
 describe('formatDuration', () => {
   it('formats ticks under an hour as MM:SS', () => {

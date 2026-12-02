@@ -1,5 +1,3 @@
-import { LoggerTimer } from 'logger-timer';
-
 import { computed } from '@angular/core';
 import { achievementsCheckLive } from '@helpers/achievement/achievement-check';
 import { caravanProcessTick } from '@helpers/caravan/caravan-tick';
@@ -8,8 +6,8 @@ import { commissionProcessTick } from '@helpers/commission/commission-tick';
 import { GAMELOOP_YIELD_BUDGET_MS, TICKS_PER_YIELD } from '@helpers/config';
 import { craftProcessTick } from '@helpers/crafting/crafting-queue';
 import { autoModeProcessTick } from '@helpers/decree/auto-mode';
-import { discordUpdateStatus } from '@helpers/engine/discord';
 import { encounterRandomProcessTick } from '@helpers/encounter/encounter-random-tick';
+import { discordUpdateStatus } from '@helpers/engine/discord';
 import { debug, error } from '@helpers/engine/logging';
 import { schedulerYield } from '@helpers/engine/scheduler';
 import { timerLastSaveTick, timerTicksElapsed } from '@helpers/engine/timer';
@@ -31,17 +29,17 @@ import {
   worldCombatState,
 } from '@helpers/state-game';
 import { getOption } from '@helpers/state-options';
-import { townCommissionProcessTick } from '@helpers/town/town-commission-generate';
-import { townCraftProcessTick } from '@helpers/town/crafting/town-craft-queue';
 import { townSpecialtyPriorityProcessTick } from '@helpers/town/crafting/town-craft-priority-state';
+import { townCraftProcessTick } from '@helpers/town/crafting/town-craft-queue';
 import { townRaidProcessTick } from '@helpers/town/raid/town-raid-tick';
 import { townShopProcessTick } from '@helpers/town/shop/town-shop-tick';
+import { townCommissionProcessTick } from '@helpers/town/town-commission-generate';
 import { townWorkerProcessTick } from '@helpers/town/worker/town-worker-tick';
 import { tutorialRearmProcessTick } from '@helpers/tutorial/tutorial-seen';
 import { workersProcessTick } from '@helpers/worker/worker-tick';
 import { worldNodeDevelopmentProcessTick } from '@helpers/world-node/world-node-development-tick';
-
 import { clamp } from 'es-toolkit/compat';
+import { LoggerTimer } from 'logger-timer';
 
 export const isGameloopPaused = computed(() => getOption('gameloopPaused'));
 

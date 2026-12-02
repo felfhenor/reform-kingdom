@@ -1,13 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import {
   WORKER_MAX_LEVEL,
   WORKER_XP_END,
   WORKER_XP_START,
 } from '@helpers/config';
 import { ensureItem } from '@helpers/content/ensure-item';
-import { roundToNearest10 } from '@helpers/engine/number';
 import { ensureWorker } from '@helpers/content/ensure-worker';
+import { roundToNearest10 } from '@helpers/engine/number';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import { workersState } from '@helpers/state-game';
 import {
@@ -16,14 +14,16 @@ import {
   kingdomWorkerStatsForLevel,
   workerGainXp,
   workerIsReadyToLevelUp,
-  workerXpIsFull,
   workerLevelInRange,
   workerLevelUpCost,
   workerMinLevelForStamina,
   workerStatsForLevel,
   workerXpForLevel,
+  workerXpIsFull,
 } from '@helpers/worker/worker-progression';
 import type { ItemId, WorkerId, WorkerState } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import { locationOf, seedWorldNodes } from '@/testing/world';

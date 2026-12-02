@@ -1,7 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import { applyMaterialDelta } from '@helpers/item/materials';
 import {
   tradeArmoryHasRoom,
   tradeCommit,
@@ -9,9 +8,10 @@ import {
   tradeGoodsLogPart,
   tradeLog,
 } from '@helpers/item/trade';
-import { applyMaterialDelta } from '@helpers/item/materials';
 import { gamestate } from '@helpers/state-game';
 import type { EquipmentId, ItemId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { combatLog } from '@helpers/combat/combat-log';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
@@ -21,6 +19,8 @@ import type {
   OutpostId,
   ShrineId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import { captureNotifications } from '@/testing/notify';
@@ -56,7 +56,9 @@ function seed(edit: (state: GameState) => void): void {
   });
 }
 
-const tick = () => inTick(worldNodeDevelopmentProcessTick);
+function tick() {
+  return inTick(worldNodeDevelopmentProcessTick);
+}
 
 beforeEach(() => {
   seedContent([woods, shrine, outpost, outpostBuff]);

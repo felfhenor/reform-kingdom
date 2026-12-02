@@ -1,13 +1,15 @@
-import { describe, expect, it } from 'vitest';
-
 import { TRADESKILL_MAX_LEVEL } from '@helpers/config';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { townCraftTimeFor } from '@helpers/town/crafting/town-craft-time';
+import { describe, expect, it } from 'vitest';
 
-const recipe = (craftTime: number) => ensureRecipe({ craftTime });
-const town = (craftingDurationMultiplier = 1) =>
-  ensureTown({ crafting: { craftingDurationMultiplier } });
+function recipe(craftTime: number) {
+  return ensureRecipe({ craftTime });
+}
+function town(craftingDurationMultiplier = 1) {
+  return ensureTown({ crafting: { craftingDurationMultiplier } });
+}
 
 describe('townCraftTimeFor', () => {
   it('takes 1% off per tradeskill level', () => {

@@ -1,12 +1,12 @@
-import type { Combatant } from '@interfaces';
-import { describe, expect, it } from 'vitest';
-
 import {
   combatCoveringAlly,
   combatRecordCoverDeath,
 } from '@helpers/combat/combat-cover';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import { defaultCombatStats } from '@helpers/defaults';
+import type { Combatant } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCombat, buildTestCombatant } from '@/testing/builders';
 
 const attack = ensureEquipmentSkillTechnique({ attributes: ['DamagesTarget'] });
@@ -24,8 +24,9 @@ function hero(
 }
 
 // Test combatants have 100 max HP, so hp reads as a percentage.
-const wounded = (id: string, overrides: Partial<Combatant> = {}) =>
-  hero(id, 0, { hp: 5, ...overrides });
+function wounded(id: string, overrides: Partial<Combatant> = {}) {
+  return hero(id, 0, { hp: 5, ...overrides });
+}
 
 const monster = buildTestCombatant({ id: 'monster', isEnemy: true });
 

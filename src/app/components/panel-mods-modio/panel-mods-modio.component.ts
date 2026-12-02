@@ -1,5 +1,13 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
+import { DecimalPipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
 import {
   FFBlankSlateComponent,
   FFButtonComponent,
@@ -9,17 +17,8 @@ import {
   FFKeyboardDirective,
   FFSelectDirective,
 } from '@felfhenor/ui';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-} from '@angular/core';
-import { DecimalPipe } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
 import { modsInstalled } from '@helpers/mod/mod-registry';
 import {
   MODIO_PAGE_SIZE,
@@ -33,6 +32,7 @@ import {
 } from '@helpers/mod/modio.ui';
 import type { ModioMod, ModioSort } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { TPipe } from '@pipes/t.pipe';
 import { ModsService } from '@services/mods.service';
 
 @Component({

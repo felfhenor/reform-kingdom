@@ -1,14 +1,14 @@
-import { TPipe } from '@pipes/t.pipe';
-import type { FFGamepadAction } from '@felfhenor/ui';
-import { FFButtonComponent } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   input,
 } from '@angular/core';
+import type { FFGamepadAction } from '@felfhenor/ui';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { formatDuration } from '@helpers/engine/timer';
 import { travelStart } from '@helpers/hero/travel';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-button-travel-here',

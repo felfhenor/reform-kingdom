@@ -4,23 +4,6 @@ vi.mock('@helpers/decree/decree-route');
 vi.mock('@helpers/hero/travel');
 vi.mock('@helpers/town/raid/town-raid-combat');
 
-import { buildCombat } from '@/testing/builders';
-import {
-  decreeClause,
-  explore,
-  grove,
-  hurtAndWaiting,
-  raidOn,
-  seedDecreeWorld,
-  setDecreeRoute,
-  standingAt,
-  stocked,
-  town,
-  townIdOf,
-  useStubDecreeRoutes,
-  withEdits,
-} from '@/testing/decree';
-import { inTick } from '@/testing/gamestate';
 import { DECREE_PRIORITY_RECHECK_INTERVAL_TICKS } from '@helpers/config';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { autoModeProcessTick } from '@helpers/decree/auto-mode';
@@ -38,6 +21,24 @@ import type {
   GlobalEffectId,
   ItemId,
 } from '@interfaces';
+
+import { buildCombat } from '@/testing/builders';
+import {
+  decreeClause,
+  explore,
+  grove,
+  hurtAndWaiting,
+  raidOn,
+  seedDecreeWorld,
+  setDecreeRoute,
+  standingAt,
+  stocked,
+  town,
+  townIdOf,
+  useStubDecreeRoutes,
+  withEdits,
+} from '@/testing/decree';
+import { inTick } from '@/testing/gamestate';
 
 useStubDecreeRoutes();
 
@@ -80,8 +81,8 @@ const gatherOre = decreeClause(
   { type: 'GatherMaterial', materialId: ore, targetQuantity: 30 },
   { id: 'ore' as DecreeClauseId },
 );
-const farm = (nodeName: string) =>
-  decreeClause(
+function farm(nodeName: string) {
+  return decreeClause(
     {
       type: 'FarmNode',
       nodeName,
@@ -90,6 +91,7 @@ const farm = (nodeName: string) =>
     },
     { id: 'farm' as DecreeClauseId },
   );
+}
 const farmJelly = farm('Jelly Fields');
 const finishAreas = decreeClause(
   { type: 'FinishUnfinishedAreas', riskTolerance: 'High' },
@@ -100,8 +102,9 @@ const defendTowns = decreeClause(
   { id: 'defend' as DecreeClauseId },
 );
 
-const atTick = (numTicks: number) => (state: GameState) =>
-  (state.clock.numTicks = numTicks);
+function atTick(numTicks: number) {
+  return (state: GameState) => (state.clock.numTicks = numTicks);
+}
 
 // Off the recheck interval, so a first tick only reacts to the decree edit it sees.
 const offInterval = atTick(1);
@@ -151,9 +154,15 @@ function seedAutoMode(
   );
 }
 
-const tick = () => inTick(() => autoModeProcessTick());
-const autoMode = () => gamestate().world.autoMode;
-const gathering = () => gamestate().world.gathering;
+function tick() {
+  return inTick(() => autoModeProcessTick());
+}
+function autoMode() {
+  return gamestate().world.autoMode;
+}
+function gathering() {
+  return gamestate().world.gathering;
+}
 
 // Changes state without replacing the clause list, so the tick doesn't see a decree edit.
 function nudge(edit: (state: GameState) => void): void {

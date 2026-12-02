@@ -5,7 +5,9 @@ import {
 import { describe, expect, it } from 'vitest';
 
 const TYPES = ['item', 'skill', 'tradeskill'];
-const upper = (name: string) => name.toUpperCase();
+function upper(name: string) {
+  return name.toUpperCase();
+}
 
 describe('contentRefsRewrite', () => {
   it('rewrites id keys, preferring the longest matching type', () => {

@@ -1,5 +1,4 @@
 import type { CombatStatBlock } from '@interfaces/combat';
-import type { HasNodeBackground } from '@interfaces/node-background';
 import type {
   CaravanMarkupPercentages,
   CommissionOfferSlot,
@@ -14,6 +13,7 @@ import type { WorkerId } from '@interfaces/content-worker';
 import type { DroppedReward } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { LevelRange } from '@interfaces/level-range';
+import type { HasNodeBackground } from '@interfaces/node-background';
 import type { StatBlock } from '@interfaces/stat';
 import type { HasDescription } from '@interfaces/traits';
 import type {

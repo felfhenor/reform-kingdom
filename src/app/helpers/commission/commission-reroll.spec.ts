@@ -1,11 +1,9 @@
-import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-
-import { mostRecentCommissionResetAt } from '@helpers/commission/commission-reset';
 import {
   applyCommissionReroll,
   commissionCanReroll,
   commissionRerollCost,
 } from '@helpers/commission/commission-reroll';
+import { mostRecentCommissionResetAt } from '@helpers/commission/commission-reset';
 import { ensureCaravan } from '@helpers/content/ensure-caravan';
 import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { ensureItem } from '@helpers/content/ensure-item';
@@ -22,6 +20,8 @@ import type {
   CommissionOfferId,
   ItemId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+
 import { buildCommissionNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -65,8 +65,12 @@ async function reroll(): Promise<boolean> {
   return rerolled;
 }
 
-const goldLeft = () => gamestate().materials[goldCoin.id]?.quantity ?? 0;
-const commission = () => worldCommissionsState()[caravan.id];
+function goldLeft() {
+  return gamestate().materials[goldCoin.id]?.quantity ?? 0;
+}
+function commission() {
+  return worldCommissionsState()[caravan.id];
+}
 
 beforeEach(() => {
   const clock = vi.spyOn(Date, 'now').mockReturnValue(now);

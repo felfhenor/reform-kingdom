@@ -1,14 +1,17 @@
 import '@/testing/reset';
+
 import { modBundleParse, modPngWidth } from '@helpers/mod/mod-bundle';
 import type { ModFile, TiledTileset } from '@interfaces';
 import * as yaml from 'js-yaml';
 import { describe, expect, it } from 'vitest';
 
 const encoder = new TextEncoder();
-const text = (path: string, body: string): ModFile => ({
-  path,
-  data: encoder.encode(body),
-});
+function text(path: string, body: string): ModFile {
+  return {
+    path,
+    data: encoder.encode(body),
+  };
+}
 
 function png(path: string, width: number): ModFile {
   const data = new Uint8Array(24);

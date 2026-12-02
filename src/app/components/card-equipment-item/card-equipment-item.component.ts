@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -35,6 +34,7 @@ import type {
   EquipmentItem,
   ItemPreviewDisplay,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-card-equipment-item',

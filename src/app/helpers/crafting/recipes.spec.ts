@@ -1,5 +1,3 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
@@ -14,17 +12,17 @@ import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
 import { isRecipeTownUnique } from '@helpers/crafting/recipe-town-unique';
 import {
+  isRecipeAvailable,
   isRecipeCraftable,
   isRecipeDiscovered,
   isRecipeKnown,
-  isRecipeAvailable,
   recipeCanUnlockWithTokens,
   recipeDiscover,
   recipeResultContent,
   recipeResultOwnedQuantity,
   recipeResultSpritesheet,
-  recipeStylizedName,
   recipesProducing,
+  recipeStylizedName,
   recipeUndiscover,
 } from '@helpers/crafting/recipes';
 import {
@@ -47,6 +45,8 @@ import type {
   TownId,
   TradeskillId,
 } from '@interfaces';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

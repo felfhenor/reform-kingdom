@@ -40,6 +40,7 @@ import type {
   TownId,
   TownNodeState,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import {
   buildCombat,

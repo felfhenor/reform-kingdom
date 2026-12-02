@@ -1,9 +1,9 @@
 import { signal } from '@angular/core';
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 import {
   combatEventKey,
   combatEventsMuted,
 } from '@helpers/combat/combat-event-scope';
-import { ffIsPageVisible } from '@felfhenor/ui/core';
 import { rngUuid } from '@helpers/rng';
 import type { CombatantSkillCastEvent } from '@interfaces';
 

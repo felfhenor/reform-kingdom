@@ -38,6 +38,7 @@ import {
   exchangeIsOffered,
 } from '@helpers/exchange/exchange';
 import { rollAffixIds } from '@helpers/item/affix';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 

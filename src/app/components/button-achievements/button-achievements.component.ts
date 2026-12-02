@@ -1,12 +1,12 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ModalAchievementsComponent } from '@components/modal-achievements/modal-achievements.component';
+import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 import {
   FFButtonComponent,
   FFModalOpenDirective,
   FFTeleportToDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ModalAchievementsComponent } from '@components/modal-achievements/modal-achievements.component';
-import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
 
 @Component({
   selector: 'app-button-achievements',

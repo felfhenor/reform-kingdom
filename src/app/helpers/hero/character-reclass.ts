@@ -7,7 +7,6 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { characterJobLevel, jobIdsShared } from '@helpers/hero/job';
-import { characterSkillTreeSeeded } from '@helpers/hero/skill-tree-content';
 import { characterStats, characterXpForLevel } from '@helpers/hero/party';
 import { characterCurrentRegalia } from '@helpers/hero/regalia';
 import {
@@ -15,12 +14,15 @@ import {
   stateRegaliaLoad,
   stateRegaliaSettle,
 } from '@helpers/hero/regalia-state';
+import { characterSkillTreeSeeded } from '@helpers/hero/skill-tree-content';
 import {
   characterStatPriority,
   planEquipmentOptimization,
 } from '@helpers/item/equipment-optimize';
+import { partyMaxLevel } from '@helpers/item/gathering';
 import { applyMaterialDelta, goldCoinId } from '@helpers/item/materials';
 import { updateGamestate } from '@helpers/state-game';
+import { taskEventLevelReached } from '@helpers/task/task-events';
 import type {
   Character,
   CharacterId,
@@ -33,8 +35,6 @@ import type {
   JobId,
 } from '@interfaces';
 import { EquipmentTypeToSlot } from '@interfaces';
-import { partyMaxLevel } from '@helpers/item/gathering';
-import { taskEventLevelReached } from '@helpers/task/task-events';
 import { partition, sumBy } from 'es-toolkit/compat';
 
 // Priced by the level the hero lands on, not the one they're leaving - reclassing back into a high-level job costs more than reclassing out of one.

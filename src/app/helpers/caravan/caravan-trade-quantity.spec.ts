@@ -1,9 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import {
   caravanIsTradeSoldOut,
   caravanTradeMaxQuantity,
@@ -33,6 +27,12 @@ import type {
   RecipeId,
   RumorId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const goldCoin = ensureItem({ id: 'gold-coin' as ItemId, name: 'Gold Coin' });
 const scrip = ensureItem({ id: 'scrip' as ItemId, name: 'Trader Scrip' });
@@ -51,18 +51,21 @@ const relic = 'relic' as CollectibleId;
 const cloakRecipe = 'cloak-recipe' as RecipeId;
 const sword = ensureEquipment({ id: 'sword' as EquipmentId, name: 'Sword' });
 
-const caravan = (sell = 25, buy = -15): CaravanContent =>
-  ensureCaravan({
+function caravan(sell = 25, buy = -15): CaravanContent {
+  return ensureCaravan({
     id: 'duchy' as CaravanId,
     markupPercentages: { sell, buy },
   });
+}
 
-const trade = (overrides: Partial<CaravanTrade>): CaravanTrade => ({
-  type: 'sell',
-  value: 100,
-  weight: 1,
-  ...overrides,
-});
+function trade(overrides: Partial<CaravanTrade>): CaravanTrade {
+  return {
+    type: 'sell',
+    value: 100,
+    weight: 1,
+    ...overrides,
+  };
+}
 
 beforeEach(() => {
   seedContent([goldCoin, scrip, sword, glade, gladeRumor]);

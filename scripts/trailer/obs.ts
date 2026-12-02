@@ -2,6 +2,7 @@ import fs from 'fs-extra';
 import { OBSWebSocket } from 'obs-websocket-js';
 import os from 'os';
 import path from 'path';
+
 import { CAPTURE_HEIGHT, CAPTURE_TITLE, CAPTURE_WIDTH } from './browser';
 import type {
   ObsConnectionConfig,

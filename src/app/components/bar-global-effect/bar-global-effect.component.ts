@@ -5,12 +5,12 @@ import {
   computed,
   inject,
 } from '@angular/core';
+import { TooltipGlobalEffectComponent } from '@components/tooltip-global-effect/tooltip-global-effect.component';
 import {
   FFAllowFocusDirective,
   FFAtlasImageComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { TooltipGlobalEffectComponent } from '@components/tooltip-global-effect/tooltip-global-effect.component';
 import { autoModeStatusLabel } from '@helpers/decree/auto-mode.ui';
 import {
   activeGlobalEffects,

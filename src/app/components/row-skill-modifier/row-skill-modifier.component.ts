@@ -1,11 +1,11 @@
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import type { TemplateRef } from '@angular/core';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
 import { IconSkillModifierSegmentComponent } from '@components/icon-skill-modifier-segment/icon-skill-modifier-segment.component';
-import type { SkillModifierLine } from '@interfaces';
 import { TippyDirective } from '@felfhenor/ui';
+import type { SkillModifierLine } from '@interfaces';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-row-skill-modifier',

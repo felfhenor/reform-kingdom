@@ -1,3 +1,8 @@
+import { ensureStats } from '@helpers/content/ensure-helpers-stats';
+import {
+  ensureEquipmentSkillTechnique,
+  ensureSkill,
+} from '@helpers/content/ensure-skill';
 import {
   mergeGrantedSkills,
   skillEpCost,
@@ -8,21 +13,17 @@ import {
   skillTechniqueStatScaling,
   skillTechniqueWithStatBonuses,
 } from '@helpers/hero/skill';
-import { ensureStats } from '@helpers/content/ensure-helpers-stats';
-import {
-  ensureEquipmentSkillTechnique,
-  ensureSkill,
-} from '@helpers/content/ensure-skill';
-import { buildEquipmentSkill } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
+import { i18nLayersApply } from '@helpers/i18n/i18n';
 import type {
   EquipmentSkillContentTechnique,
   EquipmentSkillId,
   StatBlock,
 } from '@interfaces';
-import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
-import { i18nLayersApply } from '@helpers/i18n/i18n';
 import { afterEach, describe, expect, it } from 'vitest';
+
+import { buildEquipmentSkill } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 
 function namedSkill(name: string) {
   return ensureSkill({ id: name as EquipmentSkillId, name });

@@ -1,26 +1,26 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
+import { combatantFromCharacter } from '@helpers/combat/combat-create';
+import { combatantSkills } from '@helpers/combat/combat-targetting';
+import { ensureJob } from '@helpers/content/ensure-job';
 import {
   ensureEquipmentSkillTechnique,
   ensureSkill,
 } from '@helpers/content/ensure-skill';
-import { combatantFromCharacter } from '@helpers/combat/combat-create';
-import { combatantSkills } from '@helpers/combat/combat-targetting';
+import { defaultEquipment } from '@helpers/defaults';
 import { characterSkills } from '@helpers/hero/job';
+import { skillEpCost } from '@helpers/hero/skill';
 import {
   skillModifiersForFamily,
   skillOwnTechniques,
   skillWithModifiers,
 } from '@helpers/hero/skill-modifier';
-import { skillEpCost } from '@helpers/hero/skill';
 import type {
   EquipmentSkillId,
   HeroEffectSkillModifier,
   JobId,
   StatusEffectId,
 } from '@interfaces';
-import { ensureJob } from '@helpers/content/ensure-job';
-import { defaultEquipment } from '@helpers/defaults';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { buildEffectNode, heroLearning } from '@/testing/skill-tree';

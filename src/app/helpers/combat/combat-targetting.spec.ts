@@ -1,12 +1,14 @@
+import { combatantQueueDelayedSkill } from '@helpers/combat/combat-skill-delay';
 import {
   combatAvailableSkillsForCombatant,
   combatGetPossibleCombatantTargetsForSkill,
-  combatGetTargetsFromListBasedOnType,
   combatGetTargetsForTechnique,
+  combatGetTargetsFromListBasedOnType,
   combatGetTargetsFromPriorityList,
   combatSkillHasValidTargetsForMode,
 } from '@helpers/combat/combat-targetting';
-import { combatantQueueDelayedSkill } from '@helpers/combat/combat-skill-delay';
+import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
+import { defaultCombatStats } from '@helpers/defaults';
 import type {
   CharacterId,
   CombatTargetModeContext,
@@ -16,15 +18,14 @@ import type {
   StatusEffectId,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
-import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
-import { defaultCombatStats } from '@helpers/defaults';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildCombat,
   buildEquipmentSkill,
   buildStatusEffect,
   buildTestCombatant,
 } from '@/testing/builders';
-import { describe, expect, it } from 'vitest';
 
 function buildTechnique(
   overrides: Partial<EquipmentSkillContentTechnique> = {},

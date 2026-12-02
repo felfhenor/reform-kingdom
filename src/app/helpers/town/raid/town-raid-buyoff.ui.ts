@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
   buildCommissionRequirementEntries,
@@ -11,6 +9,8 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { i18nLabels, t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { updateGamestate, worldCombatState } from '@helpers/state-game';
 import {
   applyRaidBuyoff,

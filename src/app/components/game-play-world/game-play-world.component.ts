@@ -1,13 +1,3 @@
-import { i18nLabels, t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import type { FFDirection } from '@felfhenor/ui';
-import {
-  FF_DIRECTIONS,
-  FF_GAMEPAD_PRIORITY,
-  FFFocusService,
-  FFInputService,
-  ffModalHasAnyOpen,
-} from '@felfhenor/ui';
 import type { OnDestroy } from '@angular/core';
 import {
   afterNextRender,
@@ -33,6 +23,14 @@ import { StatusTaskListComponent } from '@components/status-task-list/status-tas
 import { StatusTutorialUnlockComponent } from '@components/status-tutorial-unlock/status-tutorial-unlock.component';
 import { StatusWorkerIdleComponent } from '@components/status-worker-idle/status-worker-idle.component';
 import { StatusWorkerLevelupComponent } from '@components/status-worker-levelup/status-worker-levelup.component';
+import type { FFDirection } from '@felfhenor/ui';
+import {
+  FF_DIRECTIONS,
+  FF_GAMEPAD_PRIORITY,
+  FFFocusService,
+  FFInputService,
+  ffModalHasAnyOpen,
+} from '@felfhenor/ui';
 import {
   MAP_CURSOR_MAX_FRAME_MS,
   MAP_CURSOR_REACH_TILES,
@@ -61,6 +59,7 @@ import {
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
 import { travelStart } from '@helpers/hero/travel';
 import { travelCanStartTo } from '@helpers/hero/travel.ui';
+import { i18nLabels, t } from '@helpers/i18n/i18n';
 import {
   gatheringProgressFraction,
   isGathering,
@@ -91,15 +90,16 @@ import {
   pixiIndicatorProgressBarCreate,
   pixiNodeLabelColor,
 } from '@helpers/pixi/pixi-indicators';
+import { mapCoordinatesAt } from '@helpers/pixi/pixi-map-coordinates';
 import {
   mapCursorJump,
   mapCursorMove,
   mapCursorTarget,
 } from '@helpers/pixi/pixi-map-cursor.ui';
 import { pixiTiledMapRender } from '@helpers/pixi/pixi-map-render';
+import { pixiNodeAnimationsCreate } from '@helpers/pixi/pixi-node-animation.ui';
 import { pixiNodeForgottenSet } from '@helpers/pixi/pixi-node-forgotten.ui';
 import { pixiNodeRevealCreate } from '@helpers/pixi/pixi-node-reveal.ui';
-import { pixiNodeAnimationsCreate } from '@helpers/pixi/pixi-node-animation.ui';
 import { pixiNodeSparklesCreate } from '@helpers/pixi/pixi-node-sparkle.ui';
 import {
   partyFollowerCatchUpPosition,
@@ -124,25 +124,24 @@ import {
   worldTravelState,
 } from '@helpers/state-game';
 import { getOption } from '@helpers/state-options';
-import { mapCoordinatesAt } from '@helpers/pixi/pixi-map-coordinates';
 import { townWorkersTravelingTokens } from '@helpers/town/worker/town-worker-travel.ui';
 import { workersTravelingTokens } from '@helpers/worker/worker-travel.ui';
+import { worldNodeAtCurrentLocation } from '@helpers/world';
+import { isPlayerAtLocation } from '@helpers/world.ui';
 import { worldNodeDiscoverIfCollectibleGateMet } from '@helpers/world-node/world-node-collectible-gate.ui';
 import { worldNodeEncounterCount } from '@helpers/world-node/world-node-encounter';
 import {
   worldNodeLabelInfo,
   worldNodeStatusInfo,
 } from '@helpers/world-node/world-node-status.ui';
+import { isWorldNodeUncleared } from '@helpers/world-node/world-node-uncleared';
 import {
   isWorldNodeCollectibleGateMet,
   isWorldNodeForgotten,
   isWorldNodeVisible,
   worldNodeByName,
 } from '@helpers/world-node/world-nodes';
-import { isWorldNodeUncleared } from '@helpers/world-node/world-node-uncleared';
 import { worldNodeDiscoverIfHidden } from '@helpers/world-node/world-nodes.ui';
-import { worldNodeAtCurrentLocation } from '@helpers/world';
-import { isPlayerAtLocation } from '@helpers/world.ui';
 import type {
   AtlasedImage,
   BackdropUpdate,
@@ -153,6 +152,9 @@ import type {
   GlobalEffectId,
   HudZone,
   JobContent,
+  MapCoordinates,
+  MapCoordinatesAnchor,
+  MapCursorNode,
   PartyPositionSample,
   PixiNodeAnimationUpdate,
   TiledMap,
@@ -163,10 +165,8 @@ import type {
   WorkerId,
   WorldNodeLabelInfo,
   WorldNodeStatusInfo,
-  MapCursorNode,
-  MapCoordinates,
-  MapCoordinatesAnchor,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { ContentService } from '@services/content.service';
 import { clamp, maxBy, sumBy } from 'es-toolkit/compat';
 import type { Application, Graphics, PointData, Text, Texture } from 'pixi.js';

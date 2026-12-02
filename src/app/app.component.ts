@@ -9,8 +9,8 @@ import {
 import { Title } from '@angular/platform-browser';
 import type { Event } from '@angular/router';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { CardAchievementComponent } from '@components/card-achievement/card-achievement.component';
 import { BannerAnalyticsConsentComponent } from '@components/banner-analytics-consent/banner-analytics-consent.component';
+import { CardAchievementComponent } from '@components/card-achievement/card-achievement.component';
 import { ScreenLoadingComponent } from '@components/screen-loading/screen-loading.component';
 import { TutorialOverlayComponent } from '@components/tutorial-overlay/tutorial-overlay.component';
 import {

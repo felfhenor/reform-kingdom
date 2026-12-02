@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureTask } from '@helpers/content/ensure-task';
 import { ensureTrainer } from '@helpers/content/ensure-trainer';
 import { tasksState } from '@helpers/state-game';
@@ -22,6 +20,8 @@ import type {
   TrainerId,
   TrainerTeachingId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 

@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { recipeKingdomRequirements } from '@helpers/crafting/recipe-requirements';
 import type { CollectibleId, EquipmentId, ItemId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedGamestate } from '@/testing/gamestate';
 
 const recipe = ensureRecipe({

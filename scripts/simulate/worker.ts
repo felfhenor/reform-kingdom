@@ -1,10 +1,9 @@
 // One pool slot's entry point - forked by run.ts, pulls scenarios off the
 // coordinator's queue over IPC until told to shut down.
 // Must be the first import - installs shims before any `@helpers` import.
-import { settle, silenceDebugLogging } from './shims';
-
 import { loadCompiledContentFromDisk } from '../debug/load-compiled-content';
 import { executeScenario } from './scenario-runner';
+import { settle, silenceDebugLogging } from './shims';
 import type { WorkerRequest, WorkerResponse } from './worker-protocol';
 
 const verbose = process.env['SIM_VERBOSE'] === '1';

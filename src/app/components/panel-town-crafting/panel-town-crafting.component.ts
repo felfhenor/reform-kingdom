@@ -1,6 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -10,6 +7,8 @@ import {
   input,
   LOCALE_ID,
 } from '@angular/core';
+import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
 import {
   FFAllowFocusDirective,
   FFAtlasImageComponent,
@@ -19,8 +18,7 @@ import {
   FFSlotIconBlankComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
+import { t } from '@helpers/i18n/i18n';
 import {
   townCraftQueueRows,
   townTradeskillLevelRows,
@@ -31,6 +29,8 @@ import type {
   TownCraftQueueRow,
   TownTradeskillLevelRow,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-town-crafting',

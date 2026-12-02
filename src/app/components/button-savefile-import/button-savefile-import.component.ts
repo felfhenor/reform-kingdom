@@ -1,12 +1,12 @@
-import { FFButtonComponent } from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AnalyticsClickDirective } from '@directives/analytics-click.directive';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { notifyError } from '@helpers/engine/notify';
 import { closeAllMenus } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
 import { savefileImportJson } from '@helpers/savefile/savefile-load.ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-button-savefile-import',

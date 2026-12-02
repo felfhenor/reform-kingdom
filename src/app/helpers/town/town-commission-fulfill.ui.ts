@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { commissionRequirementsSatisfied } from '@helpers/commission/commission-requirement';
 import {
   commissionLogTurnIn,
@@ -11,6 +9,8 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { canPartyTravel, travelEtaSecondsTo } from '@helpers/hero/travel';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import { townReputationGainAndRefresh } from '@helpers/town/reputation/town-reputation-grant';
 import {

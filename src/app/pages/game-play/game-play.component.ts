@@ -1,13 +1,5 @@
-import { TPipe } from '@pipes/t.pipe';
-import {
-  FFFocusMemoryDirective,
-  FFIconComponent,
-  FFPageBlankComponent,
-  FFTeleportOutletDirective,
-} from '@felfhenor/ui';
 import { Component, computed } from '@angular/core';
 import { RouterModule } from '@angular/router';
-
 import { GamePlayDecreeComponent } from '@components/game-play-decree/game-play-decree.component';
 import { GamePlayHeroesComponent } from '@components/game-play-heroes/game-play-heroes.component';
 import { GamePlayKingdomComponent } from '@components/game-play-kingdom/game-play-kingdom.component';
@@ -15,8 +7,15 @@ import { GamePlayTownComponent } from '@components/game-play-town/game-play-town
 import { GamePlayWorldComponent } from '@components/game-play-world/game-play-world.component';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
 import { PlayAdventureLogComponent } from '@components/play-adventurelog/play-adventurelog.component';
+import {
+  FFFocusMemoryDirective,
+  FFIconComponent,
+  FFPageBlankComponent,
+  FFTeleportOutletDirective,
+} from '@felfhenor/ui';
 import { gamePlayView } from '@helpers/engine/ui';
 import { getOption } from '@helpers/state-options';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-game-play',

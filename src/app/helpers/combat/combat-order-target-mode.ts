@@ -1,9 +1,9 @@
+import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 import type {
   CombatantTargettingType,
   CombatOrderCondition,
   EquipmentSkillContent,
 } from '@interfaces';
-import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 
 // These modes can resolve to zero targets, so the engine checks them before committing to a clause.
 export function combatOrderTargetModeNeedsValidityCheck(

@@ -3,13 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@helpers/engine/gather-vfx');
 vi.mock('@helpers/pathfinding/pathfinding-travel');
 
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { ensureTown } from '@helpers/content/ensure-town';
@@ -37,6 +33,11 @@ import type {
   WorkerId,
   WorkerStatusGathering,
 } from '@interfaces';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const darwin = ensureWorker({
   id: 'darwin' as WorkerId,
@@ -121,25 +122,33 @@ function seedWorker(
   });
 }
 
-const gathering = (
+function gathering(
   status: Partial<WorkerStatusGathering> = {},
-): WorkerStatusGathering => ({
-  kind: 'Gathering',
-  ...assignment,
-  itemsGathered: 0,
-  ticksIntoGather: 0,
-  ...status,
-});
+): WorkerStatusGathering {
+  return {
+    kind: 'Gathering',
+    ...assignment,
+    itemsGathered: 0,
+    ticksIntoGather: 0,
+    ...status,
+  };
+}
 
 function worker(content: TownContent): TownWorkerState {
   return worldTownsState()[content.id].workers[darwin.id];
 }
 
-const gatherTick = (content: TownContent) =>
-  inTick(() => workerTripGatheringTick(townWorkerTripHost(content, darwin.id)));
+function gatherTick(content: TownContent) {
+  return inTick(() =>
+    workerTripGatheringTick(townWorkerTripHost(content, darwin.id)),
+  );
+}
 
-const travelTick = (content: TownContent) =>
-  inTick(() => workerTripTravelTick(townWorkerTripHost(content, darwin.id)));
+function travelTick(content: TownContent) {
+  return inTick(() =>
+    workerTripTravelTick(townWorkerTripHost(content, darwin.id)),
+  );
+}
 
 function tickWhile(
   still: () => boolean,

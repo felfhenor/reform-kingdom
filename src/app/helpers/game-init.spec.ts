@@ -3,8 +3,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@helpers/migrate');
 vi.mock('@helpers/savefile/savefile-load');
 
-import { buildCharacter, buildCombat } from '@/testing/builders';
-import { seedGamestate } from '@/testing/gamestate';
 import { combatLog, combatMessageLog } from '@helpers/combat/combat-log';
 import {
   gamePlayView,
@@ -17,6 +15,9 @@ import { migrateGameState } from '@helpers/migrate';
 import { savefileMarkFresh } from '@helpers/savefile/savefile-load';
 import { gamestate } from '@helpers/state-game';
 import { getOption, setOption } from '@helpers/state-options';
+
+import { buildCharacter, buildCombat } from '@/testing/builders';
+import { seedGamestate } from '@/testing/gamestate';
 
 beforeEach(() => {
   vi.resetAllMocks();

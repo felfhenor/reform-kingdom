@@ -15,6 +15,7 @@ import { encounterStartFight } from '@helpers/encounter/encounter';
 import { rngNumberRange, rngSucceedsChance } from '@helpers/rng';
 import { worldCombatState } from '@helpers/state-game';
 import type { EncounterId, MonsterId } from '@interfaces';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -38,8 +39,11 @@ const ruins = ensureEncounter({
   ],
 });
 
-const start = (fightIndex: number, encounterId = ruins.id) =>
-  inTick(() => encounterStartFight(encounterId, fightIndex, 'Field Ruins'));
+function start(fightIndex: number, encounterId = ruins.id) {
+  return inTick(() =>
+    encounterStartFight(encounterId, fightIndex, 'Field Ruins'),
+  );
+}
 
 beforeEach(() => {
   seedContent([ruins, goblin, slime]);

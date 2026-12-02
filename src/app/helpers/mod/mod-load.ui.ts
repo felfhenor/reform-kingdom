@@ -1,7 +1,7 @@
 import { error } from '@helpers/engine/logging';
+import { allMaps, baseTilesetGet } from '@helpers/maps';
 import { modBundleParse } from '@helpers/mod/mod-bundle';
 import { modsDiskList, modsDiskRead } from '@helpers/mod/mod-disk';
-import { allMaps, baseTilesetGet } from '@helpers/maps';
 import { modBundleUrls, modsDedupe } from '@helpers/mod/mod-registry';
 import { modSprites } from '@helpers/mod/mod-sprites';
 import { modsStoreList, modsStoreRead } from '@helpers/mod/mod-store';

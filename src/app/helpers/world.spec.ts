@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   discoveredMapsState,
   worldCurrentLocationState,
@@ -10,6 +8,8 @@ import {
   isPlayerAtKingdom,
 } from '@helpers/world';
 import type { CurrentLocation } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import { locationOf, seedWorldNodes } from '@/testing/world';
 

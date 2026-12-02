@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { defaultGameState } from '@helpers/defaults';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import {
@@ -7,6 +5,8 @@ import {
   worldNodeSpendCost,
 } from '@helpers/world-node/world-node-cost';
 import type { ItemId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedGamestate } from '@/testing/gamestate';
 
 const gold = 'Gold Coin' as ItemId;

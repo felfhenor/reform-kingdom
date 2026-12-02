@@ -1,6 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { durationText } from '@helpers/engine/timer.ui';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +5,9 @@ import {
   input,
 } from '@angular/core';
 import { DetailMonsterSummaryComponent } from '@components/detail-monster-summary/detail-monster-summary.component';
+import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
 import { regionIsSealed, regionSealTime } from '@helpers/combat/combat-manual';
+import { durationText } from '@helpers/engine/timer.ui';
 import { bestiaryEntry } from '@helpers/kingdom/bestiary.ui';
 import { regionSealedBy } from '@helpers/lore/region-intro';
 import { worldNodeEncounterCount } from '@helpers/world-node/world-node-encounter';
@@ -19,7 +18,8 @@ import {
 import { worldNodeCompletionRewardProgress } from '@helpers/world-node/world-node-rewards';
 import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
-import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-badges-explore',

@@ -1,6 +1,3 @@
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { TPipe } from '@pipes/t.pipe';
-import { contentShortName } from '@helpers/i18n/i18n-content';
 import { DecimalPipe, formatNumber, NgTemplateOutlet } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -12,13 +9,13 @@ import {
   LOCALE_ID,
   output,
 } from '@angular/core';
-import { FFBlankSlateComponent, FFButtonComponent } from '@felfhenor/ui';
 import { DetailSkillPreviewComponent } from '@components/detail-skill-preview/detail-skill-preview.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { RowItemStatsComponent } from '@components/row-item-stats/row-item-stats.component';
 import { RowSkillModifierComponent } from '@components/row-skill-modifier/row-skill-modifier.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
+import { FFBlankSlateComponent, FFButtonComponent } from '@felfhenor/ui';
 import { combatantFromCharacter } from '@helpers/combat/combat-create';
 import { SKILL_TREE_NODE_SIZE } from '@helpers/config';
 import { skillEpCost } from '@helpers/hero/skill';
@@ -37,11 +34,12 @@ import {
   skillTreeNodeKind,
   skillTreeNodeSkill,
 } from '@helpers/hero/skill-tree-node';
+import { contentShortName } from '@helpers/i18n/i18n-content';
+import { equippedItemTypes } from '@helpers/item/equipment';
 import {
   affixEffectsHaveStatSummary,
   affixEffectsStatSummary,
 } from '@helpers/item/equipment-bonus';
-import { equippedItemTypes } from '@helpers/item/equipment';
 import type {
   Character,
   JobContent,
@@ -50,6 +48,8 @@ import type {
   SkillTreeNodeRank,
   SkillTreeNodeState,
 } from '@interfaces';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

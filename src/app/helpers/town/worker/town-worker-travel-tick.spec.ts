@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { TOWN_WORKER_REST_TICKS } from '@helpers/config';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { worldTownsState } from '@helpers/state-game';
@@ -12,6 +10,8 @@ import type {
   TownWorkerStatus,
   WorkerId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

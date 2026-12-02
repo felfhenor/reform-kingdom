@@ -1,8 +1,3 @@
-import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
-import {
-  contentDescription,
-  contentNameById,
-} from '@helpers/i18n/i18n-content';
 import {
   combatDamageElements,
   getCombatantBaseDamageForTechnique,
@@ -19,6 +14,11 @@ import {
   skillTechniqueStatusEffectDuration,
   skillTechniqueWithStatBonuses,
 } from '@helpers/hero/skill';
+import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
+import {
+  contentDescription,
+  contentNameById,
+} from '@helpers/i18n/i18n-content';
 import type {
   Combatant,
   EquipmentSkillContent,

@@ -1,5 +1,6 @@
 import type { EquipmentSlot } from '@interfaces';
 import type { Locator } from 'playwright';
+
 import { shotClick, shotShowpieceRow, shotWorldPrepare } from './shot-common';
 import type { TrailerContext, TrailerShot } from './types';
 

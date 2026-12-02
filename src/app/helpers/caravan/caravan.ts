@@ -1,13 +1,13 @@
-import { contentShortNameEnglish } from '@helpers/content/content-short-name';
-import { contentShortName } from '@helpers/i18n/i18n-content';
 import { commissionGenerateIfMissing } from '@helpers/commission/commission-tick';
 import {
   URGENCY_SAFE_MIN_TICKS,
   URGENCY_WARNING_MIN_TICKS,
 } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { contentShortNameEnglish } from '@helpers/content/content-short-name';
 import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
+import { contentShortName } from '@helpers/i18n/i18n-content';
 import {
   discoveredCaravansState,
   discoveredTradersState,

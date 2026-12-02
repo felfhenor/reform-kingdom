@@ -1,5 +1,5 @@
-import type { CaravanTokenTrade } from '@interfaces/content-caravan-trader';
 import type { AdventureLogRewardPart } from '@interfaces/combat-log';
+import type { CaravanTokenTrade } from '@interfaces/content-caravan-trader';
 
 // What a trade's live re-check decided; the non-executed outcomes besides `rejected` warn the player.
 export type TradeCommitOutcome =

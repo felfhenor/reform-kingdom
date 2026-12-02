@@ -4,15 +4,12 @@ vi.mock('@helpers/engine/gather-vfx');
 vi.mock('@helpers/pathfinding/pathfinding-travel');
 vi.mock('@helpers/worker/worker-assignment');
 
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import { combatLog } from '@helpers/combat/combat-log';
 import { WORKER_COMBAT_XP_POWER_WINDOW } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureItem } from '@helpers/content/ensure-item';
@@ -50,6 +47,10 @@ import type {
   WorkerStatusGathering,
   WorkerStatusTravelingBack,
 } from '@interfaces';
+
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const nell = ensureWorker({
   id: 'weaver-nell' as WorkerId,
@@ -121,11 +122,13 @@ function worker(): WorkerState {
   return workersState()[nell.id];
 }
 
-const gatherTick = () =>
-  inTick(() => workerTripGatheringTick(kingdomWorkerTripHost(nell.id)));
+function gatherTick() {
+  return inTick(() => workerTripGatheringTick(kingdomWorkerTripHost(nell.id)));
+}
 
-const travelTick = () =>
-  inTick(() => workerTripTravelTick(kingdomWorkerTripHost(nell.id)));
+function travelTick() {
+  return inTick(() => workerTripTravelTick(kingdomWorkerTripHost(nell.id)));
+}
 
 function tickWhile(still: () => boolean, tick: () => void): number {
   let ticks = 0;
@@ -137,15 +140,17 @@ function tickWhile(still: () => boolean, tick: () => void): number {
   return ticks;
 }
 
-const gathering = (
+function gathering(
   status: Partial<WorkerStatusGathering> = {},
-): WorkerStatusGathering => ({
-  kind: 'Gathering',
-  ...assignment,
-  itemsGathered: 0,
-  ticksIntoGather: 0,
-  ...status,
-});
+): WorkerStatusGathering {
+  return {
+    kind: 'Gathering',
+    ...assignment,
+    itemsGathered: 0,
+    ticksIntoGather: 0,
+    ...status,
+  };
+}
 
 function ticksForOneUnit(): number {
   const gathered = () => {

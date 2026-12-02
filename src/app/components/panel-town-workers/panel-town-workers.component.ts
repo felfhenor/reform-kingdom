@@ -1,17 +1,16 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   input,
 } from '@angular/core';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   FFAtlasAnimationComponent,
   FFBadgeCountComponent,
   FFBlankSlateComponent,
   FFSlotIconBlankComponent,
 } from '@felfhenor/ui';
-import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   townWorkerRosterEntries,
   townWorkerStatusDisplay,
@@ -21,6 +20,7 @@ import type {
   TownWorkerRosterEntry,
   TownWorkerStatusDisplay,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-town-workers',

@@ -1,9 +1,9 @@
+import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { enumLabel, i18nLocale, tPlural } from '@helpers/i18n/i18n';
 import {
   contentDescription,
   contentNameById,
 } from '@helpers/i18n/i18n-content';
-import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { equipmentItemAffixes } from '@helpers/item/affix';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
@@ -23,12 +23,12 @@ import {
 } from '@helpers/kingdom/armory-global-effects';
 import { updateGamestate } from '@helpers/state-game';
 import {
-  EquipmentTypeToSlot,
   type AdventureLogRewardPart,
   type ArmoryFillColor,
   type ArmoryWarningTier,
   type EquipmentArmoryEntry,
   type EquipmentItemId,
+  EquipmentTypeToSlot,
 } from '@interfaces';
 import { sum } from 'es-toolkit/compat';
 

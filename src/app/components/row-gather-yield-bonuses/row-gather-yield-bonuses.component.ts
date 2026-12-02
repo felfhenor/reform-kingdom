@@ -1,7 +1,7 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { FFAtlasImageComponent, FFSlotIconBlankComponent } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 // Shared by the equipment tooltip and the infusion screen - anywhere a GatherYield bonus (base, infusion, or affix) needs the same icon+text row.
 @Component({

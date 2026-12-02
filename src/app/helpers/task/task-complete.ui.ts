@@ -1,13 +1,13 @@
-import { contentName, contentText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
+import { ffModalOpen } from '@felfhenor/ui/core';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
-import { ffModalOpen } from '@felfhenor/ui/core';
 import { notifySuccess } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentText } from '@helpers/i18n/i18n-content';
 import { founderWhisperLog } from '@helpers/lore/founder-whisper';
 import type { TaskContent } from '@interfaces';
 

@@ -1,7 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildTownCraftQueueEntry } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
 import { TRADESKILL_MAX_LEVEL } from '@helpers/config';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
@@ -11,6 +7,10 @@ import {
   townTradeskillsMaterialize,
 } from '@helpers/town/crafting/town-craft-tradeskills';
 import type { RecipeId, TownId, TradeskillId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildTownCraftQueueEntry } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const townId = 'larsia' as TownId;
 const smithing = ensureTradeskill({

@@ -1,6 +1,7 @@
 import type { GameState } from '@interfaces';
 import fs from 'fs-extra';
 import path from 'path';
+
 import { TICKS_PER_HOUR } from './constants';
 import type { ScenarioConfig, StonewallEvent } from './types';
 

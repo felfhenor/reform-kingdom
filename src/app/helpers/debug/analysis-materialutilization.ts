@@ -27,9 +27,9 @@ import type {
   MaterialUtilizationStats,
   MonsterContent,
   OutpostContent,
-  TownContent,
   RecipeContent,
   ShrineContent,
+  TownContent,
   TrainerTeachingContent,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';

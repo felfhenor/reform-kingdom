@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { RESTING_REGEN_PERCENT } from '@helpers/config';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { defaultStats } from '@helpers/defaults';
@@ -7,6 +5,8 @@ import { applyGlobalEffectAdd } from '@helpers/hero/global-effect-state';
 import { isPartyResting, restingProcessTick } from '@helpers/hero/resting';
 import { globalEffectsState, worldPartyState } from '@helpers/state-game';
 import type { Character, GameState, GlobalEffectId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter, buildCombat } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -38,7 +38,9 @@ function withEffect(id: GlobalEffectId) {
   return (state: GameState) => applyGlobalEffectAdd(state, id, 100, 0);
 }
 
-const tick = () => inTick(restingProcessTick);
+function tick() {
+  return inTick(restingProcessTick);
+}
 
 function idleEffects(): number {
   return globalEffectsState().filter(({ id }) => id === idle.id).length;

@@ -21,8 +21,8 @@ import {
   loadingIconGridFill,
   loadingIconPool,
 } from '@helpers/engine/loading.ui';
-import { rngChoiceOther, rngNumber, rngRandom } from '@helpers/rng';
 import { isMotionReduced } from '@helpers/engine/motion';
+import { rngChoiceOther, rngNumber, rngRandom } from '@helpers/rng';
 import { AnimationService } from '@services/animation.service';
 import { ContentService } from '@services/content.service';
 

@@ -1,8 +1,8 @@
 import type { HasSprite } from '@interfaces/artable';
-import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { GlobalEffectEffect } from '@interfaces/content-globaleffect';
-import type { ItemQuantity } from '@interfaces/cost';
 import type { SeatBoonId } from '@interfaces/content-seatboon';
+import type { ItemQuantity } from '@interfaces/cost';
+import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { HasDescription } from '@interfaces/traits';
 
 export type EdictId = Branded<string, 'EdictId'>;

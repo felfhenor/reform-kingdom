@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { combatLog } from '@helpers/combat/combat-log';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureMonster } from '@helpers/content/ensure-monster';
@@ -13,6 +11,8 @@ import type {
   TownId,
   TownNodeState,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import {
   buildCharacter,

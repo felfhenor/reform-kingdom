@@ -1,13 +1,4 @@
 import {
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  FFSlotIconBlankComponent,
-  FFTileSelectedDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -15,9 +6,18 @@ import {
   output,
 } from '@angular/core';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFSlotIconBlankComponent,
+  FFTileSelectedDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { type ItemContent, type ItemId } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-row-infused-materials',

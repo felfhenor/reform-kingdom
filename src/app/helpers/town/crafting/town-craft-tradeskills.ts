@@ -1,6 +1,5 @@
 import { TRADESKILL_MAX_LEVEL } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import { clamp } from 'es-toolkit/compat';
 import type {
   RecipeContent,
   TownContent,
@@ -10,6 +9,7 @@ import type {
   TradeskillContent,
   TradeskillId,
 } from '@interfaces';
+import { clamp } from 'es-toolkit/compat';
 
 function seedLevelFor(town: TownContent, tradeskillId: TradeskillId): number {
   return (

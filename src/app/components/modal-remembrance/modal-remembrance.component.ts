@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { FFBarProgressComponent, FFModalComponent } from '@felfhenor/ui';
@@ -7,6 +6,7 @@ import {
   remembranceOverall,
   remembranceRows,
 } from '@helpers/remembrance/remembrance.ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-remembrance',

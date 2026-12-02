@@ -9,6 +9,7 @@ import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
 import path from 'path';
 import rec from 'recursive-readdir';
+
 import { CONTENT_OUT_DIR } from './content-out-dir';
 import { demoFilterContent } from './demo-content';
 import { buildI18n, writeI18n } from './gamedata-i18n';

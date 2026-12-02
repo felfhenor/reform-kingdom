@@ -1,6 +1,5 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe, NgTemplateOutlet, UpperCasePipe } from '@angular/common';
-import type { ElementRef, AnimationCallbackEvent } from '@angular/core';
+import type { AnimationCallbackEvent, ElementRef } from '@angular/core';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -9,7 +8,10 @@ import {
   input,
   viewChild,
 } from '@angular/core';
+import { IconSkillChargingComponent } from '@components/icon-skill-charging/icon-skill-charging.component';
 import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
+import { IconStatusEffectComponent } from '@components/icon-statuseffect/icon-statuseffect.component';
+import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import {
   FFAtlasAnimationComponent,
   FFAtlasImageComponent,
@@ -17,9 +19,6 @@ import {
   FFTextNumberTweenComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { IconSkillChargingComponent } from '@components/icon-skill-charging/icon-skill-charging.component';
-import { IconStatusEffectComponent } from '@components/icon-statuseffect/icon-statuseffect.component';
-import { TooltipMonsterPreviewComponent } from '@components/tooltip-monster-preview/tooltip-monster-preview.component';
 import { statusCardBarFillClass } from '@helpers/combat/combat-combatant-hp.ui';
 import { damageNumberScale } from '@helpers/combat/combat-damage-events.ui';
 import { heroLevelUpVfx$ } from '@helpers/engine/hero-level-up-vfx';
@@ -28,9 +27,10 @@ import type {
   ElementVerdict,
   StatusCardEntry,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
-import type { JSAnimation } from 'animejs';
 import { CombatStatusPlaybackService } from '@services/combat-status-playback.service';
+import type { JSAnimation } from 'animejs';
 
 // Random X jitter so a burst of hits doesn't stream from one spot - smaller
 // range when collapsed since the card itself is narrower.

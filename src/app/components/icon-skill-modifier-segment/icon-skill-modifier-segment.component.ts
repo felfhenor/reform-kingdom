@@ -8,8 +8,8 @@ import {
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { TooltipStatusEffectComponent } from '@components/tooltip-statuseffect/tooltip-statuseffect.component';
-import type { SkillModifierLineSegment } from '@interfaces';
 import { TippyDirective } from '@felfhenor/ui';
+import type { SkillModifierLineSegment } from '@interfaces';
 
 @Component({
   selector: 'app-icon-skill-modifier-segment',

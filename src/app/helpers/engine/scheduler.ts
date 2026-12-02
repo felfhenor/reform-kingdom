@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any -- Node unref and window.scheduler are untyped */
 
 // A MessageChannel message isn't a timer, so hidden tabs don't throttle it the way they clamp setTimeout to 1s (or 1 min).
 let channel: MessageChannel | undefined;

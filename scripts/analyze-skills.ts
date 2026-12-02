@@ -9,6 +9,7 @@
  */
 
 import { runSkillsAnalysis } from '@helpers/debug/analysis-skills';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 

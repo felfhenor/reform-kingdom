@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
 import {
   combatantIsDead,
   combatCombatantTakeDamage,
@@ -30,6 +28,10 @@ import {
   combatantUseSkill,
 } from '@helpers/combat/combat-skill-use';
 import {
+  combatCombatantCombatStatSucceedsChance,
+  combatCombatantSkillEpCost,
+} from '@helpers/combat/combat-stats';
+import {
   combatCanTakeTurn,
   combatExpireCombatantStatusEffects,
   combatTickCombatantStatusEffects,
@@ -43,6 +45,9 @@ import {
   combatRoundQueue,
   combatTurnCombatant,
 } from '@helpers/combat/combat-turn-queue';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
+import { rngSucceedsChance } from '@helpers/rng';
 import {
   runStatsCombatBegin,
   runStatsCombatFlush,
@@ -53,14 +58,6 @@ import {
   updateGamestate,
   worldCombatState,
 } from '@helpers/state-game';
-
-import { clamp } from 'es-toolkit/compat';
-
-import {
-  combatCombatantCombatStatSucceedsChance,
-  combatCombatantSkillEpCost,
-} from '@helpers/combat/combat-stats';
-import { rngSucceedsChance } from '@helpers/rng';
 import type {
   Combat,
   Combatant,
@@ -69,6 +66,7 @@ import type {
   CombatTurnStart,
   EquipmentSkill,
 } from '@interfaces';
+import { clamp } from 'es-toolkit/compat';
 
 type CombatTurnResult = {
   takeAnotherTurn?: boolean;

@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-
 import { visitedWorldNodesState } from '@helpers/state-game';
 import {
   isWorldNodeVisited,
   worldNodeVisit,
 } from '@helpers/world-node/world-node-visit';
+import { describe, expect, it } from 'vitest';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';

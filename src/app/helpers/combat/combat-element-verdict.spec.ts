@@ -2,12 +2,13 @@ import { skillElementVerdict } from '@helpers/combat/combat-element-verdict';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import { defaultAffinities } from '@helpers/defaults';
 import type {
-  EquipmentSkillAttribute,
   ElementBlock,
+  EquipmentSkillAttribute,
   GameElement,
 } from '@interfaces';
-import { buildEquipmentSkill, buildTestCombatant } from '@/testing/builders';
 import { describe, expect, it } from 'vitest';
+
+import { buildEquipmentSkill, buildTestCombatant } from '@/testing/builders';
 
 function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
   return { ...defaultAffinities(), ...overrides };

@@ -1,11 +1,4 @@
 import {
-  CombatStatDimension,
-  ElementBoonDimension,
-  ElementResistanceDimension,
-  MonsterTypeDimension,
-  StatusEffectTagDimension,
-} from '@helpers/hero/stat-dimension';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -13,6 +6,13 @@ import {
 } from '@angular/core';
 import { RowItemStatsComponent } from '@components/row-item-stats/row-item-stats.component';
 import { RowLabeledValuesComponent } from '@components/row-labeled-values/row-labeled-values.component';
+import {
+  CombatStatDimension,
+  ElementBoonDimension,
+  ElementResistanceDimension,
+  MonsterTypeDimension,
+  StatusEffectTagDimension,
+} from '@helpers/hero/stat-dimension';
 import {
   type CombatStatBlock,
   type ElementBlock,

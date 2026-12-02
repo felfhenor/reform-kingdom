@@ -1,5 +1,3 @@
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,6 +6,8 @@ import {
 } from '@angular/core';
 import { edictSeatBoons } from '@helpers/edict/edict';
 import type { EdictContent } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 
 @Component({
   selector: 'app-row-seat-boons',

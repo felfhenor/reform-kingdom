@@ -1,6 +1,7 @@
 vi.mock('@helpers/town/town-visit');
 
 import { ffModalCloseAll, ffModalOpen } from '@felfhenor/ui/core';
+import { ensureTown } from '@helpers/content/ensure-town';
 import {
   activeTownNode,
   gamePlayView,
@@ -12,10 +13,10 @@ import {
   townOpen,
 } from '@helpers/engine/ui';
 import { townMarkVisited } from '@helpers/town/town-visit';
-import { ensureTown } from '@helpers/content/ensure-town';
 import type { TownId, WorldNodeEntry } from '@interfaces';
-import { seedContent } from '@/testing/content';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { seedContent } from '@/testing/content';
 
 function node(nodeName: string): WorldNodeEntry {
   return {

@@ -1,6 +1,6 @@
 import { getEntry } from '@helpers/content/content';
-import { equipmentItemSkillStatBonuses } from '@helpers/item/equipment-bonus';
 import { equippedItems } from '@helpers/item/equipment';
+import { equipmentItemSkillStatBonuses } from '@helpers/item/equipment-bonus';
 import type {
   EquipmentBlock,
   EquipmentContent,

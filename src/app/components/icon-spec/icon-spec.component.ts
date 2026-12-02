@@ -1,5 +1,3 @@
-import { getEntry } from '@helpers/content/content';
-import { contentShortName } from '@helpers/i18n/i18n-content';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,9 +5,11 @@ import {
   input,
 } from '@angular/core';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { skillTreeNodeShortName } from '@helpers/hero/skill-tree-content';
-import type { SkillTreeNodeContent } from '@interfaces';
 import { TippyDirective } from '@felfhenor/ui';
+import { getEntry } from '@helpers/content/content';
+import { skillTreeNodeShortName } from '@helpers/hero/skill-tree-content';
+import { contentShortName } from '@helpers/i18n/i18n-content';
+import type { SkillTreeNodeContent } from '@interfaces';
 
 // The slot is always drawn, so labels line up whether or not the hero has a spec yet.
 @Component({

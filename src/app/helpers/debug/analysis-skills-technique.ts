@@ -4,9 +4,9 @@ import { analysisFail, analysisWarn } from '@helpers/debug/analysis-utils';
 import type {
   AnalysisIssue,
   EquipmentSkillAttribute,
+  EquipmentSkillContentTechnique as Technique,
   EquipmentSkillTargetBehavior,
   StatusEffectContent,
-  EquipmentSkillContentTechnique as Technique,
 } from '@interfaces';
 
 const DAMAGE_TOKEN = /\{\{\s*damage\s*\}\}/;

@@ -1,7 +1,7 @@
 import { spawn } from 'child_process';
-import fs from 'fs-extra';
 import chokidar from 'chokidar';
-import { uniq, intersection } from 'es-toolkit/compat';
+import { intersection, uniq } from 'es-toolkit/compat';
+import fs from 'fs-extra';
 
 let allUsedSpritesheetKeys: string[] = [];
 

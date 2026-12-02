@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -14,6 +13,7 @@ import {
 import { worldNodeEncounterProgress } from '@helpers/world-node/world-node-encounter.ui';
 import { worldNodeEncounterRandom } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-status-encounter',

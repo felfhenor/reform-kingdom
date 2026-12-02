@@ -5,8 +5,8 @@ import {
   output,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { FFAtlasAnimationComponent, FFIconHelpComponent } from '@felfhenor/ui';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
+import { FFAtlasAnimationComponent, FFIconHelpComponent } from '@felfhenor/ui';
 import { getEntriesByType } from '@helpers/content/content';
 import type {
   AnalysisInputDef,

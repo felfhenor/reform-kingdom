@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
@@ -16,6 +14,8 @@ import type {
   TownId,
   TradeskillId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

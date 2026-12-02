@@ -32,8 +32,8 @@ import {
   syncPartyHpFromCombat,
 } from '@helpers/hero/character-progress';
 import { dropPityRollCompletionRewards } from '@helpers/item/drop-pity';
-import { monsterRecordKill } from '@helpers/kingdom/bestiary';
 import { rollDroppedRewards } from '@helpers/item/loot';
+import { monsterRecordKill } from '@helpers/kingdom/bestiary';
 import { rngNumberRange } from '@helpers/rng';
 import { gamestate, worldPartyState } from '@helpers/state-game';
 import { taskRecordEncounterClear } from '@helpers/task/task-progress';
@@ -45,6 +45,7 @@ import type {
   MonsterId,
   ResolvedDrop,
 } from '@interfaces';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
@@ -89,8 +90,9 @@ function seed(
   });
 }
 
-const tryAt = (content: EncounterContent) =>
-  inTick(() => encounterTryIntimidate(content, nodeName));
+function tryAt(content: EncounterContent) {
+  return inTick(() => encounterTryIntimidate(content, nodeName));
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

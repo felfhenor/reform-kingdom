@@ -1,10 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import {
-  contentDescription,
-  contentName,
-  contentNameById,
-  contentText,
-} from '@helpers/i18n/i18n-content';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
 import { isRecipeDiscovered } from '@helpers/crafting/recipes';
@@ -12,6 +5,13 @@ import {
   exchangeEdictRewardCollectibleIds,
   exchangeIsCollectibleAvailableThisRun,
 } from '@helpers/exchange/exchange';
+import { t } from '@helpers/i18n/i18n';
+import {
+  contentDescription,
+  contentName,
+  contentNameById,
+  contentText,
+} from '@helpers/i18n/i18n-content';
 import { isMaterialDiscovered } from '@helpers/item';
 import { getCollectibleSource } from '@helpers/item/collectible-source';
 import {

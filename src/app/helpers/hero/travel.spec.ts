@@ -24,17 +24,19 @@ import {
 } from '@helpers/config';
 import { ensureCaravan } from '@helpers/content/ensure-caravan';
 import { ensureCollectibleGate } from '@helpers/content/ensure-collectiblegate';
+import { ensureEdict } from '@helpers/content/ensure-edict';
 import {
   ensureEncounter,
   ensureEncounterRandom,
 } from '@helpers/content/ensure-encounternode';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
-import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureOutpost } from '@helpers/content/ensure-outpost';
 import { encounterStartFight } from '@helpers/encounter/encounter';
 import { encounterRandomStartFight } from '@helpers/encounter/encounter-random-combat';
 import { mapNodeAutoShowOnArrival } from '@helpers/engine/ui';
+import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
+import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import {
   canPartyTravel,
   travelBeginDeathsDoor,
@@ -44,7 +46,6 @@ import {
   travelStart,
 } from '@helpers/hero/travel';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
-import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
 import { gatheringStart, gatheringStop } from '@helpers/item/gathering';
 import { mapHopsBetween } from '@helpers/pathfinding/pathfinding';
 import { travelPathTo } from '@helpers/pathfinding/pathfinding-travel';
@@ -54,7 +55,6 @@ import {
   worldCurrentLocationState,
   worldTravelState,
 } from '@helpers/state-game';
-import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import { worldNodeExploreRandomIsAvailable } from '@helpers/world-node/world-node-encounter';
 import { outpostDeathPenaltyMultiplier } from '@helpers/world-node/world-node-outpost';
 import type {
@@ -74,6 +74,7 @@ import type {
   TravelStep,
   WorldNodeEntry,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -81,24 +82,30 @@ import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
 import { locationOf, seedWorldNodes } from '@/testing/world';
 
 const ORIGIN: CurrentLocation = { mapName: 'Carrina', x: 0, y: 0 };
-const move = (x: number, mapName = 'Carrina'): TravelStep => ({
-  kind: 'Move',
-  mapName,
-  x,
-  y: 0,
-});
-const teleport = (mapName: string): TravelStep => ({
-  kind: 'Teleport',
-  mapName,
-  x: 0,
-  y: 0,
-});
+function move(x: number, mapName = 'Carrina'): TravelStep {
+  return {
+    kind: 'Move',
+    mapName,
+    x,
+    y: 0,
+  };
+}
+function teleport(mapName: string): TravelStep {
+  return {
+    kind: 'Teleport',
+    mapName,
+    x: 0,
+    y: 0,
+  };
+}
 
-const at = (x: number, mapName = 'Carrina'): CurrentLocation => ({
-  mapName,
-  x,
-  y: 0,
-});
+function at(x: number, mapName = 'Carrina'): CurrentLocation {
+  return {
+    mapName,
+    x,
+    y: 0,
+  };
+}
 
 let nodes: Record<string, WorldNodeEntry>;
 

@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -6,6 +5,7 @@ import {
   computed,
   inject,
 } from '@angular/core';
+import { TippyDirective } from '@felfhenor/ui';
 import { formatDuration } from '@helpers/engine/timer';
 import { formatDurationDelta } from '@helpers/engine/timer.ui';
 import { isGameloopPaused } from '@helpers/gameloop';
@@ -16,7 +16,7 @@ import {
   globalEffectSumsState,
   runStatsState,
 } from '@helpers/state-game';
-import { TippyDirective } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

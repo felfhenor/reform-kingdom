@@ -1,11 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import {
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFFocusOnChangeDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import {
   ChangeDetectionStrategy,
@@ -18,6 +10,12 @@ import {
 } from '@angular/core';
 import { CardEquipmentItemComponent } from '@components/card-equipment-item/card-equipment-item.component';
 import { SlotEquipmentComponent } from '@components/slot-equipment/slot-equipment.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusOnChangeDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import { characterEquipFromArmory } from '@helpers/hero/character-equipment';
 import { characterUnequipToArmory } from '@helpers/hero/character-equipment.ui';
@@ -27,16 +25,18 @@ import {
   isSlotAvailableForJob,
 } from '@helpers/item/equipment';
 import { equipmentAvailableForSlot } from '@helpers/item/equipment.ui';
-import { AnimationService } from '@services/animation.service';
 import {
-  EquipmentTypeToSlot,
   type Character,
   type EquipmentArmoryEntry,
   type EquipmentContent,
   type EquipmentItem,
   type EquipmentItemId,
   type EquipmentSlot,
+  EquipmentTypeToSlot,
 } from '@interfaces';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
+import { AnimationService } from '@services/animation.service';
 import { sortBy } from 'es-toolkit/compat';
 
 const PAPERDOLL_ROWS: EquipmentSlot[][] = [

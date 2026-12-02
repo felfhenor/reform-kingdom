@@ -1,7 +1,8 @@
-import { i18nLanguageLayer } from '@/testing/i18n';
 import { i18nCoverage, i18nCoveragePatch } from '@helpers/i18n/i18n-coverage';
 import type { I18nEnglishSnapshot } from '@interfaces';
 import { describe, expect, it } from 'vitest';
+
+import { i18nLanguageLayer } from '@/testing/i18n';
 
 const english: I18nEnglishSnapshot = {
   ui: {
@@ -14,10 +15,11 @@ const english: I18nEnglishSnapshot = {
   content: { item: { Apple: { name: 'Apple', description: 'A red fruit.' } } },
   nodes: ['Carrina'],
 };
-const englishEntry = (type: string, name: string) =>
-  type === 'item' && name === 'Apple'
+function englishEntry(type: string, name: string) {
+  return type === 'item' && name === 'Apple'
     ? { name: 'Apple', description: 'A red fruit.' }
     : undefined;
+}
 
 describe('i18nCoverage', () => {
   it('sorts lines into missing, unchanged and outdated', () => {

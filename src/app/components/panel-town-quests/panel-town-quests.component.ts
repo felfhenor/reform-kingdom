@@ -1,17 +1,17 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   input,
 } from '@angular/core';
-import { FFBadgeCountComponent, FFBlankSlateComponent } from '@felfhenor/ui';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
+import { FFBadgeCountComponent, FFBlankSlateComponent } from '@felfhenor/ui';
 import {
   townCommissionFulfill,
   townCommissionRowViewModels,
 } from '@helpers/town/town-commission-fulfill.ui';
 import type { TownCommissionRowViewModel, WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-town-quests',

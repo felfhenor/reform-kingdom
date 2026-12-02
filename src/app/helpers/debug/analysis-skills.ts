@@ -3,10 +3,6 @@
 import { getEntriesByType } from '@helpers/content/content';
 import { buildMonsterSpawnRanges } from '@helpers/debug/analysis-item-sources';
 import {
-  statusEffectDamageTextIssues,
-  techniqueIssues,
-} from '@helpers/debug/analysis-skills-technique';
-import {
   familyIssues,
   skillFamilyNameIssues,
 } from '@helpers/debug/analysis-skills-family';
@@ -20,12 +16,15 @@ import {
   unresolvedReferenceIssues,
 } from '@helpers/debug/analysis-skills-sources';
 import {
+  statusEffectDamageTextIssues,
+  techniqueIssues,
+} from '@helpers/debug/analysis-skills-technique';
+import {
   analysisIssueCheck,
   analysisIssueChecks,
   analysisWarn,
 } from '@helpers/debug/analysis-utils';
 import type {
-  StatusEffectContent,
   AffixContent,
   AnalysisCheck,
   AnalysisIssue,
@@ -39,6 +38,7 @@ import type {
   JobContent,
   MonsterContent,
   SkillSource,
+  StatusEffectContent,
   TownContent,
   TrainerTeachingContent,
 } from '@interfaces';

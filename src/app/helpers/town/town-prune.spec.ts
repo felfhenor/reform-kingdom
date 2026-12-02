@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
@@ -12,6 +10,8 @@ import type {
   TradeskillId,
   WorkerId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildTownNodeState, buildTownStockEntry } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 

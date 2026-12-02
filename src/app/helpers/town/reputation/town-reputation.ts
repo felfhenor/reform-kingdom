@@ -1,5 +1,6 @@
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { updateGamestate, worldTownsState } from '@helpers/state-game';
+import { taskEventTownReputationTier } from '@helpers/task/task-events';
 import type {
   GameState,
   TownId,
@@ -7,7 +8,6 @@ import type {
   TownReputationGainSource,
 } from '@interfaces';
 import { clamp } from 'es-toolkit/compat';
-import { taskEventTownReputationTier } from '@helpers/task/task-events';
 
 // Cumulative reputation needed to reach each tier (0 = Neutral .. 4 = Renowned) - a shared game-balance curve, not authored per-town.
 export const TOWN_REPUTATION_THRESHOLDS: Record<number, number> = {

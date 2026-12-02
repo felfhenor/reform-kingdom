@@ -8,8 +8,8 @@ import {
 import { isGathering } from '@helpers/item/gathering';
 import {
   updateGamestate,
-  worldTravelState,
   worldCombatState,
+  worldTravelState,
 } from '@helpers/state-game';
 import type {
   Character,

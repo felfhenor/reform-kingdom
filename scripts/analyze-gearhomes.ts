@@ -9,6 +9,7 @@
  */
 
 import { runGearHomesAnalysis } from '@helpers/debug/analysis-gearhomes';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 

@@ -17,19 +17,19 @@ vi.mock('@helpers/rng', async (importOriginal) => ({
 }));
 
 import {
-  combatDoCombatIteration,
   combatantTakeTurn,
+  combatDoCombatIteration,
 } from '@helpers/combat/combat';
 import {
   combatantIsDead,
   combatCombatantTakeDamage,
 } from '@helpers/combat/combat-combatant-hp';
-import { combatApplySkillToTarget } from '@helpers/combat/combat-damage';
-import { techniqueHasAttribute } from '@helpers/combat/combat-damage-amount';
 import {
   combatCoveringAlly,
   combatRecordCoverDeath,
 } from '@helpers/combat/combat-cover';
+import { combatApplySkillToTarget } from '@helpers/combat/combat-damage';
+import { techniqueHasAttribute } from '@helpers/combat/combat-damage-amount';
 import { combatantDamageEvents } from '@helpers/combat/combat-damage-events';
 import { combatCheckIfOver } from '@helpers/combat/combat-end';
 import { combatLog } from '@helpers/combat/combat-log';
@@ -76,6 +76,7 @@ import type {
   JobId,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
+
 import { buildCombat, buildMonsterCombatant } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

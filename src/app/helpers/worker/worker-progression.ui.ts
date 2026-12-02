@@ -1,11 +1,11 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { resolvedDropLogPart } from '@helpers/combat/combat-rewards';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { goldCoinId, spendGold } from '@helpers/item/materials';
 import { tradeGoodsLogPart, tradeLog } from '@helpers/item/trade';
 import { gamestate, updateGamestate, workersState } from '@helpers/state-game';
@@ -17,12 +17,12 @@ import {
   workerXpIsFull,
 } from '@helpers/worker/worker-progression';
 import type {
+  IsContentItem,
   WorkerContent,
   WorkerId,
   WorkerIdleStatusEntry,
   WorkerLevelUpStatusEntry,
   WorkerState,
-  IsContentItem,
 } from '@interfaces';
 
 function workersStatusEntries<T>(

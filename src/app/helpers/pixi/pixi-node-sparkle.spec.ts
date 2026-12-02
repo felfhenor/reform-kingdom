@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   NODE_SPARKLE_ALPHA_MAX,
   NODE_SPARKLE_MOTE_COUNT,
@@ -10,6 +8,7 @@ import {
   nodeSparkleMoteState,
   nodeSparkleMoteStill,
 } from '@helpers/pixi/pixi-node-sparkle';
+import { describe, expect, it } from 'vitest';
 
 describe('nodeSparkleMotePhases', () => {
   it('spaces one node’s motes evenly around the cycle', () => {

@@ -1,10 +1,10 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { FFBlankSlateComponent, FFModalComponent } from '@felfhenor/ui';
-import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
 import { raidDefenseRowViewModels } from '@helpers/town/raid/town-raid-defense.ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-raid-defense',

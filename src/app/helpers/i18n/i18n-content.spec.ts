@@ -1,18 +1,19 @@
-import { seedContent } from '@/testing/content';
-import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 import { i18nLayersApply } from '@helpers/i18n/i18n';
 import {
   contentDescription,
   contentName,
   contentNameById,
   contentNestedText,
-  contentShortName,
   contentShorthand,
+  contentShortName,
   contentText,
   nodeNameText,
 } from '@helpers/i18n/i18n-content';
 import type { IsContentItem, JobContent } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 
 const skill = {
   id: 'fireball',

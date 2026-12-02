@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureCollectible, ensureItem } from '@helpers/content/ensure-item';
+import { defaultRunStats } from '@helpers/defaults';
 import { collectiblesAdd } from '@helpers/item/collectibles';
 import {
   applyMaterialDelta,
@@ -9,13 +8,14 @@ import {
   grantStartingGold,
   spendGold,
 } from '@helpers/item/materials';
-import { defaultRunStats } from '@helpers/defaults';
 import {
   runStatsBackfillTracking,
   runStatsRecordFightEnd,
 } from '@helpers/run-stats/run-stats';
 import { gamestate, runStatsState, updateGamestate } from '@helpers/state-game';
 import type { CollectibleId, GameState, ItemId, RegionId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

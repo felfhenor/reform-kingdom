@@ -2,6 +2,7 @@ import fs from 'fs-extra';
 import type { OBSWebSocket } from 'obs-websocket-js';
 import path from 'path';
 import readline from 'readline/promises';
+
 import {
   GAME_URL,
   trailerBrowserLaunch,

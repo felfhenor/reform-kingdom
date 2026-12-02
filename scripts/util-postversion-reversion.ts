@@ -1,5 +1,6 @@
-import { promisify } from 'util';
 import child from 'child_process';
+import { promisify } from 'util';
+
 import packageJson from '../package.json';
 
 const exec = promisify(child.exec);

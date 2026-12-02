@@ -25,8 +25,8 @@ import {
   updateGamestate,
   worldPartyState,
 } from '@helpers/state-game';
+import { taskEventEquipmentInfused } from '@helpers/task/task-events';
 import {
-  EquipmentTypeToSlot,
   type Character,
   type CharacterId,
   type EquipmentBlock,
@@ -34,13 +34,12 @@ import {
   type EquipmentItem,
   type EquipmentItemId,
   type EquipmentSlot,
+  EquipmentTypeToSlot,
   type GameState,
   type ItemContent,
   type ItemId,
   type JobContent,
 } from '@interfaces';
-import { taskEventEquipmentInfused } from '@helpers/task/task-events';
-
 import { compact, uniqBy } from 'es-toolkit/compat';
 
 function equipmentClearedSlots(

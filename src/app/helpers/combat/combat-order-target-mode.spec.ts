@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   isCombatOrderTargetModeAllowedForCondition,
   isCombatOrderTargetModeUsable,
@@ -9,6 +7,7 @@ import {
   ensureSkill,
 } from '@helpers/content/ensure-skill';
 import type { EquipmentSkillId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
 
 const smite = ensureSkill({
   id: 'smite' as EquipmentSkillId,

@@ -1,4 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
 import {
   ApplicationRef,
   DestroyRef,
@@ -8,6 +7,8 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ffIsPageVisible } from '@felfhenor/ui';
 import { achievementsCheckLegacy } from '@helpers/achievement/achievement-check.ui';
 import {
   GAMELOOP_INTERVAL_MS,
@@ -16,8 +17,9 @@ import {
 import { electronWindowOnSaveBeforeClose } from '@helpers/engine/electron-window.ui';
 import { notifyError } from '@helpers/engine/notify';
 import { steamAchievementsSync } from '@helpers/engine/steam';
-import { ffIsPageVisible } from '@felfhenor/ui';
 import { gameloop } from '@helpers/gameloop';
+import { regionBuffsRefresh } from '@helpers/hero/region-buffs';
+import { t } from '@helpers/i18n/i18n';
 import { migrateOptionsState } from '@helpers/migrate';
 import { savefileLoad } from '@helpers/savefile/savefile-load';
 import {
@@ -31,11 +33,9 @@ import {
   saveGameState,
 } from '@helpers/state-game';
 import { getOption } from '@helpers/state-options';
-import { regionBuffsRefresh } from '@helpers/hero/region-buffs';
 import { ContentService } from '@services/content.service';
 import { LoggerService } from '@services/logger.service';
 import { ModsService } from '@services/mods.service';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { interval } from 'rxjs';
 
 @Injectable({

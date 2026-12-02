@@ -1,8 +1,3 @@
-import { analyticsEvent$ } from '@helpers/engine/analytics';
-import { describe, expect, it, onTestFinished } from 'vitest';
-
-import { decreeClause } from '@/testing/decree';
-import { inTick, seedGamestate } from '@/testing/gamestate';
 import {
   autoModeIsEnabled,
   autoModeRecordClauseFailure,
@@ -13,8 +8,13 @@ import {
   autoModeSetActiveClause,
   autoModeToggle,
 } from '@helpers/decree/auto-mode-state';
+import { analyticsEvent$ } from '@helpers/engine/analytics';
 import { worldAutoModeState } from '@helpers/state-game';
 import type { AutoModeState, DecreeClauseId } from '@interfaces';
+import { describe, expect, it, onTestFinished } from 'vitest';
+
+import { decreeClause } from '@/testing/decree';
+import { inTick, seedGamestate } from '@/testing/gamestate';
 
 const clauseA = decreeClause(
   { type: 'ReturnToKingdom' },
@@ -29,8 +29,9 @@ function seedAutoMode(autoMode: Partial<AutoModeState>): void {
   seedGamestate((state) => Object.assign(state.world.autoMode, autoMode));
 }
 
-const failureCounts = () =>
-  worldAutoModeState().clauses.map((clause) => clause.failureCount);
+function failureCounts() {
+  return worldAutoModeState().clauses.map((clause) => clause.failureCount);
+}
 
 describe('autoModeToggle', () => {
   it('turns Auto Mode on, and off again dropping the active clause', () => {

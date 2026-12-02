@@ -1,11 +1,10 @@
-import { describe, expect, it } from 'vitest';
-
 import { defaultGameState } from '@helpers/defaults';
 import { defaultLegacy } from '@helpers/legacy/legacy';
 import {
   savefileBundleCreate,
   savefileBundleUnpack,
 } from '@helpers/savefile/savefile-bundle';
+import { describe, expect, it } from 'vitest';
 
 describe('savefileBundleUnpack', () => {
   it('splits an exported bundle back into its sections', () => {

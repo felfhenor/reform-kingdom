@@ -1,6 +1,6 @@
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import {
   allGatherableMaterialIds,
@@ -10,6 +10,7 @@ import {
 import type { ItemId } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedWorldNodes } from '@/testing/world';
 

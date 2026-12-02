@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
 import {
-  edictScoreMultiplier,
   edictsActive,
+  edictScoreMultiplier,
   edictsFragmentTotal,
 } from '@helpers/edict/edict';
 import { error } from '@helpers/engine/logging';

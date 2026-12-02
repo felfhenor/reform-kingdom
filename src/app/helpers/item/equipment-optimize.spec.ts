@@ -1,3 +1,14 @@
+import { getEntry } from '@helpers/content/content';
+import { ensureStats } from '@helpers/content/ensure-helpers-stats';
+import { ensureEquipment } from '@helpers/content/ensure-item';
+import { ensureJob } from '@helpers/content/ensure-job';
+import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
+import { defaultEquipment } from '@helpers/defaults';
+import { equippedItems } from '@helpers/item/equipment';
+import {
+  characterStatPriority,
+  planEquipmentOptimization,
+} from '@helpers/item/equipment-optimize';
 import type {
   Character,
   EquipmentArmoryEntry,
@@ -16,21 +27,10 @@ import { sortBy } from 'es-toolkit/compat';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import {
-  buildEquipmentItem,
   buildCharacter as buildHero,
+  buildEquipmentItem,
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { getEntry } from '@helpers/content/content';
-import { ensureStats } from '@helpers/content/ensure-helpers-stats';
-import { ensureEquipment } from '@helpers/content/ensure-item';
-import { ensureJob } from '@helpers/content/ensure-job';
-import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
-import { defaultEquipment } from '@helpers/defaults';
-import { equippedItems } from '@helpers/item/equipment';
-import {
-  characterStatPriority,
-  planEquipmentOptimization,
-} from '@helpers/item/equipment-optimize';
 
 function mockEquipmentItem(equipmentId: EquipmentId): EquipmentItem {
   return buildEquipmentItem(equipmentId, {

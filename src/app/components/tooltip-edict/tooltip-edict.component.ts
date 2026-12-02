@@ -1,6 +1,3 @@
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import type { TemplateRef } from '@angular/core';
 import {
@@ -10,11 +7,14 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { CurrencyNameComponent } from '@components/currency-name/currency-name.component';
 import { RowSeatBoonsComponent } from '@components/row-seat-boons/row-seat-boons.component';
+import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { edictKindLabel } from '@helpers/edict/edict.ui';
 import type { EdictContent } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-tooltip-edict',

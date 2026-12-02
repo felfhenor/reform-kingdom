@@ -4,6 +4,7 @@ import fs from 'fs-extra';
 import path from 'path';
 import { chromium } from 'playwright';
 import readline from 'readline/promises';
+
 import { CAPSULE_PRESETS } from './presets';
 import type { CapsuleGearSelector, CapsulePreset } from './types';
 import { CAPSULE_SIZES } from './types';

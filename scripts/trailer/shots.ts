@@ -1,4 +1,3 @@
-import type { TrailerShot } from './types';
 import { caravanShot } from './shot-caravan';
 import { collectibleRevealShot } from './shot-collectible-reveal';
 import { combatShot } from './shot-combat';
@@ -12,6 +11,7 @@ import { kingdomBustleShot } from './shot-kingdom-bustle';
 import { regionsShot } from './shot-regions';
 import { rescueShot } from './shot-rescue';
 import { titleCrawlShot } from './shot-title-crawl';
+import type { TrailerShot } from './types';
 
 export const TRAILER_SHOTS: TrailerShot[] = [
   kingdomBustleShot,

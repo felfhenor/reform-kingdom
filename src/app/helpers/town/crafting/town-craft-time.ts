@@ -1,7 +1,7 @@
 import { TRADESKILL_MAX_LEVEL } from '@helpers/config';
 import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
-import { clamp } from 'es-toolkit/compat';
 import type { RecipeContent, TownContent } from '@interfaces';
+import { clamp } from 'es-toolkit/compat';
 
 // Flat -1%/level (e.g. level 25 crafts 25% faster), floored at 1 tick so a maxed-out level never instant-completes.
 export function townCraftTimeFor(

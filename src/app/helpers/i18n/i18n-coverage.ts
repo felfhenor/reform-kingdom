@@ -3,7 +3,6 @@ import {
   I18N_PLURAL_FORM,
   i18nValidate,
 } from '@helpers/i18n/i18n-validate';
-import { set } from 'es-toolkit/compat';
 import type {
   I18nCoverageLine,
   I18nCoverageReport,
@@ -13,6 +12,7 @@ import type {
   I18nLanguageData,
   I18nPatchFiles,
 } from '@interfaces';
+import { set } from 'es-toolkit/compat';
 
 // A plural form the language never picks (e.g. `one` in Japanese) needs no line.
 function i18nIsUnusedPluralForm(

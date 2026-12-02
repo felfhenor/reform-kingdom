@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   pruneInvalidWorldNodeDevelopmentLevels,
   worldNodeDevelopmentIsMaxLevel,
@@ -8,6 +6,8 @@ import {
   worldNodeDevelopmentTime,
 } from '@helpers/world-node/world-node-development';
 import type { ItemId, WorldNodeDevelopable } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedGamestate } from '@/testing/gamestate';
 
 function buildDevelopable(required: number[] = [500, 10000, 25000]) {

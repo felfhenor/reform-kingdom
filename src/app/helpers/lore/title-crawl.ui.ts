@@ -1,5 +1,5 @@
-import { t } from '@helpers/i18n/i18n';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
+import { t } from '@helpers/i18n/i18n';
 import { updateGamestate } from '@helpers/state-game';
 
 const TITLE_CRAWL_PARAGRAPHS_KEYS = [

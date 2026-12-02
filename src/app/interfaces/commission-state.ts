@@ -6,10 +6,10 @@ import type {
 import type { EquipmentId } from '@interfaces/content-equipment';
 import type { MonsterContent, MonsterId } from '@interfaces/content-monster';
 import type { TownId } from '@interfaces/content-town';
+import type { ItemQuantity } from '@interfaces/cost';
 import type { CraftRequirementEntry } from '@interfaces/crafting';
 import type { DroppedReward } from '@interfaces/droppable';
 import type { TownCommissionSlotId } from '@interfaces/town-state';
-import type { ItemQuantity } from '@interfaces/cost';
 
 export type CommissionRequirementItem = ItemQuantity;
 export type CommissionRequirementEquipment = {

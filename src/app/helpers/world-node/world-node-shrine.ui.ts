@@ -1,5 +1,3 @@
-import { contentName, contentText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { ONE_YEAR_TICKS, SHRINE_PRAYER_COOLDOWN_TICKS } from '@helpers/config';
@@ -12,6 +10,8 @@ import { timerTicksElapsed } from '@helpers/engine/timer';
 import { applyGlobalEffectAdd } from '@helpers/hero/global-effect-state';
 import { jobAbilityValue } from '@helpers/hero/job-ability';
 import { jobAbilityShrineBoostStrength } from '@helpers/hero/job-ability-edict';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentText } from '@helpers/i18n/i18n-content';
 import { rumorWhisper } from '@helpers/rumor/rumor-whisper';
 import { globalEffectSumsState, updateGamestate } from '@helpers/state-game';
 import { isPartyAtNode } from '@helpers/world';

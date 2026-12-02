@@ -1,6 +1,6 @@
-import { TPipe } from '@pipes/t.pipe';
-import { FFButtonComponent } from '@felfhenor/ui';
 import { ChangeDetectionStrategy, Component, output } from '@angular/core';
+import { FFButtonComponent } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-actions-caravan',

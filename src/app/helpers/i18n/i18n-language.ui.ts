@@ -1,6 +1,6 @@
 import {
-  languageBaseFollow,
   I18N_BASE_LOCALE,
+  languageBaseFollow,
   setI18nBaseLayers,
   setI18nLanguages,
 } from '@helpers/i18n/i18n-language';

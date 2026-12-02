@@ -26,6 +26,7 @@ import type {
   StatusEffectId,
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCombat, buildTestCombatant } from '@/testing/builders';
 
 // Fixed hp and zeroed combat stats, so effect math starts from a known baseline.
@@ -33,10 +34,11 @@ function buildCombatant(overrides: Partial<Combatant> = {}): Combatant {
   return buildTestCombatant({ name: 'Ashen', ...overrides });
 }
 
-const withTagResistance = (resistances: Partial<StatusEffectBlock>) =>
-  buildCombatant({
+function withTagResistance(resistances: Partial<StatusEffectBlock>) {
+  return buildCombatant({
     tagResistance: { ...defaultTagResistances(), ...resistances },
   });
+}
 
 describe('statusEffectTagResistance', () => {
   it('returns 0 when the effect has no tags', () => {

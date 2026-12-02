@@ -1,4 +1,3 @@
-import { StatDimension, StatShorthand } from '@helpers/hero/stat-dimension';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,8 +5,9 @@ import {
   input,
 } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
-import { StatOrder, type BaseStat, type StatBlock } from '@interfaces';
 import { FFSignedNumberPipe } from '@felfhenor/ui';
+import { StatDimension, StatShorthand } from '@helpers/hero/stat-dimension';
+import { type BaseStat, type StatBlock, StatOrder } from '@interfaces';
 
 @Component({
   selector: 'app-row-item-stats',

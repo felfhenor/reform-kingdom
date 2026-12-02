@@ -1,10 +1,3 @@
-import {
-  FFButtonComponent,
-  FFIconComponent,
-  ffModalOpen,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -13,7 +6,14 @@ import {
   inject,
 } from '@angular/core';
 import { RowTaskStatusComponent } from '@components/row-task-status/row-task-status.component';
+import {
+  FFButtonComponent,
+  FFIconComponent,
+  ffModalOpen,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { tasksWidgetEntries } from '@helpers/task/task.ui';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import type { TemplateRef } from '@angular/core';
 import {
@@ -13,6 +12,7 @@ import {
   jobAbilityValueLabel,
 } from '@helpers/hero/job-ability.ui';
 import type { JobAbilityRow } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 // Headless, like app-tooltip-skill-preview: callers hand `template()` to `[tp]`.
 @Component({

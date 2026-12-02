@@ -3,8 +3,8 @@ import { combatEventsMuted } from '@helpers/combat/combat-event-scope';
 import { combatantClearDelayedSkills } from '@helpers/combat/combat-skill-delay';
 import { playGameSFX } from '@helpers/engine/sfx';
 import type {
-  CombatHpChange,
   Combatant,
+  CombatHpChange,
   DamageEventVariant,
 } from '@interfaces';
 import { clamp } from 'es-toolkit/compat';

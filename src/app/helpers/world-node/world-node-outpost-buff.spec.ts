@@ -1,16 +1,16 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import { OUTPOST_TRAVEL_SPEED_BONUS_PER_LEVEL } from '@helpers/config';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
-import { globalEffectSumsState, globalEffectsState } from '@helpers/state-game';
+import { globalEffectsState, globalEffectSumsState } from '@helpers/state-game';
 import {
   outpostBuffEffects,
   outpostBuffRefresh,
 } from '@helpers/world-node/world-node-outpost-buff';
 import type { GlobalEffectId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const now = 500;
 const buff = ensureGlobalEffect({
@@ -28,7 +28,9 @@ function seedOutpost(level: number, activeEffect = false): void {
   });
 }
 
-const refresh = (mapName: string) => inTick(() => outpostBuffRefresh(mapName));
+function refresh(mapName: string) {
+  return inTick(() => outpostBuffRefresh(mapName));
+}
 
 beforeEach(() => {
   seedContent([buff]);

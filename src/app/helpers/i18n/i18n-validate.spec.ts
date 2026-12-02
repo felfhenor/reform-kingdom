@@ -1,6 +1,7 @@
-import { i18nLanguageLayer } from '@/testing/i18n';
 import { i18nValidate } from '@helpers/i18n/i18n-validate';
 import { describe, expect, it } from 'vitest';
+
+import { i18nLanguageLayer } from '@/testing/i18n';
 
 const ENGLISH_UI = { 'log.drop': '{{ item }} dropped.' };
 const FIREBALL = {
@@ -8,8 +9,9 @@ const FIREBALL = {
   techniques: [{ combatMessage: '**{{ a }}** burns' }],
   power: 5,
 };
-const english = (type: string, name: string) =>
-  type === 'skill' && name === 'Fireball' ? FIREBALL : undefined;
+function english(type: string, name: string) {
+  return type === 'skill' && name === 'Fireball' ? FIREBALL : undefined;
+}
 
 describe('i18nValidate', () => {
   it('accepts a matching translation', () => {

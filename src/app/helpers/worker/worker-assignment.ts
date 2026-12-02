@@ -1,8 +1,7 @@
 import { getEntry } from '@helpers/content/content';
 import { travelPathBaseTotalTicks } from '@helpers/hero/travel-cost-base';
-import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
-import { travelPathFrom } from '@helpers/pathfinding/pathfinding-travel';
 import { isMaterialDiscovered } from '@helpers/item/materials';
+import { travelPathFrom } from '@helpers/pathfinding/pathfinding-travel';
 import {
   isWorkerCombatNode,
   isWorkerCombatNodeUnlocked,
@@ -14,6 +13,7 @@ import {
 } from '@helpers/worker/worker-crafting';
 import { workerStatsForLevel } from '@helpers/worker/worker-progression';
 import { workerGatherNodeHasItem } from '@helpers/worker/worker-shared';
+import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
 import { kingdomNodeGet } from '@helpers/world-node/world-nodes';
 import type {
   RecipeContent,

@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { FFMotionService } from '@felfhenor/ui';
 import type { DamageEventVariant } from '@interfaces';
-import { sumBy } from 'es-toolkit/compat';
 import { animate, type DOMTarget, type JSAnimation } from 'animejs';
+import { sumBy } from 'es-toolkit/compat';
 
 // hold: fraction of the lifetime spent fully opaque; rise: px travelled; tilt: total random rotation range in degrees.
 const DAMAGE_NUMBER_PROFILES: Record<

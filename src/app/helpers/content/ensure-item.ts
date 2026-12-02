@@ -1,3 +1,4 @@
+import { ensureGlobalEffectEffect } from '@helpers/content/ensure-globaleffect';
 import { VALID_GAME_ELEMENTS } from '@helpers/content/ensure-helpers-constants';
 import {
   ensureArray,
@@ -11,7 +12,6 @@ import {
   ensureStats,
   ensureTagResistances,
 } from '@helpers/content/ensure-helpers-stats';
-import { ensureGlobalEffectEffect } from '@helpers/content/ensure-globaleffect';
 import type {
   CollectibleContent,
   CollectibleId,

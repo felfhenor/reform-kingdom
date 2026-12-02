@@ -1,13 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import {
-  buildCaravanNodeState,
-  buildCharacter,
-  buildCombat,
-} from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { locationOf, seedWorldNodes } from '@/testing/world';
 import {
   ensureCaravan,
   ensureCaravanTrader,
@@ -28,6 +18,16 @@ import type {
   JobId,
   TownId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import {
+  buildCaravanNodeState,
+  buildCharacter,
+  buildCombat,
+} from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { locationOf, seedWorldNodes } from '@/testing/world';
 
 type DiscordWindow = Window & {
   discordRPCStatus?: DiscordPresenceOpts;
@@ -66,7 +66,9 @@ function withEffect(effect: GlobalEffectContent) {
     state.globalEffects.push({ ...effect, startTick: 0, expiresAtTick: 999 });
 }
 
-const status = () => (window as DiscordWindow).discordRPCStatus ?? {};
+function status() {
+  return (window as DiscordWindow).discordRPCStatus ?? {};
+}
 
 // Updates the presence for a game seeded by `edit`, standing at `standingAt` (or off any node).
 function presenceFor(

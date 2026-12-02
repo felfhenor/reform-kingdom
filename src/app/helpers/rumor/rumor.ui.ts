@@ -1,17 +1,17 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import {
   caravanTraderMapNames,
   isTraderDiscovered,
 } from '@helpers/caravan/caravan';
 import { travelEtaSecondsTo } from '@helpers/hero/travel';
 import { travelCanStartTo } from '@helpers/hero/travel.ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { regionNameForMap } from '@helpers/lore/region-intro';
 import {
   isRumorBought,
   rumorNodeName,
-  rumorsSold,
   rumorSprite,
+  rumorsSold,
   rumorTraders,
 } from '@helpers/rumor/rumor';
 import { isPartyAtNode } from '@helpers/world';

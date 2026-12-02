@@ -1,6 +1,6 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoice } from '@helpers/rng';

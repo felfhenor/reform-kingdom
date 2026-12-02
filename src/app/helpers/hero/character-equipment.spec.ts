@@ -2,14 +2,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/task/task-events');
 
-import { captureAnalyticsEvents } from '@/testing/analytics';
-import {
-  buildCharacter,
-  buildCombat,
-  buildEquipmentItem,
-} from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
@@ -44,6 +36,15 @@ import type {
   JobId,
   SkillTreeNodeId,
 } from '@interfaces';
+
+import { captureAnalyticsEvents } from '@/testing/analytics';
+import {
+  buildCharacter,
+  buildCombat,
+  buildEquipmentItem,
+} from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
 
 const jobId = 'job-warrior' as JobId;
 const hatlessJobId = 'job-hatless' as JobId;
@@ -121,7 +122,9 @@ function seedHero(
   return character;
 }
 
-const inCombat = (state: GameState) => (state.world.combat = buildCombat());
+function inCombat(state: GameState) {
+  return (state.world.combat = buildCombat());
+}
 
 function jala(): Character {
   return worldPartyState()[0];

@@ -1,5 +1,5 @@
-import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { getEntry } from '@helpers/content/content';
+import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { discoveredMaterialsState, materialsState } from '@helpers/state-game';
 import type {
   ItemContent,

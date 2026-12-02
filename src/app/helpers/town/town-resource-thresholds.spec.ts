@@ -1,8 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { ensureTown } from '@helpers/content/ensure-town';
 import {
@@ -16,6 +11,11 @@ import type {
   TownId,
   TownMaterialThreshold,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
 
 const oreId = 'copper-ore' as ItemId;
 const gold = ensureItem({ id: 'gold' as ItemId, name: 'Gold Coin' });

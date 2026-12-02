@@ -1,7 +1,3 @@
-import { FFBlankSlateComponent, FFButtonComponent } from '@felfhenor/ui';
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -13,9 +9,12 @@ import {
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
+import { FFBlankSlateComponent, FFButtonComponent } from '@felfhenor/ui';
 import { notifyError } from '@helpers/engine/notify';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
 import { setGamePlayView } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   raidBuyoff,
   raidBuyoffOptions,
@@ -39,6 +38,7 @@ import type {
   TownRaidBuyoffOption,
   TownRaidCombatantRow,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-town-raid',

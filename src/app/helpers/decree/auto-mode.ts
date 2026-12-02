@@ -30,9 +30,9 @@ import { gatheringStop, isGathering } from '@helpers/item/gathering';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import {
   worldAutoModeState,
+  worldCombatState,
   worldGatheringState,
   worldTravelState,
-  worldCombatState,
 } from '@helpers/state-game';
 import { raidEngageCombat } from '@helpers/town/raid/town-raid-combat';
 import { homeNodeGet, isPlayerAtHome } from '@helpers/town/town-spawn';

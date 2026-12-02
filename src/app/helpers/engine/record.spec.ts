@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
-
 import { recordPrune } from '@helpers/engine/record';
+import { describe, expect, it } from 'vitest';
 
 describe('recordPrune', () => {
   it('keeps only the keys the predicate accepts, without mutating the input', () => {

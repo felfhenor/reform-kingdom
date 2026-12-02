@@ -2,24 +2,6 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/decree/decree-route');
 
-import { buildCharacter } from '@/testing/builders';
-import {
-  decreeClause,
-  explore,
-  grove,
-  hurtAndWaiting,
-  mystical,
-  mysticalUp,
-  nodeFailures,
-  partyAt,
-  raidOn,
-  seedDecreeWorld,
-  standingAt,
-  stocked,
-  town,
-  useStubDecreeRoutes,
-  withEdits,
-} from '@/testing/decree';
 import {
   CHARACTER_MAX_LEVEL,
   LEVEL_UP_NODE_FAILURE_LIMIT,
@@ -48,6 +30,25 @@ import type {
   ItemId,
 } from '@interfaces';
 
+import { buildCharacter } from '@/testing/builders';
+import {
+  decreeClause,
+  explore,
+  grove,
+  hurtAndWaiting,
+  mystical,
+  mysticalUp,
+  nodeFailures,
+  partyAt,
+  raidOn,
+  seedDecreeWorld,
+  standingAt,
+  stocked,
+  town,
+  useStubDecreeRoutes,
+  withEdits,
+} from '@/testing/decree';
+
 useStubDecreeRoutes();
 
 const wood = 'wood' as ItemId;
@@ -55,7 +56,9 @@ const stone = 'stone' as ItemId;
 const bone = 'bone' as ItemId;
 
 const found = 'found-gem' as CollectibleId;
-const looted = (state: GameState) => applyCollectibleGrant(state, found, 1);
+function looted(state: GameState) {
+  return applyCollectibleGrant(state, found, 1);
+}
 
 const finish = decreeClause({
   type: 'FinishUnfinishedAreas',
@@ -67,13 +70,14 @@ const autoFarm = decreeClause({
   type: 'AutoFarmNode',
   nodeName: 'Forest Ruins',
 });
-const farm = (nodeName = 'Forest Ruins') =>
-  decreeClause({
+function farm(nodeName = 'Forest Ruins') {
+  return decreeClause({
     type: 'FarmNode',
     nodeName,
     reward: { itemId: bone },
     targetQuantity: 5,
   });
+}
 
 describe('riskLevelOfExploreNode', () => {
   it('rates a node by its level range against the weakest hero', () => {

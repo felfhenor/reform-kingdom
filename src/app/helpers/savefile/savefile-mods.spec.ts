@@ -1,4 +1,3 @@
-import { seedContent } from '@/testing/content';
 import { contentSnapshotBase, getEntry } from '@helpers/content/content';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { defaultGameState } from '@helpers/defaults';
@@ -10,6 +9,8 @@ import {
 } from '@helpers/savefile/savefile-mods';
 import type { IsContentItem, ItemId, ModBundle, ModRef } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
 
 function installed(version: string, items: Partial<IsContentItem>[] = []) {
   const bundle: ModBundle = {

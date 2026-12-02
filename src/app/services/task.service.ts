@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-
 import { tasksAnnounceCompleted } from '@helpers/task/task-complete.ui';
 import { tasksCompleted$ } from '@helpers/task/task-completed';
 

@@ -37,6 +37,7 @@ import type {
   TownNodeState,
   TradeskillId,
 } from '@interfaces';
+
 import {
   buildTownCraftQueueEntry,
   buildTownNodeState,

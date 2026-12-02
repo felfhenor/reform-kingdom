@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { TOWN_SPECIALTY_PRIORITY_TICK_INTERVAL } from '@helpers/config';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
@@ -20,6 +18,8 @@ import type {
   TownNodeState,
   TownSpecialtyPriorityEntry,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildTownCraftQueueEntry,
   buildTownNodeState,
@@ -73,10 +73,12 @@ function priorityAfterTick(): TownSpecialtyPriorityEntry[] {
   return townSpecialtyPriority(townId);
 }
 
-const ringFailure = (failureCount: number) => ({
-  recipeId: ringRecipe.id,
-  failureCount,
-});
+function ringFailure(failureCount: number) {
+  return {
+    recipeId: ringRecipe.id,
+    failureCount,
+  };
+}
 
 describe('townSpecialtyPriority', () => {
   it('reads the stored list, or nothing for a town never visited', () => {

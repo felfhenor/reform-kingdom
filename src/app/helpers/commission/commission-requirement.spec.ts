@@ -1,9 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { buildEquipmentItem, buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import {
   buildCommissionRequirementEntries,
   commissionOfferReputationReward,
@@ -16,8 +10,8 @@ import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
@@ -43,6 +37,12 @@ import type {
   RecipeId,
   TownId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildEquipmentItem, buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const townId = 'larsia' as TownId;
 const stick = ensureItem({
@@ -65,11 +65,13 @@ function offer(
 
 const sticks: CommissionRequirement = { itemId: stick.id, quantity: 100 };
 const swords: CommissionRequirement = { equipmentId: sword.id, quantity: 1 };
-const kills = (progress: number): CommissionRequirement => ({
-  monsterId: worm.id,
-  quantity: 5,
-  progress,
-});
+function kills(progress: number): CommissionRequirement {
+  return {
+    monsterId: worm.id,
+    quantity: 5,
+    progress,
+  };
+}
 
 function seedOwned(stickCount: number, swordCount = 0, reputationTier = 0) {
   seedGamestate((state) => {

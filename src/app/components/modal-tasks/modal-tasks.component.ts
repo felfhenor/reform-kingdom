@@ -1,4 +1,6 @@
-import { TPipe } from '@pipes/t.pipe';
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import {
   FFBarProgressComponent,
   FFButtonComponent,
@@ -9,16 +11,14 @@ import {
   FFModalComponent,
   FFTextNumberTweenComponent,
 } from '@felfhenor/ui';
-import { DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
-import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
-import { tasksClaim } from '@helpers/task/task-claim.ui';
 import {
   taskNodeLocate,
   taskRowViewModels,
   tasksClaimableIds,
 } from '@helpers/task/task.ui';
+import { tasksClaim } from '@helpers/task/task-claim.ui';
 import type { TaskId, WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-tasks',

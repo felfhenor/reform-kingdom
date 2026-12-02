@@ -1,7 +1,3 @@
-import { StatShorthand } from '@helpers/hero/stat-dimension';
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { TPipe } from '@pipes/t.pipe';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -10,10 +6,14 @@ import {
   input,
 } from '@angular/core';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
-import { elementalKindLabel } from '@helpers/combat/combat-element';
-import { t } from '@helpers/i18n/i18n';
 import { TippyDirective } from '@felfhenor/ui';
+import { elementalKindLabel } from '@helpers/combat/combat-element';
+import { StatShorthand } from '@helpers/hero/stat-dimension';
+import { t } from '@helpers/i18n/i18n';
 import type { SkillTechniqueKind, SkillTechniquePreview } from '@interfaces';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 
 const kindClasses: Record<SkillTechniqueKind, string> = {
   Damage: 'text-error',

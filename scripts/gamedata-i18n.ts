@@ -1,4 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import {
+  i18nContentFields,
+  i18nTiledObjectNames,
+} from '@helpers/i18n/i18n-fields';
 import { i18nLanguageParse, i18nPluralKeys } from '@helpers/i18n/i18n-parse';
 import { i18nValidate } from '@helpers/i18n/i18n-validate';
 import type { I18nLanguageData, I18nLanguageInfo } from '@interfaces';
@@ -7,14 +11,10 @@ import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
 import path from 'path';
 import rec from 'recursive-readdir';
-import { CONTENT_OUT_DIR } from './content-out-dir';
-import {
-  i18nContentFields,
-  i18nTiledObjectNames,
-} from '@helpers/i18n/i18n-fields';
-import { writeJsonIfChanged } from './write-json-if-changed';
 
+import { CONTENT_OUT_DIR } from './content-out-dir';
 import { I18N_DIR } from './i18n-dir';
+import { writeJsonIfChanged } from './write-json-if-changed';
 const I18N_SOURCE_DIR = path.join('gamedata', I18N_DIR);
 const I18N_OUT_DIR = `${CONTENT_OUT_DIR}/i18n`;
 const BASE_LOCALE = 'en';

@@ -17,6 +17,7 @@ import {
   townReputationTierName,
 } from '@helpers/town/reputation/town-reputation';
 import type { TownId } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { buildTownNodeState } from '@/testing/builders';
 import { seedGamestate } from '@/testing/gamestate';

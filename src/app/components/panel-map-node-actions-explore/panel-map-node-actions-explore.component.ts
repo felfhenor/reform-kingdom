@@ -1,5 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { FFButtonComponent } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,10 +5,12 @@ import {
   input,
   output,
 } from '@angular/core';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { worldCombatState } from '@helpers/state-game';
 import { worldNodeExploreRandomIsAvailable } from '@helpers/world-node/world-node-encounter';
 import { worldNodeEncounterRandom } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-actions-explore',

@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   afterNextRender,
   ChangeDetectionStrategy,
@@ -14,6 +13,7 @@ import {
 } from '@felfhenor/ui';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { saveGameState } from '@helpers/state-game';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

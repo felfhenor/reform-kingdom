@@ -1,8 +1,4 @@
 import { formatNumber } from '@angular/common';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,11 +7,11 @@ import {
   LOCALE_ID,
   viewChild,
 } from '@angular/core';
-import { FFBlankSlateComponent, FFModalComponent } from '@felfhenor/ui';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
 import { SlotCaravanTokenTradeComponent } from '@components/slot-caravan-token-trade/slot-caravan-token-trade.component';
 import { SlotCaravanTradeComponent } from '@components/slot-caravan-trade/slot-caravan-trade.component';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
+import { FFBlankSlateComponent, FFModalComponent } from '@felfhenor/ui';
 import {
   caravanState,
   caravanTicksUntilReset,
@@ -39,18 +35,22 @@ import {
   caravanTradeUnlockOwned,
 } from '@helpers/caravan/caravan-trade-quantity';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
-import { commissionReroll } from '@helpers/commission/commission-reroll.ui';
 import { commissionRowViewModel } from '@helpers/commission/commission-fulfill.ui';
+import { commissionReroll } from '@helpers/commission/commission-reroll.ui';
 import { getEntry } from '@helpers/content/content';
 import { notifySuccess } from '@helpers/engine/notify';
 import { playSFX } from '@helpers/engine/sfx';
 import { activeCaravanNode } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
 import { worldNodeCaravan } from '@helpers/world-node/world-nodes';
 import type {
   CaravanTokenTradeRow,
   CaravanTraderContent,
   CaravanTradeRow,
 } from '@interfaces';
+import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-caravan-trade',

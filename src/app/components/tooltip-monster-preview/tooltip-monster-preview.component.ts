@@ -1,5 +1,3 @@
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import type { TemplateRef } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -8,9 +6,9 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { DetailMonsterSummaryComponent } from '@components/detail-monster-summary/detail-monster-summary.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
+import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { combatantFromMonster } from '@helpers/combat/combat-create';
 import {
   bestiaryCombatantSkills,
@@ -18,6 +16,8 @@ import {
   bestiaryMonsterSkills,
 } from '@helpers/kingdom/bestiary.ui';
 import type { Combatant, MonsterContent } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-tooltip-monster-preview',

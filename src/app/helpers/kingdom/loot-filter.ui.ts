@@ -1,7 +1,7 @@
-import { enumLabel, i18nList, t, tPlural } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
 import { LOOT_FILTER_DEFAULT_MIN_ITEM_LEVEL } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { enumLabel, i18nList, t, tPlural } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { isEquipmentDiscovered } from '@helpers/kingdom/armory';
 import { lootFiltersState, updateGamestate } from '@helpers/state-game';
 import type {

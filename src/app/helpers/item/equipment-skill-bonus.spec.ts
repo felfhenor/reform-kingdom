@@ -1,7 +1,5 @@
-import { seedContent } from '@/testing/content';
-import { buildEquipmentItem } from '@/testing/builders';
-import { defaultEquipment } from '@helpers/defaults';
 import { ensureEquipment } from '@helpers/content/ensure-item';
+import { defaultEquipment } from '@helpers/defaults';
 import { equipmentSkillStatBonuses } from '@helpers/item/equipment-skill-bonus';
 import type {
   EquipmentBlock,
@@ -9,6 +7,9 @@ import type {
   EquipmentId,
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 function buildContent(
   id: string,
@@ -21,8 +22,9 @@ function buildContent(
   });
 }
 
-const buildItem = (equipmentId: string) =>
-  buildEquipmentItem(equipmentId as EquipmentId);
+function buildItem(equipmentId: string) {
+  return buildEquipmentItem(equipmentId as EquipmentId);
+}
 
 const emptyEquipment = defaultEquipment();
 

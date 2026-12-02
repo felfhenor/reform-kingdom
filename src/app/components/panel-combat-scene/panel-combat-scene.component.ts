@@ -1,25 +1,3 @@
-import type { FFAlertColor } from '@felfhenor/ui';
-import {
-  FF_GAMEPAD_PRIORITY,
-  FFAlertComponent,
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  FFDisallowFocusDirective,
-  FFFocusMemoryDirective,
-  FFFocusService,
-  ffGamepadBindInspectTips,
-  ffGamepadOn,
-  FFIconComponent,
-  FFListReflowDirective,
-  ffModalHasAnyOpen,
-  FFSlotIconBlankComponent,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -44,6 +22,24 @@ import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.c
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
 import { StatusElementPoolComponent } from '@components/status-element-pool/status-element-pool.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
+import type { FFAlertColor } from '@felfhenor/ui';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFAlertComponent,
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFDisallowFocusDirective,
+  FFFocusMemoryDirective,
+  FFFocusService,
+  ffGamepadBindInspectTips,
+  ffGamepadOn,
+  FFIconComponent,
+  FFListReflowDirective,
+  ffModalHasAnyOpen,
+  FFSlotIconBlankComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
+import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import {
   combatManualAction,
   combatManualActiveHero,
@@ -61,6 +57,8 @@ import {
 } from '@helpers/config';
 import { isMotionReduced } from '@helpers/engine/motion';
 import { playGameSFX, playSFX } from '@helpers/engine/sfx';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { combatNodeBackground } from '@helpers/world-node/world-node-background.ui';
 import type {
   Combat,
@@ -70,6 +68,8 @@ import type {
   CombatManualSkillOption,
   ElementVerdict,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 // The battle view of a manual fight: shows `liveCombat`, holds each resolved turn on screen, and emits the player's picks.

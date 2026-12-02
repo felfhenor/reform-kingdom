@@ -1,9 +1,10 @@
-import { seedContent } from '@/testing/content';
-import { i18nLanguageLayer } from '@/testing/i18n';
 import { contentSnapshotBase } from '@helpers/content/content';
 import { i18nStaleDrop, i18nStaleFields } from '@helpers/i18n/i18n-stale';
 import type { IsContentItem } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { i18nLanguageLayer } from '@/testing/i18n';
 
 const shrine = {
   id: 'shrine',

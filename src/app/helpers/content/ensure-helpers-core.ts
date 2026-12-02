@@ -39,7 +39,7 @@ export function ensureItemQuantity(
 // without fighting function parameter variance here.
 export function ensureArray<T>(
   items: unknown,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- raw content before it is ensured
   ensureItemFn: (item: any) => T,
 ): T[] {
   if (!Array.isArray(items)) return [];

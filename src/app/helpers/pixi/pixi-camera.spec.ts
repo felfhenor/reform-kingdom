@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   cameraBoundsCalculate,
   cameraOffsetFromDrag,
@@ -7,6 +5,7 @@ import {
   tileToScreenPosition,
   viewportTilesCalculate,
 } from '@helpers/pixi/pixi-camera';
+import { describe, expect, it } from 'vitest';
 
 describe('cameraBoundsCalculate', () => {
   it('should extend half a tile past each edge when the map exceeds the viewport', () => {

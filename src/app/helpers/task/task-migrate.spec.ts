@@ -1,9 +1,9 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureTask } from '@helpers/content/ensure-task';
 import { defaultGameState } from '@helpers/defaults';
 import { retrofitTasks } from '@helpers/task/task-migrate';
 import type { IsContentItem, ItemId, TaskId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 

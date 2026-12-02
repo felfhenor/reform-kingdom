@@ -2,8 +2,8 @@
 // Finds literal player-facing messages passed to notify/log helpers, and with --write moves them into gamedata/i18n/en/ui.yml.
 // Usage: npm run i18n:extract-messages -- [--write] [path filter]
 import fs from 'fs';
-import path from 'path';
 import * as yaml from 'js-yaml';
+import path from 'path';
 import ts from 'typescript';
 
 const ROOT = path.resolve('src/app');

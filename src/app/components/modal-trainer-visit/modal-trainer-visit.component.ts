@@ -1,17 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import {
-  FF_GAMEPAD_PRIORITY,
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFFocusOnChangeDirective,
-  FFFocusRowDirective,
-  FFListRowDirective,
-  FFModalComponent,
-  FFSlotIconBlankComponent,
-} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,11 +8,23 @@ import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
+import {
+  FF_GAMEPAD_PRIORITY,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFocusOnChangeDirective,
+  FFFocusRowDirective,
+  FFListRowDirective,
+  FFModalComponent,
+  FFSlotIconBlankComponent,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import { activeTrainerNode } from '@helpers/engine/ui';
+import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { worldPartyState } from '@helpers/state-game';
 import { isPartyAtTrainer } from '@helpers/trainer/trainer';
-import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
 import { trainerTeach, trainerVisitRows } from '@helpers/trainer/trainer.ui';
 import { worldNodeTrainer } from '@helpers/world-node/world-nodes';
 import type {
@@ -35,6 +33,8 @@ import type {
   JobContent,
   TrainerTeachingRow,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-trainer-visit',

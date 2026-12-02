@@ -1,6 +1,6 @@
+import { tradeskillBuilding } from '@helpers/crafting/tradeskill';
 import { t } from '@helpers/i18n/i18n';
 import { contentNameById } from '@helpers/i18n/i18n-content';
-import { tradeskillBuilding } from '@helpers/crafting/tradeskill';
 import { armoryHasRoom } from '@helpers/kingdom/armory';
 import { isFelDefeated, isRunLost } from '@helpers/lore/outro';
 import { workersState } from '@helpers/state-game';

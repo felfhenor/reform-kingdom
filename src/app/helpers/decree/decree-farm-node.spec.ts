@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
   farmableExploreNodes,
@@ -14,6 +12,8 @@ import type {
   RecipeId,
   WorkerId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import { explore, mystical, seedDecreeWorld } from '@/testing/decree';
 import { seedGamestate } from '@/testing/gamestate';

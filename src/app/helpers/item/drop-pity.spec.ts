@@ -6,9 +6,6 @@ vi.mock('@helpers/rng', async (importOriginal) => {
   return { ...actual, rngNumberRange: vi.fn(actual.rngNumberRange) };
 });
 
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
@@ -19,6 +16,10 @@ import {
 import { rngNumberRange } from '@helpers/rng';
 import { dropPityState } from '@helpers/state-game';
 import type { CollectibleId } from '@interfaces';
+
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const nodeName = 'Forest Ruins';
 const clam = ensureDroppedReward({

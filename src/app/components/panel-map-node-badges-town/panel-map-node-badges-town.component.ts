@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,6 +12,7 @@ import {
 } from '@helpers/town/reputation/town-reputation';
 import { worldNodeTown } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-badges-town',

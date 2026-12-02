@@ -1,15 +1,4 @@
 import {
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  ffGamepadOn,
-  FFSlotIconBlankComponent,
-  FFTileSelectedDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { enumLabel, t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -21,12 +10,21 @@ import {
 import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-value/row-equipment-sell-value.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  ffGamepadOn,
+  FFSlotIconBlankComponent,
+  FFTileSelectedDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import {
   defaultCombatStats,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import {
   equipmentItemBonusCombatStats,
   equipmentItemBonusResistances,
@@ -35,11 +33,13 @@ import {
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
-  EquipmentTypeToSlot,
   type EquipmentContent,
   type EquipmentItem,
   type EquipmentSlot,
+  EquipmentTypeToSlot,
 } from '@interfaces';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-slot-equipment',

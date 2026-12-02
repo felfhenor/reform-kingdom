@@ -1,19 +1,19 @@
-import { TPipe } from '@pipes/t.pipe';
+import { DecimalPipe } from '@angular/common';
 import {
   type AnimationCallbackEvent,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  type ElementRef,
   effect,
+  type ElementRef,
   inject,
   signal,
   viewChild,
 } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { FFAtlasImageComponent } from '@felfhenor/ui';
 import { achievementCardIsHeld } from '@helpers/achievement/achievement-announce.ui';
 import type { AchievementCard } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { AchievementService } from '@services/achievement.service';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';

@@ -1,20 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
-import { TPipe } from '@pipes/t.pipe';
-import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
-import {
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  ffGamepadConfirmFirst,
-  FFIconHelpComponent,
-  FFIconNoteComponent,
-  FFInputPromptComponent,
-  FFInputService,
-  FFPadActionDirective,
-  FFSlotIconBlankComponent,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -28,14 +11,31 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  ffGamepadConfirmFirst,
+  FFIconHelpComponent,
+  FFIconNoteComponent,
+  FFInputPromptComponent,
+  FFInputService,
+  FFPadActionDirective,
+  FFSlotIconBlankComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
+import { decreeClauseSummary } from '@helpers/decree/decree.ui';
 import { farmNodeRewardQuantity } from '@helpers/decree/decree-farm-node';
 import { farmNodeActiveWarning } from '@helpers/decree/decree-farm-node.ui';
-import { decreeClauseSummary } from '@helpers/decree/decree.ui';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import type { DecreeClause, ItemContent, RewardContentInfo } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { AnimationService } from '@services/animation.service';
+import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 const FAILURE_WARNING_THRESHOLD = 3;
 

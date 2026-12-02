@@ -1,24 +1,18 @@
-import {
-  contentName,
-  contentShorthand,
-  nodeNameText,
-} from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { combatantDisplayName } from '@helpers/combat/combat-create';
 import { signal } from '@angular/core';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import { combatantHealthBar } from '@helpers/combat/combat-combatant-hp.ui';
+import { combatantDisplayName } from '@helpers/combat/combat-create';
+import { skillElementVerdict } from '@helpers/combat/combat-element-verdict';
 import {
   combatAutomationAllowedAt,
   combatIsManual,
   combatManualAwaitingOrders,
   combatManualSkillUsable,
 } from '@helpers/combat/combat-manual';
-import { skillElementVerdict } from '@helpers/combat/combat-element-verdict';
 import { combatantSkillOnCooldown } from '@helpers/combat/combat-skill-cooldown';
-import { combatCombatantSkillEpCost } from '@helpers/combat/combat-stats';
 import { combatantSkillCharging } from '@helpers/combat/combat-skill-delay';
 import { combatantChargingSkillPreviews } from '@helpers/combat/combat-skill-delay.ui';
+import { combatCombatantSkillEpCost } from '@helpers/combat/combat-stats';
 import { combatantStatusEffectPreviews } from '@helpers/combat/combat-statuseffects.ui';
 import {
   combatantSkills,
@@ -32,8 +26,14 @@ import {
 import { getEntry } from '@helpers/content/content';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { skillTechniqueNumTargets } from '@helpers/hero/skill';
-import { skillRequiredWeaponTypesLabel } from '@helpers/hero/skill-preview';
 import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
+import { skillRequiredWeaponTypesLabel } from '@helpers/hero/skill-preview';
+import { t } from '@helpers/i18n/i18n';
+import {
+  contentName,
+  contentShorthand,
+  nodeNameText,
+} from '@helpers/i18n/i18n-content';
 import { isMonsterAnalyzed } from '@helpers/kingdom/bestiary';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { updateGamestate, worldCombatState } from '@helpers/state-game';
@@ -45,8 +45,8 @@ import type {
   CombatManualSkillOption,
   CombatManualTurnSlot,
   CombatTurn,
-  EncounterContent,
   ElementVerdict,
+  EncounterContent,
   EncounterRandomContent,
   EquipmentSkill,
   EquipmentSkillContentTechnique,

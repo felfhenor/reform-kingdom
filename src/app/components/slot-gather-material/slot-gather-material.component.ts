@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -6,14 +5,14 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
+import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import {
   FFAllowFocusDirective,
   FFAtlasImageComponent,
   FFIconUnknownComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
-import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { getEntry } from '@helpers/content/content';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
@@ -27,6 +26,7 @@ import type {
   TradeskillContent,
   WorldNodeEntry,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-slot-gather-material',

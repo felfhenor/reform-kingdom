@@ -1,12 +1,4 @@
 import {
-  FFAllowFocusDirective,
-  FFButtonComponent,
-  ffGamepadOn,
-  FFTileSelectedDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -19,6 +11,14 @@ import { RowEquipmentSellValueComponent } from '@components/row-equipment-sell-v
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
+import {
+  FFAllowFocusDirective,
+  FFButtonComponent,
+  ffGamepadOn,
+  FFTileSelectedDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
+import { t } from '@helpers/i18n/i18n';
 import {
   equipmentItemBonusCombatStats,
   equipmentItemBonusResistances,

@@ -1,3 +1,7 @@
+import { getEntry } from '@helpers/content/content';
+import { defaultGlobalEffectSums } from '@helpers/defaults';
+import { edictEntry, edictSeatBoons } from '@helpers/edict/edict';
+import { characterRecalculateStats } from '@helpers/hero/party';
 import {
   CombatStatDimension,
   StatShorthand,
@@ -5,14 +9,10 @@ import {
 } from '@helpers/hero/stat-dimension';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { contentNameById } from '@helpers/i18n/i18n-content';
-import { getEntry } from '@helpers/content/content';
-import { defaultGlobalEffectSums } from '@helpers/defaults';
-import { edictEntry, edictSeatBoons } from '@helpers/edict/edict';
-import { characterRecalculateStats } from '@helpers/hero/party';
 import {
   type CollectibleContent,
-  type CombatStat,
   type CollectibleId,
+  type CombatStat,
   type GameStat,
   type GameState,
   type GlobalEffect,

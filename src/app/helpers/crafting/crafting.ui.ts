@@ -1,4 +1,3 @@
-import { contentNameById, contentShortName } from '@helpers/i18n/i18n-content';
 import { getEntry } from '@helpers/content/content';
 import { craftQueueTicksRemaining } from '@helpers/crafting/crafting';
 import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
@@ -10,12 +9,13 @@ import {
   tradeskillBuilding,
   tradeskillIdForName,
 } from '@helpers/crafting/tradeskill';
-import { ALL_TRADESKILLS } from '@interfaces';
+import { contentNameById, contentShortName } from '@helpers/i18n/i18n-content';
 import type {
   CraftingStatusEntry,
   RecipeContent,
   Tradeskill,
 } from '@interfaces';
+import { ALL_TRADESKILLS } from '@interfaces';
 import { sumBy } from 'es-toolkit/compat';
 
 // Denominator for the queue progress bar.

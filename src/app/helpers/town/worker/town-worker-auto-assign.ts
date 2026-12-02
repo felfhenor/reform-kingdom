@@ -1,10 +1,10 @@
 import { getEntry } from '@helpers/content/content';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { townSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
   townItemPriorityMap,
   townItemPriorityWeightFromMap,
 } from '@helpers/town/crafting/town-craft-priority-weight';
-import { townSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
   townMaterialAtOrAboveThreshold,
   townMaterialThreshold,

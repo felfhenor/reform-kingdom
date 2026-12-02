@@ -1,11 +1,4 @@
 import {
-  FFButtonComponent,
-  ffGamepadBlockBehindOverlay,
-  ffHotkeysBlockOutside,
-  FFIconHelpComponent,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -15,6 +8,12 @@ import {
   viewChild,
 } from '@angular/core';
 import { PanelCombatSceneComponent } from '@components/panel-combat-scene/panel-combat-scene.component';
+import {
+  FFButtonComponent,
+  ffGamepadBlockBehindOverlay,
+  ffHotkeysBlockOutside,
+  FFIconHelpComponent,
+} from '@felfhenor/ui';
 import { combatLog } from '@helpers/combat/combat-log';
 import { combatIsManual } from '@helpers/combat/combat-manual';
 import {
@@ -26,8 +25,9 @@ import { isGameloopPaused } from '@helpers/gameloop';
 import { worldCombatState } from '@helpers/state-game';
 import { setOption } from '@helpers/state-options';
 import type { CombatManualAction } from '@interfaces';
-import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 // The world's Taskmaster fight: the combat scene full-screen, plus pausing, hotkeys and Flee.
 @Component({

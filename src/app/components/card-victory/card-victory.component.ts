@@ -1,10 +1,4 @@
 import {
-  FFButtonComponent,
-  ffGamepadBlockBehindOverlay,
-  ffHotkeysBlockOutside,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
@@ -15,7 +9,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
+import {
+  FFButtonComponent,
+  ffGamepadBlockBehindOverlay,
+  ffHotkeysBlockOutside,
+} from '@felfhenor/ui';
 import { victoryPopupDismiss } from '@helpers/lore/outro.ui';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

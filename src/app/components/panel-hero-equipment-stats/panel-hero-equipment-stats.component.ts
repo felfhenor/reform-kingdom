@@ -1,14 +1,3 @@
-import {
-  CombatStatDimension,
-  ElementBoonDimension,
-  ElementResistanceDimension,
-  MonsterTypeDimension,
-  StatDimension,
-  StatInformation,
-  StatShorthand,
-  StatusEffectTagDimension,
-} from '@helpers/hero/stat-dimension';
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -19,7 +8,18 @@ import {
 } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import { RowElementChargesComponent } from '@components/row-element-charges/row-element-charges.component';
+import { ffInjectTweenedNumber, TippyDirective } from '@felfhenor/ui';
 import { combatStatsForCharacter } from '@helpers/combat/combat-stats';
+import {
+  CombatStatDimension,
+  ElementBoonDimension,
+  ElementResistanceDimension,
+  MonsterTypeDimension,
+  StatDimension,
+  StatInformation,
+  StatShorthand,
+  StatusEffectTagDimension,
+} from '@helpers/hero/stat-dimension';
 import {
   characterMonsterTypeDamageTotals,
   characterTagResistances,
@@ -30,16 +30,16 @@ import {
   equipmentGearElements,
 } from '@helpers/item/equipment-element';
 import {
-  StatOrder,
   type BaseStat,
   type Character,
   type CombatStat,
   type GameElement,
   type MonsterType,
   type StatDisplayDimension,
+  StatOrder,
   type StatusEffectTag,
 } from '@interfaces';
-import { ffInjectTweenedNumber, TippyDirective } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-hero-equipment-stats',

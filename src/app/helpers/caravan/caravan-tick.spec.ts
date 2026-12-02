@@ -1,5 +1,3 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import {
   caravanProcessTick,
   caravanWeightedSample,
@@ -25,6 +23,8 @@ import type {
   ItemId,
   RecipeId,
 } from '@interfaces';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { buildCaravanNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

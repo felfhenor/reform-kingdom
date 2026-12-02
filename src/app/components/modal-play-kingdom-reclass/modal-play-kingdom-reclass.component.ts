@@ -1,12 +1,3 @@
-import {
-  FFButtonComponent,
-  FFModalComponent,
-  ffModalIsOpen,
-  FFSelectDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
-import { contentName } from '@helpers/i18n/i18n-content';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -26,6 +17,12 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
+import {
+  FFButtonComponent,
+  FFModalComponent,
+  ffModalIsOpen,
+  FFSelectDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import {
   characterReclassCost,
@@ -40,12 +37,13 @@ import {
   characterCurrentRegalia,
   regaliaMatchesCharacter,
 } from '@helpers/hero/regalia';
+import { contentName } from '@helpers/i18n/i18n-content';
+import { goldCoinId, hasGold } from '@helpers/item/materials';
 import {
   globalEffectSumsState,
   regaliasState,
   worldPartyState,
 } from '@helpers/state-game';
-import { goldCoinId, hasGold } from '@helpers/item/materials';
 import type {
   Character,
   CharacterReclassPick,
@@ -57,6 +55,8 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
+import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy, sum } from 'es-toolkit/compat';
 

@@ -20,11 +20,11 @@ import { ledgerBackfill, ledgerMark } from '@helpers/engine/ledger';
 import { recordPrune } from '@helpers/engine/record';
 import { pruneInvalidBurstSkills } from '@helpers/hero/burst-skill';
 import { retrofitPartyXp } from '@helpers/hero/character-progress';
+import { pruneInvalidGlobalEffects } from '@helpers/hero/global-effect-prune';
 import {
   globalEffectSumsFor,
   recomputeGlobalEffectSums,
 } from '@helpers/hero/global-effect-state';
-import { pruneInvalidGlobalEffects } from '@helpers/hero/global-effect-prune';
 import { pruneInvalidPartyEquipment } from '@helpers/hero/party';
 import { stateRegaliaMigrate } from '@helpers/hero/regalia-state';
 import { characterSkillTreesMigrate } from '@helpers/hero/skill-tree';
@@ -39,8 +39,8 @@ import { applyMaterialDelta } from '@helpers/item/materials';
 import { pruneInvalidArmoryItems } from '@helpers/kingdom/armory';
 import { pruneInvalidActiveAstralProjectorSpells } from '@helpers/kingdom/astral-projector';
 import {
-  syncBestiaryAnalyzed,
   repairInvalidBestiaryLevels,
+  syncBestiaryAnalyzed,
 } from '@helpers/kingdom/bestiary';
 import { pruneInvalidLootFilters } from '@helpers/kingdom/loot-filter';
 import { getMap } from '@helpers/maps';

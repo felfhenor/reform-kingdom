@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
-
 import { townStockAffordable } from '@helpers/town/shop/town-trade';
+import { describe, expect, it } from 'vitest';
 
 describe('townStockAffordable', () => {
   it('is true when gold covers the price exactly or with room to spare', () => {

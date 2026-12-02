@@ -22,7 +22,9 @@ function manhattanDistance(
 
 // Scaled by the cheapest per-tile cost (not a flat 1) so the heuristic never overestimates remaining cost.
 function cheapestMoveCost(costs: number[][]): number {
-  return Math.min(...costs.flatMap((row) => row.filter((cost) => Number.isFinite(cost))));
+  return Math.min(
+    ...costs.flatMap((row) => row.filter((cost) => Number.isFinite(cost))),
+  );
 }
 
 function cheapestOpenNode(
@@ -43,9 +45,15 @@ function inBoundsNeighbors(
   width: number,
   height: number,
 ): { x: number; y: number }[] {
-  return NEIGHBOR_OFFSETS.map(([dx, dy]) => ({ x: point.x + dx, y: point.y + dy })).filter(
+  return NEIGHBOR_OFFSETS.map(([dx, dy]) => ({
+    x: point.x + dx,
+    y: point.y + dy,
+  })).filter(
     (neighbor) =>
-      neighbor.x >= 0 && neighbor.x < width && neighbor.y >= 0 && neighbor.y < height,
+      neighbor.x >= 0 &&
+      neighbor.x < width &&
+      neighbor.y >= 0 &&
+      neighbor.y < height,
   );
 }
 
@@ -119,12 +127,22 @@ export function weightedGridPathFind(
     closed.add(currentIndex);
 
     inBoundsNeighbors(current, width, height)
-      .filter((neighbor) => !closed.has(tileIndex(neighbor.x, neighbor.y, width)))
+      .filter(
+        (neighbor) => !closed.has(tileIndex(neighbor.x, neighbor.y, width)),
+      )
       .forEach((neighbor) => {
         const moveCost = costs[neighbor.y][neighbor.x];
         if (!Number.isFinite(moveCost)) return;
 
-        relaxNeighbor(current, neighbor, moveCost, width, gScore, cameFrom, open);
+        relaxNeighbor(
+          current,
+          neighbor,
+          moveCost,
+          width,
+          gScore,
+          cameFrom,
+          open,
+        );
       });
   }
 

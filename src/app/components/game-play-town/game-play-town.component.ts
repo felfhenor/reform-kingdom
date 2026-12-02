@@ -1,5 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -10,15 +8,16 @@ import {
 } from '@angular/core';
 import { BarTownReputationComponent } from '@components/bar-town-reputation/bar-town-reputation.component';
 import { ButtonTownHomeComponent } from '@components/button-town-home/button-town-home.component';
-import { FFCardPageComponent, FFSpotlightTargetDirective } from '@felfhenor/ui';
 import { PanelTownCraftingComponent } from '@components/panel-town-crafting/panel-town-crafting.component';
 import { PanelTownQuestsComponent } from '@components/panel-town-quests/panel-town-quests.component';
 import { PanelTownRaidComponent } from '@components/panel-town-raid/panel-town-raid.component';
 import { PanelTownShopComponent } from '@components/panel-town-shop/panel-town-shop.component';
 import { PanelTownWorkersComponent } from '@components/panel-town-workers/panel-town-workers.component';
+import { FFCardPageComponent, FFSpotlightTargetDirective } from '@felfhenor/ui';
 import { activeTownNode, setGamePlayView } from '@helpers/engine/ui';
-
 import { worldNodeTown } from '@helpers/world-node/world-nodes';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { ContentService } from '@services/content.service';
 
 @Component({

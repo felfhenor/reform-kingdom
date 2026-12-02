@@ -12,6 +12,7 @@ import {
 } from '@helpers/combat/combat-ambush';
 import { rngSucceedsChance } from '@helpers/rng';
 import type { Character, Combat } from '@interfaces';
+
 import { buildCombat, buildTestCombatant } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

@@ -1,15 +1,14 @@
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
 import {
   FFBlankSlateComponent,
   FFCardPageComponent,
   FFSpotlightTargetDirective,
 } from '@felfhenor/ui';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
-import { commissionReroll } from '@helpers/commission/commission-reroll.ui';
 import { commissionRowViewModel } from '@helpers/commission/commission-fulfill.ui';
+import { commissionReroll } from '@helpers/commission/commission-reroll.ui';
 import { nextCommissionResetAt } from '@helpers/commission/commission-reset.ui';
 import { formatDuration } from '@helpers/engine/timer';
 import { uiClockTick } from '@helpers/engine/ui';
@@ -22,6 +21,7 @@ import type {
   CommissionRowViewModel,
   TownCommissionRowViewModel,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-play-kingdom-commissions',

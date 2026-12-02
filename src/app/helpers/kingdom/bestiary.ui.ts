@@ -1,6 +1,7 @@
-import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
+import { monsterSkillsAtLevel } from '@helpers/combat/monster';
 import { getEntry } from '@helpers/content/content';
 import { rangeLabelAtLevel } from '@helpers/engine/leveled-range';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { rewardDisplayOrder } from '@helpers/item/loot';
 import {
   bestiaryMonsters,
@@ -12,7 +13,6 @@ import {
   monsterAnalyzeKillsRemaining,
   monsterSourceNodeNames,
 } from '@helpers/kingdom/bestiary';
-import { monsterSkillsAtLevel } from '@helpers/combat/monster';
 import {
   isRewardDiscovered,
   rewardContentInfo,

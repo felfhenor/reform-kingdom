@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
@@ -53,6 +51,8 @@ import type {
   TrainerTeachingId,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -142,10 +142,10 @@ function equipped(slots: Partial<EquipmentBlock>): EquipmentBlock {
   return { ...defaultEquipment(), ...slots };
 }
 
-const twoHanded = () => {
+function twoHanded() {
   const spearItem = item(spearId);
   return equipped({ Weapon: spearItem, Offhand: spearItem });
-};
+}
 
 beforeEach(() => seedContent(baseContent));
 

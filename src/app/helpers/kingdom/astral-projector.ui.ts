@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { getEntry } from '@helpers/content/content';
 import { timerTicksElapsed } from '@helpers/engine/timer';
@@ -7,6 +5,8 @@ import {
   applyGlobalEffectAdd,
   applyGlobalEffectRemove,
 } from '@helpers/hero/global-effect-state';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   applyMaterialDelta,
   getMaterialQuantity,
@@ -16,8 +16,8 @@ import {
   astralProjectorDuration,
   astralProjectorEntries,
   astralProjectorRequiredMaterials,
-  astralProjectorStrength,
   astralProjectorSpellToBeOverwritten,
+  astralProjectorStrength,
   isAstralProjectorCastable,
   isAstralProjectorCollectiblesMet,
 } from '@helpers/kingdom/astral-projector';

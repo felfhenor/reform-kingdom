@@ -1,11 +1,11 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { worldDiscoveriesState } from '@helpers/state-game';
 import {
   isWorldNodeDiscovered,
   worldNodeDiscover,
   worldNodeUndiscover,
 } from '@helpers/world-node/world-node-discovery';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import { captureNotifications } from '@/testing/notify';

@@ -1,6 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { NodeNamePipe } from '@pipes/node-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -9,19 +6,22 @@ import {
   inject,
   LOCALE_ID,
 } from '@angular/core';
+import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
+import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   FFBlankSlateComponent,
   FFListReflowDirective,
   FFModalComponent,
   ffModalIsOpen,
 } from '@felfhenor/ui';
-import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
-import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
-import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { getEntry } from '@helpers/content/content';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { worldNodeImprovementRows } from '@helpers/world-node/world-node-improvement.ui';
 import type { CostItem, ItemContent } from '@interfaces';
+import { NodeNamePipe } from '@pipes/node-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-improvements',

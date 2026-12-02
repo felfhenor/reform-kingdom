@@ -23,8 +23,8 @@ import {
   colosseumRunOne,
 } from '@helpers/colosseum/colosseum-run';
 import { colosseumSetupPrune } from '@helpers/colosseum/colosseum-setup';
-import { combatantDamageEvents } from '@helpers/combat/combat-damage-events';
 import { combatStep } from '@helpers/combat/combat';
+import { combatantDamageEvents } from '@helpers/combat/combat-damage-events';
 import { combatEventScopeRun } from '@helpers/combat/combat-event-scope';
 import {
   combatLog,
@@ -56,6 +56,7 @@ import type {
   MonsterId,
   SkillTreeNodeId,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
@@ -83,13 +84,14 @@ const attack = ensureSkill({
     }),
   ],
 });
-const job = (id: JobId, name: string, types: ('Bow' | 'Sword')[]) =>
-  ensureJob({
+function job(id: JobId, name: string, types: ('Bow' | 'Sword')[]) {
+  return ensureJob({
     id,
     name,
     baseStats: { ...defaultStats(), Health: 200, Energy: 20, Strength: 30 },
     equippableTypes: types,
   });
+}
 const rat = ensureMonster({
   id: 'rat' as MonsterId,
   name: 'Rat',

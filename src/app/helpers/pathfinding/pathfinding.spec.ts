@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureNodeOverride } from '@helpers/content/ensure-nodeoverride';
 import { setAllMaps } from '@helpers/maps';
 import {
@@ -10,16 +8,18 @@ import {
   tiledMapWalkabilityMatrix,
   tileIsOnPath,
 } from '@helpers/pathfinding/pathfinding';
-import { seedContent } from '@/testing/content';
-import { seedWorldNodes } from '@/testing/world';
 import type {
+  CollectibleId,
   GameMap,
+  NodeOverrideId,
   TiledLayer,
   TiledMap,
   TiledObject,
-  CollectibleId,
-  NodeOverrideId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { seedWorldNodes } from '@/testing/world';
 
 function buildObject(overrides: Partial<TiledObject>): TiledObject {
   return {

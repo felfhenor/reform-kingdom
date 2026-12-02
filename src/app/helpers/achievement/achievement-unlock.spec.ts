@@ -1,17 +1,17 @@
-import { describe, expect, it, onTestFinished, vi } from 'vitest';
-
 import {
   achievementIsUnlocked,
   achievementsAnnounced$,
   achievementsUnlock,
 } from '@helpers/achievement/achievement-unlock';
 import { ensureAchievement } from '@helpers/content/ensure-achievement';
-import { LEGACY_STORAGE_KEY, defaultLegacy } from '@helpers/legacy/legacy';
+import { defaultLegacy, LEGACY_STORAGE_KEY } from '@helpers/legacy/legacy';
 import type {
   AchievementAnnouncement,
   AchievementId,
   GameId,
 } from '@interfaces';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
+
 import { useLegacyStorage } from '@/testing/legacy';
 
 const store = useLegacyStorage();
@@ -19,10 +19,12 @@ const achievement = ensureAchievement({
   id: 'first' as AchievementId,
   name: 'First',
 });
-const earned = (unlockedAt: number) => ({
-  achievement,
-  unlock: { unlockedAt, runId: 'run' as GameId },
-});
+function earned(unlockedAt: number) {
+  return {
+    achievement,
+    unlock: { unlockedAt, runId: 'run' as GameId },
+  };
+}
 
 function announcements(): AchievementAnnouncement[] {
   const seen: AchievementAnnouncement[] = [];

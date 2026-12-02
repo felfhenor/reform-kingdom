@@ -19,8 +19,8 @@ import type {
 const slime = { monsterId: 'Slime' as MonsterId, weight: 3 };
 
 // Fixed ranges and a single-creature pool, so every roll is decided.
-const shrine = (overrides: Partial<EncounterRandomContent> = {}) =>
-  ensureEncounterRandom({
+function shrine(overrides: Partial<EncounterRandomContent> = {}) {
+  return ensureEncounterRandom({
     id: 'gobslime-shrine' as EncounterRandomId,
     levelRange: { min: 10, max: 20 },
     encounterRange: { min: 3, max: 3 },
@@ -28,6 +28,7 @@ const shrine = (overrides: Partial<EncounterRandomContent> = {}) =>
     creaturePool: [slime],
     ...overrides,
   });
+}
 
 describe('generateEncounterRandomFights', () => {
   it('rolls the fight count within the encounter range', () => {

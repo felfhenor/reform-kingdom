@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
-
 import { tutorialsState } from '@helpers/state-game';
 import {
   isTutorialSeen,
   tutorialMarkSeen,
   tutorialRearmProcessTick,
 } from '@helpers/tutorial/tutorial-seen';
+import { describe, expect, it } from 'vitest';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 

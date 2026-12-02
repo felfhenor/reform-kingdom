@@ -1,4 +1,3 @@
-import { t, tPlural } from '@helpers/i18n/i18n';
 import { combatantDamageEventEmit } from '@helpers/combat/combat-damage-events';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import {
@@ -12,6 +11,7 @@ import { heroLevelUpVfxEmit } from '@helpers/engine/hero-level-up-vfx';
 import { playGameSFX } from '@helpers/engine/sfx';
 import { characterStats, characterXpForLevel } from '@helpers/hero/party';
 import { skillTreeEarnedSp } from '@helpers/hero/skill-tree';
+import { t, tPlural } from '@helpers/i18n/i18n';
 import { globalEffectSumsState, updateGamestate } from '@helpers/state-game';
 import { taskEventLevelReached } from '@helpers/task/task-events';
 import type { Character, CharacterXpGain, Combatant } from '@interfaces';

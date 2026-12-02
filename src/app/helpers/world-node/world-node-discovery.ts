@@ -1,11 +1,11 @@
-import { nodeNameText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { notifySuccess } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { updateGamestate, worldDiscoveriesState } from '@helpers/state-game';
 
 export function isWorldNodeDiscovered(nodeName: string): boolean {

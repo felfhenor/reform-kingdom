@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   achievementEdictsCleared,
   achievementRunEarner,
@@ -14,6 +12,8 @@ import type {
   JobId,
   RunRecordHero,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildRunRecord } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 

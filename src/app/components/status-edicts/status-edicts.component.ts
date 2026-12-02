@@ -1,5 +1,3 @@
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -7,13 +5,15 @@ import {
   computed,
   inject,
 } from '@angular/core';
+import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import {
   FFAllowFocusDirective,
   FFAtlasImageComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
 import { edictsActive, edictsFragmentTotal } from '@helpers/edict/edict';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

@@ -1,6 +1,6 @@
 import { FF_PLACEHOLDER_PATTERN } from '@felfhenor/ui/core';
-import mustache from 'mustache';
 import { sortBy, uniq } from 'es-toolkit/compat';
+import mustache from 'mustache';
 
 // Log lines are HTML with `**bold**` and `@@id@@` tokens; names get bolded, so they can't carry `**` themselves.
 const FORBIDDEN_TEXT_PATTERN = /<\/?[A-Za-z!]|@@/;

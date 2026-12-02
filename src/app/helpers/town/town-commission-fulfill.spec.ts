@@ -1,9 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
 import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { applyMaterialDelta } from '@helpers/item/materials';
@@ -20,6 +14,12 @@ import type {
   TownCommissionSlotId,
   TownId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
 
 const townId = 'larsia' as TownId;
 const slotId = 'slot-1' as TownCommissionSlotId;

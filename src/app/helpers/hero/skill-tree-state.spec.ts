@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkill } from '@helpers/content/ensure-skill';
@@ -21,6 +19,8 @@ import type {
   RegaliaId,
   SkillTreeNodeId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -28,7 +28,9 @@ import { buildRegalia } from '@/testing/regalia';
 
 const jobId = 'tree-job' as JobId;
 const fluxId = 'memory-flux' as ItemId;
-const ids = (...names: string[]) => names as SkillTreeNodeId[];
+function ids(...names: string[]) {
+  return names as SkillTreeNodeId[];
+}
 
 const strike = ensureSkill({
   id: 'strike' as EquipmentSkillId,
@@ -106,8 +108,12 @@ function seed(
   return hero;
 }
 
-const live = () => gamestate().world.party[0];
-const regalia = () => gamestate().regalias.entries[0];
+function live() {
+  return gamestate().world.party[0];
+}
+function regalia() {
+  return gamestate().regalias.entries[0];
+}
 
 beforeEach(() => seedContent(content));
 

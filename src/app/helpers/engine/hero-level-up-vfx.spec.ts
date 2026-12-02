@@ -5,11 +5,11 @@ vi.mock('@felfhenor/ui/core', async (importOriginal) => ({
   ffIsPageVisible: vi.fn(),
 }));
 
+import { ffIsPageVisible } from '@felfhenor/ui/core';
 import {
   heroLevelUpVfx$,
   heroLevelUpVfxEmit,
 } from '@helpers/engine/hero-level-up-vfx';
-import { ffIsPageVisible } from '@felfhenor/ui/core';
 
 describe('heroLevelUpVfxEmit', () => {
   afterEach(() => {

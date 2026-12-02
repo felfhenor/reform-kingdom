@@ -1,4 +1,4 @@
-import { TPipe } from '@pipes/t.pipe';
+import { DecimalPipe } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   booleanAttribute,
@@ -8,11 +8,11 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { DecimalPipe } from '@angular/common';
 import { TippyDirective } from '@felfhenor/ui';
 import { characterSkillTreeAvailableSp } from '@helpers/hero/skill-tree';
-import { AnimationService } from '@services/animation.service';
 import type { Character } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
+import { AnimationService } from '@services/animation.service';
 
 // A component boundary, not an inline @if: Angular removes a reordered @for row late when its own view holds a nested leave animation.
 @Component({

@@ -1,5 +1,6 @@
 import type { EncounterContent } from '@interfaces';
 import type { Locator } from 'playwright';
+
 import type { TrailerContext } from './types';
 
 // Covers the whole chained encounter (each win starts the next fight), not just one fight.

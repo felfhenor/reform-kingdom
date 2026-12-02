@@ -1,9 +1,7 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
-import { ensureRegion } from '@helpers/content/ensure-region';
 import { ensureCollectible } from '@helpers/content/ensure-item';
+import { ensureRegion } from '@helpers/content/ensure-region';
 import { ensureRumor } from '@helpers/content/ensure-rumor';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import {
@@ -15,8 +13,8 @@ import {
   rumorRevealNodeName,
   rumorsHearable,
   rumorsSold,
-  rumorTraders,
   rumorTeaser,
+  rumorTraders,
 } from '@helpers/rumor/rumor';
 import type {
   CaravanTrade,
@@ -29,6 +27,8 @@ import type {
   RumorId,
   TrainerTeachingId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

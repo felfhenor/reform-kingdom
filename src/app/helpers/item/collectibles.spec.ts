@@ -15,6 +15,7 @@ import {
 import { gamestate } from '@helpers/state-game';
 import { taskEventCollectibleGained } from '@helpers/task/task-events';
 import type { CollectibleId } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

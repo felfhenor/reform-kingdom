@@ -4,8 +4,9 @@ import {
   combatantStartSkillCooldown,
   combatantTickSkillCooldowns,
 } from '@helpers/combat/combat-skill-cooldown';
-import { buildEquipmentSkill, buildTestCombatant } from '@/testing/builders';
 import { describe, expect, it } from 'vitest';
+
+import { buildEquipmentSkill, buildTestCombatant } from '@/testing/builders';
 
 describe('combat skill cooldowns', () => {
   it('blocks exactly the next N turns after the cast turn', () => {

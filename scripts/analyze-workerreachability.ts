@@ -9,6 +9,7 @@
  */
 
 import { runWorkerReachabilityAnalysis } from '@helpers/debug/analysis-workerreachability';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 
@@ -16,7 +17,9 @@ function main(): void {
   try {
     loadCompiledContentFromDisk();
     const result = runWorkerReachabilityAnalysis();
-    printAnalysisResult('analyze:workerreachability', result, { strict: false });
+    printAnalysisResult('analyze:workerreachability', result, {
+      strict: false,
+    });
   } catch (err) {
     console.error('Usage: ts-node scripts/analyze-workerreachability');
     console.error(

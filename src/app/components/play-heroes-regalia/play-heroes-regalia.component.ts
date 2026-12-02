@@ -1,6 +1,21 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { DecimalPipe, formatNumber, NgTemplateOutlet } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  LOCALE_ID,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
+import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
+import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
+import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
+import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
+import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import {
   FFBlankSlateComponent,
   FFButtonComponent,
@@ -12,32 +27,19 @@ import {
   FFSlotIconBlankComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { DecimalPipe, formatNumber, NgTemplateOutlet } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  LOCALE_ID,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { RowCombatOrderClauseComponent } from '@components/row-combat-order-clause/row-combat-order-clause.component';
-import { RowEquipmentItemSummaryComponent } from '@components/row-equipment-item-summary/row-equipment-item-summary.component';
-import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-summary.component';
-import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import { COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE } from '@helpers/combat/combat-order';
 import { REGALIA_MAX_PER_JOB, REGALIA_NAME_MAX_LENGTH } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
+import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import {
   heroesSelectCharacter,
   heroesSelectedCharacterId,
   heroesSubviewClear,
 } from '@helpers/engine/ui';
+import {
+  characterChosenBurstSkills,
+  characterJobLevel,
+} from '@helpers/hero/job';
 import {
   characterJobRegalias,
   regaliaAppliedCharacter,
@@ -50,34 +52,32 @@ import {
   regaliaRemove,
   regaliaRename,
 } from '@helpers/hero/regalia.ui';
+import {
+  characterSkillPreview,
+  characterSkillPreviewContext,
+} from '@helpers/hero/skill-modifier.ui';
+import { regaliaEquipLosesLiveTree } from '@helpers/hero/skill-tree.ui';
+import { skillTreeBuildSummary } from '@helpers/hero/skill-tree-layout.ui';
+import { skillTreeNodeSkill } from '@helpers/hero/skill-tree-node';
+import { t } from '@helpers/i18n/i18n';
 import { canModifyEquipment, equippedItems } from '@helpers/item/equipment';
 import {
   armoryState,
   regaliasState,
   worldPartyState,
 } from '@helpers/state-game';
-import {
-  characterChosenBurstSkills,
-  characterJobLevel,
-} from '@helpers/hero/job';
-import {
-  characterSkillPreview,
-  characterSkillPreviewContext,
-} from '@helpers/hero/skill-modifier.ui';
-import { skillTreeNodeSkill } from '@helpers/hero/skill-tree-node';
-import { skillTreeBuildSummary } from '@helpers/hero/skill-tree-layout.ui';
-import { regaliaEquipLosesLiveTree } from '@helpers/hero/skill-tree.ui';
 import type {
   CharacterId,
   EquipmentItem,
   EquipmentItemId,
   EquipmentSkillContent,
+  JobContent,
   Regalia,
   RegaliaId,
   RegaliaMissingReason,
-  JobContent,
 } from '@interfaces';
-import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 

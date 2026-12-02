@@ -1,29 +1,27 @@
-import { TPipe } from '@pipes/t.pipe';
-import { t, tPlural } from '@helpers/i18n/i18n';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
+import { DecimalPipe } from '@angular/common';
+import type { AnimationCallbackEvent } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  LOCALE_ID,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
+import { ModalLootFiltersComponent } from '@components/modal-loot-filters/modal-loot-filters.component';
+import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import {
   FF_GAMEPAD_PRIORITY,
   FFButtonComponent,
   ffModalOpen,
   FFPagePagedGridComponent,
 } from '@felfhenor/ui';
-import { DecimalPipe } from '@angular/common';
-import type { AnimationCallbackEvent } from '@angular/core';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  LOCALE_ID,
-  computed,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
-import { ModalLootFiltersComponent } from '@components/modal-loot-filters/modal-loot-filters.component';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { notifySuccess, notifyWarning } from '@helpers/engine/notify';
 import { equipArmoryItems } from '@helpers/hero/character-equipment.ui';
+import { t, tPlural } from '@helpers/i18n/i18n';
 import { canModifyEquipment } from '@helpers/item/equipment';
 import { goldCoinId } from '@helpers/item/materials';
 import {
@@ -42,6 +40,8 @@ import {
   lootFilterSettings,
 } from '@helpers/kingdom/loot-filter.ui';
 import type { EquipmentArmoryEntry, EquipmentItemId } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { AnimationService } from '@services/animation.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sum } from 'es-toolkit/compat';

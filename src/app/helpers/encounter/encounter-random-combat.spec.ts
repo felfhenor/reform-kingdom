@@ -25,6 +25,7 @@ import type {
   ResolvedDrop,
   WorldNodeEntry,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import {
   buildCharacter,

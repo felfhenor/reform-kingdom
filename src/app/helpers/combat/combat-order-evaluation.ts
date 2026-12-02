@@ -1,4 +1,3 @@
-import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 import {
   combatantHealthPercent,
   combatantIsDead,
@@ -13,6 +12,7 @@ import {
   skillHasElementCosts,
   skillUses,
 } from '@helpers/hero/skill';
+import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 import { rngChoice } from '@helpers/rng';
 import type {
   Combat,

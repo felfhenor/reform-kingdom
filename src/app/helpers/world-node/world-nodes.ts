@@ -1,17 +1,17 @@
-import { t } from '@helpers/i18n/i18n';
-import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { computed } from '@angular/core';
 import { getEntry } from '@helpers/content/content';
+import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
-import { allMaps } from '@helpers/maps';
 import { regionNameForMap } from '@helpers/lore/region-intro';
+import { allMaps } from '@helpers/maps';
 import { tiledMapGetLayer } from '@helpers/pixi/tiled-map';
 import {
   globalEffectSumsState,
   legacyClearedEdictsState,
 } from '@helpers/state-game';
-import { isWorldNodeDiscovered } from '@helpers/world-node/world-node-discovery';
 import { isWorldMapVisited } from '@helpers/world-node/world-map-discovery';
+import { isWorldNodeDiscovered } from '@helpers/world-node/world-node-discovery';
 import type {
   CaravanContent,
   CollectibleGateContent,

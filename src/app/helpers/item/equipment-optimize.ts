@@ -32,7 +32,6 @@ import type {
   SkillTreeRow,
 } from '@interfaces';
 import { EquipmentTypeToSlot, StatOrder } from '@interfaces';
-
 import { compact, orderBy, sortBy, sumBy, uniqBy } from 'es-toolkit/compat';
 
 // A hero is never optimized out of a weapon, even when a lone offhand would outscore it.

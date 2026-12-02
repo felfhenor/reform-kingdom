@@ -7,6 +7,7 @@
 import fs from 'fs-extra';
 import path from 'path';
 import * as TJS from 'typescript-json-schema';
+
 import { I18N_DIR } from './i18n-dir';
 
 // Ensure the schemas directory exists

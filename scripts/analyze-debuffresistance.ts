@@ -8,6 +8,7 @@
 
 import { runDebuffResistanceAnalysis } from '@helpers/debug/analysis-debuffresistance';
 import type { AnalysisParams } from '@interfaces';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 
@@ -25,7 +26,9 @@ function main(): void {
     printAnalysisResult('analyze:debuffresistance', result, { strict: false });
   } catch (err) {
     console.error('Usage: ts-node scripts/analyze-debuffresistance [--gap=4]');
-    console.error(`[analyze:debuffresistance] FATAL: ${err instanceof Error ? err.message : err}`);
+    console.error(
+      `[analyze:debuffresistance] FATAL: ${err instanceof Error ? err.message : err}`,
+    );
     process.exit(1);
   }
 }

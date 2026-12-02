@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { combatLog } from '@helpers/combat/combat-log';
 import { MAX_ACTIVE_ASTRAL_PROJECTOR_SPELLS } from '@helpers/config';
 import { ensureAstralProjector } from '@helpers/content/ensure-astralprojector';
@@ -9,8 +7,8 @@ import {
   astralProjectorDuration,
   astralProjectorProcessTick,
   astralProjectorRequiredMaterials,
-  astralProjectorStrength,
   astralProjectorSpellToBeOverwritten,
+  astralProjectorStrength,
   isAstralProjectorCastable,
   pruneInvalidActiveAstralProjectorSpells,
 } from '@helpers/kingdom/astral-projector';
@@ -22,6 +20,8 @@ import type {
   GameStateActiveAstralProjectorSpell,
   ItemId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
@@ -57,7 +57,9 @@ function seed(edit: (state: GameState) => void = () => undefined): void {
   });
 }
 
-const tick = () => inTick(astralProjectorProcessTick);
+function tick() {
+  return inTick(astralProjectorProcessTick);
+}
 
 function logMessages(): string[] {
   return combatLog().map((entry) => entry.message);

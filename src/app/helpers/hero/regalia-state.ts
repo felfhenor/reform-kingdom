@@ -2,6 +2,7 @@ import { REGALIA_MAX_PER_JOB } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import { defaultEquipment } from '@helpers/defaults';
 import { stateEquipFromArmory } from '@helpers/hero/character-equipment';
+import { characterJobLevel } from '@helpers/hero/job';
 import { characterRecalculateStats } from '@helpers/hero/party';
 import {
   characterCurrentRegalia,
@@ -11,10 +12,9 @@ import {
   regaliaDefaultName,
   regaliaSnapshot,
 } from '@helpers/hero/regalia';
+import { skillTreePrune } from '@helpers/hero/skill-tree';
 import { canEquipItem, equippedItems } from '@helpers/item/equipment';
 import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
-import { characterJobLevel } from '@helpers/hero/job';
-import { skillTreePrune } from '@helpers/hero/skill-tree';
 import type {
   Character,
   CharacterId,

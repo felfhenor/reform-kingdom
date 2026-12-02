@@ -5,11 +5,11 @@ import {
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
 import {
-  TrainerTeachingEffectKinds,
   type TrainerContent,
   type TrainerId,
   type TrainerTeachingContent,
   type TrainerTeachingEffect,
+  TrainerTeachingEffectKinds,
   type TrainerTeachingId,
 } from '@interfaces';
 

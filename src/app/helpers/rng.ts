@@ -81,10 +81,7 @@ export function rngNumberRange(
   return Math.floor(low + rng() * (high - low + 1));
 }
 
-export function rngSucceedsChance(
-  max: number,
-  rng = rngDefault(),
-): boolean {
+export function rngSucceedsChance(max: number, rng = rngDefault()): boolean {
   return rng() * 100 <= max;
 }
 

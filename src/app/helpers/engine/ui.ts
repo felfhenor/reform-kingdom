@@ -1,10 +1,10 @@
 import { signal } from '@angular/core';
-import { caravanMarkVisited } from '@helpers/caravan/caravan';
 import {
   ffModalCloseAll,
   ffModalHasAnyOpen,
   ffModalOpen,
 } from '@felfhenor/ui/core';
+import { caravanMarkVisited } from '@helpers/caravan/caravan';
 import { localStorageSignal } from '@helpers/engine/signal';
 import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';

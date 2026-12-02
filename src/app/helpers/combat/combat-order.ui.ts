@@ -1,5 +1,3 @@
-import { enumLabel, t } from '@helpers/i18n/i18n';
-import { skillFamilyText } from '@helpers/hero/skill';
 import {
   combatOrderClausesAdd,
   combatOrderClausesRemove,
@@ -8,6 +6,8 @@ import {
   combatOrderClausesUpdate,
   combatOrdersMostEnabled,
 } from '@helpers/combat/combat-order';
+import { skillFamilyText } from '@helpers/hero/skill';
+import { enumLabel, t } from '@helpers/i18n/i18n';
 import { updateGamestate, worldPartyState } from '@helpers/state-game';
 import { taskEventCombatOrdersSet } from '@helpers/task/task-events';
 import type {

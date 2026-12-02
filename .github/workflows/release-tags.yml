@@ -3,7 +3,7 @@ name: Release New Tags
 on:
   push:
     tags:
-      - "v*" # Any pushed tag
+      - 'v*' # Any pushed tag
 
 jobs:
   build:
@@ -38,7 +38,7 @@ jobs:
       - name: Notify deploy to Rollbar
         uses: rollbar/github-deploy-action@2.1.2
         with:
-          environment: "production"
+          environment: 'production'
           version: ${{ github.sha }}
         env:
           ROLLBAR_ACCESS_TOKEN: ${{ secrets.ROLLBAR_ACCESS_TOKEN }}
@@ -91,12 +91,12 @@ jobs:
         env:
           API_TOKEN_GITHUB: ${{ secrets.PUSH_TO_REPO_TOKEN }}
         with:
-          source_file: "${{ steps.getBlogPost.outputs.filename }}"
-          destination_repo: "FelFhenor/blog"
-          destination_folder: "_posts"
-          user_email: "kyle@seiyria.com"
-          user_name: "seiyria"
-          commit_message: "Add version notes"
+          source_file: '${{ steps.getBlogPost.outputs.filename }}'
+          destination_repo: 'FelFhenor/blog'
+          destination_folder: '_posts'
+          user_email: 'kyle@seiyria.com'
+          user_name: 'seiyria'
+          commit_message: 'Add version notes'
           destination_branch: master
 
   # Its own job so a failed upload doesn't hold back the Windows builds. Setup: README, Publishing the Mod Kit.

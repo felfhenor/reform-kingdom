@@ -7,8 +7,8 @@ import type {
   EquipmentSkillContentTechnique,
   HeroEffect,
   HeroEffectSkillModifier,
-  HeroEffectSkillModifierInflict,
   HeroEffectSkillModifierEpCost,
+  HeroEffectSkillModifierInflict,
   HeroEffectSkillModifierPotency,
   SkillTreeNodeContent,
 } from '@interfaces';

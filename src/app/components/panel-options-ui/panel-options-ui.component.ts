@@ -1,11 +1,3 @@
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { t } from '@helpers/i18n/i18n';
-import {
-  FFCardSectionComponent,
-  FFIconHelpComponent,
-  FFSelectDirective,
-  FFStepperDirective,
-} from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import {
   Component,
@@ -17,6 +9,12 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OptionsBaseComponent } from '@components/panel-options/option-base-page.component';
+import {
+  FFCardSectionComponent,
+  FFIconHelpComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+} from '@felfhenor/ui';
 import { playSFX } from '@helpers/engine';
 import { isInElectron } from '@helpers/engine/electron';
 import {
@@ -27,6 +25,7 @@ import {
   windowSizeChoices,
   windowSizeCurrentId,
 } from '@helpers/engine/electron-window.ui';
+import { t } from '@helpers/i18n/i18n';
 import { languageChoice, languageChoiceKey } from '@helpers/i18n/i18n-language';
 import {
   languageChoose,
@@ -40,6 +39,7 @@ import type {
   WindowDisplayMode,
 } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
 
 type FrameRateChoice = { label: string; value: number };

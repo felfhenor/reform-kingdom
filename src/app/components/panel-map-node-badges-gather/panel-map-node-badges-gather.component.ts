@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,6 +6,7 @@ import {
 } from '@angular/core';
 import { worldNodeGatherTime } from '@helpers/world-node/world-node-gathering.ui';
 import type { WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-badges-gather',

@@ -30,6 +30,7 @@ import type {
   TownContentInput,
   TownId,
 } from '@interfaces';
+
 import { buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -116,14 +117,15 @@ function rollPool(): EligibleCommissionOffer[] {
 }
 
 // Advances the clock first, so a repeated tick is always due whatever the interval.
-const tick = () =>
-  inTick(() => {
+function tick() {
+  return inTick(() => {
     updateGamestate((state) => {
       state.clock.numTicks += TOWN_COMMISSION_TICK_INTERVAL;
       return state;
     });
     townCommissionProcessTick();
   });
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

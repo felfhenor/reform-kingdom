@@ -8,8 +8,8 @@ import {
 import { globalEffectDescription } from '@helpers/hero/global-effect-state';
 import { globalEffectExtendedDescription } from '@helpers/hero/global-effect-state.ui';
 import { contentDescription } from '@helpers/i18n/i18n-content';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import type { GlobalEffect, GlobalEffectContent } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
 
 @Component({
   selector: 'app-tooltip-global-effect',

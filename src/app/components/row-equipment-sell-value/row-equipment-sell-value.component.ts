@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,6 +9,7 @@ import { getEntry } from '@helpers/content/content';
 import { goldCoinId } from '@helpers/item/materials';
 import { equipmentSellValue } from '@helpers/kingdom/armory';
 import type { EquipmentContent, EquipmentItem } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-row-equipment-sell-value',

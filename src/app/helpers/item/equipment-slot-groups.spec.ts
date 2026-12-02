@@ -1,12 +1,11 @@
-import type { EquipmentItemType, EquipmentSlot } from '@interfaces';
-import { EquipmentTypeToSlot } from '@interfaces';
-import { afterEach, describe, expect, it } from 'vitest';
-
 import {
   equipmentSlotGroups,
   equipmentSlotLayouts,
   equipmentSlotsKey,
 } from '@helpers/item/equipment-slot-groups';
+import type { EquipmentItemType, EquipmentSlot } from '@interfaces';
+import { EquipmentTypeToSlot } from '@interfaces';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const slotTable = EquipmentTypeToSlot as Record<string, EquipmentSlot[]>;
 const extraTypes: EquipmentItemType[] = [];

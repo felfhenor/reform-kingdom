@@ -1,7 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
-import { combatManualOverlayVisible } from '@helpers/combat/combat-manual.ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,16 +17,19 @@ import {
   FFSpotlightComponent,
   ffSpotlightTargetRect,
 } from '@felfhenor/ui';
+import { combatManualOverlayVisible } from '@helpers/combat/combat-manual.ui';
 import { gameloopShouldRun } from '@helpers/gameloop';
+import { t } from '@helpers/i18n/i18n';
 import {
   activeTutorialStepView,
   tutorialAdvance,
   tutorialCheckAutoTrigger,
   tutorialIgnoreActive,
-  tutorialSkip,
   tutorialRestoreActiveTarget,
+  tutorialSkip,
 } from '@helpers/tutorial/tutorial-engine.ui';
 import type { TutorialId } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';
 

@@ -1,8 +1,3 @@
-import {
-  contentDescription,
-  contentName,
-  contentShorthand,
-} from '@helpers/i18n/i18n-content';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
   recipeBackdropSprite,
@@ -11,6 +6,11 @@ import {
   recipeStylizedName,
 } from '@helpers/crafting/recipes';
 import { skillFamilyEntry, skillFamilyText } from '@helpers/hero/skill';
+import {
+  contentDescription,
+  contentName,
+  contentShorthand,
+} from '@helpers/i18n/i18n-content';
 import {
   equipmentItemDisplayName,
   equipmentItemMiscAffixDescriptions,

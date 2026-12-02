@@ -1,15 +1,4 @@
 import {
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFCardPageComponent,
-  FFIconComponent,
-  FFSpotlightTargetDirective,
-  FFTabDirective,
-  FFTabsDirective,
-  FFTeleportOutletDirective,
-  FFTriggerTabsDirective,
-} from '@felfhenor/ui';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -21,6 +10,17 @@ import { PanelEquipmentPickerComponent } from '@components/panel-equipment-picke
 import { PanelKingdomWorkshopInfuseComponent } from '@components/panel-kingdom-workshop-infuse/panel-kingdom-workshop-infuse.component';
 import { PanelKingdomWorkshopReforgeComponent } from '@components/panel-kingdom-workshop-reforge/panel-kingdom-workshop-reforge.component';
 import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFCardPageComponent,
+  FFIconComponent,
+  FFSpotlightTargetDirective,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTeleportOutletDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import { ownedEquipmentItem } from '@helpers/hero/character-equipment.ui';
 import { t } from '@helpers/i18n/i18n';
 import { canModifyEquipment } from '@helpers/item/equipment';
@@ -38,8 +38,8 @@ import type {
   EquipmentPickerSource,
   WorkshopTabOption,
 } from '@interfaces';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 
 const WORKSHOP_TABS: WorkshopTabOption[] = [
   {

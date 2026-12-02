@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
@@ -36,6 +34,8 @@ import type {
   GlobalEffectId,
   ItemId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

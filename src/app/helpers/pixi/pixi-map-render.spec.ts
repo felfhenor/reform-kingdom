@@ -1,11 +1,10 @@
-import { Container, Graphics, Sprite } from 'pixi.js';
-import { describe, expect, it } from 'vitest';
-
 import {
   NODE_SPRITE_LABEL,
   pixiNodeSprite,
   tiledGidOrientationRead,
 } from '@helpers/pixi/pixi-map-render';
+import { Container, Graphics, Sprite } from 'pixi.js';
+import { describe, expect, it } from 'vitest';
 
 const HALF_PI = Math.PI / 2;
 

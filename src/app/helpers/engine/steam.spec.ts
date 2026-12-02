@@ -1,5 +1,3 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-
 import { ensureAchievement } from '@helpers/content/ensure-achievement';
 import {
   steamAchievementsActivate,
@@ -7,6 +5,8 @@ import {
 } from '@helpers/engine/steam';
 import { defaultLegacy, legacy } from '@helpers/legacy/legacy';
 import type { AchievementId, GameId, WindowWithSteamBridge } from '@interfaces';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { useLegacyStorage } from '@/testing/legacy';
 

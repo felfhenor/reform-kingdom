@@ -1,10 +1,4 @@
 import {
-  FFButtonComponent,
-  ffGamepadBlockBehindOverlay,
-  ffHotkeysBlockOutside,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
@@ -15,7 +9,13 @@ import {
   viewChild,
 } from '@angular/core';
 import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
+import {
+  FFButtonComponent,
+  ffGamepadBlockBehindOverlay,
+  ffHotkeysBlockOutside,
+} from '@felfhenor/ui';
 import { demoEndDismiss } from '@helpers/demo/demo.ui';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import {
   ensureMonster,
@@ -20,11 +18,14 @@ import type {
   MonsterId,
   RegionId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 
-const edict = (id: string, effects: EdictContent['effects']) =>
-  ensureEdict({ id: id as EdictId, name: id, effects });
+function edict(id: string, effects: EdictContent['effects']) {
+  return ensureEdict({ id: id as EdictId, name: id, effects });
+}
 
 const might = edict('might', [{ effectType: 'GainStatPercent', value: 25 }]);
 const fury = edict('fury', [{ effectType: 'EnemyStatPercent', value: 25 }]);

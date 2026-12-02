@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import {
   combatantMessageToken,
   combatMessageLog,
@@ -11,6 +9,8 @@ import {
 } from '@helpers/combat/combat-targetting';
 import { autoModeIsEnabled } from '@helpers/decree/auto-mode-state';
 import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngShuffle } from '@helpers/rng';
 import {

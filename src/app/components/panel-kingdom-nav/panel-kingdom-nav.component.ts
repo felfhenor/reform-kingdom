@@ -1,6 +1,3 @@
-import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import { formatNumber } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
@@ -12,6 +9,7 @@ import {
   LOCALE_ID,
 } from '@angular/core';
 import { IconKingdomComponent } from '@components/icon-kingdom/icon-kingdom.component';
+import { FFAtlasImageComponent, FFButtonComponent } from '@felfhenor/ui';
 import { craftQueueTicksRemaining } from '@helpers/crafting/crafting';
 import { craftQueueUnitsRemaining } from '@helpers/crafting/crafting.ui';
 import { tradeskillBuilding } from '@helpers/crafting/tradeskill';
@@ -22,11 +20,13 @@ import {
   kingdomSubviewShow,
   uiClockTick,
 } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
 import { armoryCap, armoryGet } from '@helpers/kingdom/armory';
 import { armoryStatusDotClass } from '@helpers/kingdom/armory.ui';
 import { kingdomNavSections } from '@helpers/kingdom/kingdom-nav.ui';
 import { workersIdleStatusEntries } from '@helpers/worker/worker-progression.ui';
 import type { KingdomNavEntry, KingdomNavGroup, Tradeskill } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

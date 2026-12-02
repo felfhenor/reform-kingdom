@@ -1,4 +1,3 @@
-import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { signal } from '@angular/core';
 import {
   SAVEFILE_MIGRATE_ATTEMPTS,
@@ -8,6 +7,7 @@ import { defaultGameState } from '@helpers/defaults';
 import { error, info } from '@helpers/engine/logging';
 import { notifyError, notifyWarning } from '@helpers/engine/notify';
 import { gameloopIsProcessing } from '@helpers/gameloop';
+import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { migrateGameState } from '@helpers/migrate';
 import {
   modsLiveCapture,

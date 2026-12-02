@@ -1,15 +1,15 @@
-import { NodeNamePipe } from '@pipes/node-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
+import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   FFIconUnknownComponent,
   FFModalComponent,
   ffModalIsOpen,
 } from '@felfhenor/ui';
-import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
-import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { rumorCatalogRowViewModels } from '@helpers/rumor/rumor.ui';
+import { NodeNamePipe } from '@pipes/node-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-modal-rumors',

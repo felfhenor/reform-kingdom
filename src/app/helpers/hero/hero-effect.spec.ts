@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
-
 import { characterDebuffPotency } from '@helpers/hero/hero-effect';
 import type { JobId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { buildEffectNode, heroLearning } from '@/testing/skill-tree';
 

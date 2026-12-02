@@ -25,13 +25,14 @@ import type {
   AffixEffect,
   AffixId,
   DropRarity,
-  EquipmentItemType,
-  EquipmentSkillId,
   EquipmentId,
   EquipmentItem,
+  EquipmentItemType,
+  EquipmentSkillId,
   TradeskillId,
 } from '@interfaces';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 

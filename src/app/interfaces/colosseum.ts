@@ -5,8 +5,8 @@ import type {
   EncounterId,
 } from '@interfaces/content-encounter';
 import type { EquipmentId } from '@interfaces/content-equipment';
-import type { EquipmentSkillId } from '@interfaces/content-skill';
 import type { JobId } from '@interfaces/content-job';
+import type { EquipmentSkillId } from '@interfaces/content-skill';
 import type { SkillTreeNodeId } from '@interfaces/content-skilltreenode';
 import type { DifficultyTier } from '@interfaces/difficulty-tier';
 import type { EquipmentItemId, EquipmentSlot } from '@interfaces/equipment';

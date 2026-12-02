@@ -1,11 +1,6 @@
-import { describe, expect, it } from 'vitest';
-
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureWorker } from '@helpers/content/ensure-worker';
 import { workerStatsForLevel } from '@helpers/worker/worker-progression';
@@ -13,10 +8,10 @@ import {
   applyWorkerGatherProgress,
   applyWorkerGatherUnit,
   applyWorkerTravelAdvance,
+  workerGatheringStatusStart,
   workerGatherNodeHasItem,
   workerGatherRate,
   workerGatherTickOutcome,
-  workerGatheringStatusStart,
 } from '@helpers/worker/worker-shared';
 import type {
   AnyWorkerState,
@@ -28,6 +23,11 @@ import type {
   WorkerId,
   WorkerStatusGathering,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const WORKER_ID = 'weaver-nell' as WorkerId;
 const COPPER_ID = 'copper-ore' as ItemId;

@@ -1,8 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
-import { seedWorldNodes } from '@/testing/world';
 import {
   ensureGathering,
   ensureGatherResult,
@@ -19,13 +14,19 @@ import type {
   TradeskillId,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
+import { describe, expect, it } from 'vitest';
 
-const result = (itemId: string, overrides: Partial<GatherResult> = {}) =>
-  ensureGatherResult({
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
+
+function result(itemId: string, overrides: Partial<GatherResult> = {}) {
+  return ensureGatherResult({
     chance: 50,
     items: [{ itemId: itemId as ItemId, quantity: 1 }],
     ...overrides,
   });
+}
 
 function seedWoods(gatherResults: GatherResult[], nodeLevel = 0) {
   seedContent([
@@ -44,8 +45,9 @@ function seedWoods(gatherResults: GatherResult[], nodeLevel = 0) {
   ]);
 }
 
-const materialsAt = (nodes: ReturnType<typeof seedWoods>, name: string) =>
-  sortBy(worldNodeGatherMaterialIds(nodes[name]));
+function materialsAt(nodes: ReturnType<typeof seedWoods>, name: string) {
+  return sortBy(worldNodeGatherMaterialIds(nodes[name]));
+}
 
 describe('worldNodeGatherMaterialIds', () => {
   it('lists each item the node yields once', () => {

@@ -1,5 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -10,15 +8,16 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
+import { RowAffixEffectsComponent } from '@components/row-affix-effects/row-affix-effects.component';
+import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
+import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
 import {
   FFBlankSlateComponent,
   FFButtonComponent,
   FFTeleportToDirective,
 } from '@felfhenor/ui';
-import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
-import { RowAffixEffectsComponent } from '@components/row-affix-effects/row-affix-effects.component';
-import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
-import { RowInfusedMaterialsComponent } from '@components/row-infused-materials/row-infused-materials.component';
+import { t } from '@helpers/i18n/i18n';
 import { equipmentItemAffixDisplays } from '@helpers/item/affix-display.ui';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { equipmentItemReforgeCost } from '@helpers/item/reforge';
@@ -29,6 +28,7 @@ import {
 } from '@helpers/item/reforge.ui';
 import { worldNodeCanAffordCost } from '@helpers/world-node/world-node-cost';
 import type { EquipmentItem, ItemPreviewDisplay } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';

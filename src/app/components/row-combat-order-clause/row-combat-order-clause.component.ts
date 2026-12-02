@@ -1,12 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import {
-  FFAtlasImageComponent,
-  FFButtonComponent,
-  FFIconNoteComponent,
-  FFInputPromptComponent,
-  FFPadActionDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,6 +10,14 @@ import {
   untracked,
 } from '@angular/core';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
+import {
+  FFAtlasImageComponent,
+  FFButtonComponent,
+  FFIconNoteComponent,
+  FFInputPromptComponent,
+  FFPadActionDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { combatOrderClauseSummary } from '@helpers/combat/combat-order.ui';
 import {
   isCombatOrderFamilyEquipmentOnly,
@@ -35,6 +34,7 @@ import type {
   CombatOrderClause,
   SkillPreviewContext,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 
 @Component({

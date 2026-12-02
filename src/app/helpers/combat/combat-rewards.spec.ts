@@ -18,8 +18,8 @@ import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureWorker } from '@helpers/content/ensure-worker';
 import { defaultGameState } from '@helpers/defaults';
 import { gatherVfxEmit } from '@helpers/engine/gather-vfx';
-import { playGameSFX } from '@helpers/engine/sfx';
 import { ledgerMark } from '@helpers/engine/ledger';
+import { playGameSFX } from '@helpers/engine/sfx';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { armoryOverflowCapForState } from '@helpers/kingdom/armory-global-effects';
@@ -38,6 +38,7 @@ import type {
   TownId,
   WorkerId,
 } from '@interfaces';
+
 import { buildCombat, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

@@ -9,12 +9,12 @@ import { allMaps, mapsRestoreBase, setAllMaps } from '@helpers/maps';
 import { modArtErrors, modsKnownBackgrounds } from '@helpers/mod/mod-apply-art';
 import { modApplyContent } from '@helpers/mod/mod-apply-content';
 import { modApplyMaps } from '@helpers/mod/mod-apply-maps';
+import { modLocaleTables, setModLocaleTables } from '@helpers/mod/mod-i18n';
 import {
   modRefOf,
   modsAppliedRefs,
   setModsAppliedRefs,
 } from '@helpers/mod/mod-registry';
-import { modLocaleTables, setModLocaleTables } from '@helpers/mod/mod-i18n';
 import { modSprites, setModSprites } from '@helpers/mod/mod-sprites';
 import type { ModApplyResult, ModBundle, ModsLiveSnapshot } from '@interfaces';
 

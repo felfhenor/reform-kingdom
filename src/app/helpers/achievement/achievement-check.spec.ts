@@ -1,5 +1,3 @@
-import { describe, expect, it, onTestFinished } from 'vitest';
-
 import {
   achievementsCheckLive,
   achievementsCheckRun,
@@ -16,6 +14,8 @@ import type {
   GameId,
   MonsterId,
 } from '@interfaces';
+import { describe, expect, it, onTestFinished } from 'vitest';
+
 import { buildCharacter, buildRunRecord } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

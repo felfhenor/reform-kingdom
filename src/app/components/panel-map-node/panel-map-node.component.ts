@@ -1,6 +1,32 @@
-import { t } from '@helpers/i18n/i18n';
-import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
-import { TPipe } from '@pipes/t.pipe';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+} from '@angular/core';
+import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
+import { BarTownReputationComponent } from '@components/bar-town-reputation/bar-town-reputation.component';
+import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
+import { ButtonWorldNodeDevelopComponent } from '@components/button-world-node-develop/button-world-node-develop.component';
+import { PanelMapNodeActionsCaravanComponent } from '@components/panel-map-node-actions-caravan/panel-map-node-actions-caravan.component';
+import { PanelMapNodeActionsExchangeComponent } from '@components/panel-map-node-actions-exchange/panel-map-node-actions-exchange.component';
+import { PanelMapNodeActionsExploreComponent } from '@components/panel-map-node-actions-explore/panel-map-node-actions-explore.component';
+import { PanelMapNodeActionsOutpostComponent } from '@components/panel-map-node-actions-outpost/panel-map-node-actions-outpost.component';
+import { PanelMapNodeActionsShrineComponent } from '@components/panel-map-node-actions-shrine/panel-map-node-actions-shrine.component';
+import { PanelMapNodeActionsTownComponent } from '@components/panel-map-node-actions-town/panel-map-node-actions-town.component';
+import { PanelMapNodeActionsTrainerComponent } from '@components/panel-map-node-actions-trainer/panel-map-node-actions-trainer.component';
+import { PanelMapNodeBadgesCaravanComponent } from '@components/panel-map-node-badges-caravan/panel-map-node-badges-caravan.component';
+import { PanelMapNodeBadgesExploreComponent } from '@components/panel-map-node-badges-explore/panel-map-node-badges-explore.component';
+import { PanelMapNodeBadgesGateComponent } from '@components/panel-map-node-badges-gate/panel-map-node-badges-gate.component';
+import { PanelMapNodeBadgesGatherComponent } from '@components/panel-map-node-badges-gather/panel-map-node-badges-gather.component';
+import { PanelMapNodeBadgesTownComponent } from '@components/panel-map-node-badges-town/panel-map-node-badges-town.component';
+import { PanelMapNodeLegendShrineComponent } from '@components/panel-map-node-legend-shrine/panel-map-node-legend-shrine.component';
+import { PanelMapNodeStatusEncounterComponent } from '@components/panel-map-node-status-encounter/panel-map-node-status-encounter.component';
+import { PanelMapNodeStatusGatherComponent } from '@components/panel-map-node-status-gather/panel-map-node-status-gather.component';
+import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
+import { SlotGatherMaterialComponent } from '@components/slot-gather-material/slot-gather-material.component';
+import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
   FF_GAMEPAD_PRIORITY,
   FFButtonCloseComponent,
@@ -9,43 +35,14 @@ import {
   FFPadActionDirective,
   TippyDirective,
 } from '@felfhenor/ui';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  ElementRef,
-  inject,
-} from '@angular/core';
-import { BarTownReputationComponent } from '@components/bar-town-reputation/bar-town-reputation.component';
-import { ButtonWishlistComponent } from '@components/button-wishlist/button-wishlist.component';
-import { BackdropNodeComponent } from '@components/backdrop-node/backdrop-node.component';
-import { ButtonWorldNodeDevelopComponent } from '@components/button-world-node-develop/button-world-node-develop.component';
-import { PanelMapNodeActionsCaravanComponent } from '@components/panel-map-node-actions-caravan/panel-map-node-actions-caravan.component';
-import { PanelMapNodeActionsExchangeComponent } from '@components/panel-map-node-actions-exchange/panel-map-node-actions-exchange.component';
-import { PanelMapNodeActionsExploreComponent } from '@components/panel-map-node-actions-explore/panel-map-node-actions-explore.component';
-import { PanelMapNodeActionsOutpostComponent } from '@components/panel-map-node-actions-outpost/panel-map-node-actions-outpost.component';
-import { PanelMapNodeActionsShrineComponent } from '@components/panel-map-node-actions-shrine/panel-map-node-actions-shrine.component';
-import { PanelMapNodeLegendShrineComponent } from '@components/panel-map-node-legend-shrine/panel-map-node-legend-shrine.component';
-import { PanelMapNodeActionsTownComponent } from '@components/panel-map-node-actions-town/panel-map-node-actions-town.component';
-import { PanelMapNodeActionsTrainerComponent } from '@components/panel-map-node-actions-trainer/panel-map-node-actions-trainer.component';
-import { PanelMapNodeBadgesCaravanComponent } from '@components/panel-map-node-badges-caravan/panel-map-node-badges-caravan.component';
-import { PanelMapNodeBadgesExploreComponent } from '@components/panel-map-node-badges-explore/panel-map-node-badges-explore.component';
-import { PanelMapNodeBadgesGateComponent } from '@components/panel-map-node-badges-gate/panel-map-node-badges-gate.component';
-import { PanelMapNodeBadgesGatherComponent } from '@components/panel-map-node-badges-gather/panel-map-node-badges-gather.component';
-import { PanelMapNodeBadgesTownComponent } from '@components/panel-map-node-badges-town/panel-map-node-badges-town.component';
-import { PanelMapNodeStatusEncounterComponent } from '@components/panel-map-node-status-encounter/panel-map-node-status-encounter.component';
-import { PanelMapNodeStatusGatherComponent } from '@components/panel-map-node-status-gather/panel-map-node-status-gather.component';
-import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
-import { SlotGatherMaterialComponent } from '@components/slot-gather-material/slot-gather-material.component';
-import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import { caravanBrandName } from '@helpers/caravan/caravan';
-import { teleportIsDemoLocked } from '@helpers/demo/demo';
 import {
   decreeAutoFarmAvailable,
   decreeAutoFarmIsActive,
   decreeAutoFarmStart,
   decreeAutoFarmStop,
 } from '@helpers/decree/decree-auto-farm.ui';
+import { teleportIsDemoLocked } from '@helpers/demo/demo';
 import { encounterStartFight } from '@helpers/encounter/encounter';
 import { encounterRandomStartFight } from '@helpers/encounter/encounter-random-combat';
 import { rangeLabel } from '@helpers/engine/leveled-range';
@@ -60,10 +57,11 @@ import {
   townOpen,
   trainerVisitOpen,
 } from '@helpers/engine/ui';
-
 import { canPartyTravel, travelStart } from '@helpers/hero/travel';
 import { travelCanStartTo } from '@helpers/hero/travel.ui';
 import { travelTicksRemaining } from '@helpers/hero/travel-progress';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import {
   canEnterGatherNode,
   gatheringProgressFraction,
@@ -76,11 +74,11 @@ import {
   worldTravelState,
 } from '@helpers/state-game';
 import { homeNodeSet } from '@helpers/town/town-spawn.ui';
+import { worldNodeBackground } from '@helpers/world-node/world-node-background.ui';
 import {
   worldNodeCaravanIsAvailable,
   worldNodeCaravanVisitedTraderName,
 } from '@helpers/world-node/world-node-caravan.ui';
-import { worldNodeBackground } from '@helpers/world-node/world-node-background.ui';
 import { worldNodeDescription } from '@helpers/world-node/world-node-content.ui';
 import { worldNodeExploreRandomIsAvailable } from '@helpers/world-node/world-node-encounter';
 import { worldNodeGatherMaterialIds } from '@helpers/world-node/world-node-gathering-discovery';
@@ -103,6 +101,7 @@ import {
   worldNodeTown,
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
+import { TPipe } from '@pipes/t.pipe';
 import { sortBy } from 'es-toolkit/compat';
 
 @Component({

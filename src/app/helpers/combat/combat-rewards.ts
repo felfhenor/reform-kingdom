@@ -1,9 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import {
-  contentName,
-  contentNameById,
-  contentText,
-} from '@helpers/i18n/i18n-content';
 import {
   collectibleDropHtml,
   combatMessageLog,
@@ -16,7 +10,12 @@ import { getEntry } from '@helpers/content/content';
 import { isRecipeDiscovered, recipeDiscover } from '@helpers/crafting/recipes';
 import { gatherVfxEmit } from '@helpers/engine/gather-vfx';
 import { playGameSFX } from '@helpers/engine/sfx';
-import { globalEffectSumsState } from '@helpers/state-game';
+import { t } from '@helpers/i18n/i18n';
+import {
+  contentName,
+  contentNameById,
+  contentText,
+} from '@helpers/i18n/i18n-content';
 import {
   collectiblesAdd,
   isCollectibleDiscovered,
@@ -24,6 +23,7 @@ import {
 import { assertNeverReward } from '@helpers/item/loot';
 import { addMaterialIncome, goldCoinId } from '@helpers/item/materials';
 import { armoryAddLootDrop } from '@helpers/kingdom/loot-filter';
+import { globalEffectSumsState } from '@helpers/state-game';
 import {
   isWorkerRescued,
   workerRescue,

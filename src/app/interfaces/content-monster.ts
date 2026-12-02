@@ -1,6 +1,7 @@
 import type { HasAnimation } from '@interfaces/artable';
 import type { CombatStat, TargettingPriorityEntry } from '@interfaces/combat';
 import type { EquipmentSkillId } from '@interfaces/content-skill';
+import type { StatusEffectBlock } from '@interfaces/content-statuseffect';
 import type {
   DropLevelRange,
   DroppedReward,
@@ -10,7 +11,6 @@ import type {
 import type { ElementBlock } from '@interfaces/element';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { StatBlock } from '@interfaces/stat';
-import type { StatusEffectBlock } from '@interfaces/content-statuseffect';
 import type { HasDescription } from '@interfaces/traits';
 
 export type MonsterId = Branded<string, 'MonsterId'>;

@@ -1,13 +1,12 @@
 import {
   isXpTrivialAtOverLevel,
   monsterInitiativeBonusPercent,
-  monsterSkillsAtLevel,
   monstersFromFights,
+  monsterSkillsAtLevel,
   monsterStatsAtLevel,
   monsterXpReward,
   xpForOverLevel,
 } from '@helpers/combat/monster';
-import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
   MONSTER_INITIATIVE_MAX_PERCENT,
   MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
@@ -15,6 +14,7 @@ import {
   OVERLEVEL_XP_DEGRADE_PER_LEVEL,
   OVERLEVEL_XP_HARD_CAP_LEVELS,
 } from '@helpers/config';
+import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureStats } from '@helpers/content/ensure-helpers-stats';
 import {
   ensureMonster,
@@ -27,6 +27,7 @@ import type {
   MonsterId,
 } from '@interfaces';
 import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 
 describe('Monster Helper Functions', () => {

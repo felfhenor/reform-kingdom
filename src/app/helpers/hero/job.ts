@@ -1,10 +1,10 @@
 import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { characterNonGearEffects } from '@helpers/hero/hero-effect';
 import {
   mergeGrantedSkills,
   skillIsSpecial,
   skillNameTier,
 } from '@helpers/hero/skill';
-import { characterNonGearEffects } from '@helpers/hero/hero-effect';
 import {
   skillModifiersForFamily,
   skillWithModifiers,

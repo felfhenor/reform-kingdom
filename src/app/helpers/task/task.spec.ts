@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import {
   ensureTask,
   ensureTaskRequirement,
@@ -11,6 +9,8 @@ import {
   taskRequirementNodeName,
 } from '@helpers/task/task';
 import type { TownId, TrainerId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';

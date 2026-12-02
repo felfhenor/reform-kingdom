@@ -1,6 +1,6 @@
 import type { EncounterId } from '@interfaces/content-encounter';
-import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { MonsterSkill } from '@interfaces/content-monster';
+import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { HasDescription } from '@interfaces/traits';
 
 export type RegionId = Branded<string, 'RegionId'>;

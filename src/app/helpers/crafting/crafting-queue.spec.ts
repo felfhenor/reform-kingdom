@@ -7,10 +7,6 @@ vi.mock('@helpers/rng', async (importOriginal) => ({
 }));
 vi.mock('@helpers/task/task-progress');
 
-import { captureAnalyticsEvents } from '@/testing/analytics';
-import { buildCraftQueueEntry, buildEquipmentItem } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
 import { combatLog } from '@helpers/combat/combat-log';
 import { MAX_CRAFTABLE_CAP } from '@helpers/config';
 import {
@@ -48,6 +44,11 @@ import type {
   TradeskillBuildingState,
   TradeskillId,
 } from '@interfaces';
+
+import { captureAnalyticsEvents } from '@/testing/analytics';
+import { buildCraftQueueEntry, buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
 
 const BLACKSMITHING_ID = 'blacksmithing' as TradeskillId;
 const WOODWORKING_ID = 'woodworking' as TradeskillId;

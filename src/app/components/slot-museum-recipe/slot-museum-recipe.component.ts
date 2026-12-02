@@ -1,11 +1,4 @@
 import {
-  FFAllowFocusDirective,
-  FFButtonComponent,
-  FFIconUnknownComponent,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -15,6 +8,12 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
+import {
+  FFAllowFocusDirective,
+  FFButtonComponent,
+  FFIconUnknownComponent,
+  TippyDirective,
+} from '@felfhenor/ui';
 import {
   recipeBackdropSprite,
   recipeCanUnlockWithTokens,
@@ -28,6 +27,7 @@ import type {
   ItemContent,
   MuseumRecipeEntry,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-slot-museum-recipe',

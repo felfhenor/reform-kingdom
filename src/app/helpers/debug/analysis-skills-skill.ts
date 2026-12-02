@@ -1,6 +1,6 @@
 import { COMBAT_ELEMENT_CHARGES_PER_ELEMENT } from '@helpers/config';
-import { skillHasElementCosts } from '@helpers/hero/skill';
 import { analysisFail, analysisWarn } from '@helpers/debug/analysis-utils';
+import { skillHasElementCosts } from '@helpers/hero/skill';
 import type {
   AnalysisIssue,
   EquipmentSkillContent as Skill,

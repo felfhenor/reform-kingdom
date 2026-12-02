@@ -14,17 +14,6 @@ vi.mock('@helpers/achievement/achievement-moment');
 vi.mock('@helpers/hero/luck');
 
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
-import { captureAnalyticsEvents } from '@/testing/analytics';
-import {
-  buildCharacter,
-  buildCombat,
-  buildHeroCombatant,
-  buildMonsterCombatant,
-} from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
-import { seedWorldNodes } from '@/testing/world';
-import { inTick, seedGamestate } from '@/testing/gamestate';
 import {
   combatCheckIfOver,
   combatResolveAutoWin,
@@ -81,6 +70,18 @@ import type {
   RegionId,
   TownId,
 } from '@interfaces';
+
+import { captureAnalyticsEvents } from '@/testing/analytics';
+import {
+  buildCharacter,
+  buildCombat,
+  buildHeroCombatant,
+  buildMonsterCombatant,
+} from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
+import { seedWorldNodes } from '@/testing/world';
 
 const goblinId = 'goblin' as MonsterId;
 const encounterId = 'field-ruins' as EncounterId;

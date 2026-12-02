@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { ensureRegion } from '@helpers/content/ensure-region';
 import {
   isRegionIntroSeen,
@@ -9,6 +7,8 @@ import {
   regionSealedBy,
 } from '@helpers/lore/region-intro';
 import type { EncounterId, RegionId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 

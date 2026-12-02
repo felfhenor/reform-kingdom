@@ -1,8 +1,8 @@
-import { NodeNamePipe } from '@pipes/node-name.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import type { ExploreNodeFarmOption } from '@interfaces';
+import { NodeNamePipe } from '@pipes/node-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-option-world-node',

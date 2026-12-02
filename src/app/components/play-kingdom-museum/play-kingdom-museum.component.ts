@@ -1,14 +1,3 @@
-import {
-  FFBadgeCountComponent,
-  FFButtonComponent,
-  FFPagePagedGridComponent,
-  FFTabDirective,
-  FFTabsDirective,
-  FFTriggerTabsDirective,
-} from '@felfhenor/ui';
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -22,9 +11,19 @@ import { SlotMuseumCollectibleComponent } from '@components/slot-museum-collecti
 import { SlotMuseumEquipmentComponent } from '@components/slot-museum-equipment/slot-museum-equipment.component';
 import { SlotMuseumItemComponent } from '@components/slot-museum-item/slot-museum-item.component';
 import { SlotMuseumRecipeComponent } from '@components/slot-museum-recipe/slot-museum-recipe.component';
+import {
+  FFBadgeCountComponent,
+  FFButtonComponent,
+  FFPagePagedGridComponent,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import { recipeUnlockWithTokens } from '@helpers/crafting/recipes.ui';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import {
   filterMuseumCollectibleEntries,
   filterMuseumEquipmentEntries,
@@ -45,6 +44,7 @@ import {
   type RecipeContent,
   type RecipeId,
 } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-play-kingdom-museum',

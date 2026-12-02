@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-
 import { mostRecentCommissionResetAt } from '@helpers/commission/commission-reset';
 import {
   commissionGenerateIfMissing,
@@ -16,6 +14,8 @@ import type {
   CommissionOfferId,
   ItemId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
+
 import { buildCommissionNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

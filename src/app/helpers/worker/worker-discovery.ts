@@ -1,5 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
@@ -8,6 +6,8 @@ import {
 import { desktopNotify } from '@helpers/engine/desktop-notify';
 import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { notifySuccess } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { discoveredWorkersState, updateGamestate } from '@helpers/state-game';
 import { taskEventWorkerRescued } from '@helpers/task/task-events';
 import { defaultWorkerState } from '@helpers/worker/worker-progression';

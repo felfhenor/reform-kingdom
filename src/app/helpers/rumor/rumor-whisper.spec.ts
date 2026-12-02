@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-
 import { combatLog } from '@helpers/combat/combat-log';
 import { ensureRumor } from '@helpers/content/ensure-rumor';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { rumorWhisper } from '@helpers/rumor/rumor-whisper';
 import type { CollectibleId, RumorId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 

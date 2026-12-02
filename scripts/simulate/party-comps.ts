@@ -1,5 +1,6 @@
 import { getEntriesByType } from '@helpers/content/content';
 import type { JobContent } from '@interfaces';
+
 import { PARTY_SIZE } from './constants';
 import type { PartyComp } from './types';
 

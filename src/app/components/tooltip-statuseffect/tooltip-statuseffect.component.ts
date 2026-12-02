@@ -1,10 +1,3 @@
-import {
-  StatDimension,
-  StatusEffectTagDimension,
-} from '@helpers/hero/stat-dimension';
-import { TPipe } from '@pipes/t.pipe';
-import { elementalKindLabel } from '@helpers/combat/combat-element';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -12,9 +5,16 @@ import {
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasImageComponent, FFIconComponent } from '@felfhenor/ui';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
+import { FFAtlasImageComponent, FFIconComponent } from '@felfhenor/ui';
+import { elementalKindLabel } from '@helpers/combat/combat-element';
+import {
+  StatDimension,
+  StatusEffectTagDimension,
+} from '@helpers/hero/stat-dimension';
 import type { StatusEffectPreview } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 
 @Component({
   selector: 'app-tooltip-statuseffect',

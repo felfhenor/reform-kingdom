@@ -1,8 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 import {
   TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT,
   TOWN_PRIORITY_WEIGHT_PER_FAILURE,
@@ -31,6 +26,11 @@ import type {
   TownId,
   TownSpecialtyPriorityEntry,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
 
 const cactspine = 'cactspine' as ItemId;
 const petrifiwood = 'petrifiwood' as ItemId;
@@ -65,10 +65,13 @@ function struggling(
 }
 
 const held = TOWN_SPECIALTY_FAILURE_HOLD_THRESHOLD + 1;
-const weightAt = (failures: number) =>
-  1 +
-  TOWN_PRIORITY_WEIGHT_PER_FAILURE *
-    Math.min(failures, TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT);
+function weightAt(failures: number) {
+  return (
+    1 +
+    TOWN_PRIORITY_WEIGHT_PER_FAILURE *
+      Math.min(failures, TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT)
+  );
+}
 
 function seedCactspine(quantity: number): void {
   seedGamestate((state) => {

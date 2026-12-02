@@ -2,7 +2,9 @@ import { idbDelete, idbGet, idbPut } from '@helpers/engine/idb';
 import type { ModStoredEntry } from '@interfaces';
 
 const INDEX_KEY = 'mods:index';
-const zipKey = (key: string) => `mods:zip:${key}`;
+function zipKey(key: string) {
+  return `mods:zip:${key}`;
+}
 
 export async function modsStoreList(): Promise<ModStoredEntry[]> {
   return (await idbGet<ModStoredEntry[]>(INDEX_KEY)) ?? [];

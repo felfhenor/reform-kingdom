@@ -1,6 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { seedContent } from '@/testing/content';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { defaultTownWorkerState } from '@helpers/town/worker/town-worker-progression';
 import {
@@ -9,6 +6,9 @@ import {
   townWorkers,
 } from '@helpers/town/worker/town-worker-roster';
 import type { TownId, WorkerId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
 
 const darwinId = 'darwin' as WorkerId;
 const talbotId = 'talbot' as WorkerId;

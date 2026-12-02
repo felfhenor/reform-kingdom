@@ -1,5 +1,3 @@
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,9 +5,11 @@ import {
   input,
 } from '@angular/core';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
+import { TippyDirective } from '@felfhenor/ui';
 import { elementBlockCharges } from '@helpers/combat/combat-element-pool.ui';
 import type { ElementBlock } from '@interfaces';
-import { TippyDirective } from '@felfhenor/ui';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-row-element-charges',

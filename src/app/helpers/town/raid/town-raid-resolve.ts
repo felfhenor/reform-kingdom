@@ -1,5 +1,3 @@
-import { contentNameById } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import {
   categoryMessageLog,
   ITEM_ICON_TOKEN,
@@ -20,6 +18,8 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
+import { t } from '@helpers/i18n/i18n';
+import { contentNameById } from '@helpers/i18n/i18n-content';
 import { resolveRewardDisplay } from '@helpers/item/item-preview';
 import { combatDropChanceBonus, rollDroppedRewards } from '@helpers/item/loot';
 import { percentOf } from '@helpers/math';

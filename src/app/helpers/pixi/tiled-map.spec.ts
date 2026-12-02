@@ -1,11 +1,3 @@
-import type {
-  TiledLayer,
-  TiledMap,
-  TiledObject,
-  TiledTileset,
-} from '@interfaces';
-import { describe, expect, it } from 'vitest';
-
 import {
   tiledLayerTileAt,
   tiledMapGetLayer,
@@ -18,6 +10,13 @@ import {
   tiledTilesetForGid,
   tiledTileSourceRect,
 } from '@helpers/pixi/tiled-map';
+import type {
+  TiledLayer,
+  TiledMap,
+  TiledObject,
+  TiledTileset,
+} from '@interfaces';
+import { describe, expect, it } from 'vitest';
 
 function buildTileset(overrides: Partial<TiledTileset> = {}): TiledTileset {
   return {

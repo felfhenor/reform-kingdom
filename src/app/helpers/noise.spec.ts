@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
-
 import { noiseSpeckleGrid, noiseValue2dCreate } from '@helpers/noise';
+import { describe, expect, it } from 'vitest';
 
 describe('noiseValue2dCreate', () => {
   it('is deterministic for the same seed', () => {

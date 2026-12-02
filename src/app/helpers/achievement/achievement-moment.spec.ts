@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest';
-
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
 import { ensureAchievement } from '@helpers/content/ensure-achievement';
 import { legacy } from '@helpers/legacy/legacy';
 import type { AchievementId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { useLegacyStorage } from '@/testing/legacy';

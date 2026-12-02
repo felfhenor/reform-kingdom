@@ -1,8 +1,8 @@
 import {
-  COMBATANT_STATUS_MARK,
   adventureLogMessageHtml,
   beginCombatLogCommits,
   categoryMessageLog,
+  COMBATANT_STATUS_MARK,
   combatantMessageToken,
   combatantStatusText,
   combatLog,
@@ -17,15 +17,12 @@ import {
   recipeDropHtml,
   recipeNameHtml,
 } from '@helpers/combat/combat-log';
-import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
-import { i18nLayersApply } from '@helpers/i18n/i18n';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
-import { recipeStylizedName } from '@helpers/crafting/recipes';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
+import { recipeStylizedName } from '@helpers/crafting/recipes';
+import { i18nLayersApply } from '@helpers/i18n/i18n';
 import type {
   Combatant,
   EquipmentId,
@@ -34,6 +31,8 @@ import type {
   RecipeId,
   TradeskillId,
 } from '@interfaces';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
 import {
   buildCharacter,
   buildCombat,
@@ -41,12 +40,15 @@ import {
   buildMonsterCombatant,
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 
-const withHealth = (combatant: Combatant, hp: number, maxHp: number) => ({
-  ...combatant,
-  hp,
-  totalStats: { ...combatant.totalStats, Health: maxHp },
-});
+function withHealth(combatant: Combatant, hp: number, maxHp: number) {
+  return {
+    ...combatant,
+    hp,
+    totalStats: { ...combatant.totalStats, Health: maxHp },
+  };
+}
 
 const jala = withHealth(
   buildHeroCombatant(buildCharacter({ name: 'Jala' }), { sprite: '0000' }),
@@ -82,14 +84,16 @@ const cloakRecipe = ensureRecipe({
   tradeskillId: tailoring.id,
 });
 
-const snapshotOf = (combatant: Combatant, spritesheet: string) => ({
-  id: combatant.id,
-  name: combatant.name,
-  hp: combatant.hp,
-  maxHp: combatant.totalStats.Health,
-  sprite: combatant.sprite,
-  spritesheet,
-});
+function snapshotOf(combatant: Combatant, spritesheet: string) {
+  return {
+    id: combatant.id,
+    name: combatant.name,
+    hp: combatant.hp,
+    maxHp: combatant.totalStats.Health,
+    sprite: combatant.sprite,
+    spritesheet,
+  };
+}
 
 function logOne(...args: Parameters<typeof combatMessageLog>) {
   beginCombatLogCommits();

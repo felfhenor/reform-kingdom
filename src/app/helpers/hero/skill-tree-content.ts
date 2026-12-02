@@ -1,5 +1,3 @@
-import { contentShortName } from '@helpers/i18n/i18n-content';
-import { contentShortNameEnglish } from '@helpers/content/content-short-name';
 import {
   SKILL_TREE_COLUMN_INTERVAL,
   SKILL_TREE_MAX_COLUMN_LEVEL,
@@ -7,7 +5,8 @@ import {
   SKILL_TREE_STARTING_SP,
 } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import { clamp, sortBy } from 'es-toolkit/compat';
+import { contentShortNameEnglish } from '@helpers/content/content-short-name';
+import { contentShortName } from '@helpers/i18n/i18n-content';
 import type {
   Character,
   JobContent,
@@ -17,6 +16,7 @@ import type {
   SkillTreeNodeId,
   SkillTreeSkillGrant,
 } from '@interfaces';
+import { clamp, sortBy } from 'es-toolkit/compat';
 
 export function skillTreeLevelsGained(level: number): number {
   return clamp(level, 1, SKILL_TREE_MAX_COLUMN_LEVEL) - 1;

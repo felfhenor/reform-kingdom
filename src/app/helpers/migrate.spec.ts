@@ -1,18 +1,15 @@
-import { describe, expect, it } from 'vitest';
-import { omit } from 'es-toolkit';
-
+import { ensureCaravan } from '@helpers/content/ensure-caravan';
+import { ensureEdict } from '@helpers/content/ensure-edict';
+import {
+  ensureGathering,
+  ensureGatherResult,
+} from '@helpers/content/ensure-gathernode';
+import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import {
   ensureCollectible,
   ensureEquipment,
   ensureItem,
 } from '@helpers/content/ensure-item';
-import {
-  ensureGatherResult,
-  ensureGathering,
-} from '@helpers/content/ensure-gathernode';
-import { ensureCaravan } from '@helpers/content/ensure-caravan';
-import { ensureEdict } from '@helpers/content/ensure-edict';
-import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
@@ -24,11 +21,11 @@ import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureTask } from '@helpers/content/ensure-task';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
-import { ensureWorker } from '@helpers/content/ensure-worker';
 import {
   ensureTrainer,
   ensureTrainerTeaching,
 } from '@helpers/content/ensure-trainer';
+import { ensureWorker } from '@helpers/content/ensure-worker';
 import { tradeskillXpForLevel } from '@helpers/crafting/tradeskill';
 import {
   defaultGameState,
@@ -38,8 +35,8 @@ import {
 } from '@helpers/defaults';
 import { characterXpForLevel } from '@helpers/hero/party';
 import { migrateGameState, migrateOptionsState } from '@helpers/migrate';
-import { defaultOptions, options, setOptions } from '@helpers/state-options';
 import { gamestate } from '@helpers/state-game';
+import { defaultOptions, options, setOptions } from '@helpers/state-options';
 import { defaultWorkerState } from '@helpers/worker/worker-progression';
 import type {
   AutoModeState,
@@ -69,6 +66,9 @@ import type {
   TrainerTeachingId,
   WorkerId,
 } from '@interfaces';
+import { omit } from 'es-toolkit';
+import { describe, expect, it } from 'vitest';
+
 import {
   buildCharacter,
   buildCommissionNodeState,
@@ -117,7 +117,9 @@ const content = [
   might,
 ];
 
-const gone = <T extends string>(id: string) => `gone-${id}` as T;
+function gone<T extends string>(id: string) {
+  return `gone-${id}` as T;
+}
 
 // Runs the real migration over a save seeded from defaults, as a loaded save would be.
 function migrate(edit: (save: GameState) => void): GameState {

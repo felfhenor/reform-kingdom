@@ -1,7 +1,3 @@
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
-import { TPipe } from '@pipes/t.pipe';
-import { contentShortName } from '@helpers/i18n/i18n-content';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -13,7 +9,11 @@ import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
 import { getEntry } from '@helpers/content/content';
 import { characterJobLevel } from '@helpers/hero/job';
 import { characterSpecNode } from '@helpers/hero/skill-tree';
+import { contentShortName } from '@helpers/i18n/i18n-content';
 import type { Character, JobContent, JobId } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 // A hero's job with their spec for it; the spec slot leads so labels line up in lists.
 @Component({

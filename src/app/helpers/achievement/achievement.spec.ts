@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import {
   achievementEarnerRun,
   achievementProgress,
@@ -14,6 +12,8 @@ import type {
   JobId,
   MonsterId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCharacter, buildRunRecord } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

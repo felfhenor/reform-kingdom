@@ -8,6 +8,7 @@ import {
   travelPathTo,
 } from '@helpers/pathfinding/pathfinding-travel';
 import type { TravelStep, WorldNodeEntry } from '@interfaces';
+
 import { seedWorldNodes } from '@/testing/world';
 
 const MAP = 'TestMap';
@@ -33,12 +34,14 @@ beforeEach(() => {
   ]));
 });
 
-const onto = (entry: WorldNodeEntry): TravelStep => ({
-  kind: 'Move',
-  mapName: entry.mapName,
-  x: entry.x,
-  y: entry.y,
-});
+function onto(entry: WorldNodeEntry): TravelStep {
+  return {
+    kind: 'Move',
+    mapName: entry.mapName,
+    x: entry.x,
+    y: entry.y,
+  };
+}
 
 describe('firstCrossedNode', () => {
   it('finds the first node tile walked through', () => {

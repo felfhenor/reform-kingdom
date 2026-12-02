@@ -1,5 +1,5 @@
-import { isArray, isObject, isString, sortBy } from 'es-toolkit/compat';
 import type { ContentRef, ContentRefResolve } from '@interfaces';
+import { isArray, isObject, isString, sortBy } from 'es-toolkit/compat';
 
 function contentRefsKeyType(key: string, types: string[]): string | undefined {
   const lowerKey = key.toLowerCase();

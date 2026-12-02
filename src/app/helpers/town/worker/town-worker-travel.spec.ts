@@ -3,14 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@helpers/hero/travel-cost-base');
 vi.mock('@helpers/pathfinding/pathfinding-travel');
 
-import { buildTownNodeState } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
-import { locationOf, seedWorldNodes } from '@/testing/world';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import {
-  ensureGatherResult,
   ensureGathering,
+  ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureItem } from '@helpers/content/ensure-item';
@@ -40,6 +36,11 @@ import type {
   TravelStep,
   WorkerId,
 } from '@interfaces';
+
+import { buildTownNodeState } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { locationOf, seedWorldNodes } from '@/testing/world';
 
 const ore = 'copper-ore' as ItemId;
 const town = ensureTown({ id: 'larsia' as TownId, name: 'Larsia' });
@@ -94,16 +95,14 @@ function seedTown(workerState: Partial<TownWorkerState> = {}) {
   return nodes;
 }
 
-const workerState = (id: WorkerId = worker.id) =>
-  worldTownsState()[town.id].workers[id];
+function workerState(id: WorkerId = worker.id) {
+  return worldTownsState()[town.id].workers[id];
+}
 
 // Town workers never take collectible-gated shortcuts, walk through nodes, or use the player's outposts.
-const noOutpostRoute = (allowTeleport: boolean) => [
-  allowTeleport,
-  false,
-  false,
-  'None',
-];
+function noOutpostRoute(allowTeleport: boolean) {
+  return [allowTeleport, false, false, 'None'];
+}
 
 // The real route lookup has its own spec; here every route from the town costs `cost` ticks.
 function routesCost(cost: number | undefined): void {

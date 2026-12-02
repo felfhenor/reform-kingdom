@@ -1,4 +1,5 @@
 import '@/testing/reset';
+
 import { setAllMaps } from '@helpers/maps';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
 import type {

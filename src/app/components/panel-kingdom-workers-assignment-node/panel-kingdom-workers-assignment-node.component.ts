@@ -1,13 +1,4 @@
-import {
-  FFButtonComponent,
-  FFIconComponent,
-  FFSelectDirective,
-  FFStepperDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { NodeNamePipe } from '@pipes/node-name.pipe';
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
+import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +9,15 @@ import {
 import { FormsModule } from '@angular/forms';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
+import {
+  FFButtonComponent,
+  FFIconComponent,
+  FFSelectDirective,
+  FFStepperDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
+import { t } from '@helpers/i18n/i18n';
 import { workersState } from '@helpers/state-game';
 import {
   workerAssignmentItemOptions,
@@ -26,11 +25,11 @@ import {
   workerAssignmentNodeOptions,
 } from '@helpers/worker/worker-assignment.ui';
 import { workerCombatPower } from '@helpers/worker/worker-combat';
-import { kingdomWorkerStatsForLevel } from '@helpers/worker/worker-progression';
 import {
   workerAssignmentSameJob,
   workerOrderDraftKept,
 } from '@helpers/worker/worker-order.ui';
+import { kingdomWorkerStatsForLevel } from '@helpers/worker/worker-progression';
 import { workerAssign } from '@helpers/worker/worker-travel';
 import type {
   ItemId,
@@ -47,7 +46,8 @@ import {
   NgOptionTemplateDirective,
   NgSelectComponent,
 } from '@ng-select/ng-select';
-import { DecimalPipe } from '@angular/common';
+import { NodeNamePipe } from '@pipes/node-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-kingdom-workers-assignment-node',

@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any -- log arguments mirror console */
 import { electronLogWrite } from '@helpers/engine/electron-log';
 import type { LogLevel } from '@interfaces';
 import { color } from 'console-log-colors';

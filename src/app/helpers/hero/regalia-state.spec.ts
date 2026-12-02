@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { defaultEquipment } from '@helpers/defaults';
 import { regaliaMatchesCharacter } from '@helpers/hero/regalia';
 import {
@@ -8,6 +6,8 @@ import {
   stateRegaliaVaultReconcile,
 } from '@helpers/hero/regalia-state';
 import type { CharacterId, EquipmentSkillId } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import {
   buildRegalia,
@@ -17,10 +17,10 @@ import {
   randomClause,
   regaliaHero,
   regaliaStateWith,
+  seedRegaliaContent,
   shieldId,
   spearId,
   swordId,
-  seedRegaliaContent,
   warriorId,
   warriorLv1NodeId,
   warriorLv20NodeId,

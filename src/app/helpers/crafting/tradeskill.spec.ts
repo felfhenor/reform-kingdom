@@ -2,9 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/task/task-events');
 
-import { captureAnalyticsEvents } from '@/testing/analytics';
-import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
+import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import {
   TRADESKILL_MAX_LEVEL,
   TRADESKILL_QUEUE_BASE_SIZE,
@@ -13,7 +11,6 @@ import {
   TRADESKILL_XP_END,
   TRADESKILL_XP_START,
 } from '@helpers/config';
-import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import { ensureCollectible } from '@helpers/content/ensure-item';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import {
@@ -47,6 +44,10 @@ import type {
   TradeskillLevelRequirementId,
 } from '@interfaces';
 
+import { captureAnalyticsEvents } from '@/testing/analytics';
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+
 const BLACKSMITHING_ID = 'blacksmithing' as TradeskillId;
 const WOODWORKING_ID = 'woodworking' as TradeskillId;
 const effigyId = 'effigy' as CollectibleId;
@@ -76,8 +77,9 @@ function seedBlacksmithing(
   });
 }
 
-const ownEffigy = (state: GameState) =>
-  applyCollectibleGrant(state, effigyId, 1);
+function ownEffigy(state: GameState) {
+  return applyCollectibleGrant(state, effigyId, 1);
+}
 
 beforeEach(() => {
   vi.clearAllMocks();

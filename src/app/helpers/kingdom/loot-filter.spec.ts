@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { LOOT_FILTER_AUTO_SELL_PERCENT } from '@helpers/config';
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
@@ -27,6 +25,8 @@ import type {
   LootDropOutcome,
   LootFilterSettings,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -48,15 +48,15 @@ function filtersWith(
   return filters;
 }
 
-const rejectSwords = (state: GameState) => {
+function rejectSwords(state: GameState) {
   state.lootFilters.keepEquipmentTypes.Sword = false;
-};
+}
 
-const fillArmory = (state: GameState) => {
+function fillArmory(state: GameState) {
   state.armory = Array.from({ length: armoryOverflowCapForState(state) }, () =>
     buildEquipmentItem(sword.id),
   );
-};
+}
 
 function drop(
   edit: (state: GameState) => void = () => undefined,

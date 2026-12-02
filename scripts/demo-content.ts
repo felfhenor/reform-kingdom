@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { obtainabilitySources } from '@helpers/debug/analysis-obtainability-sources';
 import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
-import { obtainabilitySources } from '@helpers/debug/analysis-obtainability-sources';
 
 type Entry = any;
 type ContentRef = { folder: string; name: string };

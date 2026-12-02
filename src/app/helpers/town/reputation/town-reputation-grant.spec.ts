@@ -10,6 +10,7 @@ import { townReputationBuffRefresh } from '@helpers/town/reputation/town-reputat
 import { townReputationGainAndRefresh } from '@helpers/town/reputation/town-reputation-grant';
 import { townCommissionRefreshTierScaledSlots } from '@helpers/town/town-commission-generate';
 import type { TownId } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { buildTownNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';

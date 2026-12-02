@@ -1,8 +1,7 @@
 import { inject, Injectable } from '@angular/core';
-import { ToastrService } from 'ngx-toastr';
-
 import { notification$ } from '@helpers/engine/notify';
 import { LoggerService } from '@services/logger.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root',

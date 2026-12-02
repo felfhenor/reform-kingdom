@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { DECREE_CLAUSE_CAP } from '@helpers/config';
 import {
   backfillDecreeClauseRiskTolerance,
@@ -7,8 +5,8 @@ import {
   decreeClauseCap,
   decreeClauseConflicts,
   decreeClauseReorder,
-  decreeClauseSetEnabled,
   decreeClauses,
+  decreeClauseSetEnabled,
   decreeNodeFailureCount,
   decreeWaitForFullEnergyBeforeCombat,
   decreeWaitForFullHealthBeforeCombat,
@@ -22,12 +20,15 @@ import type {
   ItemId,
   MaterialId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { decreeClause } from '@/testing/decree';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
-const withId = (id: string, action: DecreeClauseAction) =>
-  decreeClause(action, { id: id as DecreeClauseId });
+function withId(id: string, action: DecreeClauseAction) {
+  return decreeClause(action, { id: id as DecreeClauseId });
+}
 
 function seedDecree(
   clauses: DecreeClause[],
@@ -39,7 +40,9 @@ function seedDecree(
   });
 }
 
-const clauseIds = () => decreeClauses().map((clause) => clause.id);
+function clauseIds() {
+  return decreeClauses().map((clause) => clause.id);
+}
 
 const autoFarm = withId('auto-farm', {
   type: 'AutoFarmNode',
@@ -47,14 +50,15 @@ const autoFarm = withId('auto-farm', {
 });
 
 // Clauses that never conflict with each other, to fill the decree up to its cap.
-const distinctClauses = (count: number) =>
-  Array.from({ length: count }, (_, i) =>
+function distinctClauses(count: number) {
+  return Array.from({ length: count }, (_, i) =>
     withId(`clause-${i}`, {
       type: 'DefendTowns',
       riskTolerance: 'Low',
       townName: `Town ${i}`,
     }),
   );
+}
 
 describe('decree settings', () => {
   it('reads the clause list, health/energy waits and per-node failure streaks', () => {

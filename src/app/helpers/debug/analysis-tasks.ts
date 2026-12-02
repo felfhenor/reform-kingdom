@@ -1,11 +1,11 @@
 import { TOWN_REPUTATION_MAX_TIER } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
+import { taskNodeIssues } from '@helpers/debug/analysis-tasks-world';
 import {
   analysisFail,
   analysisIssueChecks,
   analysisWarn,
 } from '@helpers/debug/analysis-utils';
-import { taskNodeIssues } from '@helpers/debug/analysis-tasks-world';
 import { tasksOrdered } from '@helpers/task/task';
 import {
   worldNodeByName,

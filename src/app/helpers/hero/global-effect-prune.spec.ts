@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { omit } from 'es-toolkit';
-
-import { seedContent } from '@/testing/content';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { pruneInvalidGlobalEffects } from '@helpers/hero/global-effect-prune';
 import type { GlobalEffect, GlobalEffectId } from '@interfaces';
+import { omit } from 'es-toolkit';
+import { describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
 
 const haste = ensureGlobalEffect({
   id: 'haste' as GlobalEffectId,
@@ -13,12 +13,14 @@ const haste = ensureGlobalEffect({
   effects: [{ effectType: 'GlobalGoldGainMultiplier', value: 10 }],
 });
 
-const active = (effect: Partial<GlobalEffect>): GlobalEffect => ({
-  ...haste,
-  startTick: 0,
-  expiresAtTick: 100,
-  ...effect,
-});
+function active(effect: Partial<GlobalEffect>): GlobalEffect {
+  return {
+    ...haste,
+    startTick: 0,
+    expiresAtTick: 100,
+    ...effect,
+  };
+}
 
 describe('pruneInvalidGlobalEffects', () => {
   it('gives an effect saved without effects the content ones', () => {

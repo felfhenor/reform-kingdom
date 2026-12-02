@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import {
   travelPathTotalTicks,
   travelStepTicksCost,
@@ -9,6 +7,8 @@ import {
   travelStepTicksCostWithBonus,
 } from '@helpers/hero/travel-cost-base';
 import type { CurrentLocation, TravelStep } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';

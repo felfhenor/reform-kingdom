@@ -1,8 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { buildCharacter } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureCollectible } from '@helpers/content/ensure-item';
@@ -31,6 +26,11 @@ import type {
   SeatBoonId,
   TradeskillId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildCharacter } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
 
 const now = 1000;
 const jewelcrafting = ensureTradeskill({

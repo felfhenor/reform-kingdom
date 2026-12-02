@@ -1,4 +1,3 @@
-import { combatantDisplayName } from '@helpers/combat/combat-create';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -9,6 +8,7 @@ import {
 } from '@angular/core';
 import { CardStatusCombatantComponent } from '@components/card-status-combatant/card-status-combatant.component';
 import { combatantHealthBar } from '@helpers/combat/combat-combatant-hp.ui';
+import { combatantDisplayName } from '@helpers/combat/combat-create';
 import { combatantChargingSkillPreviews } from '@helpers/combat/combat-skill-delay.ui';
 import { combatantStatusEffectPreviews } from '@helpers/combat/combat-statuseffects.ui';
 import { getEntry } from '@helpers/content/content';

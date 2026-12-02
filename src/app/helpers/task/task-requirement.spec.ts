@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { defaultGameState, defaultTradeskillBuilding } from '@helpers/defaults';
@@ -15,6 +13,8 @@ import type {
   RecipeId,
   TradeskillId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 
 const RECIPE = 'recipe-ingot' as RecipeId;

@@ -1,12 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import {
-  durationPartText,
-  formatDurationDelta,
-  ticksToDurationParts,
-} from '@helpers/engine/timer.ui';
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -16,6 +7,11 @@ import {
   input,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
+import { IconJobComponent } from '@components/icon-job/icon-job.component';
+import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
+import { RowEdictComponent } from '@components/row-edict/row-edict.component';
+import { TooltipAchievementComponent } from '@components/tooltip-achievement/tooltip-achievement.component';
 import {
   FFAllowFocusDirective,
   FFAtlasImageComponent,
@@ -27,23 +23,19 @@ import {
   FFIconComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
-import { IconJobComponent } from '@components/icon-job/icon-job.component';
-import { IconSpecComponent } from '@components/icon-spec/icon-spec.component';
-import { TooltipAchievementComponent } from '@components/tooltip-achievement/tooltip-achievement.component';
-import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { achievementsEarnedByRun } from '@helpers/achievement/achievement.ui';
 import { getEntry } from '@helpers/content/content';
 import { edictEntry } from '@helpers/edict/edict';
 import { formatDuration } from '@helpers/engine/timer';
-import { skillFamilyEntry, skillFamilyText } from '@helpers/hero/skill';
-import { legacyRunById } from '@helpers/legacy/legacy';
-import { modsAffectGameplay } from '@helpers/mod/mod-registry';
-import { modsListLabel } from '@helpers/mod/mod-registry.ui';
 import {
-  legacyRunScore,
-  legacyUnsealedRegions,
-} from '@helpers/legacy/legacy-score.ui';
+  durationPartText,
+  formatDurationDelta,
+  ticksToDurationParts,
+} from '@helpers/engine/timer.ui';
+import { skillFamilyEntry, skillFamilyText } from '@helpers/hero/skill';
+import { t } from '@helpers/i18n/i18n';
+import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
+import { legacyRunById } from '@helpers/legacy/legacy';
 import {
   legacyBestTimedRun,
   legacyHeroMostUsedSkill,
@@ -52,11 +44,19 @@ import {
   legacyRunOutcomeTitle,
 } from '@helpers/legacy/legacy.ui';
 import {
+  legacyRunScore,
+  legacyUnsealedRegions,
+} from '@helpers/legacy/legacy-score.ui';
+import { modsAffectGameplay } from '@helpers/mod/mod-registry';
+import { modsListLabel } from '@helpers/mod/mod-registry.ui';
+import {
   remembranceOverall,
   remembranceRow,
 } from '@helpers/remembrance/remembrance.ui';
 import { isSetup } from '@helpers/setup';
 import type { GameId, JobContent } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 function withSkill<T extends { skillFamily: string }>(used: T | undefined) {
   return used

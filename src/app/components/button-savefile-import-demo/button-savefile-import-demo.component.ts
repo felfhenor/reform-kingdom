@@ -1,5 +1,3 @@
-import { FFButtonComponent } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,8 +5,10 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { savefileImportDemo } from '@helpers/savefile/savefile-load.ui';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-button-savefile-import-demo',

@@ -8,6 +8,7 @@
 
 import { runMonsterStatsAnalysis } from '@helpers/debug/analysis-monsterstats';
 import type { AnalysisParams } from '@interfaces';
+
 import { loadCompiledContentFromDisk } from './debug/load-compiled-content';
 import { printAnalysisResult } from './debug/run-analysis-cli';
 
@@ -26,7 +27,9 @@ function main(): void {
     console.error(
       'Usage: ts-node scripts/analyze-monsterstats <level 1-99> [monster1,monster2,...]',
     );
-    console.error(`[analyze:monsterstats] FATAL: ${err instanceof Error ? err.message : err}`);
+    console.error(
+      `[analyze:monsterstats] FATAL: ${err instanceof Error ? err.message : err}`,
+    );
     process.exit(1);
   }
 }

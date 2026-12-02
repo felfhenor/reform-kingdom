@@ -1,6 +1,6 @@
+import { WORKER_MAX_LEVEL } from '@helpers/config';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
 import { ensureWorker } from '@helpers/content/ensure-worker';
-import { WORKER_MAX_LEVEL } from '@helpers/config';
 import { defaultTradeskillBuilding } from '@helpers/defaults';
 import {
   windowAttentionAlerts,
@@ -14,10 +14,11 @@ import type {
   WindowAttentionAlert,
   WorkerId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { buildCraftQueueEntry } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
-import { buildCraftQueueEntry } from '@/testing/builders';
-import { beforeEach, describe, expect, it } from 'vitest';
 
 function alert(id: string): WindowAttentionAlert {
   return { id, flash: false, category: 'Alerts', title: id, body: id };

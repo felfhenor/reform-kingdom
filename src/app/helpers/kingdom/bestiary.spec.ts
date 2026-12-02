@@ -9,11 +9,11 @@ import {
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureTown } from '@helpers/content/ensure-town';
 import {
+  bestiaryAnalyzedCount,
   bestiaryMonsters,
   getMonsterFoundAtNodes,
   getMonsterKillCount,
   getMonsterLevelRangeFound,
-  bestiaryAnalyzedCount,
   isMonsterAnalyzed,
   isMonsterDiscovered,
   monsterRecordAnalyze,
@@ -34,6 +34,7 @@ import type {
   MonsterId,
   TownId,
 } from '@interfaces';
+
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';

@@ -1,11 +1,11 @@
-import { nodeNameText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { combatResolveAutoWin } from '@helpers/combat/combat-end';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import { INTIMIDATION_COOLDOWN_TICKS } from '@helpers/config';
 import { encounterCreateFightCombat } from '@helpers/encounter/encounter';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { jobAbilityHighest } from '@helpers/hero/job-ability';
+import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import {
   gamestate,
   updateGamestate,

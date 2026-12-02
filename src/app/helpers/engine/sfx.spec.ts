@@ -5,8 +5,8 @@ vi.mock('@felfhenor/ui/core', async (importOriginal) => ({
   ffIsPageVisible: vi.fn(),
 }));
 
-import { GAME_SFX_MIN_INTERVAL_MS } from '@helpers/config';
 import { ffIsPageVisible } from '@felfhenor/ui/core';
+import { GAME_SFX_MIN_INTERVAL_MS } from '@helpers/config';
 import { playGameSFX, sfx$ } from '@helpers/engine/sfx';
 import type { SFX } from '@interfaces';
 

@@ -10,17 +10,17 @@ import {
   linkedSignal,
   viewChild,
 } from '@angular/core';
+import { ScreenLoadingBackdropComponent } from '@components/screen-loading-backdrop/screen-loading-backdrop.component';
 import {
   FFAtlasAnimationComponent,
   FFBarProgressComponent,
 } from '@felfhenor/ui';
-import { ScreenLoadingBackdropComponent } from '@components/screen-loading-backdrop/screen-loading-backdrop.component';
-import { getEntriesByType } from '@helpers/content/content';
 import { LOADING_HERO_CYCLE_MS } from '@helpers/config';
+import { getEntriesByType } from '@helpers/content/content';
+import { isMotionReduced } from '@helpers/engine/motion';
 import { languageChoice } from '@helpers/i18n/i18n-language';
 import { rngChoice, rngChoiceOther } from '@helpers/rng';
 import type { JobContent } from '@interfaces';
-import { isMotionReduced } from '@helpers/engine/motion';
 import { AnimationService } from '@services/animation.service';
 import { ContentService } from '@services/content.service';
 import { LoadingService } from '@services/loading.service';

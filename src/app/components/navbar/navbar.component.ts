@@ -1,10 +1,24 @@
-import { t } from '@helpers/i18n/i18n';
-import { TPipe } from '@pipes/t.pipe';
-import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { isDemoBuild } from '@helpers/demo/demo';
+import { BarResourceComponent } from '@components/bar-resource/bar-resource.component';
+import { ButtonAchievementsComponent } from '@components/button-achievements/button-achievements.component';
+import { ButtonQuitComponent } from '@components/button-quit/button-quit.component';
+import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
+import { ButtonSettingsComponent } from '@components/button-settings/button-settings.component';
+import { ButtonUpdateComponent } from '@components/button-update/button-update.component';
+import { ModalCaravanTradeComponent } from '@components/modal-caravan-trade/modal-caravan-trade.component';
+import { ModalExchangeNodeComponent } from '@components/modal-exchange-node/modal-exchange-node.component';
+import { ModalOutpostTeleportComponent } from '@components/modal-outpost-teleport/modal-outpost-teleport.component';
+import { ModalTasksComponent } from '@components/modal-tasks/modal-tasks.component';
+import { ModalTownMaterialSaleComponent } from '@components/modal-town-material-sale/modal-town-material-sale.component';
+import { ModalTrainerVisitComponent } from '@components/modal-trainer-visit/modal-trainer-visit.component';
+import { PanelDebugButtonsComponent } from '@components/panel-debug-buttons/panel-debug-buttons.component';
+import { StatusRunTimerComponent } from '@components/status-run-timer/status-run-timer.component';
+import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
+import { RequireNotSetupDirective } from '@directives/no-setup.directive';
+import { RequireSetupDirective } from '@directives/require-setup.directive';
 import {
   FF_GAMEPAD_PRIORITY,
   FFButtonComponent,
@@ -24,21 +38,15 @@ import {
   ffModalOpen,
   FFSpotlightTargetDirective,
 } from '@felfhenor/ui';
-import { ButtonQuitComponent } from '@components/button-quit/button-quit.component';
-import { ButtonRunEndComponent } from '@components/button-run-end/button-run-end.component';
-import { ButtonAchievementsComponent } from '@components/button-achievements/button-achievements.component';
-import { ButtonSettingsComponent } from '@components/button-settings/button-settings.component';
-import { ButtonUpdateComponent } from '@components/button-update/button-update.component';
-import { ModalCaravanTradeComponent } from '@components/modal-caravan-trade/modal-caravan-trade.component';
-import { ModalExchangeNodeComponent } from '@components/modal-exchange-node/modal-exchange-node.component';
-import { ModalOutpostTeleportComponent } from '@components/modal-outpost-teleport/modal-outpost-teleport.component';
-import { ModalTasksComponent } from '@components/modal-tasks/modal-tasks.component';
-import { ModalTownMaterialSaleComponent } from '@components/modal-town-material-sale/modal-town-material-sale.component';
-import { ModalTrainerVisitComponent } from '@components/modal-trainer-visit/modal-trainer-visit.component';
-import { HideUntilLevelDirective } from '@directives/hide-until-level.directive';
-import { RequireNotSetupDirective } from '@directives/no-setup.directive';
-import { RequireSetupDirective } from '@directives/require-setup.directive';
 import { DECREE_REVEAL_LEVEL } from '@helpers/config';
+import {
+  autoModeIsEnabled,
+  autoModeToggle,
+  decreeActiveClauseId,
+  decreeClauses,
+  decreeClauseSummary,
+} from '@helpers/decree';
+import { isDemoBuild } from '@helpers/demo/demo';
 import { isRevealedAtLevel } from '@helpers/engine/feature-reveal';
 import { gamePlayViewsCyclable } from '@helpers/engine/gameplay-view-cycle.ui';
 import {
@@ -55,6 +63,7 @@ import {
   trainerVisitOpen,
   worldCameraRecenter,
 } from '@helpers/engine/ui';
+import { t } from '@helpers/i18n/i18n';
 import { isFelDefeated } from '@helpers/lore/outro';
 import { isSetup } from '@helpers/setup';
 import { saveGameState } from '@helpers/state-game';
@@ -67,20 +76,10 @@ import {
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
 import type { GamePlayView, Icon } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 import { MetaService } from '@services/meta.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
-
-import { BarResourceComponent } from '@components/bar-resource/bar-resource.component';
-import { StatusRunTimerComponent } from '@components/status-run-timer/status-run-timer.component';
-import { PanelDebugButtonsComponent } from '@components/panel-debug-buttons/panel-debug-buttons.component';
-import {
-  autoModeIsEnabled,
-  autoModeToggle,
-  decreeActiveClauseId,
-  decreeClauses,
-  decreeClauseSummary,
-} from '@helpers/decree';
 
 @Component({
   selector: 'app-navbar',

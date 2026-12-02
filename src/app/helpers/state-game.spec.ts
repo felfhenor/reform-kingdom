@@ -7,38 +7,38 @@ vi.unmock('@angular/core');
 vi.mock('@helpers/engine/logging');
 
 import {
+  activeAstralProjectorSpellsState,
+  armoryState,
+  bestiaryState,
+  collectiblesState,
+  discoveredCaravansState,
+  discoveredEquipmentState,
+  discoveredMaterialsState,
+  discoveredRecipesState,
+  discoveredWorkersState,
   gamestate,
   gamestateFreezeSubtree,
   gamestateSetAutoFreeze,
-  activeAstralProjectorSpellsState,
-  bestiaryState,
-  collectiblesState,
-  discoveredEquipmentState,
-  discoveredRecipesState,
-  discoveredCaravansState,
-  visitedWorldNodesState,
-  gatherNodeLevelsState,
-  worldDiscoveriesState,
-  shrinesState,
-  outpostsState,
-  tutorialsState,
-  lootFiltersState,
-  armoryState,
-  discoveredMaterialsState,
-  discoveredWorkersState,
   gamestateTickEnd,
   gamestateTickStart,
-  globalEffectSumsState,
+  gatherNodeLevelsState,
   globalEffectsState,
+  globalEffectSumsState,
+  lootFiltersState,
   materialsState,
+  outpostsState,
+  shrinesState,
   tradeskillsState,
+  tutorialsState,
   updateGamestate,
+  visitedWorldNodesState,
   workersState,
   worldAutoModeState,
   worldCaravansState,
   worldCombatState,
   worldCommissionsState,
   worldCurrentLocationState,
+  worldDiscoveriesState,
   worldExploreRandomState,
   worldGatheringState,
   worldHomeNodeNameState,
@@ -48,6 +48,7 @@ import {
 } from '@helpers/state-game';
 import { defaultWorkerState } from '@helpers/worker/worker-progression';
 import type { GameState, WorkerId } from '@interfaces';
+
 import { buildCombat } from '@/testing/builders';
 import { seedGamestate, storedSave } from '@/testing/gamestate';
 

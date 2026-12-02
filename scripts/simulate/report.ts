@@ -1,6 +1,7 @@
 import { mean, sumBy } from 'es-toolkit/compat';
 import fs from 'fs-extra';
 import path from 'path';
+
 import { TICKS_PER_HOUR } from './constants';
 import type { SimResult, StonewallKind } from './types';
 

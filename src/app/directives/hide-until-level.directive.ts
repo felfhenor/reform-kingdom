@@ -1,6 +1,6 @@
 import { computed, Directive, input } from '@angular/core';
-import { hostBinding } from 'ngxtension/host-binding';
 import { isRevealedAtLevel } from '@helpers/engine/feature-reveal';
+import { hostBinding } from 'ngxtension/host-binding';
 
 @Directive({
   selector: '[appHideUntilLevel]',

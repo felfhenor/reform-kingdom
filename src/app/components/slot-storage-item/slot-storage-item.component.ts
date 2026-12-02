@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -9,10 +8,11 @@ import {
 import { BadgeInfusableComponent } from '@components/badge-infusable/badge-infusable.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
+import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type { StorageMaterialEntry } from '@interfaces';
-import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 const MAX_DISPLAY_QUANTITY = 9999;
 

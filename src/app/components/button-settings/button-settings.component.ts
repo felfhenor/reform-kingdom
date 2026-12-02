@@ -1,3 +1,5 @@
+import { Component } from '@angular/core';
+import { PanelOptionsComponent } from '@components/panel-options/panel-options.component';
 import {
   FFButtonComponent,
   FFModalComponent,
@@ -5,8 +7,6 @@ import {
   FFTeleportToDirective,
 } from '@felfhenor/ui';
 import { TPipe } from '@pipes/t.pipe';
-import { Component } from '@angular/core';
-import { PanelOptionsComponent } from '@components/panel-options/panel-options.component';
 
 @Component({
   selector: 'app-button-settings',

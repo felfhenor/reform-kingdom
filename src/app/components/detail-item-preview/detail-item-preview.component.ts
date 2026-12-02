@@ -1,19 +1,16 @@
-import { TPipe } from '@pipes/t.pipe';
-import { EnumLabelPipe } from '@pipes/enum-label.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   input,
 } from '@angular/core';
-import { FFAtlasImageComponent, FFSlotIconBlankComponent } from '@felfhenor/ui';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
 import { RowElementChargesComponent } from '@components/row-element-charges/row-element-charges.component';
 import { RowGatherYieldBonusesComponent } from '@components/row-gather-yield-bonuses/row-gather-yield-bonuses.component';
 import { RowSkillStatBonusesComponent } from '@components/row-skill-stat-bonuses/row-skill-stat-bonuses.component';
 import { RowStatSummaryComponent } from '@components/row-stat-summary/row-stat-summary.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
+import { FFAtlasImageComponent, FFSlotIconBlankComponent } from '@felfhenor/ui';
 import { elementsLabel } from '@helpers/combat/combat-element';
 import {
   type CombatStatBlock,
@@ -24,6 +21,9 @@ import {
   type StatBlock,
   type StatusEffectBlock,
 } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { EnumLabelPipe } from '@pipes/enum-label.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 // Single item's preview body, reused by the headless tooltip and the equip-picker's two-column comparison.
 @Component({

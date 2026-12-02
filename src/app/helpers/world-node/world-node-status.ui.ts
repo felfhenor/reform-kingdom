@@ -1,24 +1,24 @@
-import { t } from '@helpers/i18n/i18n';
-import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { caravanBrandName } from '@helpers/caravan/caravan';
-import { teleportIsDemoLocked } from '@helpers/demo/demo';
 import { combatAutomationLockedReason } from '@helpers/combat/combat-manual.ui';
+import { teleportIsDemoLocked } from '@helpers/demo/demo';
 import {
   exploreDifficultyTier,
   gatherDifficultyTier,
 } from '@helpers/engine/difficulty-tier';
 import { rangeLabel } from '@helpers/engine/leveled-range';
+import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { partyMinLevel } from '@helpers/item/gathering';
 import { worldNodeCaravanTimerText } from '@helpers/world-node/world-node-caravan';
 import { worldNodeCaravanVisitedTraderName } from '@helpers/world-node/world-node-caravan.ui';
-import { worldNodeExploreRandomTimerText } from '@helpers/world-node/world-node-encounter';
-import { worldNodeExploreRandomIsCompleted } from '@helpers/world-node/world-node-encounter.ui';
 import { worldNodeDevelopmentIsMaxLevel } from '@helpers/world-node/world-node-development';
 import {
   worldNodeDevelopable,
   worldNodeDevelopmentLevel,
   worldNodeDevelopmentTimerText,
 } from '@helpers/world-node/world-node-development-state';
+import { worldNodeExploreRandomTimerText } from '@helpers/world-node/world-node-encounter';
+import { worldNodeExploreRandomIsCompleted } from '@helpers/world-node/world-node-encounter.ui';
 import { worldNodeGateProgress } from '@helpers/world-node/world-node-gate';
 import { worldNodeCompletionRewardProgress } from '@helpers/world-node/world-node-rewards';
 import {
@@ -33,9 +33,9 @@ import {
 import type {
   DifficultyTier,
   ExploreNodeFarmOption,
-  WorldNodeObtainedProgress,
   WorldNodeEntry,
   WorldNodeLabelInfo,
+  WorldNodeObtainedProgress,
   WorldNodeStatusInfo,
 } from '@interfaces';
 

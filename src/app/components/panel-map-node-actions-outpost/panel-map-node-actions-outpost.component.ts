@@ -1,5 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { FFButtonComponent } from '@felfhenor/ui';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -9,6 +7,7 @@ import {
   output,
 } from '@angular/core';
 import { ButtonWorldNodeDevelopComponent } from '@components/button-world-node-develop/button-world-node-develop.component';
+import { FFButtonComponent } from '@felfhenor/ui';
 import {
   OUTPOST_DEATH_PENALTY_REDUCTION_PER_LEVEL,
   OUTPOST_TELEPORT_LEVEL,
@@ -22,6 +21,7 @@ import {
   worldNodeOutpostLevel,
 } from '@helpers/world-node/world-node-outpost';
 import type { WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-panel-map-node-actions-outpost',

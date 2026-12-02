@@ -1,10 +1,10 @@
-import type { DifficultyTier } from '@interfaces/difficulty-tier';
 import type { CollectibleContent } from '@interfaces/content-collectible';
 import type { EquipmentContent } from '@interfaces/content-equipment';
-import type { EquipmentItem } from '@interfaces/equipment';
 import type { ItemContent } from '@interfaces/content-item';
 import type { RecipeContent, RecipeId } from '@interfaces/content-recipe';
 import type { TradeskillId } from '@interfaces/content-tradeskill';
+import type { DifficultyTier } from '@interfaces/difficulty-tier';
+import type { EquipmentItem } from '@interfaces/equipment';
 import type { Branded } from '@interfaces/identifiable';
 import type { Tradeskill } from '@interfaces/tradeskill';
 

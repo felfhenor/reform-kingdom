@@ -1,5 +1,5 @@
-import type { I18nKey } from '@interfaces/i18n-keys';
 import type { RegionContent } from '@interfaces/content-region';
+import type { I18nKey } from '@interfaces/i18n-keys';
 import type { HeroRunStats } from '@interfaces/run-stats';
 
 export type RunSplit = {

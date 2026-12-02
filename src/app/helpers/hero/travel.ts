@@ -1,6 +1,3 @@
-import { regionNameForMap } from '@helpers/lore/region-intro';
-import { nodeNameText } from '@helpers/i18n/i18n-content';
-import { t } from '@helpers/i18n/i18n';
 import { caravanMarkVisited } from '@helpers/caravan/caravan';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
@@ -24,13 +21,17 @@ import {
   addGlobalEffect,
   isGlobalEffectActive,
 } from '@helpers/hero/global-effects';
+import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import {
   travelStepUnitsCost,
   travelTicksRemaining,
   travelTicksToUnits,
   travelUnitsToTicks,
 } from '@helpers/hero/travel-progress';
+import { t } from '@helpers/i18n/i18n';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { gatheringStart, gatheringStop } from '@helpers/item/gathering';
+import { regionNameForMap } from '@helpers/lore/region-intro';
 import { mapHopsBetween } from '@helpers/pathfinding/pathfinding';
 import { travelPathTo } from '@helpers/pathfinding/pathfinding-travel';
 import {
@@ -40,12 +41,11 @@ import {
   worldCurrentLocationState,
   worldTravelState,
 } from '@helpers/state-game';
-import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import { homeNodeGet } from '@helpers/town/town-spawn';
 import { currentLocationSet } from '@helpers/world';
 import { worldNodeExploreRandomIsAvailable } from '@helpers/world-node/world-node-encounter';
-import { deathPenaltyMultiplier } from '@helpers/world-node/world-node-outpost';
 import { isWorldNodeGateOpen } from '@helpers/world-node/world-node-gate';
+import { deathPenaltyMultiplier } from '@helpers/world-node/world-node-outpost';
 import { worldNodeVisit } from '@helpers/world-node/world-node-visit';
 import {
   isWorldNodeCollectibleGateMet,

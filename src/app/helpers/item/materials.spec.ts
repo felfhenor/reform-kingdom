@@ -1,5 +1,3 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { STARTING_GOLD_AMOUNT } from '@helpers/config';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { defaultGameState } from '@helpers/defaults';
@@ -21,6 +19,8 @@ import {
 import { rngSeeded } from '@helpers/rng';
 import { gamestate } from '@helpers/state-game';
 import type { GameState, ItemId } from '@interfaces';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 

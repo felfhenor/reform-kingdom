@@ -11,8 +11,9 @@ import {
 } from '@helpers/combat/combat-combatant-hp';
 import { combatantDamageEvents } from '@helpers/combat/combat-damage-events';
 import { combatEventScopeRun } from '@helpers/combat/combat-event-scope';
-import { playGameSFX } from '@helpers/engine/sfx';
 import { defaultStats } from '@helpers/defaults';
+import { playGameSFX } from '@helpers/engine/sfx';
+
 import { buildTestCombatant } from '@/testing/builders';
 
 function buildCombatant(hp: number, isEnemy = false): Combatant {

@@ -1,9 +1,9 @@
+import { PARTY_SIZE_MAX } from '@helpers/config';
 import { ensureGlobalEffectEffect } from '@helpers/content/ensure-globaleffect';
 import {
   ensureArray,
   ensureItemQuantity,
 } from '@helpers/content/ensure-helpers-core';
-import { PARTY_SIZE_MAX } from '@helpers/config';
 import type { EdictContent, EdictId } from '@interfaces';
 
 export function ensureEdict(

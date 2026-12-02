@@ -1,14 +1,3 @@
-import {
-  FFButtonComponent,
-  FFModalComponent,
-  ffModalIsOpen,
-  FFModalOpenDirective,
-  FFTabDirective,
-  FFTabsDirective,
-  FFTeleportToDirective,
-  FFTriggerTabsDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
 import type { ElementRef } from '@angular/core';
 import {
   afterRenderEffect,
@@ -21,9 +10,20 @@ import {
   viewChildren,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
+import {
+  FFButtonComponent,
+  FFModalComponent,
+  ffModalIsOpen,
+  FFModalOpenDirective,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTeleportToDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import { changelogSplitSections } from '@helpers/engine/changelog.ui';
 import { NgIconComponent, provideIcons } from '@ng-icons/core';
 import { tablerPackage } from '@ng-icons/tabler-icons';
+import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
 import { MetaService } from '@services/meta.service';
 import type { JSAnimation } from 'animejs';

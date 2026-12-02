@@ -1,4 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import {
   MONSTER_INITIATIVE_MAX_PERCENT,
   MONSTER_INITIATIVE_PERCENT_PER_LEVEL,
@@ -8,6 +7,7 @@ import {
 } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import { rangeAtLevel } from '@helpers/engine/leveled-range';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { rngNumberRange } from '@helpers/rng';
 import type {
   EncounterFightMonster,

@@ -1,4 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import {
   isCaravanDiscovered,
   isPartyAtCaravan,
@@ -15,8 +14,9 @@ import {
   commissionRerollCost,
 } from '@helpers/commission/commission-reroll';
 import { getEntry } from '@helpers/content/content';
-import { hasGold } from '@helpers/item/materials';
 import { canPartyTravel, travelEtaSecondsTo } from '@helpers/hero/travel';
+import { contentName } from '@helpers/i18n/i18n-content';
+import { hasGold } from '@helpers/item/materials';
 import { worldNodeCaravan } from '@helpers/world-node/world-nodes';
 import type {
   CaravanContent,

@@ -23,13 +23,13 @@ vi.mock('@helpers/engine/logging', () => ({
 }));
 
 import { defaultGameState } from '@helpers/defaults';
-import { defaultLegacy } from '@helpers/legacy/legacy';
 import { idbGet, idbPut } from '@helpers/engine/idb';
+import { defaultLegacy } from '@helpers/legacy/legacy';
 import { savefileBackupCreate } from '@helpers/savefile/savefile-backup';
 import {
   savefileBackupsRead,
-  savefileBackupsWriteSource,
   savefileBackupStore,
+  savefileBackupsWriteSource,
 } from '@helpers/savefile/savefile-backup-storage';
 
 function setupState(numTicks: number): GameState {

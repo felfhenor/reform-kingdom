@@ -1,4 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,6 +6,7 @@ import {
 } from '@angular/core';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { getEntry } from '@helpers/content/content';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { equipmentItemDisplayName } from '@helpers/item/affix';
 import type { EquipmentContent, EquipmentItem } from '@interfaces';
 
@@ -43,6 +43,8 @@ export class RowEquipmentItemSummaryComponent {
 
   public displayName = computed(() => {
     const content = this.content();
-    return content ? equipmentItemDisplayName(this.item(), contentName(content)) : '';
+    return content
+      ? equipmentItemDisplayName(this.item(), contentName(content))
+      : '';
   });
 }

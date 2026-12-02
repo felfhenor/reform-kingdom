@@ -30,20 +30,21 @@ import { combatApplySkillToTarget } from '@helpers/combat/combat-damage';
 import { combatantDamageEvents } from '@helpers/combat/combat-damage-events';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
+import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import {
   defaultAffinities,
   defaultCombatStats,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
+import { rngSucceedsChance, rngUniform } from '@helpers/rng';
+
 import {
   buildCombat,
   buildEquipmentSkill,
   buildTestCombatant,
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
-import { rngSucceedsChance, rngUniform } from '@helpers/rng';
 
 // Fixed id/name/hp and zeroed stats so damage math in each test starts from a clean slate.
 function buildCombatant(overrides: Partial<Combatant> = {}): Combatant {

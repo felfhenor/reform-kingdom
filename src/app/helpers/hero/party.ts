@@ -30,13 +30,13 @@ import {
   worldPartyState,
 } from '@helpers/state-game';
 import {
-  EquipmentTypeToSlot,
   type AffixEffect,
   type Character,
   type CharacterId,
   type CharacterStatSource,
   type EquipmentBlock,
   type EquipmentContent,
+  EquipmentTypeToSlot,
   type GatherYieldBonus,
   type GlobalEffectSums,
   type HeroEffect,

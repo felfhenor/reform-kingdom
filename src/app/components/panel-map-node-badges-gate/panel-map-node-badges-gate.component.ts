@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -6,11 +5,12 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
 import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
 import { worldNodeGateProgress } from '@helpers/world-node/world-node-gate';
 import { worldNodeGateMissingCollectibleEntries } from '@helpers/world-node/world-node-gate.ui';
 import type { WorldNodeEntry } from '@interfaces';
-import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
+import { TPipe } from '@pipes/t.pipe';
 
 // Keeps the tooltip from growing taller than the screen on a gate with dozens of requirements.
 const MAX_TOOLTIP_ROWS = 5;

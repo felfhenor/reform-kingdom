@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import {
   TICKS_PER_STEP_MIN_DIFF,
   TICKS_PER_STEP_OFF_PATH,
@@ -12,14 +10,20 @@ import {
   travelStepTicksCostWithBonus,
 } from '@helpers/hero/travel-cost-base';
 import type { CurrentLocation, TravelStep } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { locationOf, seedWorldNodes } from '@/testing/world';
 
 const MAP = 'TestMap';
-const at = (x: number, y = 0): CurrentLocation => ({ mapName: MAP, x, y });
-const moveTo = (x: number, y = 0): TravelStep => ({
-  kind: 'Move',
-  ...at(x, y),
-});
+function at(x: number, y = 0): CurrentLocation {
+  return { mapName: MAP, x, y };
+}
+function moveTo(x: number, y = 0): TravelStep {
+  return {
+    kind: 'Move',
+    ...at(x, y),
+  };
+}
 
 let nodeTile: CurrentLocation;
 

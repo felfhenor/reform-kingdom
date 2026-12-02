@@ -1,11 +1,11 @@
+import { ffCssColorVar } from '@felfhenor/ui/core';
 import {
   INDICATOR_PROGRESS_BAR_HEIGHT,
   INDICATOR_PROGRESS_BAR_OFFSET_Y,
   NODE_STATUS_ICON_RADIUS,
 } from '@helpers/config';
-import { ffCssColorVar } from '@felfhenor/ui/core';
-import { isMotionReduced } from '@helpers/engine/motion';
 import { uiTextFontFamily, uiTextLetterSpacing } from '@helpers/engine/font.ui';
+import { isMotionReduced } from '@helpers/engine/motion';
 import type {
   DifficultyTier,
   WorldNodeInteractionKind,

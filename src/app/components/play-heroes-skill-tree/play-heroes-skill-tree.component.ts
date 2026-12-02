@@ -1,6 +1,3 @@
-import { contentName } from '@helpers/i18n/i18n-content';
-import { TPipe } from '@pipes/t.pipe';
-import { t, tPlural } from '@helpers/i18n/i18n';
 import { DecimalPipe, formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -13,18 +10,19 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { PanelHeroesSkillTreeDetailComponent } from '@components/panel-heroes-skill-tree-detail/panel-heroes-skill-tree-detail.component';
+import { PanelHeroesSkillTreeGridComponent } from '@components/panel-heroes-skill-tree-grid/panel-heroes-skill-tree-grid.component';
+import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
+import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import {
   FFBlankSlateComponent,
   FFButtonComponent,
   FFCardPageComponent,
   FFIconHelpComponent,
 } from '@felfhenor/ui';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { PanelHeroesSkillTreeDetailComponent } from '@components/panel-heroes-skill-tree-detail/panel-heroes-skill-tree-detail.component';
-import { PanelHeroesSkillTreeGridComponent } from '@components/panel-heroes-skill-tree-grid/panel-heroes-skill-tree-grid.component';
-import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
-import { TabsHeroComponent } from '@components/tabs-hero/tabs-hero.component';
 import { getEntry } from '@helpers/content/content';
+import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import {
   heroesSelectCharacter,
   heroesSelectedCharacterId,
@@ -37,7 +35,6 @@ import {
   characterSkillTreeNodeIds,
   skillTreeIdsWithoutPresent,
 } from '@helpers/hero/skill-tree';
-import { skillTreeResetPromptText } from '@helpers/hero/skill-tree-layout.ui';
 import {
   characterSkillTreeNodeRanks,
   characterSkillTreeNodeStates,
@@ -45,6 +42,9 @@ import {
   skillTreeConfirm,
   skillTreeReset,
 } from '@helpers/hero/skill-tree.ui';
+import { skillTreeResetPromptText } from '@helpers/hero/skill-tree-layout.ui';
+import { t, tPlural } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
 import { getMaterialQuantity, memoryFluxId } from '@helpers/item/materials';
 import { worldPartyState } from '@helpers/state-game';
 import type {
@@ -54,7 +54,7 @@ import type {
   SkillTreeNodeContent,
   SkillTreeNodeId,
 } from '@interfaces';
-import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
+import { TPipe } from '@pipes/t.pipe';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 

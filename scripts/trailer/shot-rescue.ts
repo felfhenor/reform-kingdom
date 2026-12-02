@@ -1,4 +1,5 @@
 import type { Combat, WorkerContent } from '@interfaces';
+
 import { shotFightToEnd, shotWorldPrepare } from './shot-common';
 import type { TrailerShot } from './types';
 

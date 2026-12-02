@@ -36,6 +36,7 @@ import { caravanProcessTick } from '@helpers/caravan/caravan-tick';
 import { combatDoCombatIteration } from '@helpers/combat/combat';
 import { commissionProcessTick } from '@helpers/commission/commission-tick';
 import { GAMELOOP_YIELD_BUDGET_MS, TICKS_PER_YIELD } from '@helpers/config';
+import { ensureCollectible } from '@helpers/content/ensure-item';
 import { craftProcessTick } from '@helpers/crafting/crafting-queue';
 import { autoModeProcessTick } from '@helpers/decree/auto-mode';
 import { encounterRandomProcessTick } from '@helpers/encounter/encounter-random-tick';
@@ -48,7 +49,6 @@ import { restingProcessTick } from '@helpers/hero/resting';
 import { travelProcessTick } from '@helpers/hero/travel';
 import { gatheringProcessTick } from '@helpers/item/gathering';
 import { astralProjectorProcessTick } from '@helpers/kingdom/astral-projector';
-import { ensureCollectible } from '@helpers/content/ensure-item';
 import {
   gamestate,
   isGameStateReady,
@@ -63,6 +63,7 @@ import { townCommissionProcessTick } from '@helpers/town/town-commission-generat
 import { townWorkerProcessTick } from '@helpers/town/worker/town-worker-tick';
 import { workersProcessTick } from '@helpers/worker/worker-tick';
 import type { CollectibleId, GameOptions } from '@interfaces';
+
 import { buildCombat } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
@@ -87,8 +88,12 @@ const subsystems: Mock[] = [
   townCommissionProcessTick,
 ].map((fn) => vi.mocked(fn));
 
-const numTicks = () => gamestate().clock.numTicks;
-const lastSaveTick = () => gamestate().clock.lastSaveTick;
+function numTicks() {
+  return gamestate().clock.numTicks;
+}
+function lastSaveTick() {
+  return gamestate().clock.lastSaveTick;
+}
 
 function useOptions(overrides: Partial<GameOptions> = {}): void {
   setOptions({

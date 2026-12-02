@@ -1,12 +1,10 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
-import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { ensureJob } from '@helpers/content/ensure-job';
 import {
   ensureTrainer,
   ensureTrainerTeaching,
 } from '@helpers/content/ensure-trainer';
 import { defaultStats } from '@helpers/defaults';
+import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import {
   characterApplyTeaching,
   isPartyAtTrainer,
@@ -24,6 +22,8 @@ import type {
   TrainerTeachingContent,
   TrainerTeachingId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';

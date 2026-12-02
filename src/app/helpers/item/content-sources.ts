@@ -1,5 +1,5 @@
-import { contentName } from '@helpers/i18n/i18n-content';
 import { allContentById, getEntriesByType } from '@helpers/content/content';
+import { contentName } from '@helpers/i18n/i18n-content';
 import type {
   CaravanTraderContent,
   CollectibleSource,
@@ -106,10 +106,12 @@ function sourcesFrom<T>(
     .flatMap((entry) => toSource(entry));
 }
 
-export const nodeSource = (entry: { name: string }): CollectibleSource => ({
-  type: 'node',
-  name: entry.name,
-});
+export function nodeSource(entry: { name: string }): CollectibleSource {
+  return {
+    type: 'node',
+    name: entry.name,
+  };
+}
 
 function exchangeRequires(exchange: ExchangeNodeExchange): SourceTarget[] {
   const input = 'input' in exchange ? [exchange.input as SourceTarget] : [];

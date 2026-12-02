@@ -5,6 +5,10 @@ import {
 } from '@helpers/engine/analytics';
 import { ledgerHas } from '@helpers/engine/ledger';
 import { bestiaryState, updateGamestate } from '@helpers/state-game';
+import {
+  taskEventMonsterKilled,
+  taskEventMonstersAnalyzed,
+} from '@helpers/task/task-events';
 import { townGuardianMonsterIds } from '@helpers/town/town-guardian';
 import type {
   DropRarity,
@@ -15,10 +19,6 @@ import type {
   MonsterContent,
   MonsterId,
 } from '@interfaces';
-import {
-  taskEventMonsterKilled,
-  taskEventMonstersAnalyzed,
-} from '@helpers/task/task-events';
 
 export function isMonsterDiscovered(monsterId: MonsterId): boolean {
   return ledgerHas(bestiaryState(), monsterId);
@@ -103,7 +103,8 @@ export function monsterRecordKill(
     return state;
   });
 
-  if (!alreadyDiscovered) bestiarySendEvent('Progress:Bestiary:Unlock', monsterId);
+  if (!alreadyDiscovered)
+    bestiarySendEvent('Progress:Bestiary:Unlock', monsterId);
 
   // Outside a tick the write lands later, so the new total isn't known until then.
   if (totalKills !== undefined) {
@@ -174,7 +175,8 @@ export function monsterRecordAnalyze(
   void taskEventMonstersAnalyzed(totalAnalyzed);
 
   bestiarySendEvent('Progress:Bestiary:Analyze', monsterId);
-  if (!alreadyDiscovered) bestiarySendEvent('Progress:Bestiary:Unlock', monsterId);
+  if (!alreadyDiscovered)
+    bestiarySendEvent('Progress:Bestiary:Unlock', monsterId);
   return true;
 }
 

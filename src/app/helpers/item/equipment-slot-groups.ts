@@ -1,7 +1,6 @@
 import { defaultEquipment } from '@helpers/defaults';
 import type { EquipmentSlot } from '@interfaces';
 import { EquipmentTypeToSlot } from '@interfaces';
-
 import { sortBy, uniqBy } from 'es-toolkit/compat';
 
 export function equipmentSlotOrder(): EquipmentSlot[] {

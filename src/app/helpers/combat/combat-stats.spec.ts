@@ -7,15 +7,6 @@ vi.mock('@helpers/rng', async (importOriginal) => {
 });
 
 import {
-  buildCharacter,
-  buildEquipmentItem,
-  buildEquipmentSkill,
-  buildHeroCombatant,
-  buildTestCombatant,
-} from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
-import {
   combatCombatantCombatStatSucceedsChance,
   combatCombatantCombatStatValue,
   combatCombatantSkillEpCost,
@@ -31,6 +22,16 @@ import type {
   JobId,
   TrainerTeachingId,
 } from '@interfaces';
+
+import {
+  buildCharacter,
+  buildEquipmentItem,
+  buildEquipmentSkill,
+  buildHeroCombatant,
+  buildTestCombatant,
+} from '@/testing/builders';
+import { seedContent } from '@/testing/content';
+import { abilityJobContent, buildAbilityHero } from '@/testing/job-ability';
 
 const warrior = 'warrior' as JobId;
 const ranger = 'ranger' as JobId;

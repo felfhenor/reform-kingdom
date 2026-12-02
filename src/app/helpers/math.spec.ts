@@ -1,6 +1,5 @@
-import { describe, expect, it } from 'vitest';
-
 import { percentOf } from '@helpers/math';
+import { describe, expect, it } from 'vitest';
 
 describe('percentOf', () => {
   it('takes the percent of a value, rounded down', () => {

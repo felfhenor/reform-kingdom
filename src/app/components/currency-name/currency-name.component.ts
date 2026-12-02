@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -6,19 +5,20 @@ import {
   computed,
   input,
 } from '@angular/core';
+import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
+import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
 import {
   FFAtlasImageComponent,
   FFFloatDeltaDirective,
   ffInjectTweenedNumber,
   TippyDirective,
 } from '@felfhenor/ui';
-import { DetailItemPreviewComponent } from '@components/detail-item-preview/detail-item-preview.component';
-import { DetailMaterialSourcesComponent } from '@components/detail-material-sources/detail-material-sources.component';
 import { getEntry } from '@helpers/content/content';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import type { ItemContent, ItemId } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-currency-name',

@@ -1,6 +1,6 @@
-import { t } from '@helpers/i18n/i18n';
 import { isDemoBuild } from '@helpers/demo/demo';
 import { notifyError } from '@helpers/engine/notify';
+import { t } from '@helpers/i18n/i18n';
 import { modsReset } from '@helpers/mod/mod-apply';
 import { modsApplyEnabled } from '@helpers/savefile/savefile-mods';
 import { getOption } from '@helpers/state-options';

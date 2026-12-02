@@ -1,10 +1,8 @@
-import { describe, expect, it } from 'vitest';
-
+import { SHRINE_PRAYER_COOLDOWN_TICKS } from '@helpers/config';
 import {
   ensureShrine,
   ensureShrineLevel,
 } from '@helpers/content/ensure-shrine';
-import { SHRINE_PRAYER_COOLDOWN_TICKS } from '@helpers/config';
 import {
   shrineMemoriamIsWorn,
   shrinePrayerCooldownRemaining,
@@ -12,6 +10,8 @@ import {
   worldNodeShrineLevel,
 } from '@helpers/world-node/world-node-shrine';
 import type { EquipmentId, GameState, GlobalEffectId } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedGamestate } from '@/testing/gamestate';
 

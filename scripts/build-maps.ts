@@ -5,6 +5,7 @@ import {
 } from '@helpers/pixi/tiled-map-inline';
 import fs from 'fs-extra';
 import path from 'path';
+
 import { CONTENT_OUT_DIR } from './content-out-dir';
 import { demoManifest } from './demo-content';
 import { writeJsonIfChanged } from './write-json-if-changed';

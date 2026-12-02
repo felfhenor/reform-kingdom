@@ -6,8 +6,9 @@ import {
   elementPoolPay,
 } from '@helpers/combat/combat-element-pool';
 import type { ElementBlock } from '@interfaces';
-import { buildCombat } from '@/testing/builders';
 import { describe, expect, it } from 'vitest';
+
+import { buildCombat } from '@/testing/builders';
 
 function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
   return { Fire: 0, Water: 0, Earth: 0, Air: 0, ...overrides };

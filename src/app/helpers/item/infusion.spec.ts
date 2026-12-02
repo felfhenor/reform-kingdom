@@ -1,3 +1,29 @@
+import {
+  GOLD_PER_ELEMENT_RESIST_POINT,
+  GOLD_PER_SKILL_STAT_BONUS_POINT,
+  VALUE_MULTIPLIER_PER_ELEMENT,
+  VALUE_MULTIPLIER_PER_STAT,
+} from '@helpers/config';
+import { ensureAffix } from '@helpers/content/ensure-affix';
+import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import {
+  defaultAffinities,
+  defaultCombatStats,
+  defaultMonsterTypeDamageBonus,
+  defaultStats,
+  defaultTagResistances,
+} from '@helpers/defaults';
+import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
+import {
+  canInfuseEquipmentItem,
+  equipmentItemInfusionBonus,
+  equipmentItemInfusionCombatStatBonus,
+  equipmentItemInfusionResistanceBonus,
+  equipmentItemSlotCount,
+  infusionMaterialCost,
+  isInfusionUnlocked,
+} from '@helpers/item/infusion';
+import { applyMaterialDelta } from '@helpers/item/materials';
 import type {
   AffixId,
   EquipmentId,
@@ -8,35 +34,9 @@ import type {
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
 
-import {
-  GOLD_PER_SKILL_STAT_BONUS_POINT,
-  VALUE_MULTIPLIER_PER_STAT,
-  GOLD_PER_ELEMENT_RESIST_POINT,
-  VALUE_MULTIPLIER_PER_ELEMENT,
-} from '@helpers/config';
-import {
-  canInfuseEquipmentItem,
-  equipmentItemInfusionBonus,
-  equipmentItemInfusionCombatStatBonus,
-  equipmentItemInfusionResistanceBonus,
-  equipmentItemSlotCount,
-  infusionMaterialCost,
-  isInfusionUnlocked,
-} from '@helpers/item/infusion';
-import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
-import { applyMaterialDelta } from '@helpers/item/materials';
-import { ensureAffix } from '@helpers/content/ensure-affix';
 import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
-import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
-import {
-  defaultAffinities,
-  defaultStats,
-  defaultCombatStats,
-  defaultTagResistances,
-  defaultMonsterTypeDamageBonus,
-} from '@helpers/defaults';
 
 const crystal = ensureItem({
   id: 'crystal' as ItemId,

@@ -3,9 +3,9 @@ import type { StatusEffectId } from '@interfaces/content-statuseffect';
 import type { HasRarity } from '@interfaces/droppable';
 import type { ElementBlock, GameElement } from '@interfaces/element';
 import type { EquipmentItemType } from '@interfaces/equipment';
+import type { HeroEffectSkillModifier } from '@interfaces/hero-effect';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { StatBlock } from '@interfaces/stat';
-import type { HeroEffectSkillModifier } from '@interfaces/hero-effect';
 import type { HasDescription } from '@interfaces/traits';
 
 export type SkillId = Branded<string, 'SkillId'>;

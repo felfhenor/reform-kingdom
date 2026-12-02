@@ -1,6 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
-import { seedGamestate } from '@/testing/gamestate';
 import { ensureEncounterRandom } from '@helpers/content/ensure-encounternode';
 import {
   encounterRandomIsAvailable,
@@ -10,22 +7,29 @@ import {
 } from '@helpers/encounter/encounter-random';
 import { formatDuration } from '@helpers/engine/timer';
 import type { EncounterRandomId, EncounterRandomNodeState } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { seedGamestate } from '@/testing/gamestate';
 
 const shrineId = 'gobslime-shrine' as EncounterRandomId;
-const shrine = (resetTime = 3600) =>
-  ensureEncounterRandom({ id: shrineId, resetTime });
+function shrine(resetTime = 3600) {
+  return ensureEncounterRandom({ id: shrineId, resetTime });
+}
 
-const nodeState = (
+function nodeState(
   overrides: Partial<EncounterRandomNodeState> = {},
-): EncounterRandomNodeState => ({
-  fights: [{ level: 1, monsters: [] }],
-  generatedAtTick: 0,
-  completedThisCycle: false,
-  ...overrides,
-});
+): EncounterRandomNodeState {
+  return {
+    fights: [{ level: 1, monsters: [] }],
+    generatedAtTick: 0,
+    completedThisCycle: false,
+    ...overrides,
+  };
+}
 
-const atTick = (numTicks: number) =>
-  seedGamestate((state) => (state.clock.numTicks = numTicks));
+function atTick(numTicks: number) {
+  return seedGamestate((state) => (state.clock.numTicks = numTicks));
+}
 
 describe('encounterRandomState', () => {
   it('reads the nodes state, if it has any', () => {

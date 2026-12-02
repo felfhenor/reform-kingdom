@@ -5,8 +5,8 @@ import {
   input,
 } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
-import type { StatDisplayDimension } from '@interfaces';
 import { FFSignedNumberPipe, TippyDirective } from '@felfhenor/ui';
+import type { StatDisplayDimension } from '@interfaces';
 
 @Component({
   selector: 'app-row-labeled-values',

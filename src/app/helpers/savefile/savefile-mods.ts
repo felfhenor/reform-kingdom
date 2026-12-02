@@ -1,5 +1,5 @@
-import { t } from '@helpers/i18n/i18n';
 import { isDemoBuild } from '@helpers/demo/demo';
+import { t } from '@helpers/i18n/i18n';
 import { modsApply, modsApplyErrors, modsReset } from '@helpers/mod/mod-apply';
 import {
   modRefLabel,

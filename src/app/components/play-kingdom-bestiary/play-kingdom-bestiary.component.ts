@@ -1,4 +1,12 @@
 import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+} from '@angular/core';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { DetailBestiaryMonsterComponent } from '@components/detail-bestiary-monster/detail-bestiary-monster.component';
+import {
   FFAtlasAnimationComponent,
   FFBadgeCountComponent,
   FFBlankSlateComponent,
@@ -13,21 +21,13 @@ import {
   FFSlotIconBlankComponent,
   TippyDirective,
 } from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  signal,
-} from '@angular/core';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { DetailBestiaryMonsterComponent } from '@components/detail-bestiary-monster/detail-bestiary-monster.component';
 import {
   filterBestiaryEntries,
   getBestiaryEntries,
 } from '@helpers/kingdom/bestiary.ui';
 import type { BestiaryEntry, MonsterId } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 @Component({
   selector: 'app-play-kingdom-bestiary',

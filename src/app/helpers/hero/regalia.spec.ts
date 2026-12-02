@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it } from 'vitest';
-
 import { REGALIA_NAME_MAX_LENGTH } from '@helpers/config';
 import {
   characterCurrentRegalia,
@@ -20,11 +18,13 @@ import type {
   JobId,
   RegaliaId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
 import { buildEquipmentItem } from '@/testing/builders';
 import {
   buildRegalia,
-  heavyHelmId,
   hatId,
+  heavyHelmId,
   itemIds,
   mageId,
   randomClause,

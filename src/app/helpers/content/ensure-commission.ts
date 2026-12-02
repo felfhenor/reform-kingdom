@@ -54,8 +54,7 @@ export function ensureCommissionOffer(
     ),
     rewards: ensureArray(offer.rewards, ensureDroppedReward),
     townReputationReward: offer.townReputationReward ?? 0,
-    specialtyForRecipeId:
-      offer.specialtyForRecipeId ?? ('UNKNOWN' as RecipeId),
+    specialtyForRecipeId: offer.specialtyForRecipeId ?? ('UNKNOWN' as RecipeId),
     reputationTierMultipliers: ensureArray(
       offer.reputationTierMultipliers,
       ensureTownReputationTierValue,

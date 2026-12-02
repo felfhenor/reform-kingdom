@@ -3,12 +3,18 @@ const eslint = require('@eslint/js');
 const { defineConfig } = require('eslint/config');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
+const comments = require('@eslint-community/eslint-plugin-eslint-comments/configs');
+const prettier = require('eslint-config-prettier');
+const simpleImportSort = require('eslint-plugin-simple-import-sort');
 const typescriptPaths = require('eslint-plugin-typescript-paths');
 const importPlugin = require('eslint-plugin-import');
 const tsParser = require('@typescript-eslint/parser');
 const angularMemberOrder = require('./eslint-rules/angular-member-order');
 
 module.exports = defineConfig([
+  {
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
+  },
   {
     files: ['**/*.ts'],
     extends: [
@@ -25,6 +31,7 @@ module.exports = defineConfig([
       'typescript-paths': typescriptPaths,
       imports: importPlugin,
       local: { rules: { 'angular-member-order': angularMemberOrder } },
+      'simple-import-sort': simpleImportSort,
     },
     settings: {
       'import/resolver': {
@@ -59,17 +66,24 @@ module.exports = defineConfig([
       'local/angular-member-order': 'error',
       '@typescript-eslint/no-unused-vars': 'error',
       '@typescript-eslint/prefer-for-of': 'off',
-      semi: ['error', 'always'],
-      'arrow-parens': ['off', 'always'],
       'no-underscore-dangle': 'off',
-      'keyword-spacing': 'error',
-      'object-curly-spacing': ['error', 'always'],
-      'space-infix-ops': ['error'],
-      'comma-spacing': ['error', { before: false, after: true }],
-      'arrow-spacing': ['error', { before: true, after: true }],
-      'space-before-blocks': ['error'],
       'typescript-paths/absolute-import': ['error', { enableAlias: true }],
       eqeqeq: ['error', 'always'],
+      'simple-import-sort/imports': 'error',
+      // Module-level functions are declarations; typed consts stay arrows to satisfy their function type.
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            ':matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator:not([id.typeAnnotation]) > :matches(ArrowFunctionExpression, FunctionExpression)',
+          message: 'Use a function declaration for module-level functions.',
+        },
+      ],
+      '@eslint-community/eslint-comments/require-description': 'error',
+      '@eslint-community/eslint-comments/disable-enable-pair': [
+        'error',
+        { allowWholeFile: true },
+      ],
       'no-restricted-imports': ['error', { patterns: ['..*'] }],
     },
   },
@@ -145,4 +159,7 @@ module.exports = defineConfig([
       'typescript-paths/absolute-import': 'off',
     },
   },
+  comments.recommended,
+  // Last, so it turns off every stylistic rule Prettier already formats.
+  prettier,
 ]);

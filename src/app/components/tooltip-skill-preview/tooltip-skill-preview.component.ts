@@ -1,5 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { NgTemplateOutlet } from '@angular/common';
 import type { TemplateRef } from '@angular/core';
 import {
@@ -9,11 +7,12 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import type { Combatant, EquipmentItemType, EquipmentSkill } from '@interfaces';
-
 import { DetailSkillPreviewComponent } from '@components/detail-skill-preview/detail-skill-preview.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
 import { skillIsSpecial } from '@helpers/hero/skill';
+import type { Combatant, EquipmentItemType, EquipmentSkill } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 
 // Headless: renders only an `ng-template` and exposes it via `template()`,
 // for callers to hand to `[tp]` on whatever icon markup they render

@@ -1,19 +1,15 @@
-import { describe, expect, it } from 'vitest';
-
-import { buildCharacter } from '@/testing/builders';
-import { seedContent } from '@/testing/content';
-import { COMBAT_ORDER_ROW_CAP } from '@helpers/config';
 import {
-  combatOrderClauseUsesUnknownFamily,
   combatOrderClausesAdd,
   combatOrderClausesRemove,
   combatOrderClausesReorder,
   combatOrderClausesSetEnabled,
   combatOrderClausesUpdate,
+  combatOrderClauseUsesUnknownFamily,
   combatOrdersFromJobDefaults,
   combatOrdersMostEnabled,
   combatOrdersWithJobDefaults,
 } from '@helpers/combat/combat-order';
+import { COMBAT_ORDER_ROW_CAP } from '@helpers/config';
 import { ensureJob } from '@helpers/content/ensure-job';
 import type {
   CombatOrderClause,
@@ -21,6 +17,10 @@ import type {
   JobDefaultCombatOrder,
   JobId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
+
+import { buildCharacter } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const warrior = 'warrior' as JobId;
 const ranger = 'ranger' as JobId;

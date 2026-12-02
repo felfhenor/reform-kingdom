@@ -1,16 +1,3 @@
-import {
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFFadeInDirective,
-  FFListRowDirective,
-  TippyDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import {
-  durationPartText,
-  ticksToDurationParts,
-} from '@helpers/engine/timer.ui';
-import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -21,13 +8,26 @@ import {
 import { Router } from '@angular/router';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
+import {
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFFadeInDirective,
+  FFListRowDirective,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
+import {
+  durationPartText,
+  ticksToDurationParts,
+} from '@helpers/engine/timer.ui';
 import { legacy } from '@helpers/legacy/legacy';
-import { legacyRunScore } from '@helpers/legacy/legacy-score.ui';
 import { legacyRunOutcomeTitle } from '@helpers/legacy/legacy.ui';
+import { legacyRunScore } from '@helpers/legacy/legacy-score.ui';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { modsListLabel } from '@helpers/mod/mod-registry.ui';
 import type { GameId, JobContent } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { sortBy } from 'es-toolkit/compat';
 
 @Component({

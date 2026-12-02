@@ -1,4 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
 import { DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -10,10 +9,11 @@ import {
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipItemPreviewComponent } from '@components/tooltip-item-preview/tooltip-item-preview.component';
-import { FFListRowDirective, FFButtonComponent } from '@felfhenor/ui';
+import { FFButtonComponent, FFListRowDirective } from '@felfhenor/ui';
 import { caravanTradeDisplay } from '@helpers/caravan/caravan-trade-display.ui';
 import { goldCoinId, hasGold, traderTokenId } from '@helpers/item/materials';
 import type { CaravanTradeRow } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 const MERCHANT_NOTE_KEYS = {
   caravan: {

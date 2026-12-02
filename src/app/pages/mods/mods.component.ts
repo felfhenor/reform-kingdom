@@ -1,3 +1,19 @@
+import type { CdkDragDrop } from '@angular/cdk/drag-drop';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import {
+  type AnimationCallbackEvent,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { Router } from '@angular/router';
+import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
+import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
+import { PanelModsModioComponent } from '@components/panel-mods-modio/panel-mods-modio.component';
+import { PanelModsTranslationCheckComponent } from '@components/panel-mods-translation-check/panel-mods-translation-check.component';
 import {
   FF_GAMEPAD_PRIORITY,
   FFAlertComponent,
@@ -19,27 +35,13 @@ import {
   FFTriggerTabsDirective,
   TippyDirective,
 } from '@felfhenor/ui';
-import { t } from '@helpers/i18n/i18n';
-import type { CdkDragDrop } from '@angular/cdk/drag-drop';
-import { DragDropModule } from '@angular/cdk/drag-drop';
-import {
-  type AnimationCallbackEvent,
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  signal,
-  viewChild,
-} from '@angular/core';
-import { PanelModsTranslationCheckComponent } from '@components/panel-mods-translation-check/panel-mods-translation-check.component';
-import { i18nCoverageCheckZip } from '@helpers/i18n/i18n-coverage.ui';
-import { AnimationService } from '@services/animation.service';
-import { Router } from '@angular/router';
-import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { IconModLogoComponent } from '@components/icon-mod-logo/icon-mod-logo.component';
-import { PanelModsModioComponent } from '@components/panel-mods-modio/panel-mods-modio.component';
+import { isDemoBuild } from '@helpers/demo/demo';
 import { notifyError, notifySuccess } from '@helpers/engine/notify';
 import { uiScaleCurrent } from '@helpers/engine/ui-scale.ui';
+import { localVersion } from '@helpers/engine/version';
+import { t } from '@helpers/i18n/i18n';
+import { i18nCoverageCheckZip } from '@helpers/i18n/i18n-coverage.ui';
+import { languageChoice } from '@helpers/i18n/i18n-language';
 import {
   modsDiskAvailable,
   modsDiskOpenFolder,
@@ -51,14 +53,11 @@ import {
   modsReorderEnabled,
   modsSetEnabled,
 } from '@helpers/mod/mod-install.ui';
+import { languageChoose, languageReload } from '@helpers/mod/mod-language.ui';
 import {
   modGameVersionMismatch,
   modsInstalled,
 } from '@helpers/mod/mod-registry';
-import { isDemoBuild } from '@helpers/demo/demo';
-import { localVersion } from '@helpers/engine/version';
-import { languageChoice } from '@helpers/i18n/i18n-language';
-import { languageChoose, languageReload } from '@helpers/mod/mod-language.ui';
 import {
   MODIO_GAME_URL,
   modioIsConfigured,
@@ -75,6 +74,7 @@ import type {
   ModsTab,
 } from '@interfaces';
 import { TPipe } from '@pipes/t.pipe';
+import { AnimationService } from '@services/animation.service';
 import { ModsService } from '@services/mods.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';

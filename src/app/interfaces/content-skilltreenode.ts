@@ -1,3 +1,4 @@
+import type { HasSprite } from '@interfaces/artable';
 import type {
   AffixEffectCombatStat,
   AffixEffectElementalBoon,
@@ -15,7 +16,6 @@ import type {
   HeroEffectSkillModifier,
   HeroEffectStatPerLevel,
 } from '@interfaces/hero-effect';
-import type { HasSprite } from '@interfaces/artable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { HasDescription } from '@interfaces/traits';
 

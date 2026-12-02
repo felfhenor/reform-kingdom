@@ -1,5 +1,3 @@
-import { i18nLabels, t } from '@helpers/i18n/i18n';
-import { contentName } from '@helpers/i18n/i18n-content';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -7,8 +5,10 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { notifyError } from '@helpers/engine/notify';
-import { equipmentItemDisplayName } from '@helpers/item/affix';
 import { stateOwnedEquipmentItem } from '@helpers/hero/character-equipment';
+import { i18nLabels, t } from '@helpers/i18n/i18n';
+import { contentName } from '@helpers/i18n/i18n-content';
+import { equipmentItemDisplayName } from '@helpers/item/affix';
 import { applyEquipmentReforge, isReforgeable } from '@helpers/item/reforge';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import type {

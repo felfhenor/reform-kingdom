@@ -1,5 +1,3 @@
-import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
-
 import { ensureTask } from '@helpers/content/ensure-task';
 import { tasksState } from '@helpers/state-game';
 import { tasksCompleted$ } from '@helpers/task/task-completed';
@@ -18,6 +16,8 @@ import type {
   TaskContent,
   TaskId,
 } from '@interfaces';
+import { beforeEach, describe, expect, it, onTestFinished } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
@@ -89,7 +89,9 @@ beforeEach(() => {
   onTestFinished(() => subscription.unsubscribe());
 });
 
-const task = (id: TaskId) => tasksState()[id];
+function task(id: TaskId) {
+  return tasksState()[id];
+}
 
 describe('taskRecordGather', () => {
   it('ignores a node or item no task asks for', () => {

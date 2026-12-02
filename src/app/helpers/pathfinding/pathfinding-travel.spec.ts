@@ -23,6 +23,7 @@ import type {
   NodeOverrideId,
   WorldNodeType,
 } from '@interfaces';
+
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';
@@ -37,37 +38,43 @@ beforeEach(() => {
   vi.mocked(travelPathTotalTicks).mockImplementation(boostedCostUsed);
 });
 
-const standAt = (location: CurrentLocation) =>
-  seedGamestate((state) => (state.world.currentLocation = location));
+function standAt(location: CurrentLocation) {
+  return seedGamestate((state) => (state.world.currentLocation = location));
+}
 
-const carrina = (x: number, y: number) => ({ mapName: 'Carrina', x, y });
-const carrinaMove = (x: number, y: number) => ({
-  kind: 'Move',
-  ...carrina(x, y),
-});
+function carrina(x: number, y: number) {
+  return { mapName: 'Carrina', x, y };
+}
+function carrinaMove(x: number, y: number) {
+  return {
+    kind: 'Move',
+    ...carrina(x, y),
+  };
+}
 
-const node = (
+function node(
   name: string,
   mapName: string,
   x: number,
   y: number,
   type: WorldNodeType = 'ExploreNode',
-) => ({ name, type, mapName, x, y });
+) {
+  return { name, type, mapName, x, y };
+}
 
-const teleportOut = (
-  name: string,
-  mapName: string,
-  x: number,
-  toTag: string,
-) => ({
-  ...node(name, mapName, x, 0, 'TeleportNode'),
-  properties: [{ name: 'toTag', type: 'string', value: toTag }],
-});
+function teleportOut(name: string, mapName: string, x: number, toTag: string) {
+  return {
+    ...node(name, mapName, x, 0, 'TeleportNode'),
+    properties: [{ name: 'toTag', type: 'string', value: toTag }],
+  };
+}
 
-const teleportIn = (name: string, mapName: string, x: number, tag: string) => ({
-  ...node(name, mapName, x, 0, 'TeleportNode'),
-  properties: [{ name: 'tag', type: 'string', value: tag }],
-});
+function teleportIn(name: string, mapName: string, x: number, tag: string) {
+  return {
+    ...node(name, mapName, x, 0, 'TeleportNode'),
+    properties: [{ name: 'tag', type: 'string', value: tag }],
+  };
+}
 
 const fiveByFive = { width: 5, height: 5 };
 

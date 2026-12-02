@@ -1,7 +1,8 @@
-import { seedGamestate } from '@/testing/gamestate';
-import { buildCharacter } from '@/testing/builders';
 import { isRevealedAtLevel } from '@helpers/engine/feature-reveal';
 import { describe, expect, it } from 'vitest';
+
+import { buildCharacter } from '@/testing/builders';
+import { seedGamestate } from '@/testing/gamestate';
 
 describe('isRevealedAtLevel', () => {
   it('uses the highest hero level', () => {

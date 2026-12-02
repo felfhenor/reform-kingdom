@@ -1,9 +1,3 @@
-import { t } from '@helpers/i18n/i18n';
-import {
-  contentDescription,
-  contentName,
-  contentShortName,
-} from '@helpers/i18n/i18n-content';
 import {
   SKILL_TREE_COLUMN_GAP,
   SKILL_TREE_COLUMN_INTERVAL,
@@ -27,10 +21,6 @@ import {
 import { affixEffectsStatsPerLevel } from '@helpers/hero/party';
 import { characterCurrentRegalia } from '@helpers/hero/regalia';
 import { skillTreeNodeModifiers } from '@helpers/hero/skill-modifier';
-import {
-  skillTreeNodeAbility,
-  skillTreeNodeSkill,
-} from '@helpers/hero/skill-tree-node';
 import { skillModifierFamilySkill } from '@helpers/hero/skill-modifier.ui';
 import {
   characterSkillTreeAvailableSp,
@@ -46,6 +36,16 @@ import {
   skillTreeNodeShortName,
   skillTreeOptionOath,
 } from '@helpers/hero/skill-tree-content';
+import {
+  skillTreeNodeAbility,
+  skillTreeNodeSkill,
+} from '@helpers/hero/skill-tree-node';
+import { t } from '@helpers/i18n/i18n';
+import {
+  contentDescription,
+  contentName,
+  contentShortName,
+} from '@helpers/i18n/i18n-content';
 import { regaliasState } from '@helpers/state-game';
 import type {
   Character,

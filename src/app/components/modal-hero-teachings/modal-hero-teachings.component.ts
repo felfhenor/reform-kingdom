@@ -1,15 +1,4 @@
 import {
-  FFBadgeCountComponent,
-  FFBlankSlateComponent,
-  FFButtonComponent,
-  FFModalComponent,
-  FFTabDirective,
-  FFTabsDirective,
-  FFTriggerTabsDirective,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import { ContentNamePipe } from '@pipes/content-name.pipe';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -20,6 +9,15 @@ import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
+import {
+  FFBadgeCountComponent,
+  FFBlankSlateComponent,
+  FFButtonComponent,
+  FFModalComponent,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTriggerTabsDirective,
+} from '@felfhenor/ui';
 import { heroTeachingsModalCharacterId } from '@helpers/engine/ui';
 import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
 import { worldPartyState } from '@helpers/state-game';
@@ -28,6 +26,8 @@ import {
   characterTeachingRows,
 } from '@helpers/trainer/trainer.ui';
 import type { JobId, TrainerTeachingRow } from '@interfaces';
+import { ContentNamePipe } from '@pipes/content-name.pipe';
+import { TPipe } from '@pipes/t.pipe';
 import { sumBy } from 'es-toolkit/compat';
 
 @Component({

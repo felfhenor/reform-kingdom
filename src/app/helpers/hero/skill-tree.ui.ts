@@ -1,13 +1,8 @@
-import { contentShortName } from '@helpers/i18n/i18n-content';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import {
-  stateSkillTreeConfirm,
-  stateSkillTreeReset,
-} from '@helpers/hero/skill-tree-state';
 import {
   characterSkillTreeAvailableSp,
   characterSkillTreeNodeIds,
@@ -22,11 +17,17 @@ import {
   skillTreeNodeLevel,
   skillTreeOptionOath,
 } from '@helpers/hero/skill-tree-content';
+import {
+  stateSkillTreeConfirm,
+  stateSkillTreeReset,
+} from '@helpers/hero/skill-tree-state';
+import { contentShortName } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import type {
   Character,
   CharacterId,
   GameState,
+  IsContentItem,
   JobId,
   Regalia,
   SkillTreeNodeContent,
@@ -35,7 +36,6 @@ import type {
   SkillTreeNodeState,
   SkillTreeOathChoice,
   SkillTreeStageContext,
-  IsContentItem,
 } from '@interfaces';
 import { isEqual, sortBy } from 'es-toolkit/compat';
 

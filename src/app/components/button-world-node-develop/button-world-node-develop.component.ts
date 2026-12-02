@@ -1,6 +1,3 @@
-import { TPipe } from '@pipes/t.pipe';
-import type { FFGamepadAction } from '@felfhenor/ui';
-import { FFButtonComponent } from '@felfhenor/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +5,10 @@ import {
   input,
 } from '@angular/core';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
+import type { FFGamepadAction } from '@felfhenor/ui';
+import { FFButtonComponent } from '@felfhenor/ui';
 import { formatDuration } from '@helpers/engine/timer';
+import { i18nLabels } from '@helpers/i18n/i18n';
 import { isPartyAtNode } from '@helpers/world';
 import { worldNodeCanAffordCost } from '@helpers/world-node/world-node-cost';
 import {
@@ -16,14 +16,14 @@ import {
   worldNodeDevelopmentLevelUpCost,
   worldNodeDevelopmentTime,
 } from '@helpers/world-node/world-node-development';
+import { worldNodeDevelopStart } from '@helpers/world-node/world-node-development.ui';
 import {
   worldNodeDevelopable,
   worldNodeDevelopmentLevel,
   worldNodeDevelopmentTimerText,
 } from '@helpers/world-node/world-node-development-state';
-import { worldNodeDevelopStart } from '@helpers/world-node/world-node-development.ui';
-import { i18nLabels } from '@helpers/i18n/i18n';
 import type { WorldNodeDevelopSubject, WorldNodeEntry } from '@interfaces';
+import { TPipe } from '@pipes/t.pipe';
 
 const FULLY_DEVELOPED_LABELS = i18nLabels<WorldNodeDevelopSubject>(
   'buttonWorldNodeDevelop.fullyDeveloped',

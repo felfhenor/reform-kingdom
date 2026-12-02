@@ -1,10 +1,11 @@
 import '@/testing/reset';
+
 import type { WritableSignal } from '@angular/core';
 import { defaultGameState } from '@helpers/defaults';
 import { indexedDbSignal } from '@helpers/engine/signal';
 import {
-  GAMESTATE_STORAGE_KEY,
   gamestate,
+  GAMESTATE_STORAGE_KEY,
   gamestateTickEnd,
   gamestateTickStart,
   setGameState,

@@ -1,10 +1,4 @@
 import {
-  FFButtonComponent,
-  FFButtonGlowDirective,
-  FFIconComponent,
-} from '@felfhenor/ui';
-import { TPipe } from '@pipes/t.pipe';
-import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -13,10 +7,16 @@ import {
   signal,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import {
+  FFButtonComponent,
+  FFButtonGlowDirective,
+  FFIconComponent,
+} from '@felfhenor/ui';
 import { closeAllMenus } from '@helpers/engine/ui';
 import { gameReset } from '@helpers/game-init';
 import { legacyEndRun, legacyRunOutcome } from '@helpers/legacy/legacy.ui';
 import { getOption, setOption } from '@helpers/state-options';
+import { TPipe } from '@pipes/t.pipe';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @Component({

@@ -1,8 +1,8 @@
 import type { CollectibleId } from '@interfaces/content-collectible';
 import type { GlobalEffectId } from '@interfaces/content-globaleffect';
+import type { ItemQuantity } from '@interfaces/cost';
 import type { HasRarity } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
-import type { ItemQuantity } from '@interfaces/cost';
 
 export type AstralProjectorId = Branded<string, 'AstralProjectorId'>;
 

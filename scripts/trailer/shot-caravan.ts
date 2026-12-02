@@ -1,4 +1,5 @@
 import type { CaravanContent, CaravanTraderContent } from '@interfaces';
+
 import { shotWorldPrepare } from './shot-common';
 import type { TrailerShot } from './types';
 

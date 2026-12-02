@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { caravanTraderSoldGoodIds } from '@helpers/caravan/caravan-trader-goods';
 import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import type {
@@ -9,6 +7,8 @@ import type {
   ItemId,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
+import { describe, expect, it } from 'vitest';
+
 import { seedContent } from '@/testing/content';
 
 describe('caravanTraderSoldGoodIds', () => {
