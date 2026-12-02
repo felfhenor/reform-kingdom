@@ -130,8 +130,8 @@ function encounterMaxLevel(combat: Combat): number | undefined {
       ?.levelRange?.max;
   }
   if (combat.raidTownId) {
-    return getEntry<TownContent>(combat.raidTownId as TownId)?.defense
-      ?.assaulter?.level?.max;
+    return getEntry<TownContent>(combat.raidTownId)?.defense?.assaulter?.level
+      ?.max;
   }
   return undefined;
 }

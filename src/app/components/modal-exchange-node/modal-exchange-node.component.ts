@@ -133,15 +133,19 @@ export class ModalExchangeNodeComponent {
     if (!entry || !this.isAtNode() || !row.canAfford) return;
 
     if (row.kind === 'Equipment') {
-      exchangePerformEquipment(entry.nodeName, row.exchangeIndex, row.item.id);
+      void exchangePerformEquipment(
+        entry.nodeName,
+        row.exchangeIndex,
+        row.item.id,
+      );
       return;
     }
 
     if (row.kind === 'Collectible') {
-      exchangePerformCollectible(entry.nodeName, row.exchangeIndex);
+      void exchangePerformCollectible(entry.nodeName, row.exchangeIndex);
       return;
     }
 
-    exchangePerformItem(entry.nodeName, row.exchangeIndex);
+    void exchangePerformItem(entry.nodeName, row.exchangeIndex);
   }
 }

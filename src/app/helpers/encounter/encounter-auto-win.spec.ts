@@ -60,12 +60,12 @@ const pelt: ResolvedDrop = {
   kind: 'Item',
   itemId: 'pelt' as ItemId,
   quantity: 1,
-} as ResolvedDrop;
+};
 const chest: ResolvedDrop = {
   kind: 'Item',
   itemId: 'chest' as ItemId,
   quantity: 1,
-} as ResolvedDrop;
+};
 
 function encounter(maxLevel: number): EncounterContent {
   return ensureEncounter({
@@ -76,7 +76,7 @@ function encounter(maxLevel: number): EncounterContent {
       { monsters: [{ monsterId: goblin.id }] },
       { monsters: [{ monsterId: goblin.id }] },
     ],
-  } as Partial<EncounterContent>);
+  });
 }
 
 function seed(

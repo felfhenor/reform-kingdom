@@ -221,7 +221,7 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
       .map((id) => getEntry<ItemContent>(id))
       .filter((item): item is ItemContent => !!item)
       .map((item) => ({
-        id: item.id as MaterialId,
+        id: item.id,
         name: contentName(item),
         sprite: item.sprite,
         spritesheet: 'item',

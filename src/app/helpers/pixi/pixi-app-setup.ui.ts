@@ -22,7 +22,7 @@ export async function pixiAppInitialize(
     preference: 'webgl',
   });
 
-  const canvas = app.canvas as HTMLCanvasElement;
+  const canvas = app.canvas;
   canvas.addEventListener('webglcontextlost', (event) => {
     warn('PixiWorld', 'WebGL context lost, preventing default behavior');
     event.preventDefault();

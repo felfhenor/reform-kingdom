@@ -375,20 +375,22 @@ describe('workerCraftingProcessTick', () => {
 });
 
 describe('workerStartCrafting / workerStopCrafting', () => {
-  const start = (id: RecipeId) =>
+  const start = (id: RecipeId): void => {
     inTick(() =>
       updateGamestate((state) => {
         workerStartCrafting(state, workerId, id);
         return state;
       }),
     );
-  const stop = () =>
+  };
+  const stop = (): void => {
     inTick(() =>
       updateGamestate((state) => {
         workerStopCrafting(state, workerId);
         return state;
       }),
     );
+  };
 
   it('keeps progress when re-picking the same recipe', () => {
     giveOre(2);

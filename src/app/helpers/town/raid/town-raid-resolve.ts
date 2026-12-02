@@ -76,10 +76,10 @@ export function raidResolveVictory(
   // Not awaited: this always runs inside a tick, where updateGamestate mutates synchronously,
   // so the tier read right below already sees the change without needing the returned promise.
   const previousTier = townReputationTier(townId);
-  townReputationGain(townId, RAID_WIN_REPUTATION_AMOUNT, 'RaidDefense');
+  void townReputationGain(townId, RAID_WIN_REPUTATION_AMOUNT, 'RaidDefense');
   if (townReputationTier(townId) !== previousTier) {
-    townReputationBuffRefresh(worldCurrentLocationState().mapName);
-    townCommissionRefreshTierScaledSlots(townId);
+    void townReputationBuffRefresh(worldCurrentLocationState().mapName);
+    void townCommissionRefreshTierScaledSlots(townId);
   }
 
   updateGamestate((state) => {
@@ -235,10 +235,10 @@ export function raidResolveDefeat(townId: TownId): void {
 
   // Not awaited - see the matching comment in raidResolveVictory.
   const previousTier = townReputationTier(townId);
-  townReputationLose(townId, RAID_LOSS_REPUTATION_AMOUNT, 'RaidDefense');
+  void townReputationLose(townId, RAID_LOSS_REPUTATION_AMOUNT, 'RaidDefense');
   if (townReputationTier(townId) !== previousTier) {
-    townReputationBuffRefresh(worldCurrentLocationState().mapName);
-    townCommissionRefreshTierScaledSlots(townId);
+    void townReputationBuffRefresh(worldCurrentLocationState().mapName);
+    void townCommissionRefreshTierScaledSlots(townId);
   }
 
   const now = timerTicksElapsed();

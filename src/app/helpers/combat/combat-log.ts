@@ -13,12 +13,12 @@ import { regionForMap } from '@helpers/lore/region-intro';
 import { rngUuid } from '@helpers/rng';
 import type {
   AdventureLogEntryKind,
-  AtlasedImage,
   CollectibleContent,
   Combat,
   Combatant,
   CombatId,
   CombatLog,
+  CombatLogCombatantSnapshot,
   CombatLogIcon,
   CombatLogMarker,
   DropRarity,
@@ -100,13 +100,13 @@ export function combatMessageLog(
     ...(combat.heroes ?? []),
     ...(combat.helpers ?? []),
     ...(combat.guardians ?? []),
-  ].map((combatant) => ({
+  ].map((combatant): CombatLogCombatantSnapshot => ({
     id: combatant.id,
     name: combatantDisplayName(combatant),
     hp: combatant.hp,
     maxHp: combatant.totalStats.Health,
     sprite: combatant.sprite ?? '',
-    spritesheet: (combatant.monsterId ? 'monster' : 'job') as AtlasedImage,
+    spritesheet: combatant.monsterId ? 'monster' : 'job',
   }));
 
   const entry: CombatLog = {

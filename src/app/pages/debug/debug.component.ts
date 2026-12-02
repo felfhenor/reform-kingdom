@@ -72,14 +72,13 @@ function paramParse(
         return Number.isFinite(value) ? value : fallback;
       };
     case 'boolean':
-      return (raw) =>
-        raw === null ? (input.defaultValue as boolean) : raw === 'true';
+      return (raw) => (raw === null ? input.defaultValue : raw === 'true');
     case 'jobMultiSelect':
     case 'monsterMultiSelect':
       return (raw) => (raw === null || raw === '' ? [] : raw.split(','));
     case 'text':
     default:
-      return (raw) => (raw === null ? (input.defaultValue as string) : raw);
+      return (raw) => (raw === null ? input.defaultValue : raw);
   }
 }
 

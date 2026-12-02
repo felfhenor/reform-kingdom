@@ -176,7 +176,7 @@ export class GamestateService {
 
       const secondsElapsed = Math.round((Date.now() - lastRunTime) / 1000);
 
-      runLoop(secondsElapsed);
+      void runLoop(secondsElapsed);
     });
   }
 }

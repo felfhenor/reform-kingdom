@@ -65,7 +65,7 @@ export class StatusEncounterCombatantsComponent {
   public onEnter(event: AnimationCallbackEvent): void {
     if (!this.slideIn()) return;
 
-    this.anim
+    void this.anim
       .slideIn(event.target)
       .then(() =>
         (event.target as HTMLElement).style.removeProperty('transform'),

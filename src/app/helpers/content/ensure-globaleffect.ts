@@ -1,7 +1,5 @@
 import { ensureArray } from '@helpers/content/ensure-helpers-core';
 import type {
-  CombatStat,
-  GameStat,
   GlobalEffectContent,
   GlobalEffectEffect,
   GlobalEffectEffectArmorySizeBoost,
@@ -38,7 +36,6 @@ import type {
   GlobalEffectEffectWorldNodeTypeRemoved,
   GlobalEffectEffectXPGainMultiplier,
   GlobalEffectId,
-  StatusEffectTag,
   TradeskillId,
   WorldNodeType,
 } from '@interfaces';
@@ -85,7 +82,7 @@ export function ensureGlobalEffectEffect(
     return {
       effectType: effect.effectType,
       value: effect.value ?? 0,
-      ...(effect.stat === undefined ? {} : { stat: effect.stat as GameStat }),
+      ...(effect.stat === undefined ? {} : { stat: effect.stat }),
     };
   }
 
@@ -286,7 +283,7 @@ export function ensureGlobalEffectEffect(
   if (effect.effectType === 'DebuffResistanceTag') {
     return {
       effectType: 'DebuffResistanceTag',
-      tag: (effect.tag ?? 'Stun') as StatusEffectTag,
+      tag: effect.tag ?? 'Stun',
       value: effect.value ?? 0,
     };
   }
@@ -294,14 +291,14 @@ export function ensureGlobalEffectEffect(
   if (effect.effectType === 'GainCombatStat') {
     return {
       effectType: 'GainCombatStat',
-      combatStat: (effect.combatStat ?? 'reviveChance') as CombatStat,
+      combatStat: effect.combatStat ?? 'reviveChance',
       value: effect.value ?? 0,
     };
   }
 
   return {
     effectType: 'GainStats',
-    stat: (effect.stat ?? 'Strength') as GameStat,
+    stat: effect.stat ?? 'Strength',
     value: effect.value ?? 0,
   };
 }

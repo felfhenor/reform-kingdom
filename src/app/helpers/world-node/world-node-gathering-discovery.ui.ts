@@ -16,7 +16,7 @@ import { sortBy, uniq } from 'es-toolkit/compat';
 function discoveredMaterialIdsAt(entry: WorldNodeEntry): MaterialId[] {
   return worldNodeGatherMaterialIds(entry).filter((id) =>
     isMaterialDiscovered(id),
-  ) as MaterialId[];
+  );
 }
 
 function sortedFarmOptions(entries: WorldNodeEntry[]): ExploreNodeFarmOption[] {

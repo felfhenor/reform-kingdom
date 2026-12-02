@@ -51,7 +51,7 @@ export function allGatherableMaterialIds(): MaterialId[] {
     if (!gathering) return;
 
     gathering.gatherResults.forEach((result) => {
-      result.items.forEach((item) => ids.add(item.itemId as MaterialId));
+      result.items.forEach((item) => ids.add(item.itemId));
     });
   });
 

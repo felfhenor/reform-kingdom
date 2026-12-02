@@ -306,7 +306,7 @@ export class PanelPlayKingdomTradeskillComponent {
       return;
     }
 
-    this.removeSwal()?.fire();
+    void this.removeSwal()?.fire();
   }
 
   public confirmRemoveQueueEntry(): void {

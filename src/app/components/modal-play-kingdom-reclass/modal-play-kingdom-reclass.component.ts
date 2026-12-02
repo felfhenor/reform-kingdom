@@ -177,7 +177,7 @@ export class ModalPlayKingdomReclassComponent {
       })
       .filter((pick): pick is CharacterReclassPick => !!pick);
 
-    charactersReclass(picks);
+    void charactersReclass(picks);
   }
 
   public jobLevelForHero(hero: Character, job: JobId): number {

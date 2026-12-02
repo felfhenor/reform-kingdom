@@ -48,6 +48,7 @@ module.exports = defineConfig([
     ],
     languageOptions: {
       parser: tsParser,
+      parserOptions: { projectService: true, tsconfigRootDir: __dirname },
     },
     processor: angular.processInlineTemplates,
     plugins: {
@@ -95,6 +96,38 @@ module.exports = defineConfig([
       'simple-import-sort/imports': 'error',
       'no-restricted-syntax': ['error', ...restrictedSyntax, noDefaultExport],
       '@angular-eslint/prefer-host-metadata-property': 'error',
+      '@typescript-eslint/no-floating-promises': [
+        'error',
+        {
+          // Fire-and-forget by design; callers that need the result await it.
+          allowForKnownSafeCalls: [
+            {
+              from: 'file',
+              name: ['updateGamestate', 'saveGameState'],
+              path: 'src/app/helpers/state-game.ts',
+            },
+            {
+              // In a tick, updates apply synchronously and the promise has nothing left to wait for.
+              from: 'file',
+              name: 'inTick',
+              path: 'src/testing/gamestate.ts',
+            },
+            {
+              from: 'package',
+              name: ['navigate', 'navigateByUrl'],
+              package: '@angular/router',
+            },
+          ],
+        },
+      ],
+      '@typescript-eslint/no-misused-promises': 'error',
+      // A default case is a deliberate catch-all; switches without one must cover every member.
+      '@typescript-eslint/switch-exhaustiveness-check': [
+        'error',
+        { considerDefaultExhaustiveForUnions: true },
+      ],
+      '@typescript-eslint/no-unnecessary-type-assertion': 'error',
+      '@typescript-eslint/consistent-type-exports': 'error',
       '@eslint-community/eslint-comments/require-description': 'error',
       '@eslint-community/eslint-comments/disable-enable-pair': [
         'error',
@@ -149,6 +182,11 @@ module.exports = defineConfig([
         },
       ],
     },
+  },
+  {
+    // scripts/build-barrels.ts writes these with plain `export *`.
+    files: ['src/app/helpers/**/index.ts'],
+    rules: { '@typescript-eslint/consistent-type-exports': 'off' },
   },
   {
     files: ['**/*.html'],

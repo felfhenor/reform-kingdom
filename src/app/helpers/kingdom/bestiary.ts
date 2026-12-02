@@ -91,10 +91,10 @@ export function monsterRecordKill(
       foundAt: existing?.foundAt ?? Date.now(),
       kills: (existing?.kills ?? 0) + 1,
       minLevelFound: Number.isFinite(existingMin)
-        ? Math.min(existingMin as number, level)
+        ? Math.min(existingMin, level)
         : level,
       maxLevelFound: Number.isFinite(existingMax)
-        ? Math.max(existingMax as number, level)
+        ? Math.max(existingMax, level)
         : level,
       foundAtNodes: [...foundAtNodes],
       analyzed: existing?.analyzed ?? false,

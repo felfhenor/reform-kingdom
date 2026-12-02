@@ -90,10 +90,10 @@ export class MetaService {
       );
     }
 
-    this.checkVersionAgainstLiveVersion();
+    void this.checkVersionAgainstLiveVersion();
 
     interval(15 * 60 * 1000).subscribe(() => {
-      this.checkVersionAgainstLiveVersion();
+      void this.checkVersionAgainstLiveVersion();
     });
   }
 

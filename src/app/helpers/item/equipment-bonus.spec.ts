@@ -322,18 +322,12 @@ describe('equipmentItemGatherYieldBonuses', () => {
 
 describe('weightedBlockTotal', () => {
   it('sums each key weighted by the matching multiplier', () => {
-    const total = weightedBlockTotal({ a: 2, b: 3 }, { a: 5, b: 10 } as Record<
-      'a' | 'b',
-      number
-    >);
+    const total = weightedBlockTotal({ a: 2, b: 3 }, { a: 5, b: 10 });
     expect(total).toBe(2 * 5 + 3 * 10);
   });
 
   it('treats a missing block key as 0', () => {
-    const total = weightedBlockTotal({ a: 2 }, { a: 5, b: 10 } as Record<
-      'a' | 'b',
-      number
-    >);
+    const total = weightedBlockTotal({ a: 2 }, { a: 5, b: 10 });
     expect(total).toBe(2 * 5);
   });
 
@@ -341,7 +335,7 @@ describe('weightedBlockTotal', () => {
     const total = weightedBlockTotal(undefined, {
       a: 5,
       b: 10,
-    } as Record<'a' | 'b', number>);
+    });
     expect(total).toBe(0);
   });
 });

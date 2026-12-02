@@ -109,7 +109,7 @@ export class PanelKingdomWorkshopReforgeComponent {
         ? t('panelKingdomWorkshopReforge.rerollDestroysGems')
         : t('panelKingdomWorkshopReforge.rerollKeepsInfusions'),
     };
-    swal.fire();
+    void swal.fire();
   }
 
   public async confirmReforge(): Promise<void> {

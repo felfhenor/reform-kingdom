@@ -75,8 +75,8 @@ function activeBuffs() {
   return globalEffectsState().filter(({ id }) => id === buff.id);
 }
 
-function refresh(mapName: string) {
-  return inTick(() => townReputationBuffRefresh(mapName));
+function refresh(mapName: string): void {
+  inTick(() => townReputationBuffRefresh(mapName));
 }
 
 describe('townReputationBuffEffects', () => {

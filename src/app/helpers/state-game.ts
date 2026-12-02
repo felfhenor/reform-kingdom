@@ -224,7 +224,7 @@ function produceUpdate(
 ): GameState | undefined {
   try {
     return produce(base, (draft) => {
-      activeDraft = draft as unknown as GameState;
+      activeDraft = draft;
       if (!func(activeDraft)) throw new FalsyUpdateResult();
     });
   } catch (e) {

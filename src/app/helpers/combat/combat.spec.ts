@@ -988,7 +988,7 @@ describe('combatantTakeTurn element pool and cooldowns', () => {
       delete (legacy as Partial<EquipmentSkill>).elementCosts;
       const combat = buildCombat();
       const combatant = caster({
-        delayedSkills: [{ skill: legacy as EquipmentSkill, turnsRemaining: 1 }],
+        delayedSkills: [{ skill: legacy, turnsRemaining: 1 }],
       });
 
       combatantTakeTurn(combat, combatant);

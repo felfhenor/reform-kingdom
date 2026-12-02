@@ -60,9 +60,7 @@ export async function shrinePray(nodeName: string): Promise<boolean> {
   await updateGamestate((state) => {
     if (shrinePrayerCooldownRemaining() > 0) return state;
 
-    const cooldownId = getEntry<GlobalEffectContent>(
-      'Trepidation' as GlobalEffectId,
-    )?.id;
+    const cooldownId = getEntry<GlobalEffectContent>('Trepidation')?.id;
     state.globalEffects = state.globalEffects.filter(
       (effect) => !effect.isShrineBuff && effect.id !== cooldownId,
     );

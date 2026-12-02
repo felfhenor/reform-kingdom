@@ -13,7 +13,6 @@ import type {
   GameState,
   GlobalEffectContent,
   GlobalEffectEffect,
-  GlobalEffectId,
 } from '@interfaces';
 import { sumBy } from 'es-toolkit/compat';
 
@@ -37,9 +36,7 @@ export function applyOutpostBuffRefresh(
   state: GameState,
   mapName: string,
 ): void {
-  const content = getEntry<GlobalEffectContent>(
-    'Regional Outpost' as GlobalEffectId,
-  );
+  const content = getEntry<GlobalEffectContent>('Regional Outpost');
   if (!content) return;
 
   applyGlobalEffectRemove(state, content.id);

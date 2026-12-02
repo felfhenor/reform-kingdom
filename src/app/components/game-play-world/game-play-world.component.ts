@@ -738,7 +738,7 @@ export class GamePlayWorldComponent implements OnDestroy {
       this.onCoordinatesHover(event.global),
     );
 
-    this.canvas = this.app.canvas as HTMLCanvasElement;
+    this.canvas = this.app.canvas;
     this.canvas.style.touchAction = 'none';
     this.canvas.addEventListener('pointerdown', this.onPointerDown);
     this.canvas.addEventListener('pointermove', this.onPointerMove);

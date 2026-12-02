@@ -182,7 +182,7 @@ export function combatApplyCombatStatNumberDeltaToCombatant(
   const ref = combatant.combatStats[stat];
   if (!isNumber(ref)) return;
 
-  (combatant.combatStats[stat] as number) += value;
+  combatant.combatStats[stat] += value;
 }
 
 function combatHandleStatusEffectBehaviors(

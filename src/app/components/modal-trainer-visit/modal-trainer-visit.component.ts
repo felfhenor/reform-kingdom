@@ -120,6 +120,6 @@ export class ModalTrainerVisitComponent {
     const character = this.selectedCharacter();
     if (!trainer || !character) return;
 
-    trainerTeach(trainer, character.id, row.teaching.id);
+    void trainerTeach(trainer, character.id, row.teaching.id);
   }
 }

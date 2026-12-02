@@ -78,9 +78,7 @@ export function newCurseFreeEquipmentItem(
 export function equippedItems(equipment: EquipmentBlock): EquipmentItem[] {
   const seen = new Set<EquipmentItemId>();
 
-  return (
-    Object.values(equipment) as EquipmentBlock[keyof EquipmentBlock][]
-  ).filter((item): item is EquipmentItem => {
+  return Object.values(equipment).filter((item): item is EquipmentItem => {
     if (!item || seen.has(item.id)) return false;
     seen.add(item.id);
     return true;

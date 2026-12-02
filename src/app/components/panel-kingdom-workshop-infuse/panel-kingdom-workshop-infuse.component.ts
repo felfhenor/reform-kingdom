@@ -221,7 +221,7 @@ export class PanelKingdomWorkshopInfuseComponent {
 
     // `swalOptions` is a plain setter, unlike `[text]` which needs an Angular flush - too late for a synchronous `.fire()` right after.
     swal.swalOptions = { text: this.buildInfuseConfirmText(materialItemId) };
-    swal.fire();
+    void swal.fire();
   }
 
   public confirmInfuse(): void {

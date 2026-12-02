@@ -36,9 +36,9 @@ function entriesByTypeIndex(): Map<ContentType, IsContentItem[]> {
 
   index = new Map();
   all.forEach((entry) => {
-    const list = index!.get(entry.__type);
+    const list = index.get(entry.__type);
     if (list) list.push(entry);
-    else index!.set(entry.__type, [entry]);
+    else index.set(entry.__type, [entry]);
   });
   entriesByTypeCache.set(all, index);
   return index;

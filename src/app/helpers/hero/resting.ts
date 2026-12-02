@@ -39,7 +39,7 @@ function syncIdleGlobalEffect(resting: boolean): void {
     return;
   }
 
-  const idleContent = getEntry<GlobalEffectContent>('Idle' as GlobalEffectId);
+  const idleContent = getEntry<GlobalEffectContent>('Idle');
   if (idleContent) removeGlobalEffect(idleContent.id);
 }
 

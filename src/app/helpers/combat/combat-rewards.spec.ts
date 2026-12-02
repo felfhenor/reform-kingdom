@@ -35,7 +35,6 @@ import type {
   ItemId,
   RecipeId,
   ResolvedDrop,
-  TownId,
   WorkerId,
 } from '@interfaces';
 
@@ -255,7 +254,7 @@ describe('grantResolvedDrops', () => {
     });
 
     it('never boosts gold won defending a town', () => {
-      grant(goldDrop, fight({ raidTownId: 'larsia' as TownId }), buffed);
+      grant(goldDrop, fight({ raidTownId: 'larsia' }), buffed);
 
       expect(getMaterialQuantity(gold.id)).toBe(100);
     });

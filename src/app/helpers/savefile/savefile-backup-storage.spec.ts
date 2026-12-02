@@ -6,7 +6,7 @@ import type {
 } from '@interfaces';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const idb = vi.hoisted(() => ({ stored: undefined as unknown }));
+const idb = vi.hoisted((): { stored: unknown } => ({ stored: undefined }));
 
 vi.mock('@helpers/engine/idb', () => ({
   idbIsAvailable: vi.fn(() => true),

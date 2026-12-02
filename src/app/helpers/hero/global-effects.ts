@@ -104,12 +104,8 @@ export function globalEffectsProcessTick(): void {
     (effect) => effect.expiresAtTick <= currentTick,
   );
 
-  const healingContent = getEntry<GlobalEffectContent>(
-    'Healing' as GlobalEffectId,
-  );
-  const deathsDoorContent = getEntry<GlobalEffectContent>(
-    'Deaths Door' as GlobalEffectId,
-  );
+  const healingContent = getEntry<GlobalEffectContent>('Healing');
+  const deathsDoorContent = getEntry<GlobalEffectContent>('Deaths Door');
 
   expiredEffects.forEach((effect) => {
     if (healingContent && effect.id === healingContent.id) {

@@ -402,12 +402,12 @@ describe('combatApplySkillToTarget mitigation roll', () => {
 describe('combatApplySkillToTarget critical hit event', () => {
   function applyStrengthHit(): Combatant {
     const attacker = buildCombatant({
-      totalStats: { ...buildCombatant().totalStats!, Strength: 100 },
+      totalStats: { ...buildCombatant().totalStats, Strength: 100 },
     });
     const target = buildCombatant({
       id: 'target-1',
       hp: 1000,
-      totalStats: { ...buildCombatant().totalStats!, Health: 1000 },
+      totalStats: { ...buildCombatant().totalStats, Health: 1000 },
     });
     const technique = buildTechnique({
       damageScaling: {
@@ -460,7 +460,7 @@ describe('combatApplySkillToTarget damage reflect', () => {
     const attacker = buildCombatant({
       hp: 1000,
       totalStats: {
-        ...buildCombatant().totalStats!,
+        ...buildCombatant().totalStats,
         Health: 1000,
         Strength: 100,
       },
@@ -468,7 +468,7 @@ describe('combatApplySkillToTarget damage reflect', () => {
     const target = buildCombatant({
       id: 'target-1',
       hp: 1000,
-      totalStats: { ...buildCombatant().totalStats!, Health: 1000 },
+      totalStats: { ...buildCombatant().totalStats, Health: 1000 },
       combatStats: { ...defaultCombatStats(), damageReflectPercent: 50 },
     });
 
@@ -502,11 +502,11 @@ describe('combatApplySkillToTarget damage reflect', () => {
         id: 'monster-1',
         isEnemy: true,
         hp: monsterHp,
-        totalStats: { ...buildCombatant().totalStats!, Strength: 100 },
+        totalStats: { ...buildCombatant().totalStats, Strength: 100 },
       });
       const hero = buildCombatant({
         hp: 1000,
-        totalStats: { ...buildCombatant().totalStats!, Health: 1000 },
+        totalStats: { ...buildCombatant().totalStats, Health: 1000 },
         combatStats: { ...defaultCombatStats(), damageReflectPercent: 50 },
       });
       const combat = buildCombat({ heroes: [hero], guardians: [monster] });
@@ -529,7 +529,7 @@ describe('combatApplySkillToTarget damage reflect', () => {
 });
 
 describe('combatApplySkillToTarget block and dodge events', () => {
-  const zeroStats = () => buildCombatant().totalStats!;
+  const zeroStats = () => buildCombatant().totalStats;
   const strengthScaling = () => ({
     ...buildTechnique().damageScaling,
     Strength: 1,

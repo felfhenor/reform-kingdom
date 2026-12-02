@@ -72,9 +72,11 @@ export class ModalChangelogComponent {
   );
 
   constructor() {
-    inject(DestroyRef).onDestroy(() =>
-      this.animations.forEach((a) => a.pause()),
-    );
+    inject(DestroyRef).onDestroy(() => {
+      this.animations.forEach((a) => {
+        a.pause();
+      });
+    });
 
     // Replays on every open and every Recent/All switch, since the content stays mounted while the modal is closed.
     afterRenderEffect(() => {
@@ -82,7 +84,9 @@ export class ModalChangelogComponent {
 
       const els = this.sectionEls();
       untracked(() => {
-        this.animations.forEach((a) => a.pause());
+        this.animations.forEach((a) => {
+          a.pause();
+        });
         this.animations = els.map((el, i) =>
           this.anim.staggerIn(el.nativeElement, i),
         );

@@ -126,9 +126,9 @@ describe('contentShortName', () => {
   });
 
   it('falls back to the name for types without a prefix', () => {
-    expect(
-      contentShortName({ ...recipe, __type: 'item' } as IsContentItem),
-    ).toBe('Material: Copper Ingot');
+    expect(contentShortName({ ...recipe, __type: 'item' })).toBe(
+      'Material: Copper Ingot',
+    );
   });
 });
 

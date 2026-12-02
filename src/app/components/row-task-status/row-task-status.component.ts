@@ -30,9 +30,11 @@ export class RowTaskStatusComponent {
   private completeAnimations: JSAnimation[] = [];
 
   constructor() {
-    inject(DestroyRef).onDestroy(() =>
-      this.completeAnimations.forEach((a) => a.pause()),
-    );
+    inject(DestroyRef).onDestroy(() => {
+      this.completeAnimations.forEach((a) => {
+        a.pause();
+      });
+    });
 
     let wasComplete: boolean | undefined;
     effect(() => {

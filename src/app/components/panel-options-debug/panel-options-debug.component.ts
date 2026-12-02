@@ -288,7 +288,7 @@ export class PanelOptionsDebugComponent extends OptionsBaseComponent {
     const townId = this.selectedTownId();
     if (!townId) return;
 
-    debugSetTownReputation(townId, this.townReputationValue());
+    void debugSetTownReputation(townId, this.townReputationValue());
   }
 
   public startTownDefenseCombat(): void {

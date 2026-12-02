@@ -23,7 +23,6 @@ import type {
   EncounterId,
   EquipmentId,
   GameState,
-  GameStateTradeskills,
   IsContentItem,
   ItemId,
   RecipeContent,
@@ -346,7 +345,7 @@ describe('pruneInvalidCraftQueues', () => {
         legacy,
         buildCraftQueueEntry({ recipeId: 'gone' as RecipeId }),
       ]),
-    } as GameStateTradeskills);
+    });
 
     expect(result[BLACKSMITHING_ID].queue).toEqual([
       { ...legacy, reservedEquipment: [] },
@@ -368,7 +367,7 @@ describe('pruneInvalidCraftQueues', () => {
           ],
         }),
       ]),
-    } as GameStateTradeskills);
+    });
 
     expect(result[BLACKSMITHING_ID].queue[0].reservedEquipment).toEqual([
       dagger,
@@ -397,7 +396,7 @@ describe('craftQueueOrphanedEquipment', () => {
           reservedEquipment: [stillQueued],
         }),
       ]),
-    } as GameStateTradeskills);
+    });
 
     expect(result).toEqual([orphaned]);
   });

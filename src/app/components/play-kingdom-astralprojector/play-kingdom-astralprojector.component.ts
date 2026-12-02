@@ -117,7 +117,7 @@ export class PlayKingdomAstralProjectorComponent {
     if (overwritten && !skipConfirm) {
       this.pendingCastId.set(content.id);
       this.overwriteTargetName.set(contentName(overwritten));
-      this.overwriteSwal()?.fire();
+      void this.overwriteSwal()?.fire();
       return;
     }
 

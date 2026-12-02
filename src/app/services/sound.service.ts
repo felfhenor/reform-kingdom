@@ -149,10 +149,11 @@ export class SoundService {
     document.addEventListener('touchstart', enableAudio, { once: true });
     document.addEventListener('mousemove', enableAudio, { once: true });
 
-    document.addEventListener('click', reenableAudio, { capture: true });
-    document.addEventListener('keydown', reenableAudio, { capture: true });
-    document.addEventListener('touchstart', reenableAudio, { capture: true });
-    document.addEventListener('mousemove', reenableAudio, { capture: true });
+    const onInput = () => void reenableAudio();
+    document.addEventListener('click', onInput, { capture: true });
+    document.addEventListener('keydown', onInput, { capture: true });
+    document.addEventListener('touchstart', onInput, { capture: true });
+    document.addEventListener('mousemove', onInput, { capture: true });
   }
 
   private async loadSFX() {

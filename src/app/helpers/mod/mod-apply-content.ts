@@ -88,11 +88,7 @@ function modContentResolve(
   const resolve = modResolver(content, errors);
   Object.values(content).forEach((entries) =>
     entries.forEach((entry) =>
-      contentRefsRewrite(
-        entry as Record<string, unknown>,
-        contentTypes,
-        resolve,
-      ),
+      contentRefsRewrite(entry, contentTypes, resolve),
     ),
   );
 }

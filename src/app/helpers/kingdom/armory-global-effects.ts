@@ -14,7 +14,6 @@ import type {
   ArmoryWarningTier,
   GameState,
   GlobalEffectContent,
-  GlobalEffectId,
 } from '@interfaces';
 
 const ARMORY_WARNING_NAMES: ArmoryWarningTier[] = [
@@ -60,7 +59,7 @@ export function syncArmoryGlobalEffects(state: GameState): void {
   );
 
   ARMORY_WARNING_NAMES.forEach((name) => {
-    const content = getEntry<GlobalEffectContent>(name as GlobalEffectId);
+    const content = getEntry<GlobalEffectContent>(name);
     if (!content) return;
 
     const isActive = state.globalEffects.some(

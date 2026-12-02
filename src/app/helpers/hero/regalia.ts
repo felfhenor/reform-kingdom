@@ -136,7 +136,7 @@ function regaliaPartitionItems(
       regaliaUnusableItem(id, owned, character),
     ),
     (entry): entry is RegaliaMissingItem => 'reason' in entry,
-  ) as [RegaliaMissingItem[], EquipmentArmoryEntry[]];
+  );
 }
 
 export function regaliaMissingItems(

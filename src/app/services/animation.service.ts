@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FFMotionService } from '@felfhenor/ui';
 import type { DamageEventVariant } from '@interfaces';
-import { animate, type DOMTarget, type JSAnimation } from 'animejs';
+import { animate, type JSAnimation } from 'animejs';
 import { sumBy } from 'es-toolkit/compat';
 
 // hold: fraction of the lifetime spent fully opaque; rise: px travelled; tilt: total random rotation range in degrees.
@@ -55,7 +55,7 @@ export class AnimationService extends FFMotionService {
     const rise = profile.rise * (0.75 + Math.random() * 0.5);
     const tilt = (Math.random() - 0.5) * profile.tilt;
 
-    return animate(el as DOMTarget, {
+    return animate(el, {
       opacity: [
         { from: 0, to: 1, duration: 80, ease: 'outQuad' },
         { to: 1, duration: holdMs },

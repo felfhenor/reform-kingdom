@@ -69,7 +69,7 @@ export function equipmentItemSlotCount(item: EquipmentItem): number {
 
 export function isInfusionUnlocked(): boolean {
   return Object.keys(discoveredMaterialsState()).some((id) => {
-    const item = getEntry<ItemContent>(id as ItemId);
+    const item = getEntry<ItemContent>(id);
     return !!item && isInfusionMaterial(item);
   });
 }

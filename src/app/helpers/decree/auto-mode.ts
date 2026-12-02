@@ -57,7 +57,7 @@ function syncAutoModeGlobalEffect(enabled: boolean): void {
     return;
   }
 
-  const content = getEntry<GlobalEffectContent>('Auto Mode' as GlobalEffectId);
+  const content = getEntry<GlobalEffectContent>('Auto Mode');
   if (content) removeGlobalEffect(content.id);
 }
 

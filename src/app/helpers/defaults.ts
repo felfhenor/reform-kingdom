@@ -128,7 +128,7 @@ export function defaultRunStats(): GameStateRunStats {
 // module-eval time, before content is loaded. Real entries are populated
 // once content is guaranteed loaded.
 function defaultTradeskills(): GameStateTradeskills {
-  return {} as GameStateTradeskills;
+  return {};
 }
 
 export function defaultTradeskillBuilding(): TradeskillBuildingState {
