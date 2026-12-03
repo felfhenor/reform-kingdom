@@ -43,3 +43,9 @@ export function taskRecordAstralCast(
 export function taskRecordCommissionFulfilled(): Promise<void> {
   return tasksRecord((requirement) => requirement.kind === 'FulfillCommission');
 }
+
+export function taskRecordColosseumTurnBasedFight(): Promise<void> {
+  return tasksRecord(
+    (requirement) => requirement.kind === 'ColosseumTurnBasedFight',
+  );
+}

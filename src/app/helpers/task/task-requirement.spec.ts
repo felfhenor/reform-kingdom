@@ -148,4 +148,15 @@ describe('taskCounterRequirementHasEvidence', () => {
     ];
     expect(taskCounterRequirementHasEvidence(state, requirement)).toBe(true);
   });
+
+  it('never has load-time evidence for ColosseumTurnBasedFight', () => {
+    const requirement = {
+      kind: 'ColosseumTurnBasedFight' as const,
+      quantity: 1,
+    };
+
+    expect(
+      taskCounterRequirementHasEvidence(defaultGameState(), requirement),
+    ).toBe(false);
+  });
 });

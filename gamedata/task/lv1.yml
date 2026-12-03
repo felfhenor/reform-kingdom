@@ -322,6 +322,19 @@
     - itemId: Gold Coin
       quantity: 2500
 
+- id: 7e2d4a91-3c5f-4b8e-a6d0-9f1c2b3e4a57
+  name: Fight in the Colosseum
+  description: Open the Colosseum in the Kingdom, choose to do a Turn-Based fight, and finish the fight (win or lose).
+  order: 225
+  requireMapVisit: Carrina
+  whisper: That's right. Their memory exists for you, and you can use that against them.
+  requirement:
+    kind: ColosseumTurnBasedFight
+    quantity: 1
+  rewards:
+    - itemId: Gold Coin
+      quantity: 2500
+
 - id: 4cf75da2-bd07-48ba-bbe6-d2a540e78e0b
   name: Reach Woodworking Level 5
   description: Craft Woodworking recipes until the building reaches level 5.

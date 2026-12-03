@@ -3,6 +3,7 @@ import { tasksState } from '@helpers/state-game';
 import { tasksCompleted$ } from '@helpers/task/task-completed';
 import {
   taskRecordAstralCast,
+  taskRecordColosseumTurnBasedFight,
   taskRecordCraft,
   taskRecordEncounterClear,
   taskRecordGather,
@@ -25,6 +26,7 @@ const GATHER_TASK = 'task-gather' as TaskId;
 const CRAFT_TASK = 'task-craft' as TaskId;
 const CLEAR_TASK = 'task-clear' as TaskId;
 const CAST_TASK = 'task-cast' as TaskId;
+const COLOSSEUM_TASK = 'task-colosseum' as TaskId;
 const DUCHY_SPELL = 'spell-duchy' as AstralProjectorId;
 const STICK = 'item-stick' as ItemId;
 const INGOT_RECIPE = 'recipe-ingot' as RecipeId;
@@ -35,6 +37,7 @@ const startingTasks: GameStateTasks = {
   [CRAFT_TASK]: fresh,
   [CLEAR_TASK]: fresh,
   [CAST_TASK]: fresh,
+  [COLOSSEUM_TASK]: fresh,
 };
 
 function seedTasks(overrides: GameStateTasks = {}) {
@@ -77,6 +80,11 @@ beforeEach(() => {
         astralProjectorId: DUCHY_SPELL,
         quantity: 1,
       },
+    }),
+    ensureTask({
+      id: COLOSSEUM_TASK,
+      order: 50,
+      requirement: { kind: 'ColosseumTurnBasedFight', quantity: 1 },
     }),
   ];
   seedContent(content);
@@ -168,5 +176,14 @@ describe('taskRecordAstralCast', () => {
     await taskRecordAstralCast('spell-other' as AstralProjectorId);
 
     expect(task(CAST_TASK)).toEqual(fresh);
+  });
+});
+
+describe('taskRecordColosseumTurnBasedFight', () => {
+  it('completes the Colosseum task once the deferred write lands', async () => {
+    await taskRecordColosseumTurnBasedFight();
+
+    expect(task(COLOSSEUM_TASK).completedAt).toEqual(expect.any(Number));
+    expect(announced.flat().map((t) => t.id)).toEqual([COLOSSEUM_TASK]);
   });
 });

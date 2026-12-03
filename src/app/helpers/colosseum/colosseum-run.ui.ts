@@ -17,6 +17,7 @@ import {
   runStatsCombatBegin,
   runStatsCombatTake,
 } from '@helpers/run-stats/run-stats-combat';
+import { taskRecordColosseumTurnBasedFight } from '@helpers/task/task-progress';
 import type {
   Character,
   ColosseumFightOutcome,
@@ -93,9 +94,11 @@ export function colosseumLiveSkip(current: Combat): {
   return { combat, outcome };
 }
 
+// `manual` is how the run started; Skip to End clears the combat's own flag.
 export function colosseumLiveFinish(
   combat: Combat,
   outcome: ColosseumFightOutcome,
+  manual: boolean,
 ): void {
   combatMessageLog(
     combat,
@@ -104,6 +107,7 @@ export function colosseumLiveFinish(
     undefined,
     outcome === 'Won' ? 'won' : undefined,
   );
+  if (manual) void taskRecordColosseumTurnBasedFight();
 }
 
 // The next fight of a whole-encounter run, with HP and EP carried over like a real encounter.

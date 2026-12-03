@@ -76,6 +76,8 @@ export function taskCounterRequirementHasEvidence(
       return state.activeAstralProjectorSpells.some(
         (spell) => spell.astralProjectorId === requirement.astralProjectorId,
       );
+    case 'ColosseumTurnBasedFight':
+      return false;
   }
 }
 

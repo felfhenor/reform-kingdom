@@ -87,6 +87,8 @@ export function ensureTaskRequirement(
       return { kind: 'SetCombatOrders', quantity };
     case 'FulfillCommission':
       return { kind: 'FulfillCommission', quantity };
+    case 'ColosseumTurnBasedFight':
+      return { kind: 'ColosseumTurnBasedFight', quantity };
     case 'ReachLevel':
       return { kind: 'ReachLevel', level };
     default:

@@ -110,13 +110,20 @@ export type TaskRequirementFulfillCommission = {
   quantity: number;
 };
 
+// Counts Turn-based Colosseum runs played to an end, win or lose.
+export type TaskRequirementColosseumTurnBasedFight = {
+  kind: 'ColosseumTurnBasedFight';
+  quantity: number;
+};
+
 // Progress for these is counted by event hooks rather than read from state.
 export type TaskRequirementCounter =
   | TaskRequirementGatherItem
   | TaskRequirementCraftRecipe
   | TaskRequirementClearEncounter
   | TaskRequirementCastAstralSpell
-  | TaskRequirementFulfillCommission;
+  | TaskRequirementFulfillCommission
+  | TaskRequirementColosseumTurnBasedFight;
 
 export type TaskRequirementStateBased =
   | TaskRequirementReachLevel
@@ -141,6 +148,7 @@ export const TaskRequirementCounterKinds: TaskRequirementCounter['kind'][] = [
   'ClearEncounter',
   'CastAstralSpell',
   'FulfillCommission',
+  'ColosseumTurnBasedFight',
 ];
 
 export type TaskContent = IsContentItem &

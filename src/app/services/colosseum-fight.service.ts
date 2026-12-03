@@ -32,6 +32,7 @@ export class ColosseumFightService {
 
   private party: Character[] = [];
   private fightIndexes: number[] = [];
+  private manual = false;
   private timer?: ReturnType<typeof setTimeout>;
   // A finished fight stays on screen for one step, so its killing blow shows before the review.
   private pendingOutcome?: ColosseumFightOutcome;
@@ -51,6 +52,7 @@ export class ColosseumFightService {
     combatSimulationLog.set([]);
     this.party = party;
     this.fightIndexes = fightIndexes;
+    this.manual = manual;
     this.outcome.set(undefined);
     this.isPaused.set(false);
     this.combat.set(
@@ -135,7 +137,7 @@ export class ColosseumFightService {
       return;
     }
 
-    colosseumLiveFinish(finished, outcome);
+    colosseumLiveFinish(finished, outcome, this.manual);
     this.outcome.set(outcome);
     this.combat.set(undefined);
   }
