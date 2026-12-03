@@ -46,6 +46,7 @@ import { getEntry } from '@helpers/content/content';
 import { characterSkills } from '@helpers/hero/job';
 import { skillFamilyText } from '@helpers/hero/skill';
 import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
+import { skillDescriptionWithPreview } from '@helpers/hero/skill-preview';
 import { enumLabel, t } from '@helpers/i18n/i18n';
 import type {
   Character,
@@ -75,7 +76,10 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy, uniq } from 'es-toolkit/compat';
 
 type SelectOption<T> = { value: T; label: string };
-type FamilyOption = SelectOption<string> & { sprite: string };
+type FamilyOption = SelectOption<string> & {
+  sprite: string;
+  description: string;
+};
 type HeroOption = {
   id: CharacterId;
   name: string;
@@ -340,18 +344,25 @@ export class PanelHeroCombatOrdersComponent {
     characterSkills(this.character()),
   );
 
-  // One option per known family, carrying a representative skill's sprite
-  // (the family's currently-resolved skill) so the picker can show an icon.
+  // Sprite and description come from the family's currently-resolved skill.
   public familyOptions = computed<FamilyOption[]>(() => {
     const skills = this.heroSkills();
     const families = uniq(skills.map((skill) => skill.family));
 
+    const combatant = this.skillContext().combatant;
+
     return sortBy(
-      families.map((family) => ({
-        value: family,
-        label: skillFamilyText(family),
-        sprite: skills.find((skill) => skill.family === family)?.sprite ?? '',
-      })),
+      families.map((family) => {
+        const skill = skills.find((entry) => entry.family === family);
+        return {
+          value: family,
+          label: skillFamilyText(family),
+          sprite: skill?.sprite ?? '',
+          description: skill
+            ? skillDescriptionWithPreview(combatant, skill)
+            : '',
+        };
+      }),
       (option) => option.label,
     );
   });
