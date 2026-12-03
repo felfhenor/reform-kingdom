@@ -1,5 +1,12 @@
 export type CapsuleSizeName =
-  'header' | 'small' | 'main' | 'vertical' | 'library' | 'hero';
+  | 'header'
+  | 'small'
+  | 'main'
+  | 'vertical'
+  | 'library'
+  | 'hero'
+  | 'logo'
+  | 'background';
 
 // Steam store/library capsule sizes.
 export const CAPSULE_SIZES: Record<CapsuleSizeName, [number, number]> = {
@@ -9,6 +16,8 @@ export const CAPSULE_SIZES: Record<CapsuleSizeName, [number, number]> = {
   vertical: [748, 896],
   library: [600, 900],
   hero: [3840, 1240],
+  logo: [1280, 720],
+  background: [1438, 810],
 };
 
 export interface CapsuleGearSelector {
@@ -91,6 +100,17 @@ export interface CapsuleTitle {
   outline?: string;
   // in font squares
   outlineWidth?: number;
+  // a map node's tile drawn left of the text, eg. a town's icon
+  icon?: CapsuleTitleIcon;
+}
+
+export interface CapsuleTitleIcon {
+  map: string;
+  node: string;
+  // integer upscale of the tile
+  scale: number;
+  // px between the icon and the text
+  gap: number;
 }
 
 export interface CapsuleMap {
@@ -106,8 +126,11 @@ export interface CapsuleMap {
 export interface CapsulePreset {
   size: CapsuleSizeName | [number, number];
   seed: number;
-  map: CapsuleMap;
-  whirl: CapsuleWhirl;
-  party: CapsuleParty;
+  // omit map for a transparent background
+  map?: CapsuleMap;
+  whirl?: CapsuleWhirl;
+  party?: CapsuleParty;
   title?: CapsuleTitle;
+  // crop the output to its opaque pixels, so size is only the canvas to lay out on
+  trim?: boolean;
 }

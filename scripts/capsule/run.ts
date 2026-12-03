@@ -6,7 +6,14 @@ import { chromium } from 'playwright';
 import readline from 'readline/promises';
 
 import { CAPSULE_PRESETS } from './presets';
-import type { CapsuleGearSelector, CapsulePreset } from './types';
+import type {
+  CapsuleGearSelector,
+  CapsulePreset,
+  CapsuleMap,
+  CapsuleParty,
+  CapsuleTitleIcon,
+  CapsuleWhirl,
+} from './types';
 import { CAPSULE_SIZES } from './types';
 
 const OUTPUT_DIR = path.resolve('scripts/capsule/output');
@@ -70,51 +77,80 @@ const mapLoad = (name: string) => {
   });
 
   const nodes: Record<string, [number, number]> = {};
+  const gids: Record<string, number> = {};
   map.layers
     .filter((layer: any) => layer.name === 'Explore Nodes')
     .flatMap((layer: any) => layer.objects)
     .forEach((node: any) => {
       // tile objects are anchored at their bottom-left
       nodes[node.name] = [node.x + node.width / 2, node.y - node.height / 2];
+      gids[node.name] = node.gid & 0x1fffffff;
     });
 
-  return { map, tilesets, nodes };
+  return { map, tilesets, nodes, gids };
 };
 
-// Everything random is decided here, so the page itself is deterministic.
-const sceneBuild = (preset: CapsulePreset, withTitle: boolean) => {
-  const random = seededRandom(preset.seed);
-  const between = (min: number, max: number) => min + random() * (max - min);
+const iconScene = (icon: CapsuleTitleIcon) => {
+  const { tilesets, gids } = mapLoad(icon.map);
+  const gid = gids[icon.node];
+  if (!gid) throw new Error(`No node "${icon.node}" on ${icon.map}.`);
+  const ts = tilesets.filter((t: any) => t.firstgid <= gid).at(-1);
+  const local = gid - ts.firstgid;
+  return {
+    ...icon,
+    image: ts.image,
+    sx: (local % ts.columns) * ts.tilewidth,
+    sy: Math.floor(local / ts.columns) * ts.tileheight,
+    w: ts.tilewidth,
+    h: ts.tileheight,
+  };
+};
 
-  const [width, height] =
-    typeof preset.size === 'string' ? CAPSULE_SIZES[preset.size] : preset.size;
-
-  const jobs = fs.readJsonSync('public/json/job.json');
-  const monsters = fs.readJsonSync('public/json/monster.json');
-  const equipment = fs.readJsonSync('public/json/equipment.json');
-
-  const { map, tilesets, nodes } = mapLoad(preset.map.name);
-  const focus = nodes[preset.map.focus];
+const mapScene = (preset: CapsuleMap, width: number, height: number) => {
+  const { map, tilesets, nodes } = mapLoad(preset.name);
+  const focus = nodes[preset.focus];
   if (!focus)
     throw new Error(
-      `No node "${preset.map.focus}" on ${preset.map.name}. Nodes: ${Object.keys(nodes).join(', ')}`,
+      `No node "${preset.focus}" on ${preset.name}. Nodes: ${Object.keys(nodes).join(', ')}`,
     );
 
-  const scale = preset.map.scale;
-  const mapLeft = Math.round(focus[0] * scale - width / 2);
-  const mapTop = Math.round(focus[1] * scale - height / 2);
+  const scale = preset.scale;
+  const left = Math.round(focus[0] * scale - width / 2);
+  const top = Math.round(focus[1] * scale - height / 2);
   if (
-    mapLeft < 0 ||
-    mapTop < 0 ||
-    mapLeft + width > map.width * map.tilewidth * scale ||
-    mapTop + height > map.height * map.tileheight * scale
+    left < 0 ||
+    top < 0 ||
+    left + width > map.width * map.tilewidth * scale ||
+    top + height > map.height * map.tileheight * scale
   ) {
     throw new Error(
-      `Centering ${preset.map.focus} at ${scale}x runs off the edge of ${preset.map.name}. Raise map.scale.`,
+      `Centering ${preset.focus} at ${scale}x runs off the edge of ${preset.name}. Raise map.scale.`,
     );
   }
 
-  const gear = gearSelect(equipment, preset.whirl.gear);
+  return {
+    layers: map.layers,
+    width: map.width,
+    height: map.height,
+    tilewidth: map.tilewidth,
+    tileheight: map.tileheight,
+    tilesets,
+    scale,
+    left,
+    top,
+    brightness: preset.brightness,
+  };
+};
+
+const whirlScene = (
+  whirl: CapsuleWhirl,
+  random: () => number,
+  width: number,
+  height: number,
+) => {
+  const between = (min: number, max: number) => min + random() * (max - min);
+  const equipment = fs.readJsonSync('public/json/equipment.json');
+  const gear = gearSelect(equipment, whirl.gear);
   if (gear.length === 0) throw new Error('Gear selector matched nothing.');
 
   // seeded Fisher-Yates; dealing in order means nothing repeats until the whole deck is used
@@ -124,7 +160,6 @@ const sceneBuild = (preset: CapsulePreset, withTitle: boolean) => {
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
 
-  const whirl = preset.whirl;
   let dealt = 0;
   const rings = whirl.rings.map((ring) => {
     const phase = random() * 360;
@@ -143,50 +178,58 @@ const sceneBuild = (preset: CapsulePreset, withTitle: boolean) => {
     };
   });
 
-  const party = preset.party;
+  return {
+    rings,
+    itemScale: whirl.itemScale,
+    cameraTilt: whirl.cameraTilt,
+    perspective: whirl.perspective,
+    backBrightness: whirl.backBrightness,
+    clearRadius: whirl.clearRadius ?? 0,
+    focus: [width / 2, height / 2],
+    center: [
+      width / 2 + (whirl.center?.[0] ?? 0),
+      height / 2 + (whirl.center?.[1] ?? 0),
+    ],
+  };
+};
+
+const partyScene = (party: CapsuleParty) => {
+  const jobs = fs.readJsonSync('public/json/job.json');
+  const monsters = fs.readJsonSync('public/json/monster.json');
   const member = (kind: string, sprite: string) => ({
     src: spriteUrl(kind, sprite),
   });
+  return {
+    ...party,
+    heroes: party.heroes.map((name) =>
+      member('job', byName(jobs, 'job', name).sprite),
+    ),
+    monsters: party.monsters.map((name) =>
+      member('monster', byName(monsters, 'monster', name).sprite),
+    ),
+  };
+};
+
+// Everything random is decided here, so the page itself is deterministic.
+const sceneBuild = (preset: CapsulePreset, withTitle: boolean) => {
+  const random = seededRandom(preset.seed);
+  const [width, height] =
+    typeof preset.size === 'string' ? CAPSULE_SIZES[preset.size] : preset.size;
+  const title = withTitle ? preset.title : undefined;
 
   return {
     width,
     height,
     font: dataUrl(FONT_PATH, 'font/woff2'),
-    map: {
-      layers: map.layers,
-      width: map.width,
-      height: map.height,
-      tilewidth: map.tilewidth,
-      tileheight: map.tileheight,
-      tilesets,
-      scale,
-      left: mapLeft,
-      top: mapTop,
-      brightness: preset.map.brightness,
-    },
-    whirl: {
-      rings,
-      itemScale: whirl.itemScale,
-      cameraTilt: whirl.cameraTilt,
-      perspective: whirl.perspective,
-      backBrightness: whirl.backBrightness,
-      clearRadius: whirl.clearRadius ?? 0,
-      focus: [width / 2, height / 2],
-      center: [
-        width / 2 + (whirl.center?.[0] ?? 0),
-        height / 2 + (whirl.center?.[1] ?? 0),
-      ],
-    },
-    party: {
-      ...party,
-      heroes: party.heroes.map((name) =>
-        member('job', byName(jobs, 'job', name).sprite),
-      ),
-      monsters: party.monsters.map((name) =>
-        member('monster', byName(monsters, 'monster', name).sprite),
-      ),
-    },
-    title: withTitle ? preset.title : undefined,
+    map: preset.map ? mapScene(preset.map, width, height) : undefined,
+    whirl: preset.whirl
+      ? whirlScene(preset.whirl, random, width, height)
+      : undefined,
+    party: preset.party ? partyScene(preset.party) : undefined,
+    title: title
+      ? { ...title, icon: title.icon ? iconScene(title.icon) : undefined }
+      : undefined,
+    trim: preset.trim ?? false,
   };
 };
 
@@ -210,6 +253,7 @@ function scenePaint(scene: Scene) {
 
   const mapPaint = async () => {
     const m = scene.map;
+    if (!m) return;
     const sheets = await Promise.all(
       m.tilesets.map((ts: any) => imageLoad(ts.image)),
     );
@@ -322,6 +366,7 @@ function scenePaint(scene: Scene) {
 
   const whirlPaint = async (keepOut: Rect[]) => {
     const w = scene.whirl;
+    if (!w) return;
     const P = w.perspective;
     const half = (SPRITE * w.itemScale) / 2;
     const project = (m: DOMMatrix, x: number, y: number) => {
@@ -425,11 +470,13 @@ function scenePaint(scene: Scene) {
     x: number;
     y: number;
     flip: boolean;
+    size: number;
     bounds: Rect;
   };
 
   const partyLayout = async () => {
     const p = scene.party;
+    if (!p) return [];
     const size = SPRITE * p.scale;
     const ground = Math.round(scene.height * p.groundY);
     const heroes = await Promise.all(
@@ -454,7 +501,7 @@ function scenePaint(scene: Scene) {
       const bounds: Rect = flip
         ? [x + size - x1, y + y0, x + size - x0, y + y1]
         : [x + x0, y + y0, x + x1, y + y1];
-      placements.push({ img, x, y, flip, bounds });
+      placements.push({ img, x, y, flip, size, bounds });
     };
 
     if (p.layout === 'line') {
@@ -494,8 +541,7 @@ function scenePaint(scene: Scene) {
   };
 
   const partyPaint = (placements: Placement[]) => {
-    const size = SPRITE * scene.party.scale;
-    placements.forEach(({ img, x, y, flip }) => {
+    placements.forEach(({ img, x, y, flip, size }) => {
       ctx.save();
       ctx.translate(flip ? x + size : x, y);
       ctx.scale(flip ? -1 : 1, 1);
@@ -506,6 +552,56 @@ function scenePaint(scene: Scene) {
 
   const hexRgb = (hex: string) =>
     [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+  // the icon is cropped to its opaque pixels so it centers on what's visible, not on its tile
+  const iconBeside = async (
+    icon: NonNullable<NonNullable<Scene['title']>['icon']>,
+    text: HTMLCanvasElement,
+  ) => {
+    const tile = document.createElement('canvas');
+    tile.width = icon.w;
+    tile.height = icon.h;
+    tile
+      .getContext('2d')!
+      .drawImage(
+        await imageLoad(icon.image),
+        icon.sx,
+        icon.sy,
+        icon.w,
+        icon.h,
+        0,
+        0,
+        icon.w,
+        icon.h,
+      );
+    const [x0, y0, x1, y1] = opaqueBounds(tile, icon.w, icon.h);
+    if (x1 <= x0) throw new Error(`${icon.node}'s tile is empty.`);
+    const iw = (x1 - x0) * icon.scale;
+    const ih = (y1 - y0) * icon.scale;
+
+    const out = document.createElement('canvas');
+    out.width = iw + icon.gap + text.width;
+    out.height = Math.max(ih, text.height);
+    const outCtx = out.getContext('2d')!;
+    outCtx.imageSmoothingEnabled = false;
+    outCtx.drawImage(
+      tile,
+      x0,
+      y0,
+      x1 - x0,
+      y1 - y0,
+      0,
+      Math.round((out.height - ih) / 2),
+      iw,
+      ih,
+    );
+    outCtx.drawImage(
+      text,
+      iw + icon.gap,
+      Math.round((out.height - text.height) / 2),
+    );
+    return out;
+  };
 
   const titleBuild = async () => {
     const t = scene.title;
@@ -558,10 +654,16 @@ function scenePaint(scene: Scene) {
     });
     textCtx.putImageData(data, 0, 0);
 
-    const x = Math.round(t.x * scene.width - W / 2);
+    const out = t.icon ? await iconBeside(t.icon, text) : text;
+    const x = Math.round(t.x * scene.width - out.width / 2);
     const y = Math.round(t.y * scene.height - o);
-    const [x0, y0, x1, y1] = opaqueBounds(text, W, H);
-    return { text, x, y, bounds: [x + x0, y + y0, x + x1, y + y1] as Rect };
+    const [x0, y0, x1, y1] = opaqueBounds(out, out.width, out.height);
+    return {
+      text: out,
+      x,
+      y,
+      bounds: [x + x0, y + y0, x + x1, y + y1] as Rect,
+    };
   };
 
   return (async () => {
@@ -574,7 +676,14 @@ function scenePaint(scene: Scene) {
     ]);
     partyPaint(placements);
     if (title) ctx.drawImage(title.text, title.x, title.y);
-    return canvas.toDataURL('image/png');
+    if (!scene.trim) return canvas.toDataURL('image/png');
+
+    const [x0, y0, x1, y1] = opaqueBounds(canvas, canvas.width, canvas.height);
+    const cropped = document.createElement('canvas');
+    cropped.width = x1 - x0;
+    cropped.height = y1 - y0;
+    cropped.getContext('2d')!.drawImage(canvas, -x0, -y0);
+    return cropped.toDataURL('image/png');
   })();
 }
 

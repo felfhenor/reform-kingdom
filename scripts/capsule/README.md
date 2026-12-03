@@ -4,7 +4,8 @@ Renders Steam capsule images from existing game art:
 
 - background: a world map rendered from its own tiles, centered on an explore node
 - party and whirl: raw sprites from `gameassets/` (frame 0)
-- title: Geist Pixel from `node_modules/@felfhenor/ui/assets/fonts/`
+- title: Geist Pixel from `node_modules/@felfhenor/ui/assets/fonts/`, with an optional map node tile beside it
+- icons: the shadow dragon sprite from `D:/gameassets/art/oryx_uf/uf_heroes/`
 
 ## Requirements
 
@@ -20,6 +21,12 @@ Renders Steam capsule images from existing game art:
 - `--no-title` omits the title.
 - `--hold` renders in a visible browser and keeps it open until Enter is pressed.
 
+`npm run capsule:icons` renders `community-icon.jpg` (184x184) and `client-icon.ico` (16 to 256) from the dragon sprite.
+
+## Steam Assets
+
+Each Steam asset has a preset or file with its Steam name: `header-capsule`, `small-capsule`, `main-capsule`, `vertical-capsule`, `page-background`, `library-capsule`, `library-header-capsule`, `library-hero`, `library-logo`, `community-icon` and `client-icon`. The `gyro` presets are Larsia alternatives.
+
 ## Presets
 
 Presets are in `presets.ts`.
@@ -31,4 +38,7 @@ Presets are in `presets.ts`.
 - `whirl.tumble`: maximum rotation of an item off its ring, in degrees.
 - `whirl.clearRadius`: radius around the focus node with no gear.
 - `title.pixelSize`: screen pixels per Geist Pixel square.
+- `title.icon`: a map node's tile drawn left of the title, cropped to its opaque pixels.
+- `map`, `whirl` and `party` are optional. A preset without `map` has a transparent background.
+- `trim` crops the output to its opaque pixels. The library logo uses it.
 - `party.layout`: `line` places heroes along the bottom with monsters flanking them; `versus` places heroes on the left and monsters on the right.

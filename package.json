@@ -74,7 +74,8 @@
     "push": "git push && git push --tags",
     "postinstall": "npm run gamedata:build && npm run gamedata:art:spritesheets && npm run schemas:generate",
     "trailer": "ts-node --project tsconfig.scripts.json scripts/trailer/run",
-    "capsule": "ts-node --project tsconfig.scripts.json scripts/capsule/run"
+    "capsule": "ts-node --project tsconfig.scripts.json scripts/capsule/run",
+    "capsule:icons": "ts-node --project tsconfig.scripts.json scripts/capsule/icons"
   },
   "private": true,
   "dependencies": {

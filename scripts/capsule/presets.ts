@@ -14,11 +14,11 @@ const larsiaMap = {
 };
 
 const larsiaGear = { levelRange: [18, 30] as [number, number] };
-const carrinaGear = { levelRange: [1, 12] as [number, number] };
 
 const carrinaMap = {
   name: 'Carrina',
-  focus: 'Duchy of Carrina',
+  // the castle is already in the title, so the map shows the river crossing instead
+  focus: 'Forgotten Bridge',
   scale: 2,
   brightness: 0.8,
 };
@@ -64,6 +64,20 @@ const title = (pixelSize: number, y = 0.04): CapsuleTitle => ({
   outlineWidth: 1,
 });
 
+// the Duchy's castle node beside the name
+const carrinaTitle = (pixelSize: number, iconScale: number, y = 0.04) => ({
+  ...title(pixelSize, y),
+  icon: {
+    map: 'Carrina',
+    node: 'Duchy of Carrina',
+    scale: iconScale,
+    gap: pixelSize * 3,
+  },
+});
+
+const carrinaVersus = (spacing: number, scale = 2) =>
+  versus(spacing, scale, ['Goblin Warrior', 'Orc Smasher']);
+
 const versus = (
   spacing: number,
   scale = 2,
@@ -76,6 +90,15 @@ const versus = (
   groundY: 0.95,
   spacing,
 });
+
+// the store header and library header are the same size and art
+const carrinaHeader: CapsulePreset = {
+  size: 'header',
+  seed: 9,
+  map: carrinaMap,
+  party: carrinaVersus(90),
+  title: carrinaTitle(3, 1),
+};
 
 export const CAPSULE_PRESETS: Record<string, CapsulePreset> = {
   gyro: {
@@ -151,22 +174,60 @@ export const CAPSULE_PRESETS: Record<string, CapsulePreset> = {
     title: title(2, 0.05),
   },
 
-  // the player's home duchy, with Carrina's goblins and orcs and its starter gear
-  'carrina-cross': {
+  // Steam asset names; the player's home duchy with Carrina's goblins and orcs, and no gear whirl
+  'main-capsule': {
     size: 'main',
     seed: 14,
     map: carrinaMap,
-    whirl: gyroWhirl(crossRings(470, 40), { gear: carrinaGear }),
-    party: versus(120, 2, ['Goblin Warrior', 'Orc Smasher']),
-    title: title(4),
+    party: carrinaVersus(120),
+    title: carrinaTitle(4, 1),
   },
 
-  'carrina-header': {
-    size: 'header',
-    seed: 9,
+  'header-capsule': carrinaHeader,
+  'library-header-capsule': carrinaHeader,
+
+  // no party, and no icon since the title only fits alone at 2px squares
+  'small-capsule': {
+    size: 'small',
+    seed: 2,
+    map: { ...carrinaMap, scale: 1 },
+    title: title(2, 0.05),
+  },
+
+  'vertical-capsule': {
+    size: 'vertical',
+    seed: 5,
     map: carrinaMap,
-    whirl: gyroWhirl(crossRings(380, 24), { gear: carrinaGear }),
-    party: versus(90, 2, ['Goblin Warrior', 'Orc Smasher']),
-    title: title(3),
+    party: { ...carrinaVersus(110), layout: 'line', centerGap: 30 },
+    title: carrinaTitle(3, 1),
+  },
+
+  'library-capsule': {
+    size: 'library',
+    seed: 5,
+    map: carrinaMap,
+    party: { ...carrinaVersus(90), layout: 'line', centerGap: 20 },
+    title: carrinaTitle(2, 1),
+  },
+
+  // Steam draws the library logo over this, so it has no title
+  'library-hero': {
+    size: 'hero',
+    seed: 14,
+    map: { ...carrinaMap, scale: 3 },
+    party: { ...carrinaVersus(200, 3), groundY: 0.97 },
+  },
+
+  'library-logo': {
+    size: 'logo',
+    seed: 1,
+    title: carrinaTitle(5, 3, 0.4),
+    trim: true,
+  },
+
+  'page-background': {
+    size: 'background',
+    seed: 1,
+    map: { ...carrinaMap, brightness: 0.45 },
   },
 };
