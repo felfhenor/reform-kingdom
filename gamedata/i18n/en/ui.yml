@@ -2349,7 +2349,7 @@ tutorial:
     aRecordOfEverything: A record of everything your party and kingdom has done - combat, travel, gathering, and crafting.
   losingStreak:
     name: Struggling?
-    youMightBeUnderpowered: You might be underpowered, underleveled, or both, for the creatures you're trying to face in combat. You should seek out crafting materials, craft items using the Kingdom tradeskills, and boost your overall power first!
+    youMightBeUnderpowered: You might be underpowered, underleveled, or both, for the creatures you're trying to face in combat. You should seek out crafting materials, craft items using the Kingdom tradeskills, and boost your overall power first! If you want to understand what the monsters are doing in these fights, head to the Colosseum and try a manual or simulated fight against them!
   workers:
     name: Workers
     rescuedWorkersCanBe: Rescued workers can be assigned to gather materials automatically and independently of your party. They can level up to reach further out locations, too!
