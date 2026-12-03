@@ -10,6 +10,7 @@ import { regionIsSealed, regionSealTime } from '@helpers/combat/combat-manual';
 import { durationText } from '@helpers/engine/timer.ui';
 import { bestiaryEntry } from '@helpers/kingdom/bestiary.ui';
 import { regionSealedBy } from '@helpers/lore/region-intro';
+import { globalEffectSumsState } from '@helpers/state-game';
 import { worldNodeEncounterCount } from '@helpers/world-node/world-node-encounter';
 import {
   worldNodeMonsterCount,
@@ -58,6 +59,10 @@ export class PanelMapNodeBadgesExploreComponent {
     const region = this.sealRegion();
     return !!region && regionIsSealed(region.mapName);
   });
+
+  public decreeNeedsSeal = computed(
+    () => globalEffectSumsState().requireSealForDecreeAutomation,
+  );
 
   public sealTicksTime(): string {
     const region = this.sealRegion();

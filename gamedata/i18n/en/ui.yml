@@ -1129,6 +1129,7 @@ panelMapNodeBadgesCaravan:
 panelMapNodeBadgesExplore:
   theMemoryOfHas: The memory of {{ sealRegionValue }} has been sealed! It took {{ sealTicksTime }} to seal it.
   theFirstTimeThis: The first time this location is cleared, it seals the memory of {{ sealRegionValue }}. The sooner it's sealed, the more it scores at the end of the run.
+  decreeNeedsSeal: Under the Taskmaster's Intervention, the Decree can only fight here once {{ sealRegionValue }} is sealed.
   encounters: '{{ encounters }} Encounters'
   monsters: '{{ monsterCountValue }} Monsters'
   rewards: '{{ obtained }}/{{ total }} Rewards'

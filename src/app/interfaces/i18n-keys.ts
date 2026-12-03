@@ -1137,6 +1137,7 @@ export type I18nKey =
   | 'panelMapNodeBadgesCaravan.buyable'
   | 'panelMapNodeBadgesCaravan.sellable'
   | 'panelMapNodeBadgesCaravan.traderLv'
+  | 'panelMapNodeBadgesExplore.decreeNeedsSeal'
   | 'panelMapNodeBadgesExplore.encounters'
   | 'panelMapNodeBadgesExplore.monsters'
   | 'panelMapNodeBadgesExplore.rewards'

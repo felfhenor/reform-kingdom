@@ -35,6 +35,14 @@
           'panelMapNodeBadgesExplore.theFirstTimeThis'
             | t: { sealRegionValue: (sealRegionValue | contentName) }
         }}
+        @if (decreeNeedsSeal()) {
+          <p class="mt-2">
+            {{
+              'panelMapNodeBadgesExplore.decreeNeedsSeal'
+                | t: { sealRegionValue: (sealRegionValue | contentName) }
+            }}
+          </p>
+        }
       }
     </div>
   </ng-template>
