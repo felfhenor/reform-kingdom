@@ -19,7 +19,7 @@ import { LOADING_HERO_CYCLE_MS } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
 import { isMotionReduced } from '@helpers/engine/motion';
 import { languageChoice } from '@helpers/i18n/i18n-language';
-import { rngChoice, rngChoiceOther } from '@helpers/rng';
+import { rngChoice, rngChoiceOther, rngRandom } from '@helpers/rng';
 import type { JobContent } from '@interfaces';
 import { AnimationService } from '@services/animation.service';
 import { ContentService } from '@services/content.service';
@@ -44,6 +44,9 @@ export class ScreenLoadingComponent {
 
   private heroEl = viewChild.required<ElementRef<HTMLElement>>('hero');
 
+  // Its own stream, so boot time can't shift the gameplay rolls.
+  private rng = rngRandom();
+
   // A mod language lands only after the mods load, so English would flash until then.
   protected hasLoadedI18n = computed(
     () =>
@@ -59,14 +62,15 @@ export class ScreenLoadingComponent {
   );
 
   protected heroJob = linkedSignal<JobContent | undefined>(() =>
-    this.jobs().length > 0 ? rngChoice(this.jobs()) : undefined,
+    this.jobs().length > 0 ? rngChoice(this.jobs(), this.rng) : undefined,
   );
 
   constructor() {
     const destroyRef = inject(DestroyRef);
     const cycleTimer = setInterval(() => {
       const current = this.heroJob();
-      if (current) this.heroJob.set(rngChoiceOther(this.jobs(), current));
+      if (current)
+        this.heroJob.set(rngChoiceOther(this.jobs(), current, this.rng));
     }, LOADING_HERO_CYCLE_MS);
 
     afterNextRender(() => {
