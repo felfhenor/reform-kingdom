@@ -633,6 +633,7 @@ detailItemPreview:
   attacksDeal: Attacks deal
   damage: '{{ elements }} damage'
   teaches: Teaches
+  keyItem: Key Item
 detailMaterialSources:
   foundIn: 'Found in:'
   sourceCrafting: 'Source: Crafting'
@@ -1556,6 +1557,9 @@ playKingdomStorage:
   storage: Storage
   searchByNameOr: Search by name or description...
   noMaterialsFound: No materials found.
+  noKeyItemsFound: No key items found.
+  materials: Materials
+  keyItems: Key Items
 playKingdomWorkers:
   quartermasterSAnnex: Quartermaster's Annex
   busy: '{{ busyCount }}/{{ total }} busy'

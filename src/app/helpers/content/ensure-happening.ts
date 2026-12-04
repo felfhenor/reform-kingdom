@@ -3,9 +3,11 @@ import { ensureTaskRequirement } from '@helpers/content/ensure-task';
 import { isTaskRequirementCounter } from '@helpers/task/task';
 import type {
   EncounterId,
+  ExchangeNodeId,
   HappeningCondition,
   HappeningContent,
   HappeningId,
+  ItemId,
   RegionId,
 } from '@interfaces';
 
@@ -22,6 +24,12 @@ export function ensureHappeningCondition(
       return { kind: 'SealRegion', regionId: id<RegionId>('regionId') };
     case 'VisitMap':
       return { kind: 'VisitMap', mapName: id<string>('mapName') };
+    case 'OwnItem':
+      return {
+        kind: 'OwnItem',
+        itemId: id<ItemId>('itemId'),
+        quantity: (condition['quantity'] as number | undefined) ?? 1,
+      };
     case 'ResolveHappening':
       return {
         kind: 'ResolveHappening',
@@ -46,6 +54,8 @@ export function ensureHappening(
     rarity: happening.rarity ?? 'Common',
     sprite: happening.sprite ?? '',
     kind: happening.kind ?? 'Fight',
+    exchangeNodeId: happening.exchangeNodeId ?? ('UNKNOWN' as ExchangeNodeId),
+    spritesheet: happening.spritesheet ?? 'monster',
     encounterId: happening.encounterId ?? ('UNKNOWN' as EncounterId),
     maps: happening.maps ?? [],
     slotNames: happening.slotNames ?? [],
@@ -61,5 +71,6 @@ export function ensureHappening(
     lifetime: happening.lifetime ?? 0,
     onExpire: happening.onExpire ?? 'Remove',
     announcement: happening.announcement ?? '',
+    leaveMessage: happening.leaveMessage ?? '',
   };
 }

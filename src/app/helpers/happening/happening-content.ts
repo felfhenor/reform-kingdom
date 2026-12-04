@@ -5,6 +5,14 @@ export function happeningsAll(): HappeningContent[] {
   return getEntriesByType<HappeningContent>('happening');
 }
 
+export function isHappeningMerchantNode(exchangeNodeId: string): boolean {
+  return happeningsAll().some(
+    (happening) =>
+      happening.kind === 'Exchange' &&
+      happening.exchangeNodeId === exchangeNodeId,
+  );
+}
+
 export function isHappeningTriggered(happening: HappeningContent): boolean {
   return happening.spawnConditions.length > 0;
 }

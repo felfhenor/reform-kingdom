@@ -26,25 +26,62 @@ import {
 } from '@helpers/happening/happening-spawn';
 import { rngChoiceWeighted } from '@helpers/rng';
 import { gamestate, updateGamestate } from '@helpers/state-game';
-import type { HappeningContent, HappeningId } from '@interfaces';
+import { isPartyAtNode } from '@helpers/world';
+import type {
+  HappeningActive,
+  HappeningContent,
+  HappeningId,
+} from '@interfaces';
 
-// Deferred while the party fights there or is headed there, so a trip never arrives at nothing.
+// Held while the party fights there, is headed there or stands there, so nothing vanishes mid-visit.
+function isHappeningHeld(slotName: string): boolean {
+  const { world } = gamestate();
+  return (
+    isPartyAtNode(slotName) ||
+    world.combat?.locationName === slotName ||
+    world.travel.destinationNodeName === slotName
+  );
+}
+
+function isHappeningTimedOut(
+  happening: HappeningContent,
+  active: HappeningActive,
+  now: number,
+): boolean {
+  return (
+    happening.lifetime > 0 && now >= active.spawnedAtTick + happening.lifetime
+  );
+}
+
+// A merchant whose conditions no longer hold (e.g. its key item was sold elsewhere) has nothing to offer.
+function isHappeningStale(happening: HappeningContent): boolean {
+  return (
+    happening.kind === 'Exchange' &&
+    !happeningConditionsMet(gamestate(), [
+      ...happening.unlockConditions,
+      ...happening.spawnConditions,
+    ])
+  );
+}
+
 function happeningsExpire(now: number): Set<HappeningId> {
-  const { happenings, world } = gamestate();
   const expired = new Set<HappeningId>();
 
-  Object.entries(happenings.active).forEach(([slotName, active]) => {
-    const happening = getEntry<HappeningContent>(active.happeningId);
-    if (happening) {
-      if (happening.lifetime <= 0) return;
-      if (now < active.spawnedAtTick + happening.lifetime) return;
-      if (world.combat?.locationName === slotName) return;
-      if (world.travel.destinationNodeName === slotName) return;
-    }
+  Object.entries(gamestate().happenings.active).forEach(
+    ([slotName, active]) => {
+      const happening = getEntry<HappeningContent>(active.happeningId);
+      if (happening && isHappeningHeld(slotName)) return;
 
-    expired.add(active.happeningId);
-    happeningFreeSlot(slotName, happening?.onExpire !== 'ReturnToPool');
-  });
+      const timedOut =
+        !!happening && isHappeningTimedOut(happening, active, now);
+      if (happening && !timedOut && !isHappeningStale(happening)) return;
+
+      expired.add(active.happeningId);
+      const removed =
+        !happening || (timedOut && happening.onExpire === 'Remove');
+      happeningFreeSlot(slotName, removed);
+    },
+  );
 
   return expired;
 }

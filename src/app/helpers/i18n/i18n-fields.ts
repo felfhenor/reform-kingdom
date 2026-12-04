@@ -9,6 +9,7 @@ export const I18N_CONTENT_FIELDS: string[] = [
   'shorthand',
   'actionLabel',
   'announcement',
+  'leaveMessage',
   'description',
   'combatMessage',
   'emptyText',

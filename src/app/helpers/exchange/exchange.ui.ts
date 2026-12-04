@@ -13,9 +13,11 @@ import {
   exchangeCanAfford,
   exchangedEquipmentItem,
   exchangeHasInput,
-  exchangeIsOffered,
+  exchangeIsListed,
   exchangeNodeContent,
 } from '@helpers/exchange/exchange';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
+import { happeningLeaveAfterTrade } from '@helpers/happening/happening-spawn';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import {
   contentName,
@@ -43,6 +45,7 @@ import type {
   ExchangeNodeItemExchange,
   ExchangeResult,
   ExchangeRow,
+  HappeningContent,
   IsContentItem,
   ItemContent,
 } from '@interfaces';
@@ -69,7 +72,7 @@ export function exchangeRows(node: ExchangeNodeContent): ExchangeRow[] {
 
   const rows = node.exchanges.flatMap(
     (exchange, exchangeIndex): ExchangeRow[] => {
-      if (!exchangeIsOffered(state, exchange)) return [];
+      if (!exchangeIsListed(state, node, exchange)) return [];
 
       const canAfford = exchangeCanAfford(state, exchange);
       if (exchange.kind === 'Collectible') {
@@ -198,16 +201,22 @@ export function exchangeNodeEmptyText(node: ExchangeNodeContent): string {
   return contentText(node, 'emptyText');
 }
 
-function exchangeVerb(nodeName: string): string {
-  const node = exchangeNodeContent(nodeName);
+function exchangeVerb(node?: ExchangeNodeContent): string {
   return node ? exchangeNodeActionLabel(node) : '';
 }
 
-function exchangeAnalytics(nodeName: string, outputId: string): void {
+// A merchant happening leaves after its trade, so callers capture `node` and `happening` before the write.
+function exchangeFinish(
+  nodeName: string,
+  node: ExchangeNodeContent | undefined,
+  happening: HappeningContent | undefined,
+  outputId: string,
+): void {
   const outputName = getEntry<IsContentItem>(outputId)?.name ?? 'UNKNOWN';
   analyticsSendDesignEvent(
-    `World:Exchange:${analyticsSafeSegment(nodeName)}:${analyticsSafeSegment(outputName)}`,
+    `World:Exchange:${analyticsSafeSegment(node?.name ?? nodeName)}:${analyticsSafeSegment(outputName)}`,
   );
+  if (happening) happeningLeaveAfterTrade(happening, nodeName);
 }
 
 export async function exchangePerformEquipment(
@@ -225,6 +234,8 @@ export async function exchangePerformEquipment(
   }
 
   const oldName = equipmentItemDisplayName(item, contentName(inputContent));
+  const node = exchangeNodeContent(nodeName);
+  const happening = happeningAtSlot(nodeName);
   let result = 'invalid' as ExchangeResult;
 
   await updateGamestate((state) => {
@@ -249,12 +260,12 @@ export async function exchangePerformEquipment(
   const newName = equipmentItemDisplayName(newItem, contentName(outputContent));
   miscellaneousMessageLog(
     t('exchange.became', {
-      action: exchangeVerb(nodeName),
+      action: exchangeVerb(node),
       oldName,
       newName,
     }),
   );
-  exchangeAnalytics(nodeName, outputContent.id);
+  exchangeFinish(nodeName, node, happening, outputContent.id);
 
   return true;
 }
@@ -263,6 +274,8 @@ export async function exchangePerformItem(
   nodeName: string,
   exchangeIndex: number,
 ): Promise<boolean> {
+  const node = exchangeNodeContent(nodeName);
+  const happening = happeningAtSlot(nodeName);
   let result = 'invalid' as ExchangeResult;
 
   await updateGamestate((state) => {
@@ -275,21 +288,21 @@ export async function exchangePerformItem(
     return false;
   }
 
-  const exchange = exchangeNodeContent(nodeName)?.exchanges[exchangeIndex];
+  const exchange = node?.exchanges[exchangeIndex];
   if (exchange?.kind !== 'Item') return true;
 
   const inputName = contentNameById(exchange.input.itemId) ?? 'UNKNOWN';
   const outputName = contentNameById(exchange.output.itemId) ?? 'UNKNOWN';
   miscellaneousMessageLog(
     t('exchange.xBecameX', {
-      action: exchangeVerb(nodeName),
+      action: exchangeVerb(node),
       required: exchange.input.required.toLocaleString(),
       inputName,
       quantity: exchange.output.quantity.toLocaleString(),
       outputName,
     }),
   );
-  exchangeAnalytics(nodeName, exchange.output.itemId);
+  exchangeFinish(nodeName, node, happening, exchange.output.itemId);
 
   return true;
 }
@@ -298,6 +311,8 @@ export async function exchangePerformCollectible(
   nodeName: string,
   exchangeIndex: number,
 ): Promise<boolean> {
+  const node = exchangeNodeContent(nodeName);
+  const happening = happeningAtSlot(nodeName);
   let result = 'invalid' as ExchangeResult;
 
   await updateGamestate((state) => {
@@ -310,14 +325,14 @@ export async function exchangePerformCollectible(
     return false;
   }
 
-  const exchange = exchangeNodeContent(nodeName)?.exchanges[exchangeIndex];
+  const exchange = node?.exchanges[exchangeIndex];
   if (exchange?.kind !== 'Collectible') return true;
 
   const name = contentNameById(exchange.output.collectibleId) ?? 'UNKNOWN';
   miscellaneousMessageLog(
-    t('exchange.received', { action: exchangeVerb(nodeName), name }),
+    t('exchange.received', { action: exchangeVerb(node), name }),
   );
-  exchangeAnalytics(nodeName, exchange.output.collectibleId);
+  exchangeFinish(nodeName, node, happening, exchange.output.collectibleId);
   void taskEventCollectibleGained(exchange.output.collectibleId);
 
   return true;

@@ -1,13 +1,36 @@
+@let tab = activeTab();
+
 <ff-page-paged-grid
   #grid
-  [entries]="materials()"
+  [entries]="tab === 'keyItems' ? keyItems() : materials()"
   [filterFn]="filterFn"
   [searchPlaceholder]="'playKingdomStorage.searchByNameOr' | t"
-  [emptyMessage]="'playKingdomStorage.noMaterialsFound' | t"
+  [emptyMessage]="
+    tab === 'keyItems'
+      ? ('playKingdomStorage.noKeyItemsFound' | t)
+      : ('playKingdomStorage.noMaterialsFound' | t)
+  "
   [reflow]="true"
 >
   <app-button-kingdom-back pageactions />
   <span header>{{ 'playKingdomStorage.storage' | t }}</span>
+
+  <div
+    ngProjectAs="[before-toolbar]"
+    ffTabs
+    ffTriggerTabs
+    [ffTabsActive]="tab"
+    (ffTabsActiveChange)="setTab($event)"
+  >
+    <button [ffTab]="'materials'" ffButton="ui-click">
+      {{ 'playKingdomStorage.materials' | t }}
+    </button>
+
+    <button class="gap-2" [ffTab]="'keyItems'" ffButton="ui-click">
+      {{ 'playKingdomStorage.keyItems' | t }}
+      <span class="badge badge-sm tabular-nums">{{ keyItems().length }}</span>
+    </button>
+  </div>
 
   @for (entry of grid.pagedEntries(); track entry.item.id) {
     <app-slot-storage-item [entry]="entry" />

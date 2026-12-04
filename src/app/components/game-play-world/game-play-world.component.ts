@@ -939,17 +939,21 @@ export class GamePlayWorldComponent implements OnDestroy {
   private syncSlotSprite(wrapper: Container, entry: WorldNodeEntry): void {
     if (!isRandomEventSlot(entry)) return;
 
-    const sprite = happeningAtSlot(entry.nodeName)?.sprite ?? '';
-    if (this.slotSprites.get(entry.nodeName) === sprite) return;
-    this.slotSprites.set(entry.nodeName, sprite);
+    const happening = happeningAtSlot(entry.nodeName);
+    const key = happening ? `${happening.spritesheet}:${happening.sprite}` : '';
+    if (this.slotSprites.get(entry.nodeName) === key) return;
+    this.slotSprites.set(entry.nodeName, key);
 
     const node = pixiNodeSprite(wrapper);
     if (!node) return;
     node.visible = false;
-    if (!sprite) return;
+    if (!happening?.sprite) return;
 
-    void this.resolveFloatingTextTexture('monster', sprite).then((texture) => {
-      if (!texture || this.slotSprites.get(entry.nodeName) !== sprite) return;
+    void this.resolveFloatingTextTexture(
+      happening.spritesheet,
+      happening.sprite,
+    ).then((texture) => {
+      if (!texture || this.slotSprites.get(entry.nodeName) !== key) return;
       node.texture = texture;
       node.visible = true;
     });

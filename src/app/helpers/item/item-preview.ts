@@ -177,6 +177,7 @@ export function itemPreviewDisplay(
 
     return {
       ...base,
+      keyItem: content.keyItem,
       stats: content.infusionStats,
       resistances: content.infusionDebuffResistances,
       combatStats: content.infusionCombatStats,

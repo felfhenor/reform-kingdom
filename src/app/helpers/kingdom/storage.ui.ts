@@ -5,6 +5,7 @@ import type {
   ItemContent,
   MaterialId,
   StorageMaterialEntry,
+  StorageTab,
 } from '@interfaces';
 import { orderBy } from 'es-toolkit/compat';
 
@@ -42,4 +43,12 @@ export function filterStorageMaterials(
 
     return false;
   });
+}
+
+export function storageEntriesForTab(
+  entries: StorageMaterialEntry[],
+  tab: StorageTab,
+): StorageMaterialEntry[] {
+  const keyItems = tab === 'keyItems';
+  return entries.filter((entry) => entry.item.keyItem === keyItems);
 }

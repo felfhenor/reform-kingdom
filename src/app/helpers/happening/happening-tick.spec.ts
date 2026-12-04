@@ -10,6 +10,7 @@ import type {
   GameState,
   HappeningContent,
   HappeningId,
+  ItemId,
   RegionId,
   WorldNodeEntry,
 } from '@interfaces';
@@ -220,6 +221,34 @@ describe('expiry', () => {
       state.world.combat = { locationName: slots['A'].nodeName } as Combat;
     });
     expect(activeIds()).toEqual(['brief']);
+  });
+
+  it('waits while the party stands on it', () => {
+    seedExpiring('Remove', (state) => {
+      state.world.currentLocation = locationOf(slots['A']);
+    });
+    expect(activeIds()).toEqual(['brief']);
+  });
+
+  it('returns a merchant to the pool once its unlock no longer holds', () => {
+    seedWorld(3, [
+      happening('buyer', {
+        kind: 'Exchange',
+        unlockConditions: [
+          { kind: 'OwnItem', itemId: 'key' as ItemId, quantity: 1 },
+        ],
+      }),
+    ]);
+    seed(1000, (state) => {
+      state.happenings.active[slots['A'].nodeName] = {
+        happeningId: 'buyer' as HappeningId,
+        spawnedAtTick: 900,
+      };
+    });
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toEqual([]);
+    expect(happeningsState().removed['buyer' as HappeningId]).toBeUndefined();
   });
 
   it('waits while the party is travelling to it', () => {

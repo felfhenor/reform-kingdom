@@ -22,7 +22,10 @@ import {
   TippyDirective,
 } from '@felfhenor/ui';
 import { getEntry } from '@helpers/content';
-import { activeExchangeNode } from '@helpers/engine/ui';
+import {
+  activeExchangeNode,
+  exchangeNodeCloseIfGone,
+} from '@helpers/engine/ui';
 import {
   exchangeHasOnlyEquippedInputs,
   exchangeInputHints,
@@ -132,20 +135,18 @@ export class ModalExchangeNodeComponent {
     const entry = activeExchangeNode();
     if (!entry || !this.isAtNode() || !row.canAfford) return;
 
+    void this.performRow(entry.nodeName, row).then((ok) => {
+      if (ok) exchangeNodeCloseIfGone(entry);
+    });
+  }
+
+  private performRow(nodeName: string, row: ExchangeRow): Promise<boolean> {
     if (row.kind === 'Equipment') {
-      void exchangePerformEquipment(
-        entry.nodeName,
-        row.exchangeIndex,
-        row.item.id,
-      );
-      return;
+      return exchangePerformEquipment(nodeName, row.exchangeIndex, row.item.id);
     }
-
     if (row.kind === 'Collectible') {
-      void exchangePerformCollectible(entry.nodeName, row.exchangeIndex);
-      return;
+      return exchangePerformCollectible(nodeName, row.exchangeIndex);
     }
-
-    void exchangePerformItem(entry.nodeName, row.exchangeIndex);
+    return exchangePerformItem(nodeName, row.exchangeIndex);
   }
 }

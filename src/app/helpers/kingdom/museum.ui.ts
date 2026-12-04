@@ -242,7 +242,7 @@ export function getMuseumRecipeEntries(): MuseumRecipeEntry[] {
 
 export function getMuseumItemEntries(): MuseumItemEntry[] {
   const items = getEntriesByType<ItemContent>('item').filter(
-    (i) => !i.unobtainable,
+    (i) => !i.unobtainable && !i.keyItem,
   );
 
   const entries = items.map((item) => {

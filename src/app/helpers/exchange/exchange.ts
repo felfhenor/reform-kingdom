@@ -1,5 +1,11 @@
 import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { exchangeIsGoldPriced } from '@helpers/exchange/exchange-content';
+import { isHappeningMerchantNode } from '@helpers/happening/happening-content';
+import {
+  happeningResolveInState,
+  nodeContentKey,
+} from '@helpers/happening/happening-slot';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { applyMaterialDelta } from '@helpers/item/materials';
@@ -27,7 +33,7 @@ import type {
 export function exchangeNodeContent(
   nodeName: string,
 ): ExchangeNodeContent | undefined {
-  const content = getEntry<ExchangeNodeContent>(nodeName);
+  const content = getEntry<ExchangeNodeContent>(nodeContentKey(nodeName));
   return content?.__type === 'exchangenode' ? content : undefined;
 }
 
@@ -102,6 +108,17 @@ export function exchangeIsOffered(
   return exchange.kind === 'Collectible'
     ? exchangeIsCollectibleStocked(state, exchange)
     : exchangeHasInput(state, exchange);
+}
+
+// A merchant's gold-priced stock shows (unaffordable) before the player can pay.
+export function exchangeIsListed(
+  state: GameState,
+  node: ExchangeNodeContent,
+  exchange: ExchangeNodeExchange,
+): boolean {
+  const merchantStock =
+    isHappeningMerchantNode(node.id) && exchangeIsGoldPriced(exchange);
+  return merchantStock || exchangeIsOffered(state, exchange);
 }
 
 // Each edict reward collectible mapped to the edicts that can stock it (any one is enough).
@@ -183,6 +200,7 @@ export function applyEquipmentExchange(
   );
   worldNodeSpendCost(state, exchange.costs);
   ledgerMark(state.discoveredEquipment, exchange.output.equipmentId);
+  happeningResolveInState(state, nodeName);
 
   return 'ok';
 }
@@ -203,6 +221,7 @@ export function applyItemExchange(
 
   worldNodeSpendCost(state, exchangeTotalCosts(exchange));
   applyMaterialDelta(state, exchange.output.itemId, exchange.output.quantity);
+  happeningResolveInState(state, nodeName);
 
   return 'ok';
 }
@@ -220,6 +239,7 @@ export function applyCollectibleExchange(
 
   worldNodeSpendCost(state, exchange.costs);
   applyCollectibleGrant(state, exchange.output.collectibleId, 1);
+  happeningResolveInState(state, nodeName);
 
   return 'ok';
 }

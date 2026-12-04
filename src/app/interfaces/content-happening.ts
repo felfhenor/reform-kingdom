@@ -1,5 +1,7 @@
-import type { HasSprite } from '@interfaces/artable';
+import type { AtlasedImage, HasSprite } from '@interfaces/artable';
 import type { EncounterId } from '@interfaces/content-encounter';
+import type { ExchangeNodeId } from '@interfaces/content-exchangenode';
+import type { ItemId } from '@interfaces/content-item';
 import type { RegionId } from '@interfaces/content-region';
 import type { TaskRequirementStateBased } from '@interfaces/content-task';
 import type { HasRarity } from '@interfaces/droppable';
@@ -9,7 +11,7 @@ import type { HasDescription } from '@interfaces/traits';
 export type HappeningId = Branded<string, 'HappeningId'>;
 
 // What the party does at an occupied slot.
-export type HappeningKind = 'Fight';
+export type HappeningKind = 'Fight' | 'Exchange';
 
 export type HappeningExpiry = 'Remove' | 'ReturnToPool';
 
@@ -28,6 +30,12 @@ export type HappeningConditionVisitMap = {
   mapName: string;
 };
 
+export type HappeningConditionOwnItem = {
+  kind: 'OwnItem';
+  itemId: ItemId;
+  quantity: number;
+};
+
 export type HappeningConditionResolveHappening = {
   kind: 'ResolveHappening';
   happeningId: HappeningId;
@@ -38,9 +46,10 @@ export type HappeningCondition =
   | HappeningConditionClearNode
   | HappeningConditionSealRegion
   | HappeningConditionVisitMap
-  | HappeningConditionResolveHappening;
+  | HappeningConditionResolveHappening
+  | HappeningConditionOwnItem;
 
-// Placed into a free RandomEvent slot on one of `maps` until resolved. `sprite` is from the monster sheet.
+// Placed into a free RandomEvent slot on one of `maps` until resolved.
 export type HappeningContent = IsContentItem &
   HasDescription &
   HasRarity &
@@ -51,6 +60,10 @@ export type HappeningContent = IsContentItem &
     kind: HappeningKind;
     // Fight only.
     encounterId: EncounterId;
+    // Exchange only; the merchant leaves after one trade.
+    exchangeNodeId: ExchangeNodeId;
+
+    spritesheet: AtlasedImage;
 
     maps: string[];
 
@@ -71,4 +84,7 @@ export type HappeningContent = IsContentItem &
 
     // Notified wherever the party is on spawn; empty spawns quietly.
     announcement: string;
+
+    // Logged when it leaves without being beaten; empty leaves quietly.
+    leaveMessage: string;
   };

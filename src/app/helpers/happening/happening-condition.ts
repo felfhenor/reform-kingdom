@@ -15,6 +15,10 @@ export function happeningConditionMet(
       return ledgerHas(state.discoveredMaps, condition.mapName);
     case 'ResolveHappening':
       return ledgerHas(state.happenings.resolved, condition.happeningId);
+    case 'OwnItem':
+      return (
+        (state.materials[condition.itemId]?.quantity ?? 0) >= condition.quantity
+      );
     default:
       return taskStateRequirementSatisfied(state, condition);
   }

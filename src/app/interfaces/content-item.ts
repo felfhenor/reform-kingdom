@@ -33,4 +33,7 @@ export type ItemContent = IsContentItem &
     infusionSkillStatBonuses?: SkillStatBonus[];
 
     unobtainable?: boolean;
+
+    // Only traded through happening merchants, and lost when the run ends.
+    keyItem?: boolean;
   };

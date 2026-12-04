@@ -32,6 +32,7 @@ const HAPPENING_INTERACTION_KINDS: Record<
   WorldNodeInteractionKind
 > = {
   Fight: 'Explore',
+  Exchange: 'Exchange',
 };
 
 function happeningInteractionKind(

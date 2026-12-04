@@ -1,4 +1,9 @@
-import { getEntriesByType, getEntry } from '@helpers/content/content';
+import {
+  allContentById,
+  getEntriesByType,
+  getEntry,
+} from '@helpers/content/content';
+import { contentRefsOf } from '@helpers/content/content-refs';
 import {
   analysisFail,
   analysisIssueChecks,
@@ -20,8 +25,11 @@ import type {
   AnalysisIssue,
   AnalysisRunResult,
   EncounterContent,
+  ExchangeNodeContent,
   HappeningCondition,
   HappeningContent,
+  IsContentItem,
+  ItemContent,
   RegionContent,
   TaskContent,
   WorldNodeEntry,
@@ -53,6 +61,11 @@ function conditionProblem(condition: HappeningCondition): string | undefined {
       return getEntry<HappeningContent>(condition.happeningId)
         ? undefined
         : `happening "${condition.happeningId}" does not exist`;
+    case 'OwnItem':
+      return getEntry<ItemContent>(condition.itemId)?.__type === 'item' &&
+        condition.quantity > 0
+        ? undefined
+        : `OwnItem "${condition.itemId}" needs a real item and a positive quantity`;
     default:
       return undefined;
   }
@@ -71,6 +84,24 @@ function encounterProblems(happening: HappeningContent): string[] {
     regionSealedBy(encounter.id) ? 'its encounter seals a region' : undefined,
     worldNodeByName(encounter.name)
       ? `its encounter is also the map node "${encounter.name}", so they share completion progress`
+      : undefined,
+  ].filter((problem) => problem !== undefined);
+}
+
+function exchangeProblems(happening: HappeningContent): string[] {
+  if (happening.kind !== 'Exchange') return [];
+  const node = getEntry<ExchangeNodeContent>(happening.exchangeNodeId);
+  if (node?.__type !== 'exchangenode') {
+    return [`exchangenode "${happening.exchangeNodeId}" not found`];
+  }
+
+  return [
+    node.hidden ? 'its exchangenode is hidden' : undefined,
+    (node.invisibleUntilCollectibleIdsFound ?? []).length > 0
+      ? 'its exchangenode is collectible-gated'
+      : undefined,
+    node.exchanges.every((exchange) => exchange.kind === 'Collectible')
+      ? 'its exchangenode only offers collectibles'
       : undefined,
   ].filter((problem) => problem !== undefined);
 }
@@ -103,6 +134,7 @@ function happeningProblems(happening: HappeningContent): string[] {
 
   return [
     ...encounterProblems(happening),
+    ...exchangeProblems(happening),
     ...placementProblems(happening),
     ...[...happening.unlockConditions, ...happening.spawnConditions].map(
       conditionProblem,
@@ -184,6 +216,36 @@ function taskIssues(): AnalysisIssue[] {
     );
 }
 
+// Key items only move through happening merchants, so only those and the happenings that check for them may name one.
+function keyItemIssues(): AnalysisIssue[] {
+  const keyItemIds = new Set(
+    getEntriesByType<ItemContent>('item')
+      .filter((item) => item.keyItem)
+      .map((item) => item.id as string),
+  );
+  const merchantIds = new Set<string>(
+    happeningsAll().map((happening) => happening.exchangeNodeId),
+  );
+  const isAllowed = (entry: IsContentItem) =>
+    entry.__type === 'item' ||
+    entry.__type === 'happening' ||
+    merchantIds.has(entry.id);
+
+  return [...allContentById().values()]
+    .filter((entry) => !isAllowed(entry))
+    .flatMap((entry) =>
+      uniq(
+        contentRefsOf(entry as Record<string, unknown>, ['item'])
+          .map((ref) => ref.name)
+          .filter((id) => keyItemIds.has(id)),
+      ).map((id) =>
+        analysisFail(
+          `${entry.__type} ${entry.name} uses key item ${getEntry<ItemContent>(id)?.name}`,
+        ),
+      ),
+    );
+}
+
 export function runHappeningsAnalysis(): AnalysisRunResult {
   const mapNames = uniq(
     worldNodesOfType('RandomEvent').map((entry) => entry.mapName),
@@ -193,8 +255,13 @@ export function runHappeningsAnalysis(): AnalysisRunResult {
     ...analysisIssueChecks(
       'happenings:world',
       'Slots',
-      [...mapNames.flatMap(mapIssues), ...slotIssues(), ...taskIssues()],
-      'Every slot is reachable, every slotted map has a cap, and no task targets a slot.',
+      [
+        ...mapNames.flatMap(mapIssues),
+        ...slotIssues(),
+        ...taskIssues(),
+        ...keyItemIssues(),
+      ],
+      'Every slot is reachable, every slotted map has a cap, no task targets a slot, and key items stay with merchants.',
     ),
   ];
 

@@ -293,13 +293,7 @@ function recordEncounterClear(combat: Combat): void {
     );
   }
 
-  const happening = happeningResolveAtSlot(combat.locationName);
-  if (happening) {
-    analyticsSendDesignEvent(
-      `World:Happening:Complete:${analyticsSafeSegment(happening.name)}`,
-    );
-    return;
-  }
+  if (happeningResolveAtSlot(combat.locationName)) return;
 
   updateGamestate((state) => {
     ledgerMark(state.clearedWorldNodes, combat.locationName);

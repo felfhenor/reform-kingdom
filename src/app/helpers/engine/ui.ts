@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import {
+  ffModalClose,
   ffModalCloseAll,
   ffModalHasAnyOpen,
   ffModalOpen,
@@ -10,6 +11,7 @@ import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';
 import {
   worldNodeCaravan,
+  worldNodeExchange,
   worldNodeTown,
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
@@ -206,6 +208,11 @@ export const activeExchangeNode = signal<WorldNodeEntry | undefined>(undefined);
 export function exchangeNodeOpen(entry: WorldNodeEntry): void {
   activeExchangeNode.set(entry);
   ffModalOpen('exchange-node');
+}
+
+// A merchant happening leaves after its trade, taking the modal's content with it.
+export function exchangeNodeCloseIfGone(entry: WorldNodeEntry): void {
+  if (!worldNodeExchange(entry)) ffModalClose('exchange-node');
 }
 
 // Not cleared on close - would collapse the modal's DOM mid-transition; overwritten next open instead.

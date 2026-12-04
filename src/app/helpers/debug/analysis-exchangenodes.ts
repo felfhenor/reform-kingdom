@@ -1,11 +1,13 @@
 /**
  * Validates exchange node content: every node is placed on a map exactly once
- * as an `ExchangeNode`, offers at least one exchange, and each exchange's
+ * as an `ExchangeNode` (a happening merchant's never is), offers at least one exchange, and each exchange's
  * input, output, required edict and costs resolve to real content of the right type.
  */
 
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { edictEntry } from '@helpers/edict/edict';
+import { exchangeIsGoldPriced } from '@helpers/exchange/exchange-content';
+import { isHappeningMerchantNode } from '@helpers/happening/happening-content';
 import { allMaps } from '@helpers/maps';
 import type {
   AnalysisCheck,
@@ -96,7 +98,9 @@ function exchangeProblems(
     }
   }
 
-  if (exchange.costs.length === 0) problems.push(`${label} costs nothing`);
+  if (exchange.costs.length === 0 && !exchangeIsGoldPriced(exchange)) {
+    problems.push(`${label} costs nothing`);
+  }
   exchange.costs.forEach((cost) => {
     if (!isItem(cost.itemId)) {
       problems.push(`${label} costs unknown item "${cost.itemId}"`);
@@ -113,8 +117,12 @@ function exchangeNodeProblems(node: ExchangeNodeContent): string[] {
   const problems: string[] = [];
 
   const placements = exchangeNodeMapPlacements(node.name);
-  if (placements.length === 0) problems.push('is not placed on any map');
-  if (placements.length > 1) {
+  if (isHappeningMerchantNode(node.id)) {
+    if (placements.length > 0)
+      problems.push('is a happening merchant but is placed on a map');
+  } else if (placements.length === 0) {
+    problems.push('is not placed on any map');
+  } else if (placements.length > 1) {
     problems.push(
       `is placed ${placements.length} times (${placements.join(', ')})`,
     );

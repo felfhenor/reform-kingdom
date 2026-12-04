@@ -113,5 +113,6 @@ export function ensureItem(item: Partial<ItemContent>): Required<ItemContent> {
       ensureSkillStatBonus,
     ),
     unobtainable: item.unobtainable ?? false,
+    keyItem: item.keyItem ?? false,
   };
 }

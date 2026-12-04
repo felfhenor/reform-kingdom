@@ -82,7 +82,7 @@ export function remembranceMaterials(): RemembranceCategory {
     'Materials',
     findable(getEntriesByType<ItemContent>('item'), (id) => ({
       itemId: id as ItemId,
-    })),
+    })).filter((item) => !item.keyItem),
     (item) => isMaterialDiscovered(item.id),
   );
 }

@@ -1,6 +1,5 @@
 import { ledgerMark } from '@felfhenor/core';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
-import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
@@ -8,9 +7,14 @@ import {
 import { desktopNotify } from '@helpers/engine/desktop-notify';
 import { notifySuccess } from '@helpers/engine/notify';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import {
+  happeningAtSlot,
+  happeningResolveInState,
+} from '@helpers/happening/happening-slot';
 import { t } from '@helpers/i18n/i18n';
 import { contentName, contentText } from '@helpers/i18n/i18n-content';
 import { regionNameForMap } from '@helpers/lore/region-intro';
+import { randomEventSlotMapName } from '@helpers/maps';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import { worldNodeAt } from '@helpers/world-node/world-nodes';
 import type { HappeningContent, WorldNodeEntry } from '@interfaces';
@@ -58,7 +62,20 @@ export function happeningSpawn(
   );
 }
 
+export function happeningLogLeave(
+  happening: HappeningContent,
+  slotName: string,
+): void {
+  const message = contentText(happening, 'leaveMessage');
+  const mapName = randomEventSlotMapName(slotName);
+  if (!message || !mapName) return;
+
+  categoryMessageLog('Travel', mapName, message);
+}
+
+// Leaving unbeaten (expiry, or no longer unlocked) logs its leave message.
 export function happeningFreeSlot(slotName: string, remove: boolean): void {
+  const happening = happeningAtSlot(slotName);
   updateGamestate((state) => {
     const active = state.happenings.active[slotName];
     if (!active) return state;
@@ -67,21 +84,36 @@ export function happeningFreeSlot(slotName: string, remove: boolean): void {
     delete state.happenings.active[slotName];
     return state;
   });
+  if (happening) happeningLogLeave(happening, slotName);
 }
 
 // Clearing a happening's encounter ends it for the run.
 export function happeningResolveAtSlot(
   slotName: string,
 ): HappeningContent | undefined {
-  const happeningId = gamestate().happenings.active[slotName]?.happeningId;
-  if (!happeningId) return undefined;
+  const happening = happeningAtSlot(slotName);
+  if (!happening) return undefined;
 
   updateGamestate((state) => {
-    ledgerMark(state.happenings.resolved, happeningId);
+    happeningResolveInState(state, slotName);
     return state;
   });
-  happeningFreeSlot(slotName, true);
-  return getEntry<HappeningContent>(happeningId);
+  happeningSendComplete(happening);
+  return happening;
+}
+
+export function happeningLeaveAfterTrade(
+  happening: HappeningContent,
+  slotName: string,
+): void {
+  happeningLogLeave(happening, slotName);
+  happeningSendComplete(happening);
+}
+
+export function happeningSendComplete(happening: HappeningContent): void {
+  analyticsSendDesignEvent(
+    `World:Happening:Complete:${analyticsSafeSegment(happening.name)}`,
+  );
 }
 
 // Slots the party stands on or is walking through, so nothing appears underfoot mid-trip.
