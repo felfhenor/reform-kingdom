@@ -53,7 +53,7 @@ function nodeOptionStamina(
   const cost = workerStaminaCostToNode(nodeName, worker.canUseTeleports);
   return {
     // With no worker route, show what the hero's looser route would cost.
-    staminaCost: cost ?? workerStaminaCostToNode(nodeName, true, true),
+    staminaCost: cost ?? workerStaminaCostToNode(nodeName, true, 'PassThrough'),
     reachable: cost !== undefined && cost <= stamina,
   };
 }

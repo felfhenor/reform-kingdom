@@ -10,6 +10,7 @@ import { runExchangeNodesAnalysis } from '@helpers/debug/analysis-exchangenodes'
 import { runFieldNodesAnalysis } from '@helpers/debug/analysis-fieldnodes';
 import { runGatherDevelopmentLevelsAnalysis } from '@helpers/debug/analysis-gatherdevelopmentlevels';
 import { runGearHomesAnalysis } from '@helpers/debug/analysis-gearhomes';
+import { runHappeningsAnalysis } from '@helpers/debug/analysis-happenings';
 import { runHeroStatsAnalysis } from '@helpers/debug/analysis-herostats';
 import { runInfusionGapsAnalysis } from '@helpers/debug/analysis-infusiongaps';
 import { runJobAbilitiesAnalysis } from '@helpers/debug/analysis-jobabilities';
@@ -270,6 +271,16 @@ export const ANALYSIS_SCRIPTS: AnalysisScriptDefinition[] = [
     strict: true,
     inputKeys: [],
     run: runRumorsAnalysis,
+  },
+  {
+    id: 'happenings',
+    title: 'Happenings',
+    description:
+      'Every happening has a real encounter, maps with slots and valid conditions; every slot is reachable and every slotted map has a cap.',
+    category: 'World & Maps',
+    strict: true,
+    inputKeys: [],
+    run: runHappeningsAnalysis,
   },
   {
     id: 'regions',

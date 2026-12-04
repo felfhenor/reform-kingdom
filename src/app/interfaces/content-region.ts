@@ -23,4 +23,7 @@ export type RegionContent = IsContentItem &
 
     // Extra skills enemies here can roll when an EnemyExtraSkills effect is active.
     skillPool: MonsterSkill[];
+
+    // Most happenings active on this map at once.
+    happeningCap: number;
   };

@@ -9,7 +9,7 @@ import {
 import { activeTownNode, gamePlayView } from '@helpers/engine/ui';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
 import { t } from '@helpers/i18n/i18n';
-import { contentNameById } from '@helpers/i18n/i18n-content';
+import { contentNameById, slotDisplayName } from '@helpers/i18n/i18n-content';
 import { isStoryScreenPending } from '@helpers/lore/outro';
 import { isTitleCrawlPending } from '@helpers/lore/title-crawl';
 import {
@@ -49,7 +49,12 @@ export function discordSetStatus(status: PresenceStatus) {
 
 function discordCombatState(): PresenceActivity | undefined {
   const combat = worldCombatState();
-  return combat ? { kind: 'Exploring', name: combat.locationName } : undefined;
+  return combat
+    ? {
+        kind: 'Exploring',
+        name: slotDisplayName(combat.locationName) ?? combat.locationName,
+      }
+    : undefined;
 }
 
 function discordTravelState(): PresenceActivity | undefined {
@@ -58,7 +63,8 @@ function discordTravelState(): PresenceActivity | undefined {
     return undefined;
   }
 
-  return { kind: 'TravelingTo', name: travel.destinationNodeName };
+  const name = travel.destinationNodeName;
+  return { kind: 'TravelingTo', name: slotDisplayName(name) ?? name };
 }
 
 function discordGatherState(): PresenceActivity | undefined {

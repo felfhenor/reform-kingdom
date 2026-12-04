@@ -9,7 +9,10 @@ import {
   travelPathViaTeleport,
   unlockedTeleportNodes,
 } from '@helpers/pathfinding/pathfinding';
-import { worldCurrentLocationState } from '@helpers/state-game';
+import {
+  happeningsState,
+  worldCurrentLocationState,
+} from '@helpers/state-game';
 import { isWorldNodeGateOpen } from '@helpers/world-node/world-node-gate';
 import { outpostsWithTeleportUnlocked } from '@helpers/world-node/world-node-outpost';
 import {
@@ -19,7 +22,9 @@ import {
 } from '@helpers/world-node/world-nodes';
 import type {
   CurrentLocation,
+  GameStateHappenings,
   OutpostRouting,
+  PathNodeRule,
   TravelRouteEdge,
   TravelRouteHopTree,
   TravelStep,
@@ -86,9 +91,9 @@ function routeWaypoints(
 function routeWalkToGateway(
   from: CurrentLocation,
   gateway: WorldNodeEntry,
-  passThroughNodes: boolean,
+  nodeRule: PathNodeRule,
 ): { steps: TravelStep[]; cost: number } | undefined {
-  const steps = findInMapPath(from.mapName, from, gateway, passThroughNodes);
+  const steps = findInMapPath(from.mapName, from, gateway, nodeRule);
   return steps
     ? { steps, cost: travelPathBaseTotalTicks(steps, from) }
     : undefined;
@@ -108,7 +113,7 @@ function teleportStepTo(arrival: WorldNodeEntry): TravelStep {
 function routeHopTree(
   location: CurrentLocation,
   edges: TravelRouteEdge[],
-  passThroughNodes: boolean,
+  nodeRule: PathNodeRule,
 ): TravelRouteHopTree {
   const waypoints = routeWaypoints(location, edges);
 
@@ -132,7 +137,7 @@ function routeHopTree(
     edges
       .filter(({ gateway }) => gateway.mapName === currentPos.mapName)
       .forEach(({ gateway, arrivals }) => {
-        const walk = routeWalkToGateway(currentPos, gateway, passThroughNodes);
+        const walk = routeWalkToGateway(currentPos, gateway, nodeRule);
         if (!walk) return;
 
         const candidateDist = currentDist + walk.cost;
@@ -159,7 +164,7 @@ function routeHopTree(
 function travelPathViaHops(
   { waypoints, dist, stepsFromStart }: TravelRouteHopTree,
   destination: WorldNodeEntry,
-  passThroughNodes: boolean,
+  nodeRule: PathNodeRule,
 ): TravelStep[] | undefined {
   let bestSteps: TravelStep[] | undefined;
   let bestCost = Number.POSITIVE_INFINITY;
@@ -173,7 +178,7 @@ function travelPathViaHops(
       destination.mapName,
       pos,
       destination,
-      passThroughNodes,
+      nodeRule,
     );
     if (!finalLegSteps) return;
 
@@ -193,6 +198,8 @@ function travelPathViaHops(
 let cachedMapsRef: ReturnType<typeof allMaps> | undefined;
 let cachedDiscoveredCollectibleCount: number | undefined;
 let cachedOutpostTeleportKey: string | undefined;
+// Occupied slots block party paths, so any spawn or expiry clears the cache.
+let cachedActiveHappenings: GameStateHappenings['active'] | undefined;
 const pathFromCache = new Map<string, TravelStep[] | undefined>();
 // Every destination from one origin shares the same hop chains; capped so a moving origin can't grow it.
 const hopTreeCache = new Map<string, TravelRouteHopTree>();
@@ -227,10 +234,10 @@ function pathFromCacheKey(
   destinationNodeName: string,
   allowTeleport: boolean,
   ignoreCollectibleGate: boolean,
-  passThroughNodes: boolean,
+  nodeRule: PathNodeRule,
   outpostRouting: OutpostRouting,
 ): string {
-  return `${location.mapName}:${location.x}:${location.y}::${destinationNodeName}::${allowTeleport}:${ignoreCollectibleGate}:${passThroughNodes}:${outpostRouting}`;
+  return `${location.mapName}:${location.x}:${location.y}::${destinationNodeName}::${allowTeleport}:${ignoreCollectibleGate}:${nodeRule}:${outpostRouting}`;
 }
 
 // Pure by-location variant, so non-party travelers (workers) can path from an arbitrary origin, not just the hero
@@ -240,7 +247,7 @@ export function travelPathFrom(
   destinationNodeName: string,
   allowTeleport = true,
   ignoreCollectibleGate = false,
-  passThroughNodes = false,
+  nodeRule: PathNodeRule = 'AvoidExceptHappenings',
   outpostRouting: OutpostRouting = 'Unlocked',
 ): TravelStep[] | undefined {
   const currentMaps = allMaps();
@@ -248,14 +255,17 @@ export function travelPathFrom(
   const currentOutpostTeleportKey = outpostsWithTeleportUnlocked()
     .map((entry) => entry.nodeName)
     .join('|');
+  const currentActiveHappenings = happeningsState().active;
   if (
     currentMaps !== cachedMapsRef ||
+    currentActiveHappenings !== cachedActiveHappenings ||
     currentDiscoveredCollectibleCount !== cachedDiscoveredCollectibleCount ||
     currentOutpostTeleportKey !== cachedOutpostTeleportKey
   ) {
     cachedMapsRef = currentMaps;
     cachedDiscoveredCollectibleCount = currentDiscoveredCollectibleCount;
     cachedOutpostTeleportKey = currentOutpostTeleportKey;
+    cachedActiveHappenings = currentActiveHappenings;
     pathFromCache.clear();
     hopTreeCache.clear();
   }
@@ -265,7 +275,7 @@ export function travelPathFrom(
     destinationNodeName,
     allowTeleport,
     ignoreCollectibleGate,
-    passThroughNodes,
+    nodeRule,
     outpostRouting,
   );
   if (pathFromCache.has(key)) return pathFromCache.get(key);
@@ -275,7 +285,7 @@ export function travelPathFrom(
     destinationNodeName,
     allowTeleport,
     ignoreCollectibleGate,
-    passThroughNodes,
+    nodeRule,
     outpostRouting,
   );
   pathFromCache.set(key, path);
@@ -287,7 +297,7 @@ function computeTravelPathFrom(
   destinationNodeName: string,
   allowTeleport: boolean,
   ignoreCollectibleGate: boolean,
-  passThroughNodes: boolean,
+  nodeRule: PathNodeRule,
   outpostRouting: OutpostRouting,
 ): TravelStep[] | undefined {
   const destination = worldNodeByName(destinationNodeName);
@@ -304,7 +314,7 @@ function computeTravelPathFrom(
           location,
           destination,
           ignoreCollectibleGate,
-          passThroughNodes,
+          nodeRule,
         )
       : undefined;
   }
@@ -312,7 +322,7 @@ function computeTravelPathFrom(
   const isSameMap = location.mapName === destination.mapName;
   if (!allowTeleport) {
     return isSameMap
-      ? findInMapPath(location.mapName, location, destination, passThroughNodes)
+      ? findInMapPath(location.mapName, location, destination, nodeRule)
       : undefined;
   }
 
@@ -321,12 +331,7 @@ function computeTravelPathFrom(
     outposts.length > 1 &&
     outposts.some((outpost) => outpost.mapName === location.mapName);
   if (isSameMap && !outpostHopStartsHere) {
-    return findInMapPath(
-      location.mapName,
-      location,
-      destination,
-      passThroughNodes,
-    );
+    return findInMapPath(location.mapName, location, destination, nodeRule);
   }
 
   const treeKey = pathFromCacheKey(
@@ -334,18 +339,18 @@ function computeTravelPathFrom(
     '',
     allowTeleport,
     ignoreCollectibleGate,
-    passThroughNodes,
+    nodeRule,
     outpostRouting,
   );
   const tree = cachedRouteHopTree(treeKey, () =>
     routeHopTree(
       location,
       [...teleportNodeEdges(ignoreCollectibleGate), ...outpostEdges(outposts)],
-      passThroughNodes,
+      nodeRule,
     ),
   );
 
-  return travelPathViaHops(tree, destination, passThroughNodes);
+  return travelPathViaHops(tree, destination, nodeRule);
 }
 
 export function travelPathTo(
@@ -358,6 +363,7 @@ export function travelPathTo(
     destinationNodeName,
     allowTeleport,
     ignoreCollectibleGate,
+    'Avoid',
   );
 }
 
@@ -370,6 +376,6 @@ export function travelPathThroughNodesTo(
     destinationNodeName,
     true,
     false,
-    true,
+    'PassThrough',
   );
 }

@@ -3,6 +3,7 @@ import {
   combatantMessageToken,
   combatMessageLog,
 } from '@helpers/combat/combat-log';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { t } from '@helpers/i18n/i18n';
 import { monsterRecordAnalyze } from '@helpers/kingdom/bestiary';
 import type {
@@ -24,7 +25,10 @@ export function combatAnalyzeTarget(
   if (caster.isEnemy || !target.isEnemy || !target.monsterId) return;
 
   const monsterId = target.monsterId as MonsterId;
-  if (!monsterRecordAnalyze(monsterId, target.level, combat.locationName)) {
+  const foundAt = happeningAtSlot(combat.locationName)
+    ? undefined
+    : combat.locationName;
+  if (!monsterRecordAnalyze(monsterId, target.level, foundAt)) {
     return;
   }
 

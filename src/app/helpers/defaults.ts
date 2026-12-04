@@ -12,6 +12,7 @@ import type {
   EquipmentItemType,
   GameId,
   GameState,
+  GameStateHappenings,
   GameStateRunStats,
   GameStateTradeskills,
   GatheringState,
@@ -80,6 +81,8 @@ export function defaultGameState(): GameState {
     outposts: {},
     worldDiscoveries: {},
     discoveredMaps: {},
+    clearedWorldNodes: {},
+    happenings: defaultHappenings(),
     bestiary: {},
     dropPity: {},
     workers: {},
@@ -136,6 +139,16 @@ export function defaultTradeskillBuilding(): TradeskillBuildingState {
     level: 1,
     xp: { current: 0, maximum: TRADESKILL_XP_START },
     queue: [],
+  };
+}
+
+export function defaultHappenings(): GameStateHappenings {
+  return {
+    active: {},
+    removed: {},
+    resolved: {},
+    firstVisitDoneMaps: {},
+    nextRollTick: 0,
   };
 }
 

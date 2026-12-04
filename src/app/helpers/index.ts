@@ -17,6 +17,7 @@ export * from './exchange';
 export * from './game-init';
 export * from './gameloop';
 export * from './gameloop-slow';
+export * from './happening';
 export * from './hero';
 export * from './i18n';
 export * from './item';

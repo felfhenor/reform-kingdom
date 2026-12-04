@@ -1,3 +1,4 @@
+import { isRandomEventSlotEmpty } from '@helpers/happening/happening-slot';
 import {
   travelPathThroughNodesTo,
   travelPathTo,
@@ -18,7 +19,7 @@ export function firstCrossedNode(
 
     const { mapName, x, y } = path[index];
     const node = worldNodeAt(mapName, x, y);
-    if (node) return node;
+    if (node && !isRandomEventSlotEmpty(node)) return node;
   }
 
   return undefined;

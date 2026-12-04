@@ -46,6 +46,7 @@ export function seedWorldNodes(
 ): Record<string, WorldNodeEntry> {
   const objectsByMap = new Map<string, TiledObject[]>();
   const pathsByMap = new Map<string, { x: number; y: number }[]>();
+  const created: TiledObject[] = [];
 
   nodes.forEach((node, index) => {
     const mapName = node.mapName ?? DEFAULT_MAP;
@@ -55,7 +56,7 @@ export function seedWorldNodes(
     if (objects.some((object) => object.x === x && object.y === y)) {
       throw new Error(`seedWorldNodes: ${node.name} overlaps another node`);
     }
-    objects.push({
+    const object: TiledObject = {
       id: index + 1,
       name: node.name,
       type: node.type,
@@ -65,7 +66,9 @@ export function seedWorldNodes(
       height: TILE_SIZE,
       visible: true,
       properties: node.properties,
-    });
+    };
+    objects.push(object);
+    created.push(object);
     objectsByMap.set(mapName, objects);
   });
 
@@ -113,8 +116,12 @@ export function seedWorldNodes(
   });
   setAllMaps(maps);
 
+  // Keyed by the seeded name; RandomEvent slots are renamed on load.
   return Object.fromEntries(
-    nodes.map((node) => [node.name, worldNodeByName(node.name)!]),
+    nodes.map((node, index) => [
+      node.name,
+      worldNodeByName(created[index].name)!,
+    ]),
   );
 }
 

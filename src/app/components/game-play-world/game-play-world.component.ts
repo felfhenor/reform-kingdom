@@ -56,6 +56,10 @@ import {
   worldCameraRequest,
   worldMapReady,
 } from '@helpers/engine/ui';
+import {
+  happeningAtSlot,
+  isRandomEventSlot,
+} from '@helpers/happening/happening-slot';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
 import { travelStart } from '@helpers/hero/travel';
 import { travelCanStartTo } from '@helpers/hero/travel.ui';
@@ -96,7 +100,10 @@ import {
   mapCursorMove,
   mapCursorTarget,
 } from '@helpers/pixi/pixi-map-cursor.ui';
-import { pixiTiledMapRender } from '@helpers/pixi/pixi-map-render';
+import {
+  pixiNodeSprite,
+  pixiTiledMapRender,
+} from '@helpers/pixi/pixi-map-render';
 import { pixiNodeAnimationsCreate } from '@helpers/pixi/pixi-node-animation.ui';
 import { pixiNodeForgottenSet } from '@helpers/pixi/pixi-node-forgotten.ui';
 import { pixiNodeRevealCreate } from '@helpers/pixi/pixi-node-reveal.ui';
@@ -163,6 +170,7 @@ import type {
   ViewportTiles,
   WorkerContent,
   WorkerId,
+  WorldNodeEntry,
   WorldNodeLabelInfo,
   WorldNodeStatusInfo,
 } from '@interfaces';
@@ -396,6 +404,8 @@ export class GamePlayWorldComponent implements OnDestroy {
     { container: Container; update: (nowMs: number) => void }
   >();
   private nodeAnimations: PixiNodeAnimationUpdate[] = [];
+  // The happening sprite each RandomEvent slot wrapper last showed.
+  private slotSprites = new Map<string, string>();
   // Icon textures persist across map transitions.
   private floatingTextIconTextures = new Map<string, Texture>();
   private pendingFloatingTextTextureLoads = new Map<string, GatherVfxEvent[]>();
@@ -667,6 +677,7 @@ export class GamePlayWorldComponent implements OnDestroy {
     this.activeFloatingTexts = [];
     this.activeNodeReveals = [];
     this.nodeSparkles.clear();
+    this.slotSprites.clear();
     this.nodeAnimations = [];
 
     this.app = undefined;
@@ -879,6 +890,7 @@ export class GamePlayWorldComponent implements OnDestroy {
         });
       }
 
+      this.syncSlotSprite(wrapper, entry);
       const unlocked = isWorldNodeCollectibleGateMet(entry);
       const forgotten = isWorldNodeForgotten(entry);
       wrapper.visible = unlocked || forgotten;
@@ -910,11 +922,37 @@ export class GamePlayWorldComponent implements OnDestroy {
     );
   }
 
+  // Slots start empty, so they get a blank label for a later happening to fill.
   private resolveNodeLabel(
     object: TiledObject,
   ): WorldNodeLabelInfo | undefined {
     const entry = worldNodeByName(object.name);
-    return entry ? worldNodeLabelInfo(entry) : undefined;
+    if (!entry) return undefined;
+
+    const info = worldNodeLabelInfo(entry);
+    return !info && isRandomEventSlot(entry)
+      ? { kind: 'Explore', text: '' }
+      : info;
+  }
+
+  // A slot's Tiled art is only for mappers; it shows its happening's sprite.
+  private syncSlotSprite(wrapper: Container, entry: WorldNodeEntry): void {
+    if (!isRandomEventSlot(entry)) return;
+
+    const sprite = happeningAtSlot(entry.nodeName)?.sprite ?? '';
+    if (this.slotSprites.get(entry.nodeName) === sprite) return;
+    this.slotSprites.set(entry.nodeName, sprite);
+
+    const node = pixiNodeSprite(wrapper);
+    if (!node) return;
+    node.visible = false;
+    if (!sprite) return;
+
+    void this.resolveFloatingTextTexture('monster', sprite).then((texture) => {
+      if (!texture || this.slotSprites.get(entry.nodeName) !== sprite) return;
+      node.texture = texture;
+      node.visible = true;
+    });
   }
 
   private resolveNodeStatus(

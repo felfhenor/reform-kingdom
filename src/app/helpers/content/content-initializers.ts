@@ -15,6 +15,7 @@ import {
 import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
+import { ensureHappening } from '@helpers/content/ensure-happening';
 import {
   ensureCollectible,
   ensureEquipment,
@@ -65,6 +66,7 @@ const initializers: Record<ContentType, (entry: any) => any> = {
   exchangenode: ensureExchangeNode,
   gathering: ensureGathering,
   globaleffect: ensureGlobalEffect,
+  happening: ensureHappening,
   item: ensureItem,
   job: ensureJob,
   jobability: ensureJobAbility,

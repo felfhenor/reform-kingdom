@@ -101,7 +101,7 @@ function workerState(id: WorkerId = worker.id) {
 
 // Town workers never take collectible-gated shortcuts, walk through nodes, or use the player's outposts.
 function noOutpostRoute(allowTeleport: boolean) {
-  return [allowTeleport, false, false, 'None'];
+  return [allowTeleport, false, 'AvoidExceptHappenings', 'None'];
 }
 
 // The real route lookup has its own spec; here every route from the town costs `cost` ticks.

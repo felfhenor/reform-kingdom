@@ -9,6 +9,7 @@ import {
 } from '@helpers/pathfinding/pathfinding-travel';
 import type { TravelStep, WorldNodeEntry } from '@interfaces';
 
+import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';
 
 const MAP = 'TestMap';
@@ -31,7 +32,9 @@ beforeEach(() => {
     { name: 'Gate', type: 'ExploreNode', x: 2 },
     { name: 'Target', type: 'ExploreNode', x: 3 },
     { name: 'Far Gate', type: 'ExploreNode', mapName: 'Other', x: 0 },
+    { name: 'Slot', type: 'RandomEvent', x: 1 },
   ]));
+  seedGamestate();
 });
 
 function onto(entry: WorldNodeEntry): TravelStep {
@@ -45,6 +48,12 @@ function onto(entry: WorldNodeEntry): TravelStep {
 
 describe('firstCrossedNode', () => {
   it('finds the first node tile walked through', () => {
+    expect(firstCrossedNode([move(1), onto(gateway), onto(target)])).toEqual(
+      gateway,
+    );
+  });
+
+  it('walks over an empty happening slot', () => {
     expect(firstCrossedNode([move(1), onto(gateway), onto(target)])).toEqual(
       gateway,
     );

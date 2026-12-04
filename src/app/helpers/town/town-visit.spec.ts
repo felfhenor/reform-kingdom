@@ -229,6 +229,7 @@ describe('isPartyAtTown', () => {
     ]);
     vi.mocked(worldNodeAtCurrentLocation).mockReturnValue({
       nodeName: 'Otherton',
+      nodeData: { type: 'NonPlayerKingdom' },
     } as WorldNodeEntry);
 
     expect(isPartyAtTown(townId)).toBe(false);
@@ -237,6 +238,7 @@ describe('isPartyAtTown', () => {
   it('is true when the current location resolves to this town', () => {
     vi.mocked(worldNodeAtCurrentLocation).mockReturnValue({
       nodeName: 'Larsia',
+      nodeData: { type: 'NonPlayerKingdom' },
     } as WorldNodeEntry);
 
     expect(isPartyAtTown(townId)).toBe(true);

@@ -17,6 +17,7 @@ import {
 } from '@helpers/decree/decree';
 import { defaultGameState, GAMESTATE_VERSION } from '@helpers/defaults';
 import { pruneInvalidEdicts } from '@helpers/edict/edict';
+import { pruneInvalidHappenings } from '@helpers/happening/happening-migrate';
 import { pruneInvalidBurstSkills } from '@helpers/hero/burst-skill';
 import { retrofitPartyXp } from '@helpers/hero/character-progress';
 import { pruneInvalidGlobalEffects } from '@helpers/hero/global-effect-prune';
@@ -260,6 +261,11 @@ export function migrateGameState() {
     newState.visitedWorldNodes,
     (nodeName) => !!worldNodeByName(nodeName),
   );
+  newState.clearedWorldNodes = recordPrune(
+    newState.clearedWorldNodes,
+    (nodeName) => !!worldNodeByName(nodeName),
+  );
+  newState.happenings = pruneInvalidHappenings(newState.happenings);
   newState.visitedWorldNodes = backfillLegacyGatherNodeVisits(
     newState.visitedWorldNodes,
     newState.materials,

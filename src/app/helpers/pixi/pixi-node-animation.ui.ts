@@ -1,4 +1,5 @@
 import { isMotionReduced } from '@helpers/engine/motion';
+import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import {
   pixiNodeSprite,
   tiledGidOrientationRead,
@@ -22,6 +23,7 @@ function pixiNodeAnimationCreate(
   const frames = entry ? (worldNodeDisplayContent(entry)?.frames ?? 0) : 0;
   const sprite = pixiNodeSprite(wrapper);
   if (!entry?.nodeData.gid || !sprite || frames < 2) return undefined;
+  if (isRandomEventSlot(entry)) return undefined;
 
   const firstGid = tiledGidOrientationRead(entry.nodeData.gid).gid;
   const frameTextures = range(frames)

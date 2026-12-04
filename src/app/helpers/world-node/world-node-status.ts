@@ -1,3 +1,4 @@
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import {
   worldNodeCaravan,
   worldNodeEncounter,
@@ -6,6 +7,7 @@ import {
   worldNodeTown,
 } from '@helpers/world-node/world-nodes';
 import type {
+  HappeningKind,
   LevelRange,
   WorldNodeEntry,
   WorldNodeInteractionKind,
@@ -25,6 +27,20 @@ export function worldNodeLevelRange(
   );
 }
 
+const HAPPENING_INTERACTION_KINDS: Record<
+  HappeningKind,
+  WorldNodeInteractionKind
+> = {
+  Fight: 'Explore',
+};
+
+function happeningInteractionKind(
+  entry: WorldNodeEntry,
+): WorldNodeInteractionKind | undefined {
+  const happening = happeningAtSlot(entry.nodeName);
+  return happening ? HAPPENING_INTERACTION_KINDS[happening.kind] : undefined;
+}
+
 // What the always-on map label (`pixiIndicatorNodeLabelCreate`) shows so nodes are distinguishable at a glance.
 export function worldNodeInteractionKind(
   entry: WorldNodeEntry,
@@ -34,6 +50,8 @@ export function worldNodeInteractionKind(
       return 'Gather';
     case 'ExploreNode':
       return 'Explore';
+    case 'RandomEvent':
+      return happeningInteractionKind(entry);
     case 'ExploreRandomNode':
       return 'ExploreRandom';
     case 'CaravanNode':

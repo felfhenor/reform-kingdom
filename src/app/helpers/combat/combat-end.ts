@@ -1,3 +1,4 @@
+import { ledgerMark } from '@felfhenor/core';
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import {
@@ -28,6 +29,8 @@ import {
 } from '@helpers/engine/analytics';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
 import { playGameSFX } from '@helpers/engine/sfx';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
+import { happeningResolveAtSlot } from '@helpers/happening/happening-spawn';
 import {
   partyGainXp,
   syncPartyHpFromCombat,
@@ -179,7 +182,10 @@ function logVictoryXp(combat: Combat, gains: CharacterXpGain[]): void {
 
 function recordVictoryKills(combat: Combat): void {
   defeatedMonsters(combat.guardians).forEach(({ monster, level }) => {
-    if (monsterRecordKill(monster.id, level, combat.locationName)) {
+    const foundAtNode = happeningAtSlot(combat.locationName)
+      ? undefined
+      : combat.locationName;
+    if (monsterRecordKill(monster.id, level, foundAtNode)) {
       combatMessageLog(
         combat,
         t('combatEnd.thePartyHasFought', { name: contentName(monster) }),
@@ -247,6 +253,14 @@ function rollEncounterCompletionRewards(combat: Combat): ResolvedDrop[] {
   // The encounter's level is rolled once and applied to every guardian,
   // so the first guardian's level represents it.
   const level = combat.guardians[0]?.level ?? 1;
+  if (happeningAtSlot(combat.locationName)) {
+    return rollDroppedRewards(
+      encounter.completionRewards,
+      level,
+      combatDropChanceBonus(),
+    );
+  }
+
   return dropPityRollCompletionRewards(
     combat.locationName,
     encounter.completionRewards,
@@ -279,6 +293,18 @@ function recordEncounterClear(combat: Combat): void {
     );
   }
 
+  const happening = happeningResolveAtSlot(combat.locationName);
+  if (happening) {
+    analyticsSendDesignEvent(
+      `World:Happening:Complete:${analyticsSafeSegment(happening.name)}`,
+    );
+    return;
+  }
+
+  updateGamestate((state) => {
+    ledgerMark(state.clearedWorldNodes, combat.locationName);
+    return state;
+  });
   analyticsSendDesignEvent(
     `World:Node:Complete:${analyticsSafeSegment(combat.locationName)}`,
   );

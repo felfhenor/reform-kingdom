@@ -21,6 +21,7 @@ import type { EquipmentItem } from '@interfaces/equipment';
 import type { GameStateExploreRandom } from '@interfaces/explore-random';
 import type { GatheringState } from '@interfaces/gathering';
 import type { GlobalEffectSums } from '@interfaces/global-effect-sums';
+import type { GameStateHappenings } from '@interfaces/happening';
 import type { Branded } from '@interfaces/identifiable';
 import type { LootFilterSettings } from '@interfaces/loot-filter';
 import type { ModRef } from '@interfaces/mod';
@@ -133,6 +134,9 @@ export type GameStateWorldDiscoveries = Ledger;
 // Keyed by Tiled map name, recorded on arrival.
 export type GameStateDiscoveredMaps = Ledger;
 
+// ExploreNode names, recorded on each encounter clear.
+export type GameStateClearedWorldNodes = Ledger;
+
 // Created per task on load; `completedAt` latches so spending the gathered items can't undo a task.
 export type GameStateTasks = {
   [key: TaskId]: { progress: number; completedAt?: number; claimedAt?: number };
@@ -210,6 +214,8 @@ export type GameState = {
   outposts: GameStateOutpostLevels;
   worldDiscoveries: GameStateWorldDiscoveries;
   discoveredMaps: GameStateDiscoveredMaps;
+  clearedWorldNodes: GameStateClearedWorldNodes;
+  happenings: GameStateHappenings;
   bestiary: GameStateBestiary;
   dropPity: GameStateDropPity;
   workers: GameStateWorkers;

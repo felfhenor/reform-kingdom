@@ -27,6 +27,7 @@ import { runRecipeIngredientOrderAnalysis } from '@helpers/debug/analysis-recipe
 import { runRecipeNamesAnalysis } from '@helpers/debug/analysis-recipenames';
 import { runRecipeRewardsAnalysis } from '@helpers/debug/analysis-reciperewards';
 import { runRegionsAnalysis } from '@helpers/debug/analysis-regions';
+import { runHappeningsAnalysis } from '@helpers/debug/analysis-happenings';
 import { runRumorsAnalysis } from '@helpers/debug/analysis-rumors';
 import { runShrinesAnalysis } from '@helpers/debug/analysis-shrines';
 import { runSkillBonusesAnalysis } from '@helpers/debug/analysis-skillbonuses';
@@ -76,6 +77,7 @@ const ANALYSIS_CHECKS: Array<{ title: string; run: () => AnalysisRunResult }> =
     },
     { title: 'validate:shrines', run: runShrinesAnalysis },
     { title: 'validate:rumors', run: runRumorsAnalysis },
+    { title: 'validate:happenings', run: runHappeningsAnalysis },
     { title: 'validate:regions', run: runRegionsAnalysis },
     {
       title: 'validate:nodebackgrounds',

@@ -13,6 +13,7 @@ export * from './ensure-encounternode';
 export * from './ensure-exchangenode';
 export * from './ensure-gathernode';
 export * from './ensure-globaleffect';
+export * from './ensure-happening';
 export * from './ensure-helpers-constants';
 export * from './ensure-helpers-core';
 export * from './ensure-helpers-drops';

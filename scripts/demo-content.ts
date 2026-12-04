@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { obtainabilitySources } from '@helpers/debug/analysis-obtainability-sources';
+import { randomEventSlotMapName } from '@helpers/maps';
 import fs from 'fs-extra';
 import * as yaml from 'js-yaml';
 
@@ -75,6 +76,7 @@ const cascadeReason = (
 ): string | undefined => {
   if (entry.requireMapVisit && !manifest.maps.includes(entry.requireMapVisit))
     return `requires map ${entry.requireMapVisit}`;
+  if (entry.maps?.length === 0) return 'no demo maps';
 
   const missingNode = [
     ...JSON.stringify(entry).matchAll(/"nodeName":"([^"]+)"/g),
@@ -143,6 +145,17 @@ export const demoFilterContent = (
     isStrippedName({ folder: 'collectible', name }),
   );
   gateNames.forEach((name) => stripped.get('collectible')?.delete(name));
+
+  // A happening keeps its demo maps and their slots; one left with none cascades out.
+  keptEntries().forEach(({ entry }) => {
+    if (!entry.maps) return;
+    entry.maps = entry.maps.filter((mapName: string) =>
+      manifest.maps.includes(mapName),
+    );
+    entry.slotNames = (entry.slotNames ?? []).filter((slotName: string) =>
+      entry.maps.includes(randomEventSlotMapName(slotName)),
+    );
+  });
 
   const cascaded: string[] = [];
   // Removed only for naming an unobtainable item, so a source among them means that item shouldn't be listed.

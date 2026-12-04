@@ -120,13 +120,13 @@ describe('workerStaminaCostToNode / canWorkerReachNode', () => {
   });
 
   it('can route through other nodes for a display-only cost', () => {
-    workerStaminaCostToNode(woods, true, true);
+    workerStaminaCostToNode(woods, true, 'PassThrough');
     expect(travelPathFrom).toHaveBeenCalledWith(
       duchy,
       woods,
       true,
       false,
-      true,
+      'PassThrough',
     );
   });
 });
@@ -166,7 +166,7 @@ describe('workerGatherAssignmentIsValid', () => {
       woods,
       false,
       false,
-      false,
+      'AvoidExceptHappenings',
     );
   });
 });

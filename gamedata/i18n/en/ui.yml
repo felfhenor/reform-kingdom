@@ -1737,6 +1737,9 @@ gameSetupWorld:
   fragments: '{{ fragmentTotal }} Fragments'
   scoreX: Score x{{ scoreMultiplier }}
   startGame: Start Game
+happening:
+  appeared: '{{ name }} has appeared.'
+  announcement: '{{ announcement }} ({{ region }})'
 home:
   reFormKingdom: re:Form Kingdom
   demo: Demo
@@ -2169,6 +2172,7 @@ worldNodeType:
     ExchangeNode: Exchanges
     TeleportNode: Teleports
     CollectibleGate: Gates
+    RandomEvent: Random Events
 remembrance:
   overall: Overall
 kingdomNav:

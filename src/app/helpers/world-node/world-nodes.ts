@@ -1,5 +1,9 @@
 import { computed } from '@angular/core';
 import { getEntry } from '@helpers/content/content';
+import {
+  isRandomEventSlotEmpty,
+  worldNodeContentKey,
+} from '@helpers/happening/happening-slot';
 import { t } from '@helpers/i18n/i18n';
 import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
@@ -119,68 +123,68 @@ export function kingdomNodeGet(): WorldNodeEntry | undefined {
 export function worldNodeEncounter(
   entry: WorldNodeEntry,
 ): EncounterContent | undefined {
-  const content = getEntry<EncounterContent>(entry.nodeName);
+  const content = getEntry<EncounterContent>(worldNodeContentKey(entry));
   return content?.__type === 'encounter' ? content : undefined;
 }
 
 export function worldNodeGathering(
   entry: WorldNodeEntry,
 ): GatheringContent | undefined {
-  const content = getEntry<GatheringContent>(entry.nodeName);
+  const content = getEntry<GatheringContent>(worldNodeContentKey(entry));
   return content?.__type === 'gathering' ? content : undefined;
 }
 
 export function worldNodeEncounterRandom(
   entry: WorldNodeEntry,
 ): EncounterRandomContent | undefined {
-  const content = getEntry<EncounterRandomContent>(entry.nodeName);
+  const content = getEntry<EncounterRandomContent>(worldNodeContentKey(entry));
   return content?.__type === 'encounterrandom' ? content : undefined;
 }
 
 export function worldNodeCaravan(
   entry: WorldNodeEntry,
 ): CaravanContent | undefined {
-  const content = getEntry<CaravanContent>(entry.nodeName);
+  const content = getEntry<CaravanContent>(worldNodeContentKey(entry));
   return content?.__type === 'caravan' ? content : undefined;
 }
 
 export function worldNodeShrine(
   entry: WorldNodeEntry,
 ): ShrineContent | undefined {
-  const content = getEntry<ShrineContent>(entry.nodeName);
+  const content = getEntry<ShrineContent>(worldNodeContentKey(entry));
   return content?.__type === 'shrine' ? content : undefined;
 }
 
 export function worldNodeOutpost(
   entry: WorldNodeEntry,
 ): OutpostContent | undefined {
-  const content = getEntry<OutpostContent>(entry.nodeName);
+  const content = getEntry<OutpostContent>(worldNodeContentKey(entry));
   return content?.__type === 'outpost' ? content : undefined;
 }
 
 export function worldNodeTrainer(
   entry: WorldNodeEntry,
 ): TrainerContent | undefined {
-  const content = getEntry<TrainerContent>(entry.nodeName);
+  const content = getEntry<TrainerContent>(worldNodeContentKey(entry));
   return content?.__type === 'trainer' ? content : undefined;
 }
 
 export function worldNodeExchange(
   entry: WorldNodeEntry,
 ): ExchangeNodeContent | undefined {
-  const content = getEntry<ExchangeNodeContent>(entry.nodeName);
+  const content = getEntry<ExchangeNodeContent>(worldNodeContentKey(entry));
   return content?.__type === 'exchangenode' ? content : undefined;
 }
 
 export function worldNodeCollectibleGate(
   entry: WorldNodeEntry,
 ): CollectibleGateContent | undefined {
-  const content = getEntry<CollectibleGateContent>(entry.nodeName);
+  const content = getEntry<CollectibleGateContent>(worldNodeContentKey(entry));
   return content?.__type === 'collectiblegate' ? content : undefined;
 }
 
 export function worldNodeTown(entry: WorldNodeEntry): TownContent | undefined {
-  const content = getEntry<TownContent>(entry.nodeName);
+  const content = getEntry<TownContent>(worldNodeContentKey(entry));
   return content?.__type === 'town' ? content : undefined;
 }
 
@@ -188,7 +192,7 @@ export function worldNodeTown(entry: WorldNodeEntry): TownContent | undefined {
 export function worldNodeOverride(
   entry: WorldNodeEntry,
 ): NodeOverrideContent | undefined {
-  const content = getEntry<NodeOverrideContent>(entry.nodeName);
+  const content = getEntry<NodeOverrideContent>(worldNodeContentKey(entry));
   return content?.__type === 'nodeoverride' ? content : undefined;
 }
 
@@ -270,6 +274,7 @@ function isWorldNodeEdictGateMet(entry: WorldNodeEntry): boolean {
 }
 
 function isWorldNodeContentGateMet(entry: WorldNodeEntry): boolean {
+  if (isRandomEventSlotEmpty(entry)) return false;
   if (!isWorldNodeEdictGateMet(entry)) return false;
 
   return worldNodeCollectibleGateIds(entry).every((collectibleId) =>

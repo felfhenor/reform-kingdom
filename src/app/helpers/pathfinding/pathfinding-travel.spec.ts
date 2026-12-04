@@ -554,7 +554,14 @@ describe('travelPathFrom via teleport-level outposts', () => {
     expect(travelPathFrom(origin, 'Bog', false)).toBeUndefined();
     expect(travelPathFrom(origin, 'Bog', true, true)).toBeUndefined();
     expect(
-      travelPathFrom(origin, 'Bog', true, false, false, 'None'),
+      travelPathFrom(
+        origin,
+        'Bog',
+        true,
+        false,
+        'AvoidExceptHappenings',
+        'None',
+      ),
     ).toBeUndefined();
   });
 
@@ -562,7 +569,14 @@ describe('travelPathFrom via teleport-level outposts', () => {
     seedOutposts({});
 
     expect(
-      travelPathFrom(origin, 'Bog', true, true, false, 'AllMaxed'),
+      travelPathFrom(
+        origin,
+        'Bog',
+        true,
+        true,
+        'AvoidExceptHappenings',
+        'AllMaxed',
+      ),
     ).toEqual([
       { kind: 'Move', mapName: 'Carrina', x: 1, y: 0 },
       { kind: 'Teleport', mapName: 'CraggledMire', x: 1, y: 0 },
@@ -576,10 +590,24 @@ describe('travelPathFrom via teleport-level outposts', () => {
     lockBehindCollectible('Mire Outpost');
 
     expect(
-      travelPathFrom(origin, 'Bog', true, false, false, 'AllMaxed'),
+      travelPathFrom(
+        origin,
+        'Bog',
+        true,
+        false,
+        'AvoidExceptHappenings',
+        'AllMaxed',
+      ),
     ).toBeUndefined();
     expect(
-      travelPathFrom(origin, 'Bog', true, true, false, 'AllMaxed'),
+      travelPathFrom(
+        origin,
+        'Bog',
+        true,
+        true,
+        'AvoidExceptHappenings',
+        'AllMaxed',
+      ),
     ).toHaveLength(3);
   });
 

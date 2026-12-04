@@ -8,7 +8,11 @@ import { recipeStylizedName } from '@helpers/crafting/recipes';
 import { localStorageSignal } from '@helpers/engine/signal';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { enumLabel, i18nNodes, t, tPlural } from '@helpers/i18n/i18n';
-import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
+import {
+  contentName,
+  contentNameById,
+  slotDisplayName,
+} from '@helpers/i18n/i18n-content';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngUuid } from '@helpers/rng';
 import type {
@@ -182,7 +186,8 @@ export function logLocationLabel(name: string): string {
   }
   const region = regionForMap(name);
   if (region) return contentName(region);
-  const translated = contentNameById(name) ?? i18nNodes()[name];
+  const translated =
+    slotDisplayName(name) ?? contentNameById(name) ?? i18nNodes()[name];
   if (translated) return translated;
   return /^[A-Za-z]+$/.test(name) ? startCase(name) : name;
 }

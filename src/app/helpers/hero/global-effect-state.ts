@@ -43,6 +43,7 @@ const WORLD_NODE_TYPE_LABELS: Record<WorldNodeType, string> = i18nLabels(
     'ExchangeNode',
     'TeleportNode',
     'CollectibleGate',
+    'RandomEvent',
   ],
 );
 

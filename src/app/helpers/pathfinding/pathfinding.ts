@@ -4,6 +4,10 @@ import {
   OFF_PATH_MOVE_COST,
   ON_PATH_MOVE_COST,
 } from '@helpers/config';
+import {
+  happeningAtSlot,
+  isRandomEventSlot,
+} from '@helpers/happening/happening-slot';
 import { allMaps } from '@helpers/maps';
 import { weightedGridPathFind } from '@helpers/pathfinding/pathfinding-astar';
 import {
@@ -18,6 +22,7 @@ import {
 } from '@helpers/world-node/world-nodes';
 import type {
   CurrentLocation,
+  PathNodeRule,
   TiledMap,
   TiledObject,
   TravelStep,
@@ -179,27 +184,36 @@ export function tileIsOnPath(mapName: string, x: number, y: number): boolean {
   return mapPathMatrices().get(mapName)?.[y]?.[x] ?? false;
 }
 
+function blocksPath(entry: WorldNodeEntry, nodeRule: PathNodeRule): boolean {
+  if (!isRandomEventSlot(entry)) return true;
+  return (
+    nodeRule !== 'AvoidExceptHappenings' && !!happeningAtSlot(entry.nodeName)
+  );
+}
+
 // Blocks every node tile except `allowedTiles` (the query's own from/to) so a path never cuts through another node.
 function moveCostMatrixForQuery(
   mapName: string,
   allowedTiles: { x: number; y: number }[],
-  passThroughNodes: boolean,
+  nodeRule: PathNodeRule,
 ): number[][] | undefined {
   const baseMatrix = mapMoveCostMatrices().get(mapName);
   if (!baseMatrix) return undefined;
 
   const matrix = baseMatrix.map((row) => [...row]);
-  const nodeCost = passThroughNodes
-    ? NODE_PASS_THROUGH_MOVE_COST
-    : Number.POSITIVE_INFINITY;
+  const nodeCost =
+    nodeRule === 'PassThrough'
+      ? NODE_PASS_THROUGH_MOVE_COST
+      : Number.POSITIVE_INFINITY;
   const nodesByX = worldNodeLookup().byPosition[mapName] ?? {};
 
   Object.entries(nodesByX).forEach(([xKey, byY]) => {
     const x = Number(xKey);
 
-    Object.keys(byY).forEach((yKey) => {
+    Object.entries(byY).forEach(([yKey, entry]) => {
       const y = Number(yKey);
       if (allowedTiles.some((tile) => tile.x === x && tile.y === y)) return;
+      if (!blocksPath(entry, nodeRule)) return;
 
       matrix[y][x] = Math.max(matrix[y][x], nodeCost);
     });
@@ -208,16 +222,16 @@ function moveCostMatrixForQuery(
   return matrix;
 }
 
-// `passThroughNodes` lets the route cross other nodes as a last resort instead of failing outright.
+// 'PassThrough' lets the route cross other nodes as a last resort instead of failing outright.
 export function findInMapPath(
   mapName: string,
   from: { x: number; y: number },
   to: { x: number; y: number },
-  passThroughNodes = false,
+  nodeRule: PathNodeRule = 'AvoidExceptHappenings',
 ): TravelStep[] | undefined {
   if (from.x === to.x && from.y === to.y) return [];
 
-  const matrix = moveCostMatrixForQuery(mapName, [from, to], passThroughNodes);
+  const matrix = moveCostMatrixForQuery(mapName, [from, to], nodeRule);
   if (!matrix) return undefined;
 
   const rawPath = weightedGridPathFind(matrix, from, to);
@@ -259,7 +273,7 @@ export function travelPathViaTeleport(
   location: CurrentLocation,
   teleportNode: WorldNodeEntry,
   ignoreCollectibleGate = false,
-  passThroughNodes = false,
+  nodeRule: PathNodeRule = 'AvoidExceptHappenings',
 ): TravelStep[] | undefined {
   if (location.mapName !== teleportNode.mapName) return undefined;
   if (!ignoreCollectibleGate && !isWorldNodeCollectibleGateMet(teleportNode)) {
@@ -276,7 +290,7 @@ export function travelPathViaTeleport(
     location.mapName,
     location,
     teleportNode,
-    passThroughNodes,
+    nodeRule,
   );
   if (!toTeleportSteps) return undefined;
 

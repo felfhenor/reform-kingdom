@@ -14,6 +14,7 @@ export type ContentType =
   | 'exchangenode'
   | 'gathering'
   | 'globaleffect'
+  | 'happening'
   | 'item'
   | 'job'
   | 'jobability'

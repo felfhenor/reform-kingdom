@@ -16,6 +16,7 @@ import { workerGatherNodeHasItem } from '@helpers/worker/worker-shared';
 import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
 import { kingdomNodeGet } from '@helpers/world-node/world-nodes';
 import type {
+  PathNodeRule,
   RecipeContent,
   WorkerAssignment,
   WorkerContent,
@@ -30,7 +31,7 @@ import type {
 export function workerStaminaCostToNode(
   nodeName: string,
   allowTeleport = true,
-  passThroughNodes = false,
+  nodeRule: PathNodeRule = 'AvoidExceptHappenings',
 ): number | undefined {
   const kingdom = kingdomNodeGet();
   if (!kingdom) return undefined;
@@ -40,7 +41,7 @@ export function workerStaminaCostToNode(
     nodeName,
     allowTeleport,
     false,
-    passThroughNodes,
+    nodeRule,
   );
   if (!path) return undefined;
 

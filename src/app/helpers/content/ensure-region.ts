@@ -16,5 +16,6 @@ export function ensureRegion(
       parTicks: 1,
     },
     skillPool: ensureArray(region.skillPool, ensureMonsterSkill),
+    happeningCap: region.happeningCap ?? 5,
   };
 }

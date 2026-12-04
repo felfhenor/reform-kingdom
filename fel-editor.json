@@ -98,6 +98,10 @@
       "schema": "schemas/recipe.schema.json"
     },
     {
+      "type": "happening",
+      "schema": "schemas/happening.schema.json"
+    },
+    {
       "type": "region",
       "schema": "schemas/region.schema.json"
     },
@@ -247,6 +251,11 @@
         "type": "achievement",
         "field": "sprite",
         "sheet": "achievement"
+      },
+      {
+        "type": "happening",
+        "field": "sprite",
+        "sheet": "monster"
       },
       {
         "type": "collectible",
@@ -424,7 +433,8 @@
         "content": "collectiblegate"
       },
       "Kingdom": {},
-      "TeleportNode": {}
+      "TeleportNode": {},
+      "RandomEvent": {}
     },
     "overrides": "nodeoverride",
     "links": [
@@ -463,6 +473,11 @@
         "type": "rumor",
         "field": "subject.nodeName",
         "to": "node"
+      },
+      {
+        "type": "happening",
+        "field": "maps",
+        "to": "map"
       }
     ],
     "template": "Template",

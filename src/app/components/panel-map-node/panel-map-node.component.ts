@@ -90,6 +90,7 @@ import { shrinePray } from '@helpers/world-node/world-node-shrine.ui';
 import { worldNodeLevelRange } from '@helpers/world-node/world-node-status';
 import { worldNodeDifficultyTier } from '@helpers/world-node/world-node-status.ui';
 import {
+  isWorldNodeCollectibleGateMet,
   worldNodeCaravan,
   worldNodeCollectibleGate,
   worldNodeEncounter,
@@ -140,7 +141,11 @@ import { sortBy } from 'es-toolkit/compat';
   styleUrl: './panel-map-node.component.scss',
 })
 export class PanelMapNodeComponent {
-  public node = computed(() => selectedMapNode());
+  // A happening slot empties under the party once it's resolved.
+  public node = computed(() => {
+    const entry = selectedMapNode();
+    return entry && isWorldNodeCollectibleGateMet(entry) ? entry : undefined;
+  });
 
   public gatherNodeLevel = computed(() => {
     const entry = this.node();

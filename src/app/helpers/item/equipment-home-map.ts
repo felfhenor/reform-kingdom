@@ -5,6 +5,7 @@ import {
 } from '@helpers/content/content';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
 import { isRecipeTownUnique } from '@helpers/crafting/recipe-town-unique';
+import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import {
   baseContentSources,
   isCraftedOnly,
@@ -38,11 +39,13 @@ import { maxBy, minBy, uniq } from 'es-toolkit/compat';
 
 function monsterNodesBuild(): Map<MonsterId, WorldNodeEntry[]> {
   const byMonster = new Map<MonsterId, WorldNodeEntry[]>();
-  Object.values(worldNodeLookup().byName).forEach((entry) =>
-    uniq(worldNodeMonsterIds(entry)).forEach((monsterId) =>
-      byMonster.set(monsterId, [...(byMonster.get(monsterId) ?? []), entry]),
-    ),
-  );
+  Object.values(worldNodeLookup().byName)
+    .filter((entry) => !isRandomEventSlot(entry))
+    .forEach((entry) =>
+      uniq(worldNodeMonsterIds(entry)).forEach((monsterId) =>
+        byMonster.set(monsterId, [...(byMonster.get(monsterId) ?? []), entry]),
+      ),
+    );
   return byMonster;
 }
 

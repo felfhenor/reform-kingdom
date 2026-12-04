@@ -218,6 +218,11 @@ export const OUTPOST_TRAVEL_SPEED_BONUS_PER_LEVEL = 0.05;
 // tradeskill, and worker leveling - see patterns.md's "shared XP-curve shape" note.
 export const XP_CURVE_EASE = 1.5;
 
+// Happening
+
+export const HAPPENING_ROLL_INTERVAL_TICKS = 300;
+export const HAPPENING_FIRST_VISIT_PICKS = 2;
+
 // Item
 
 export const GOLD_COIN_NAME = 'Gold Coin';

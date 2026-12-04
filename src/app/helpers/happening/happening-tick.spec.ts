@@ -1,0 +1,231 @@
+import { HAPPENING_ROLL_INTERVAL_TICKS } from '@helpers/config';
+import { ensureEncounter } from '@helpers/content/ensure-encounternode';
+import { ensureHappening } from '@helpers/content/ensure-happening';
+import { ensureRegion } from '@helpers/content/ensure-region';
+import { happeningsProcessTick } from '@helpers/happening/happening-tick';
+import { happeningsState } from '@helpers/state-game';
+import type {
+  Combat,
+  EncounterId,
+  GameState,
+  HappeningContent,
+  HappeningId,
+  RegionId,
+  WorldNodeEntry,
+} from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
+import { locationOf, seedWorldNodes } from '@/testing/world';
+
+const encounter = ensureEncounter({
+  id: 'wolf' as EncounterId,
+  name: 'Wolf',
+});
+
+function happening(
+  id: string,
+  edit: Partial<HappeningContent> = {},
+): HappeningContent {
+  return ensureHappening({
+    id: id as HappeningId,
+    name: id,
+    sprite: '0001',
+    encounterId: encounter.id,
+    maps: ['TestMap'],
+    ...edit,
+  });
+}
+
+let slots: Record<string, WorldNodeEntry>;
+
+function seedWorld(cap: number, happenings: HappeningContent[]): void {
+  seedContent([
+    encounter,
+    ensureRegion({
+      id: 'test' as RegionId,
+      name: 'Test',
+      mapName: 'TestMap',
+      happeningCap: cap,
+    }),
+    ...happenings,
+  ]);
+  slots = seedWorldNodes([
+    { name: 'Home', type: 'Kingdom', x: 0 },
+    { name: 'A', type: 'RandomEvent', x: 2 },
+    { name: 'B', type: 'RandomEvent', x: 4 },
+    { name: 'C', type: 'RandomEvent', x: 6 },
+  ]);
+}
+
+function seed(now: number, edit: (state: GameState) => void = () => {}) {
+  seedGamestate((state) => {
+    state.clock.numTicks = now;
+    state.world.currentLocation = locationOf(slots['Home']);
+    state.discoveredMaps = { TestMap: { foundAt: 1 } };
+    state.happenings.firstVisitDoneMaps = { TestMap: { foundAt: 1 } };
+    edit(state);
+  });
+}
+
+function activeIds(): string[] {
+  return Object.values(happeningsState().active).map((a) => a.happeningId);
+}
+
+describe('happeningsProcessTick', () => {
+  beforeEach(() => seedWorld(3, [happening('timed')]));
+
+  it('seeds the first roll without spawning anything', () => {
+    seed(1000);
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toEqual([]);
+    expect(happeningsState().nextRollTick).toBe(
+      1000 + HAPPENING_ROLL_INTERVAL_TICKS,
+    );
+  });
+
+  it('rolls from the timed pool once due, catching up from a stale tick', () => {
+    seed(1000, (state) => (state.happenings.nextRollTick = 10));
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toEqual(['timed']);
+    expect(happeningsState().nextRollTick).toBe(
+      1000 + HAPPENING_ROLL_INTERVAL_TICKS,
+    );
+  });
+
+  it('never spawns on an unvisited map', () => {
+    seed(1000, (state) => {
+      state.discoveredMaps = {};
+      state.happenings.nextRollTick = 10;
+    });
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toEqual([]);
+  });
+
+  it('skips the slot the party stands on', () => {
+    seedWorld(3, [happening('timed'), happening('b'), happening('c')]);
+    seed(1000, (state) => {
+      state.world.currentLocation = locationOf(slots['A']);
+      state.happenings.active[slots['B'].nodeName] = {
+        happeningId: 'b' as HappeningId,
+        spawnedAtTick: 0,
+      };
+      state.happenings.active[slots['C'].nodeName] = {
+        happeningId: 'c' as HappeningId,
+        spawnedAtTick: 0,
+      };
+      state.happenings.nextRollTick = 10;
+    });
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toEqual(['b', 'c']);
+  });
+});
+
+describe('first visit', () => {
+  it('places two candidates on a newly visited map and marks it done', () => {
+    seedWorld(
+      3,
+      ['a', 'b', 'c'].map((id) => happening(id, { firstVisit: true })),
+    );
+    seed(1000, (state) => (state.happenings.firstVisitDoneMaps = {}));
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toHaveLength(2);
+    expect(happeningsState().firstVisitDoneMaps['TestMap']).toBeDefined();
+  });
+
+  it("doesn't spend a pick on a candidate with no free slot", () => {
+    seedWorld(3, []);
+    seedWorld(3, [
+      happening('a', { firstVisit: true, slotNames: [slots['A'].nodeName] }),
+      happening('b', { firstVisit: true }),
+      happening('c', { firstVisit: true }),
+    ]);
+    seed(1000, (state) => {
+      state.happenings.firstVisitDoneMaps = {};
+      state.world.currentLocation = locationOf(slots['A']);
+    });
+    inTick(happeningsProcessTick);
+
+    expect(new Set(activeIds())).toEqual(new Set(['b', 'c']));
+  });
+
+  it('stops at the map cap', () => {
+    seedWorld(
+      1,
+      ['a', 'b', 'c'].map((id) => happening(id, { firstVisit: true })),
+    );
+    seed(1000, (state) => (state.happenings.firstVisitDoneMaps = {}));
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toHaveLength(1);
+  });
+});
+
+describe('triggered', () => {
+  const trigger = happening('trigger', {
+    spawnConditions: [{ kind: 'VisitMap', mapName: 'OtherMap' }],
+  });
+
+  it('waits for its spawn conditions, then spawns at once', () => {
+    seedWorld(3, [trigger]);
+    seed(1000);
+    inTick(happeningsProcessTick);
+    expect(activeIds()).toEqual([]);
+
+    seed(1000, (state) => {
+      state.discoveredMaps['OtherMap'] = { foundAt: 1 };
+    });
+    inTick(happeningsProcessTick);
+    expect(activeIds()).toEqual(['trigger']);
+  });
+});
+
+describe('expiry', () => {
+  function seedExpiring(
+    onExpire: HappeningContent['onExpire'],
+    edit: (state: GameState) => void = () => {},
+  ) {
+    seedWorld(3, [happening('brief', { lifetime: 10, onExpire })]);
+    seed(1000, (state) => {
+      state.happenings.nextRollTick = 10;
+      state.happenings.active[slots['A'].nodeName] = {
+        happeningId: 'brief' as HappeningId,
+        spawnedAtTick: 900,
+      };
+      edit(state);
+    });
+    inTick(happeningsProcessTick);
+  }
+
+  it('removes a Remove happening for the run', () => {
+    seedExpiring('Remove');
+    expect(activeIds()).toEqual([]);
+    expect(happeningsState().removed['brief' as HappeningId]).toBeDefined();
+  });
+
+  it('frees a ReturnToPool happening without rerolling it the same tick', () => {
+    seedExpiring('ReturnToPool');
+    expect(activeIds()).toEqual([]);
+    expect(happeningsState().removed['brief' as HappeningId]).toBeUndefined();
+  });
+
+  it('waits while the party is fighting there', () => {
+    seedExpiring('Remove', (state) => {
+      state.world.combat = { locationName: slots['A'].nodeName } as Combat;
+    });
+    expect(activeIds()).toEqual(['brief']);
+  });
+
+  it('waits while the party is travelling to it', () => {
+    seedExpiring('Remove', (state) => {
+      state.world.travel.destinationNodeName = slots['A'].nodeName;
+    });
+    expect(activeIds()).toEqual(['brief']);
+  });
+});

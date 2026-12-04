@@ -46,6 +46,7 @@ export const WORLD_NODE_TYPES = [
   'ExchangeNode',
   'TeleportNode',
   'CollectibleGate',
+  'RandomEvent',
 ] as const;
 
 export type WorldNodeType = (typeof WORLD_NODE_TYPES)[number];

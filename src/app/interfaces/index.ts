@@ -37,6 +37,8 @@ export type * from './content-jobability';
 export type * from './content-jobability.ui';
 export type * from './content-monster';
 export type * from './content-node-override';
+export type * from './content-happening';
+export type * from './happening';
 export type * from './content-region';
 export type * from './content-rumor';
 export type * from './content-seatboon';

@@ -28,7 +28,7 @@ export function townWorkerTravelPath(
     toNodeName,
     canUseTeleports,
     false,
-    false,
+    'AvoidExceptHappenings',
     'None',
   );
 }

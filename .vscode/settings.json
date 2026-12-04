@@ -29,6 +29,7 @@
     "./schemas/exchangenode.schema.json": "gamedata/exchangenode/**/*.yml",
     "./schemas/gathering.schema.json": "gamedata/gathering/**/*.yml",
     "./schemas/globaleffect.schema.json": "gamedata/globaleffect/**/*.yml",
+    "./schemas/happening.schema.json": "gamedata/happening/**/*.yml",
     "./schemas/item.schema.json": "gamedata/item/**/*.yml",
     "./schemas/job.schema.json": "gamedata/job/**/*.yml",
     "./schemas/jobability.schema.json": "gamedata/jobability/**/*.yml",

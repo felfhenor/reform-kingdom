@@ -1,0 +1,147 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
+import {
+  HAPPENING_FIRST_VISIT_PICKS,
+  HAPPENING_ROLL_INTERVAL_TICKS,
+} from '@helpers/config';
+import { getEntry } from '@helpers/content/content';
+import { timerTicksElapsed } from '@helpers/engine/timer';
+import { happeningConditionsMet } from '@helpers/happening/happening-condition';
+import {
+  happeningsAll,
+  isHappeningTimed,
+  isHappeningTriggered,
+} from '@helpers/happening/happening-content';
+import {
+  happeningPlaceableMaps,
+  happeningRarityWeight,
+  happeningSlotPick,
+  happeningSlotPickOnMap,
+  happeningTimedPick,
+  isHappeningAvailable,
+} from '@helpers/happening/happening-pick';
+import {
+  happeningBlockedSlots,
+  happeningFreeSlot,
+  happeningSpawn,
+} from '@helpers/happening/happening-spawn';
+import { rngChoiceWeighted } from '@helpers/rng';
+import { gamestate, updateGamestate } from '@helpers/state-game';
+import type { HappeningContent, HappeningId } from '@interfaces';
+
+// Deferred while the party fights there or is headed there, so a trip never arrives at nothing.
+function happeningsExpire(now: number): Set<HappeningId> {
+  const { happenings, world } = gamestate();
+  const expired = new Set<HappeningId>();
+
+  Object.entries(happenings.active).forEach(([slotName, active]) => {
+    const happening = getEntry<HappeningContent>(active.happeningId);
+    if (happening) {
+      if (happening.lifetime <= 0) return;
+      if (now < active.spawnedAtTick + happening.lifetime) return;
+      if (world.combat?.locationName === slotName) return;
+      if (world.travel.destinationNodeName === slotName) return;
+    }
+
+    expired.add(active.happeningId);
+    happeningFreeSlot(slotName, happening?.onExpire !== 'ReturnToPool');
+  });
+
+  return expired;
+}
+
+function happeningCandidates(
+  skip: Set<HappeningId>,
+  filter: (happening: HappeningContent) => boolean,
+): HappeningContent[] {
+  const state = gamestate();
+  return happeningsAll().filter(
+    (happening) =>
+      !skip.has(happening.id) &&
+      filter(happening) &&
+      isHappeningAvailable(state, happening),
+  );
+}
+
+function happeningsSpawnTriggered(skip: Set<HappeningId>): void {
+  const blocked = happeningBlockedSlots();
+  happeningCandidates(skip, isHappeningTriggered).forEach((happening) => {
+    if (!happeningConditionsMet(gamestate(), happening.spawnConditions)) return;
+
+    const slot = happeningSlotPick(gamestate(), happening, blocked);
+    if (slot) happeningSpawn(happening, slot);
+  });
+}
+
+function happeningsSpawnFirstVisitOn(
+  mapName: string,
+  skip: Set<HappeningId>,
+): void {
+  const blocked = happeningBlockedSlots();
+  let candidates = happeningCandidates(
+    skip,
+    (happening) => happening.firstVisit && happening.maps.includes(mapName),
+  );
+
+  let placed = 0;
+  while (placed < HAPPENING_FIRST_VISIT_PICKS) {
+    const happening = rngChoiceWeighted(candidates, happeningRarityWeight);
+    if (!happening) return;
+
+    candidates = candidates.filter((other) => other !== happening);
+    const slot = happeningSlotPickOnMap(
+      gamestate(),
+      happening,
+      mapName,
+      blocked,
+    );
+    if (!slot) continue;
+
+    happeningSpawn(happening, slot);
+    placed++;
+  }
+}
+
+function happeningsSpawnFirstVisit(skip: Set<HappeningId>): void {
+  const { discoveredMaps, happenings } = gamestate();
+  Object.keys(discoveredMaps)
+    .filter((mapName) => !ledgerHas(happenings.firstVisitDoneMaps, mapName))
+    .forEach((mapName) => {
+      happeningsSpawnFirstVisitOn(mapName, skip);
+      updateGamestate((state) => {
+        ledgerMark(state.happenings.firstVisitDoneMaps, mapName);
+        return state;
+      });
+    });
+}
+
+function happeningsRollTimed(now: number, skip: Set<HappeningId>): void {
+  const { nextRollTick } = gamestate().happenings;
+  if (nextRollTick > 0 && now < nextRollTick) return;
+
+  updateGamestate((state) => {
+    state.happenings.nextRollTick =
+      Math.max(nextRollTick, now) + HAPPENING_ROLL_INTERVAL_TICKS;
+    return state;
+  });
+  if (nextRollTick === 0) return;
+
+  const blocked = happeningBlockedSlots();
+  const state = gamestate();
+  const candidates = happeningCandidates(skip, isHappeningTimed).filter(
+    (happening) => happeningPlaceableMaps(state, happening, blocked).length > 0,
+  );
+  const happening = happeningTimedPick(candidates);
+  const slot = happening
+    ? happeningSlotPick(state, happening, blocked)
+    : undefined;
+  if (happening && slot) happeningSpawn(happening, slot);
+}
+
+export function happeningsProcessTick(): void {
+  const now = timerTicksElapsed();
+  const expired = happeningsExpire(now);
+
+  happeningsSpawnTriggered(expired);
+  happeningsSpawnFirstVisit(expired);
+  happeningsRollTimed(now, expired);
+}

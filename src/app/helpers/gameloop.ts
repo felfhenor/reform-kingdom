@@ -11,6 +11,7 @@ import { encounterRandomProcessTick } from '@helpers/encounter/encounter-random-
 import { discordUpdateStatus } from '@helpers/engine/discord';
 import { timerLastSaveTick, timerTicksElapsed } from '@helpers/engine/timer';
 import { gameloopReportDuration } from '@helpers/gameloop-slow';
+import { happeningsProcessTick } from '@helpers/happening/happening-tick';
 import { globalEffectsProcessTick } from '@helpers/hero/global-effects';
 import { jobAbilityRegenProcessTick } from '@helpers/hero/job-ability-regen';
 import { restingProcessTick } from '@helpers/hero/resting';
@@ -101,6 +102,7 @@ export async function gameloop(totalTicks: number): Promise<void> {
       worldNodeDevelopmentProcessTick();
       gatheringProcessTick();
       encounterRandomProcessTick();
+      happeningsProcessTick();
       caravanProcessTick();
       commissionProcessTick();
       autoModeProcessTick();

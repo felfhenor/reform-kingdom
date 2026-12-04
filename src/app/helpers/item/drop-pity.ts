@@ -1,4 +1,5 @@
 import { COMBAT_DROP_PITY_PERCENT_PER_MISS } from '@helpers/config';
+import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import {
   combatDropChanceBonus,
   isDropRollable,
@@ -25,7 +26,7 @@ export function dropPityKey(nodeName: string, reward: RewardIdentity): string {
 export function dropPityKeyIsValid(key: string): boolean {
   const [nodeName] = key.split('|');
   const entry = worldNodeByName(nodeName);
-  if (!entry) return false;
+  if (!entry || isRandomEventSlot(entry)) return false;
 
   return worldNodeAllCompletionRewards(entry).some(
     (reward) => dropPityKey(nodeName, reward) === key,

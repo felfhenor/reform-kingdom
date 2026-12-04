@@ -13,6 +13,7 @@ import {
 import { farmNodeRewardQuantity } from '@helpers/decree/decree-farm-node';
 import { decreeRouteTo } from '@helpers/decree/decree-route';
 import { riskBandForLevelRange } from '@helpers/engine/risk-band';
+import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import { isPartyAtFullEnergy, isPartyAtFullHealth } from '@helpers/hero/party';
 import { partyMinLevel } from '@helpers/item/gathering';
 import { getMaterialQuantity } from '@helpers/item/materials';
@@ -71,6 +72,7 @@ function canStopEnRoute(
   entry: WorldNodeEntry,
   riskTolerance: DecreeRiskLevel,
 ): boolean {
+  if (isRandomEventSlot(entry)) return false;
   if (!isWorldNodeVisible(entry) || !isWorldNodeGateOpen(entry)) return false;
   if (worldNodeGathering(entry) || worldNodeEncounterRandom(entry)) {
     return false;

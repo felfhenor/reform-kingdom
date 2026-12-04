@@ -8,6 +8,9 @@ export type TravelStepKind = 'Move' | 'Teleport';
 // Which outposts act as hops: none, the save's +5 ones, or every Outpost node as if +5 (content-only tooling).
 export type OutpostRouting = 'None' | 'Unlocked' | 'AllMaxed';
 
+// Which node tiles a path may cross: the party treats occupied happening slots as nodes, workers walk over them.
+export type PathNodeRule = 'Avoid' | 'AvoidExceptHappenings' | 'PassThrough';
+
 export type TravelStep = {
   kind: TravelStepKind;
   mapName: string;

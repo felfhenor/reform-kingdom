@@ -1,0 +1,85 @@
+import { ensureEncounter } from '@helpers/content/ensure-encounternode';
+import { ensureHappening } from '@helpers/content/ensure-happening';
+import { ensureRegion } from '@helpers/content/ensure-region';
+import { nodeNameText } from '@helpers/i18n/i18n-content';
+import { findInMapPath } from '@helpers/pathfinding/pathfinding';
+import { worldNodeInteractionKind } from '@helpers/world-node/world-node-status';
+import {
+  isWorldNodeCollectibleGateMet,
+  worldNodeEncounter,
+} from '@helpers/world-node/world-nodes';
+import type {
+  EncounterId,
+  HappeningId,
+  PathNodeRule,
+  RegionId,
+  WorldNodeEntry,
+} from '@interfaces';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import { seedContent } from '@/testing/content';
+import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
+
+const encounter = ensureEncounter({ id: 'wolf' as EncounterId, name: 'Wolf' });
+const wolves = ensureHappening({
+  id: 'wolves' as HappeningId,
+  name: 'Wolf Pack',
+  encounterId: encounter.id,
+});
+
+const vale = ensureRegion({
+  id: 'vale' as RegionId,
+  name: 'Test Vale',
+  mapName: 'TestMap',
+});
+
+let slot: WorldNodeEntry;
+
+function occupy(): void {
+  seedGamestate((state) => {
+    state.happenings.active[slot.nodeName] = {
+      happeningId: wolves.id,
+      spawnedAtTick: 0,
+    };
+  });
+}
+
+beforeEach(() => {
+  seedContent([encounter, wolves, vale]);
+  slot = seedWorldNodes([{ name: 'Random Event', type: 'RandomEvent', x: 2 }])[
+    'Random Event'
+  ];
+  seedGamestate();
+});
+
+describe('RandomEvent slots', () => {
+  it('get a unique name from their map and object id', () => {
+    expect(slot.nodeName).toBe('RandomEvent:TestMap:1');
+  });
+
+  it('are hidden and resolve to nothing while empty', () => {
+    expect(isWorldNodeCollectibleGateMet(slot)).toBe(false);
+    expect(worldNodeEncounter(slot)).toBeUndefined();
+    expect(worldNodeInteractionKind(slot)).toBeUndefined();
+    expect(nodeNameText(slot.nodeName)).toBe('Test Vale');
+  });
+
+  it("act as their happening's encounter while occupied", () => {
+    occupy();
+    expect(isWorldNodeCollectibleGateMet(slot)).toBe(true);
+    expect(worldNodeEncounter(slot)?.id).toBe(encounter.id);
+    expect(worldNodeInteractionKind(slot)).toBe('Explore');
+    expect(nodeNameText(slot.nodeName)).toBe('Wolf Pack');
+  });
+
+  it("only block the party's path, and only while occupied", () => {
+    const across = (rule: PathNodeRule) =>
+      findInMapPath('TestMap', { x: 1, y: 0 }, { x: 3, y: 0 }, rule);
+    expect(across('Avoid')?.length).toBe(2);
+
+    occupy();
+    expect(across('Avoid')?.length).toBeGreaterThan(2);
+    expect(across('AvoidExceptHappenings')?.length).toBe(2);
+  });
+});

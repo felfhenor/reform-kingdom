@@ -1,10 +1,13 @@
 import { getEntry } from '@helpers/content/content';
 import { contentShortNameEnglish } from '@helpers/content/content-short-name';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { i18nContent, i18nNodes } from '@helpers/i18n/i18n';
 import {
   i18nContentFields,
   i18nContentFieldText,
 } from '@helpers/i18n/i18n-fields';
+import { regionNameForMap } from '@helpers/lore/region-intro';
+import { randomEventSlotMapName } from '@helpers/maps';
 import type { I18nContentFields, IsContentItem, JobContent } from '@interfaces';
 
 // Keyed by English name; `name` itself stays English because content and saves reference it.
@@ -69,6 +72,15 @@ export function contentDescription(entry: IsContentItem): string {
   return contentText(entry, 'description');
 }
 
+// A RandomEvent slot goes by its happening's name, or by its region while empty.
+export function slotDisplayName(nodeName: string): string | undefined {
+  const mapName = randomEventSlotMapName(nodeName);
+  if (!mapName) return undefined;
+
+  const happening = happeningAtSlot(nodeName);
+  return happening ? contentName(happening) : regionNameForMap(mapName);
+}
+
 export function nodeNameText(nodeName: string): string {
-  return i18nNodes()[nodeName] ?? nodeName;
+  return slotDisplayName(nodeName) ?? i18nNodes()[nodeName] ?? nodeName;
 }

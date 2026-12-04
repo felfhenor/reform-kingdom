@@ -70,7 +70,7 @@ export function kingdomOneWayTicks(
     nodeName,
     allowTeleport,
     true,
-    false,
+    'AvoidExceptHappenings',
     outpostRouting,
   );
   return path ? travelPathBaseTotalTicks(path, kingdom) : undefined;

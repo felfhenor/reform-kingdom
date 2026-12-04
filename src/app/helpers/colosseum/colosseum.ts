@@ -2,6 +2,7 @@ import { combatRollAmbush } from '@helpers/combat/combat-ambush';
 import { getEntry } from '@helpers/content/content';
 import { encounterCreateFightCombat } from '@helpers/encounter/encounter';
 import { exploreDifficultyTier } from '@helpers/engine/difficulty-tier';
+import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import { characterReclassedTo } from '@helpers/hero/character-reclass';
 import { characterStats } from '@helpers/hero/party';
 import { contentNameById } from '@helpers/i18n/i18n-content';
@@ -35,7 +36,9 @@ function colosseumEncounterOption(
   level: number,
 ): ColosseumEncounterOption[] {
   const node = worldNodeByName(nodeName);
-  const encounter = node ? worldNodeEncounter(node) : undefined;
+  if (!node || isRandomEventSlot(node)) return [];
+
+  const encounter = worldNodeEncounter(node);
   if (!encounter) return [];
 
   const tier = exploreDifficultyTier(encounter.levelRange, level);
