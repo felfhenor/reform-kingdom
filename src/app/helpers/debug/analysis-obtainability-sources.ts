@@ -107,7 +107,7 @@ function sourcesAddTrades(
   );
   entriesOf<ExchangeNodeContent>('exchangenode').forEach((node) =>
     node.exchanges.forEach((exchange) => {
-      if (exchange.kind === 'Equipment')
+      if (exchange.kind === 'Equipment' || exchange.kind === 'Reward')
         addIfPresent(sources.equipment, exchange.output.equipmentId);
       else if (exchange.kind === 'Collectible')
         addIfPresent(sources.collectibles, exchange.output.collectibleId);

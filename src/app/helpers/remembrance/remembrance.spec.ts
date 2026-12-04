@@ -138,6 +138,26 @@ describe('remembrance discovery categories', () => {
     expect(remembranceCollectibles()).toMatchObject({ current: 0, max: 1 });
   });
 
+  it('leaves happening reward equipment out of the total', () => {
+    seedContent([
+      ensureEquipment({ id: swordId, name: 'Sword' }),
+      ensureEquipment({ id: crownId, name: 'Crown' }),
+      ensureExchangeNode({
+        id: 'dig' as ExchangeNodeId,
+        name: 'Dig',
+        exchanges: [
+          {
+            kind: 'Reward',
+            output: { equipmentId: crownId },
+            costs: [{ itemId: oreId, required: 1 }],
+          },
+        ],
+      }),
+    ]);
+
+    expect(remembranceEquipment()).toMatchObject({ current: 0, max: 1 });
+  });
+
   it('leaves unobtainable content out of the total', () => {
     seedGamestate((state) => ledgerMark(state.discoveredMaterials, oreId));
 

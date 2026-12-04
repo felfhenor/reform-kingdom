@@ -1,5 +1,5 @@
 import { getEntriesByType } from '@helpers/content/content';
-import type { HappeningContent } from '@interfaces';
+import type { HappeningActive, HappeningContent } from '@interfaces';
 
 export function happeningsAll(): HappeningContent[] {
   return getEntriesByType<HappeningContent>('happening');
@@ -19,4 +19,14 @@ export function isHappeningTriggered(happening: HappeningContent): boolean {
 
 export function isHappeningTimed(happening: HappeningContent): boolean {
   return !isHappeningTriggered(happening) && !happening.firstVisit;
+}
+
+// Undefined for a happening that stays until resolved.
+export function happeningTicksLeft(
+  happening: HappeningContent,
+  active: HappeningActive,
+  now: number,
+): number | undefined {
+  if (happening.lifetime <= 0) return undefined;
+  return Math.max(0, active.spawnedAtTick + happening.lifetime - now);
 }

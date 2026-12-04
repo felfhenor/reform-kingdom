@@ -4,7 +4,12 @@ import {
   ensureContent,
   hasContentInitializer,
 } from '@helpers/content/content-initializers';
-import type { ContentType, IsContentItem } from '@interfaces';
+import type {
+  AtlasedImage,
+  ContentType,
+  HasAnimation,
+  IsContentItem,
+} from '@interfaces';
 import { isArray, mergeWith } from 'es-toolkit/compat';
 
 const _allIdsByName = signal<Map<string, string>>(new Map());
@@ -171,4 +176,15 @@ export function contentPatch(
 // For migrations: a saved id that no longer resolves was renamed or removed from gamedata.
 export function contentExists(id: string): boolean {
   return !!getEntry(id);
+}
+
+// Animated sheets (monsters, jobs) keep each sprite's frame count on the content that owns it.
+export function spriteFrameCount(
+  spritesheet: AtlasedImage,
+  sprite: string,
+): number {
+  const owner = getEntriesByType<Partial<HasAnimation>>(
+    spritesheet as ContentType,
+  ).find((entry) => entry.sprite === sprite);
+  return owner?.frames ?? 1;
 }

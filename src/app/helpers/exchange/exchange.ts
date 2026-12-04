@@ -8,6 +8,7 @@ import {
 } from '@helpers/happening/happening-slot';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
+import { applyResolvedDropToState } from '@helpers/item/loot';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import {
   stateCanAffordCost,
@@ -105,9 +106,10 @@ export function exchangeIsOffered(
   state: GameState,
   exchange: ExchangeNodeExchange,
 ): boolean {
-  return exchange.kind === 'Collectible'
-    ? exchangeIsCollectibleStocked(state, exchange)
-    : exchangeHasInput(state, exchange);
+  if (exchange.kind === 'Collectible') {
+    return exchangeIsCollectibleStocked(state, exchange);
+  }
+  return exchange.kind === 'Reward' || exchangeHasInput(state, exchange);
 }
 
 // A merchant's gold-priced stock shows (unaffordable) before the player can pay.
@@ -145,6 +147,17 @@ export function exchangeEdictRewardRequiredEdicts(): Map<
 // Their stock depends on the Legacy, so they sit outside Remembrance.
 export function exchangeEdictRewardCollectibleIds(): Set<CollectibleId> {
   return new Set(exchangeEdictRewardRequiredEdicts().keys());
+}
+
+// Each run grants only one of a choice of happening rewards, so these sit outside Remembrance.
+export function exchangeRewardEquipmentIds(): Set<EquipmentId> {
+  return new Set(
+    getEntriesByType<ExchangeNodeContent>('exchangenode').flatMap((node) =>
+      node.exchanges.flatMap((exchange) =>
+        exchange.kind === 'Reward' ? [exchange.output.equipmentId] : [],
+      ),
+    ),
+  );
 }
 
 // Non-edict collectibles are always available; edict rewards only when this run's Legacy cleared one of their edicts.
@@ -239,6 +252,24 @@ export function applyCollectibleExchange(
 
   worldNodeSpendCost(state, exchange.costs);
   applyCollectibleGrant(state, exchange.output.collectibleId, 1);
+  happeningResolveInState(state, nodeName);
+
+  return 'ok';
+}
+
+export function applyRewardExchange(
+  state: GameState,
+  nodeName: string,
+  exchangeIndex: number,
+): ExchangeResult {
+  const exchange = exchangeAt(nodeName, exchangeIndex, 'Reward');
+  if (!exchange) return 'invalid';
+  if (!exchangeCanAfford(state, exchange)) return 'unaffordable';
+
+  const drop = { kind: 'Equipment' as const, ...exchange.output };
+  if (!applyResolvedDropToState(state, drop)) return 'full';
+
+  worldNodeSpendCost(state, exchange.costs);
   happeningResolveInState(state, nodeName);
 
   return 'ok';

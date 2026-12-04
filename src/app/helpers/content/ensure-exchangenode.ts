@@ -56,6 +56,14 @@ export function ensureExchangeNodeExchange(
     };
   }
 
+  if (exchange.kind === 'Reward') {
+    return {
+      kind: 'Reward',
+      output: ensureEquipmentTarget(exchange.output),
+      costs,
+    };
+  }
+
   if (exchange.kind === 'Item') {
     return {
       kind: 'Item',

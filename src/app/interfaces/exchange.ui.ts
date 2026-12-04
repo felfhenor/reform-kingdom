@@ -34,8 +34,9 @@ export type ExchangeItemRow = {
   owned: number;
 };
 
-export type ExchangeCollectibleRow = {
-  kind: 'Collectible';
+// A collectible or equipment output with no input to show.
+export type ExchangeOutputRow = {
+  kind: 'Collectible' | 'Reward';
   exchangeIndex: number;
   display: ItemPreviewDisplay;
   costs: CostItem[];
@@ -44,7 +45,7 @@ export type ExchangeCollectibleRow = {
 };
 
 export type ExchangeRow =
-  ExchangeEquipmentRow | ExchangeItemRow | ExchangeCollectibleRow;
+  ExchangeEquipmentRow | ExchangeItemRow | ExchangeOutputRow;
 
 // One accepted input, shown when the player has nothing to exchange; masked until discovered.
 export type ExchangeInputHint = {

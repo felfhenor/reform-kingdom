@@ -1,5 +1,6 @@
 import { ledgerHas } from '@felfhenor/core';
 import { happeningConditionsMet } from '@helpers/happening/happening-condition';
+import { isHappeningTriggered } from '@helpers/happening/happening-content';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoiceWeighted } from '@helpers/rng';
 import { worldNodesOfType } from '@helpers/world-node/world-nodes';
@@ -62,6 +63,17 @@ export function isMapUnderHappeningCap(
   return occupiedSlotsOnMap(state, mapName).length < cap;
 }
 
+// Triggered happenings skip the cap, so one waiting on a key item always appears.
+function hasRoomFor(
+  state: GameState,
+  happening: HappeningContent,
+  mapName: string,
+): boolean {
+  return (
+    isHappeningTriggered(happening) || isMapUnderHappeningCap(state, mapName)
+  );
+}
+
 function freeSlotsFor(
   state: GameState,
   happening: HappeningContent,
@@ -77,7 +89,7 @@ function freeSlotsFor(
   );
 }
 
-// Only visited maps under their cap with a free slot this happening may use.
+// Only visited maps with room and a free slot this happening may use.
 export function happeningPlaceableMaps(
   state: GameState,
   happening: HappeningContent,
@@ -86,7 +98,7 @@ export function happeningPlaceableMaps(
   return uniq(happening.maps).filter(
     (mapName) =>
       ledgerHas(state.discoveredMaps, mapName) &&
-      isMapUnderHappeningCap(state, mapName) &&
+      hasRoomFor(state, happening, mapName) &&
       freeSlotsFor(state, happening, mapName, blocked).length > 0,
   );
 }
@@ -118,7 +130,7 @@ export function happeningSlotPickOnMap(
   mapName: string,
   blocked: Set<string>,
 ): WorldNodeEntry | undefined {
-  if (!isMapUnderHappeningCap(state, mapName)) return undefined;
+  if (!hasRoomFor(state, happening, mapName)) return undefined;
 
   return happeningSpreadSlotPick(
     freeSlotsFor(state, happening, mapName, blocked),

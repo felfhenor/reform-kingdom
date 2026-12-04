@@ -8,6 +8,7 @@ import { timerTicksElapsed } from '@helpers/engine/timer';
 import { happeningConditionsMet } from '@helpers/happening/happening-condition';
 import {
   happeningsAll,
+  happeningTicksLeft,
   isHappeningTimed,
   isHappeningTriggered,
 } from '@helpers/happening/happening-content';
@@ -27,11 +28,7 @@ import {
 import { rngChoiceWeighted } from '@helpers/rng';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import { isPartyAtNode } from '@helpers/world';
-import type {
-  HappeningActive,
-  HappeningContent,
-  HappeningId,
-} from '@interfaces';
+import type { HappeningContent, HappeningId } from '@interfaces';
 
 // Held while the party fights there, is headed there or stands there, so nothing vanishes mid-visit.
 function isHappeningHeld(slotName: string): boolean {
@@ -40,16 +37,6 @@ function isHappeningHeld(slotName: string): boolean {
     isPartyAtNode(slotName) ||
     world.combat?.locationName === slotName ||
     world.travel.destinationNodeName === slotName
-  );
-}
-
-function isHappeningTimedOut(
-  happening: HappeningContent,
-  active: HappeningActive,
-  now: number,
-): boolean {
-  return (
-    happening.lifetime > 0 && now >= active.spawnedAtTick + happening.lifetime
   );
 }
 
@@ -73,7 +60,7 @@ function happeningsExpire(now: number): Set<HappeningId> {
       if (happening && isHappeningHeld(slotName)) return;
 
       const timedOut =
-        !!happening && isHappeningTimedOut(happening, active, now);
+        !!happening && happeningTicksLeft(happening, active, now) === 0;
       if (happening && !timedOut && !isHappeningStale(happening)) return;
 
       expired.add(active.happeningId);

@@ -29,4 +29,8 @@ describe('nodeAnimationFrameIndex', () => {
       nodeAnimationFrameIndex(NODE_ANIMATION_CYCLE_MS - 0.001, 4, 0.999),
     ).toBeLessThan(4);
   });
+
+  it('takes its cycle length from the caller', () => {
+    expect(nodeAnimationFrameIndex(250, 4, 0, 400)).toBe(2);
+  });
 });

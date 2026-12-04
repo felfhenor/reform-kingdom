@@ -51,7 +51,7 @@
                 </span>
               }
             </div>
-          } @else if (row.kind === 'Collectible') {
+          } @else if (row.kind === 'Collectible' || row.kind === 'Reward') {
             <app-tooltip-item-preview #preview [display]="row.display" />
             <div
               class="ff-focus-tip flex min-w-0 flex-[2] items-center gap-4 cursor-default"
@@ -73,7 +73,7 @@
                 }
               </div>
             </div>
-          } @else {
+          } @else if (row.kind === 'Item') {
             <div class="flex-2 flex gap-2 items-center">
               <div class="max-w-[32px]">
                 @let cost = itemInput(row);

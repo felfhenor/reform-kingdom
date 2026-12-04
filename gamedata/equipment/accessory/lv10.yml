@@ -71,3 +71,17 @@
 
   elementalResistances:
     Earth: 5
+
+- id: 95ee2282-2e41-406b-b448-c4c03d4d974a
+  name: Buried Captain's Compass
+  description: A compass found, buried underground, pointed to by a partially-torn map.
+  rarity: Rare
+  levelRequirement: 14
+  type: Accessory
+  sprite: '0335'
+  slots: 1
+  baseStats:
+    Strength: 4.7
+    Agility: 4.6
+    Vitality: 3.2
+    Health: 30

@@ -1,0 +1,76 @@
+- id: 89ceba14-24c8-487d-915d-a794a79dc096
+  name: Trophy Hunter Trades
+  description: A local trophy hunter is seeking a unique trophy for his collection.
+  background: swamp-tusks
+  emptyText: You have nothing to trade.
+  actionLabel: Trade
+
+  exchanges:
+    - kind: Reward
+      output:
+        equipmentId: Warchief's Signet
+      costs:
+        - itemId: Warband Signet
+          required: 1
+
+- id: 8493ce91-3223-4d37-af21-234cb2d8f12a
+  name: Shamanic Offerings
+  description: A wandering shaman seeks to improve items of specific cultural heritage.
+  background: swamp-tusks
+  emptyText: You have nothing to trade.
+  actionLabel: Offer
+
+  exchanges:
+    - kind: Reward
+      output:
+        equipmentId: Shamanic Charm
+      costs:
+        - itemId: Warband Signet
+          required: 1
+
+- id: 32bf6108-21e1-43cc-84cd-366b957cbb87
+  name: Cartographer Trades
+  description: A shady cartographer has items for trade. Maps. They're maps.
+  background: field-terrace
+  emptyText: You have nothing to buy.
+  actionLabel: Buy
+
+  exchanges:
+    - kind: Item
+      input:
+        itemId: Gold Coin
+        required: 1500
+      output:
+        itemId: Torn Treasure Map
+        quantity: 1
+      costs: []
+
+- id: 28edc025-febb-4429-a110-1d503c3ce2ee
+  name: Old Wergen
+  description: A marked location on your treasure map.
+  background: field-terrace
+  emptyText: You have nothing to dig for.
+  actionLabel: Dig
+
+  exchanges:
+    - kind: Reward
+      output:
+        equipmentId: Prospector's Lucky Coin
+      costs:
+        - itemId: Torn Treasure Map
+          required: 1
+
+- id: 91803676-ea50-4b1e-aff9-d39010d25fe8
+  name: Suspicious Hole
+  description: A marked location on your treasure map.
+  background: field-terrace
+  emptyText: You have nothing to dig for.
+  actionLabel: Dig
+
+  exchanges:
+    - kind: Reward
+      output:
+        equipmentId: Buried Captain's Compass
+      costs:
+        - itemId: Torn Treasure Map
+          required: 1

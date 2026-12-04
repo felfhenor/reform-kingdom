@@ -5,7 +5,8 @@ export function nodeAnimationFrameIndex(
   nowMs: number,
   frameCount: number,
   phase: number,
+  cycleMs = NODE_ANIMATION_CYCLE_MS,
 ): number {
-  const cycles = nowMs / NODE_ANIMATION_CYCLE_MS + phase;
+  const cycles = nowMs / cycleMs + phase;
   return Math.floor((cycles - Math.floor(cycles)) * frameCount);
 }

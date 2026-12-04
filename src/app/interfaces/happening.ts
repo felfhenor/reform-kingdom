@@ -9,7 +9,7 @@ export type HappeningActive = {
 export type GameStateHappenings = {
   // Keyed by RandomEvent slot node name.
   active: Record<string, HappeningActive>;
-  // Never picked again this run: resolved, or expired with onExpire Remove.
+  // Never picked again this run: resolved or expired with Remove.
   removed: Ledger<HappeningId>;
   resolved: Ledger<HappeningId>;
   // Maps whose first-visit picks have been placed.

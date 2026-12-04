@@ -74,3 +74,16 @@
 
   elementalResistances:
     Earth: 5
+
+- id: 360195a9-05ce-401b-853a-12deaba085be
+  name: Warchief's Signet
+  description: 'A powerful ring gotten through exchange of orcish trinkets.'
+  levelRequirement: 15
+  rarity: Rare
+  type: Ring
+  sprite: '0337'
+  slots: 1
+  baseStats:
+    Strength: 4.5
+    Vitality: 4.5
+    Health: 40

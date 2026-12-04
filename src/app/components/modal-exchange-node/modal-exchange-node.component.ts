@@ -31,9 +31,9 @@ import {
   exchangeInputHints,
   exchangeNodeActionLabel,
   exchangeNodeEmptyText,
-  exchangePerformCollectible,
   exchangePerformEquipment,
   exchangePerformItem,
+  exchangePerformOutput,
   exchangeRows,
 } from '@helpers/exchange/exchange.ui';
 import { getMaterialQuantity } from '@helpers/index';
@@ -144,9 +144,9 @@ export class ModalExchangeNodeComponent {
     if (row.kind === 'Equipment') {
       return exchangePerformEquipment(nodeName, row.exchangeIndex, row.item.id);
     }
-    if (row.kind === 'Collectible') {
-      return exchangePerformCollectible(nodeName, row.exchangeIndex);
+    if (row.kind === 'Item') {
+      return exchangePerformItem(nodeName, row.exchangeIndex);
     }
-    return exchangePerformItem(nodeName, row.exchangeIndex);
+    return exchangePerformOutput(nodeName, row.exchangeIndex);
   }
 }

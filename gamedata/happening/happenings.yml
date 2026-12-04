@@ -1,1 +1,103 @@
-[]
+- id: c728466d-748c-43fd-a288-aee495187031
+  name: Roaming Orc Warband
+  kind: Fight
+  encounterId: Orc Warband Clash
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0040'
+  maps:
+    - Carrina
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Copperorc Retreat
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: Remove
+  announcement: An orc warband was sighted in Carrina.
+  leaveMessage: The orc warband moves on.
+
+- id: 1d013476-2695-42ee-89f2-352d0aa70b90
+  name: Orc Trophy Hunter
+  kind: Exchange
+  exchangeNodeId: Trophy Hunter Trades
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0008'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Warband Signet
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove
+
+- id: fe92d5e8-e232-46e1-a53b-1456d364590d
+  name: Wandering Shaman
+  kind: Exchange
+  exchangeNodeId: Shamanic Offerings
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0004'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Warband Signet
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove
+
+- id: f2dc21ae-dee4-4ecc-bbb5-f65d30826a7a
+  name: Shady Cartographer
+  kind: Exchange
+  exchangeNodeId: Cartographer Trades
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - Carrina
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Copperpan Cave
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: Remove
+  announcement: A shady cartographer has set up shop in Carrina.
+  leaveMessage: The shady cartographer vanishes from sight.
+
+- id: 28468381-801e-4129-9afb-9056417794e4
+  name: Wergen Dig Site
+  kind: Exchange
+  exchangeNodeId: Old Wergen
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0126'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Torn Treasure Map
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove
+
+- id: 2e79a1c8-7d42-4e7d-a8d4-b7228a1030c6
+  name: Suspicious Hole Dig Site
+  kind: Exchange
+  exchangeNodeId: Suspicious Hole
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0126'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Torn Treasure Map
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove

@@ -50,7 +50,6 @@ export function ensureHappening(
     id: happening.id ?? ('UNKNOWN' as HappeningId),
     name: happening.name ?? 'UNKNOWN',
     __type: 'happening',
-    description: happening.description ?? '',
     rarity: happening.rarity ?? 'Common',
     sprite: happening.sprite ?? '',
     kind: happening.kind ?? 'Fight',
@@ -70,6 +69,7 @@ export function ensureHappening(
     ),
     lifetime: happening.lifetime ?? 0,
     onExpire: happening.onExpire ?? 'Remove',
+    onResolve: happening.onResolve ?? 'Remove',
     announcement: happening.announcement ?? '',
     leaveMessage: happening.leaveMessage ?? '',
   };

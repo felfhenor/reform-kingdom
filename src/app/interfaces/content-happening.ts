@@ -6,7 +6,6 @@ import type { RegionId } from '@interfaces/content-region';
 import type { TaskRequirementStateBased } from '@interfaces/content-task';
 import type { HasRarity } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
-import type { HasDescription } from '@interfaces/traits';
 
 export type HappeningId = Branded<string, 'HappeningId'>;
 
@@ -51,7 +50,6 @@ export type HappeningCondition =
 
 // Placed into a free RandomEvent slot on one of `maps` until resolved.
 export type HappeningContent = IsContentItem &
-  HasDescription &
   HasRarity &
   HasSprite & {
     id: HappeningId;
@@ -81,6 +79,9 @@ export type HappeningContent = IsContentItem &
     // Ticks on the map before expiring; 0 stays until resolved.
     lifetime: number;
     onExpire: HappeningExpiry;
+
+    // When the fight is cleared or the trade is made.
+    onResolve: HappeningExpiry;
 
     // Notified wherever the party is on spawn; empty spawns quietly.
     announcement: string;

@@ -6,9 +6,13 @@ import {
   gatherDifficultyTier,
 } from '@helpers/engine/difficulty-tier';
 import { rangeLabel } from '@helpers/engine/leveled-range';
+import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
+import { happeningTicksLeft } from '@helpers/happening/happening-content';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { t } from '@helpers/i18n/i18n';
 import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { partyMinLevel } from '@helpers/item/gathering';
+import { happeningsState } from '@helpers/state-game';
 import { worldNodeCaravanTimerText } from '@helpers/world-node/world-node-caravan';
 import { worldNodeCaravanVisitedTraderName } from '@helpers/world-node/world-node-caravan.ui';
 import { worldNodeDevelopmentIsMaxLevel } from '@helpers/world-node/world-node-development';
@@ -64,6 +68,16 @@ export function worldNodeDifficultyTier(
 
 // Ignores hidden/discovered state - pixi-map-render.ts creates every label up front and toggles
 // visibility separately via `isWorldNodeVisible`, so discovery changes don't need a full re-render.
+function happeningTimerText(slotName: string): string | undefined {
+  const active = happeningsState().active[slotName];
+  const happening = happeningAtSlot(slotName);
+  const ticksLeft =
+    active && happening
+      ? happeningTicksLeft(happening, active, timerTicksElapsed())
+      : undefined;
+  return ticksLeft === undefined ? undefined : formatDuration(ticksLeft);
+}
+
 export function worldNodeLabelInfo(
   entry: WorldNodeEntry,
 ): WorldNodeLabelInfo | undefined {
@@ -97,6 +111,9 @@ export function worldNodeLabelInfo(
     const timerText = worldNodeExploreRandomTimerText(entry);
     if (timerText) lines.unshift(timerText);
   }
+
+  const happeningTimer = happeningTimerText(entry.nodeName);
+  if (happeningTimer) lines.unshift(happeningTimer);
 
   if (kind === 'Trade') {
     const timerText = worldNodeCaravanTimerText(entry);

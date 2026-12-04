@@ -1,6 +1,7 @@
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureHappening } from '@helpers/content/ensure-happening';
 import { ensureRegion } from '@helpers/content/ensure-region';
+import { happeningResolveInState } from '@helpers/happening/happening-slot';
 import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { findInMapPath } from '@helpers/pathfinding/pathfinding';
 import { worldNodeInteractionKind } from '@helpers/world-node/world-node-status';
@@ -10,6 +11,7 @@ import {
 } from '@helpers/world-node/world-nodes';
 import type {
   EncounterId,
+  HappeningContent,
   HappeningId,
   PathNodeRule,
   RegionId,
@@ -81,5 +83,32 @@ describe('RandomEvent slots', () => {
     occupy();
     expect(across('Avoid')?.length).toBeGreaterThan(2);
     expect(across('AvoidExceptHappenings')?.length).toBe(2);
+  });
+});
+
+describe('happeningResolveInState', () => {
+  function resolve(onResolve: HappeningContent['onResolve']) {
+    seedContent([encounter, ensureHappening({ ...wolves, onResolve }), vale]);
+    return seedGamestate((state) => {
+      state.happenings.active[slot.nodeName] = {
+        happeningId: wolves.id,
+        spawnedAtTick: 0,
+      };
+      happeningResolveInState(state, slot.nodeName);
+    }).happenings;
+  }
+
+  it('frees the slot and removes the happening for the run', () => {
+    const happenings = resolve('Remove');
+    expect(happenings.active).toEqual({});
+    expect(happenings.resolved[wolves.id]).toBeDefined();
+    expect(happenings.removed[wolves.id]).toBeDefined();
+  });
+
+  it('keeps a ReturnToPool happening in the pool, still marked resolved', () => {
+    const happenings = resolve('ReturnToPool');
+    expect(happenings.active).toEqual({});
+    expect(happenings.resolved[wolves.id]).toBeDefined();
+    expect(happenings.removed[wolves.id]).toBeUndefined();
   });
 });

@@ -41,8 +41,9 @@ import {
   PARTY_FORMATION_HISTORY_MAX_AGE_MS,
   PARTY_FORMATION_JITTER_MAX_TILES,
   PARTY_FORMATION_JITTER_MIN_TILES,
+  SPRITE_ANIMATION_FRAME_MS,
 } from '@helpers/config';
-import { getEntry } from '@helpers/content/content';
+import { getEntry, spriteFrameCount } from '@helpers/content/content';
 import { uiTextFontFamily, uiTextLetterSpacing } from '@helpers/engine/font.ui';
 import { gatherVfx$ } from '@helpers/engine/gather-vfx';
 import {
@@ -104,7 +105,10 @@ import {
   pixiNodeSprite,
   pixiTiledMapRender,
 } from '@helpers/pixi/pixi-map-render';
-import { pixiNodeAnimationsCreate } from '@helpers/pixi/pixi-node-animation.ui';
+import {
+  pixiNodeAnimationsCreate,
+  pixiSpriteAnimationCreate,
+} from '@helpers/pixi/pixi-node-animation.ui';
 import { pixiNodeForgottenSet } from '@helpers/pixi/pixi-node-forgotten.ui';
 import { pixiNodeRevealCreate } from '@helpers/pixi/pixi-node-reveal.ui';
 import { pixiNodeSparklesCreate } from '@helpers/pixi/pixi-node-sparkle.ui';
@@ -406,6 +410,7 @@ export class GamePlayWorldComponent implements OnDestroy {
   private nodeAnimations: PixiNodeAnimationUpdate[] = [];
   // The happening sprite each RandomEvent slot wrapper last showed.
   private slotSprites = new Map<string, string>();
+  private slotAnimations = new Map<string, PixiNodeAnimationUpdate>();
   // Icon textures persist across map transitions.
   private floatingTextIconTextures = new Map<string, Texture>();
   private pendingFloatingTextTextureLoads = new Map<string, GatherVfxEvent[]>();
@@ -678,6 +683,7 @@ export class GamePlayWorldComponent implements OnDestroy {
     this.activeNodeReveals = [];
     this.nodeSparkles.clear();
     this.slotSprites.clear();
+    this.slotAnimations.clear();
     this.nodeAnimations = [];
 
     this.app = undefined;
@@ -943,19 +949,33 @@ export class GamePlayWorldComponent implements OnDestroy {
     const key = happening ? `${happening.spritesheet}:${happening.sprite}` : '';
     if (this.slotSprites.get(entry.nodeName) === key) return;
     this.slotSprites.set(entry.nodeName, key);
+    this.slotAnimations.delete(entry.nodeName);
 
     const node = pixiNodeSprite(wrapper);
     if (!node) return;
     node.visible = false;
     if (!happening?.sprite) return;
 
-    void this.resolveFloatingTextTexture(
+    void this.resolveSpriteTextures(
       happening.spritesheet,
       happening.sprite,
-    ).then((texture) => {
-      if (!texture || this.slotSprites.get(entry.nodeName) !== key) return;
-      node.texture = texture;
+      spriteFrameCount(happening.spritesheet, happening.sprite),
+    ).then((textures) => {
+      if (textures.length === 0) return;
+      if (this.slotSprites.get(entry.nodeName) !== key) return;
+
+      node.texture = textures[0];
       node.visible = true;
+      if (textures.length > 1) {
+        this.slotAnimations.set(
+          entry.nodeName,
+          pixiSpriteAnimationCreate(
+            node,
+            textures,
+            textures.length * SPRITE_ANIMATION_FRAME_MS,
+          ),
+        );
+      }
     });
   }
 
@@ -1922,6 +1942,7 @@ export class GamePlayWorldComponent implements OnDestroy {
   private updateNodeAnimations(): void {
     const now = performance.now();
     this.nodeAnimations.forEach((update) => update(now));
+    this.slotAnimations.forEach((update) => update(now));
   }
 
   private spawnFloatingText(event: GatherVfxEvent, now: number): void {
@@ -1975,11 +1996,17 @@ export class GamePlayWorldComponent implements OnDestroy {
     spritesheet: AtlasedImage,
     sprite: string,
   ): Promise<Texture | undefined> {
-    const frame = this.contentService.spriteFrame(spritesheet, sprite);
-    if (!frame) return undefined;
-
-    const textures = await pixiSpriteFrameTexturesLoad(frame.url, frame, 1);
+    const textures = await this.resolveSpriteTextures(spritesheet, sprite, 1);
     return textures[0];
+  }
+
+  private async resolveSpriteTextures(
+    spritesheet: AtlasedImage,
+    sprite: string,
+    frames: number,
+  ): Promise<Texture[]> {
+    const frame = this.contentService.spriteFrame(spritesheet, sprite);
+    return frame ? pixiSpriteFrameTexturesLoad(frame.url, frame, frames) : [];
   }
 
   private createFloatingText(

@@ -71,8 +71,6 @@ export type ItemPreviewDisplay = {
   levelRequirement?: number;
   // Equipment only - shorthands of every job that can equip this item.
   equippableHeroNames?: string[];
-  // Items only.
-  keyItem?: boolean;
   // Recipe trades only - composited behind `sprite`.
   backdropSprite?: string;
 };

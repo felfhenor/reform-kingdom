@@ -633,7 +633,6 @@ detailItemPreview:
   attacksDeal: Attacks deal
   damage: '{{ elements }} damage'
   teaches: Teaches
-  keyItem: Key Item
 detailMaterialSources:
   foundIn: 'Found in:'
   sourceCrafting: 'Source: Crafting'
@@ -1925,6 +1924,7 @@ exchange:
     missing: You no longer have what that exchange requires.
     unaffordable: You cannot afford that exchange.
     invalid: That exchange is no longer available.
+    full: Your armory is full.
 characterProgress:
   reachedLevel: '**{{ name }}** reached level {{ level }}!'
   levelUp: Level Up

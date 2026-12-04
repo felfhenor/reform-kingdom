@@ -17,12 +17,6 @@
       <ng-content select="[preview-corner]"></ng-content>
     </div>
 
-    @if (item.keyItem) {
-      <span class="badge badge-sm badge-info mb-1">
-        {{ 'detailItemPreview.keyItem' | t }}
-      </span>
-    }
-
     @if (item.levelRequirement) {
       <div class="text-xs my-1">
         {{

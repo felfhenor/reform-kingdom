@@ -1,0 +1,15 @@
+- id: f7cfd479-be5e-4f89-bbda-8c5b417717ad
+  name: Warband Signet
+  description: A signet taken from a powerful orc war chief. It may be of interest to mysticists and collectors.
+  rarity: Rare
+  keyItem: true
+
+  sprite: '0127'
+
+- id: b130a0ff-191f-4ca2-8478-7d1dd67321ce
+  name: Torn Treasure Map
+  description: A map that someone clearly sold for quick coin. It points to not one, but two locations... maybe?
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0126'

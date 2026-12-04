@@ -127,10 +127,9 @@ function placementProblems(happening: HappeningContent): string[] {
 }
 
 function happeningProblems(happening: HappeningContent): string[] {
-  const triggeredReturns =
-    isHappeningTriggered(happening) &&
-    happening.lifetime > 0 &&
-    happening.onExpire === 'ReturnToPool';
+  const timedReturn =
+    happening.lifetime > 0 && happening.onExpire === 'ReturnToPool';
+  const returns = timedReturn || happening.onResolve === 'ReturnToPool';
 
   return [
     ...encounterProblems(happening),
@@ -140,13 +139,13 @@ function happeningProblems(happening: HappeningContent): string[] {
       conditionProblem,
     ),
     happening.sprite === '' ? 'it has no sprite' : undefined,
-    triggeredReturns
+    isHappeningTriggered(happening) && returns
       ? 'a triggered happening that returns to the pool respawns at once'
       : undefined,
     happening.firstVisit && isHappeningTriggered(happening)
       ? 'a first-visit happening ignores its spawn conditions'
       : undefined,
-    happening.firstVisit && happening.onExpire === 'ReturnToPool'
+    happening.firstVisit && returns
       ? 'a first-visit happening never returns to a pool'
       : undefined,
   ].filter((problem) => problem !== undefined);
@@ -216,20 +215,24 @@ function taskIssues(): AnalysisIssue[] {
     );
 }
 
-// Key items only move through happening merchants, so only those and the happenings that check for them may name one.
+// Key items only move through happenings, so only those, their encounters and merchants may name one.
 function keyItemIssues(): AnalysisIssue[] {
   const keyItemIds = new Set(
     getEntriesByType<ItemContent>('item')
       .filter((item) => item.keyItem)
       .map((item) => item.id as string),
   );
-  const merchantIds = new Set<string>(
-    happeningsAll().map((happening) => happening.exchangeNodeId),
+  const happeningContentIds = new Set<string>(
+    happeningsAll().map((happening) =>
+      happening.kind === 'Fight'
+        ? happening.encounterId
+        : happening.exchangeNodeId,
+    ),
   );
   const isAllowed = (entry: IsContentItem) =>
     entry.__type === 'item' ||
     entry.__type === 'happening' ||
-    merchantIds.has(entry.id);
+    happeningContentIds.has(entry.id);
 
   return [...allContentById().values()]
     .filter((entry) => !isAllowed(entry))

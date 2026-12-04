@@ -1,12 +1,15 @@
 import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
 import { ensureHappening } from '@helpers/content/ensure-happening';
-import { ensureItem } from '@helpers/content/ensure-item';
+import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import {
   applyItemExchange,
+  applyRewardExchange,
   exchangeCanAfford,
   exchangeIsListed,
 } from '@helpers/exchange/exchange';
 import { happeningConditionMet } from '@helpers/happening/happening-condition';
+import { newEquipmentItem } from '@helpers/item/equipment';
+import { armoryOverflowCapForState } from '@helpers/kingdom/armory-global-effects';
 import {
   gamestate,
   happeningsState,
@@ -15,8 +18,10 @@ import {
 import { worldNodeInteractionKind } from '@helpers/world-node/world-node-status';
 import { worldNodeExchange } from '@helpers/world-node/world-nodes';
 import type {
+  EquipmentId,
   ExchangeNodeId,
   ExchangeResult,
+  GameState,
   HappeningId,
   ItemId,
   WorldNodeEntry,
@@ -45,6 +50,18 @@ const stall = ensureExchangeNode({
     },
   ],
 });
+const ring = ensureEquipment({ id: 'ring' as EquipmentId, name: 'Ring' });
+const digSite = ensureExchangeNode({
+  id: 'dig' as ExchangeNodeId,
+  name: 'Dig Site',
+  exchanges: [
+    {
+      kind: 'Reward',
+      output: { equipmentId: ring.id },
+      costs: [{ itemId: sunKey.id, required: 1 }],
+    },
+  ],
+});
 const merchant = ensureHappening({
   id: 'merchant' as HappeningId,
   name: 'Key Merchant',
@@ -55,7 +72,7 @@ const merchant = ensureHappening({
 let slot: WorldNodeEntry;
 
 beforeEach(() => {
-  seedContent([gold, sunKey, stall, merchant]);
+  seedContent([gold, sunKey, stall, ring, digSite, merchant]);
   slot = seedWorldNodes([{ name: 'Slot', type: 'RandomEvent', x: 2 }])['Slot'];
   seedGamestate((state) => {
     state.happenings.active[slot.nodeName] = {
@@ -113,5 +130,72 @@ describe('merchant happenings', () => {
       (s) => (s.materials[sunKey.id] = { quantity: 1, foundAt: 1 }),
     );
     expect(happeningConditionMet(state, condition)).toBe(true);
+  });
+
+  describe('reward exchanges', () => {
+    function seedDigSite(edit: (state: GameState) => void = () => {}) {
+      seedContent([
+        gold,
+        sunKey,
+        ring,
+        digSite,
+        ensureHappening({
+          id: 'digger' as HappeningId,
+          name: 'Dig',
+          kind: 'Exchange',
+          exchangeNodeId: digSite.id,
+        }),
+      ]);
+      seedGamestate((state) => {
+        state.happenings.active[slot.nodeName] = {
+          happeningId: 'digger' as HappeningId,
+          spawnedAtTick: 0,
+        };
+        state.materials[sunKey.id] = { quantity: 1, foundAt: 1 };
+        edit(state);
+      });
+    }
+
+    function applyReward(): ExchangeResult {
+      let result: ExchangeResult = 'invalid';
+      inTick(() =>
+        updateGamestate((state) => {
+          result = applyRewardExchange(state, slot.nodeName, 0);
+          return state;
+        }),
+      );
+      return result;
+    }
+
+    it('grant a rolled reward for the key, then leave', () => {
+      seedDigSite();
+
+      expect(applyReward()).toBe('ok');
+      expect(gamestate().armory.map((item) => item.equipmentId)).toEqual([
+        ring.id,
+      ]);
+      expect(gamestate().materials[sunKey.id]?.quantity ?? 0).toBe(0);
+      expect(happeningsState().active).toEqual({});
+    });
+
+    it('keep the key and stay when the armory is full', () => {
+      seedDigSite((state) => {
+        state.armory = Array.from(
+          { length: armoryOverflowCapForState(state) },
+          () => newEquipmentItem(ring.id),
+        );
+      });
+
+      expect(applyReward()).toBe('full');
+      expect(gamestate().materials[sunKey.id]?.quantity).toBe(1);
+      expect(happeningsState().active[slot.nodeName]).toBeDefined();
+    });
+
+    it('refuse without the key', () => {
+      seedDigSite((state) => delete state.materials[sunKey.id]);
+
+      expect(applyReward()).toBe('unaffordable');
+      expect(gamestate().armory).toEqual([]);
+    });
   });
 });

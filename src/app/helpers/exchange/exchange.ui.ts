@@ -9,6 +9,7 @@ import {
   applyCollectibleExchange,
   applyEquipmentExchange,
   applyItemExchange,
+  applyRewardExchange,
   exchangeArmoryCandidates,
   exchangeCanAfford,
   exchangedEquipmentItem,
@@ -54,7 +55,12 @@ import { sortBy, uniqBy } from 'es-toolkit/compat';
 const EXCHANGE_ERRORS: Record<
   Exclude<ExchangeResult, 'ok'>,
   string
-> = i18nLabels('exchange.error', ['missing', 'unaffordable', 'invalid']);
+> = i18nLabels('exchange.error', [
+  'missing',
+  'unaffordable',
+  'invalid',
+  'full',
+]);
 
 // True when the swap would drop a socketed gem - compared against the actual swap so affix-granted sockets count.
 export function exchangeMayDestroyGems(
@@ -87,6 +93,24 @@ export function exchangeRows(node: ExchangeNodeContent): ExchangeRow[] {
             outputName: contentName(collectible),
             exchangeIndex,
             display: itemPreviewDisplay('collectible', collectible),
+            costs: exchange.costs,
+            canAfford,
+          },
+        ];
+      }
+
+      if (exchange.kind === 'Reward') {
+        const equipment = getEntry<EquipmentContent>(
+          exchange.output.equipmentId,
+        );
+        if (!equipment) return [];
+
+        return [
+          {
+            kind: 'Reward',
+            outputName: contentName(equipment),
+            exchangeIndex,
+            display: itemPreviewDisplay('equipment', equipment),
             costs: exchange.costs,
             canAfford,
           },
@@ -188,7 +212,7 @@ export function exchangeInputHints(
   node: ExchangeNodeContent,
 ): ExchangeInputHint[] {
   const withInputs = node.exchanges.filter(
-    (exchange) => exchange.kind !== 'Collectible',
+    (exchange) => exchange.kind === 'Equipment' || exchange.kind === 'Item',
   );
   return uniqBy(withInputs.map(exchangeInputHint), 'id');
 }
@@ -307,16 +331,26 @@ export async function exchangePerformItem(
   return true;
 }
 
-export async function exchangePerformCollectible(
+// Collectible and Reward exchanges have no input, only an output to grant.
+export async function exchangePerformOutput(
   nodeName: string,
   exchangeIndex: number,
 ): Promise<boolean> {
   const node = exchangeNodeContent(nodeName);
+  const exchange = node?.exchanges[exchangeIndex];
+  if (exchange?.kind !== 'Collectible' && exchange?.kind !== 'Reward') {
+    return false;
+  }
+
   const happening = happeningAtSlot(nodeName);
+  const apply =
+    exchange.kind === 'Collectible'
+      ? applyCollectibleExchange
+      : applyRewardExchange;
   let result = 'invalid' as ExchangeResult;
 
   await updateGamestate((state) => {
-    result = applyCollectibleExchange(state, nodeName, exchangeIndex);
+    result = apply(state, nodeName, exchangeIndex);
     return state;
   });
 
@@ -325,15 +359,18 @@ export async function exchangePerformCollectible(
     return false;
   }
 
-  const exchange = node?.exchanges[exchangeIndex];
-  if (exchange?.kind !== 'Collectible') return true;
-
-  const name = contentNameById(exchange.output.collectibleId) ?? 'UNKNOWN';
+  const outputId =
+    exchange.kind === 'Collectible'
+      ? exchange.output.collectibleId
+      : exchange.output.equipmentId;
+  const name = contentNameById(outputId) ?? 'UNKNOWN';
   miscellaneousMessageLog(
     t('exchange.received', { action: exchangeVerb(node), name }),
   );
-  exchangeFinish(nodeName, node, happening, exchange.output.collectibleId);
-  void taskEventCollectibleGained(exchange.output.collectibleId);
+  exchangeFinish(nodeName, node, happening, outputId);
+  if (exchange.kind === 'Collectible') {
+    void taskEventCollectibleGained(exchange.output.collectibleId);
+  }
 
   return true;
 }

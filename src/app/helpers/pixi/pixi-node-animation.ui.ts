@@ -1,3 +1,4 @@
+import { NODE_ANIMATION_CYCLE_MS } from '@helpers/config';
 import { isMotionReduced } from '@helpers/engine/motion';
 import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import {
@@ -12,7 +13,7 @@ import {
 } from '@helpers/world-node/world-nodes';
 import type { PixiNodeAnimationUpdate } from '@interfaces';
 import { range } from 'es-toolkit/compat';
-import type { Container, Texture } from 'pixi.js';
+import type { Container, Sprite, Texture } from 'pixi.js';
 
 function pixiNodeAnimationCreate(
   nodeName: string,
@@ -29,13 +30,28 @@ function pixiNodeAnimationCreate(
   const frameTextures = range(frames)
     .map((offset) => textures[firstGid + offset])
     .filter((texture) => !!texture);
+
+  return pixiSpriteAnimationCreate(
+    sprite,
+    frameTextures,
+    NODE_ANIMATION_CYCLE_MS,
+    () => isWorldNodeForgotten(entry),
+  );
+}
+
+export function pixiSpriteAnimationCreate(
+  sprite: Sprite,
+  frameTextures: Texture[],
+  cycleMs: number,
+  isStill: () => boolean = () => false,
+): PixiNodeAnimationUpdate {
   const phase = Math.random();
 
   return (nowMs) => {
     const index =
-      isMotionReduced() || isWorldNodeForgotten(entry)
+      isMotionReduced() || isStill()
         ? 0
-        : nodeAnimationFrameIndex(nowMs, frameTextures.length, phase);
+        : nodeAnimationFrameIndex(nowMs, frameTextures.length, phase, cycleMs);
     sprite.texture = frameTextures[index];
   };
 }

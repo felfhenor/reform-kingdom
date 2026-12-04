@@ -27,3 +27,16 @@
 
   elementalResistances:
     Earth: 5
+
+- id: d19a0665-cdd2-425a-aa6d-bc8edf6158cb
+  name: Shamanic Charm
+  description: An orcish charm given new life from a wandering shaman.
+  rarity: Rare
+  levelRequirement: 15
+  type: Charm
+  sprite: '0336'
+  slots: 1
+  baseStats:
+    Intelligence: 5.5
+    Resistance: 3.9
+    Energy: 15

@@ -35,3 +35,16 @@
 
   elementalResistances:
     Earth: 5
+
+- id: 61fc191c-d4c9-42ef-950f-b26f8eee5628
+  name: Prospector's Lucky Coin
+  description: A lucky coin found while digging for treasure.
+  levelRequirement: 14
+  rarity: Rare
+  type: Trinket
+  sprite: '0338'
+  slots: 1
+  baseStats:
+    Luck: 4.8
+    Health: 35
+    Energy: 15

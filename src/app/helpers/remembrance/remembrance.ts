@@ -1,5 +1,8 @@
 import { getEntriesByType } from '@helpers/content/content';
-import { exchangeEdictRewardCollectibleIds } from '@helpers/exchange/exchange';
+import {
+  exchangeEdictRewardCollectibleIds,
+  exchangeRewardEquipmentIds,
+} from '@helpers/exchange/exchange';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { isMaterialDiscovered } from '@helpers/item/materials';
 import {
@@ -88,11 +91,12 @@ export function remembranceMaterials(): RemembranceCategory {
 }
 
 export function remembranceEquipment(): RemembranceCategory {
+  const happeningRewards = exchangeRewardEquipmentIds();
   return remembranceCount(
     'Equipment',
     findable(getEntriesByType<EquipmentContent>('equipment'), (id) => ({
       equipmentId: id as EquipmentId,
-    })),
+    })).filter((equipment) => !happeningRewards.has(equipment.id)),
     (equipment) => isEquipmentDiscovered(equipment.id),
   );
 }

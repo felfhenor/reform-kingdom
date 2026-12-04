@@ -185,6 +185,20 @@ describe('triggered', () => {
     inTick(happeningsProcessTick);
     expect(activeIds()).toEqual(['trigger']);
   });
+
+  it('ignores the map cap', () => {
+    seedWorld(1, [trigger, happening('other')]);
+    seed(1000, (state) => {
+      state.discoveredMaps['OtherMap'] = { foundAt: 1 };
+      state.happenings.active['A'] = {
+        happeningId: 'other' as HappeningId,
+        spawnedAtTick: 0,
+      };
+    });
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toContain('trigger');
+  });
 });
 
 describe('expiry', () => {

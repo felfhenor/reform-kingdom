@@ -43,10 +43,18 @@ export type ExchangeNodeCollectibleExchange = {
   costs: CostItem[];
 };
 
+// Pays its costs for a newly rolled piece of equipment.
+export type ExchangeNodeRewardExchange = {
+  kind: 'Reward';
+  output: ExchangeNodeEquipmentTarget;
+  costs: CostItem[];
+};
+
 export type ExchangeNodeExchange =
   | ExchangeNodeEquipmentExchange
   | ExchangeNodeItemExchange
-  | ExchangeNodeCollectibleExchange;
+  | ExchangeNodeCollectibleExchange
+  | ExchangeNodeRewardExchange;
 
 export type ExchangeNodeContent = IsContentItem &
   HasDescription &
@@ -65,4 +73,5 @@ export type ExchangeNodeContent = IsContentItem &
     exchanges: ExchangeNodeExchange[];
   };
 
-export type ExchangeResult = 'ok' | 'missing' | 'unaffordable' | 'invalid';
+export type ExchangeResult =
+  'ok' | 'missing' | 'unaffordable' | 'invalid' | 'full';

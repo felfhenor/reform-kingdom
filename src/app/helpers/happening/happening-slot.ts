@@ -48,7 +48,10 @@ export function happeningResolveInState(
   if (!active) return undefined;
 
   ledgerMark(state.happenings.resolved, active.happeningId);
-  ledgerMark(state.happenings.removed, active.happeningId);
+  const happening = getEntry<HappeningContent>(active.happeningId);
+  if (happening?.onResolve !== 'ReturnToPool') {
+    ledgerMark(state.happenings.removed, active.happeningId);
+  }
   delete state.happenings.active[slotName];
   return active.happeningId;
 }

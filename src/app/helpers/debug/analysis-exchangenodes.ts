@@ -69,6 +69,12 @@ function exchangeProblems(
     if (exchange.input.equipmentId === exchange.output.equipmentId) {
       problems.push(`${label} exchanges an item for itself`);
     }
+  } else if (exchange.kind === 'Reward') {
+    if (!isEquipment(exchange.output.equipmentId)) {
+      problems.push(
+        `${label} gives unknown equipment "${exchange.output.equipmentId}"`,
+      );
+    }
   } else if (exchange.kind === 'Collectible') {
     if (!edictEntry(exchange.requiredEdictId)) {
       problems.push(
@@ -129,6 +135,12 @@ function exchangeNodeProblems(node: ExchangeNodeContent): string[] {
   }
 
   if (node.exchanges.length === 0) problems.push('offers no exchanges');
+  if (
+    !isHappeningMerchantNode(node.id) &&
+    node.exchanges.some((exchange) => exchange.kind === 'Reward')
+  ) {
+    problems.push('offers a Reward but is not a happening merchant');
+  }
 
   node.exchanges.forEach((exchange, index) => {
     problems.push(...exchangeProblems(exchange, index));
