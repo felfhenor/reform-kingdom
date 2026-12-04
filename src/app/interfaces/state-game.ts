@@ -1,3 +1,4 @@
+import type { Ledger } from '@felfhenor/core';
 import type { GameStateCaravans } from '@interfaces/caravan-state';
 import type { Character } from '@interfaces/character';
 import type { Combat } from '@interfaces/combat';
@@ -21,7 +22,6 @@ import type { GameStateExploreRandom } from '@interfaces/explore-random';
 import type { GatheringState } from '@interfaces/gathering';
 import type { GlobalEffectSums } from '@interfaces/global-effect-sums';
 import type { Branded } from '@interfaces/identifiable';
-import type { Ledger } from '@interfaces/ledger';
 import type { LootFilterSettings } from '@interfaces/loot-filter';
 import type { ModRef } from '@interfaces/mod';
 import type { GameStateRegalias } from '@interfaces/regalia';

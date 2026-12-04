@@ -1,5 +1,6 @@
+import type { FelLogLevel } from '@felfhenor/core';
 import { LOG_FILE_MAX_ENTRY_LENGTH } from '@helpers/config';
-import type { LogLevel, WindowWithElectronLogBridge } from '@interfaces';
+import type { WindowWithElectronLogBridge } from '@interfaces';
 
 function logValueToString(value: unknown): string {
   if (typeof value === 'string') return value;
@@ -47,9 +48,9 @@ export function logDataToString(data: unknown[]): string {
     : `${text.slice(0, LOG_FILE_MAX_ENTRY_LENGTH)}... [truncated ${text.length - LOG_FILE_MAX_ENTRY_LENGTH} chars]`;
 }
 
-// Called from every log; outside Electron (browser, node scripts) there's no bridge and it does nothing.
+// A log sink; outside Electron (browser, node scripts) there's no bridge and it does nothing.
 export function electronLogWrite(
-  level: LogLevel,
+  level: FelLogLevel,
   category: string,
   data: unknown[],
 ): void {

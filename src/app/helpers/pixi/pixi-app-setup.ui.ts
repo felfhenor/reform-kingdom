@@ -1,4 +1,4 @@
-import { warn } from '@helpers/engine/logging';
+import { warn } from '@felfhenor/core';
 import type { PixiAppConfig } from '@interfaces';
 import { Application, Container, RenderLayer } from 'pixi.js';
 

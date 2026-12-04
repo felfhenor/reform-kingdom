@@ -1,9 +1,9 @@
+import { ledgerHas } from '@felfhenor/core';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { ledgerHas } from '@helpers/engine/ledger';
 import { bestiaryState, updateGamestate } from '@helpers/state-game';
 import {
   taskEventMonsterKilled,

@@ -1,7 +1,7 @@
-export type LogLevel = 'debug' | 'error' | 'log' | 'info' | 'warn';
+import type { FelLogLevel } from '@felfhenor/core';
 
 export type ElectronLogBridge = {
-  logWrite: (level: LogLevel, category: string, message: string) => void;
+  logWrite: (level: FelLogLevel, category: string, message: string) => void;
   logOpenFolder: () => Promise<boolean>;
 };
 

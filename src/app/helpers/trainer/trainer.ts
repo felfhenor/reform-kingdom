@@ -1,5 +1,5 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { characterJobLevel } from '@helpers/hero/job';
 import { characterStats } from '@helpers/hero/party';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';

@@ -1,4 +1,4 @@
-import { error } from '@helpers/engine/logging';
+import { error } from '@felfhenor/core';
 import { steamAchievementsSync } from '@helpers/engine/steam';
 import { legacy, legacyLoad, legacySave } from '@helpers/legacy/legacy';
 import { legacyMergeAchievements } from '@helpers/legacy/legacy-merge';

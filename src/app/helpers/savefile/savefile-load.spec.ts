@@ -6,7 +6,9 @@ vi.mock('es-toolkit', async (importOriginal) => ({
   delay: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock('@helpers/engine/logging');
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal),
+);
 vi.mock('@helpers/gameloop');
 vi.mock('@helpers/migrate');
 vi.mock('@helpers/savefile/savefile-backup-storage');

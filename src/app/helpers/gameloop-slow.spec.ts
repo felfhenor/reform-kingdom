@@ -1,12 +1,14 @@
+import { warn } from '@felfhenor/core';
 import {
   GAMELOOP_SLOW_TICK_WARN_COOLDOWN_MS,
   GAMELOOP_SLOW_TICK_WARN_MS,
 } from '@helpers/config';
-import { warn } from '@helpers/engine/logging';
 import { gameloopIsSlow, gameloopReportDuration } from '@helpers/gameloop-slow';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@helpers/engine/logging');
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal),
+);
 
 const slowMs = GAMELOOP_SLOW_TICK_WARN_MS;
 const cooldown = GAMELOOP_SLOW_TICK_WARN_COOLDOWN_MS;

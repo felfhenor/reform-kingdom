@@ -1,10 +1,10 @@
 import { signal } from '@angular/core';
+import { error } from '@felfhenor/core';
 import {
   edictsActive,
   edictScoreMultiplier,
   edictsFragmentTotal,
 } from '@helpers/edict/edict';
-import { error } from '@helpers/engine/logging';
 import { legacyRunHero } from '@helpers/legacy/legacy-hero';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { remembranceCategories } from '@helpers/remembrance/remembrance';

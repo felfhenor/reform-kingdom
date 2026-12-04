@@ -1,5 +1,5 @@
-import { ledgerBackfill, ledgerHas, ledgerMark } from '@helpers/engine/ledger';
-import type { Ledger } from '@interfaces';
+import type { Ledger } from '@felfhenor/core';
+import { ledgerBackfill, ledgerHas, ledgerMark } from '@felfhenor/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 beforeEach(() => {

@@ -1,4 +1,4 @@
-import { recordPrune } from '@helpers/engine/record';
+import { recordPrune } from '@felfhenor/core';
 import { describe, expect, it } from 'vitest';
 
 describe('recordPrune', () => {

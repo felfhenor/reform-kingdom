@@ -1,10 +1,10 @@
+import { ledgerHas } from '@felfhenor/core';
 import {
   ACHIEVEMENT_JOB_MASTERY_LEVEL,
   CHARACTER_MAX_LEVEL,
   TRADESKILL_MAX_LEVEL,
 } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
-import { ledgerHas } from '@helpers/engine/ledger';
 import { characterJobLevel } from '@helpers/hero/job';
 import { isEquipmentDiscovered } from '@helpers/kingdom/armory';
 import {

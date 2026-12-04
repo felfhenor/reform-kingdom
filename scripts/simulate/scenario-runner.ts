@@ -1,7 +1,7 @@
 // Runs one scenario end to end; shared by run.ts's serial path and worker.ts.
 // Must be the first import - installs shims before any `@helpers` import.
 import { getEntry } from '@helpers/content/content';
-import { ledgerBackfill } from '@helpers/engine/ledger';
+import { ledgerBackfill } from '@felfhenor/core';
 import { gameReset, gameStart } from '@helpers/game-init';
 import { createCharacter, setParty } from '@helpers/hero/party';
 import { migrateGameState } from '@helpers/migrate';

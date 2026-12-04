@@ -1,11 +1,11 @@
 import type { WritableSignal } from '@angular/core';
 import { signal } from '@angular/core';
+import { error } from '@felfhenor/core';
 import {
   SAVEFILE_READ_ATTEMPTS,
   SAVEFILE_RETRY_DELAY_MS,
 } from '@helpers/config';
 import { idbGet, idbIsAvailable, idbPut } from '@helpers/engine/idb';
-import { error } from '@helpers/engine/logging';
 import { delay } from 'es-toolkit';
 
 // JSON.stringify(undefined) is undefined, which setItem would coerce to an unparseable "undefined".

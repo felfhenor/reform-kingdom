@@ -4,6 +4,7 @@ vi.mock('@helpers/engine/gather-vfx');
 vi.mock('@helpers/engine/sfx');
 vi.mock('@helpers/task/task-events');
 
+import { ledgerMark } from '@felfhenor/core';
 import { combatLog } from '@helpers/combat/combat-log';
 import {
   grantResolvedDrops,
@@ -18,7 +19,6 @@ import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureWorker } from '@helpers/content/ensure-worker';
 import { defaultGameState } from '@helpers/defaults';
 import { gatherVfxEmit } from '@helpers/engine/gather-vfx';
-import { ledgerMark } from '@helpers/engine/ledger';
 import { playGameSFX } from '@helpers/engine/sfx';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { getMaterialQuantity } from '@helpers/item/materials';

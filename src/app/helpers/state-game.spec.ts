@@ -4,7 +4,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // test-setup.ts fakes `computed` with a non-memoizing function, which can't verify reactivity.
 vi.unmock('@angular/core');
 
-vi.mock('@helpers/engine/logging');
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal),
+);
 
 import {
   activeAstralProjectorSpellsState,

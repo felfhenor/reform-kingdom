@@ -1,6 +1,6 @@
+import { ledgerMark } from '@felfhenor/core';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
 import { ensureOutpost } from '@helpers/content/ensure-outpost';
-import { ledgerMark } from '@helpers/engine/ledger';
 import { outpostCanTeleport } from '@helpers/world-node/world-node-outpost-teleport';
 import type { GameState, OutpostId, WorldNodeEntry } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';

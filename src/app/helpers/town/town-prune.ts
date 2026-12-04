@@ -1,5 +1,5 @@
+import { recordPrune } from '@felfhenor/core';
 import { contentExists, getEntry } from '@helpers/content/content';
-import { recordPrune } from '@helpers/engine/record';
 import { pruneInvalidTownSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
   pruneInvalidTownCraftQueue,

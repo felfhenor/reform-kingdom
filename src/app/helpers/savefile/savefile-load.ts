@@ -1,10 +1,10 @@
 import { signal } from '@angular/core';
+import { error, info } from '@felfhenor/core';
 import {
   SAVEFILE_MIGRATE_ATTEMPTS,
   SAVEFILE_RETRY_DELAY_MS,
 } from '@helpers/config';
 import { defaultGameState } from '@helpers/defaults';
-import { error, info } from '@helpers/engine/logging';
 import { notifyError, notifyWarning } from '@helpers/engine/notify';
 import { gameloopIsProcessing } from '@helpers/gameloop';
 import { i18nLabels, t } from '@helpers/i18n/i18n';

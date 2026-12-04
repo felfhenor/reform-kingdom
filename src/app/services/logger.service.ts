@@ -2,8 +2,8 @@
 import type { ErrorHandler } from '@angular/core';
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { environment } from '@environments/environment';
+import { debug, error, info, log, warn } from '@felfhenor/core';
 import { isInElectron } from '@helpers/engine/electron';
-import { debug, error, info, log, warn } from '@helpers/engine/logging';
 import { localVersion, versionInfoToSemver } from '@helpers/engine/version';
 import Rollbar from 'rollbar';
 

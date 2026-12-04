@@ -1,5 +1,5 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { applyMaterialDelta } from '@helpers/item/materials';

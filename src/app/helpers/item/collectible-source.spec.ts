@@ -1,7 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@helpers/engine/logging');
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal),
+);
 
+import { error } from '@felfhenor/core';
 import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import {
   ensureEncounter,
@@ -11,7 +14,6 @@ import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureCollectible } from '@helpers/content/ensure-item';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
-import { error } from '@helpers/engine/logging';
 import { collectibleSourceMapBuild } from '@helpers/item/collectible-source';
 import type {
   CaravanTrade,

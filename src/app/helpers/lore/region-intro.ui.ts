@@ -1,8 +1,8 @@
+import { ledgerMark } from '@felfhenor/core';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { ledgerMark } from '@helpers/engine/ledger';
 import { isRegionIntroSeen } from '@helpers/lore/region-intro';
 import { updateGamestate } from '@helpers/state-game';
 

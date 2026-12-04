@@ -1,3 +1,4 @@
+import { ledgerMark } from '@felfhenor/core';
 import {
   caravanProcessTick,
   caravanWeightedSample,
@@ -8,7 +9,6 @@ import {
   ensureCaravanTrader,
 } from '@helpers/content/ensure-caravan';
 import { ensureEquipment } from '@helpers/content/ensure-item';
-import { ledgerMark } from '@helpers/engine/ledger';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { worldCaravansState } from '@helpers/state-game';
 import type {

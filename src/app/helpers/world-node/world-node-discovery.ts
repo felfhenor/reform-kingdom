@@ -1,8 +1,8 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { notifySuccess } from '@helpers/engine/notify';
 import { t } from '@helpers/i18n/i18n';
 import { nodeNameText } from '@helpers/i18n/i18n-content';

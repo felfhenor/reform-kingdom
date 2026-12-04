@@ -88,6 +88,7 @@
     "@angular/platform-browser": "^22.1.6",
     "@angular/router": "^22.1.6",
     "@angular/service-worker": "^22.1.6",
+    "@felfhenor/core": "0.4.6",
     "@felfhenor/ui": "0.4.5",
     "@ng-icons/core": "^34.0.0",
     "@ng-icons/game-icons": "^34.0.0",

@@ -1,8 +1,8 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { MAX_ACTIVE_ASTRAL_PROJECTOR_SPELLS } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { notifySuccess } from '@helpers/engine/notify';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { jobAbilityValue } from '@helpers/hero/job-ability';

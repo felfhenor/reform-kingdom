@@ -1,4 +1,4 @@
-import { ledgerMark } from '@helpers/engine/ledger';
+import { ledgerMark } from '@felfhenor/core';
 import {
   updateGamestate,
   worldCurrentLocationState,

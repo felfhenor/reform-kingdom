@@ -1,4 +1,4 @@
-import { error } from '@helpers/engine/logging';
+import { error } from '@felfhenor/core';
 import { savefileIsWorthKeeping } from '@helpers/savefile/savefile-validate';
 import type {
   ElectronSavefileStoreBridge,

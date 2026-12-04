@@ -1,6 +1,6 @@
+import { ledgerMark } from '@felfhenor/core';
 import { resetCombatLog } from '@helpers/combat/combat-log';
 import { applyEdictStartingItems } from '@helpers/edict/edict';
-import { ledgerMark } from '@helpers/engine/ledger';
 import {
   heroesSubviewClear,
   kingdomSubviewClear,

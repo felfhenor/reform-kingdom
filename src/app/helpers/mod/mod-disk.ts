@@ -1,4 +1,4 @@
-import { error } from '@helpers/engine/logging';
+import { error } from '@felfhenor/core';
 import type {
   ElectronModsBridge,
   ModDiskRead,

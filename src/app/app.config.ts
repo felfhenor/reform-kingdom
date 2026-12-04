@@ -18,6 +18,7 @@ import {
   withRouterConfig,
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
+import { error } from '@felfhenor/core';
 import type {
   FFReducedMotion,
   FFSelectSearchText,
@@ -43,7 +44,6 @@ import {
   ffSteamControllerFamily,
 } from '@helpers/engine/ff-bridge.ui';
 import { ALL_ICONS } from '@helpers/engine/icons';
-import { error } from '@helpers/engine/logging';
 import { isMotionReduced } from '@helpers/engine/motion';
 import { steamCanShowKeyboard, steamShowKeyboard } from '@helpers/engine/steam';
 import { t } from '@helpers/i18n/i18n';

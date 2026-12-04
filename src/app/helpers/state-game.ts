@@ -1,9 +1,8 @@
 import { computed, signal } from '@angular/core';
+import { debug, error, info, schedulerYield } from '@felfhenor/core';
 import { SAVEFILE_SAVE_ERROR_NOTIFY_INTERVAL_MS } from '@helpers/config';
 import { defaultGameState } from '@helpers/defaults';
-import { debug, error, info } from '@helpers/engine/logging';
 import { notifyError, notifyWarning } from '@helpers/engine/notify';
-import { schedulerYield } from '@helpers/engine/scheduler';
 import { indexedDbSignal } from '@helpers/engine/signal';
 import { t } from '@helpers/i18n/i18n';
 import {

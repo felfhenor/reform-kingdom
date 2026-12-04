@@ -1,7 +1,7 @@
+import { error, info } from '@felfhenor/core';
 import { isDemoBuild } from '@helpers/demo/demo';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { idbGet } from '@helpers/engine/idb';
-import { error, info } from '@helpers/engine/logging';
 import {
   notifyError,
   notifySuccess,

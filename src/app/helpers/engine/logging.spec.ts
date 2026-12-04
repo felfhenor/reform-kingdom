@@ -1,11 +1,4 @@
-import {
-  _logMessage,
-  debug,
-  error,
-  info,
-  log,
-  warn,
-} from '@helpers/engine/logging';
+import { debug, error, info, log, warn } from '@felfhenor/core';
 import { color } from 'console-log-colors';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -42,9 +35,9 @@ describe('Logging Functions', () => {
     Object.assign(console, originalConsole);
   });
 
-  describe('_logMessage', () => {
+  describe('prefix', () => {
     it('should format message with correct color and timestamp', () => {
-      _logMessage('info', 'Test', 'message');
+      info('Test', 'message');
 
       expect(mockConsole.info).toHaveBeenCalledWith(
         color.blue(`[${TIMESTAMP}] {Test}`),
@@ -53,7 +46,7 @@ describe('Logging Functions', () => {
     });
 
     it('should handle multiple data arguments', () => {
-      _logMessage('debug', 'Test', 'message1', 'message2', { test: true });
+      debug('Test', 'message1', 'message2', { test: true });
 
       expect(mockConsole.debug).toHaveBeenCalledWith(
         color.gray(`[${TIMESTAMP}] {Test}`),

@@ -1,5 +1,5 @@
+import { ledgerHas } from '@felfhenor/core';
 import { getEntriesByType } from '@helpers/content/content';
-import { ledgerHas } from '@helpers/engine/ledger';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { globalEffectSumsState, regionIntrosState } from '@helpers/state-game';
 import type { EncounterId, RegionContent } from '@interfaces';

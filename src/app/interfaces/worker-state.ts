@@ -1,8 +1,8 @@
+import type { Ledger } from '@felfhenor/core';
 import type { ItemId } from '@interfaces/content-item';
 import type { RecipeId } from '@interfaces/content-recipe';
 import type { WorkerId } from '@interfaces/content-worker';
 import type { DifficultyTier } from '@interfaces/difficulty-tier';
-import type { Ledger } from '@interfaces/ledger';
 import type { CurrentLocation } from '@interfaces/state-game';
 import type { TravelStep } from '@interfaces/travel';
 import type {

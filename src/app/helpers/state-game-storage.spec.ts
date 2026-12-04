@@ -19,7 +19,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { storedSave } from '@/testing/gamestate';
 import { captureNotifications } from '@/testing/notify';
 
-vi.mock('@helpers/engine/logging');
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal),
+);
 
 // Captured at import, before anything resets the mock's call history.
 const [, , onLoad, onLoadError] = vi

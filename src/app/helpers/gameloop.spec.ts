@@ -17,8 +17,9 @@ vi.mock('@helpers/crafting/crafting-queue');
 vi.mock('@helpers/decree/auto-mode');
 vi.mock('@helpers/encounter/encounter-random-tick');
 vi.mock('@helpers/engine/discord');
-vi.mock('@helpers/engine/logging');
-vi.mock('@helpers/engine/scheduler');
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal, 'schedulerYield'),
+);
 vi.mock('@helpers/hero/global-effects');
 vi.mock('@helpers/hero/resting');
 vi.mock('@helpers/hero/travel');
@@ -32,6 +33,7 @@ vi.mock('@helpers/town/town-commission-generate');
 vi.mock('@helpers/town/worker/town-worker-tick');
 vi.mock('@helpers/worker/worker-tick');
 
+import { error, schedulerYield } from '@felfhenor/core';
 import { caravanProcessTick } from '@helpers/caravan/caravan-tick';
 import { combatDoCombatIteration } from '@helpers/combat/combat';
 import { commissionProcessTick } from '@helpers/commission/commission-tick';
@@ -41,8 +43,6 @@ import { craftProcessTick } from '@helpers/crafting/crafting-queue';
 import { autoModeProcessTick } from '@helpers/decree/auto-mode';
 import { encounterRandomProcessTick } from '@helpers/encounter/encounter-random-tick';
 import { discordUpdateStatus } from '@helpers/engine/discord';
-import { error } from '@helpers/engine/logging';
-import { schedulerYield } from '@helpers/engine/scheduler';
 import { gameloop } from '@helpers/gameloop';
 import { globalEffectsProcessTick } from '@helpers/hero/global-effects';
 import { restingProcessTick } from '@helpers/hero/resting';

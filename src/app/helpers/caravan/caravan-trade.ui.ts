@@ -1,3 +1,4 @@
+import { ledgerMark } from '@felfhenor/core';
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
 import { caravanState } from '@helpers/caravan/caravan';
 import {
@@ -10,7 +11,6 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { ledgerMark } from '@helpers/engine/ledger';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { newCurseFreeEquipmentItem } from '@helpers/item/equipment';
 import {

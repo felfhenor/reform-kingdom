@@ -1,8 +1,8 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { tutorialsState, updateGamestate } from '@helpers/state-game';
 import { TUTORIAL_CATALOG } from '@helpers/tutorial/tutorial-catalog';
 import { tutorialTriggerSatisfied } from '@helpers/tutorial/tutorial-triggers';

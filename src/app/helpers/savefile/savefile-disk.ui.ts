@@ -1,4 +1,4 @@
-import { error } from '@helpers/engine/logging';
+import { error } from '@felfhenor/core';
 import { savefileDiskBridge } from '@helpers/savefile/savefile-disk';
 import { saveGameState } from '@helpers/state-game';
 

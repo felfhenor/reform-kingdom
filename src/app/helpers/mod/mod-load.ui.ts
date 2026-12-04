@@ -1,4 +1,4 @@
-import { error } from '@helpers/engine/logging';
+import { error } from '@felfhenor/core';
 import { allMaps, baseTilesetGet } from '@helpers/maps';
 import { modBundleParse } from '@helpers/mod/mod-bundle';
 import { modsDiskList, modsDiskRead } from '@helpers/mod/mod-disk';

@@ -78,7 +78,6 @@ export type * from './i18n-keys';
 export type * from './i18n.ui';
 export type * from './identifiable';
 export type * from './item-preview';
-export type * from './ledger';
 export type * from './legacy';
 export type * from './legacy.ui';
 export type * from './level-range';

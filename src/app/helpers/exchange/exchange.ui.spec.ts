@@ -1,6 +1,6 @@
+import { ledgerMark } from '@felfhenor/core';
 import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
-import { ledgerMark } from '@helpers/engine/ledger';
 import { exchangeInputHints } from '@helpers/exchange/exchange.ui';
 import type {
   EquipmentId,

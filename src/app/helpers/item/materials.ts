@@ -1,3 +1,4 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import {
   CRIMSON_LUCRE_NAME,
   GOLD_COIN_NAME,
@@ -7,7 +8,6 @@ import {
   TRADER_TOKEN_NAME,
 } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { percentOf } from '@helpers/math';
 import { rngDefault, rngShuffle } from '@helpers/rng';
 import { runStatsAddGold } from '@helpers/run-stats/run-stats';

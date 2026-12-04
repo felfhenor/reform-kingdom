@@ -1,6 +1,6 @@
 import { computed } from '@angular/core';
+import { error } from '@felfhenor/core';
 import { getEntriesByType } from '@helpers/content/content';
-import { error } from '@helpers/engine/logging';
 import { baseContentSources } from '@helpers/item/content-sources';
 import type {
   CollectibleContent,

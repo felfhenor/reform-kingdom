@@ -1,4 +1,5 @@
 import { computed } from '@angular/core';
+import { debug, error, schedulerYield } from '@felfhenor/core';
 import { achievementsCheckLive } from '@helpers/achievement/achievement-check';
 import { caravanProcessTick } from '@helpers/caravan/caravan-tick';
 import { combatDoCombatIteration } from '@helpers/combat/combat';
@@ -8,8 +9,6 @@ import { craftProcessTick } from '@helpers/crafting/crafting-queue';
 import { autoModeProcessTick } from '@helpers/decree/auto-mode';
 import { encounterRandomProcessTick } from '@helpers/encounter/encounter-random-tick';
 import { discordUpdateStatus } from '@helpers/engine/discord';
-import { debug, error } from '@helpers/engine/logging';
-import { schedulerYield } from '@helpers/engine/scheduler';
 import { timerLastSaveTick, timerTicksElapsed } from '@helpers/engine/timer';
 import { gameloopReportDuration } from '@helpers/gameloop-slow';
 import { globalEffectsProcessTick } from '@helpers/hero/global-effects';

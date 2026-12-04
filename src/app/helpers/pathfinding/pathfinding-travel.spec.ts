@@ -2,10 +2,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/hero/travel-cost');
 
+import { ledgerMark } from '@felfhenor/core';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
 import { ensureCollectibleGate } from '@helpers/content/ensure-collectiblegate';
 import { ensureNodeOverride } from '@helpers/content/ensure-nodeoverride';
-import { ledgerMark } from '@helpers/engine/ledger';
 import {
   travelPathTotalTicks,
   travelStepTicksCost,

@@ -27,11 +27,11 @@ describe('worldNodeVisit', () => {
     expect(isWorldNodeVisited(woods)).toBe(false);
 
     inTick(() => worldNodeVisit(nodes[woods]));
-    const { foundAt } = visitedWorldNodesState()[woods];
+    const { foundAt } = visitedWorldNodesState()[woods]!;
     inTick(() => worldNodeVisit(nodes[woods]));
 
     expect(isWorldNodeVisited(woods)).toBe(true);
-    expect(visitedWorldNodesState()[woods].foundAt).toBe(foundAt);
+    expect(visitedWorldNodesState()[woods]!.foundAt).toBe(foundAt);
     expect(events).toEqual([`World:GatherNode:Discover:${woods}`]);
   });
 
@@ -55,7 +55,7 @@ describe('worldNodeVisit', () => {
 
     inTick(() => worldNodeVisit(nodes[woods]));
 
-    expect(visitedWorldNodesState()[woods].foundAt).toBe(1000);
+    expect(visitedWorldNodesState()[woods]!.foundAt).toBe(1000);
     expect(events).toEqual([]);
   });
 });

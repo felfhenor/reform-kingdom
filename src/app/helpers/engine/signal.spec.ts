@@ -14,12 +14,12 @@ vi.mock('@helpers/engine/idb', () => ({
   idbPut: vi.fn(() => Promise.resolve()),
 }));
 
-vi.mock('@helpers/engine/logging', () => ({
-  error: vi.fn(),
-}));
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal),
+);
 
+import { error } from '@felfhenor/core';
 import { idbGet, idbPut } from '@helpers/engine/idb';
-import { error } from '@helpers/engine/logging';
 import { indexedDbSignal, localStorageSignal } from '@helpers/engine/signal';
 
 function flush(): Promise<void> {

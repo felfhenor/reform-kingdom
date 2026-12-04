@@ -1,3 +1,4 @@
+import { error } from '@felfhenor/core';
 import {
   achievementConditionSources,
   achievementEarnerRun,
@@ -6,7 +7,6 @@ import {
   achievementsLocked,
 } from '@helpers/achievement/achievement';
 import { achievementsUnlock } from '@helpers/achievement/achievement-unlock';
-import { error } from '@helpers/engine/logging';
 import { legacy, legacyRunFromGame } from '@helpers/legacy/legacy';
 import { isFelDefeated } from '@helpers/lore/outro';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';

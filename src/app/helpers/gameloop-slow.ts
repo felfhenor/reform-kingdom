@@ -1,8 +1,8 @@
+import { warn } from '@felfhenor/core';
 import {
   GAMELOOP_SLOW_TICK_WARN_COOLDOWN_MS,
   GAMELOOP_SLOW_TICK_WARN_MS,
 } from '@helpers/config';
-import { warn } from '@helpers/engine/logging';
 
 let lastWarnedAt = -Infinity;
 let slowBatchesSinceWarn = 0;

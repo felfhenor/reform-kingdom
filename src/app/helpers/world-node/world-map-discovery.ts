@@ -1,4 +1,4 @@
-import { ledgerHas } from '@helpers/engine/ledger';
+import { ledgerHas } from '@felfhenor/core';
 import { discoveredMapsState } from '@helpers/state-game';
 
 export function isWorldMapVisited(mapName: string): boolean {

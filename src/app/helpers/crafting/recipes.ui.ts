@@ -1,10 +1,10 @@
+import { ledgerMark } from '@felfhenor/core';
 import { getEntry } from '@helpers/content/content';
 import { recipeCanUnlockWithTokens } from '@helpers/crafting/recipes';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { ledgerMark } from '@helpers/engine/ledger';
 import { applyMaterialDelta, traderTokenId } from '@helpers/item/materials';
 import { tradeGoodsLogPart, tradeLog } from '@helpers/item/trade';
 import { updateGamestate } from '@helpers/state-game';

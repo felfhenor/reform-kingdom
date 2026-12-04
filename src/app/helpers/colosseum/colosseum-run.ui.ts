@@ -1,3 +1,4 @@
+import { schedulerYield } from '@felfhenor/core';
 import { colosseumCreateFight } from '@helpers/colosseum/colosseum';
 import {
   COLOSSEUM_LIVE_EVENT_SCOPE,
@@ -10,7 +11,6 @@ import { combatStep } from '@helpers/combat/combat';
 import { combatEventScopeRun } from '@helpers/combat/combat-event-scope';
 import { combatMessageLog } from '@helpers/combat/combat-log';
 import { COLOSSEUM_BATCH_CHUNK_RUNS } from '@helpers/config';
-import { schedulerYield } from '@helpers/engine/scheduler';
 import { partyHpFromCombat } from '@helpers/hero/character-progress';
 import { t } from '@helpers/i18n/i18n';
 import {

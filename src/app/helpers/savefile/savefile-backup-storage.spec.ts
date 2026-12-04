@@ -17,10 +17,9 @@ vi.mock('@helpers/engine/idb', () => ({
   }),
 }));
 
-vi.mock('@helpers/engine/logging', () => ({
-  error: vi.fn(),
-  info: vi.fn(),
-}));
+vi.mock('@felfhenor/core', async (importOriginal) =>
+  (await import('@/testing/core')).coreMock(importOriginal),
+);
 
 import { defaultGameState } from '@helpers/defaults';
 import { idbGet, idbPut } from '@helpers/engine/idb';

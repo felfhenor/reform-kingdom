@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
+import { error } from '@felfhenor/core';
 import { isDemoBuild } from '@helpers/demo/demo';
-import { error } from '@helpers/engine/logging';
 import { notifyError } from '@helpers/engine/notify';
 import { t } from '@helpers/i18n/i18n';
 import { modsPruneEnabled, modsRefreshRun } from '@helpers/mod/mod-install.ui';

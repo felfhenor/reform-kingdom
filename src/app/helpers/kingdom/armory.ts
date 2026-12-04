@@ -1,3 +1,4 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import {
   SELL_GOLD_PER_COMBAT_STAT_POINT,
   SELL_GOLD_PER_LEVEL,
@@ -8,7 +9,6 @@ import {
   VALUE_MULTIPLIER_PER_STAT,
 } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { affixEffectSum, equipmentItemAffixEffects } from '@helpers/item/affix';
 import { newEquipmentItem } from '@helpers/item/equipment';
 import {

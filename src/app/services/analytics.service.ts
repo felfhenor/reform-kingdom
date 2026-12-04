@@ -1,12 +1,12 @@
 import { DestroyRef, inject, Injectable } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { environment } from '@environments/environment';
+import { info } from '@felfhenor/core';
 import {
   analyticsEvent$,
   canAnalyticsActivate,
 } from '@helpers/engine/analytics';
 import { analyticsBoundEventId } from '@helpers/engine/analytics.ui';
-import { info } from '@helpers/engine/logging';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { gamestate } from '@helpers/state-game';
 import { getOption } from '@helpers/state-options';

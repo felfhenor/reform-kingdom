@@ -1,6 +1,6 @@
+import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import { CHARACTER_MAX_LEVEL } from '@helpers/config';
 import { isRecipeTownUnique } from '@helpers/crafting/recipe-town-unique';
-import { ledgerHas, ledgerMark } from '@helpers/engine/ledger';
 import { rangeAtLevel } from '@helpers/engine/leveled-range';
 import { jobAbilityValue } from '@helpers/hero/job-ability';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';

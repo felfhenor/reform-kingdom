@@ -1,9 +1,9 @@
+import { error, info } from '@felfhenor/core';
 import {
   SAVEFILE_BACKUP_MAX,
   SAVEFILE_BACKUP_PERIODIC_MAX,
 } from '@helpers/config';
 import { idbGet, idbIsAvailable, idbPut } from '@helpers/engine/idb';
-import { error, info } from '@helpers/engine/logging';
 import { legacyLoad } from '@helpers/legacy/legacy';
 import {
   savefileBackupCreate,

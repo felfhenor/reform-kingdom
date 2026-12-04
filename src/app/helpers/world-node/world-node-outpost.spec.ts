@@ -1,10 +1,10 @@
+import { ledgerMark } from '@felfhenor/core';
 import {
   OUTPOST_DEATH_PENALTY_MAX_LEVEL,
   OUTPOST_DEATH_PENALTY_REDUCTION_PER_LEVEL,
   OUTPOST_TELEPORT_LEVEL,
 } from '@helpers/config';
 import { ensureOutpost } from '@helpers/content/ensure-outpost';
-import { ledgerMark } from '@helpers/engine/ledger';
 import {
   deathPenaltyMultiplier,
   isOutpostBuilt,

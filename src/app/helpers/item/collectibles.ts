@@ -1,9 +1,9 @@
+import { ledgerHas } from '@felfhenor/core';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { ledgerHas } from '@helpers/engine/ledger';
 import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
 import { runStatsRecordFelDefeat } from '@helpers/run-stats/run-stats';
 import { collectiblesState, updateGamestate } from '@helpers/state-game';
