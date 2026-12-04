@@ -28,7 +28,9 @@
 
     <button class="gap-2" [ffTab]="'keyItems'" ffButton="ui-click">
       {{ 'playKingdomStorage.keyItems' | t }}
-      <span class="badge badge-sm tabular-nums">{{ keyItems().length }}</span>
+      <span class="badge badge-sm badge-data tabular-nums">
+        {{ keyItems().length }}
+      </span>
     </button>
   </div>
 
