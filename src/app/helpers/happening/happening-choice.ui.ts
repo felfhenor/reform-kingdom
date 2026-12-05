@@ -1,6 +1,10 @@
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import { resolvedDropLogPart } from '@helpers/combat/combat-rewards';
 import { getEntry } from '@helpers/content/content';
+import {
+  autoModeIsEnabled,
+  autoModeToggle,
+} from '@helpers/decree/auto-mode-state';
 import { encounterStartFight } from '@helpers/encounter/encounter';
 import {
   analyticsSafeSegment,
@@ -128,6 +132,9 @@ export async function happeningChoose(
     notifyError(CHOICE_ERRORS[applied.outcome]);
     return applied;
   }
+
+  // Like a travel click, so Auto Mode can't walk away from a forced follow-up.
+  if (autoModeIsEnabled()) autoModeToggle(false);
 
   happeningChoiceLog(happening, slotName, optionIndex, applied);
   happeningChoiceRecordDrops(applied.drops);
