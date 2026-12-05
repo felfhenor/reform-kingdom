@@ -189,17 +189,17 @@
           description: The cart owner gives the party a share of their cargo.
           rewards:
             - itemId: Wergen Wood
-              min: 25
-              max: 40
-              chance: 100
+              min: 10
+              max: 15
+              chance: 75
             - itemId: Tattered Hide
-              min: 25
-              max: 40
-              chance: 100
+              min: 10
+              max: 15
+              chance: 75
             - itemId: Copper Ore
-              min: 25
-              max: 40
-              chance: 100
+              min: 10
+              max: 15
+              chance: 75
             - itemId: Gold Coin
               min: 200
               max: 400
