@@ -42,7 +42,6 @@ import type {
   HappeningChoiceOutcome,
   HappeningChoiceRow,
   HappeningContent,
-  ItemContent,
   ResolvedDrop,
   WorldNodeEntry,
 } from '@interfaces';
@@ -181,11 +180,7 @@ export function happeningChoiceRows(
   return happening.options.map((option, optionIndex) => ({
     optionIndex,
     name: contentText(happening, `options.${optionIndex}.name`),
-    costs: option.costs.map((cost) => ({
-      content: getEntry<ItemContent>(cost.itemId),
-      required: cost.required,
-      owned: state.materials[cost.itemId]?.quantity ?? 0,
-    })),
+    costs: option.costs,
     canAfford: stateCanAffordCost(state, option.costs),
     hasRoom: happeningChoiceHasArmoryRoom(state, option),
   }));

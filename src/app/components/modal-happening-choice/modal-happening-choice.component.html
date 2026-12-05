@@ -35,18 +35,7 @@
           class="flex flex-wrap items-center gap-2 bg-base-200 p-2"
         >
           <span class="min-w-0 flex-1">{{ row.name }}</span>
-          <div class="flex gap-1 shrink-0">
-            @for (cost of row.costs; track $index) {
-              <app-slot-requirement
-                [content]="cost.content"
-                spritesheet="item"
-                [owned]="cost.owned"
-                [quantity]="cost.required"
-                [tooltip]="''"
-                [detailed]="true"
-              />
-            }
-          </div>
+          <app-row-cost-slots [costs]="row.costs" />
 
           <button
             type="button"

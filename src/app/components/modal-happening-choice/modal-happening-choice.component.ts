@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
-import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
+import { RowCostSlotsComponent } from '@components/row-cost-slots/row-cost-slots.component';
 import {
   FFButtonComponent,
   FFFocusRowDirective,
@@ -40,7 +40,7 @@ import { TPipe } from '@pipes/t.pipe';
     FFFocusRowDirective,
     FFModalComponent,
     OptionRewardComponent,
-    SlotRequirementComponent,
+    RowCostSlotsComponent,
   ],
   templateUrl: './modal-happening-choice.component.html',
 })

@@ -119,9 +119,13 @@
             </div>
           }
 
+          <app-row-cost-slots
+            [costs]="row.kind === 'Item' ? row.exchange.costs : row.costs"
+          />
+
           <button
             type="button"
-            class="btn btn-xs btn-primary flex-1"
+            class="btn btn-xs btn-primary w-24"
             [disabled]="!isAtNode() || !row.canAfford"
             (click)="perform(row)"
             ffButton="ui-success"
@@ -129,10 +133,6 @@
             [ffPadLabel]="actionLabel()"
           >
             {{ actionLabel() }}
-            <app-row-currency-cost
-              [costs]="row.kind === 'Item' ? row.exchange.costs : row.costs"
-              [showOwned]="true"
-            />
           </button>
         </div>
       } @empty {

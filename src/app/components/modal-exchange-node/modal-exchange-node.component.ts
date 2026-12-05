@@ -7,7 +7,7 @@ import {
   LOCALE_ID,
 } from '@angular/core';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
-import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
+import { RowCostSlotsComponent } from '@components/row-cost-slots/row-cost-slots.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
@@ -55,7 +55,7 @@ import { TPipe } from '@pipes/t.pipe';
     FFBlankSlateComponent,
     DetailCollectibleEffectsComponent,
     FFModalComponent,
-    RowCurrencyCostComponent,
+    RowCostSlotsComponent,
     SlotArmoryItemComponent,
     SlotRarityOutlineComponent,
     TippyDirective,
