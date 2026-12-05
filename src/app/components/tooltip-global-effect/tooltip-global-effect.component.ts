@@ -5,8 +5,10 @@ import {
   input,
   viewChild,
 } from '@angular/core';
-import { globalEffectDescription } from '@helpers/hero/global-effect-state';
-import { globalEffectExtendedDescription } from '@helpers/hero/global-effect-state.ui';
+import {
+  globalEffectDescription,
+  globalEffectEffectsLine,
+} from '@helpers/hero/global-effect-state';
 import { contentDescription } from '@helpers/i18n/i18n-content';
 import type { GlobalEffect, GlobalEffectContent } from '@interfaces';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
@@ -24,8 +26,12 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
 
         <p>{{ description() ?? effectDescription(e) }}</p>
 
-        @if (extendedDescription(e); as extended) {
-          <p class="type-meta mt-2">{{ extended }}</p>
+        @if (e.extendedDescription) {
+          <p class="type-meta mt-2">{{ e.extendedDescription }}</p>
+        }
+
+        @if (effectsLine(e); as effects) {
+          <p class="type-meta mt-2">{{ effects }}</p>
         }
       </div>
     </ng-template>
@@ -33,15 +39,14 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
 })
 export class TooltipGlobalEffectComponent {
   public effect = input.required<
-    GlobalEffectContent &
-      Pick<Partial<GlobalEffect>, 'extendedDescription' | 'showEffects'>
+    GlobalEffectContent & Pick<Partial<GlobalEffect>, 'extendedDescription'>
   >();
   // Overrides the stored description with live text (e.g. Auto Mode's status).
   public description = input<string>();
 
   public template = viewChild.required<TemplateRef<unknown>>('tooltipContent');
 
-  public extendedDescription = globalEffectExtendedDescription;
+  public effectsLine = globalEffectEffectsLine;
 
   public effectDescription(effect: GlobalEffectContent): string {
     return globalEffectDescription({

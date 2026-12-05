@@ -49,7 +49,6 @@ export function applyOutpostBuffRefresh(
   applyGlobalEffectPush(state, {
     ...content,
     effects,
-    showEffects: true,
     startTick: currentTick,
     expiresAtTick: currentTick + ONE_YEAR_TICKS,
   });

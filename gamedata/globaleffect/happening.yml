@@ -5,8 +5,6 @@
   effects:
     - effectType: GlobalOnPathTravelSpeedBoost
       value: 0.1
-    - effectType: GlobalOffPathTravelSpeedBoost
-      value: 0.1
 
 - id: b9ad32ba-063d-44e2-93d9-662f54df2124
   name: Bloodied

@@ -11,6 +11,7 @@ import {
   applyGlobalEffectRemove,
   globalEffectDescription,
   globalEffectEffectsDescription,
+  globalEffectEffectsLine,
   globalEffectEffectsScaled,
   globalEffectSumsFor,
   recomputeGlobalEffectSums,
@@ -217,6 +218,27 @@ describe('globalEffectDescription', () => {
     expect(globalEffectDescription({ description: '', effects })).toBe(
       'XP Gain: +10%',
     );
+  });
+});
+
+describe('globalEffectEffectsLine', () => {
+  const effects: GlobalEffectEffect[] = [
+    { effectType: 'GlobalGoldGainMultiplier', value: -0.1 },
+  ];
+
+  it('lists the effects when written text replaces them', () => {
+    expect(globalEffectEffectsLine({ description: 'Robbed', effects })).toBe(
+      globalEffectEffectsDescription(effects),
+    );
+  });
+
+  it('is empty when the description already is the list, or nothing applies', () => {
+    expect(
+      globalEffectEffectsLine({ description: '', effects }),
+    ).toBeUndefined();
+    expect(
+      globalEffectEffectsLine({ description: 'Idle', effects: [] }),
+    ).toBeUndefined();
   });
 });
 

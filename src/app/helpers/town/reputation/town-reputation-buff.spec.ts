@@ -108,7 +108,6 @@ describe('townReputationBuffRefresh', () => {
         name: buff.name,
         sprite: buff.sprite,
         effects: [{ effectType: 'GainStats', stat: 'Strength', value: 1 }],
-        showEffects: true,
       }),
     ]);
   });

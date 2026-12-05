@@ -135,6 +135,15 @@ export function globalEffectDescription(
   return effect.description || globalEffectEffectsDescription(effect.effects);
 }
 
+// Written text hides the generated list, so the effects get their own line.
+export function globalEffectEffectsLine(
+  effect: Pick<GlobalEffectContent, 'description' | 'effects'>,
+): string | undefined {
+  return effect.description && effect.effects.length > 0
+    ? globalEffectEffectsDescription(effect.effects)
+    : undefined;
+}
+
 function assertNeverGlobalEffectEffect(value: never): never {
   throw new Error(`Unhandled global effect type: ${JSON.stringify(value)}`);
 }
