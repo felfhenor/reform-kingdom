@@ -1,4 +1,5 @@
 import { allContentById, getEntriesByType } from '@helpers/content/content';
+import { happeningsAll } from '@helpers/happening/happening-content';
 import { contentName } from '@helpers/i18n/i18n-content';
 import type {
   CaravanTraderContent,
@@ -131,6 +132,23 @@ function exchangeSources(target: SourceTarget): CollectibleSource[] {
   );
 }
 
+// One source per option, carrying its costs like an exchange, so it isn't counted as farmable.
+function choiceSources(target: SourceTarget): CollectibleSource[] {
+  return happeningsAll().flatMap((happening) =>
+    happening.options
+      .filter((option) =>
+        option.results.some((result) =>
+          result.rewards.some((reward) => sourceMatchesTarget(reward, target)),
+        ),
+      )
+      .map((option) => ({
+        type: 'node' as const,
+        name: happening.name,
+        requires: option.costs.map(({ itemId }) => ({ itemId })),
+      })),
+  );
+}
+
 function worldSources(target: SourceTarget): CollectibleSource[] {
   const encounters = [
     ...getEntriesByType<EncounterContent>('encounter'),
@@ -150,6 +168,7 @@ function worldSources(target: SourceTarget): CollectibleSource[] {
       nodeSource,
     ),
     ...exchangeSources(target),
+    ...choiceSources(target),
     ...sourcesFrom(
       target,
       getEntriesByType<MonsterContent>('monster'),

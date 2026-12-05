@@ -9,6 +9,7 @@ import { happeningConditionsMet } from '@helpers/happening/happening-condition';
 import {
   happeningsAll,
   happeningTicksLeft,
+  isHappeningRemovedBy,
   isHappeningTimed,
   isHappeningTriggered,
 } from '@helpers/happening/happening-content';
@@ -41,14 +42,18 @@ function isHappeningHeld(slotName: string): boolean {
   );
 }
 
-// A merchant whose conditions no longer hold (e.g. its key item was sold elsewhere) has nothing to offer.
+// Removed this run, or a merchant whose conditions no longer hold (e.g. its key item was sold elsewhere).
 function isHappeningStale(happening: HappeningContent): boolean {
   return (
-    happening.kind === 'Exchange' &&
-    !happeningConditionsMet(gamestate(), [
-      ...happening.unlockConditions,
-      ...happening.spawnConditions,
-    ])
+    isHappeningRemovedBy(
+      gamestate().globalEffectSums.removedWorldNodeTypes,
+      happening,
+    ) ||
+    (happening.kind === 'Exchange' &&
+      !happeningConditionsMet(gamestate(), [
+        ...happening.unlockConditions,
+        ...happening.spawnConditions,
+      ]))
   );
 }
 

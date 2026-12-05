@@ -288,6 +288,15 @@ describe('applyHappeningChoice', () => {
     expect(isHappeningAvailable(later, cart)).toBe(true);
   });
 
+  it('is unavailable while random events are removed this run', () => {
+    seed((state) => {
+      state.globalEffectSums.removedWorldNodeTypes.RandomEvent = true;
+    });
+    expect(
+      isHappeningAvailable(gamestate(), getEntry<HappeningContent>(CART)!),
+    ).toBe(false);
+  });
+
   it('is unavailable while the fight it handed off is still on the map', () => {
     seed(() => {}, 'ReturnToPool');
 

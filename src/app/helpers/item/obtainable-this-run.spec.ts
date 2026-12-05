@@ -2,6 +2,8 @@ import { ensureCaravanTrader } from '@helpers/content/ensure-caravan';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
+import { ensureHappening } from '@helpers/content/ensure-happening';
+import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
@@ -27,6 +29,7 @@ import type {
   EquipmentId,
   ExchangeNodeId,
   GatheringId,
+  HappeningId,
   IsContentItem,
   ItemId,
   MonsterId,
@@ -184,6 +187,79 @@ describe('isUnobtainableThisRun', () => {
       state.globalEffectSums.townShopNoEquipment = true;
     });
     expect(isUnobtainableThisRun({ equipmentId: staff })).toBe(true);
+  });
+});
+
+describe('happening sources', () => {
+  const relic = 'relic' as ItemId;
+  const charm = 'charm' as ItemId;
+
+  function seedHappenings(edit: Parameters<typeof seedGamestate>[0]): void {
+    seed([
+      ensureItem({ id: relic, name: 'Relic' }),
+      ensureItem({ id: charm, name: 'Charm' }),
+      ensureHappening({
+        id: 'cart' as HappeningId,
+        name: 'Cart',
+        kind: 'Choice',
+        options: [
+          {
+            name: 'Search',
+            costs: [],
+            results: [
+              {
+                weight: 1,
+                description: '',
+                rewards: [ensureDroppedReward({ itemId: relic, chance: 100 })],
+                globalEffects: [],
+                setFlags: [],
+                removeHappeningIds: [],
+                happeningId: '',
+              },
+            ],
+          },
+        ],
+      }),
+      ensureExchangeNode({
+        id: 'stall' as ExchangeNodeId,
+        name: 'Stall',
+        exchanges: [
+          {
+            kind: 'Item',
+            input: { itemId: ore, required: 1 },
+            output: { itemId: charm, quantity: 1 },
+            costs: [],
+          },
+        ],
+      }),
+      ensureHappening({
+        id: 'merchant' as HappeningId,
+        name: 'Merchant',
+        kind: 'Exchange',
+        exchangeNodeId: 'stall' as ExchangeNodeId,
+      }),
+    ]);
+    seedGamestate(edit);
+  }
+
+  it('lose choice and exchange rewards once random events are removed', () => {
+    seedHappenings(() => {});
+    expect(isUnobtainableThisRun({ itemId: relic })).toBe(false);
+    expect(isUnobtainableThisRun({ itemId: charm })).toBe(false);
+
+    seedHappenings((state) => {
+      state.globalEffectSums.removedWorldNodeTypes.RandomEvent = true;
+    });
+    expect(isUnobtainableThisRun({ itemId: relic })).toBe(true);
+    expect(isUnobtainableThisRun({ itemId: charm })).toBe(true);
+  });
+
+  it('lose only exchange rewards once exchanges are removed', () => {
+    seedHappenings((state) => {
+      state.globalEffectSums.removedWorldNodeTypes.ExchangeNode = true;
+    });
+    expect(isUnobtainableThisRun({ itemId: relic })).toBe(false);
+    expect(isUnobtainableThisRun({ itemId: charm })).toBe(true);
   });
 });
 

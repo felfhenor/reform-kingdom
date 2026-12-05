@@ -1,4 +1,5 @@
 import { allContentById, getEntry } from '@helpers/content/content';
+import { isHappeningSourceRemoved } from '@helpers/happening/happening-content';
 import { sourceTargetKey } from '@helpers/item/content-sources';
 import { regionContentSources } from '@helpers/item/region-sources';
 import { globalEffectSumsState } from '@helpers/state-game';
@@ -47,6 +48,16 @@ function runCacheGet(): ObtainableRunCache {
   return runCache;
 }
 
+// Happening fights, trades and choices have no map node of their own.
+function isNodeSourceRemoved(name: string): boolean {
+  return worldNodeByName(name)
+    ? isWorldNodeNameRemoved(name)
+    : isHappeningSourceRemoved(
+        globalEffectSumsState().removedWorldNodeTypes,
+        name,
+      );
+}
+
 function sourceAvailable(
   source: CollectibleSource,
   context: ObtainableContext,
@@ -55,7 +66,7 @@ function sourceAvailable(
   switch (source.type) {
     case 'node':
       return (
-        !isWorldNodeNameRemoved(source.name) &&
+        !isNodeSourceRemoved(source.name) &&
         (source.requires ?? []).every(
           (required) => !targetUnobtainable(required, context),
         )

@@ -162,6 +162,9 @@ function happeningProblems(happening: HappeningContent): string[] {
       conditionProblem,
     ),
     happening.sprite === '' ? 'it has no sprite' : undefined,
+    happening.kind === 'Choice' && worldNodeByName(happening.name)
+      ? `it shares its name with the map node "${happening.name}", so it can't be told apart as a source`
+      : undefined,
     happening.spawnInPlace &&
     !happening.spawnConditions.some(
       (condition) => condition.kind === 'HappeningFlag',

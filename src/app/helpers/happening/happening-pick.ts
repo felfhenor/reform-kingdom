@@ -1,6 +1,9 @@
 import { ledgerHas } from '@felfhenor/core';
 import { happeningConditionsMet } from '@helpers/happening/happening-condition';
-import { isHappeningTriggered } from '@helpers/happening/happening-content';
+import {
+  isHappeningRemovedBy,
+  isHappeningTriggered,
+} from '@helpers/happening/happening-content';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoiceWeighted } from '@helpers/rng';
 import {
@@ -44,6 +47,10 @@ export function isHappeningAvailable(
 ): boolean {
   return (
     !ledgerHas(state.happenings.removed, happening.id) &&
+    !isHappeningRemovedBy(
+      state.globalEffectSums.removedWorldNodeTypes,
+      happening,
+    ) &&
     (state.happenings.cooldownUntil[happening.id] ?? 0) <=
       state.clock.numTicks &&
     !isHappeningActive(state, happening) &&

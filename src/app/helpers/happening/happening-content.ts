@@ -1,8 +1,11 @@
-import { getEntriesByType } from '@helpers/content/content';
+import { getEntriesByType, getEntry } from '@helpers/content/content';
 import type {
+  EncounterContent,
   EquipmentId,
+  ExchangeNodeContent,
   HappeningActive,
   HappeningContent,
+  WorldNodeType,
 } from '@interfaces';
 
 export function happeningsAll(): HappeningContent[] {
@@ -29,6 +32,43 @@ export function happeningChoiceEquipmentIds(): Set<EquipmentId> {
         ),
       ),
     ),
+  );
+}
+
+// Exchange happenings are exchanges too, so an edict removing exchanges removes them.
+export function isHappeningRemovedBy(
+  removed: Partial<Record<WorldNodeType, boolean>>,
+  happening: HappeningContent,
+): boolean {
+  return (
+    !!removed.RandomEvent ||
+    (happening.kind === 'Exchange' && !!removed.ExchangeNode)
+  );
+}
+
+// The name its rewards are listed under as a source.
+function happeningSourceName(happening: HappeningContent): string | undefined {
+  switch (happening.kind) {
+    case 'Fight':
+      return getEntry<EncounterContent>(happening.encounterId)?.name;
+    case 'Exchange':
+      return getEntry<ExchangeNodeContent>(happening.exchangeNodeId)?.name;
+    case 'Choice':
+      return happening.name;
+  }
+}
+
+// A source only happenings give is gone once every happening giving it is removed.
+export function isHappeningSourceRemoved(
+  removed: Partial<Record<WorldNodeType, boolean>>,
+  sourceName: string,
+): boolean {
+  const givers = happeningsAll().filter(
+    (happening) => happeningSourceName(happening) === sourceName,
+  );
+  return (
+    givers.length > 0 &&
+    givers.every((happening) => isHappeningRemovedBy(removed, happening))
   );
 }
 
