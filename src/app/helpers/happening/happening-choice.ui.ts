@@ -38,6 +38,7 @@ import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
 import type {
   HappeningChoiceApplied,
+  ItemContent,
   HappeningChoiceDropRow,
   HappeningChoiceOutcome,
   HappeningChoiceRow,
@@ -180,7 +181,11 @@ export function happeningChoiceRows(
   return happening.options.map((option, optionIndex) => ({
     optionIndex,
     name: contentText(happening, `options.${optionIndex}.name`),
-    costs: option.costs,
+    costs: option.costs.map((cost) => ({
+      content: getEntry<ItemContent>(cost.itemId),
+      required: cost.required,
+      owned: state.materials[cost.itemId]?.quantity ?? 0,
+    })),
     canAfford: stateCanAffordCost(state, option.costs),
     hasRoom: happeningChoiceHasArmoryRoom(state, option),
   }));

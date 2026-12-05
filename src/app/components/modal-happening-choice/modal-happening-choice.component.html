@@ -1,9 +1,10 @@
 <ff-modal
   modalId="happening-choice"
   widthClass="max-w-xl"
-  [showCloseButton]="!followUp()"
-  [allowEscToClose]="!followUp()"
-  [closeOnBackdropClick]="!followUp()"
+  [showCloseButton]="canClose()"
+  [allowEscToClose]="canClose()"
+  [closeOnBackdropClick]="canClose()"
+  (modalClose)="engageFollowUp()"
 >
   <span title>
     {{ active()?.happening | contentName }}
@@ -25,17 +26,6 @@
           }
         </div>
       }
-
-      <button
-        type="button"
-        class="btn btn-sm btn-primary"
-        (click)="close()"
-        ffButton="ui-click"
-        ffPadAction="confirm"
-        [ffPadLabel]="'modalHappeningChoice.close' | t"
-      >
-        {{ 'modalHappeningChoice.close' | t }}
-      </button>
     } @else {
       <p class="type-flavor">{{ prompt() }}</p>
 
@@ -45,6 +35,18 @@
           class="flex flex-wrap items-center gap-2 bg-base-200 p-2"
         >
           <span class="min-w-0 flex-1">{{ row.name }}</span>
+          <div class="flex gap-1 shrink-0">
+            @for (cost of row.costs; track $index) {
+              <app-slot-requirement
+                [content]="cost.content"
+                spritesheet="item"
+                [owned]="cost.owned"
+                [quantity]="cost.required"
+                [tooltip]="''"
+                [detailed]="true"
+              />
+            }
+          </div>
 
           <button
             type="button"
@@ -57,7 +59,6 @@
             [ffTooltip]="row.hasRoom ? '' : ('happening.choiceError.full' | t)"
           >
             {{ 'modalHappeningChoice.choose' | t }}
-            <app-row-currency-cost [costs]="row.costs" [showOwned]="true" />
           </button>
         </div>
       }

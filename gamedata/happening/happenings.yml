@@ -138,8 +138,8 @@
 
     - name: Help Turn the Cart Over
       costs:
-        - itemId: Gold Coin
-          required: 200
+        - itemId: Wergen Wood
+          required: 25
       results:
         - weight: 1
           description: The owner returns from nearby and thanks the party for their kindness.

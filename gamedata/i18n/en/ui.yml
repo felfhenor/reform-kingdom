@@ -1752,7 +1752,6 @@ happening:
     full: Your armory is full.
 modalHappeningChoice:
   choose: Choose
-  close: Close
 home:
   reFormKingdom: re:Form Kingdom
   demo: Demo

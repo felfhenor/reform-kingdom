@@ -64,7 +64,7 @@ import {
 import {
   exploreNodeFarmOptions,
   exploreNodeFarmOptionsFor,
-  farmableRewardOptions,
+  farmableMaterialOptions,
   farmNodeActiveWarning,
   farmNodeRewardOptions,
 } from '@helpers/decree/decree-farm-node.ui';
@@ -375,7 +375,7 @@ export class GamePlayDecreeComponent {
   );
 
   public rewardOptions = computed<FarmNodeRewardOption[]>(() => {
-    if (this.isFarmByReward()) return farmableRewardOptions();
+    if (this.isFarmByReward()) return farmableMaterialOptions();
     const nodeName = this.draftNodeName();
     return nodeName ? sortBy(farmNodeRewardOptions(nodeName), 'name') : [];
   });

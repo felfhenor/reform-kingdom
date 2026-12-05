@@ -95,10 +95,10 @@ export function farmNodeRewardOptions(
     .filter((option): option is FarmNodeRewardOption => !!option);
 }
 
-export function farmableRewardOptions(): FarmNodeRewardOption[] {
-  const options = farmableExploreNodes().flatMap((entry) =>
-    farmNodeRewardOptions(entry.nodeName),
-  );
+export function farmableMaterialOptions(): FarmNodeRewardOption[] {
+  const options = farmableExploreNodes()
+    .flatMap((entry) => farmNodeRewardOptions(entry.nodeName))
+    .filter((option) => 'itemId' in option.reward);
   return sortBy(uniqBy(options, 'key'), 'name');
 }
 

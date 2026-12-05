@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { OptionRewardComponent } from '@components/option-reward/option-reward.component';
-import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
+import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import {
   FFButtonComponent,
   FFFocusRowDirective,
@@ -40,7 +40,7 @@ import { TPipe } from '@pipes/t.pipe';
     FFFocusRowDirective,
     FFModalComponent,
     OptionRewardComponent,
-    RowCurrencyCostComponent,
+    SlotRequirementComponent,
   ],
   templateUrl: './modal-happening-choice.component.html',
 })
@@ -82,6 +82,9 @@ export class ModalHappeningChoiceComponent {
       : undefined;
   });
 
+  // A rolled result can always be dismissed; a follow-up it left reopens right after.
+  public canClose = computed(() => !this.followUp() || !!this.chosen());
+
   public resultText = computed(() => {
     const active = this.active();
     const chosen = this.chosen();
@@ -117,9 +120,8 @@ export class ModalHappeningChoiceComponent {
     this.chosen.set({ optionIndex: row.optionIndex, applied });
   }
 
-  public close(): void {
+  public engageFollowUp(): void {
     const active = this.active();
-    if (this.followUp()?.kind !== 'Choice') ffModalClose('happening-choice');
     if (active) happeningEngageForced(active.entry);
   }
 }

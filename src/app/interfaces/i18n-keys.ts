@@ -731,7 +731,6 @@ export type I18nKey =
   | 'modalExchangeNode.gemsInExtraSockets'
   | 'modalExchangeNode.someOfYourHeroes'
   | 'modalHappeningChoice.choose'
-  | 'modalHappeningChoice.close'
   | 'modalHeroBurstSkills.burstSkill'
   | 'modalHeroBurstSkills.burstSkillsSpendElements'
   | 'modalHeroBurstSkills.thisHeroHasnT'
