@@ -123,14 +123,14 @@
   options:
     - name: Search the Wreckage
       results:
-        - weight: 60
+        - weight: 6
           description: You find a sack of coins under the cart.
           rewards:
             - itemId: Gold Coin
               min: 1300
               max: 1500
               chance: 100
-        - weight: 40
+        - weight: 4
           description: The cart shifts, hurting your heroes in the process.
           globalEffects:
             - globalEffectId: Bloodied
@@ -203,4 +203,102 @@
             - itemId: Gold Coin
               min: 200
               max: 400
+              chance: 100
+
+- id: 939cc5b0-7942-4700-ad6f-f5dbe07cc3ef
+  name: Goblin Tollway
+  kind: Choice
+  description: Carrina goblins have set up a makeshift Tollway.
+  rarity: Common
+  spritesheet: monster
+  sprite: '0004'
+  maps:
+    - Carrina
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The goblins pack up their tollway and go find something else to do.
+  prompt: Goblins block the pathway and demand a toll.
+  options:
+    - name: Pay the Toll
+      costs:
+        - itemId: Gold Coin
+          required: 300
+      results:
+        - weight: 1
+          description: The goblins take the gold and point out a shortcut to the party.
+          globalEffects:
+            - globalEffectId: Goblin Trailblazing
+              duration: 1800
+
+    - name: Bluff Past Them
+      results:
+        - weight: 3
+          description: The goblins panic and leave their toll earnings behind.
+          rewards:
+            - itemId: Gold Coin
+              min: 200
+              max: 400
+              chance: 100
+        - weight: 7
+          description: The goblins pickpocket the party!
+          globalEffects:
+            - globalEffectId: Pickpocketed by Goblins
+              duration: 1800
+
+    - name: Fight the Goblins
+      results:
+        - weight: 1
+          description: The goblins draw their weapons!
+          happeningId: Tollway Goblins
+
+- id: cd65de55-45eb-426f-a971-172cc5f9fd90
+  name: Tollway Goblins
+  kind: Fight
+  encounterId: Tollway Brawl
+  rarity: Common
+  spritesheet: monster
+  sprite: '0004'
+  onResolve: Remove
+
+- id: ef2a7c6b-605b-44e6-b552-8a9229040933
+  name: Slime Bloom
+  kind: Fight
+  encounterId: Slime Overflow
+  rarity: Common
+  spritesheet: monster
+  sprite: '0012'
+  maps:
+    - Carrina
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Slimes are blooming everywhere in Carrina.
+  leaveMessage: The bloomed slimes drift back to the Jelly Fields.
+
+- id: 383cae73-e780-46b8-a9a1-4a8e2fb12547
+  name: Founder's Courier
+  kind: Choice
+  description: A Duchy courier carrying a sealed letter.
+  rarity: Rare
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - Carrina
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: Remove
+  leaveMessage: The courier moves on to find someone else to help him.
+  prompt: A courier asks the party to carry a sealed letter in case they find the recipient.
+  options:
+    - name: Take the Letter
+      results:
+        - weight: 1
+          description: The courier hands over the letter.
+          rewards:
+            - itemId: Sealed Letter
+              min: 1
+              max: 1
               chance: 100

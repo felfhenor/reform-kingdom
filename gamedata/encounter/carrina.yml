@@ -653,3 +653,85 @@
       min: 1
       max: 3
       chance: 100
+
+- id: f93a5ea6-3b97-4fed-a30d-8bbdb2c1ac01
+  name: Tollway Brawl
+  description: Goblins rush out to defend their tollway!
+  background: field-meadow
+
+  levelRange:
+    min: 4
+    max: 6
+
+  fights:
+    - monsters:
+        - monsterId: Goblin
+        - monsterId: Goblin
+        - monsterId: Goblin Warrior
+    - monsters:
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin Magician
+        - monsterId: Goblin
+    - monsters:
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin
+    - monsters:
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin Magician
+        - monsterId: Goblin Magician
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin Magician
+
+  completionRewards:
+    - itemId: Gold Coin
+      min: 250
+      max: 400
+      chance: 100
+
+    - itemId: Small Goblin Bone
+      min: 6
+      max: 12
+      chance: 100
+
+- id: c906827e-570a-4633-a4ad-d4affb6ed623
+  name: Slime Overflow
+  description: Slimes spill out of Jelly Fields, exploring the reaches of Carrina.
+  background: field-meadow
+
+  levelRange:
+    min: 12
+    max: 15
+
+  fights:
+    - monsters:
+        - monsterId: Green Slime
+        - monsterId: Green Slime
+        - monsterId: Purple Slime
+    - monsters:
+        - monsterId: Red Slime
+        - monsterId: Purple Slime
+        - monsterId: Green Slime
+    - monsters:
+        - monsterId: Red Slime
+        - monsterId: Red Slime
+        - monsterId: Red Slime
+    - monsters:
+        - monsterId: Purple Slime
+        - monsterId: Purple Slime
+        - monsterId: Purple Slime
+
+  completionRewards:
+    - equipmentId: Green Copperslime Ring
+      chance: 50
+
+    - equipmentId: Red Copperslime Ring
+      chance: 50
+
+    - equipmentId: Purple Copperslime Ring
+      chance: 50
+
+    - equipmentId: Refined Copperslime Ring
+      chance: 50

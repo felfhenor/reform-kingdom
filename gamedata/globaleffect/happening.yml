@@ -15,3 +15,19 @@
   effects:
     - effectType: GlobalXPGainMultiplier
       value: -0.1
+
+- id: 628f2109-d47c-4485-9a62-7e8de5dacbef
+  name: Goblin Trailblazing
+  sprite: '0025'
+  description: The goblins of Carrina showed the party a faster way to get around.
+  effects:
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: 0.15
+
+- id: ccd73692-7cb7-41ae-9ca8-580c93a4d68d
+  name: Pickpocketed by Goblins
+  sprite: '0026'
+  description: Goblins lightened and cut the partys coin sack.
+  effects:
+    - effectType: GlobalGoldGainMultiplier
+      value: -0.1

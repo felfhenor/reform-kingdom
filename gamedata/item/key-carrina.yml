@@ -13,3 +13,11 @@
   keyItem: true
 
   sprite: '0126'
+
+- id: fd7e3762-1c33-4fe1-b261-0820d7084cd9
+  name: Sealed Letter
+  description: A letter sealed by the Founder, meant only for the eyes of another leader.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0128'
