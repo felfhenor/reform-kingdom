@@ -74,7 +74,7 @@ export class ModalHappeningChoiceComponent {
     return !!active && isPartyAtNode(active.entry.nodeName);
   });
 
-  // Holds the forced choice, or the forced follow-up a result left, until it's faced.
+  // Holds the choice, or the follow-up a result left, until it's faced.
   public followUp = computed(() => {
     const active = this.active();
     return active && this.isAtNode()

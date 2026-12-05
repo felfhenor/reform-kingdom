@@ -68,7 +68,7 @@ import {
   gatheringProgressFraction,
 } from '@helpers/item/gathering';
 import { rewardDisplayOrder } from '@helpers/item/loot';
-import { travelPathTo } from '@helpers/pathfinding/pathfinding-travel';
+import { travelRouteTo } from '@helpers/pathfinding/pathfinding-travel';
 import {
   worldCurrentLocationState,
   worldGatheringState,
@@ -335,7 +335,7 @@ export class PanelMapNodeComponent {
 
   private travelPath = computed(() => {
     const entry = this.node();
-    return entry ? travelPathTo(entry.nodeName) : undefined;
+    return entry ? travelRouteTo(entry.nodeName)?.path : undefined;
   });
 
   public travelSeconds = computed(() => {

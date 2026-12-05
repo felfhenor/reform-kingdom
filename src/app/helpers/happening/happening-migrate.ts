@@ -28,5 +28,10 @@ export function pruneInvalidHappenings(
       happenings.firstVisitDoneMaps,
       (mapName) => !!getMap(mapName),
     ),
+    toll:
+      worldNodeByName(happenings.toll?.slotName ?? '')?.nodeData.type ===
+      'RandomEvent'
+        ? happenings.toll
+        : undefined,
   };
 }

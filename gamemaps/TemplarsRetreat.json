@@ -462,6 +462,12 @@
                  "id":157,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -475,6 +481,12 @@
                  "id":158,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -488,6 +500,12 @@
                  "id":159,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -501,6 +519,12 @@
                  "id":160,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -514,6 +538,12 @@
                  "id":161,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -527,6 +557,12 @@
                  "id":162,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,

@@ -1,7 +1,7 @@
 import { isRandomEventSlotEmpty } from '@helpers/happening/happening-slot';
 import {
   travelPathThroughNodesTo,
-  travelPathTo,
+  travelRouteTo,
 } from '@helpers/pathfinding/pathfinding-travel';
 import { worldNodeAt } from '@helpers/world-node/world-nodes';
 import type { DecreeRoute, TravelStep, WorldNodeEntry } from '@interfaces';
@@ -30,7 +30,7 @@ export function decreeRouteTo(
   target: WorldNodeEntry,
   canStopAt: (gateway: WorldNodeEntry) => boolean,
 ): DecreeRoute | undefined {
-  const directPath = travelPathTo(target.nodeName);
+  const directPath = travelRouteTo(target.nodeName, false)?.path;
   if (directPath) return { hop: target, steps: directPath.length };
 
   const path = travelPathThroughNodesTo(target.nodeName);

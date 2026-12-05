@@ -5,7 +5,7 @@ vi.mock('@helpers/pathfinding/pathfinding-travel');
 import { decreeRouteTo, firstCrossedNode } from '@helpers/decree/decree-route';
 import {
   travelPathThroughNodesTo,
-  travelPathTo,
+  travelRouteTo,
 } from '@helpers/pathfinding/pathfinding-travel';
 import type { TravelStep, WorldNodeEntry } from '@interfaces';
 
@@ -77,7 +77,10 @@ describe('firstCrossedNode', () => {
 
 describe('decreeRouteTo', () => {
   it('goes straight to a directly reachable target', () => {
-    vi.mocked(travelPathTo).mockReturnValue([move(1), onto(target)]);
+    vi.mocked(travelRouteTo).mockReturnValue({
+      nodeName: target.nodeName,
+      path: [move(1), onto(target)],
+    });
 
     expect(decreeRouteTo(target, () => false)).toEqual({
       hop: target,

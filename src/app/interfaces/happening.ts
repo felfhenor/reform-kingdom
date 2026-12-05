@@ -5,10 +5,17 @@ import type {
   HappeningId,
 } from '@interfaces/content-happening';
 import type { ResolvedDrop } from '@interfaces/droppable';
+import type { CurrentLocation } from '@interfaces/state-game';
 
 export type HappeningActive = {
   happeningId: HappeningId;
   spawnedAtTick: number;
+};
+
+// The slot the party last walked onto a happening at, and the tile it came from.
+export type HappeningToll = {
+  slotName: string;
+  from: CurrentLocation;
 };
 
 export type GameStateHappenings = {
@@ -26,6 +33,7 @@ export type GameStateHappenings = {
   firstVisitDoneMaps: Ledger;
   // 0 until the first tick seeds it.
   nextRollTick: number;
+  toll?: HappeningToll;
 };
 
 export type HappeningRemovedSlot = {

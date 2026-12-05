@@ -1,4 +1,5 @@
 import { PATHFINDING_HOP_TREE_CACHE_MAX } from '@helpers/config';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { travelPathBaseTotalTicks } from '@helpers/hero/travel-cost-base';
 import { discoveredCollectibleCount } from '@helpers/item/collectibles';
 import { allMaps } from '@helpers/maps';
@@ -13,10 +14,12 @@ import {
   happeningsState,
   worldCurrentLocationState,
 } from '@helpers/state-game';
+import { isPartyAtNode } from '@helpers/world';
 import { isWorldNodeGateOpen } from '@helpers/world-node/world-node-gate';
 import { outpostsWithTeleportUnlocked } from '@helpers/world-node/world-node-outpost';
 import {
   isWorldNodeCollectibleGateMet,
+  worldNodeAt,
   worldNodeByName,
   worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
@@ -25,6 +28,7 @@ import type {
   GameStateHappenings,
   OutpostRouting,
   PathNodeRule,
+  TravelRoute,
   TravelRouteEdge,
   TravelRouteHopTree,
   TravelStep,
@@ -365,6 +369,74 @@ export function travelPathTo(
     ignoreCollectibleGate,
     'Avoid',
   );
+}
+
+function occupiedSlotAt(step: TravelStep): string | undefined {
+  const node = worldNodeAt(step.mapName, step.x, step.y);
+  return node && happeningAtSlot(node.nodeName) ? node.nodeName : undefined;
+}
+
+// Standing on an unresolved happening, the party can only go back the way it came.
+function travelRouteBackFromToll(
+  destinationNodeName: string,
+  stopAtHappenings: boolean,
+): TravelRoute | undefined {
+  const toll = happeningsState().toll;
+  if (!toll) return undefined;
+
+  const back = travelPathFrom(
+    toll.from,
+    destinationNodeName,
+    true,
+    false,
+    'Avoid',
+  );
+  if (back) {
+    return {
+      nodeName: destinationNodeName,
+      path: [{ kind: 'Move', ...toll.from }, ...back],
+    };
+  }
+  return stopAtHappenings
+    ? { nodeName: toll.slotName, path: [], blockedBy: toll.slotName }
+    : undefined;
+}
+
+function isPartyAtToll(destinationNodeName: string): boolean {
+  const slotName = happeningsState().toll?.slotName;
+  return (
+    !!slotName &&
+    slotName !== destinationNodeName &&
+    isPartyAtNode(slotName) &&
+    !!happeningAtSlot(slotName)
+  );
+}
+
+// A happening walling off the only route stops the party at it, like a toll; Auto Mode ignores happenings.
+export function travelRouteTo(
+  destinationNodeName: string,
+  stopAtHappenings = true,
+): TravelRoute | undefined {
+  if (isPartyAtToll(destinationNodeName)) {
+    return travelRouteBackFromToll(destinationNodeName, stopAtHappenings);
+  }
+
+  const path = travelPathTo(destinationNodeName);
+  if (path) return { nodeName: destinationNodeName, path };
+  if (!stopAtHappenings) return undefined;
+
+  const through = travelPathFrom(
+    worldCurrentLocationState(),
+    destinationNodeName,
+    true,
+    false,
+    'AvoidExceptHappenings',
+  );
+  const stop = (through ?? []).findIndex((step) => !!occupiedSlotAt(step));
+  const blockedBy = through?.[stop] ? occupiedSlotAt(through[stop]) : undefined;
+  if (!through || !blockedBy) return undefined;
+
+  return { nodeName: blockedBy, path: through.slice(0, stop + 1), blockedBy };
 }
 
 // Last-resort route for a node walled in behind other nodes; only the first node it crosses is actually reachable.

@@ -1935,6 +1935,7 @@ export type I18nKey =
   | 'travel.thePartyChangedCourse'
   | 'travel.thePartyHasArrived'
   | 'travel.thePartyLeftFor'
+  | 'travel.thePathIsBlocked'
   | 'tutorial.burstSkills.name'
   | 'tutorial.burstSkills.thisHeroHasLearned'
   | 'tutorial.combatOrders.eachHeroHasA'

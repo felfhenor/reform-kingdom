@@ -17,9 +17,10 @@ import {
   happeningsAll,
   isHappeningTriggered,
 } from '@helpers/happening/happening-content';
+import { happeningSlotTags } from '@helpers/happening/happening-slot';
 import { regionForMap, regionSealedBy } from '@helpers/lore/region-intro';
 import { allMaps } from '@helpers/maps';
-import { findInMapPath } from '@helpers/pathfinding/pathfinding';
+import { findInMapPath, tileIsOnPath } from '@helpers/pathfinding/pathfinding';
 import {
   worldNodeByName,
   worldNodeLookup,
@@ -33,12 +34,14 @@ import type {
   ExchangeNodeContent,
   HappeningCondition,
   HappeningContent,
+  HappeningSlotTag,
   IsContentItem,
   ItemContent,
   RegionContent,
   TaskContent,
   WorldNodeEntry,
 } from '@interfaces';
+import { HAPPENING_SLOT_TAGS } from '@interfaces';
 import { uniq } from 'es-toolkit/compat';
 
 function slotsOn(mapName: string): string[] {
@@ -126,7 +129,21 @@ function placementProblems(happening: HappeningContent): string[] {
       : `slot "${slotName}" is not a RandomEvent slot on its maps`,
   );
 
+  const tag = happening.preferredTag;
+  const tagProblem =
+    tag !== '' &&
+    !worldNodesOfType('RandomEvent').some(
+      (entry) =>
+        happening.maps.includes(entry.mapName) &&
+        (happening.slotNames.length === 0 ||
+          happening.slotNames.includes(entry.nodeName)) &&
+        happeningSlotTags(entry).includes(tag),
+    )
+      ? `no slot it can use has its preferred tag ${tag}`
+      : undefined;
+
   return [
+    tagProblem,
     happening.maps.length === 0 &&
     !isChoiceFightTarget(happening) &&
     !happening.spawnInPlace
@@ -184,8 +201,8 @@ function happeningProblems(happening: HappeningContent): string[] {
     happening.spawnInPlace && happening.kind !== 'Choice'
       ? 'spawnInPlace is only for Choices (a fight follow-up is a choice result)'
       : undefined,
-    happening.spawnInPlace && !hasFreeOption(happening)
-      ? 'spawnInPlace needs an option with no costs or equipment, since the party is forced to choose'
+    happening.kind === 'Choice' && !hasFreeOption(happening)
+      ? 'a Choice needs an option with no costs or equipment, since the party must choose'
       : undefined,
     isHappeningTriggered(happening) &&
     returns &&
@@ -244,13 +261,38 @@ function isSlotReachable(slot: WorldNodeEntry): boolean {
   );
 }
 
+function slotTagProblems(entry: WorldNodeEntry): string[] {
+  const tags = happeningSlotTags(entry);
+  const has = (tag: HappeningSlotTag) => tags.includes(tag);
+  const onPath = tileIsOnPath(entry.mapName, entry.x, entry.y);
+  return [
+    ...tags
+      .filter(
+        (tag) => !(HAPPENING_SLOT_TAGS as readonly string[]).includes(tag),
+      )
+      .map((tag) => `has unknown tag "${tag}"`),
+    has('OnRoad') === has('OffRoad')
+      ? 'needs exactly one of OnRoad or OffRoad'
+      : undefined,
+    has('OnRoad') !== onPath
+      ? `is tagged ${onPath ? 'OffRoad' : 'OnRoad'} but sits ${onPath ? 'on' : 'off'} the path`
+      : undefined,
+    has('Remote') && has('OnRoad') ? 'is Remote but OnRoad' : undefined,
+  ].filter((problem) => problem !== undefined);
+}
+
 function slotIssues(): AnalysisIssue[] {
   return worldNodesOfType('RandomEvent').flatMap((entry) => {
     const where = `${entry.nodeName} (${entry.x}, ${entry.y})`;
     if (!entry.nodeData.gid) return [analysisFail(`${where} has no tile`)];
-    return isSlotReachable(entry)
-      ? []
-      : [analysisFail(`${where} can't be reached from any node on its map`)];
+    return [
+      ...slotTagProblems(entry).map((problem) =>
+        analysisFail(`${where} ${problem}`),
+      ),
+      ...(isSlotReachable(entry)
+        ? []
+        : [analysisFail(`${where} can't be reached from any node on its map`)]),
+    ];
   });
 }
 

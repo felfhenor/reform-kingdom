@@ -1844,6 +1844,12 @@
                  "id":319,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,NearWater,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1857,6 +1863,12 @@
                  "id":320,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad,Blocker"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1870,6 +1882,12 @@
                  "id":321,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1883,6 +1901,12 @@
                  "id":322,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1896,6 +1920,12 @@
                  "id":323,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,NearWater"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1909,6 +1939,12 @@
                  "id":324,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1922,6 +1958,12 @@
                  "id":325,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1935,6 +1977,12 @@
                  "id":326,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,NearWater,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1948,6 +1996,12 @@
                  "id":327,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1961,6 +2015,12 @@
                  "id":328,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1974,6 +2034,12 @@
                  "id":329,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -1987,6 +2053,12 @@
                  "id":330,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2000,6 +2072,12 @@
                  "id":331,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2013,6 +2091,12 @@
                  "id":332,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2026,6 +2110,12 @@
                  "id":333,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2039,6 +2129,12 @@
                  "id":334,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2052,6 +2148,12 @@
                  "id":335,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2065,6 +2167,12 @@
                  "id":336,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2078,6 +2186,12 @@
                  "id":337,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2091,6 +2205,12 @@
                  "id":338,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2104,6 +2224,12 @@
                  "id":339,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,NearWater"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2117,6 +2243,12 @@
                  "id":340,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2130,6 +2262,12 @@
                  "id":341,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2143,6 +2281,12 @@
                  "id":342,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2156,6 +2300,12 @@
                  "id":343,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2169,6 +2319,12 @@
                  "id":344,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2182,6 +2338,12 @@
                  "id":345,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2196,6 +2358,12 @@
                  "id":346,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2209,6 +2377,12 @@
                  "id":347,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2222,6 +2396,12 @@
                  "id":348,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2235,6 +2415,12 @@
                  "id":349,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2248,6 +2434,12 @@
                  "id":350,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,Remote"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2261,6 +2453,12 @@
                  "id":351,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2274,6 +2472,12 @@
                  "id":352,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2287,6 +2491,12 @@
                  "id":353,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2300,6 +2510,12 @@
                  "id":354,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2313,6 +2529,12 @@
                  "id":355,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2326,6 +2548,12 @@
                  "id":356,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2339,6 +2567,12 @@
                  "id":357,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2352,6 +2586,12 @@
                  "id":359,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OnRoad,Blocker,NearWater"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,
@@ -2365,6 +2605,12 @@
                  "id":360,
                  "name":"Random Event",
                  "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad"
+                        }],
                  "rotation":0,
                  "type":"RandomEvent",
                  "visible":true,

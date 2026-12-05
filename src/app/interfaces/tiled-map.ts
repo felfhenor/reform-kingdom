@@ -51,6 +51,18 @@ export const WORLD_NODE_TYPES = [
 
 export type WorldNodeType = (typeof WORLD_NODE_TYPES)[number];
 
+// Listed comma-separated in a RandomEvent object's `tags` Tiled property.
+export const HAPPENING_SLOT_TAGS = [
+  'OnRoad',
+  'OffRoad',
+  'Blocker',
+  'NearWater',
+  'NearSettlement',
+  'Remote',
+] as const;
+
+export type HappeningSlotTag = (typeof HAPPENING_SLOT_TAGS)[number];
+
 // nodeoverride is left out on purpose: it backs Kingdom and TeleportNode alike.
 export const WORLD_NODE_TYPE_BY_CONTENT_TYPE = {
   encounter: 'ExploreNode',

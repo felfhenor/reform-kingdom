@@ -8,6 +8,7 @@ import type { TaskRequirementStateBased } from '@interfaces/content-task';
 import type { CostItem } from '@interfaces/cost';
 import type { DroppedReward, HasRarity } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
+import type { HappeningSlotTag } from '@interfaces/tiled-map';
 
 export type HappeningId = Branded<string, 'HappeningId'>;
 
@@ -105,6 +106,9 @@ export type HappeningContent = IsContentItem &
 
     // Empty for any RandomEvent slot on `maps`.
     slotNames: string[];
+
+    // Picked over the map's other free slots when one has it; empty for any.
+    preferredTag: HappeningSlotTag | '';
 
     // Rolled once when one of `maps` is first visited, instead of by the timed pool.
     firstVisit: boolean;

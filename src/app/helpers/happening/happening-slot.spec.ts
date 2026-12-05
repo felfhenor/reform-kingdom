@@ -147,12 +147,16 @@ describe('happeningForcedAtSlot', () => {
     expect(happeningForcedAtSlot(slot.nodeName)?.id).toBe(wolves.id);
   });
 
-  it('is a follow-up spawned in place', () => {
-    occupyWith({ maps: ['TestMap'], spawnInPlace: true });
+  it('is any choice', () => {
+    occupyWith({
+      maps: ['TestMap'],
+      kind: 'Choice',
+      encounterId: '' as EncounterId,
+    });
     expect(happeningForcedAtSlot(slot.nodeName)?.id).toBe(wolves.id);
   });
 
-  it('is never a normally placed happening or an empty slot', () => {
+  it('is never a normally placed fight or an empty slot', () => {
     expect(happeningForcedAtSlot(slot.nodeName)).toBeUndefined();
     occupyWith({ maps: ['TestMap'] });
     expect(happeningForcedAtSlot(slot.nodeName)).toBeUndefined();

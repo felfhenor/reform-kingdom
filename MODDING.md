@@ -164,6 +164,8 @@ Layers are blended top-down when rendering the map. You can dissect existing map
 
 A node must be on a walkable tile, or it can't be explored.
 
+A `RandomEvent` node is a slot for happenings. It needs a `tags` string property in Tiled. That is a comma-separated list with exactly one of `OnRoad` or `OffRoad`, plus any of `Blocker` (the only way through to part of the map), `NearWater`, `NearSettlement` and `Remote`. A happening's `preferredTag` picks among these.
+
 ### Map Connections
 
 Maps connect via a `TeleportNode` with `tag` and `toTag` set. This means you place two teleport nodes, and the game will route the heroes accordingly. Since teleport nodes don't really have their own data type, use `nodeoverride` to change properties like the background and description of a teleport. `tag`/`toTag` should be set in Tiled custom properties.

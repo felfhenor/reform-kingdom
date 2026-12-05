@@ -104,6 +104,7 @@ export function ensureHappening(
     encounterId: happening.encounterId ?? ('UNKNOWN' as EncounterId),
     maps: happening.maps ?? [],
     slotNames: happening.slotNames ?? [],
+    preferredTag: happening.preferredTag ?? '',
     firstVisit: happening.firstVisit ?? false,
     unlockConditions: ensureArray(
       happening.unlockConditions,

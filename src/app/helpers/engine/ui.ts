@@ -240,7 +240,7 @@ export function happeningChoiceOpenOnArrival(entry: WorldNodeEntry): void {
   happeningChoiceOpen(entry);
 }
 
-// A forced choice under the party reopens instead of letting it leave.
+// A choice under the party reopens instead of letting it leave.
 export function happeningForcedChoiceBlocksTravel(): boolean {
   const entry = worldNodeAtCurrentLocation();
   if (!entry || happeningForcedAtSlot(entry.nodeName)?.kind !== 'Choice') {

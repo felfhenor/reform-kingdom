@@ -1,7 +1,11 @@
 import { ensureHappening } from '@helpers/content/ensure-happening';
 import { happeningConditionMet } from '@helpers/happening/happening-condition';
 import { pruneInvalidHappenings } from '@helpers/happening/happening-migrate';
-import { happeningSpreadSlotPick } from '@helpers/happening/happening-pick';
+import {
+  happeningSlotPickOnMap,
+  happeningSpreadSlotPick,
+} from '@helpers/happening/happening-pick';
+import { happeningSlotTags } from '@helpers/happening/happening-slot';
 import { happeningResolveAtSlot } from '@helpers/happening/happening-spawn';
 import { gamestate, happeningsState } from '@helpers/state-game';
 import type { HappeningId, RegionId, WorldNodeEntry } from '@interfaces';
@@ -71,6 +75,48 @@ describe('happeningSpreadSlotPick', () => {
       slots['Near'],
     );
     expect(happeningSpreadSlotPick([], [])).toBeUndefined();
+  });
+});
+
+describe('preferredTag', () => {
+  const toll = ensureHappening({
+    id: 'toll' as HappeningId,
+    name: 'Toll',
+    preferredTag: 'Blocker',
+    spawnConditions: [{ kind: 'HappeningFlag', flag: 'toll' }],
+  });
+  const tags = (value: string) => [{ name: 'tags', type: 'string', value }];
+
+  beforeEach(() => {
+    seedContent([toll]);
+    slots = seedWorldNodes([
+      { name: 'Field', type: 'RandomEvent', x: 0, properties: tags('OffRoad') },
+      {
+        name: 'Bridge',
+        type: 'RandomEvent',
+        x: 1,
+        properties: tags(' OnRoad , Blocker '),
+      },
+    ]);
+  });
+
+  it('reads trimmed comma-separated slot tags', () => {
+    expect(happeningSlotTags(slots['Bridge'])).toEqual(['OnRoad', 'Blocker']);
+  });
+
+  it('picks a free slot with the tag', () => {
+    const state = seedGamestate();
+    expect(
+      happeningSlotPickOnMap(state, toll, 'TestMap', new Set())?.nodeName,
+    ).toBe(slots['Bridge'].nodeName);
+  });
+
+  it('falls back to any free slot when none with the tag is free', () => {
+    const state = seedGamestate();
+    const blocked = new Set([slots['Bridge'].nodeName]);
+    expect(
+      happeningSlotPickOnMap(state, toll, 'TestMap', blocked)?.nodeName,
+    ).toBe(slots['Field'].nodeName);
   });
 });
 

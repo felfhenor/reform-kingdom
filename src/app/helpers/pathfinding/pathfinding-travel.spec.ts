@@ -5,6 +5,7 @@ vi.mock('@helpers/hero/travel-cost');
 import { ledgerMark } from '@felfhenor/core';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
 import { ensureCollectibleGate } from '@helpers/content/ensure-collectiblegate';
+import { ensureHappening } from '@helpers/content/ensure-happening';
 import { ensureNodeOverride } from '@helpers/content/ensure-nodeoverride';
 import {
   travelPathTotalTicks,
@@ -15,11 +16,13 @@ import {
   travelPathFrom,
   travelPathThroughNodesTo,
   travelPathTo,
+  travelRouteTo,
 } from '@helpers/pathfinding/pathfinding-travel';
 import type {
   CollectibleGateId,
   CollectibleId,
   CurrentLocation,
+  HappeningId,
   NodeOverrideId,
   WorldNodeType,
 } from '@interfaces';
@@ -89,6 +92,92 @@ function lockBehindCollectible(...names: string[]): void {
     ),
   );
 }
+
+describe('travelRouteTo', () => {
+  const toll = ensureHappening({ id: 'toll' as HappeningId, name: 'Toll' });
+
+  function seedTollMap(occupied: boolean, onSlot = false): string {
+    seedContent([toll]);
+    const slot = seedWorldNodes(
+      [
+        node('Slot', 'Carrina', 1, 1, 'RandomEvent'),
+        node('Behind', 'Carrina', 2, 1),
+        node('Front', 'Carrina', 0, 0),
+      ],
+      [],
+      {
+        Carrina: {
+          width: 3,
+          height: 3,
+          denseTiles: [carrina(1, 0), carrina(1, 2)],
+        },
+      },
+    )['Slot'].nodeName;
+    seedGamestate((state) => {
+      state.world.currentLocation = onSlot ? carrina(1, 1) : carrina(0, 1);
+      state.happenings.toll = { slotName: slot, from: carrina(0, 1) };
+      if (occupied) {
+        state.happenings.active[slot] = {
+          happeningId: toll.id,
+          spawnedAtTick: 0,
+        };
+      }
+    });
+    return slot;
+  }
+
+  it('walks over an empty slot to the destination', () => {
+    seedTollMap(false);
+
+    expect(travelRouteTo('Behind')).toEqual({
+      nodeName: 'Behind',
+      path: [carrinaMove(1, 1), carrinaMove(2, 1)],
+    });
+  });
+
+  it('stops at a happening that walls off the only route', () => {
+    const slot = seedTollMap(true);
+
+    expect(travelRouteTo('Behind')).toEqual({
+      nodeName: slot,
+      path: [carrinaMove(1, 1)],
+      blockedBy: slot,
+    });
+  });
+
+  describe('standing on an unresolved happening', () => {
+    it('can go back the way it came', () => {
+      seedTollMap(true, true);
+
+      expect(travelRouteTo('Front')).toEqual({
+        nodeName: 'Front',
+        path: [carrinaMove(0, 1), carrinaMove(0, 0)],
+      });
+    });
+
+    it("can't go on past it", () => {
+      const slot = seedTollMap(true, true);
+
+      expect(travelRouteTo('Behind')).toEqual({
+        nodeName: slot,
+        path: [],
+        blockedBy: slot,
+      });
+    });
+
+    it('goes on once it is resolved', () => {
+      seedTollMap(false, true);
+
+      expect(travelRouteTo('Behind')?.path).toEqual([carrinaMove(2, 1)]);
+    });
+  });
+
+  it("doesn't stop at a happening for Auto Mode", () => {
+    seedTollMap(true);
+
+    expect(travelRouteTo('Behind', false)).toBeUndefined();
+  });
+});
 
 describe('travelPathTo', () => {
   it('returns an empty path when already at the destination', () => {

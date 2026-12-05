@@ -18,6 +18,13 @@ export type TravelStep = {
   y: number;
 };
 
+// Where the party actually goes: the destination, or a happening walling it off.
+export type TravelRoute = {
+  nodeName: string;
+  path: TravelStep[];
+  blockedBy?: string;
+};
+
 // Route-graph hop: walk onto `gateway`, then land on any one of `arrivals`.
 export type TravelRouteEdge = {
   gateway: WorldNodeEntry;

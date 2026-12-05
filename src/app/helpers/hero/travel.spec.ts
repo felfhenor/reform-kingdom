@@ -48,7 +48,10 @@ import {
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { gatheringStart, gatheringStop } from '@helpers/item/gathering';
 import { mapHopsBetween } from '@helpers/pathfinding/pathfinding';
-import { travelPathTo } from '@helpers/pathfinding/pathfinding-travel';
+import {
+  travelPathTo,
+  travelRouteTo,
+} from '@helpers/pathfinding/pathfinding-travel';
 import {
   gamestate,
   worldAutoModeState,
@@ -177,6 +180,10 @@ function messages(): string[] {
 beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(mapHopsBetween).mockReturnValue(0);
+  vi.mocked(travelRouteTo).mockImplementation((nodeName) => {
+    const path = travelPathTo(nodeName);
+    return path ? { nodeName, path } : undefined;
+  });
   seedWorld();
   seedContent([
     reviveInPlace,

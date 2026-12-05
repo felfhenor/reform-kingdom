@@ -1945,6 +1945,7 @@ globalEffects:
   thePartyHasFinished: The party has finished healing.
 travel:
   thePartyHasArrived: The party has arrived at {{ destinationNodeName }}.
+  thePathIsBlocked: The way to {{ destinationNodeName }} is blocked by {{ blockedBy }}.
   thePartyChangedCourse: The party changed course for {{ destinationNodeName }}.
   thePartyLeftFor: The party left for {{ destinationNodeName }}.
   awaitsRevival: The fallen party awaits revival.

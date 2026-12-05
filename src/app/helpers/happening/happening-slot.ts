@@ -1,5 +1,6 @@
 import { ledgerMark } from '@felfhenor/core';
 import { getEntry } from '@helpers/content/content';
+import { tiledObjectProperty } from '@helpers/pixi/tiled-map';
 import { happeningsState } from '@helpers/state-game';
 import type {
   GameState,
@@ -19,14 +20,22 @@ export function happeningAtSlot(
   return active ? getEntry<HappeningContent>(active.happeningId) : undefined;
 }
 
-// A choice's fight, or a follow-up spawned under the party, can't be walked away from.
+// A choice (always has a free option) or a choice's fight can't be walked away from.
 export function happeningForcedAtSlot(
   nodeName: string,
 ): HappeningContent | undefined {
   const happening = happeningAtSlot(nodeName);
-  return happening && (happening.spawnInPlace || happening.maps.length === 0)
+  return happening &&
+    (happening.kind === 'Choice' || happening.maps.length === 0)
     ? happening
     : undefined;
+}
+
+export function happeningSlotTags(entry: WorldNodeEntry): string[] {
+  return (tiledObjectProperty<string>(entry.nodeData, 'tags') ?? '')
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter((tag) => tag !== '');
 }
 
 export function isRandomEventSlotEmpty(entry: WorldNodeEntry): boolean {

@@ -21,6 +21,7 @@ import {
   happeningForcedChoiceBlocksTravel,
   mapNodeAutoShowOnArrival,
 } from '@helpers/engine/ui';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import {
   addGlobalEffect,
   isGlobalEffectActive,
@@ -37,7 +38,7 @@ import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { gatheringStart, gatheringStop } from '@helpers/item/gathering';
 import { regionNameForMap } from '@helpers/lore/region-intro';
 import { mapHopsBetween } from '@helpers/pathfinding/pathfinding';
-import { travelPathTo } from '@helpers/pathfinding/pathfinding-travel';
+import { travelRouteTo } from '@helpers/pathfinding/pathfinding-travel';
 import {
   globalEffectSumsState,
   updateGamestate,
@@ -60,7 +61,12 @@ import {
   worldNodeGathering,
   worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
-import type { CurrentLocation, GlobalEffectId, TravelStep } from '@interfaces';
+import type {
+  CurrentLocation,
+  GlobalEffectId,
+  HappeningToll,
+  TravelStep,
+} from '@interfaces';
 
 export {
   travelPathTotalTicks,
@@ -153,6 +159,34 @@ export function travelRelocateTo(destination: CurrentLocation): void {
   });
 }
 
+// Walking onto a happening records the tile before it, the only way back until it's resolved.
+function travelTollTo(
+  target: string,
+  path: TravelStep[],
+): HappeningToll | undefined {
+  if (!happeningAtSlot(target)) return undefined;
+  const before =
+    path.length > 1 ? path[path.length - 2] : worldCurrentLocationState();
+  return {
+    slotName: target,
+    from: { mapName: before.mapName, x: before.x, y: before.y },
+  };
+}
+
+function travelLogBlocked(
+  destinationNodeName: string,
+  blockedBy: string,
+): void {
+  categoryMessageLog(
+    'Travel',
+    worldCurrentLocationState().mapName,
+    t('travel.thePathIsBlocked', {
+      destinationNodeName: nodeNameText(destinationNodeName),
+      blockedBy: nodeNameText(blockedBy),
+    }),
+  );
+}
+
 // Manual travel fully disables Auto Mode (not just pauses it) - the player has taken the wheel back.
 export function travelStart(
   destinationNodeName: string,
@@ -178,11 +212,15 @@ export function travelStart(
     return false;
   }
 
-  const path = travelPathTo(destinationNodeName);
-  if (!path) {
+  const route = travelRouteTo(destinationNodeName, !isAutoMode);
+  if (!route) {
     travelRecoverFromPathingFailure(destinationNodeName);
     return false;
   }
+  const { path } = route;
+  if (route.blockedBy) travelLogBlocked(destinationNodeName, route.blockedBy);
+  if (route.blockedBy && route.path.length === 0) return false;
+  const target = route.nodeName;
   // Manual click on the current tile is a no-op (avoids stray re-triggers); Auto Mode falls
   // through instead, since it deliberately re-targets the node the party is already on.
   if (path.length === 0 && !wasTraveling && !isAutoMode) return false;
@@ -193,17 +231,19 @@ export function travelStart(
   gatheringStop();
 
   if (path.length === 0) {
-    travelArriveWithoutMoving(destinationNodeName);
+    travelArriveWithoutMoving(target);
     return true;
   }
 
+  const toll = travelTollTo(target, path);
   updateGamestate((state) => {
     state.world.travel = {
       status: 'Traveling',
-      destinationNodeName,
+      destinationNodeName: target,
       path,
       ticksIntoStep: 0,
     };
+    state.happenings.toll = toll;
     return state;
   });
 
@@ -212,10 +252,10 @@ export function travelStart(
     worldCurrentLocationState().mapName,
     wasTraveling
       ? t('travel.thePartyChangedCourse', {
-          destinationNodeName: nodeNameText(destinationNodeName),
+          destinationNodeName: nodeNameText(target),
         })
       : t('travel.thePartyLeftFor', {
-          destinationNodeName: nodeNameText(destinationNodeName),
+          destinationNodeName: nodeNameText(target),
         }),
   );
 

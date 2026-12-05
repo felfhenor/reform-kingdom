@@ -4,6 +4,7 @@ import {
   isHappeningRemovedBy,
   isHappeningTriggered,
 } from '@helpers/happening/happening-content';
+import { happeningSlotTags } from '@helpers/happening/happening-slot';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoiceWeighted } from '@helpers/rng';
 import {
@@ -92,6 +93,18 @@ function hasRoomFor(
   );
 }
 
+// Falls back to every free slot when none has the tag, so a preference never blocks a spawn.
+function preferredSlots(
+  happening: HappeningContent,
+  slots: WorldNodeEntry[],
+): WorldNodeEntry[] {
+  const tag = happening.preferredTag;
+  const tagged = tag
+    ? slots.filter((slot) => happeningSlotTags(slot).includes(tag))
+    : [];
+  return tagged.length > 0 ? tagged : slots;
+}
+
 function freeSlotsFor(
   state: GameState,
   happening: HappeningContent,
@@ -151,7 +164,7 @@ export function happeningSlotPickOnMap(
   if (!hasRoomFor(state, happening, mapName)) return undefined;
 
   return happeningSpreadSlotPick(
-    freeSlotsFor(state, happening, mapName, blocked),
+    preferredSlots(happening, freeSlotsFor(state, happening, mapName, blocked)),
     occupiedSlotsOnMap(state, mapName),
   );
 }
