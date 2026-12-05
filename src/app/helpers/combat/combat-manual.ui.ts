@@ -25,6 +25,7 @@ import {
 } from '@helpers/combat/combat-turn-queue';
 import { getEntry } from '@helpers/content/content';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
+import { happeningForcedAtSlot } from '@helpers/happening/happening-slot';
 import { skillTechniqueNumTargets } from '@helpers/hero/skill';
 import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 import { skillRequiredWeaponTypesLabel } from '@helpers/hero/skill-preview';
@@ -346,11 +347,16 @@ export function combatManualApply(
   if (flee) combat.manualFlee = true;
 }
 
+export function combatManualCanFlee(combat: Combat): boolean {
+  return !happeningForcedAtSlot(combat.locationName);
+}
+
 export function combatManualConfirm(
   planned: Combat,
   action?: CombatManualAction,
   flee = false,
 ): void {
+  if (flee && !combatManualCanFlee(planned)) return;
   updateGamestate((state) => {
     const combat = state.world.combat;
     if (combat) combatManualApply(combat, planned, action, flee);

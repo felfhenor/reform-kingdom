@@ -18,6 +18,7 @@ import {
 } from '@helpers/engine/analytics';
 import {
   happeningChoiceOpenOnArrival,
+  happeningForcedChoiceBlocksTravel,
   mapNodeAutoShowOnArrival,
 } from '@helpers/engine/ui';
 import {
@@ -159,6 +160,8 @@ export function travelStart(
 ): boolean {
   if (!isAutoMode && autoModeIsEnabled()) autoModeToggle(false);
   if (!canPartyTravel()) return false;
+  // Auto Mode ignores happenings, so it never stalls on one.
+  if (!isAutoMode && happeningForcedChoiceBlocksTravel()) return false;
 
   const destinationEntry = worldNodeByName(destinationNodeName);
   if (

@@ -50,6 +50,14 @@ const ambush = ensureHappening({
   encounterId: encounter.id,
 });
 const other = ensureHappening({ id: 'other' as HappeningId, name: 'Other' });
+const owner = ensureHappening({
+  id: 'owner' as HappeningId,
+  name: 'Owner',
+  kind: 'Choice',
+  maps: ['TestMap'],
+  spawnConditions: [{ kind: 'HappeningFlag', flag: 'helped' }],
+  spawnInPlace: true,
+});
 
 function choice(onResolve: HappeningContent['onResolve'] = 'Remove') {
   return ensureHappening({
@@ -145,8 +153,10 @@ function farName(): string {
 function seed(
   edit: (state: GameState) => void = () => {},
   onResolve?: HappeningContent['onResolve'],
+  extra: HappeningContent[] = [],
 ): void {
   seedContent([
+    ...extra,
     gold,
     ring,
     blessing,
@@ -228,6 +238,15 @@ describe('applyHappeningChoice', () => {
     expect(happeningsState().flagSlots['helped']).toBe(slotName());
     expect(happeningsState().removed[other.id]).toBeDefined();
     expect(happeningsState().active[farName()]).toBeUndefined();
+  });
+
+  it('spawns an in-place follow-up in the same write', () => {
+    const gift = (state: GameState) =>
+      (state.materials[gold.id] = { quantity: 50, foundAt: 1 });
+    seed(gift, undefined, [owner]);
+
+    expect(choose(1).spawnedId).toBe(owner.id);
+    expect(happeningsState().active[slotName()]?.happeningId).toBe(owner.id);
   });
 
   it('refreshes an effect the party already has', () => {

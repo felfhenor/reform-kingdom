@@ -1,9 +1,9 @@
 <ff-modal
   modalId="happening-choice"
   widthClass="max-w-xl"
-  [showCloseButton]="true"
-  [allowEscToClose]="true"
-  [closeOnBackdropClick]="true"
+  [showCloseButton]="!followUp()"
+  [allowEscToClose]="!followUp()"
+  [closeOnBackdropClick]="!followUp()"
 >
   <span title>
     {{ active()?.happening | contentName }}

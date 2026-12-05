@@ -7,6 +7,7 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { happeningForcedChoiceBlocksTravel } from '@helpers/engine/ui';
 import { travelRelocateTo } from '@helpers/hero/travel';
 import { t } from '@helpers/i18n/i18n';
 import { nodeNameText } from '@helpers/i18n/i18n-content';
@@ -38,7 +39,9 @@ export function outpostTeleport(
   from: WorldNodeEntry,
   to: WorldNodeEntry,
 ): boolean {
-  if (!outpostCanTeleport(from, to)) return false;
+  if (!outpostCanTeleport(from, to) || happeningForcedChoiceBlocksTravel()) {
+    return false;
+  }
 
   if (autoModeIsEnabled()) autoModeToggle(false);
   travelRelocateTo(to);

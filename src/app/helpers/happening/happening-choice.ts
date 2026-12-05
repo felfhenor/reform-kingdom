@@ -1,6 +1,12 @@
 import { ledgerMark } from '@felfhenor/core';
 import { getEntry } from '@helpers/content/content';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import { happeningConditionsMet } from '@helpers/happening/happening-condition';
+import { happeningsAll } from '@helpers/happening/happening-content';
+import {
+  happeningTriggeredSlotPick,
+  isHappeningAvailable,
+} from '@helpers/happening/happening-pick';
 import {
   happeningClearFlagsInState,
   happeningMarkResolvedInState,
@@ -121,8 +127,31 @@ function applyChoiceResult(
     result.removeHappeningIds,
   );
   happeningResolveInState(state, slotName);
+  const spawnedId = spawnInPlaceInState(state, slotName);
 
-  return { outcome: 'ok', result, drops, removedSlots };
+  return { outcome: 'ok', result, drops, removedSlots, spawnedId };
+}
+
+// In the same write as its flag, so the party can't leave before it appears.
+function spawnInPlaceInState(
+  state: GameState,
+  slotName: string,
+): HappeningId | undefined {
+  const happening = happeningsAll().find(
+    (candidate) =>
+      candidate.spawnInPlace &&
+      isHappeningAvailable(state, candidate) &&
+      happeningConditionsMet(state, candidate.spawnConditions) &&
+      happeningTriggeredSlotPick(state, candidate, new Set())?.nodeName ===
+        slotName,
+  );
+  if (!happening) return undefined;
+
+  state.happenings.active[slotName] = {
+    happeningId: happening.id,
+    spawnedAtTick: timerTicksElapsed(),
+  };
+  return happening.id;
 }
 
 // The fight happening takes over the slot, so losing or fleeing can't reroll the choice.

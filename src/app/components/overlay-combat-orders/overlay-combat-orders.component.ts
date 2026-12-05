@@ -17,6 +17,7 @@ import {
 import { combatLog } from '@helpers/combat/combat-log';
 import { combatIsManual } from '@helpers/combat/combat-manual';
 import {
+  combatManualCanFlee,
   combatManualConfirm,
   combatManualFlee,
   combatManualOverlayOpen,
@@ -54,6 +55,11 @@ export class OverlayCombatOrdersComponent {
   public liveCombat = computed(() =>
     combatIsManual() ? worldCombatState() : undefined,
   );
+
+  public canFlee = computed(() => {
+    const combat = this.liveCombat();
+    return !combat || combatManualCanFlee(combat);
+  });
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;

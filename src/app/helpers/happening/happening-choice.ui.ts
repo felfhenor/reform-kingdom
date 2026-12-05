@@ -7,12 +7,19 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { notifyError } from '@helpers/engine/notify';
+import { happeningChoiceOpen } from '@helpers/engine/ui';
 import {
   applyHappeningChoice,
   happeningChoiceHasArmoryRoom,
 } from '@helpers/happening/happening-choice';
-import { happeningAtSlot } from '@helpers/happening/happening-slot';
-import { happeningLogLeave } from '@helpers/happening/happening-spawn';
+import {
+  happeningAtSlot,
+  happeningForcedAtSlot,
+} from '@helpers/happening/happening-slot';
+import {
+  happeningLogLeave,
+  happeningLogSpawn,
+} from '@helpers/happening/happening-spawn';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { contentText } from '@helpers/i18n/i18n-content';
 import { randomEventSlotMapName } from '@helpers/maps';
@@ -21,8 +28,10 @@ import {
   taskEventCollectibleGained,
   taskEventWorkerRescued,
 } from '@helpers/task/task-events';
+import { isPartyAtNode } from '@helpers/world';
 import { stateCanAffordCost } from '@helpers/world-node/world-node-cost';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
+import { worldNodeByName } from '@helpers/world-node/world-nodes';
 import type {
   HappeningChoiceApplied,
   HappeningChoiceDropRow,
@@ -30,6 +39,7 @@ import type {
   HappeningChoiceRow,
   HappeningContent,
   ResolvedDrop,
+  WorldNodeEntry,
 } from '@interfaces';
 import { compact } from 'es-toolkit/compat';
 
@@ -83,6 +93,17 @@ function happeningChoiceStartFight(
   if (fight) encounterStartFight(fight.encounterId, 0, slotName);
 }
 
+function happeningChoiceLogSpawn(
+  applied: HappeningChoiceApplied,
+  slotName: string,
+): void {
+  const spawned = applied.spawnedId
+    ? getEntry<HappeningContent>(applied.spawnedId)
+    : undefined;
+  const slot = worldNodeByName(slotName);
+  if (spawned && slot) happeningLogSpawn(spawned, slot);
+}
+
 export async function happeningChoose(
   slotName: string,
   optionIndex: number,
@@ -118,7 +139,15 @@ export async function happeningChoose(
     `World:Happening:Choice:${analyticsSafeSegment(happening.name)}:${optionIndex}`,
   );
   happeningChoiceStartFight(applied, slotName);
+  happeningChoiceLogSpawn(applied, slotName);
   return applied;
+}
+
+// Closing a result faces the follow-up choice it left under the party.
+export function happeningEngageForced(entry: WorldNodeEntry): void {
+  const happening = happeningForcedAtSlot(entry.nodeName);
+  if (happening?.kind !== 'Choice' || !isPartyAtNode(entry.nodeName)) return;
+  happeningChoiceOpen(entry);
 }
 
 // Shown in the choice modal once a result is rolled.

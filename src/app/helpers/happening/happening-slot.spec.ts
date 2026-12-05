@@ -1,7 +1,10 @@
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureHappening } from '@helpers/content/ensure-happening';
 import { ensureRegion } from '@helpers/content/ensure-region';
-import { happeningResolveInState } from '@helpers/happening/happening-slot';
+import {
+  happeningForcedAtSlot,
+  happeningResolveInState,
+} from '@helpers/happening/happening-slot';
 import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { findInMapPath } from '@helpers/pathfinding/pathfinding';
 import { worldNodeInteractionKind } from '@helpers/world-node/world-node-status';
@@ -129,5 +132,29 @@ describe('happeningResolveInState', () => {
     });
     expect(happenings.flags['helped']).toBeUndefined();
     expect(happenings.flagSlots['helped']).toBeUndefined();
+  });
+});
+
+describe('happeningForcedAtSlot', () => {
+  function occupyWith(overrides: Partial<HappeningContent>): void {
+    const happening = ensureHappening({ ...wolves, ...overrides });
+    seedContent([encounter, happening, vale]);
+    occupy();
+  }
+
+  it('is a choice fight, which has no maps', () => {
+    occupyWith({ maps: [] });
+    expect(happeningForcedAtSlot(slot.nodeName)?.id).toBe(wolves.id);
+  });
+
+  it('is a follow-up spawned in place', () => {
+    occupyWith({ maps: ['TestMap'], spawnInPlace: true });
+    expect(happeningForcedAtSlot(slot.nodeName)?.id).toBe(wolves.id);
+  });
+
+  it('is never a normally placed happening or an empty slot', () => {
+    expect(happeningForcedAtSlot(slot.nodeName)).toBeUndefined();
+    occupyWith({ maps: ['TestMap'] });
+    expect(happeningForcedAtSlot(slot.nodeName)).toBeUndefined();
   });
 });

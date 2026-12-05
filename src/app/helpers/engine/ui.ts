@@ -7,9 +7,13 @@ import {
 } from '@felfhenor/ui/core';
 import { caravanMarkVisited } from '@helpers/caravan/caravan';
 import { localStorageSignal } from '@helpers/engine/signal';
-import { happeningAtSlot } from '@helpers/happening/happening-slot';
+import {
+  happeningAtSlot,
+  happeningForcedAtSlot,
+} from '@helpers/happening/happening-slot';
 import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';
+import { worldNodeAtCurrentLocation } from '@helpers/world';
 import {
   worldNodeCaravan,
   worldNodeExchange,
@@ -234,6 +238,16 @@ export function happeningChoiceOpen(entry: WorldNodeEntry): void {
 export function happeningChoiceOpenOnArrival(entry: WorldNodeEntry): void {
   if (ffModalHasAnyOpen()) return;
   happeningChoiceOpen(entry);
+}
+
+// A forced choice under the party reopens instead of letting it leave.
+export function happeningForcedChoiceBlocksTravel(): boolean {
+  const entry = worldNodeAtCurrentLocation();
+  if (!entry || happeningForcedAtSlot(entry.nodeName)?.kind !== 'Choice') {
+    return false;
+  }
+  happeningChoiceOpenOnArrival(entry);
+  return true;
 }
 
 // Not cleared on close - would collapse the modal's DOM mid-transition; overwritten next open instead.

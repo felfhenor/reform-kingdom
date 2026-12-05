@@ -911,6 +911,7 @@ export type I18nKey =
   | 'outroCrawl.paragraph5'
   | 'outroCrawl.paragraph6'
   | 'outroCrawl.paragraph7'
+  | 'overlayCombatOrders.cantFlee'
   | 'overlayCombatOrders.close'
   | 'overlayCombatOrders.flee'
   | 'overlayCombatOrders.fleeThisFight'

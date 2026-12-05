@@ -52,7 +52,13 @@ export function happeningSpawn(
     };
     return state;
   });
+  happeningLogSpawn(happening, slot);
+}
 
+export function happeningLogSpawn(
+  happening: HappeningContent,
+  slot: WorldNodeEntry,
+): void {
   categoryMessageLog(
     'Travel',
     slot.mapName,

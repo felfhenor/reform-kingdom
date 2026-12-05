@@ -39,4 +39,5 @@ export type HappeningChoiceApplied = {
   result?: HappeningChoiceResult;
   drops: ResolvedDrop[];
   removedSlots: HappeningRemovedSlot[];
+  spawnedId?: HappeningId;
 };

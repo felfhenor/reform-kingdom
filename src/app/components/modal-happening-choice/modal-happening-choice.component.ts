@@ -20,7 +20,9 @@ import {
   happeningChoiceResultText,
   happeningChoiceRows,
   happeningChoose,
+  happeningEngageForced,
 } from '@helpers/happening/happening-choice.ui';
+import { happeningForcedAtSlot } from '@helpers/happening/happening-slot';
 import { contentText } from '@helpers/i18n/i18n-content';
 import { isPartyAtNode } from '@helpers/world';
 import type { HappeningChoiceApplied, HappeningChoiceRow } from '@interfaces';
@@ -72,6 +74,14 @@ export class ModalHappeningChoiceComponent {
     return !!active && isPartyAtNode(active.entry.nodeName);
   });
 
+  // Holds the forced choice, or the forced follow-up a result left, until it's faced.
+  public followUp = computed(() => {
+    const active = this.active();
+    return active && this.isAtNode()
+      ? happeningForcedAtSlot(active.entry.nodeName)
+      : undefined;
+  });
+
   public resultText = computed(() => {
     const active = this.active();
     const chosen = this.chosen();
@@ -108,6 +118,8 @@ export class ModalHappeningChoiceComponent {
   }
 
   public close(): void {
-    ffModalClose('happening-choice');
+    const active = this.active();
+    if (this.followUp()?.kind !== 'Choice') ffModalClose('happening-choice');
+    if (active) happeningEngageForced(active.entry);
   }
 }

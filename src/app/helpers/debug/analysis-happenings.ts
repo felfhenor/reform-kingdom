@@ -137,6 +137,16 @@ function placementProblems(happening: HappeningContent): string[] {
   ].filter((problem) => problem !== undefined);
 }
 
+function hasFreeOption(happening: HappeningContent): boolean {
+  return happening.options.some(
+    (option) =>
+      option.costs.length === 0 &&
+      option.results.every((result) =>
+        result.rewards.every((reward) => reward.kind !== 'Equipment'),
+      ),
+  );
+}
+
 // Clearing every flag it spawns on means it waits for the chain to set them again.
 function clearsItsTrigger(happening: HappeningContent): boolean {
   const flags = happening.spawnConditions.flatMap((condition) =>
@@ -170,6 +180,12 @@ function happeningProblems(happening: HappeningContent): string[] {
       (condition) => condition.kind === 'HappeningFlag',
     )
       ? 'spawnInPlace needs a HappeningFlag spawn condition'
+      : undefined,
+    happening.spawnInPlace && happening.kind !== 'Choice'
+      ? 'spawnInPlace is only for Choices (a fight follow-up is a choice result)'
+      : undefined,
+    happening.spawnInPlace && !hasFreeOption(happening)
+      ? 'spawnInPlace needs an option with no costs or equipment, since the party is forced to choose'
       : undefined,
     isHappeningTriggered(happening) &&
     returns &&

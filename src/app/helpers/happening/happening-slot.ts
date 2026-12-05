@@ -19,6 +19,16 @@ export function happeningAtSlot(
   return active ? getEntry<HappeningContent>(active.happeningId) : undefined;
 }
 
+// A choice's fight, or a follow-up spawned under the party, can't be walked away from.
+export function happeningForcedAtSlot(
+  nodeName: string,
+): HappeningContent | undefined {
+  const happening = happeningAtSlot(nodeName);
+  return happening && (happening.spawnInPlace || happening.maps.length === 0)
+    ? happening
+    : undefined;
+}
+
 export function isRandomEventSlotEmpty(entry: WorldNodeEntry): boolean {
   return isRandomEventSlot(entry) && !happeningAtSlot(entry.nodeName);
 }

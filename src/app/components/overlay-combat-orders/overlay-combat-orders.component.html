@@ -43,10 +43,11 @@
         sceneActions
         type="button"
         class="btn btn-error cursor-pointer"
-        [disabled]="scene.isResolving()"
+        [disabled]="scene.isResolving() || !canFlee()"
         (click.shift)="flee()"
         (click)="$event.shiftKey || fleeSwal.fire()"
         ffButton="ui-error"
+        [ffTooltip]="canFlee() ? '' : ('overlayCombatOrders.cantFlee' | t)"
       >
         {{ 'overlayCombatOrders.flee' | t }}
       </button>
