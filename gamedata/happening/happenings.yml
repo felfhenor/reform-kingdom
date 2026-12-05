@@ -101,3 +101,106 @@
   lifetime: 0
   onExpire: Remove
   onResolve: Remove
+
+- id: 7a931303-2fb9-4403-be57-1c818b5aa613
+  name: Overturned Cart
+  kind: Choice
+  description: An overturned cart sits in the area, all by itself.
+  rarity: Common
+  spritesheet: item
+  sprite: '0035'
+  maps:
+    - Carrina
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Copperorc Retreat
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: Someone else got to the cart first.
+  prompt: An overturned cart sits here. The owner seems to be missing.
+  options:
+    - name: Search the Wreckage
+      results:
+        - weight: 60
+          description: You find a sack of coins under the cart.
+          rewards:
+            - itemId: Gold Coin
+              min: 1300
+              max: 1500
+              chance: 100
+        - weight: 40
+          description: The cart shifts, hurting your heroes in the process.
+          globalEffects:
+            - globalEffectId: Bloodied
+              duration: 1800
+
+    - name: Help Turn the Cart Over
+      costs:
+        - itemId: Gold Coin
+          required: 200
+      results:
+        - weight: 1
+          description: The owner returns from nearby and thanks the party for their kindness.
+          globalEffects:
+            - globalEffectId: Windwyld Blessing
+              duration: 1800
+          setFlags:
+            - carrina-cart-helped
+
+    - name: Find the Nearby Ambushers
+      results:
+        - weight: 1
+          description: Goblins and orcs leap out from behind the cart!
+          happeningId: Cart Ambushers
+
+- id: 38265260-994a-4e21-892d-deaa99751220
+  name: Cart Ambushers
+  kind: Fight
+  encounterId: Cart Ambush
+  rarity: Common
+  spritesheet: monster
+  sprite: '0000'
+  onResolve: Remove
+
+- id: b6a99d17-f9b2-4978-b91d-2a629ec02098
+  name: Grateful Cart Owner
+  kind: Choice
+  description: The owner of the cart, previously helped by the party.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: HappeningFlag
+      flag: carrina-cart-helped
+  spawnInPlace: true
+  clearFlags:
+    - carrina-cart-helped
+  onResolve: ReturnToPool
+  leaveMessage: The cart owner leaves for home.
+  prompt: The cart owner comes across the party, seeking to reward them for their good deeds.
+  options:
+    - name: Accept the Gift
+      results:
+        - weight: 1
+          description: The cart owner gives the party a share of their cargo.
+          rewards:
+            - itemId: Wergen Wood
+              min: 25
+              max: 40
+              chance: 100
+            - itemId: Tattered Hide
+              min: 25
+              max: 40
+              chance: 100
+            - itemId: Copper Ore
+              min: 25
+              max: 40
+              chance: 100
+            - itemId: Gold Coin
+              min: 200
+              max: 400
+              chance: 100

@@ -5,6 +5,11 @@ import {
 } from '@helpers/content/content';
 import { contentRefsOf } from '@helpers/content/content-refs';
 import {
+  choiceProblems,
+  choiceWorldIssues,
+  isChoiceFightTarget,
+} from '@helpers/debug/analysis-happenings-choice';
+import {
   analysisFail,
   analysisIssueChecks,
 } from '@helpers/debug/analysis-utils';
@@ -57,6 +62,8 @@ function conditionProblem(condition: HappeningCondition): string | undefined {
       return allMaps().has(condition.mapName)
         ? undefined
         : `VisitMap "${condition.mapName}" is not a map (counter task kinds can't be conditions)`;
+    case 'HappeningFlag':
+      return condition.flag === '' ? 'a HappeningFlag has no flag' : undefined;
     case 'ResolveHappening':
       return getEntry<HappeningContent>(condition.happeningId)
         ? undefined
@@ -120,10 +127,25 @@ function placementProblems(happening: HappeningContent): string[] {
   );
 
   return [
-    happening.maps.length === 0 ? 'it has no maps' : undefined,
+    happening.maps.length === 0 &&
+    !isChoiceFightTarget(happening) &&
+    !happening.spawnInPlace
+      ? 'it has no maps'
+      : undefined,
     ...mapProblems,
     ...slotProblems,
   ].filter((problem) => problem !== undefined);
+}
+
+// Clearing every flag it spawns on means it waits for the chain to set them again.
+function clearsItsTrigger(happening: HappeningContent): boolean {
+  const flags = happening.spawnConditions.flatMap((condition) =>
+    condition.kind === 'HappeningFlag' ? [condition.flag] : [],
+  );
+  return (
+    flags.length > 0 &&
+    flags.every((flag) => happening.clearFlags.includes(flag))
+  );
 }
 
 function happeningProblems(happening: HappeningContent): string[] {
@@ -134,12 +156,22 @@ function happeningProblems(happening: HappeningContent): string[] {
   return [
     ...encounterProblems(happening),
     ...exchangeProblems(happening),
+    ...choiceProblems(happening),
     ...placementProblems(happening),
     ...[...happening.unlockConditions, ...happening.spawnConditions].map(
       conditionProblem,
     ),
     happening.sprite === '' ? 'it has no sprite' : undefined,
-    isHappeningTriggered(happening) && returns
+    happening.spawnInPlace &&
+    !happening.spawnConditions.some(
+      (condition) => condition.kind === 'HappeningFlag',
+    )
+      ? 'spawnInPlace needs a HappeningFlag spawn condition'
+      : undefined,
+    isHappeningTriggered(happening) &&
+    returns &&
+    happening.poolCooldown <= 0 &&
+    !clearsItsTrigger(happening)
       ? 'a triggered happening that returns to the pool respawns at once'
       : undefined,
     happening.firstVisit && isHappeningTriggered(happening)
@@ -263,8 +295,9 @@ export function runHappeningsAnalysis(): AnalysisRunResult {
         ...slotIssues(),
         ...taskIssues(),
         ...keyItemIssues(),
+        ...choiceWorldIssues(),
       ],
-      'Every slot is reachable, every slotted map has a cap, no task targets a slot, and key items stay with merchants.',
+      'Every slot is reachable, every slotted map has a cap, no task targets a slot, key items stay with merchants, and choice flags and fights line up.',
     ),
   ];
 

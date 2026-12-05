@@ -6,6 +6,7 @@ import type {
   EncounterRandomContent,
   ExchangeNodeContent,
   GatheringContent,
+  HappeningContent,
   JobContent,
   MonsterContent,
   ObtainabilityEntriesOf,
@@ -64,6 +65,13 @@ function sourcesAddProgress(
   );
   entriesOf<CommissionOfferContent>('commissionoffer').forEach((offer) =>
     sourcesAddRewards(sources, offer.rewards),
+  );
+  entriesOf<HappeningContent>('happening').forEach((happening) =>
+    happening.options.forEach((option) =>
+      option.results.forEach((result) =>
+        sourcesAddRewards(sources, result.rewards),
+      ),
+    ),
   );
   entriesOf<TaskContent>('task').forEach((task) =>
     task.rewards.forEach((reward) =>

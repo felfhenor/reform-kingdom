@@ -7,6 +7,7 @@ import {
 } from '@felfhenor/ui/core';
 import { caravanMarkVisited } from '@helpers/caravan/caravan';
 import { localStorageSignal } from '@helpers/engine/signal';
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';
 import {
@@ -19,6 +20,7 @@ import type {
   CameraPosition,
   CharacterId,
   GamePlayView,
+  HappeningContent,
   HeroesSubview,
   KingdomSubview,
   Tradeskill,
@@ -213,6 +215,25 @@ export function exchangeNodeOpen(entry: WorldNodeEntry): void {
 // A merchant happening leaves after its trade, taking the modal's content with it.
 export function exchangeNodeCloseIfGone(entry: WorldNodeEntry): void {
   if (!worldNodeExchange(entry)) ffModalClose('exchange-node');
+}
+
+// Not cleared on close - would collapse the modal's DOM mid-transition; overwritten next open instead.
+export const activeHappeningChoice = signal<
+  { entry: WorldNodeEntry; happening: HappeningContent } | undefined
+>(undefined);
+
+export function happeningChoiceOpen(entry: WorldNodeEntry): void {
+  const happening = happeningAtSlot(entry.nodeName);
+  if (happening?.kind !== 'Choice') return;
+
+  activeHappeningChoice.set({ entry, happening });
+  ffModalOpen('happening-choice');
+}
+
+// Opens over the node panel, but never over another modal.
+export function happeningChoiceOpenOnArrival(entry: WorldNodeEntry): void {
+  if (ffModalHasAnyOpen()) return;
+  happeningChoiceOpen(entry);
 }
 
 // Not cleared on close - would collapse the modal's DOM mid-transition; overwritten next open instead.

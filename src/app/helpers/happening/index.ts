@@ -1,3 +1,5 @@
+export * from './happening-choice';
+export * from './happening-choice.ui';
 export * from './happening-condition';
 export * from './happening-content';
 export * from './happening-migrate';

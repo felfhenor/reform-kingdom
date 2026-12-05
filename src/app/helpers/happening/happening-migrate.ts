@@ -17,6 +17,13 @@ export function pruneInvalidHappenings(
     ),
     removed: recordPrune(happenings.removed, contentExists),
     resolved: recordPrune(happenings.resolved, contentExists),
+    cooldownUntil: recordPrune(happenings.cooldownUntil, contentExists),
+    flagSlots: recordPrune(
+      happenings.flagSlots,
+      (flag) =>
+        worldNodeByName(happenings.flagSlots[flag])?.nodeData.type ===
+        'RandomEvent',
+    ),
     firstVisitDoneMaps: recordPrune(
       happenings.firstVisitDoneMaps,
       (mapName) => !!getMap(mapName),

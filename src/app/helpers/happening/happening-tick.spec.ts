@@ -2,8 +2,9 @@ import { HAPPENING_ROLL_INTERVAL_TICKS } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureHappening } from '@helpers/content/ensure-happening';
 import { ensureRegion } from '@helpers/content/ensure-region';
+import { happeningResolveInState } from '@helpers/happening/happening-slot';
 import { happeningsProcessTick } from '@helpers/happening/happening-tick';
-import { happeningsState } from '@helpers/state-game';
+import { happeningsState, updateGamestate } from '@helpers/state-game';
 import type {
   Combat,
   EncounterId,
@@ -199,6 +200,87 @@ describe('triggered', () => {
 
     expect(activeIds()).toContain('trigger');
   });
+
+  it('can run a flag chain again once its follow-up clears the flag', () => {
+    const owner = happening('owner', {
+      onResolve: 'ReturnToPool',
+      clearFlags: ['helped'],
+      spawnConditions: [{ kind: 'HappeningFlag', flag: 'helped' }],
+    });
+    const setFlag = () =>
+      inTick(() =>
+        updateGamestate((state) => {
+          state.happenings.flags['helped'] = { foundAt: 1 };
+          return state;
+        }),
+      );
+    seedWorld(3, [owner]);
+    seed(1000);
+
+    void setFlag();
+    inTick(happeningsProcessTick);
+    const [slotName] = Object.keys(happeningsState().active);
+    expect(activeIds()).toEqual(['owner']);
+
+    inTick(() =>
+      updateGamestate((state) => {
+        happeningResolveInState(state, slotName);
+        return state;
+      }),
+    );
+    inTick(happeningsProcessTick);
+    expect(activeIds()).toEqual([]);
+
+    void setFlag();
+    inTick(happeningsProcessTick);
+    expect(activeIds()).toEqual(['owner']);
+  });
+
+  describe('in place', () => {
+    // Has a map, so a non-in-place spawn would land in a free slot.
+    const follower = happening('follower', {
+      spawnInPlace: true,
+      spawnConditions: [{ kind: 'HappeningFlag', flag: 'helped' }],
+    });
+
+    function seedFlag(edit: (state: GameState) => void = () => {}): void {
+      seedWorld(3, [follower, happening('other')]);
+      seed(1000, (state) => {
+        state.world.currentLocation = locationOf(slots['B']);
+        state.happenings.flags['helped'] = { foundAt: 1 };
+        state.happenings.flagSlots['helped'] = slots['B'].nodeName;
+        edit(state);
+      });
+    }
+
+    it("spawns in its flag's slot, under the party", () => {
+      seedFlag();
+      inTick(happeningsProcessTick);
+
+      expect(happeningsState().active[slots['B'].nodeName]?.happeningId).toBe(
+        'follower',
+      );
+    });
+
+    it('falls back to any slot once its place no longer exists', () => {
+      seedFlag((state) => delete state.happenings.flagSlots['helped']);
+      inTick(happeningsProcessTick);
+
+      expect(activeIds()).toContain('follower');
+    });
+
+    it('waits for that slot instead of spawning elsewhere', () => {
+      seedFlag((state) => {
+        state.happenings.active[slots['B'].nodeName] = {
+          happeningId: 'other' as HappeningId,
+          spawnedAtTick: 0,
+        };
+      });
+      inTick(happeningsProcessTick);
+
+      expect(activeIds()).not.toContain('follower');
+    });
+  });
 });
 
 describe('expiry', () => {
@@ -228,6 +310,43 @@ describe('expiry', () => {
     seedExpiring('ReturnToPool');
     expect(activeIds()).toEqual([]);
     expect(happeningsState().removed['brief' as HappeningId]).toBeUndefined();
+  });
+
+  it('starts the poolCooldown of a happening that times out', () => {
+    seedWorld(3, [
+      happening('brief', {
+        lifetime: 10,
+        onExpire: 'ReturnToPool',
+        poolCooldown: 50,
+      }),
+    ]);
+    seed(1000, (state) => {
+      state.happenings.active[slots['A'].nodeName] = {
+        happeningId: 'brief' as HappeningId,
+        spawnedAtTick: 900,
+      };
+    });
+    inTick(happeningsProcessTick);
+
+    expect(happeningsState().cooldownUntil['brief' as HappeningId]).toBe(1050);
+  });
+
+  it('clears its clearFlags when it times out', () => {
+    seedWorld(3, [
+      happening('brief', { lifetime: 10, clearFlags: ['helped'] }),
+    ]);
+    seed(1000, (state) => {
+      state.happenings.flags['helped'] = { foundAt: 1 };
+      state.happenings.flagSlots['helped'] = slots['A'].nodeName;
+      state.happenings.active[slots['A'].nodeName] = {
+        happeningId: 'brief' as HappeningId,
+        spawnedAtTick: 900,
+      };
+    });
+    inTick(happeningsProcessTick);
+
+    expect(happeningsState().flags['helped']).toBeUndefined();
+    expect(happeningsState().flagSlots['helped']).toBeUndefined();
   });
 
   it('waits while the party is fighting there', () => {

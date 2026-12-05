@@ -13,6 +13,7 @@ export type ModalId =
   | 'town-materials'
   | 'trainer-visit'
   | 'exchange-node'
+  | 'happening-choice'
   | 'changelog'
   | 'pause-menu'
   | 'settings'

@@ -1,16 +1,18 @@
 import type { AtlasedImage, HasSprite } from '@interfaces/artable';
 import type { EncounterId } from '@interfaces/content-encounter';
 import type { ExchangeNodeId } from '@interfaces/content-exchangenode';
+import type { GlobalEffectId } from '@interfaces/content-globaleffect';
 import type { ItemId } from '@interfaces/content-item';
 import type { RegionId } from '@interfaces/content-region';
 import type { TaskRequirementStateBased } from '@interfaces/content-task';
-import type { HasRarity } from '@interfaces/droppable';
+import type { CostItem } from '@interfaces/cost';
+import type { DroppedReward, HasRarity } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 
 export type HappeningId = Branded<string, 'HappeningId'>;
 
 // What the party does at an occupied slot.
-export type HappeningKind = 'Fight' | 'Exchange';
+export type HappeningKind = 'Fight' | 'Exchange' | 'Choice';
 
 export type HappeningExpiry = 'Remove' | 'ReturnToPool';
 
@@ -40,8 +42,39 @@ export type HappeningConditionResolveHappening = {
   happeningId: HappeningId;
 };
 
+// Set by a Choice result for the rest of the run.
+export type HappeningConditionFlag = {
+  kind: 'HappeningFlag';
+  flag: string;
+};
+
+export type HappeningChoiceGlobalEffect = {
+  globalEffectId: GlobalEffectId;
+  duration: number;
+};
+
+export type HappeningChoiceResult = {
+  weight: number;
+  description: string;
+  rewards: DroppedReward[];
+  globalEffects: HappeningChoiceGlobalEffect[];
+  setFlags: string[];
+  removeHappeningIds: HappeningId[];
+  // A map-less Fight happening that takes over the slot; empty for no fight.
+  happeningId: HappeningId | '';
+};
+
+export type HappeningChoiceOption = {
+  name: string;
+  costs: CostItem[];
+  results: HappeningChoiceResult[];
+};
+
+export type HappeningChoiceOutcome = 'ok' | 'invalid' | 'unaffordable' | 'full';
+
 export type HappeningCondition =
   | TaskRequirementStateBased
+  | HappeningConditionFlag
   | HappeningConditionClearNode
   | HappeningConditionSealRegion
   | HappeningConditionVisitMap
@@ -61,6 +94,11 @@ export type HappeningContent = IsContentItem &
     // Exchange only; the merchant leaves after one trade.
     exchangeNodeId: ExchangeNodeId;
 
+    // Choice only; description is shown in the node panel.
+    description: string;
+    prompt: string;
+    options: HappeningChoiceOption[];
+
     spritesheet: AtlasedImage;
 
     maps: string[];
@@ -76,9 +114,18 @@ export type HappeningContent = IsContentItem &
     // Non-empty makes it spawn the tick these are all met, instead of from a pool.
     spawnConditions: HappeningCondition[];
 
+    // Spawns in the slot of the choice that set its HappeningFlag, waiting for it if taken.
+    spawnInPlace: boolean;
+
     // Ticks on the map before expiring; 0 stays until resolved.
     lifetime: number;
     onExpire: HappeningExpiry;
+
+    // HappeningFlags unset when it leaves the map, so the chain that spawned it can run again.
+    clearFlags: string[];
+
+    // Ticks after returning to the pool before it can spawn again.
+    poolCooldown: number;
 
     // When the fight is cleared or the trade is made.
     onResolve: HappeningExpiry;

@@ -50,6 +50,7 @@ import { notifySuccess } from '@helpers/engine/notify';
 import {
   caravanTradeOpen,
   exchangeNodeOpen,
+  happeningChoiceOpen,
   mapNodeDeselect,
   outpostTeleportOpen,
   selectedMapNode,
@@ -87,7 +88,10 @@ import { worldNodeOutpostLevel } from '@helpers/world-node/world-node-outpost';
 import { worldNodeCompletionRewards } from '@helpers/world-node/world-node-rewards';
 import { worldNodeShrineLevel } from '@helpers/world-node/world-node-shrine';
 import { shrinePray } from '@helpers/world-node/world-node-shrine.ui';
-import { worldNodeLevelRange } from '@helpers/world-node/world-node-status';
+import {
+  worldNodeInteractionKind,
+  worldNodeLevelRange,
+} from '@helpers/world-node/world-node-status';
 import { worldNodeDifficultyTier } from '@helpers/world-node/world-node-status.ui';
 import {
   isWorldNodeCollectibleGateMet,
@@ -271,6 +275,11 @@ export class PanelMapNodeComponent {
     return entry ? worldNodeExchange(entry) : undefined;
   });
 
+  public isChoiceNode = computed(() => {
+    const entry = this.node();
+    return !!entry && worldNodeInteractionKind(entry) === 'Choice';
+  });
+
   public isExploreNode = computed(() => {
     const entry = this.node();
     return (
@@ -418,6 +427,13 @@ export class PanelMapNodeComponent {
     if (!entry) return;
 
     trainerVisitOpen(entry);
+  }
+
+  public openChoice(): void {
+    const entry = this.node();
+    if (!entry) return;
+
+    happeningChoiceOpen(entry);
   }
 
   public openExchange(): void {

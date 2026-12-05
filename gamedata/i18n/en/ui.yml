@@ -1085,6 +1085,7 @@ panelKingdomWorkshopReforge:
   rerollKeepsInfusions: Its affixes will be rerolled and the current ones lost. Infusions are kept.
   noCancel: No, Cancel
 panelMapNode:
+  choose: Choose
   continuouslyFarmThisLocation: Continuously farm this location until your party leaves.
   autoFarm: Auto Farm
   lv: Lv. {{ levelLabel }}
@@ -1743,6 +1744,14 @@ gameSetupWorld:
 happening:
   appeared: '{{ name }} has appeared.'
   announcement: '{{ announcement }} ({{ region }})'
+  choiceReceived: 'Received {{ html }}.'
+  choiceError:
+    invalid: That choice is no longer available.
+    unaffordable: You cannot afford that choice.
+    full: Your armory is full.
+modalHappeningChoice:
+  choose: Choose
+  close: Close
 home:
   reFormKingdom: re:Form Kingdom
   demo: Demo

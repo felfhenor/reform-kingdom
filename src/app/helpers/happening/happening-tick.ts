@@ -18,6 +18,7 @@ import {
   happeningSlotPick,
   happeningSlotPickOnMap,
   happeningTimedPick,
+  happeningTriggeredSlotPick,
   isHappeningAvailable,
 } from '@helpers/happening/happening-pick';
 import {
@@ -91,7 +92,7 @@ function happeningsSpawnTriggered(skip: Set<HappeningId>): void {
   happeningCandidates(skip, isHappeningTriggered).forEach((happening) => {
     if (!happeningConditionsMet(gamestate(), happening.spawnConditions)) return;
 
-    const slot = happeningSlotPick(gamestate(), happening, blocked);
+    const slot = happeningTriggeredSlotPick(gamestate(), happening, blocked);
     if (slot) happeningSpawn(happening, slot);
   });
 }

@@ -16,7 +16,10 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
-import { mapNodeAutoShowOnArrival } from '@helpers/engine/ui';
+import {
+  happeningChoiceOpenOnArrival,
+  mapNodeAutoShowOnArrival,
+} from '@helpers/engine/ui';
 import {
   addGlobalEffect,
   isGlobalEffectActive,
@@ -261,6 +264,7 @@ function travelArriveAtNode(
 
   worldNodeVisit(node);
   mapNodeAutoShowOnArrival(node);
+  happeningChoiceOpenOnArrival(node);
 
   const caravan = worldNodeCaravan(node);
   if (caravan) caravanMarkVisited(caravan.id);

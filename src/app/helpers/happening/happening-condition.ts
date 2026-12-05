@@ -13,6 +13,8 @@ export function happeningConditionMet(
       return state.runStats.seals[condition.regionId] !== undefined;
     case 'VisitMap':
       return ledgerHas(state.discoveredMaps, condition.mapName);
+    case 'HappeningFlag':
+      return ledgerHas(state.happenings.flags, condition.flag);
     case 'ResolveHappening':
       return ledgerHas(state.happenings.resolved, condition.happeningId);
     case 'OwnItem':

@@ -1,0 +1,66 @@
+<ff-modal
+  modalId="happening-choice"
+  widthClass="max-w-xl"
+  [showCloseButton]="true"
+  [allowEscToClose]="true"
+  [closeOnBackdropClick]="true"
+>
+  <span title>
+    {{ active()?.happening | contentName }}
+  </span>
+
+  <div body class="flex flex-col gap-2">
+    @if (chosen()) {
+      <p class="type-flavor">{{ resultText() }}</p>
+
+      @if (drops().length > 0) {
+        <div class="flex flex-col gap-2">
+          @for (drop of drops(); track $index) {
+            <div class="flex items-center gap-2">
+              <app-option-reward [reward]="drop.reward" />
+              @if (drop.quantity > 1) {
+                <span class="type-muted">x{{ drop.quantity | number }}</span>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <button
+        type="button"
+        class="btn btn-sm btn-primary"
+        (click)="close()"
+        ffButton="ui-click"
+        ffPadAction="confirm"
+        [ffPadLabel]="'modalHappeningChoice.close' | t"
+      >
+        {{ 'modalHappeningChoice.close' | t }}
+      </button>
+    } @else {
+      <p class="type-flavor">{{ prompt() }}</p>
+
+      @for (row of rows(); track row.optionIndex) {
+        <div
+          ffFocusRow
+          class="flex flex-wrap items-center gap-2 bg-base-200 p-2"
+        >
+          <span class="min-w-0 flex-1">{{ row.name }}</span>
+
+          <button
+            type="button"
+            class="btn btn-xs btn-primary"
+            [disabled]="!isAtNode() || !row.canAfford || !row.hasRoom"
+            (click)="choose(row)"
+            ffButton="ui-success"
+            ffPadAction="confirm"
+            [ffPadLabel]="'modalHappeningChoice.choose' | t"
+            [ffTooltip]="row.hasRoom ? '' : ('happening.choiceError.full' | t)"
+          >
+            {{ 'modalHappeningChoice.choose' | t }}
+            <app-row-currency-cost [costs]="row.costs" [showOwned]="true" />
+          </button>
+        </div>
+      }
+    }
+  </div>
+</ff-modal>

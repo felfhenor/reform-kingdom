@@ -1,3 +1,4 @@
+import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { contentDescription } from '@helpers/i18n/i18n-content';
 import { getMap } from '@helpers/maps';
 import { tiledObjectSpriteFrame } from '@helpers/pixi/tiled-map';
@@ -15,10 +16,19 @@ import {
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
 import type {
+  HappeningContent,
   TiledMap,
   TiledObjectSpriteFrame,
   WorldNodeEntry,
 } from '@interfaces';
+
+// A Choice has no backing content, so it carries its own description.
+function worldNodeChoiceHappening(
+  entry: WorldNodeEntry,
+): HappeningContent | undefined {
+  const happening = happeningAtSlot(entry.nodeName);
+  return happening?.kind === 'Choice' ? happening : undefined;
+}
 
 export function worldNodeDescription(
   entry: WorldNodeEntry,
@@ -35,6 +45,7 @@ export function worldNodeDescription(
     worldNodeExchange(entry),
     worldNodeCollectibleGate(entry),
     worldNodeTown(entry),
+    worldNodeChoiceHappening(entry),
   ].find((candidate) => candidate?.description !== undefined);
   return content ? contentDescription(content) : undefined;
 }

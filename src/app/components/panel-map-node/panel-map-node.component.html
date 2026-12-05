@@ -193,6 +193,17 @@
             >
               {{ 'panelMapNode.visit' | t }}
             </button>
+          } @else if (isChoiceNode()) {
+            <button
+              type="button"
+              class="btn btn-block btn-sm btn-primary"
+              (click)="openChoice()"
+              ffButton="ui-click"
+              ffPadAction="context"
+              [ffPadLabel]="'panelMapNode.choose' | t"
+            >
+              {{ 'panelMapNode.choose' | t }}
+            </button>
           } @else if (exchangeNode(); as exchange) {
             <app-panel-map-node-actions-exchange
               [node]="exchange"

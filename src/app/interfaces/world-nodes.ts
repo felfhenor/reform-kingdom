@@ -78,6 +78,7 @@ export type WorldNodeInteractionKind =
   | 'Outpost'
   | 'Trainer'
   | 'Exchange'
+  | 'Choice'
   | 'Gate';
 
 export type WorldNodeProgressKind = Extract<

@@ -33,6 +33,7 @@ const HAPPENING_INTERACTION_KINDS: Record<
 > = {
   Fight: 'Explore',
   Exchange: 'Exchange',
+  Choice: 'Choice',
 };
 
 function happeningInteractionKind(

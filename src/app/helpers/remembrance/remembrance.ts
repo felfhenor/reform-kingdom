@@ -3,6 +3,7 @@ import {
   exchangeEdictRewardCollectibleIds,
   exchangeRewardEquipmentIds,
 } from '@helpers/exchange/exchange';
+import { happeningChoiceEquipmentIds } from '@helpers/happening/happening-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { isMaterialDiscovered } from '@helpers/item/materials';
 import {
@@ -91,7 +92,10 @@ export function remembranceMaterials(): RemembranceCategory {
 }
 
 export function remembranceEquipment(): RemembranceCategory {
-  const happeningRewards = exchangeRewardEquipmentIds();
+  const happeningRewards = new Set([
+    ...exchangeRewardEquipmentIds(),
+    ...happeningChoiceEquipmentIds(),
+  ]);
   return remembranceCount(
     'Equipment',
     findable(getEntriesByType<EquipmentContent>('equipment'), (id) => ({

@@ -23,16 +23,25 @@ export function isRandomEventSlotEmpty(entry: WorldNodeEntry): boolean {
   return isRandomEventSlot(entry) && !happeningAtSlot(entry.nodeName);
 }
 
-function happeningContentId(happening: HappeningContent): string {
-  return happening.kind === 'Fight'
-    ? happening.encounterId
-    : happening.exchangeNodeId;
+// A Choice has no backing content, so its slot keeps its own name.
+function happeningContentId(
+  happening: HappeningContent,
+  nodeName: string,
+): string {
+  switch (happening.kind) {
+    case 'Fight':
+      return happening.encounterId;
+    case 'Exchange':
+      return happening.exchangeNodeId;
+    case 'Choice':
+      return nodeName;
+  }
 }
 
 // An occupied slot resolves to its happening's content; every other node to its own name.
 export function nodeContentKey(nodeName: string): string {
   const happening = happeningAtSlot(nodeName);
-  return happening ? happeningContentId(happening) : nodeName;
+  return happening ? happeningContentId(happening, nodeName) : nodeName;
 }
 
 export function worldNodeContentKey(entry: WorldNodeEntry): string {
@@ -47,11 +56,40 @@ export function happeningResolveInState(
   const active = state.happenings.active[slotName];
   if (!active) return undefined;
 
-  ledgerMark(state.happenings.resolved, active.happeningId);
-  const happening = getEntry<HappeningContent>(active.happeningId);
-  if (happening?.onResolve !== 'ReturnToPool') {
-    ledgerMark(state.happenings.removed, active.happeningId);
-  }
+  happeningMarkResolvedInState(state, active.happeningId);
   delete state.happenings.active[slotName];
   return active.happeningId;
+}
+
+export function happeningMarkResolvedInState(
+  state: GameState,
+  happeningId: HappeningId,
+): void {
+  ledgerMark(state.happenings.resolved, happeningId);
+  happeningClearFlagsInState(state, happeningId);
+  const happening = getEntry<HappeningContent>(happeningId);
+  if (happening?.onResolve === 'ReturnToPool') {
+    happeningStartCooldownInState(state, happeningId);
+    return;
+  }
+  ledgerMark(state.happenings.removed, happeningId);
+}
+
+export function happeningClearFlagsInState(
+  state: GameState,
+  happeningId: HappeningId,
+): void {
+  getEntry<HappeningContent>(happeningId)?.clearFlags.forEach((flag) => {
+    delete state.happenings.flags[flag];
+    delete state.happenings.flagSlots[flag];
+  });
+}
+
+export function happeningStartCooldownInState(
+  state: GameState,
+  happeningId: HappeningId,
+): void {
+  const cooldown = getEntry<HappeningContent>(happeningId)?.poolCooldown ?? 0;
+  if (cooldown <= 0) return;
+  state.happenings.cooldownUntil[happeningId] = state.clock.numTicks + cooldown;
 }

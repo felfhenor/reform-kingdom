@@ -9,7 +9,9 @@ import { notifySuccess } from '@helpers/engine/notify';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import {
   happeningAtSlot,
+  happeningClearFlagsInState,
   happeningResolveInState,
+  happeningStartCooldownInState,
 } from '@helpers/happening/happening-slot';
 import { t } from '@helpers/i18n/i18n';
 import { contentName, contentText } from '@helpers/i18n/i18n-content';
@@ -80,7 +82,10 @@ export function happeningFreeSlot(slotName: string, remove: boolean): void {
     const active = state.happenings.active[slotName];
     if (!active) return state;
 
+    happeningClearFlagsInState(state, active.happeningId);
     if (remove) ledgerMark(state.happenings.removed, active.happeningId);
+    else happeningStartCooldownInState(state, active.happeningId);
+
     delete state.happenings.active[slotName];
     return state;
   });

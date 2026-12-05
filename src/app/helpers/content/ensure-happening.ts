@@ -1,9 +1,17 @@
-import { ensureArray } from '@helpers/content/ensure-helpers-core';
+import {
+  ensureArray,
+  ensureCostItem,
+} from '@helpers/content/ensure-helpers-core';
+import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureTaskRequirement } from '@helpers/content/ensure-task';
 import { isTaskRequirementCounter } from '@helpers/task/task';
 import type {
   EncounterId,
   ExchangeNodeId,
+  GlobalEffectId,
+  HappeningChoiceGlobalEffect,
+  HappeningChoiceOption,
+  HappeningChoiceResult,
   HappeningCondition,
   HappeningContent,
   HappeningId,
@@ -30,6 +38,8 @@ export function ensureHappeningCondition(
         itemId: id<ItemId>('itemId'),
         quantity: (condition['quantity'] as number | undefined) ?? 1,
       };
+    case 'HappeningFlag':
+      return { kind: 'HappeningFlag', flag: id<string>('flag') };
     case 'ResolveHappening':
       return {
         kind: 'ResolveHappening',
@@ -43,6 +53,39 @@ export function ensureHappeningCondition(
     : requirement;
 }
 
+function ensureChoiceGlobalEffect(
+  effect: Partial<HappeningChoiceGlobalEffect> = {},
+): HappeningChoiceGlobalEffect {
+  return {
+    globalEffectId: effect.globalEffectId ?? ('UNKNOWN' as GlobalEffectId),
+    duration: effect.duration ?? 0,
+  };
+}
+
+function ensureChoiceResult(
+  result: Partial<HappeningChoiceResult> = {},
+): HappeningChoiceResult {
+  return {
+    weight: result.weight ?? 1,
+    description: result.description ?? '',
+    rewards: ensureArray(result.rewards, ensureDroppedReward),
+    globalEffects: ensureArray(result.globalEffects, ensureChoiceGlobalEffect),
+    setFlags: result.setFlags ?? [],
+    removeHappeningIds: result.removeHappeningIds ?? [],
+    happeningId: result.happeningId ?? '',
+  };
+}
+
+function ensureChoiceOption(
+  option: Partial<HappeningChoiceOption> = {},
+): HappeningChoiceOption {
+  return {
+    name: option.name ?? '',
+    costs: ensureArray(option.costs, ensureCostItem),
+    results: ensureArray(option.results, ensureChoiceResult),
+  };
+}
+
 export function ensureHappening(
   happening: Partial<HappeningContent>,
 ): Required<HappeningContent> {
@@ -54,6 +97,9 @@ export function ensureHappening(
     sprite: happening.sprite ?? '',
     kind: happening.kind ?? 'Fight',
     exchangeNodeId: happening.exchangeNodeId ?? ('UNKNOWN' as ExchangeNodeId),
+    description: happening.description ?? '',
+    prompt: happening.prompt ?? '',
+    options: ensureArray(happening.options, ensureChoiceOption),
     spritesheet: happening.spritesheet ?? 'monster',
     encounterId: happening.encounterId ?? ('UNKNOWN' as EncounterId),
     maps: happening.maps ?? [],
@@ -67,8 +113,11 @@ export function ensureHappening(
       happening.spawnConditions,
       ensureHappeningCondition,
     ),
+    spawnInPlace: happening.spawnInPlace ?? false,
     lifetime: happening.lifetime ?? 0,
     onExpire: happening.onExpire ?? 'Remove',
+    clearFlags: happening.clearFlags ?? [],
+    poolCooldown: happening.poolCooldown ?? 0,
     onResolve: happening.onResolve ?? 'Remove',
     announcement: happening.announcement ?? '',
     leaveMessage: happening.leaveMessage ?? '',

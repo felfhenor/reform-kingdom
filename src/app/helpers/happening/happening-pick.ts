@@ -3,7 +3,10 @@ import { happeningConditionsMet } from '@helpers/happening/happening-condition';
 import { isHappeningTriggered } from '@helpers/happening/happening-content';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoiceWeighted } from '@helpers/rng';
-import { worldNodesOfType } from '@helpers/world-node/world-nodes';
+import {
+  worldNodeByName,
+  worldNodesOfType,
+} from '@helpers/world-node/world-nodes';
 import type {
   DropRarity,
   GameState,
@@ -20,12 +23,18 @@ const HAPPENING_RARITY_WEIGHTS: Record<DropRarity, number> = {
   Legendary: 2,
 };
 
+// A repeatable choice waits while the fight it handed a slot to is still on the map.
 function isHappeningActive(
   state: GameState,
   happening: HappeningContent,
 ): boolean {
+  const fights = happening.options.flatMap((option) =>
+    option.results.map((result) => result.happeningId),
+  );
   return Object.values(state.happenings.active).some(
-    (active) => active.happeningId === happening.id,
+    (active) =>
+      active.happeningId === happening.id ||
+      fights.includes(active.happeningId),
   );
 }
 
@@ -35,6 +44,8 @@ export function isHappeningAvailable(
 ): boolean {
   return (
     !ledgerHas(state.happenings.removed, happening.id) &&
+    (state.happenings.cooldownUntil[happening.id] ?? 0) <=
+      state.clock.numTicks &&
     !isHappeningActive(state, happening) &&
     happeningConditionsMet(state, happening.unlockConditions)
   );
@@ -136,6 +147,31 @@ export function happeningSlotPickOnMap(
     freeSlotsFor(state, happening, mapName, blocked),
     occupiedSlotsOnMap(state, mapName),
   );
+}
+
+function happeningPlace(
+  state: GameState,
+  happening: HappeningContent,
+): WorldNodeEntry | undefined {
+  const flag = happening.spawnConditions.find(
+    (condition) => condition.kind === 'HappeningFlag',
+  );
+  const slotName = flag ? state.happenings.flagSlots[flag.flag] : undefined;
+  return slotName ? worldNodeByName(slotName) : undefined;
+}
+
+// Ignores the party's tile and the map cap, since the party usually stands on the choice that set the flag.
+// A place lost to a map edit falls back to a normal pick instead of waiting forever.
+export function happeningTriggeredSlotPick(
+  state: GameState,
+  happening: HappeningContent,
+  blocked: Set<string>,
+): WorldNodeEntry | undefined {
+  const place = happening.spawnInPlace
+    ? happeningPlace(state, happening)
+    : undefined;
+  if (!place) return happeningSlotPick(state, happening, blocked);
+  return state.happenings.active[place.nodeName] ? undefined : place;
 }
 
 export function happeningSlotPick(

@@ -12,6 +12,7 @@ export * from './analysis-fieldnodes';
 export * from './analysis-gatherdevelopmentlevels';
 export * from './analysis-gearhomes';
 export * from './analysis-happenings';
+export * from './analysis-happenings-choice';
 export * from './analysis-herostats';
 export * from './analysis-infusiongaps';
 export * from './analysis-inputs.ui';

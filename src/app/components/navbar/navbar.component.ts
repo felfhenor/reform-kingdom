@@ -10,6 +10,7 @@ import { ButtonSettingsComponent } from '@components/button-settings/button-sett
 import { ButtonUpdateComponent } from '@components/button-update/button-update.component';
 import { ModalCaravanTradeComponent } from '@components/modal-caravan-trade/modal-caravan-trade.component';
 import { ModalExchangeNodeComponent } from '@components/modal-exchange-node/modal-exchange-node.component';
+import { ModalHappeningChoiceComponent } from '@components/modal-happening-choice/modal-happening-choice.component';
 import { ModalOutpostTeleportComponent } from '@components/modal-outpost-teleport/modal-outpost-teleport.component';
 import { ModalTasksComponent } from '@components/modal-tasks/modal-tasks.component';
 import { ModalTownMaterialSaleComponent } from '@components/modal-town-material-sale/modal-town-material-sale.component';
@@ -107,6 +108,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     ModalOutpostTeleportComponent,
     ModalTrainerVisitComponent,
     ModalExchangeNodeComponent,
+    ModalHappeningChoiceComponent,
     ModalTownMaterialSaleComponent,
     PanelDebugButtonsComponent,
     HideUntilLevelDirective,

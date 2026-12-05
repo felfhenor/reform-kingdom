@@ -1,5 +1,9 @@
 import { getEntriesByType } from '@helpers/content/content';
-import type { HappeningActive, HappeningContent } from '@interfaces';
+import type {
+  EquipmentId,
+  HappeningActive,
+  HappeningContent,
+} from '@interfaces';
 
 export function happeningsAll(): HappeningContent[] {
   return getEntriesByType<HappeningContent>('happening');
@@ -10,6 +14,21 @@ export function isHappeningMerchantNode(exchangeNodeId: string): boolean {
     (happening) =>
       happening.kind === 'Exchange' &&
       happening.exchangeNodeId === exchangeNodeId,
+  );
+}
+
+// Each run rolls only one result per choice, so these sit outside Remembrance.
+export function happeningChoiceEquipmentIds(): Set<EquipmentId> {
+  return new Set(
+    happeningsAll().flatMap((happening) =>
+      happening.options.flatMap((option) =>
+        option.results.flatMap((result) =>
+          result.rewards.flatMap((reward) =>
+            reward.kind === 'Equipment' ? [reward.equipmentId] : [],
+          ),
+        ),
+      ),
+    ),
   );
 }
 

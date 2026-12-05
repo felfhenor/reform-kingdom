@@ -147,6 +147,9 @@ export function defaultHappenings(): GameStateHappenings {
     active: {},
     removed: {},
     resolved: {},
+    flags: {},
+    flagSlots: {},
+    cooldownUntil: {},
     firstVisitDoneMaps: {},
     nextRollTick: 0,
   };

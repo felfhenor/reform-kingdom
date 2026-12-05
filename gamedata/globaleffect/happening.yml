@@ -1,0 +1,17 @@
+- id: 5469cbf1-008f-429b-99ad-cf4b16b2f1bd
+  name: Windwyld Blessing
+  sprite: '0024'
+  description: The blessing of the wind elves gives the party the ability to travel faster.
+  effects:
+    - effectType: GlobalOnPathTravelSpeedBoost
+      value: 0.1
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: 0.1
+
+- id: b9ad32ba-063d-44e2-93d9-662f54df2124
+  name: Bloodied
+  sprite: '0023'
+  description: The party is bloodied from failing to upturn the cart.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: -0.1
