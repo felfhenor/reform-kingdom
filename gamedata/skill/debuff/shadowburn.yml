@@ -20,10 +20,46 @@
         - behavior: NotZeroHealth
       damageScaling:
         Intelligence: 1.5
+        Strength: 1.5
 
       statusEffects:
         - statusEffectId: Burning
           chance: 50
+          duration: 3
+
+        - statusEffectId: Blind I
+          chance: 75
+          duration: 3
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+- id: 81cf0f17-f649-473b-8d54-c1885d1ec831
+  name: Shadowburn II
+  family: Shadowburn
+  description: Scorch an enemy with dark fire for {{ value }} damage, with a chance to inflict Burning and Blind.
+
+  sprite: '0036'
+
+  rarity: Uncommon
+
+  epCost: 45
+  usesPerCombat: -1
+
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, Debuff, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Intelligence: 2.5
+        Strength: 2.5
+
+      statusEffects:
+        - statusEffectId: Burning
+          chance: 60
           duration: 3
 
         - statusEffectId: Blind I

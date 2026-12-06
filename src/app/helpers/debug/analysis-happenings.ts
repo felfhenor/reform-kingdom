@@ -12,6 +12,7 @@ import {
 import {
   analysisFail,
   analysisIssueChecks,
+  analysisWarn,
 } from '@helpers/debug/analysis-utils';
 import {
   happeningsAll,
@@ -154,10 +155,71 @@ function placementProblems(happening: HappeningContent): string[] {
   ].filter((problem) => problem !== undefined);
 }
 
+function happeningSpentItems(happening: HappeningContent): string[] {
+  const node =
+    happening.kind === 'Exchange'
+      ? getEntry<ExchangeNodeContent>(happening.exchangeNodeId)
+      : undefined;
+  return [
+    ...happening.options.flatMap((option) =>
+      option.costs.map((cost) => cost.itemId),
+    ),
+    ...(node?.exchanges ?? []).flatMap((exchange) => [
+      ...exchange.costs.map((cost) => cost.itemId),
+      ...(exchange.kind === 'Item' ? [exchange.input.itemId] : []),
+    ]),
+  ];
+}
+
+// Spending the item there also removes this happening, so it's never left up without it.
+function spendRemoves(
+  other: HappeningContent,
+  happening: HappeningContent,
+  itemId: string,
+): boolean {
+  return (
+    other.kind !== 'Exchange' &&
+    other.options
+      .filter((option) => option.costs.some((cost) => cost.itemId === itemId))
+      .every((option) =>
+        option.results.every((result) =>
+          result.removeHappeningIds.includes(happening.id),
+        ),
+      )
+  );
+}
+
+// A key item the happening spawns on stays in hand while it's up, unless another happening can spend it.
+function spawnKeyItemCount(
+  happening: HappeningContent,
+  itemId: string,
+): number {
+  const spentElsewhere = happeningsAll().some(
+    (other) =>
+      other.id !== happening.id &&
+      happeningSpentItems(other).includes(itemId) &&
+      !spendRemoves(other, happening, itemId),
+  );
+  if (spentElsewhere) return 0;
+
+  return Math.max(
+    0,
+    ...happening.spawnConditions.map((condition) =>
+      condition.kind === 'OwnItem' &&
+      condition.itemId === itemId &&
+      getEntry<ItemContent>(itemId)?.keyItem
+        ? condition.quantity
+        : 0,
+    ),
+  );
+}
+
 function hasFreeOption(happening: HappeningContent): boolean {
   return happening.options.some(
     (option) =>
-      option.costs.length === 0 &&
+      option.costs.every(
+        (cost) => cost.required <= spawnKeyItemCount(happening, cost.itemId),
+      ) &&
       option.results.every((result) =>
         result.rewards.every((reward) => reward.kind !== 'Equipment'),
       ),
@@ -202,7 +264,7 @@ function happeningProblems(happening: HappeningContent): string[] {
       ? 'spawnInPlace is only for Choices (a fight follow-up is a choice result)'
       : undefined,
     happening.kind === 'Choice' && !hasFreeOption(happening)
-      ? 'a Choice needs an option with no costs or equipment, since the party must choose'
+      ? 'a Choice needs an option with no equipment and no costs beyond the key items it spawns on, since the party must choose'
       : undefined,
     isHappeningTriggered(happening) &&
     returns &&
@@ -342,6 +404,27 @@ function keyItemIssues(): AnalysisIssue[] {
     );
 }
 
+function keyItemsTaken(): Set<string> {
+  return new Set(
+    happeningsAll().flatMap((happening) => [
+      ...[...happening.unlockConditions, ...happening.spawnConditions]
+        .filter((condition) => condition.kind === 'OwnItem')
+        .map((condition) => condition.itemId),
+      ...happeningSpentItems(happening),
+    ]),
+  );
+}
+
+// A key item nothing takes or checks for dead-ends its chain.
+function unusedKeyItemIssues(): AnalysisIssue[] {
+  const taken = keyItemsTaken();
+  return getEntriesByType<ItemContent>('item')
+    .filter((item) => !!item.keyItem && !taken.has(item.id))
+    .map((item) =>
+      analysisWarn(`key item ${item.name} is never taken or checked for`),
+    );
+}
+
 export function runHappeningsAnalysis(): AnalysisRunResult {
   const mapNames = uniq(
     worldNodesOfType('RandomEvent').map((entry) => entry.mapName),
@@ -356,6 +439,7 @@ export function runHappeningsAnalysis(): AnalysisRunResult {
         ...slotIssues(),
         ...taskIssues(),
         ...keyItemIssues(),
+        ...unusedKeyItemIssues(),
         ...choiceWorldIssues(),
       ],
       'Every slot is reachable, every slotted map has a cap, no task targets a slot, key items stay with merchants, and choice flags and fights line up.',

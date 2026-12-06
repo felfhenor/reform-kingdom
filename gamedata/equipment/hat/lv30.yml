@@ -44,3 +44,24 @@
 
   elementalResistances:
     Fire: 5
+
+- id: ded0566a-52bc-4ed5-96d5-b84ead9f552c
+  name: Shadowspell Hood
+  description: An eerily dark hood that blends in with the shadow of the forest.
+  levelRequirement: 38
+  rarity: Mystical
+  type: Hat
+  sprite: '0341'
+  slots: 2
+  baseStats:
+    Intelligence: 12.5
+    Vitality: 9.2
+    Health: 60
+    Energy: 30
+  skillStatBonuses:
+    - skillFamily: Shadowburn
+      stat: Vitality
+      value: 1
+
+  grantedSkillIds:
+    - Shadowburn II

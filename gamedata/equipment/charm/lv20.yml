@@ -52,3 +52,24 @@
 
   elementalResistances:
     Water: 5
+
+- id: 2941ef4d-f4f4-42a4-9f4d-0ae8f7b235ab
+  name: Leechspike Gauntlets
+  description: Gauntlets with spikes that dig into the hands of the wearer, slowly draining their blood.
+  levelRequirement: 22
+  rarity: Mystical
+  type: Charm
+  sprite: '0339'
+  slots: 2
+  baseStats:
+    Strength: 6.9
+    Intelligence: 6.2
+    Vitality: -4.1
+    Health: 45
+  skillStatBonuses:
+    - skillFamily: Leech
+      stat: Intelligence
+      value: 1
+
+  grantedSkillIds:
+    - Leech II

@@ -29,3 +29,11 @@
   effects:
     - effectType: GlobalGoldGainMultiplier
       value: -0.1
+
+- id: 95452793-b46c-422f-bbb5-9c86caac8e4b
+  name: Elven Charm
+  sprite: '0027'
+  description: A charming, elvish gift.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: 0.15

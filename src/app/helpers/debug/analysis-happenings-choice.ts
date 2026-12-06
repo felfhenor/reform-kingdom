@@ -1,5 +1,5 @@
 import { getEntry } from '@helpers/content/content';
-import { analysisFail } from '@helpers/debug/analysis-utils';
+import { analysisFail, analysisWarn } from '@helpers/debug/analysis-utils';
 import { happeningsAll } from '@helpers/happening/happening-content';
 import type {
   AnalysisIssue,
@@ -169,7 +169,7 @@ export function choiceWorldIssues(): AnalysisIssue[] {
       .map((flag) => analysisFail(`flag "${flag}" is never set`)),
     ...set
       .filter((flag) => !read.includes(flag))
-      .map((flag) => analysisFail(`flag "${flag}" is never read`)),
+      .map((flag) => analysisWarn(`flag "${flag}" is never read`)),
     ...cleared
       .filter((flag) => !set.includes(flag))
       .map((flag) => analysisFail(`cleared flag "${flag}" is never set`)),

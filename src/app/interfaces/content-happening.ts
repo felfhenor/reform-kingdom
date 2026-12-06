@@ -131,6 +131,9 @@ export type HappeningContent = IsContentItem &
     // Ticks after returning to the pool before it can spawn again.
     poolCooldown: number;
 
+    // Kept out of item sources, so what it gives stays a surprise.
+    hideRewards: boolean;
+
     // When the fight is cleared or the trade is made.
     onResolve: HappeningExpiry;
 

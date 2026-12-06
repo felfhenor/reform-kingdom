@@ -1,0 +1,41 @@
+
+
+- id: fd7e3762-1c33-4fe1-b261-0820d7084cd9
+  name: Sealed Letter
+  description: A letter sealed by the Founder, meant only for the eyes of another leader.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0128'
+
+- id: ec0d4b60-4414-4f3a-86fb-e493bb4f2dcd
+  name: Letter with Two Seals
+  description: A letter sealed by the Founder, acknowledged by the orcs.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0129'
+
+- id: 6a2ef450-d3d9-468c-bc76-fc00d3322741
+  name: Letter with Three Seals
+  description: A letter sealed by the Founder, acknowledged by the orcs and the Larsians.
+  rarity: Rare
+  keyItem: true
+
+  sprite: '0130'
+
+- id: 676bf207-fcca-4d44-96e7-16bae31744a4
+  name: Letter with Four Seals
+  description: A letter sealed by the Founder, acknowledged by the orcs, Larsians, and elves.
+  rarity: Mystical
+  keyItem: true
+
+  sprite: '0131'
+
+- id: 5f0fede1-2771-4fe1-bc86-d7b09eeb44dc
+  name: Letter with Five Seals
+  description: A letter sealed by the Founder, acknowledged by the orcs, Larsians, elves, and the Fel.
+  rarity: Legendary
+  keyItem: true
+
+  sprite: '0132'

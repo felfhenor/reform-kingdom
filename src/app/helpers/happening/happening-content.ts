@@ -1,5 +1,6 @@
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import type {
+  CollectibleSource,
   EncounterContent,
   EquipmentId,
   ExchangeNodeContent,
@@ -10,6 +11,15 @@ import type {
 
 export function happeningsAll(): HappeningContent[] {
   return getEntriesByType<HappeningContent>('happening');
+}
+
+export function isHappeningHiddenSource(source: CollectibleSource): boolean {
+  return (
+    source.type === 'node' &&
+    happeningsAll().some(
+      (happening) => happening.hideRewards && happening.name === source.name,
+    )
+  );
 }
 
 export function isHappeningMerchantNode(exchangeNodeId: string): boolean {

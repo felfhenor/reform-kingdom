@@ -26,3 +26,23 @@
     Vitality: -5.2
     Constitution: 3
     Spirit: 3
+
+- id: 9d9e47d7-c5ca-4b6f-937d-5b2d36029ceb
+  name: Pale Chillstone
+  description: A frozen diamond that crystallizes the air around it.
+  levelRequirement: 49
+  rarity: Mystical
+  type: Artifact
+  sprite: '0342'
+  slots: 2
+  baseStats:
+    Intelligence: 26.9
+    Resistance: 10.5
+    Spirit: 4.5
+  skillStatBonuses:
+    - skillFamily: Chilling Touch
+      stat: Resistance
+      value: 1
+
+  grantedSkillIds:
+    - Chilling Touch III

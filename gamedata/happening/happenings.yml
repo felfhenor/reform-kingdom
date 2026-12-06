@@ -7,13 +7,14 @@
   sprite: '0040'
   maps:
     - Carrina
+    - CraggledMire
   unlockConditions:
     - kind: ClearNode
       nodeName: Copperorc Retreat
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: Remove
-  announcement: An orc warband was sighted in Carrina.
+  announcement: An orc warband has been sighted in Carrina.
   leaveMessage: The orc warband moves on.
 
 - id: 1d013476-2695-42ee-89f2-352d0aa70b90
@@ -118,20 +119,20 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  leaveMessage: Someone else got to the cart first.
+  leaveMessage: Someone else reaches the cart first.
   prompt: An overturned cart sits here. The owner seems to be missing.
   options:
     - name: Search the Wreckage
       results:
         - weight: 6
-          description: You find a sack of coins under the cart.
+          description: The party finds a sack of coins under the cart.
           rewards:
             - itemId: Gold Coin
               min: 1300
               max: 1500
               chance: 100
         - weight: 4
-          description: The cart shifts, hurting your heroes in the process.
+          description: The cart shifts, hurting the party in the process.
           globalEffects:
             - globalEffectId: Bloodied
               duration: 1800
@@ -281,7 +282,7 @@
 - id: 383cae73-e780-46b8-a9a1-4a8e2fb12547
   name: Founder's Courier
   kind: Choice
-  description: A Duchy courier carrying a sealed letter.
+  description: A Duchy courier carries a sealed letter.
   rarity: Rare
   spritesheet: job
   sprite: '0000'
@@ -302,3 +303,374 @@
               min: 1
               max: 1
               chance: 100
+
+- id: 40b443e5-e6ec-4f56-bb1c-08c3f0996e79
+  name: Craggleorc Chieftain
+  kind: Choice
+  description: The chieftain of the Craggleorcs stands nearby, seemingly lost in thought.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0044'
+  maps:
+    - CraggledMire
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Sealed Letter
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 1800
+  prompt: The chieftain recognizes the Duchy's seal and wants to look at the letter. Give him the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Sealed Letter
+          required: 1
+      results:
+        - weight: 1
+          description: The chieftain adds a second seal to the letter.
+          rewards:
+            - itemId: Letter with Two Seals
+              min: 1
+              max: 1
+              chance: 100
+            - itemId: Gold Coin
+              min: 1500
+              max: 2000
+              chance: 100
+            - itemId: Mirewood
+              min: 15
+              max: 20
+              chance: 100
+            - itemId: Mireweed
+              min: 15
+              max: 20
+              chance: 100
+          removeHappeningIds:
+            - Hooded Peddler
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The chieftain grunts.
+
+- id: cfcc3356-f00f-4120-84a5-a79f9bf1fe4a
+  name: Larsian Envoy
+  kind: Choice
+  description: An envoy for the Larsian king stands nearby, expecting the party's arrival.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0112'
+  maps:
+    - LarsianDesert
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Letter with Two Seals
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 1800
+  prompt: The envoy says the Larsian king has expected this letter for some time now. Give her the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Letter with Two Seals
+          required: 1
+      results:
+        - weight: 1
+          description: The envoy adds a third seal to the letter.
+          rewards:
+            - itemId: Letter with Three Seals
+              min: 1
+              max: 1
+              chance: 100
+            - itemId: Gold Coin
+              min: 2500
+              max: 3000
+              chance: 100
+            - itemId: Timberfuzz
+              min: 15
+              max: 20
+              chance: 100
+            - itemId: Cimmerian Dust
+              min: 5
+              max: 8
+              chance: 100
+          removeHappeningIds:
+            - Mirage Merchant
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The envoy bows, and will wait until the party is ready.
+
+- id: 411b2cb5-d6c8-40f6-99ed-b2e65d79bba0
+  name: Elfheim Warden
+  kind: Choice
+  description: A warden on the Elfheim council is wandering about.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0048'
+  maps:
+    - ErdenWoodland
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Letter with Three Seals
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 3600
+  prompt: The warden distrusts the party, but recognizes the seals on the letter and wishes to see it. Give him the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Letter with Three Seals
+          required: 1
+      results:
+        - weight: 1
+          description: The warden adds a fourth seal to the letter.
+          rewards:
+            - itemId: Letter with Four Seals
+              min: 1
+              max: 1
+              chance: 100
+            - itemId: Gold Coin
+              min: 3500
+              max: 4000
+              chance: 100
+            - itemId: Elven Corewood
+              min: 15
+              max: 20
+              chance: 100
+            - itemId: Bloodflower
+              min: 5
+              max: 8
+              chance: 100
+          globalEffects:
+            - globalEffectId: Elven Charm
+              duration: 3600
+          removeHappeningIds:
+            - Whispering Elf
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The warden frowns, but agrees to wait nearby.
+
+- id: c012b250-b2cb-4b4a-b078-408f447bc175
+  name: Suspicious Fel Captain
+  kind: Choice
+  description: A shifty Fel captain walks nervously around the area.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0144'
+  maps:
+    - Felway
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Letter with Four Seals
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 1800
+  prompt: The captain insists no letter crosses the Felway without the seal of the Fel, and wants to further investigate the letter. Give them the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Letter with Four Seals
+          required: 1
+      results:
+        - weight: 1
+          description: The captain adds the seal of the Fel to the letter.
+          rewards:
+            - itemId: Letter with Five Seals
+              min: 1
+              max: 1
+              chance: 100
+            - itemId: Gold Coin
+              min: 5000
+              max: 6000
+              chance: 100
+            - itemId: Felwood
+              min: 15
+              max: 20
+              chance: 100
+            - itemId: Fel Essence
+              min: 10
+              max: 15
+              chance: 100
+          removeHappeningIds:
+            - Pale Envoy
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The captain shrugs, and goes back to pacing.
+
+- id: 1c75a1e4-8e9e-444a-8179-4b57c1623b56
+  name: Hooded Peddler
+  kind: Choice
+  description: A nearby peddler is looking for any valuables he can get a hold of.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0060'
+  maps:
+    - CraggledMire
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Sealed Letter
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 1800
+  prompt: The peddler eyes the seal on the letter, and claims to know someone who would pay a lot for it. He offers something valuable in exchange. Give him the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Sealed Letter
+          required: 1
+      results:
+        - weight: 1
+          description: The peddler hands the party some gauntlets with spikes on the inside. They seem painful to wear...
+          rewards:
+            - equipmentId: Leechspike Gauntlets
+              chance: 100
+          setFlags:
+            - fel-letter-traded
+          removeHappeningIds:
+            - Craggleorc Chieftain
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The peddler implies he's not going anywhere, and will still be here if the party changes its mind.
+
+- id: 06a31dc6-fd07-4175-9581-0f8174014559
+  name: Mirage Merchant
+  kind: Choice
+  description: A merchant looking to get a hold of valuable items to sell roams the area.
+  rarity: Rare
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - LarsianDesert
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Letter with Two Seals
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 1800
+  prompt: The merchant says letters bearing royal seals fetch a fortune, and offers to trade for it. Give her the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Letter with Two Seals
+          required: 1
+      results:
+        - weight: 1
+          description: The merchant questions the value of the letter, but seeing the seals on it, decides to take it anyway.
+          rewards:
+            - equipmentId: Mirage Wraps
+              chance: 100
+          setFlags:
+            - fel-letter-traded
+          removeHappeningIds:
+            - Larsian Envoy
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The merchant isn't going anywhere anytime soon.
+
+- id: 7e4b6db1-fd8d-4fa6-8f62-71893c97a7a2
+  name: Whispering Elf
+  kind: Choice
+  description: An elf walks nearby, glowing a faint shade of blue.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0132'
+  maps:
+    - ErdenWoodland
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Letter with Three Seals
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 1800
+  prompt: The elf whispers that the council must never read this letter, and offers a gift to keep it from them. Give him the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Letter with Three Seals
+          required: 1
+      results:
+        - weight: 1
+          description: The elf hands the party a hood as black as shadow.
+          rewards:
+            - equipmentId: Shadowspell Hood
+              chance: 100
+          setFlags:
+            - fel-letter-traded
+          removeHappeningIds:
+            - Elfheim Warden
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The elf sits, expectant that the party will return.
+
+- id: 9cf64c43-eca1-4f71-9cfa-42ea210de97a
+  name: Pale Envoy
+  kind: Choice
+  description: An official-looking envoy seeks out the party, attempting to get their attention.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0140'
+  maps:
+    - Felway
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Letter with Four Seals
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  hideRewards: true
+  poolCooldown: 1800
+  prompt: The envoy claims the Duchy sent them to collect the letter early, and offers something in thanks. Give them the letter?
+  options:
+    - name: Hand Over the Letter
+      costs:
+        - itemId: Letter with Four Seals
+          required: 1
+      results:
+        - weight: 1
+          description: The envoy gives the party something that brings the winter to them.
+          rewards:
+            - equipmentId: Pale Chillstone
+              chance: 100
+          setFlags:
+            - fel-letter-traded
+          removeHappeningIds:
+            - Suspicious Fel Captain
+
+    - name: Refuse the Offer
+      results:
+        - weight: 1
+          description: The envoy waits patiently.

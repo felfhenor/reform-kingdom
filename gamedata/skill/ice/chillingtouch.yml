@@ -67,3 +67,38 @@
           duration: 3
 
       combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+- id: 372482fc-32b0-41a5-9be8-8a7e6784d258
+  name: Chilling Touch III
+  family: Chilling Touch
+  description: Chill a foe with your touch, dealing {{ value }} damage and inflicting Brittle.
+
+  sprite: '0023'
+
+  rarity: Rare
+
+  epCost: 20
+  usesPerCombat: -1
+
+
+  techniques:
+    - elements: [Water]
+      attributes: [DamagesTarget, AllowPlink, Debuff, CanBeReflected]
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNotStatusEffect
+          statusEffectId: Brittle I
+        - behavior: IfNotStatusEffect
+          statusEffectId: Brittle II
+      damageScaling:
+        Intelligence: 1.75
+        Strength: 1.25
+
+      statusEffects:
+        - chance: 100
+          statusEffectId: Brittle II
+          duration: 3
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'

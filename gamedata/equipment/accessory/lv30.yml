@@ -56,3 +56,26 @@
 
   monsterTypeDamage:
     Amalgamation: 10
+
+- id: 2a7286dd-be07-4f72-a4ff-e29f272aaad8
+  name: Mirage Wraps
+  description: Ancient Cimmerian cloth wraps that embroil the wearer in the deserts heat.
+  levelRequirement: 31
+  rarity: Mystical
+  type: Accessory
+  sprite: '0340'
+  slots: 2
+  baseStats:
+    Luck: 8.1
+    Intelligence: 7.5
+    Agility: 4.3
+  elementalBoons:
+    Fire: 10
+
+  skillStatBonuses:
+    - skillFamily: Broil
+      stat: Luck
+      value: 1
+
+  grantedSkillIds:
+    - Broil II

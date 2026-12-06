@@ -1,5 +1,6 @@
 import { isTraderDiscovered } from '@helpers/caravan/caravan';
 import { getEntry } from '@helpers/content/content';
+import { isHappeningHiddenSource } from '@helpers/happening/happening-content';
 import { isSourceAvailableThisRun } from '@helpers/item/obtainable-this-run';
 import { regionContentSources } from '@helpers/item/region-sources';
 import { isMonsterDiscovered } from '@helpers/kingdom/bestiary';
@@ -17,7 +18,10 @@ import type {
 } from '@interfaces';
 
 export function contentSources(target: SourceTarget): CollectibleSource[] {
-  return regionContentSources(target).filter(isSourceAvailableThisRun);
+  return regionContentSources(target).filter(
+    (source) =>
+      isSourceAvailableThisRun(source) && !isHappeningHiddenSource(source),
+  );
 }
 
 export function itemSources(itemId: ItemId): CollectibleSource[] {

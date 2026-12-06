@@ -119,6 +119,7 @@ export function ensureHappening(
     onExpire: happening.onExpire ?? 'Remove',
     clearFlags: happening.clearFlags ?? [],
     poolCooldown: happening.poolCooldown ?? 0,
+    hideRewards: happening.hideRewards ?? false,
     onResolve: happening.onResolve ?? 'Remove',
     announcement: happening.announcement ?? '',
     leaveMessage: happening.leaveMessage ?? '',

@@ -35,3 +35,41 @@
         Vitality: 0.5
       statusEffects: []
       combatMessage: '**{{ combatant.name }}** drains life force, healing for {{ absdamage }} HP {{ targetStatus }}.'
+
+- id: c87920b6-e169-4dea-a4e5-60c2da628598
+  name: Leech II
+  family: Leech
+  description: Bite an enemy for {{ value }} damage, then heal self.
+
+  sprite: '0034'
+
+  rarity: Uncommon
+
+  epCost: 35
+  usesPerCombat: -1
+
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Agility: 1.5
+        Strength: 1.5
+      statusEffects: []
+      combatMessage: '**{{ combatant.name }}** bites **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+    - attributes: [BypassDefense, NeverMisses, HealsTarget]
+      elements: []
+      targets: 1
+      targetType: Self
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: NotMaxHealth
+      damageScaling:
+        Vitality: 1
+      statusEffects: []
+      combatMessage: '**{{ combatant.name }}** drains life force, healing for {{ absdamage }} HP {{ targetStatus }}.'
