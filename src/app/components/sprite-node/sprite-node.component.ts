@@ -7,10 +7,10 @@ import {
 import { FFAtlasAnimationComponent } from '@felfhenor/ui';
 import { spriteFrameCount } from '@helpers/content/content';
 import {
-  happeningAtSlot,
-  isRandomEventSlot,
-} from '@helpers/happening/happening-slot';
-import { worldNodeSpriteFrame } from '@helpers/world-node/world-node-content.ui';
+  isWorldNodeTileReplaced,
+  worldNodeSprite,
+  worldNodeSpriteFrame,
+} from '@helpers/world-node/world-node-content.ui';
 import type { WorldNodeEntry } from '@interfaces';
 
 // A node's map tile cropped from its tileset, shared by anywhere a node needs to show its icon off-map.
@@ -23,11 +23,11 @@ import type { WorldNodeEntry } from '@interfaces';
     '[class.bg-base-200]': 'framed()',
   },
   template: `
-    @if (happening(); as h) {
+    @if (art(); as a) {
       <ff-atlas-animation
-        [spritesheet]="h.spritesheet"
-        [assetName]="h.sprite"
-        [frames]="happeningFrames()"
+        [spritesheet]="a.spritesheet"
+        [assetName]="a.sprite"
+        [frames]="artFrames()"
       />
     } @else if (spriteFrame(); as frame) {
       <img
@@ -47,20 +47,17 @@ export class SpriteNodeComponent {
   // Off where the node sits on its own backdrop, which the frame would cover.
   public framed = input(true);
 
-  // A slot's Tiled art is only for mappers; it shows its happening's sprite, like the map.
-  public happening = computed(() => {
+  public art = computed(() => worldNodeSprite(this.entry()));
+
+  public artFrames = computed(() => {
+    const art = this.art();
+    return art ? spriteFrameCount(art.spritesheet, art.sprite) : 1;
+  });
+
+  public spriteFrame = computed(() => {
     const entry = this.entry();
-    return isRandomEventSlot(entry)
-      ? happeningAtSlot(entry.nodeName)
-      : undefined;
+    return isWorldNodeTileReplaced(entry)
+      ? undefined
+      : worldNodeSpriteFrame(entry);
   });
-
-  public happeningFrames = computed(() => {
-    const happening = this.happening();
-    return happening
-      ? spriteFrameCount(happening.spritesheet, happening.sprite)
-      : 1;
-  });
-
-  public spriteFrame = computed(() => worldNodeSpriteFrame(this.entry()));
 }

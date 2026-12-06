@@ -2,7 +2,8 @@
   name: Bairan Faust
   description: An intermediate-level trainer that's often found training by an oasis.
   background: desert-shore
-  frames: 2
+  sprite: '0116'
+  spritesheet: monster
 
   trainerTeachingIds:
     - 'Magical: Desert Survival'
@@ -13,6 +14,8 @@
   name: Lucky Leaper
   description: A secretive trainer who hides in plain sight. He trains those that find him to be more lucky.
   background: forest-mushroom
+  sprite: '0076'
+  spritesheet: monster
   hidden: true
 
   trainerTeachingIds:

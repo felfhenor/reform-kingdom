@@ -1,5 +1,6 @@
 import {
   ensureArray,
+  ensureNodeAnimatable,
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
@@ -50,7 +51,7 @@ export function ensureEncounter(
     invisibleUntilCollectibleIdsFound:
       encounter.invisibleUntilCollectibleIdsFound ?? [],
     ...ensureNodeBackground(encounter),
-    frames: encounter.frames ?? 0,
+    ...ensureNodeAnimatable(encounter),
   };
 }
 
@@ -88,6 +89,6 @@ export function ensureEncounterRandom(
     invisibleUntilCollectibleIdsFound:
       encounter.invisibleUntilCollectibleIdsFound ?? [],
     ...ensureNodeBackground(encounter),
-    frames: encounter.frames ?? 0,
+    ...ensureNodeAnimatable(encounter),
   };
 }

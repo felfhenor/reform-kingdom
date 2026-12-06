@@ -1,5 +1,6 @@
 import {
   ensureArray,
+  ensureNodeAnimatable,
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
@@ -253,7 +254,7 @@ export function ensureTown(town: TownContentInput): Required<TownContent> {
     invisibleUntilCollectibleIdsFound:
       town.invisibleUntilCollectibleIdsFound ?? [],
     ...ensureNodeBackground(town),
-    frames: town.frames ?? 0,
+    ...ensureNodeAnimatable(town),
     scaleType: town.scaleType ?? 'Outpost',
     level: town.level ?? 1,
     materialThresholds: ensureArray(

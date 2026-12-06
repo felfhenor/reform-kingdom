@@ -2,7 +2,8 @@
   name: Elfen Ledi
   description: An elfen trainer that's known for being extremely intense and strict. She spares no effort to be on the track of continuous improvement.
   background: arena-grove
-  frames: 2
+  sprite: '0064'
+  spritesheet: monster
 
   trainerTeachingIds:
     - 'Magical: Intense Training'

@@ -20,6 +20,15 @@ export type WorldNodeHideable = {
 export type WorldNodeAnimatable = {
   // Consecutive tileset tiles the world map cycles through from the placed one; omit for a static node.
   frames?: number;
+
+  // Replaces the node's Tiled tile everywhere it shows; frames come from the atlas.
+  sprite?: string;
+  spritesheet?: AtlasedImage;
+};
+
+export type WorldNodeSprite = {
+  sprite: string;
+  spritesheet: AtlasedImage;
 };
 
 export type WorldNodeDisplayContent = HasNodeBackground & WorldNodeAnimatable;

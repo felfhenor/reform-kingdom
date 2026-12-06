@@ -22,6 +22,7 @@ import { runNodeBackgroundsAnalysis } from '@helpers/debug/analysis-nodebackgrou
 import { runNodeDevelopmentTimesAnalysis } from '@helpers/debug/analysis-nodedevelopmenttimes';
 import { runNodeLevelsAnalysis } from '@helpers/debug/analysis-nodelevels';
 import { runNodeNamesAnalysis } from '@helpers/debug/analysis-nodenames';
+import { runNodeSpritesAnalysis } from '@helpers/debug/analysis-nodesprites';
 import { runNodeTypesAnalysis } from '@helpers/debug/analysis-nodetypes';
 import { runObtainabilityAnalysis } from '@helpers/debug/analysis-obtainability';
 import { runOutpostsAnalysis } from '@helpers/debug/analysis-outposts';
@@ -301,6 +302,16 @@ export const ANALYSIS_SCRIPTS: AnalysisScriptDefinition[] = [
     strict: true,
     inputKeys: [],
     run: runNodeBackgroundsAnalysis,
+  },
+  {
+    id: 'nodesprites',
+    title: 'Node Sprites',
+    description:
+      'Every map node and happening sprite borrowed from another sheet is in that atlas.',
+    category: 'World & Maps',
+    strict: true,
+    inputKeys: [],
+    run: runNodeSpritesAnalysis,
   },
   {
     id: 'exchangenodes',

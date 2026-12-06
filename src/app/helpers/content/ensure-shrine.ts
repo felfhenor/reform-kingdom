@@ -1,5 +1,6 @@
 import {
   ensureArray,
+  ensureNodeAnimatable,
   ensureNodeBackground,
   ensureWorldNodeDevelopmentLevel,
 } from '@helpers/content/ensure-helpers-core';
@@ -31,7 +32,7 @@ export function ensureShrine(
     description: shrine.description ?? 'UNKNOWN',
     hidden: shrine.hidden ?? false,
     ...ensureNodeBackground(shrine),
-    frames: shrine.frames ?? 0,
+    ...ensureNodeAnimatable(shrine),
     invisibleUntilCollectibleIdsFound:
       shrine.invisibleUntilCollectibleIdsFound ?? [],
     legendName: shrine.legendName ?? 'Legend of the Shrine',

@@ -2,6 +2,7 @@ import { ensureAffixEffect } from '@helpers/content/ensure-affix';
 import {
   ensureArray,
   ensureCostItem,
+  ensureNodeAnimatable,
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
 import {
@@ -31,7 +32,7 @@ export function ensureTrainer(
     description: trainer.description ?? 'UNKNOWN',
     hidden: trainer.hidden ?? false,
     ...ensureNodeBackground(trainer),
-    frames: trainer.frames ?? 0,
+    ...ensureNodeAnimatable(trainer),
     invisibleUntilCollectibleIdsFound:
       trainer.invisibleUntilCollectibleIdsFound ?? [],
     trainerTeachingIds: trainer.trainerTeachingIds ?? [],

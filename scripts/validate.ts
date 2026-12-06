@@ -20,6 +20,7 @@ import { runMonsterDropsAnalysis } from '@helpers/debug/analysis-monsterdrops';
 import { runNodeBackgroundsAnalysis } from '@helpers/debug/analysis-nodebackgrounds';
 import { runNodeDevelopmentTimesAnalysis } from '@helpers/debug/analysis-nodedevelopmenttimes';
 import { runNodeNamesAnalysis } from '@helpers/debug/analysis-nodenames';
+import { runNodeSpritesAnalysis } from '@helpers/debug/analysis-nodesprites';
 import { runNodeTypesAnalysis } from '@helpers/debug/analysis-nodetypes';
 import { runObtainabilityAnalysis } from '@helpers/debug/analysis-obtainability';
 import { runOutpostsAnalysis } from '@helpers/debug/analysis-outposts';
@@ -65,6 +66,7 @@ const ANALYSIS_CHECKS: Array<{ title: string; run: () => AnalysisRunResult }> =
       run: runRecipeIngredientOrderAnalysis,
     },
     { title: 'validate:sprites', run: runSpritesAnalysis },
+    { title: 'validate:nodesprites', run: runNodeSpritesAnalysis },
     { title: 'validate:commissionusage', run: runCommissionUsageAnalysis },
     { title: 'validate:commissionrewards', run: runCommissionRewardsAnalysis },
     {

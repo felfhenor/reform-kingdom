@@ -57,10 +57,7 @@ import {
   worldCameraRequest,
   worldMapReady,
 } from '@helpers/engine/ui';
-import {
-  happeningAtSlot,
-  isRandomEventSlot,
-} from '@helpers/happening/happening-slot';
+import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
 import { travelStart } from '@helpers/hero/travel';
 import { travelCanStartTo } from '@helpers/hero/travel.ui';
@@ -140,6 +137,10 @@ import { workersTravelingTokens } from '@helpers/worker/worker-travel.ui';
 import { worldNodeAtCurrentLocation } from '@helpers/world';
 import { isPlayerAtLocation } from '@helpers/world.ui';
 import { worldNodeDiscoverIfCollectibleGateMet } from '@helpers/world-node/world-node-collectible-gate.ui';
+import {
+  isWorldNodeTileReplaced,
+  worldNodeSprite,
+} from '@helpers/world-node/world-node-content.ui';
 import { worldNodeEncounterCount } from '@helpers/world-node/world-node-encounter';
 import {
   worldNodeLabelInfo,
@@ -408,9 +409,9 @@ export class GamePlayWorldComponent implements OnDestroy {
     { container: Container; update: (nowMs: number) => void }
   >();
   private nodeAnimations: PixiNodeAnimationUpdate[] = [];
-  // The happening sprite each RandomEvent slot wrapper last showed.
-  private slotSprites = new Map<string, string>();
-  private slotAnimations = new Map<string, PixiNodeAnimationUpdate>();
+  // The sprite each node wrapper whose Tiled tile is replaced last showed.
+  private nodeSprites = new Map<string, string>();
+  private spriteAnimations = new Map<string, PixiNodeAnimationUpdate>();
   // Icon textures persist across map transitions.
   private floatingTextIconTextures = new Map<string, Texture>();
   private pendingFloatingTextTextureLoads = new Map<string, GatherVfxEvent[]>();
@@ -682,8 +683,8 @@ export class GamePlayWorldComponent implements OnDestroy {
     this.activeFloatingTexts = [];
     this.activeNodeReveals = [];
     this.nodeSparkles.clear();
-    this.slotSprites.clear();
-    this.slotAnimations.clear();
+    this.nodeSprites.clear();
+    this.spriteAnimations.clear();
     this.nodeAnimations = [];
 
     this.app = undefined;
@@ -896,7 +897,7 @@ export class GamePlayWorldComponent implements OnDestroy {
         });
       }
 
-      this.syncSlotSprite(wrapper, entry);
+      this.syncNodeSprite(wrapper, entry);
       const unlocked = isWorldNodeCollectibleGateMet(entry);
       const forgotten = isWorldNodeForgotten(entry);
       wrapper.visible = unlocked || forgotten;
@@ -941,38 +942,38 @@ export class GamePlayWorldComponent implements OnDestroy {
       : info;
   }
 
-  // A slot's Tiled art is only for mappers; it shows its happening's sprite.
-  private syncSlotSprite(wrapper: Container, entry: WorldNodeEntry): void {
-    if (!isRandomEventSlot(entry)) return;
+  private syncNodeSprite(wrapper: Container, entry: WorldNodeEntry): void {
+    if (!isWorldNodeTileReplaced(entry)) return;
 
-    const happening = happeningAtSlot(entry.nodeName);
-    const key = happening ? `${happening.spritesheet}:${happening.sprite}` : '';
-    if (this.slotSprites.get(entry.nodeName) === key) return;
-    this.slotSprites.set(entry.nodeName, key);
-    this.slotAnimations.delete(entry.nodeName);
+    const art = worldNodeSprite(entry);
+    const key = art ? `${art.spritesheet}:${art.sprite}` : '';
+    if (this.nodeSprites.get(entry.nodeName) === key) return;
+    this.nodeSprites.set(entry.nodeName, key);
+    this.spriteAnimations.delete(entry.nodeName);
 
     const node = pixiNodeSprite(wrapper);
     if (!node) return;
     node.visible = false;
-    if (!happening?.sprite) return;
+    if (!art?.sprite) return;
 
     void this.resolveSpriteTextures(
-      happening.spritesheet,
-      happening.sprite,
-      spriteFrameCount(happening.spritesheet, happening.sprite),
+      art.spritesheet,
+      art.sprite,
+      spriteFrameCount(art.spritesheet, art.sprite),
     ).then((textures) => {
       if (textures.length === 0) return;
-      if (this.slotSprites.get(entry.nodeName) !== key) return;
+      if (this.nodeSprites.get(entry.nodeName) !== key) return;
 
       node.texture = textures[0];
       node.visible = true;
       if (textures.length > 1) {
-        this.slotAnimations.set(
+        this.spriteAnimations.set(
           entry.nodeName,
           pixiSpriteAnimationCreate(
             node,
             textures,
             textures.length * SPRITE_ANIMATION_FRAME_MS,
+            () => isWorldNodeForgotten(entry),
           ),
         );
       }
@@ -1942,7 +1943,7 @@ export class GamePlayWorldComponent implements OnDestroy {
   private updateNodeAnimations(): void {
     const now = performance.now();
     this.nodeAnimations.forEach((update) => update(now));
-    this.slotAnimations.forEach((update) => update(now));
+    this.spriteAnimations.forEach((update) => update(now));
   }
 
   private spawnFloatingText(event: GatherVfxEvent, now: number): void {

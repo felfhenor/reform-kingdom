@@ -1,11 +1,11 @@
 import { NODE_ANIMATION_CYCLE_MS } from '@helpers/config';
 import { isMotionReduced } from '@helpers/engine/motion';
-import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import {
   pixiNodeSprite,
   tiledGidOrientationRead,
 } from '@helpers/pixi/pixi-map-render';
 import { nodeAnimationFrameIndex } from '@helpers/pixi/pixi-node-animation';
+import { isWorldNodeTileReplaced } from '@helpers/world-node/world-node-content.ui';
 import {
   isWorldNodeForgotten,
   worldNodeByName,
@@ -24,7 +24,7 @@ function pixiNodeAnimationCreate(
   const frames = entry ? (worldNodeDisplayContent(entry)?.frames ?? 0) : 0;
   const sprite = pixiNodeSprite(wrapper);
   if (!entry?.nodeData.gid || !sprite || frames < 2) return undefined;
-  if (isRandomEventSlot(entry)) return undefined;
+  if (isWorldNodeTileReplaced(entry)) return undefined;
 
   const firstGid = tiledGidOrientationRead(entry.nodeData.gid).gid;
   const frameTextures = range(frames)

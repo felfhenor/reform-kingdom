@@ -26,6 +26,7 @@ export * from './analysis-nodebackgrounds';
 export * from './analysis-nodedevelopmenttimes';
 export * from './analysis-nodelevels';
 export * from './analysis-nodenames';
+export * from './analysis-nodesprites';
 export * from './analysis-nodetypes';
 export * from './analysis-obtainability';
 export * from './analysis-obtainability-sources';

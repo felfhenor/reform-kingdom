@@ -4,6 +4,7 @@ import type {
   ItemId,
   ItemQuantity,
   NodeBackground,
+  WorldNodeAnimatable,
   WorldNodeDevelopmentLevel,
 } from '@interfaces';
 
@@ -69,5 +70,15 @@ export function ensureNodeBackground(
   return {
     background: content.background ?? ('UNKNOWN' as NodeBackground),
     backgroundFilter: content.backgroundFilter ?? 'None',
+  };
+}
+
+export function ensureNodeAnimatable(
+  content: WorldNodeAnimatable,
+): Required<WorldNodeAnimatable> {
+  return {
+    frames: content.frames ?? 0,
+    sprite: content.sprite ?? '',
+    spritesheet: content.spritesheet ?? 'monster',
   };
 }

@@ -1,6 +1,7 @@
 import {
   ensureArray,
   ensureItemQuantity,
+  ensureNodeAnimatable,
   ensureNodeBackground,
   ensureWorldNodeDevelopmentLevel,
 } from '@helpers/content/ensure-helpers-core';
@@ -33,7 +34,7 @@ export function ensureGathering(
     gatherResults: ensureArray(gathering.gatherResults, ensureGatherResult),
     hidden: gathering.hidden ?? false,
     ...ensureNodeBackground(gathering),
-    frames: gathering.frames ?? 0,
+    ...ensureNodeAnimatable(gathering),
     invisibleUntilCollectibleIdsFound:
       gathering.invisibleUntilCollectibleIdsFound ?? [],
     workerLevelRange: gathering.workerLevelRange ?? { min: 1, max: 99 },

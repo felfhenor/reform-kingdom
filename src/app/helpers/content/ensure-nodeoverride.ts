@@ -1,4 +1,7 @@
-import { ensureNodeBackground } from '@helpers/content/ensure-helpers-core';
+import {
+  ensureNodeAnimatable,
+  ensureNodeBackground,
+} from '@helpers/content/ensure-helpers-core';
 import type { NodeOverrideContent, NodeOverrideId } from '@interfaces';
 
 export function ensureNodeOverride(
@@ -11,7 +14,7 @@ export function ensureNodeOverride(
     description: override.description ?? 'UNKNOWN',
     hidden: override.hidden ?? false,
     ...ensureNodeBackground(override),
-    frames: override.frames ?? 0,
+    ...ensureNodeAnimatable(override),
     invisibleUntilCollectibleIdsFound:
       override.invisibleUntilCollectibleIdsFound ?? [],
   };

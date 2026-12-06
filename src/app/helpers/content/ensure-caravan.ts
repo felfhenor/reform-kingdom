@@ -2,6 +2,7 @@ import { VALID_CARAVAN_TRADE_TYPES } from '@helpers/content/ensure-helpers-const
 import {
   ensureArray,
   ensureEnumValue,
+  ensureNodeAnimatable,
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
 import { ensureCommissionOfferSlot } from '@helpers/content/ensure-helpers-quests';
@@ -54,7 +55,7 @@ export function ensureCaravan(
     },
     hidden: caravan.hidden ?? false,
     ...ensureNodeBackground(caravan),
-    frames: caravan.frames ?? 0,
+    ...ensureNodeAnimatable(caravan),
     invisibleUntilCollectibleIdsFound:
       caravan.invisibleUntilCollectibleIdsFound ?? [],
   };

@@ -1,10 +1,14 @@
-import { happeningAtSlot } from '@helpers/happening/happening-slot';
+import {
+  happeningAtSlot,
+  isRandomEventSlot,
+} from '@helpers/happening/happening-slot';
 import { contentDescription } from '@helpers/i18n/i18n-content';
 import { getMap } from '@helpers/maps';
 import { tiledObjectSpriteFrame } from '@helpers/pixi/tiled-map';
 import {
   worldNodeCaravan,
   worldNodeCollectibleGate,
+  worldNodeDisplayContent,
   worldNodeEncounter,
   worldNodeEncounterRandom,
   worldNodeExchange,
@@ -20,6 +24,7 @@ import type {
   TiledMap,
   TiledObjectSpriteFrame,
   WorldNodeEntry,
+  WorldNodeSprite,
 } from '@interfaces';
 
 // A Choice has no backing content, so it carries its own description.
@@ -60,4 +65,21 @@ export function worldNodeSpriteFrame(
   if (!map) return undefined;
 
   return tiledObjectSpriteFrame(map, entry.nodeData);
+}
+
+// A slot shows its happening; any other node shows its content's sprite, if set.
+export function worldNodeSprite(
+  entry: WorldNodeEntry,
+): WorldNodeSprite | undefined {
+  if (isRandomEventSlot(entry)) return happeningAtSlot(entry.nodeName);
+
+  const content = worldNodeDisplayContent(entry);
+  return content?.sprite
+    ? { sprite: content.sprite, spritesheet: content.spritesheet ?? 'monster' }
+    : undefined;
+}
+
+// Slots never show their Tiled art, which is only for mappers.
+export function isWorldNodeTileReplaced(entry: WorldNodeEntry): boolean {
+  return isRandomEventSlot(entry) || !!worldNodeDisplayContent(entry)?.sprite;
 }

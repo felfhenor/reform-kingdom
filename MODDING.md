@@ -122,6 +122,8 @@ There are some specifications for art:
 
 An addendum to the above. Node backgrounds are a unique type of art that have different specifications. These go in `sprites/backgrounds/`, and must be 1920x1080. You can then use `background: yourbgname` on relevant content entries: encounters, node overrides, gathering nodes, towns, shrines, etc. You can see the base names in the reference folder and override them similarly to how you would other things.
 
+Any content placed on the map (encounters, trainers, towns, node overrides, etc) can also set `sprite` and `spritesheet` to show art from another sheet (like `monster` or `job`) in place of its Tiled tile. The frame count comes from the sheet, so `frames` does nothing for it.
+
 ## Maps
 
 Maps are made in [Tiled 1.12.2](https://www.mapeditor.org/2026/05/27/tiled-1-12-2-released.html). Open `maps/*.json` in Tiled, rename it, and fill in the details. Here is some base information about maps:

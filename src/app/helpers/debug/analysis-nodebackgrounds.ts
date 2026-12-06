@@ -15,6 +15,7 @@ import type {
   ShrineContent,
   TownContent,
   TrainerContent,
+  WorldNodeDisplayContent,
 } from '@interfaces';
 import { NODE_BACKGROUNDS } from '@interfaces';
 
@@ -34,8 +35,9 @@ function checkNodeBackground(
   };
 }
 
-export function runNodeBackgroundsAnalysis(): AnalysisRunResult {
-  const entries = [
+export function nodeContentEntries(): (IsContentItem &
+  WorldNodeDisplayContent)[] {
+  return [
     ...getEntriesByType<EncounterContent>('encounter'),
     ...getEntriesByType<EncounterRandomContent>('encounterrandom'),
     ...getEntriesByType<TownContent>('town'),
@@ -48,6 +50,10 @@ export function runNodeBackgroundsAnalysis(): AnalysisRunResult {
     ...getEntriesByType<CollectibleGateContent>('collectiblegate'),
     ...getEntriesByType<NodeOverrideContent>('nodeoverride'),
   ];
+}
+
+export function runNodeBackgroundsAnalysis(): AnalysisRunResult {
+  const entries = nodeContentEntries();
   const checks = entries.map(checkNodeBackground);
   const failures = checks.filter((c) => c.status !== 'pass').length;
 
