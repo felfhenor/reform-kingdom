@@ -1,0 +1,16 @@
+- id: 31793417-46ce-44c8-8fd7-0e6a74ff4010
+  name: Seance Offerings
+  description: The party is offered a rare chance to exchange their screams for something more tangible.
+  background: arena-graveyard
+  emptyText: You have nothing to trade.
+  actionLabel: Offer
+
+  exchanges:
+    - kind: Reward
+      output:
+        equipmentId: Screamchanter's Effigy
+      costs:
+        - itemId: Ectopowder
+          required: 3
+        - itemId: Spirit Flesh
+          required: 10

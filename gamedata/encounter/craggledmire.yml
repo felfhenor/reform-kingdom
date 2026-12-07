@@ -224,3 +224,261 @@
 
     - equipmentId: Triumvir's Crown
       chance: 20
+
+- id: 683371d7-0a7d-403c-89c7-ee838f05c23a
+  name: Frog Rider Ambush
+  description: Frogs and their riders ambush the party!
+  background: swamp-camp
+
+  levelRange:
+    min: 18
+    max: 20
+
+  fights:
+    - monsters:
+        - monsterId: Goblin Warrior
+        - monsterId: Toxic Toad
+        - monsterId: Poison Dartfrog
+        - monsterId: Poison Dartfrog
+    - monsters:
+        - monsterId: Goblin Warrior
+        - monsterId: Goblin Warrior
+        - monsterId: Toxic Toad
+        - monsterId: Toxic Toad
+        - monsterId: Goblin Warrior
+        - monsterId: Toxic Toad
+    - monsters:
+        - monsterId: Goblin Magician
+        - monsterId: Goblin Warrior
+        - monsterId: Toxic Toad
+        - monsterId: Toxic Toad
+        - monsterId: Poison Dartfrog
+        - monsterId: Toxic Toad
+        - monsterId: Poison Dartfrog
+
+  completionRewards:
+    - itemId: Mireweed
+      min: 8
+      max: 12
+      chance: 100
+    - itemId: Craggled Mossweed
+      min: 5
+      max: 8
+      chance: 100
+    - itemId: Gold Coin
+      min: 600
+      max: 800
+      chance: 100
+
+    - itemId: Oozehide
+      min: 2
+      max: 4
+      chance: 100
+
+    - equipmentId: Frogrider's Spurs
+      chance: 35
+
+- id: a84602fa-54d4-44d9-af31-060a7867cc0f
+  name: Toad Swarm
+  description: A swarm of toads descends upon the party!
+  background: swamp-roots
+
+  levelRange:
+    min: 12
+    max: 15
+
+  fights:
+    - monsters:
+        - monsterId: Poison Dartfrog
+        - monsterId: Poison Dartfrog
+        - monsterId: Poison Dartfrog
+        - monsterId: Poison Dartfrog
+    - monsters:
+        - monsterId: Toxic Toad
+        - monsterId: Toxic Toad
+        - monsterId: Poison Dartfrog
+        - monsterId: Poison Dartfrog
+    - monsters:
+        - monsterId: Toxic Toad
+        - monsterId: Toxic Toad
+        - monsterId: Toxic Toad
+        - monsterId: Poison Dartfrog
+        - monsterId: Poison Dartfrog
+        - monsterId: Poison Dartfrog
+    - monsters:
+        - monsterId: Toxic Toad
+        - monsterId: Toxic Toad
+        - monsterId: Toxic Toad
+        - monsterId: Poison Dartfrog
+
+  completionRewards:
+    - itemId: Mireweed
+      min: 6
+      max: 10
+      chance: 100
+    - itemId: Gold Coin
+      min: 300
+      max: 500
+      chance: 100
+
+    - itemId: Oozehide
+      min: 3
+      max: 6
+      chance: 100
+
+    - equipmentId: Oozehide Mantle
+      chance: 35
+
+- id: dbb8c590-34ed-4628-9559-dd17f1d82526
+  name: Lamenting Banshees
+  description: The screaming is never-ending...
+  background: arena-graveyard
+
+  levelRange:
+    min: 22
+    max: 23
+
+  fights:
+    - monsters:
+        - monsterId: Banshee
+        - monsterId: Angry Spirit
+        - monsterId: Orc Screamchanter
+        - monsterId: Angry Spirit
+    - monsters:
+        - monsterId: Banshee
+        - monsterId: Banshee
+        - monsterId: Angry Spirit
+        - monsterId: Orc Screamchanter
+        - monsterId: Orc Screamchanter
+    - monsters:
+        - monsterId: Banshee
+        - monsterId: Banshee
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Orc Screamchanter
+    - monsters:
+        - monsterId: Banshee
+        - monsterId: Banshee
+        - monsterId: Banshee
+        - monsterId: Orc Screamchanter
+
+  completionRewards:
+    - itemId: Ghostwood
+      min: 8
+      max: 12
+      chance: 100
+    - itemId: Ghost Peridot
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Gold Coin
+      min: 900
+      max: 1200
+      chance: 100
+
+    - itemId: Ectopowder
+      min: 1
+      max: 2
+      chance: 100
+
+    - itemId: Spirit Flesh
+      min: 3
+      max: 5
+      chance: 100
+
+    - equipmentId: Lamenting Veil
+      chance: 40
+
+- id: 83a4a6c1-5f0d-4a52-b903-67476a319dd6
+  name: Grave Exorcism
+  description: An exorcism of is in grave need of happening!
+  background: arena-graveyard
+
+  levelRange:
+    min: 17
+    max: 19
+
+  fights:
+    - monsters:
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Banshee
+    - monsters:
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+    - monsters:
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Angry Spirit
+        - monsterId: Banshee
+        - monsterId: Banshee
+        - monsterId: Banshee
+
+  completionRewards:
+    - itemId: Ghostwood
+      min: 6
+      max: 10
+      chance: 100
+    - itemId: Gold Coin
+      min: 400
+      max: 600
+      chance: 100
+
+    - itemId: Ectopowder
+      min: 1
+      max: 1
+      chance: 100
+
+    - itemId: Spirit Flesh
+      min: 2
+      max: 4
+      chance: 100
+
+- id: 1dbeac59-709c-41f7-8609-1af86c7e5b59
+  name: Pilgrim Robbery
+  description: A group of orcs is wandering on a pilgrimage. You chose to rob them.
+  background: swamp-tusks
+
+  levelRange:
+    min: 16
+    max: 18
+
+  fights:
+    - monsters:
+        - monsterId: Orc Smasher
+        - monsterId: Orc Smasher
+        - monsterId: Orc Screamchanter
+        - monsterId: Orc Smasher
+        - monsterId: Orc Screamchanter
+    - monsters:
+        - monsterId: Orc Smasher
+        - monsterId: Orc Smasher
+        - monsterId: Orc Screamchanter
+        - monsterId: Orc Screamchanter
+        - monsterId: Orc Smasher
+        - monsterId: Orc Smasher
+        - monsterId: Orc Screamchanter
+        - monsterId: Orc Screamchanter
+
+  completionRewards:
+    - itemId: Miremetal Ore
+      min: 10
+      max: 15
+      chance: 100
+    - itemId: Peridot
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Gold Coin
+      min: 800
+      max: 1000
+      chance: 100
+
+    - itemId: Orc Bone
+      min: 2
+      max: 4
+      chance: 100

@@ -1,0 +1,280 @@
+- id: c728466d-748c-43fd-a288-aee495187031
+  name: Roaming Orc Warband
+  kind: Fight
+  encounterId: Orc Warband Clash
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0040'
+  maps:
+    - Carrina
+    - CraggledMire
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Copperorc Retreat
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: Remove
+  announcement: An orc warband has been sighted in Carrina.
+  leaveMessage: The orc warband moves on.
+
+- id: 1d013476-2695-42ee-89f2-352d0aa70b90
+  name: Orc Trophy Hunter
+  kind: Exchange
+  exchangeNodeId: Trophy Hunter Trades
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0008'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Warband Signet
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove
+
+- id: fe92d5e8-e232-46e1-a53b-1456d364590d
+  name: Wandering Shaman
+  kind: Exchange
+  exchangeNodeId: Shamanic Offerings
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0004'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Warband Signet
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove
+
+- id: f2dc21ae-dee4-4ecc-bbb5-f65d30826a7a
+  name: Shady Cartographer
+  kind: Exchange
+  exchangeNodeId: Cartographer Trades
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - Carrina
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Copperpan Cave
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: Remove
+  announcement: A shady cartographer has set up shop in Carrina.
+  leaveMessage: The shady cartographer vanishes from sight.
+
+- id: 28468381-801e-4129-9afb-9056417794e4
+  name: Wergen Dig Site
+  kind: Exchange
+  exchangeNodeId: Old Wergen
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0126'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Torn Treasure Map
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove
+
+- id: 2e79a1c8-7d42-4e7d-a8d4-b7228a1030c6
+  name: Suspicious Hole Dig Site
+  kind: Exchange
+  exchangeNodeId: Suspicious Hole
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0126'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Torn Treasure Map
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: Remove
+
+- id: 7a931303-2fb9-4403-be57-1c818b5aa613
+  name: Overturned Cart
+  kind: Choice
+  description: An overturned cart sits in the area, all by itself.
+  rarity: Common
+  spritesheet: item
+  sprite: '0035'
+  maps:
+    - Carrina
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Copperorc Retreat
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: Someone else reaches the cart first.
+  prompt: An overturned cart sits here. The owner seems to be missing.
+  options:
+    - name: Search the Wreckage
+      results:
+        - weight: 6
+          description: The party finds a sack of coins under the cart.
+          rewards:
+            - itemId: Gold Coin
+              min: 1300
+              max: 1500
+              chance: 100
+        - weight: 4
+          description: The cart shifts, hurting the party in the process.
+          globalEffects:
+            - globalEffectId: Bloodied
+              duration: 1800
+
+    - name: Help Turn the Cart Over
+      costs:
+        - itemId: Wergen Wood
+          required: 25
+      results:
+        - weight: 1
+          description: The owner returns from nearby and thanks the party for their kindness.
+          globalEffects:
+            - globalEffectId: Windwyld Blessing
+              duration: 1800
+          setFlags:
+            - carrina-cart-helped
+
+    - name: Find the Nearby Ambushers
+      results:
+        - weight: 1
+          description: Goblins and orcs leap out from behind the cart!
+          happeningId: Cart Ambushers
+
+- id: 38265260-994a-4e21-892d-deaa99751220
+  name: Cart Ambushers
+  kind: Fight
+  encounterId: Cart Ambush
+  rarity: Common
+  spritesheet: monster
+  sprite: '0000'
+  onResolve: Remove
+
+- id: b6a99d17-f9b2-4978-b91d-2a629ec02098
+  name: Grateful Cart Owner
+  kind: Choice
+  description: The owner of the cart, previously helped by the party.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: HappeningFlag
+      flag: carrina-cart-helped
+  spawnInPlace: true
+  clearFlags:
+    - carrina-cart-helped
+  onResolve: ReturnToPool
+  leaveMessage: The cart owner leaves for home.
+  prompt: The cart owner comes across the party, seeking to reward them for their good deeds.
+  options:
+    - name: Accept the Gift
+      results:
+        - weight: 1
+          description: The cart owner gives the party a share of their cargo.
+          rewards:
+            - itemId: Wergen Wood
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Tattered Hide
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Copper Ore
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Gold Coin
+              min: 200
+              max: 400
+              chance: 100
+
+- id: 939cc5b0-7942-4700-ad6f-f5dbe07cc3ef
+  name: Goblin Tollway
+  kind: Choice
+  description: Carrina goblins have set up a makeshift Tollway.
+  rarity: Common
+  spritesheet: monster
+  sprite: '0004'
+  maps:
+    - Carrina
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The goblins pack up their tollway and go find something else to do.
+  prompt: Goblins block the pathway and demand a toll.
+  options:
+    - name: Pay the Toll
+      costs:
+        - itemId: Gold Coin
+          required: 300
+      results:
+        - weight: 1
+          description: The goblins take the gold and point out a shortcut to the party.
+          globalEffects:
+            - globalEffectId: Goblin Trailblazing
+              duration: 1800
+
+    - name: Bluff Past Them
+      results:
+        - weight: 3
+          description: The goblins panic and leave their toll earnings behind.
+          rewards:
+            - itemId: Gold Coin
+              min: 200
+              max: 400
+              chance: 100
+        - weight: 7
+          description: The goblins pickpocket the party!
+          globalEffects:
+            - globalEffectId: Pickpocketed by Goblins
+              duration: 1800
+
+    - name: Fight the Goblins
+      results:
+        - weight: 1
+          description: The goblins draw their weapons!
+          happeningId: Tollway Goblins
+
+- id: cd65de55-45eb-426f-a971-172cc5f9fd90
+  name: Tollway Goblins
+  kind: Fight
+  encounterId: Tollway Brawl
+  rarity: Common
+  spritesheet: monster
+  sprite: '0004'
+  onResolve: Remove
+
+- id: ef2a7c6b-605b-44e6-b552-8a9229040933
+  name: Slime Bloom
+  kind: Fight
+  encounterId: Slime Overflow
+  rarity: Common
+  spritesheet: monster
+  sprite: '0012'
+  maps:
+    - Carrina
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Slimes are blooming everywhere in Carrina.
+  leaveMessage: The bloomed slimes drift back to the Jelly Fields.

@@ -47,3 +47,27 @@
 
   elementalResistances:
     Earth: 5
+
+- id: 03300dc6-4461-48da-8290-832ca88c290a
+  name: Oozehide Mantle
+  description: A mantle made of oozehide. Ew...
+  levelRequirement: 14
+  rarity: Mystical
+  type: Cloth Armor
+  sprite: '0345'
+  slots: 2
+  baseStats:
+    Resistance: 6.8
+    Vitality: 6.1
+    Health: 30
+  debuffResistances:
+    Poison: 50
+  combatStats:
+    damageReflectPercent: 4
+  skillStatBonuses:
+    - skillFamily: Toxic Breath
+      stat: Vitality
+      value: 1
+
+  grantedSkillIds:
+    - Toxic Breath

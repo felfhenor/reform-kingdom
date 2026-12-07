@@ -40,3 +40,26 @@
     Intelligence: 5.5
     Resistance: 3.9
     Energy: 15
+
+- id: 73253452-9460-4085-9f58-67d84a03391c
+  name: Frogrider's Spurs
+  description: Boots that make it possible to ride the Craggled frogs. Maybe. If they let you get close enough.
+  levelRequirement: 18
+  rarity: Mystical
+  type: Charm
+  sprite: '0344'
+  slots: 2
+  baseStats:
+    Agility: 6.3
+    Luck: 4.4
+    Strength: 2.5
+    Health: 15
+  combatStats:
+    repeatActionChance: 3
+  skillStatBonuses:
+    - skillFamily: Venom Spit
+      stat: Luck
+      value: 1
+
+  grantedSkillIds:
+    - Venom Spit II

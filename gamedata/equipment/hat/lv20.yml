@@ -34,3 +34,28 @@
 
   elementalResistances:
     Water: 5
+
+- id: e668964c-60df-4569-8965-c763e927c7cd
+  name: Lamenting Veil
+  description: You'd scream if you had it on your head, too.
+  levelRequirement: 23
+  rarity: Mystical
+  type: Hat
+  sprite: '0346'
+  slots: 2
+  baseStats:
+    Intelligence: 7.7
+    Resistance: 7.3
+    Health: 15
+    Energy: 20
+  monsterTypeDamage:
+    Spirit: 25
+  combatStats:
+    reviveChance: 5
+  skillStatBonuses:
+    - skillFamily: Piercing Scream
+      stat: Intelligence
+      value: 1
+
+  grantedSkillIds:
+    - Piercing Scream II

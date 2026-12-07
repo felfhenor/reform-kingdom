@@ -68,3 +68,27 @@
 
   elementalResistances:
     Air: 5
+
+- id: c849e7c9-057a-4e01-b659-8dff332a6650
+  name: Screamchanter's Effigy
+  description: An effigy that makes a Screamchanter's scream and chanting more loud and effective.
+  levelRequirement: 20
+  rarity: Mystical
+  type: Artifact
+  sprite: '0343'
+  slots: 2
+  baseStats:
+    Intelligence: 7.8
+    Resistance: 6.4
+    Energy: 20
+  debuffResistances:
+    Stun: 25
+  combatStats:
+    skillStrikeAgainChance: 5
+  skillStatBonuses:
+    - skillFamily: Sonic Screech
+      stat: Intelligence
+      value: 1
+
+  grantedSkillIds:
+    - Sonic Screech I

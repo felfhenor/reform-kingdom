@@ -37,3 +37,91 @@
   effects:
     - effectType: GlobalXPGainMultiplier
       value: 0.15
+
+- id: e72d17ee-4d74-4036-b174-f4f213d37ac0
+  name: Orcish Goodwill
+  sprite: '0028'
+  description: A gesture of goodwill from the orcs helped by the party.
+  effects:
+    - effectType: GlobalTraderPriceMultiplier
+      value: -0.1
+    - effectType: GlobalGoldGainMultiplier
+      value: 0.05
+
+- id: 23a91799-c7bc-41eb-8d3e-62ffa0a7f915
+  name: Mire-soaked
+  sprite: '0029'
+  description: The party got soaked by the swamps of the mire.
+  effects:
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: -0.1
+    - effectType: GainStats
+      stat: Agility
+      value: -3
+
+- id: d0f88c4c-de96-4680-9a85-2fd600d0ad5a
+  name: Ancestral Nod
+  sprite: '0030'
+  description: The party has gotten the approval of the ancient spirits of the mire.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: 0.1
+    - effectType: DebuffResistance
+      value: 10
+
+- id: da399077-c678-4dc0-b911-dbbd4d4be377
+  name: Haunted
+  sprite: '0031'
+  description: The party is haunted by their questionable choices.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: -0.05
+    - effectType: DebuffResistanceTag
+      tag: Stun
+      value: -15
+
+- id: 93df7e2d-8097-4628-ac5c-eafc68717797
+  name: Mire Guidance
+  sprite: '0032'
+  description: The party is feeling confident after getting guidance on mire traversal.
+  effects:
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: 0.1
+    - effectType: GlobalGatheringItemDropRateBoost
+      value: 10
+
+- id: c19af9c8-6703-48cd-a8e3-e01baca26b5d
+  name: Wisp's Path
+  sprite: '0033'
+  description: The party's path is illuminated by the luminous glow of a mire wisp.
+  effects:
+    - effectType: GlobalOnPathTravelSpeedBoost
+      value: 0.1
+    - effectType: GainStats
+      stat: Luck
+      value: 3
+
+- id: 8d503812-d4e2-47a8-8890-108b6c40e10b
+  name: Parcilyte's Favor
+  sprite: '0034'
+  description: The party has gained the favor of Parcilyte!
+  effects:
+    - effectType: GlobalCombatItemDropRateBoost
+      value: 5
+    - effectType: GainStats
+      stat: Strength
+      value: 3
+    - effectType: GainStats
+      stat: Vitality
+      value: 3
+
+- id: 97e11614-b3be-41f7-b49a-ad544f9aa5f0
+  name: Pilgrim's Blessing
+  sprite: '0035'
+  description: Parcilyte's pilgrims have blessed the party.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: 0.05
+    - effectType: DebuffResistanceTag
+      tag: Poison
+      value: 15
