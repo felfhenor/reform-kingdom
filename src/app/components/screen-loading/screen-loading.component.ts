@@ -16,8 +16,8 @@ import {
   FFBarProgressComponent,
 } from '@felfhenor/ui';
 import { LOADING_HERO_CYCLE_MS } from '@helpers/config';
-import { getEntriesByType } from '@helpers/content/content';
 import { isMotionReduced } from '@helpers/engine/motion';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import { languageChoice } from '@helpers/i18n/i18n-language';
 import { rngChoice, rngChoiceOther, rngRandom } from '@helpers/rng';
 import type { JobContent } from '@interfaces';
@@ -57,7 +57,7 @@ export class ScreenLoadingComponent {
   // Waits for the decoded sheets so the first hero never pops in over a blank frame.
   private jobs = computed(() =>
     this.contentService.hasLoadedData() && this.contentService.hasLoadedArt()
-      ? getEntriesByType<JobContent>('job')
+      ? getUnlockedJobs()
       : [],
   );
 

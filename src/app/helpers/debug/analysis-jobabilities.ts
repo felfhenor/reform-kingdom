@@ -1,5 +1,4 @@
 // Audits job abilities: types are valid, no job tree has two abilities of one type, and every ability is granted by some tree.
-
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { VALID_JOB_ABILITY_TYPES } from '@helpers/content/ensure-helpers-constants';
 import {
@@ -7,6 +6,7 @@ import {
   analysisIssueChecks,
   analysisWarn,
 } from '@helpers/debug/analysis-utils';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import { skillTreeJobNodes } from '@helpers/hero/skill-tree-content';
 import type {
   AnalysisCheck,
@@ -67,7 +67,7 @@ function abilityIssues(
 }
 
 export function runJobAbilitiesAnalysis(): AnalysisRunResult {
-  const jobs = getEntriesByType<JobContent>('job');
+  const jobs = getUnlockedJobs();
   const abilities = getEntriesByType<JobAbilityContent>('jobability');
 
   const usedIds = new Set(jobs.flatMap(jobTreeAbilityIds));

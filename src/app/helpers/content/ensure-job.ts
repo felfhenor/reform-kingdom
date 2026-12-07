@@ -45,5 +45,6 @@ export function ensureJob(job: Partial<JobContent>): Required<JobContent> {
     ),
     defaultCombatOrders: job.defaultCombatOrders ?? [],
     starterEquipmentIds: job.starterEquipmentIds ?? [],
+    unobtainable: job.unobtainable ?? false,
   };
 }

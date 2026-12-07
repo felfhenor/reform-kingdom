@@ -1,5 +1,4 @@
 // Audits skills: technique tagging, family/tier consistency, and assignment to a job, monster, equipment, affix, or teaching.
-
 import { getEntriesByType } from '@helpers/content/content';
 import { buildMonsterSpawnRanges } from '@helpers/debug/analysis-item-sources';
 import {
@@ -24,6 +23,7 @@ import {
   analysisIssueChecks,
   analysisWarn,
 } from '@helpers/debug/analysis-utils';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import type {
   AffixContent,
   AnalysisCheck,
@@ -129,7 +129,7 @@ export function runSkillsAnalysis(
     getEntriesByType<EquipmentSkillContent>('skill'),
     (skill) => skill.name,
   );
-  const jobs = getEntriesByType<JobContent>('job');
+  const jobs = getUnlockedJobs();
   const monsters = getEntriesByType<MonsterContent>('monster');
   const references = collectSkillReferences(
     jobs,

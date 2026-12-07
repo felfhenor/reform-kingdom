@@ -5,7 +5,7 @@ import {
   TRADESKILL_MAX_LEVEL,
 } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
-import { characterJobLevel } from '@helpers/hero/job';
+import { characterJobLevel, getUnlockedJobs } from '@helpers/hero/job';
 import { isEquipmentDiscovered } from '@helpers/kingdom/armory';
 import {
   bestiaryAnalyzedCount,
@@ -37,7 +37,6 @@ import type {
   AchievementCounter,
   AchievementProgress,
   EquipmentContent,
-  JobContent,
   OutpostContent,
   RegionContent,
   ShrineContent,
@@ -89,7 +88,7 @@ function tradeskillLevel(): AchievementProgress {
 
 // The best single hero, since one hero has to master them all.
 function jobsMastered(): AchievementProgress {
-  const jobs = getEntriesByType<JobContent>('job');
+  const jobs = getUnlockedJobs();
   const mastered = worldPartyState().map(
     (hero) =>
       jobs.filter(

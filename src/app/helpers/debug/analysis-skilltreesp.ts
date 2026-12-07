@@ -1,7 +1,7 @@
 // SP each job's tree costs to fill per spec build, split by node kind, against the SP earned by the level cap.
-
 import { SKILL_TREE_MAX_COLUMN_LEVEL } from '@helpers/config';
-import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { getEntry } from '@helpers/content/content';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import {
   skillTreeBaseSp,
   skillTreeIsOath,
@@ -160,7 +160,7 @@ function jobNodeTable(job: JobContent): AnalysisTable {
 }
 
 export function runSkillTreeSpAnalysis(): AnalysisRunResult {
-  const jobs = sortBy(getEntriesByType<JobContent>('job'), 'name');
+  const jobs = sortBy(getUnlockedJobs(), 'name');
   const earnedSp = skillTreeBaseSp(SKILL_TREE_MAX_COLUMN_LEVEL);
   const builds = buildSpTable(jobs, earnedSp);
 

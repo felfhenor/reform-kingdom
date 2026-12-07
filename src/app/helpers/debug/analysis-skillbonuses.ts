@@ -11,6 +11,7 @@ import {
   analysisIssueChecks,
   analysisWarn,
 } from '@helpers/debug/analysis-utils';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import { skillTechniqueStatScaling } from '@helpers/hero/skill';
 import { skillTreeJobSkillGrants } from '@helpers/hero/skill-tree-content';
 import type {
@@ -255,7 +256,7 @@ function sourceIssues(
 export function runSkillBonusesAnalysis(): AnalysisRunResult {
   const equipment = getEntriesByType<EquipmentContent>('equipment');
   const affixes = getEntriesByType<AffixContent>('affix');
-  const jobs = getEntriesByType<JobContent>('job');
+  const jobs = getUnlockedJobs();
   const context: SkillStatBonusContext = {
     skillsByFamily: new Map(
       Object.entries(

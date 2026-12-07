@@ -1,10 +1,11 @@
-import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { getEntry } from '@helpers/content/content';
 import {
   recipeBackdropSprite,
   recipeResultContent,
   recipeResultSpritesheet,
   recipeStylizedName,
 } from '@helpers/crafting/recipes';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import { skillFamilyEntry, skillFamilyText } from '@helpers/hero/skill';
 import {
   contentDescription,
@@ -41,7 +42,6 @@ import {
   type ItemPreviewContent,
   type ItemPreviewDisplay,
   type ItemPreviewSpritesheet,
-  type JobContent,
   type RecipeContent,
   type RecipeId,
   type RumorContent,
@@ -55,7 +55,7 @@ import {
 
 // Shorthands of every job that can equip this type, shown in item tooltips.
 function equippableJobNames(equipment: EquipmentContent): string[] {
-  return getEntriesByType<JobContent>('job')
+  return getUnlockedJobs()
     .filter((j) => j.equippableTypes.includes(equipment.type))
     .map(contentShorthand);
 }

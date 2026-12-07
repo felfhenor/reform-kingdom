@@ -15,7 +15,7 @@ import {
   zeroStats,
 } from '@helpers/debug/analysis-utils';
 import { defaultEquipment } from '@helpers/defaults';
-import { heroSkillsWithEquipment } from '@helpers/hero/job';
+import { getUnlockedJobs, heroSkillsWithEquipment } from '@helpers/hero/job';
 import { characterSkillTreeAutoPicks } from '@helpers/hero/skill-tree';
 import {
   skillTreeDefaultNodeIds,
@@ -235,7 +235,7 @@ export function runHeroStatsAnalysis(
     );
   }
 
-  const jobs = getEntriesByType<JobContent>('job');
+  const jobs = getUnlockedJobs();
   const equipment = getEntriesByType<EquipmentContent>('equipment');
 
   const selectedJobs = filterByNames(

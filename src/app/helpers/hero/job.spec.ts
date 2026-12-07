@@ -8,6 +8,7 @@ import {
   characterCombatSkills,
   characterNormalSkills,
   characterSkills,
+  getUnlockedJobs,
   heroSkillsWithEquipment,
   partyFirstBurstSkillHero,
 } from '@helpers/hero/job';
@@ -203,6 +204,21 @@ describe('Job Helper Functions', () => {
       ];
       expect(partyFirstBurstSkillHero(party)?.name).toBe('B');
       expect(partyFirstBurstSkillHero([party[0]])).toBeUndefined();
+    });
+  });
+
+  describe('getUnlockedJobs', () => {
+    it('leaves out unobtainable jobs', () => {
+      seedContent([
+        ensureJob({ id: 'playable' as JobId, name: 'Playable' }),
+        ensureJob({
+          id: 'scaffold' as JobId,
+          name: 'Scaffold',
+          unobtainable: true,
+        }),
+      ]);
+
+      expect(getUnlockedJobs().map((job) => job.name)).toEqual(['Playable']);
     });
   });
 });

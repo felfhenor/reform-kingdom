@@ -1,5 +1,4 @@
-import { getEntriesByType } from '@helpers/content/content';
-import type { JobContent } from '@interfaces';
+import { getUnlockedJobs } from '@helpers/hero/job';
 
 import { PARTY_SIZE } from './constants';
 import type { PartyComp } from './types';
@@ -8,7 +7,7 @@ import type { PartyComp } from './types';
 // hardcoded list, so a new job added to the game shows up here with no code
 // change required. Must run after `loadCompiledContentFromDisk()`.
 export function jobNames(): string[] {
-  return getEntriesByType<JobContent>('job').map((job) => job.name);
+  return getUnlockedJobs().map((job) => job.name);
 }
 
 function monoJobComps(jobs: string[]): PartyComp[] {

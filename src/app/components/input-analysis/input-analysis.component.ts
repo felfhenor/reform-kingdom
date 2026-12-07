@@ -8,10 +8,10 @@ import { FormsModule } from '@angular/forms';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { FFAtlasAnimationComponent, FFIconHelpComponent } from '@felfhenor/ui';
 import { getEntriesByType } from '@helpers/content/content';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import type {
   AnalysisInputDef,
   AnalysisInputValue,
-  JobContent,
   MonsterContent,
 } from '@interfaces';
 import {
@@ -42,7 +42,7 @@ export class InputAnalysisComponent {
 
   public valueChange = output<AnalysisInputValue>();
 
-  public jobs = sortBy(getEntriesByType<JobContent>('job'), (job) => job.name);
+  public jobs = sortBy(getUnlockedJobs(), (job) => job.name);
   public monsters = sortBy(
     getEntriesByType<MonsterContent>('monster'),
     (monster) => monster.name,

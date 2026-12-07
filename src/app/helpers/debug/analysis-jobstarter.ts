@@ -1,14 +1,14 @@
 // Audits each job's new-hero kit: starter gear the job can wear at level 1, and default Combat Orders that cast a level 1 skill at a reachable target.
-
 import {
   isCombatOrderTargetModeAllowedForCondition,
   isCombatOrderTargetModeUsable,
 } from '@helpers/combat/combat-order-target-mode';
-import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { getEntry } from '@helpers/content/content';
 import {
   analysisFail,
   analysisIssueChecks,
 } from '@helpers/debug/analysis-utils';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import { skillTreeJobSkillGrants } from '@helpers/hero/skill-tree-content';
 import type {
   AnalysisCheck,
@@ -88,7 +88,7 @@ function jobStarterEquipmentIssues(job: JobContent): AnalysisIssue[] {
 }
 
 export function runJobStarterAnalysis(): AnalysisRunResult {
-  const jobs = getEntriesByType<JobContent>('job');
+  const jobs = getUnlockedJobs();
 
   const checks: AnalysisCheck[] = jobs.flatMap((job) =>
     analysisIssueChecks(

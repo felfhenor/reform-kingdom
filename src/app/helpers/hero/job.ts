@@ -25,7 +25,7 @@ import type {
 import { sortBy, uniq } from 'es-toolkit/compat';
 
 export function getUnlockedJobs(): JobContent[] {
-  return getEntriesByType<JobContent>('job');
+  return getEntriesByType<JobContent>('job').filter((job) => !job.unobtainable);
 }
 
 export function jobIdsShared(jobIds: JobId[]): boolean {

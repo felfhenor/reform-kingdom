@@ -1,5 +1,4 @@
 // Audits skill trees: node placement, requirements, oaths, the spec oath, effect references, skill modifiers and default nodes.
-
 import {
   SKILL_TREE_MAX_BASE_COLUMNS,
   SKILL_TREE_MAX_TRACKS,
@@ -17,6 +16,7 @@ import {
   analysisFail,
   analysisIssueChecks,
 } from '@helpers/debug/analysis-utils';
+import { getUnlockedJobs } from '@helpers/hero/job';
 import {
   skillTreeIsLevelColumn,
   skillTreeIsOath,
@@ -378,7 +378,7 @@ function orphanNodeIssues(jobs: JobContent[]): AnalysisIssue[] {
 }
 
 export function runSkillTreesAnalysis(): AnalysisRunResult {
-  const jobs = getEntriesByType<JobContent>('job');
+  const jobs = getUnlockedJobs();
 
   const checks: AnalysisCheck[] = [
     ...jobs.flatMap((job) =>

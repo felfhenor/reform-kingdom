@@ -50,4 +50,7 @@ export type JobContent = IsContentItem &
 
     // Only given on new-game hero creation, never on reclass.
     starterEquipmentIds: EquipmentId[];
+
+    // Data-only scaffold: never offered to heroes, kept so its sprite is in the atlas.
+    unobtainable?: boolean;
   };
