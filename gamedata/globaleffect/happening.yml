@@ -220,5 +220,5 @@
     - effectType: GlobalOffPathTravelSpeedBoost
       value: 0.1
     - effectType: GainStats
-      stat: Luck
+      stat: Agility
       value: 3

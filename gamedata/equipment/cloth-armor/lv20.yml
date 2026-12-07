@@ -49,7 +49,7 @@
     Luck: 3.2
 
   combatStats:
-    skillStrikeAgainChance: 4
+    agroValue: -8
 
   debuffResistances:
     Accuracy: 30
