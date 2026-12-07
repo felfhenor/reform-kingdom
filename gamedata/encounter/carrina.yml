@@ -62,7 +62,7 @@
     - collectibleId: Purple Lotus
       chance: 100
 
-    - recipeId: 'Armor: Bone-Hewn Cloak'
+    - recipeId: 'Armor: Bone-hewn Cloak'
       chance: 25
 
     - itemId: Gold Coin

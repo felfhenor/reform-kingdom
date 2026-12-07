@@ -48,9 +48,9 @@
   craftTime: 20
 
 - id: bbcf8a4f-4b7a-4d9e-8607-deab34ac53dd
-  name: 'Armor: Bone-Hewn Cloak'
+  name: 'Armor: Bone-hewn Cloak'
   result:
-    equipmentId: Bone-Hewn Cloak
+    equipmentId: Bone-hewn Cloak
 
   requirements:
     - itemId: Linen Thread

@@ -126,7 +126,7 @@
           description: The party keeps walking.
 
 - id: 8367788d-97bd-4d9f-ae1a-731101db0acb
-  name: Sand-Swallowed Altar
+  name: Sand-swallowed Altar
   kind: Choice
   description: Shifting sands uncover a Cimmerian altar surrounded by glowing wisps.
   rarity: Rare
@@ -288,7 +288,7 @@
           description: The party walks away.
 
 - id: 73df2180-69a5-4baa-81e3-5fffcc44226d
-  name: Sand-Buried Caravan
+  name: Sand-buried Caravan
   kind: Choice
   description: A Larsian caravan sits here, half-buried in the dunes.
   rarity: Uncommon

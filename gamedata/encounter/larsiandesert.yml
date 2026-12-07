@@ -366,7 +366,7 @@
       min: 800
       max: 1000
       chance: 100
-    - equipmentId: Star-Etched Circlet
+    - equipmentId: Star-etched Circlet
       chance: 40
 
 - id: 9d7723c0-04fb-49f3-a8c8-0e1a7d63dfb2
