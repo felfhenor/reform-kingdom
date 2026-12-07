@@ -219,3 +219,199 @@
 
     - equipmentId: Plumes of Harmony
       chance: 20
+
+- id: 5fc2864b-985a-4623-9da7-f18127805048
+  name: Corruption Takes Hold
+  description: A corrupted elf in the woodlands and the demons attempting to corrupt them.
+  background: forest-night
+
+  levelRange:
+    min: 34
+    max: 36
+
+  fights:
+    - monsters:
+        - monsterId: Elf Ritualist
+        - monsterId: Elf Ritualist
+        - monsterId: Elf Ritualist
+    - monsters:
+        - monsterId: Elf Ritualist
+        - monsterId: Fel Demon
+        - monsterId: Elf Ritualist
+        - monsterId: Fel Demon
+    - monsters:
+        - monsterId: Elf Ritualist
+        - monsterId: Elf Ritualist
+        - monsterId: Fel Demon
+        - monsterId: Elf Ritualist
+        - monsterId: Elf Ritualist
+        - monsterId: Fel Demon
+
+  completionRewards:
+    - itemId: Hexdust
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Demon Horn
+      min: 2
+      max: 3
+      chance: 100
+    - itemId: Bloodflower
+      min: 4
+      max: 6
+      chance: 100
+    - itemId: Gold Coin
+      min: 900
+      max: 1100
+      chance: 100
+    - equipmentId: Treemercy Charm
+      chance: 40
+
+
+- id: e4958153-00ee-4077-be41-f20f324b929a
+  name: Patrol Confrontation
+  description: A well-armed discriminatory Elfheim patrol guards the path from humans.
+  background: forest-clearing
+
+  levelRange:
+    min: 32
+    max: 34
+
+  fights:
+    - monsters:
+        - monsterId: Elf Scout
+        - monsterId: Elf Archer
+        - monsterId: Elf Scout
+        - monsterId: Elf Archer
+        - monsterId: Hawk
+    - monsters:
+        - monsterId: Elf Scout
+        - monsterId: Elf Archer
+        - monsterId: Hawk
+        - monsterId: Elf Archer
+        - monsterId: Hawk
+        - monsterId: Elf Archer
+        - monsterId: Hawk
+    - monsters:
+        - monsterId: Elf Scout
+        - monsterId: Elf Archer
+        - monsterId: Elf Archer
+        - monsterId: Elf Druid
+        - monsterId: Elf Scout
+        - monsterId: Elf Archer
+        - monsterId: Elf Archer
+        - monsterId: Elf Druid
+
+  completionRewards:
+    - itemId: Hawk Feather
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Elven Wood
+      min: 8
+      max: 12
+      chance: 100
+    - itemId: Elfsilk
+      min: 2
+      max: 3
+      chance: 100
+    - itemId: Gold Coin
+      min: 700
+      max: 900
+      chance: 100
+    - equipmentId: Warden's Shroud
+      chance: 35
+
+
+- id: 59824f53-1592-4e2d-8f66-a2992b31e55c
+  name: Demon Raid
+  description: Fel demons have left their hiding places to raid the forest!
+  background: forest-runestones
+
+  levelRange:
+    min: 31
+    max: 33
+
+  fights:
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Darkbat
+        - monsterId: Fel Demon
+        - monsterId: Darkbat
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Darkbat
+        - monsterId: Darkbat
+        - monsterId: Fel Demon
+        - monsterId: Darkbat
+        - monsterId: Darkbat
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Darkbat
+        - monsterId: Darkbat
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Darkbat
+        - monsterId: Darkbat
+
+  completionRewards:
+    - itemId: Demon Horn
+      min: 2
+      max: 4
+      chance: 100
+    - itemId: Hexdust
+      min: 2
+      max: 3
+      chance: 100
+    - itemId: Bat Wing
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Crimson Lucre
+      min: 80
+      max: 150
+      chance: 100
+    - equipmentId: Demonic Crest
+      chance: 35
+
+
+- id: 1700872d-f1c2-4de4-86fb-01a47187b949
+  name: Woodwolf Hunt
+  description: A pack of woodwolves is on the hunt.
+  background: forest-clearing
+
+  levelRange:
+    min: 31
+    max: 32
+
+  fights:
+    - monsters:
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+    - monsters:
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+    - monsters:
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+        - monsterId: Woodwolf
+
+  completionRewards:
+    - itemId: Wolf Pelt
+      min: 4
+      max: 6
+      chance: 100
+    - itemId: Elven Wood
+      min: 6
+      max: 10
+      chance: 100
+    - itemId: Gold Coin
+      min: 500
+      max: 700
+      chance: 100

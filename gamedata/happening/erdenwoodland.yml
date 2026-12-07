@@ -1,0 +1,322 @@
+- id: 30441f21-ed38-427b-a82f-bc5ecd3be360
+  name: Grieving Elf
+  kind: Choice
+  description: An elf who lost their family near the Carrina outpost cries nearby.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0048'
+  maps:
+    - ErdenWoodland
+  preferredTag: NearSettlement
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Elven Keepsake
+      quantity: 1
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  hideRewards: true
+  leaveMessage: The grieving elf returns to Elfheim.
+  prompt: The elf recognizes the keepsake the party carries. Return it?
+  options:
+    - name: Return the Keepsake
+      costs:
+        - itemId: Elven Keepsake
+          required: 1
+      results:
+        - weight: 1
+          description: The elf thanks the party!
+          rewards:
+            - itemId: Elfsilk
+              min: 3
+              max: 5
+              chance: 100
+            - itemId: Elven Corewood
+              min: 5
+              max: 8
+              chance: 100
+            - equipmentId: Outpost Remembrance Band
+              chance: 100
+          globalEffects:
+            - globalEffectId: Elven Charm
+              duration: 1800
+
+    - name: Keep It
+      results:
+        - weight: 1
+          description: The party holds onto the keepsake for now.
+
+- id: 7ffd6833-1bcc-49c8-8aaf-1ace66000866
+  name: The Turning Elf
+  kind: Choice
+  description: Here, an elf is partway through the process of being corrupted by demons.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0132'
+  maps:
+    - ErdenWoodland
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Demonelf Hideaway
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The elf is lost to the corruption.
+  prompt: The elf begs the party to stop the corruption before it is too late. What should the party do?
+  options:
+    - name: Purify Them
+      costs:
+        - itemId: Elven Purity Water
+          required: 1
+      results:
+        - weight: 3
+          description: The corruption burns away, leaving only a screaming elf.
+          rewards:
+            - itemId: Dewsilk
+              min: 3
+              max: 5
+              chance: 100
+          globalEffects:
+            - globalEffectId: Elven Charm
+              duration: 1800
+        - weight: 1
+          description: It's too late, the corruption has taken hold.
+
+    - name: End It
+      results:
+        - weight: 1
+          description: The party watches as the corruption takes hold.
+          happeningId: Corrupted Elf
+
+    - name: Leave Them
+      results:
+        - weight: 1
+          description: The party leaves the elf to their fate.
+
+- id: 331f9988-e1c7-4268-92b0-0ff15ce36955
+  name: Corrupted Elf
+  kind: Fight
+  encounterId: Corruption Takes Hold
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0132'
+  onResolve: Remove
+
+- id: e2d96cd6-21ea-44cd-8d75-345759c48e51
+  name: Outlaw Signal
+  kind: Choice
+  description: Outlaw elves signal to the party with their flags.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0052'
+  maps:
+    - ErdenWoodland
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: OwnCollectible
+      collectibleId: Outlaw Flag
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The outlaws take down their flags.
+  prompt: Outlaw elves respond to the flag the party carries. What should the party do?
+  options:
+    - name: Trade with the Outlaws
+      costs:
+        - itemId: Crimson Lucre
+          required: 400
+      results:
+        - weight: 3
+          description: The outlaws trade their goods with the party.
+          rewards:
+            - itemId: Elven Corewood
+              min: 4
+              max: 6
+              chance: 100
+            - itemId: Strong Spider Silk
+              min: 3
+              max: 5
+              chance: 100
+            - itemId: Bloodflower
+              min: 4
+              max: 6
+              chance: 100
+        - weight: 1
+          description: The outlaws vanish into the trees with the lucre.
+
+    - name: Report Them to Elfheim
+      results:
+        - weight: 3
+          description: The wardens of Elfheim thank the party.
+          globalEffects:
+            - globalEffectId: Elven Charm
+              duration: 1800
+        - weight: 1
+          description: The wardens don't believe the party.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the outlaws to their devices.
+
+- id: 9d6a11b2-f61f-460e-b326-047a307b4f9c
+  name: Elfheim Patrol
+  kind: Choice
+  description: An Elfheim patrol stops suspicious humans on the road.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0052'
+  maps:
+    - ErdenWoodland
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Spiderwolf Forest
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The patrol moves on to their next checkpoint.
+  prompt: The patrol demands to know what humans are doing in the woods. How should the party respond?
+  options:
+    - name: Submit to a Search
+      results:
+        - weight: 7
+          description: The patrol finds nothing and hands over a vial of purity water to ensure the party stays pure.
+          rewards:
+            - itemId: Elven Purity Water
+              min: 1
+              max: 1
+              chance: 100
+        - weight: 3
+          description: The patrol lets the party pass, coldly.
+
+    - name: Pay for an Escort
+      costs:
+        - itemId: Crimson Lucre
+          required: 500
+      results:
+        - weight: 3
+          description: The patrol escorts the party down the road.
+          globalEffects:
+            - globalEffectId: Windwyld Blessing
+              duration: 1800
+        - weight: 1
+          description: The patrol takes the lucre and leaves the party behind, laughing.
+
+    - name: Refuse
+      results:
+        - weight: 1
+          description: The patrol draws their weapons.
+          happeningId: Patrol Standoff
+
+    - name: Turn Back
+      results:
+        - weight: 1
+          description: The party turns back.
+
+- id: d1480914-7972-4133-b737-bb0325ee99da
+  name: Patrol Standoff
+  kind: Fight
+  encounterId: Patrol Confrontation
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0052'
+  onResolve: Remove
+
+- id: 4daa89a8-9283-4c14-864b-38be67a31dd0
+  name: Demon Raiding Party
+  kind: Fight
+  encounterId: Demon Raid
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0088'
+  maps:
+    - ErdenWoodland
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Demon Foray
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Demons begin to raid the woods!
+  leaveMessage: The demon raiders retreat back towards the Felway!
+
+- id: cf6597be-b646-4a9c-9a1e-1c152a0f3abd
+  name: Tainted Spring
+  kind: Choice
+  description: The corruption of the Pale slowly seeps into a nearby stream.
+  rarity: Common
+  spritesheet: item
+  sprite: '0042'
+  maps:
+    - ErdenWoodland
+  preferredTag: NearWater
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The stream clears itself up.
+  prompt: Pale blue corruption seeps into the stream. What should the party do?
+  options:
+    - name: Purify the Spring
+      costs:
+        - itemId: Elven Purity Water
+          required: 1
+      results:
+        - weight: 3
+          description: The spring runs clean and pure once again.
+          rewards:
+            - itemId: Dewsilk
+              min: 3
+              max: 5
+              chance: 100
+            - itemId: Bloodflower
+              min: 4
+              max: 6
+              chance: 100
+        - weight: 1
+          description: The water does nothing, and the taint returns.
+
+    - name: Bottle the Tainted Water
+      results:
+        - weight: 6
+          description: The party bottles the corruption, intending to find use for it in other ways.
+          rewards:
+            - itemId: Hexdust
+              min: 3
+              max: 5
+              chance: 100
+        - weight: 4
+          description: The taint seeps into the party itself.
+          globalEffects:
+            - globalEffectId: Pale Taint
+              duration: 1800
+        - weight: 3
+          description: The tainted water seeps out of the bottles.
+
+    - name: Leave It
+      results:
+        - weight: 1
+          description: The party leaves the spring.
+
+- id: adf603bb-fd2c-4f2f-98cf-28f126707aa1
+  name: Woodwolf Pack
+  kind: Fight
+  encounterId: Woodwolf Hunt
+  rarity: Common
+  spritesheet: monster
+  sprite: '0128'
+  maps:
+    - ErdenWoodland
+  preferredTag: Remote
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: A woodwolf pack is on the hunt!
+  leaveMessage: The woodwolves slink back into the trees, satisfied with their hunt.

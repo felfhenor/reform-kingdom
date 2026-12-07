@@ -90,3 +90,25 @@
 
   grantedSkillIds:
     - Thunderbolt II
+
+- id: b5994f23-086b-40fb-a024-d13a5b8cddec
+  name: Warden's Shroud
+  description: A plush hooded cloak worn by patrollers of Elfheim.
+  levelRequirement: 33
+  rarity: Mystical
+  type: Hat
+  sprite: '0355'
+  slots: 2
+  baseStats:
+    Agility: 8.8
+    Resistance: 7.4
+    Health: 30
+
+  combatStats:
+    repeatActionChance: 3
+
+  monsterTypeDamage:
+    Beast: 15
+
+  debuffResistances:
+    Accuracy: 30

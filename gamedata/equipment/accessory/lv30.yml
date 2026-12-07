@@ -79,3 +79,23 @@
 
   grantedSkillIds:
     - Broil II
+
+- id: a1610ce1-0dfe-4dd3-b64a-2d448aa53fec
+  name: Demonic Crest
+  description: A crimson crest taken from a demonic raider.
+  levelRequirement: 32
+  rarity: Mystical
+  type: Accessory
+  sprite: '0356'
+  slots: 2
+  baseStats:
+    Vitality: 7.6
+    Strength: 5.2
+    Resistance: 4.1
+
+  combatStats:
+    damageReflectPercent: 5
+    agroValue: 10
+
+  debuffResistances:
+    Burn: 50

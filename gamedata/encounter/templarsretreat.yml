@@ -92,7 +92,7 @@
       max: 1000
       chance: 100
     - equipmentId: Soulbinder's Censer
-      chance: 40
+      chance: 100
 
 - id: e9695043-2005-4808-ba8f-93435d54d220
   name: Forcing the Way

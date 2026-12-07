@@ -9,22 +9,27 @@
     - TemplarsRetreat
   preferredTag: Remote
   spawnConditions:
-    - kind: HappeningFlag
-      flag: templar-ritual-revealed
-  clearFlags:
-    - templar-ritual-revealed
+    - kind: OwnItem
+      itemId: Captive's Directions
+      quantity: 1
   onResolve: ReturnToPool
   poolCooldown: 1800
   leaveMessage: The ritual ends and the templars disappear.
   prompt: Templars chant around a captive as a spirit is slowly pulled into them. What should the party do?
   options:
     - name: Interrupt the Ritual
+      costs:
+        - itemId: Captive's Directions
+          required: 1
       results:
         - weight: 1
           description: The templars turn on the party!
           happeningId: Ritual Interrupted
 
     - name: Watch in Secret
+      costs:
+        - itemId: Captive's Directions
+          required: 1
       results:
         - weight: 4
           description: The party watches, unnoticed by the templars.

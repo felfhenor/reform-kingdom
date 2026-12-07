@@ -122,19 +122,19 @@
             - itemId: Miremetal Ingot
               min: 3
               max: 5
-              chance: 75
+              chance: 100
             - itemId: Mirewood
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Mireweed
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Oozehide
               min: 2
               max: 4
-              chance: 75
+              chance: 100
             - itemId: Gold Coin
               min: 400
               max: 600
@@ -375,7 +375,7 @@
   lifetime: 1800
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 7200
+  poolCooldown: 3600
   leaveMessage: Scared, the captive flees deeper into the mire.
   prompt: A captive escaped the templars with a spirit half bound to their soul, and begs for help. Help them?
   options:
@@ -383,8 +383,11 @@
       results:
         - weight: 1
           description: The captive tells the party where and how the templars hold their rituals.
-          setFlags:
-            - templar-ritual-revealed
+          rewards:
+            - itemId: Captive's Directions
+              min: 1
+              max: 1
+              chance: 100
 
     - name: Ease the Binding
       costs:

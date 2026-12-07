@@ -44,3 +44,22 @@
 
   elementalResistances:
     Fire: 5
+
+- id: 758ca5dd-f8c2-4407-84d3-9bf359a61a7b
+  name: Treemercy Charm
+  description: A charm that not only resists, but burns away any corruption.
+  levelRequirement: 35
+  rarity: Mystical
+  type: Charm
+  sprite: '0353'
+  slots: 2
+  baseStats:
+    Intelligence: 9.2
+    Resistance: 5.4
+    Energy: 25
+
+  monsterTypeDamage:
+    Demon: 15
+
+  grantedSkillIds:
+    - Purify Evil I

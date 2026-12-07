@@ -303,7 +303,7 @@
   lifetime: 1800
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 9000
+  poolCooldown: 5400
   leaveMessage: The dune swallows the caravan and passengers whole.
   prompt: A survivor says the rest of the caravan walked into the dunes and never came back. What should the party do?
   options:
@@ -314,8 +314,11 @@
       results:
         - weight: 1
           description: The survivor points the way to the caravan.
-          setFlags:
-            - desert-caravan-found
+          rewards:
+            - itemId: Survivor's Map
+              min: 1
+              max: 1
+              chance: 100
 
     - name: Loot the Cargo
       results:
@@ -358,33 +361,45 @@
     - LarsianDesert
   preferredTag: Remote
   spawnConditions:
-    - kind: HappeningFlag
-      flag: desert-caravan-found
-  clearFlags:
-    - desert-caravan-found
+    - kind: OwnItem
+      itemId: Survivor's Map
+      quantity: 1
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  leaveMessage: The caravaneers wander off into the dunes, never to be seen again.
+  poolCooldown: 1800
+  hideRewards: true
+  leaveMessage: The caravaneers wander off into the dunes.
   prompt: The caravaneers swear the dunes keep moving and Larsia is gone. Help them?
   options:
     - name: Share Water
       costs:
+        - itemId: Survivor's Map
+          required: 1
         - itemId: Firmwater
           required: 10
       results:
         - weight: 1
           description: The caravaneers drink water and follow the party's guidance.
-          setFlags:
-            - desert-caravan-guided
+          rewards:
+            - itemId: Caravan Master's Token
+              min: 1
+              max: 1
+              chance: 100
 
     - name: Point the Way
+      costs:
+        - itemId: Survivor's Map
+          required: 1
       results:
-        - weight: 7
+        - weight: 9
           description: The caravaneers set off toward Larsia, thirsty but eager.
-          setFlags:
-            - desert-caravan-guided
-        - weight: 3
+          rewards:
+            - itemId: Caravan Master's Token
+              min: 1
+              max: 1
+              chance: 100
+        - weight: 1
           description: The caravaneers argue and wander off the wrong way.
 
     - name: Leave Them
@@ -403,18 +418,21 @@
     - LarsianDesert
   preferredTag: NearSettlement
   spawnConditions:
-    - kind: HappeningFlag
-      flag: desert-caravan-guided
-  clearFlags:
-    - desert-caravan-guided
+    - kind: OwnItem
+      itemId: Caravan Master's Token
+      quantity: 1
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  hideRewards: true
   leaveMessage: The caravan master heads back out on the trade roads, hoping to not get lost again.
   prompt: The caravan master wants to repay the party for bringing the caravan home. Accept the reward?
   options:
     - name: Accept the Reward
+      costs:
+        - itemId: Caravan Master's Token
+          required: 1
       results:
         - weight: 1
           description: The caravan master shares the caravan's goods.
@@ -422,19 +440,19 @@
             - itemId: Petrifiwood
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Strongreed
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Cactspine
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Amber
               min: 3
               max: 5
-              chance: 75
+              chance: 100
             - itemId: Gold Coin
               min: 600
               max: 800

@@ -1,0 +1,31 @@
+- id: 5b1e7c2a-3f84-4d19-9a6e-2c7d0e8f4b31
+  name: Survivor's Map
+  description: A map drawn by a Larsian caravan survivor pointing the way to their lost caravan.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0133'
+
+- id: 9d4a2f6c-81e3-4b57-a0c9-6e3f7b2d5a18
+  name: Caravan Master's Token
+  description: A token the caravan master gave to the party that brought the caravan home.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0134'
+
+- id: 2e8c5d91-4a7b-4f36-b8e0-1d9c3a6f7e24
+  name: Captive's Directions
+  description: A crude map sketched by a former captive of the templars, indicating where they hold their rituals.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0135'
+
+- id: 7f3b9a1d-6c28-4e05-9d4f-8a2e1c5b3d67
+  name: Elven Keepsake
+  description: An elven keepsake found in the ruins of a fallen elven outpost.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0136'

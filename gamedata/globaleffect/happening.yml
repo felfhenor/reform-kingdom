@@ -222,3 +222,13 @@
     - effectType: GainStats
       stat: Agility
       value: 3
+
+- id: 01fb2f86-ab04-4432-ba07-e43315a24d1b
+  name: Pale Taint
+  sprite: '0045'
+  description: A feeling of demonic corruption from the pale clings to the party.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: -0.1
+    - effectType: DebuffResistance
+      value: -10

@@ -196,15 +196,15 @@
             - itemId: Wergen Wood
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Tattered Hide
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Copper Ore
               min: 10
               max: 15
-              chance: 75
+              chance: 100
             - itemId: Gold Coin
               min: 200
               max: 400
@@ -284,3 +284,56 @@
   poolCooldown: 1800
   announcement: Slimes are blooming everywhere in Carrina.
   leaveMessage: The bloomed slimes drift back to the Jelly Fields.
+
+- id: 54957bb2-96f2-44b2-bee3-f131706cc502
+  name: Forgotten Keepsake
+  kind: Choice
+  description: An elven keepsake is found, left behind in the outpost ruins.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0136'
+  maps:
+    - Carrina
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Fallen Elven Outpost
+    - kind: VisitMap
+      mapName: ErdenWoodland
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: Someone stumbles across the forgotten elven keepsake and takes it.
+  prompt: An elven keepsake lies among the outpost ruins. What should the party do with it?
+  options:
+    - name: Carry It to Elfheim
+      results:
+        - weight: 1
+          description: The party vows to keep it safe for its owner.
+          rewards:
+            - itemId: Elven Keepsake
+              min: 1
+              max: 1
+              chance: 100
+
+    - name: Sell It
+      results:
+        - weight: 3
+          description: A trader pays a little for it, not sure how to value it.
+          rewards:
+            - itemId: Elven Wood
+              min: 5
+              max: 8
+              chance: 100
+            - itemId: Gold Coin
+              min: 200
+              max: 300
+              chance: 100
+        - weight: 1
+          description: No one wants elven junk. Not even elves.
+
+    - name: Leave It
+      results:
+        - weight: 1
+          description: The party leaves the keepsake in the ruins.
