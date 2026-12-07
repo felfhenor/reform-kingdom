@@ -67,7 +67,7 @@ vi.mock('@angular/platform-browser', () => ({
 }));
 
 // Mock localStorage for tests
-Object.defineProperty(window, 'localStorage', {
+Object.defineProperty(globalThis, 'localStorage', {
   value: {
     getItem: vi.fn(() => null),
     setItem: vi.fn(),
@@ -78,7 +78,7 @@ Object.defineProperty(window, 'localStorage', {
 });
 
 // Mock indexedDB for tests
-Object.defineProperty(window, 'indexedDB', {
+Object.defineProperty(globalThis, 'indexedDB', {
   value: {
     open: vi.fn(() => ({
       onsuccess: null,

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { worldDiscoveriesState } from '@helpers/state-game';
 import {
   isWorldNodeDiscovered,

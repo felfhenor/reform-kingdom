@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { tutorialsState } from '@helpers/state-game';
 import {
   isTutorialSeen,

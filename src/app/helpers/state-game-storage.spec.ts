@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { defaultGameState } from '@helpers/defaults';
 import { indexedDbSignal } from '@helpers/engine/signal';
 import {

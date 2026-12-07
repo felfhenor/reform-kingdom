@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { ledgerMark } from '@felfhenor/core';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
 import { ensureOutpost } from '@helpers/content/ensure-outpost';

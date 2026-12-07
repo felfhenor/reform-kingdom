@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { sortBy } from 'es-toolkit/compat';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -11,7 +11,10 @@ const ruleTester = new RuleTester({
   languageOptions: {
     parser,
     parserOptions: {
-      projectService: { allowDefaultProject: ['*.ts'] },
+      projectService: {
+        allowDefaultProject: ['*.ts'],
+        defaultProject: 'fixtures/tsconfig.json',
+      },
       tsconfigRootDir: import.meta.dirname,
     },
   },

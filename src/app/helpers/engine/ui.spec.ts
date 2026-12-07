@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 vi.mock('@helpers/town/town-visit');
 
 import { ffModalCloseAll, ffModalOpen } from '@felfhenor/ui/core';

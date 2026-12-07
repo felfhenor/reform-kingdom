@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { combatLog } from '@helpers/combat/combat-log';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { desktopNotify } from '@helpers/engine/desktop-notify';
 import { defaultOptions, setOption } from '@helpers/state-options';
 import type {

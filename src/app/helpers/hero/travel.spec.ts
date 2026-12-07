@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import type * as PathfindingHelper from '@helpers/pathfinding/pathfinding';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { applyMaterialDelta } from '@helpers/item/materials';

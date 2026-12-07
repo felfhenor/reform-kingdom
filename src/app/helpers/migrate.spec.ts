@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { ensureCaravan } from '@helpers/content/ensure-caravan';
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import {

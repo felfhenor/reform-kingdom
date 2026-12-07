@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { LOG_FILE_MAX_ENTRY_LENGTH } from '@helpers/config';
 import {
   electronLogWrite,

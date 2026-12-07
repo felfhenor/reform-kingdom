@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { ensureAchievement } from '@helpers/content/ensure-achievement';
 import { steamAchievementsSync } from '@helpers/engine/steam';
 import { defaultLegacy, legacy } from '@helpers/legacy/legacy';

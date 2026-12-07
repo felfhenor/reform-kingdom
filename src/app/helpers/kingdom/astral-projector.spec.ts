@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { combatLog } from '@helpers/combat/combat-log';
 import { MAX_ACTIVE_ASTRAL_PROJECTOR_SPELLS } from '@helpers/config';
 import { ensureAstralProjector } from '@helpers/content/ensure-astralprojector';

@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import type * as PartyHelper from '@helpers/hero/party';
 import type * as RngHelper from '@helpers/rng';
 import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';

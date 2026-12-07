@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import type { GameState, ItemId } from '@interfaces';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 

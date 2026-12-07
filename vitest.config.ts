@@ -17,11 +17,11 @@ export default defineConfig({
     coverage: {
       reporter: ['html'],
       exclude: excludedFilesFromTesting,
-      enabled: true,
     },
     include: ['src/app/helpers/**/*.spec.ts', 'eslint-rules/**/*.spec.js'],
     exclude: excludedFilesFromTesting,
-    environment: 'jsdom',
+    environment: 'node',
+    pool: 'threads',
     setupFiles: ['src/test-setup.ts'],
   },
 });

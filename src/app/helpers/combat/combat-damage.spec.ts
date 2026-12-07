@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import {
   COMBATANT_STATUS_MARK,
   combatantMessageToken,
