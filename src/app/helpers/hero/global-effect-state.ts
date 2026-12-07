@@ -4,6 +4,7 @@ import { edictEntry, edictSeatBoons } from '@helpers/edict/edict';
 import { characterRecalculateStats } from '@helpers/hero/party';
 import {
   CombatStatDimension,
+  statDisplayValue,
   StatShorthand,
   StatusEffectTagDimension,
 } from '@helpers/hero/stat-dimension';
@@ -87,9 +88,12 @@ function globalEffectTextKey(
 // Every value an effect's text might use; each translation picks the ones it needs.
 function globalEffectTextParams(effect: GlobalEffectEffect): I18nParams {
   const fields = effect as Partial<Record<string, string | number>>;
-  const value = Number(fields['value'] ?? 0);
   const stat = fields['stat'];
-  const combatStat = fields['combatStat'];
+  const combatStat = fields['combatStat'] as CombatStat | undefined;
+  const rawValue = Number(fields['value'] ?? 0);
+  const value = combatStat
+    ? statDisplayValue(CombatStatDimension, combatStat, rawValue)
+    : rawValue;
   const nodeType = fields['nodeType'];
   const tag = fields['tag'];
   const tradeskillId = fields['tradeskillId'];
@@ -101,9 +105,7 @@ function globalEffectTextParams(effect: GlobalEffectEffect): I18nParams {
     percent: signedPercent(value),
     percent100: signedPercent(value * 100),
     stat: stat ? StatShorthand[stat as GameStat] : t('globalEffect.anyStat'),
-    combatStat: combatStat
-      ? CombatStatDimension.label[combatStat as CombatStat]
-      : '',
+    combatStat: combatStat ? CombatStatDimension.label[combatStat] : '',
     materialPercent: fields['materialPercent'] ?? 0,
     materialSelectionPercent: fields['materialSelectionPercent'] ?? 0,
     nodeType: nodeType ? WORLD_NODE_TYPE_LABELS[nodeType as WorldNodeType] : '',

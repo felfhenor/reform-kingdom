@@ -13,4 +13,6 @@ export type StatDisplayDimension<K extends string = string> = {
   // Omitted (or a key missing from the map) defaults to percent - true for
   // every dimension shipped so far except `agroValue`.
   isPercent?: Record<K, boolean>;
+  // Keys whose label reads opposite to the raw stat: shown negated and colored by sign.
+  invert?: Partial<Record<K, boolean>>;
 };

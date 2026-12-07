@@ -363,8 +363,8 @@ globalEffect:
   GlobalOffPathTravelSpeedBoost: 'Off-Path Travel Speed: {{ percent100 }}'
   GlobalOnPathTravelSpeedBoost: 'On-Path Travel Speed: {{ percent100 }}'
   GlobalDecreeClauseCapBoost: 'Decree Clause Cap: +{{ value }}'
-  GainCombatStat: 'Hero {{ combatStat }}: +{{ value }}%'
-  GainCombatStatFlat: 'Hero {{ combatStat }}: +{{ value }}'
+  GainCombatStat: 'Hero {{ combatStat }}: {{ signed }}%'
+  GainCombatStatFlat: 'Hero {{ combatStat }}: {{ signed }}'
   GlobalSkillPointsPerLevel: 'Skill Points: {{ signed }} per level'
   GlobalSkillPointsPerLevelSlow: 'Skill Points: {{ signedOne }} every {{ levels }} levels'
   GlobalTradeskillQueueSizeBoost: '{{ tradeskill }} Queue Size: +{{ value }}'
@@ -2090,7 +2090,7 @@ combatStat:
     missChance: Miss Chance
     debuffIgnoreChance: Debuff Resist Chance
     damageReflectPercent: Damage Reflect
-    healingIgnorePercent: Healing Reduction
+    healingIgnorePercent: Incoming Healing
     reviveChance: Revive Chance
     stunChance: Self-Stun Chance
     epCostIncreasePercent: EP Cost Increase
@@ -2103,7 +2103,7 @@ combatStat:
     missChance: Chance for each hit to miss outright, even when it would otherwise hit. Skills that never miss are immune.
     debuffIgnoreChance: Chance to ignore a debuff entirely.
     damageReflectPercent: Part of damage taken from reflectable attacks that is dealt back to the attacker.
-    healingIgnorePercent: Healing from skills is reduced.
+    healingIgnorePercent: Changes how much healing is received from skills.
     reviveChance: Chance each turn to come back at full HP after being defeated.
     stunChance: Chance to lose turn.
     epCostIncreasePercent: Skills cost this much more EP.

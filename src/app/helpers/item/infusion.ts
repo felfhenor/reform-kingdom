@@ -126,15 +126,19 @@ export function infusionMaterialCost(itemId: ItemId): number {
       (bonus) => bonus.value * VALUE_MULTIPLIER_PER_STAT[bonus.stat],
     );
 
-  return Math.round(
-    statCost +
-      resistanceCost +
-      combatStatCost +
-      monsterTypeDamageCost +
-      elementResistCost +
-      elementBoonCost +
-      gatherYieldCost +
-      skillStatBonusCost,
+  // A healing-penalty infusion values below zero, and a cost never pays the player.
+  return Math.max(
+    0,
+    Math.round(
+      statCost +
+        resistanceCost +
+        combatStatCost +
+        monsterTypeDamageCost +
+        elementResistCost +
+        elementBoonCost +
+        gatherYieldCost +
+        skillStatBonusCost,
+    ),
   );
 }
 

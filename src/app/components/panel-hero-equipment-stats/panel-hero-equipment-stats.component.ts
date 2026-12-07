@@ -8,7 +8,11 @@ import {
 } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import { RowElementChargesComponent } from '@components/row-element-charges/row-element-charges.component';
-import { ffInjectTweenedNumber, TippyDirective } from '@felfhenor/ui';
+import {
+  ffInjectTweenedNumber,
+  FFSignedNumberPipe,
+  TippyDirective,
+} from '@felfhenor/ui';
 import { combatStatsForCharacter } from '@helpers/combat/combat-stats';
 import {
   CombatStatDimension,
@@ -16,6 +20,7 @@ import {
   ElementResistanceDimension,
   MonsterTypeDimension,
   StatDimension,
+  statDisplayValue,
   StatInformation,
   StatShorthand,
   StatusEffectTagDimension,
@@ -47,6 +52,7 @@ import { TPipe } from '@pipes/t.pipe';
   imports: [
     TPipe,
     DecimalPipe,
+    FFSignedNumberPipe,
     TippyDirective,
     IconDimensionComponent,
     RowElementChargesComponent,
@@ -184,7 +190,11 @@ export class PanelHeroEquipmentStatsComponent {
   }
 
   public tweenedCombatStatValue(stat: CombatStat): number {
-    return this.tweenedCombatStats[stat]();
+    return statDisplayValue(
+      CombatStatDimension,
+      stat,
+      this.tweenedCombatStats[stat](),
+    );
   }
 
   public tweenedResistanceValue(stat: StatusEffectTag): number {

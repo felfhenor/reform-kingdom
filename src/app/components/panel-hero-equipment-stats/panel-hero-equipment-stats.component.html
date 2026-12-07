@@ -33,8 +33,13 @@
 
   @for (stat of combatStatRows(); track $index) {
     @let value = tweenedCombatStatValue(stat);
+    @let signColored = !!combatStatDimension.invert?.[stat];
 
-    <div class="flex items-center gap-2">
+    <div
+      class="flex items-center gap-2"
+      [class.text-value-positive]="signColored && value > 0"
+      [class.text-value-negative]="signColored && value < 0"
+    >
       <app-icon-dimension
         [dimension]="combatStatDimension"
         [key]="stat"
@@ -42,7 +47,8 @@
       />
       <span class="text-base">{{ combatStatDimension.label[stat] }}</span>
       <span class="ml-auto font-semibold text-lg tabular-nums">
-        {{ value | number: '1.0-0' }}{{ suffix(combatStatDimension, stat) }}
+        {{ value | ffSignedNumber: 0 : signColored
+        }}{{ suffix(combatStatDimension, stat) }}
       </span>
     </div>
   }

@@ -2,6 +2,7 @@ import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import {
+  defaultCombatStats,
   defaultEquipment,
   defaultGameState,
   defaultStats,
@@ -302,6 +303,17 @@ describe('equipmentSellValue', () => {
     expect(sellValue(rare, { affixIds: [sellAffixId] }) - sellValue(rare)).toBe(
       250,
     );
+  });
+
+  it('values a healing bonus above a healing penalty', () => {
+    const withHealing = (healingIgnorePercent: number) =>
+      sellValue({
+        ...strongSword,
+        combatStats: { ...defaultCombatStats(), healingIgnorePercent },
+      });
+
+    expect(withHealing(-15)).toBeGreaterThan(sellValue(strongSword));
+    expect(withHealing(1)).toBeLessThan(sellValue(strongSword));
   });
 
   it('never returns less than 1 gold', () => {

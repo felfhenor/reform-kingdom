@@ -7,10 +7,11 @@
 >
   @for (key of baseRows(); track $index) {
     @let keyInfo = info(key);
+    @let keyValue = displayValue(key);
     <div
       class="flex items-center gap-2"
-      [class.text-value-positive]="!hasComparison() && bonusValue(key) > 0"
-      [class.text-value-negative]="!hasComparison() && totalValue(key) < 0"
+      [class.text-value-positive]="!hasComparison() && isPositive(key)"
+      [class.text-value-negative]="!hasComparison() && keyValue < 0"
     >
       <app-icon-dimension
         class="min-w-[20px]"
@@ -22,7 +23,7 @@
       />
 
       <span>
-        {{ label(key) }} {{ totalValue(key) | ffSignedNumber }}{{ suffix(key) }}
+        {{ label(key) }} {{ keyValue | ffSignedNumber }}{{ suffix(key) }}
         @if (hasComparison() && deltaValue(key) !== 0) {
           <span
             [class.text-value-positive]="deltaValue(key) > 0"

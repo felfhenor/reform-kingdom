@@ -6,6 +6,7 @@ import {
 } from '@angular/core';
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import { FFSignedNumberPipe, TippyDirective } from '@felfhenor/ui';
+import { statDisplayValue } from '@helpers/hero/stat-dimension';
 import type { StatDisplayDimension } from '@interfaces';
 
 @Component({
@@ -60,8 +61,24 @@ export class RowLabeledValuesComponent {
     return this.baseValue(key) + this.bonusValue(key);
   }
 
+  public displayValue(key: string): number {
+    return statDisplayValue(this.dimension(), key, this.totalValue(key));
+  }
+
   public deltaValue(key: string): number {
     const comparison = this.comparisonValues();
-    return comparison ? this.totalValue(key) - (comparison[key] ?? 0) : 0;
+    return comparison
+      ? statDisplayValue(
+          this.dimension(),
+          key,
+          this.totalValue(key) - (comparison[key] ?? 0),
+        )
+      : 0;
+  }
+
+  public isPositive(key: string): boolean {
+    return this.dimension().invert?.[key]
+      ? this.displayValue(key) > 0
+      : this.bonusValue(key) > 0;
   }
 }

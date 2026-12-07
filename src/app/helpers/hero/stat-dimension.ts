@@ -50,7 +50,7 @@ export const CombatStatDimension: StatDisplayDimension<CombatStat> = {
     missChance: 'gameDodging',
     debuffIgnoreChance: 'gameMagicShield',
     damageReflectPercent: 'gameShieldReflect',
-    healingIgnorePercent: 'gameBrokenHeart',
+    healingIgnorePercent: 'gameHalfHeart',
     reviveChance: 'gameAngelWings',
     stunChance: 'gameKnockedOutStars',
     epCostIncreasePercent: 'gameNestedEclipses',
@@ -64,7 +64,7 @@ export const CombatStatDimension: StatDisplayDimension<CombatStat> = {
     missChance: 'text-rose-400',
     debuffIgnoreChance: 'text-pink-500',
     damageReflectPercent: 'text-fuchsia-500',
-    healingIgnorePercent: 'text-red-800',
+    healingIgnorePercent: 'text-rose-400',
     reviveChance: 'text-lime-500',
     stunChance: 'text-yellow-500',
     epCostIncreasePercent: 'text-violet-500',
@@ -99,7 +99,18 @@ export const CombatStatDimension: StatDisplayDimension<CombatStat> = {
     agroValue: false,
     coverThreshold: true,
   },
+  invert: {
+    healingIgnorePercent: true,
+  },
 };
+
+export function statDisplayValue<K extends string>(
+  dimension: StatDisplayDimension<K>,
+  key: K,
+  value: number,
+): number {
+  return dimension.invert?.[key] ? -value : value;
+}
 
 export const MonsterTypeDimension: StatDisplayDimension<MonsterType> = {
   order: [

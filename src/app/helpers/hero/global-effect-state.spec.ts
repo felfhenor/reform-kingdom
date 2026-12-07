@@ -151,12 +151,24 @@ describe('globalEffectEffectsDescription', () => {
       [
         { effectType: 'GainCombatStat', combatStat: 'reviveChance', value: 2 },
         'globalEffect.GainCombatStat',
-        { combatStat: CombatStatDimension.label.reviveChance, value: 2 },
+        { combatStat: CombatStatDimension.label.reviveChance, signed: '+2' },
       ],
       [
         { effectType: 'GainCombatStat', combatStat: 'agroValue', value: 3 },
         'globalEffect.GainCombatStatFlat',
-        { combatStat: CombatStatDimension.label.agroValue, value: 3 },
+        { combatStat: CombatStatDimension.label.agroValue, signed: '+3' },
+      ],
+      [
+        {
+          effectType: 'GainCombatStat',
+          combatStat: 'healingIgnorePercent',
+          value: 20,
+        },
+        'globalEffect.GainCombatStat',
+        {
+          combatStat: CombatStatDimension.label.healingIgnorePercent,
+          signed: '-20',
+        },
       ],
       [
         { effectType: 'GlobalXPGainMultiplier', value: 0.1 },

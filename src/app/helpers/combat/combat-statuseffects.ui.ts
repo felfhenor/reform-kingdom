@@ -2,6 +2,7 @@ import { statusEffectDamage } from '@helpers/combat/combat-statuseffects';
 import {
   CombatStatDimension,
   StatDimension,
+  statDisplayValue,
 } from '@helpers/hero/stat-dimension';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
@@ -62,7 +63,11 @@ function combatStatModifier(
   return {
     label: CombatStatDimension.label[behavior.combatStat],
     icon: CombatStatDimension.icon[behavior.combatStat],
-    amount: sign * behavior.value,
+    amount: statDisplayValue(
+      CombatStatDimension,
+      behavior.combatStat,
+      sign * behavior.value,
+    ),
     isPercent: CombatStatDimension.isPercent?.[behavior.combatStat] ?? true,
     timing,
     description: CombatStatDimension.info?.[behavior.combatStat],

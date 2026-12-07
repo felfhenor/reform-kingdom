@@ -301,7 +301,8 @@ export const VALUE_MULTIPLIER_PER_COMBAT_STAT: Record<CombatStat, number> = {
   missChance: 1,
   debuffIgnoreChance: 7,
   damageReflectPercent: 3,
-  healingIgnorePercent: 1,
+  // Negative: a positive value is a healing penalty, so it lowers value.
+  healingIgnorePercent: -1,
   reviveChance: 10,
   stunChance: 1,
   epCostIncreasePercent: 1,
