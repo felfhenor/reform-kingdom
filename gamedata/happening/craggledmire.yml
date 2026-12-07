@@ -24,7 +24,7 @@
   encounterId: Toad Swarm
   rarity: Common
   spritesheet: monster
-  sprite: ''
+  sprite: '0080'
   maps:
     - CraggledMire
   preferredTag: NearWater
@@ -87,6 +87,8 @@
           globalEffects:
             - globalEffectId: Mire-soaked
               duration: 1800
+        - weight: 3
+          description: The wagon sinks with a loud gurgle before the party can grab anything.
 
     - name: Leave It Be
       results:
@@ -98,7 +100,7 @@
   kind: Choice
   description: The cart's trader is very grateful to the party for unstucking his cart!
   rarity: Uncommon
-  spritesheet: job
+  spritesheet: monster
   sprite: '0040'
   maps:
     - CraggledMire
@@ -163,11 +165,13 @@
         - itemId: Ectopowder
           required: 1
       results:
-        - weight: 1
+        - weight: 3
           description: The ancestors buried here give a nod to the party.
           globalEffects:
             - globalEffectId: Ancestral Nod
               duration: 1800
+        - weight: 1
+          description: The party pays its respects. The screaming carries on like nothing happened.
 
     - name: Dig It Up
       results:
@@ -191,6 +195,8 @@
           globalEffects:
             - globalEffectId: Haunted
               duration: 1800
+        - weight: 3
+          description: The party digs for a while, only to find the grave empty. Someone got here first...
 
     - name: Exorcise the Spirit
       results:
@@ -247,6 +253,8 @@
           globalEffects:
             - globalEffectId: Mire-soaked
               duration: 1800
+        - weight: 3
+          description: The wisp leads the party in a big circle, then vanishes. Giggling is heard in the distance...
 
     - name: Wait It Out
       results:
@@ -281,19 +289,23 @@
         - itemId: Gold Coin
           required: 500
       results:
-        - weight: 1
+        - weight: 3
           description: The donation is well-received, and the pilgrims impart Parcilyte's Favor on the party!
           globalEffects:
             - globalEffectId: Parcilyte's Favor
               duration: 1800
+        - weight: 1
+          description: The pilgrims thank the party for the donation and continue on their way.
 
     - name: Join the Prayer
       results:
-        - weight: 1
+        - weight: 3
           description: The pilgrims bless the party!
           globalEffects:
             - globalEffectId: Pilgrim's Blessing
               duration: 900
+        - weight: 1
+          description: The party prays alongside the pilgrims. Parcilyte doesn't seem to be listening today.
 
     - name: Rob the Pilgrims
       results:

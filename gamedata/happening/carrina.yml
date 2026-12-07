@@ -136,19 +136,23 @@
           globalEffects:
             - globalEffectId: Bloodied
               duration: 1800
+        - weight: 3
+          description: The party searches the wreckage and finds plenty of splinters, but nothing else.
 
     - name: Help Turn the Cart Over
       costs:
         - itemId: Wergen Wood
           required: 25
       results:
-        - weight: 1
+        - weight: 3
           description: The owner returns from nearby and thanks the party for their kindness.
           globalEffects:
             - globalEffectId: Windwyld Blessing
               duration: 1800
           setFlags:
             - carrina-cart-helped
+        - weight: 1
+          description: The party rights the cart and waits around, but the owner never shows up. Maybe they got lost...
 
     - name: Find the Nearby Ambushers
       results:
@@ -247,6 +251,8 @@
           globalEffects:
             - globalEffectId: Pickpocketed by Goblins
               duration: 1800
+        - weight: 3
+          description: The goblins squint at the party, shrug, and wave them through.
 
     - name: Fight the Goblins
       results:
