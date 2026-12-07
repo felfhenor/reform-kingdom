@@ -211,3 +211,14 @@
       value: -15
     - effectType: GlobalOnPathTravelSpeedBoost
       value: -0.1
+
+- id: 702aaa0e-8dbd-4cff-ae95-5ef2f29a8c7b
+  name: Unseen
+  sprite: '0044'
+  description: The party slips by unnoticed.
+  effects:
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: 0.1
+    - effectType: GainStats
+      stat: Luck
+      value: 3

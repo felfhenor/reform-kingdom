@@ -34,3 +34,23 @@
 
   elementalResistances:
     Water: 5
+
+- id: df073b55-8c20-4019-a1e7-9e4e89fe276c
+  name: Veilcloak
+  description: A cloak worn by templar lookouts to blend into the cave darkness.
+  levelRequirement: 24
+  rarity: Mystical
+  type: Cloth Armor
+  sprite: '0352'
+  slots: 2
+  baseStats:
+    Agility: 9.4
+    Resistance: 8.6
+    Luck: 3.2
+
+  combatStats:
+    skillStrikeAgainChance: 4
+
+  debuffResistances:
+    Accuracy: 30
+    Stun: 30

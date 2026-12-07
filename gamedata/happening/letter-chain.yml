@@ -280,7 +280,7 @@
   description: A merchant looking to get a hold of valuable items to sell roams the area.
   rarity: Rare
   spritesheet: job
-  sprite: '0000'
+  sprite: '0020'
   maps:
     - LarsianDesert
   spawnConditions:

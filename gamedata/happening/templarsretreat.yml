@@ -1,0 +1,185 @@
+- id: 2c30bdc4-250d-4eaa-b03e-0d1788569041
+  name: Binding Ritual
+  kind: Choice
+  description: Templars here are binding a spirit to a captive to ensure the ritual works as expected.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0232'
+  maps:
+    - TemplarsRetreat
+  preferredTag: Remote
+  spawnConditions:
+    - kind: HappeningFlag
+      flag: templar-ritual-revealed
+  clearFlags:
+    - templar-ritual-revealed
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The ritual ends and the templars disappear.
+  prompt: Templars chant around a captive as a spirit is slowly pulled into them. What should the party do?
+  options:
+    - name: Interrupt the Ritual
+      results:
+        - weight: 1
+          description: The templars turn on the party!
+          happeningId: Ritual Interrupted
+
+    - name: Watch in Secret
+      results:
+        - weight: 4
+          description: The party watches, unnoticed by the templars.
+          globalEffects:
+            - globalEffectId: Unseen
+              duration: 1800
+        - weight: 3
+          description: A templar spots the party and the spirits haunt them.
+          globalEffects:
+            - globalEffectId: Haunted
+              duration: 1800
+        - weight: 2
+          description: The chanting is unintelligible to the party.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the templars to their ritual.
+
+- id: 8408c1c4-51e4-4a27-88db-c878384cd291
+  name: Ritual Interrupted
+  kind: Fight
+  encounterId: Ritual Circle
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0232'
+  onResolve: Remove
+
+- id: 6f9f8d2d-8ba7-4dc6-9926-df1e29fec7f8
+  name: Templar Lookout
+  kind: Choice
+  description: A hooded templar watches the path with guarded eyes.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0084'
+  maps:
+    - TemplarsRetreat
+  preferredTag: OnRoad
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The lookout slips away, unnoticed.
+  prompt: A hooded lookout tells the party nobody comes this way and forcefully blocks their advance. How should the party get past?
+  options:
+    - name: Bribe the Lookout
+      costs:
+        - itemId: Gold Coin
+          required: 600
+      results:
+        - weight: 3
+          description: The lookout pockets the gold and turns away.
+          globalEffects:
+            - globalEffectId: Unseen
+              duration: 1800
+        - weight: 1
+          description: The lookout pockets the gold and keeps staring at the party, indicating for them to move along.
+
+    - name: Sneak Past
+      results:
+        - weight: 4
+          description: The party sneaks past the lookout.
+          globalEffects:
+            - globalEffectId: Unseen
+              duration: 1800
+        - weight: 4
+          description: The lookout calls upon the spirits to haunt the party!
+          globalEffects:
+            - globalEffectId: Haunted
+              duration: 1800
+        - weight: 3
+          description: The lookout yawns and doesn't notice the party.
+
+    - name: Force the Way
+      results:
+        - weight: 1
+          description: The lookout whistles and zealots appear from all angles!
+          happeningId: Lookout Scuffle
+
+    - name: Turn Back
+      results:
+        - weight: 1
+          description: The party turns back.
+
+- id: 8cef8efc-e42c-4d91-988b-21ba9dac06ad
+  name: Lookout Scuffle
+  kind: Fight
+  encounterId: Forcing the Way
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0084'
+  onResolve: Remove
+
+- id: 99e2c765-ac5c-4ef6-b9c1-f814f6fc8dc3
+  name: Black Market Crate
+  kind: Choice
+  description: An official-looking Duchy merchant carrying a suspicious, sealed crate.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0020'
+  maps:
+    - TemplarsRetreat
+  preferredTag: OffRoad
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The merchant and the suspicious crate are gone.
+  prompt: A merchant of the Duchy caravan offers a sealed crate, no questions asked. Buy the crate?
+  options:
+    - name: Buy the Crate
+      costs:
+        - itemId: Gold Coin
+          required: 6500
+      results:
+        - weight: 3
+          description: The crate is full of useful materials!
+          rewards:
+            - itemId: Ghost Peridot
+              min: 2
+              max: 3
+              chance: 100
+            - itemId: Ghostcopper Dust
+              min: 3
+              max: 5
+              chance: 100
+            - itemId: Spirit Flesh
+              min: 4
+              max: 6
+              chance: 100
+        - weight: 1
+          description: The crate is full of rocks and ore.
+          rewards:
+            - itemId: Copper Ore
+              min: 2
+              max: 5
+              chance: 100
+
+    - name: Ask for the Usual
+      results:
+        - weight: 3
+          description: The merchant winks and slips the party a small parcel.
+          rewards:
+            - itemId: Ghostcopper Dust
+              min: 1
+              max: 2
+              chance: 100
+            - itemId: Ectopowder
+              min: 1
+              max: 2
+              chance: 100
+        - weight: 1
+          description: The merchant gives the party a confused look.
+
+    - name: Walk Away
+      results:
+        - weight: 1
+          description: The party walks away.

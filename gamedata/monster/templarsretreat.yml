@@ -71,3 +71,136 @@
     Vitality: 0.1
     Resistance: 1.2
     Agility: 0.35
+
+- id: 9ac2ecb7-7d7d-4afa-982a-9441a497ca8c
+  name: Bound Spirit
+  description: A spirit bound to a living templar by dark magic.
+
+  types: [Spirit]
+  elementalResistances:
+    Water: 25
+    Fire: -15
+
+  debuffResistances:
+    Bleed: 100
+
+  sprite: '0232'
+  frames: 4
+
+  targetting: []
+
+  rarity: Common
+
+  xp:
+    min: 25
+    max: 28
+    bonusPerLevel: 2
+
+  drops:
+    - itemId: Spirit Flesh
+      min: 1
+      max: 2
+      chance: 75
+
+    - itemId: Ectopowder
+      min: 1
+      max: 1
+      chance: 25
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Chilling Touch I
+      weight: 2
+
+    - skillId: Hex I
+      weight: 2
+
+  baseStats:
+    Health: 95
+    Energy: 40
+    Luck: 1
+    Intelligence: 15
+    Strength: 10
+    Vitality: 5
+    Resistance: 13
+    Agility: 6.9
+
+  statsPerLevel:
+    Health: 8.5
+    Energy: 4.6
+    Luck: 1.2
+    Intelligence: 0.6
+    Strength: 0.4
+    Vitality: 0.2
+    Resistance: 0.9
+    Agility: 0.69
+
+- id: 413fdad4-c7a1-42f8-83d3-4c4773aec45a
+  name: Templar Zealot
+  description: A zealot that guards the retreat with great force.
+
+  types: [Humanoid]
+  elementalResistances:
+    Water: 15
+    Air: 15
+
+  combatStats:
+    coverThreshold: 30
+
+  sprite: '0236'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 36
+    max: 39
+    bonusPerLevel: 2
+
+  drops:
+    - itemId: Spirit Flesh
+      min: 1
+      max: 2
+      chance: 50
+
+    - itemId: Ghostcopper Dust
+      min: 1
+      max: 1
+      chance: 35
+
+  skills:
+    - skillId: Attack
+      weight: 2
+
+    - skillId: Smashing Board I
+      weight: 3
+
+    - skillId: Spiked Smash I
+      weight: 2
+
+    - skillId: Chilling Touch I
+      weight: 1
+
+  baseStats:
+    Health: 150
+    Energy: 40
+    Luck: 1
+    Intelligence: 8
+    Strength: 15
+    Vitality: 9
+    Resistance: 14
+    Agility: 6.9
+
+  statsPerLevel:
+    Health: 12
+    Energy: 3
+    Luck: 1.2
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 0.2
+    Resistance: 1
+    Agility: 0.35

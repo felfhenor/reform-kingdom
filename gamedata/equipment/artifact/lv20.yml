@@ -116,3 +116,25 @@
 
   grantedSkillIds:
     - Pocket Sand
+
+- id: af62530d-bf87-402a-9530-450009d12381
+  name: Soulbinder's Censer
+  description: A templar's censer used to bind the spirit to the body.
+  levelRequirement: 25
+  rarity: Mystical
+  type: Artifact
+  sprite: '0351'
+  slots: 2
+  baseStats:
+    Intelligence: 11.3
+    Resistance: 8.2
+    Energy: 25
+
+  combatStats:
+    healingIgnorePercent: 20
+
+  debuffResistances:
+    StatDown: 50
+
+  grantedSkillIds:
+    - Hex I

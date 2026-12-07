@@ -43,3 +43,97 @@
       min: 500
       max: 825
       chance: 100
+
+- id: d556148c-f3b9-4f58-bace-b09252f9d283
+  name: Ritual Circle
+  description: Templars bind the spirits of the fallen to themselves in rituals like these.
+  background: cave-shrine
+
+  levelRange:
+    min: 25
+    max: 26
+
+  fights:
+    - monsters:
+        - monsterId: Templar
+        - monsterId: Bound Spirit
+        - monsterId: Bound Spirit
+    - monsters:
+        - monsterId: Templar
+        - monsterId: Templar
+        - monsterId: Bound Spirit
+        - monsterId: Bound Spirit
+    - monsters:
+        - monsterId: Templar
+        - monsterId: Templar
+        - monsterId: Bound Spirit
+        - monsterId: Bound Spirit
+        - monsterId: Bound Spirit
+    - monsters:
+        - monsterId: Bound Spirit
+        - monsterId: Bound Spirit
+        - monsterId: Bound Spirit
+
+  completionRewards:
+    - itemId: Ghostcopper Dust
+      min: 2
+      max: 4
+      chance: 100
+    - itemId: Ectopowder
+      min: 2
+      max: 3
+      chance: 100
+    - itemId: Spirit Flesh
+      min: 4
+      max: 6
+      chance: 100
+    - itemId: Gold Coin
+      min: 800
+      max: 1000
+      chance: 100
+    - equipmentId: Soulbinder's Censer
+      chance: 40
+
+- id: e9695043-2005-4808-ba8f-93435d54d220
+  name: Forcing the Way
+  description: Zealots guard the way, indicating that there will be a struggle to get through.
+  background: ruins-stone
+
+  levelRange:
+    min: 22
+    max: 24
+
+  fights:
+    - monsters:
+        - monsterId: Templar Zealot
+        - monsterId: Templar Zealot
+        - monsterId: Templar
+        - monsterId: Templar
+    - monsters:
+        - monsterId: Templar Zealot
+        - monsterId: Templar Zealot
+        - monsterId: Templar Zealot
+        - monsterId: Templar
+    - monsters:
+        - monsterId: Templar Zealot
+        - monsterId: Templar Zealot
+        - monsterId: Templar Zealot
+        - monsterId: Templar
+        - monsterId: Templar Zealot
+        - monsterId: Templar
+
+  completionRewards:
+    - itemId: Ghostcopper Dust
+      min: 2
+      max: 3
+      chance: 100
+    - itemId: Copper Ingot
+      min: 4
+      max: 6
+      chance: 100
+    - itemId: Gold Coin
+      min: 700
+      max: 900
+      chance: 100
+    - equipmentId: Veilcloak
+      chance: 35

@@ -398,7 +398,7 @@
   description: The missing caravan party made it back to Larsia.
   rarity: Uncommon
   spritesheet: job
-  sprite: '0000'
+  sprite: '0020'
   maps:
     - LarsianDesert
   preferredTag: NearSettlement

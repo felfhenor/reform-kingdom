@@ -358,3 +358,48 @@
   poolCooldown: 3600
   announcement: The excessive wailing of banshees resounds throughout the mire!
   leaveMessage: The banshee wailing subsides.
+
+- id: 5096a266-235c-45c6-9bc0-c07cf58021e4
+  name: Escaped Captive
+  kind: Choice
+  description: An explorer captive escaped custody of the templars.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - CraggledMire
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Ghostyard
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 7200
+  leaveMessage: Scared, the captive flees deeper into the mire.
+  prompt: A captive escaped the templars with a spirit half bound to their soul, and begs for help. Help them?
+  options:
+    - name: Hear Their Story
+      results:
+        - weight: 1
+          description: The captive tells the party where and how the templars hold their rituals.
+          setFlags:
+            - templar-ritual-revealed
+
+    - name: Ease the Binding
+      costs:
+        - itemId: Ectopowder
+          required: 2
+      results:
+        - weight: 3
+          description: The spiritual binding loosens.
+          globalEffects:
+            - globalEffectId: Ancestral Nod
+              duration: 1800
+        - weight: 1
+          description: The binding holds fast on the spirit of the escapee.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the captive.

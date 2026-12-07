@@ -57,7 +57,7 @@
   exchangeNodeId: Cartographer Trades
   rarity: Uncommon
   spritesheet: job
-  sprite: '0000'
+  sprite: '0020'
   maps:
     - Carrina
   unlockConditions:
@@ -175,7 +175,7 @@
   description: The owner of the cart, previously helped by the party.
   rarity: Uncommon
   spritesheet: job
-  sprite: '0000'
+  sprite: '0020'
   maps:
     - Carrina
   spawnConditions:
