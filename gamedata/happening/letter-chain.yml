@@ -11,7 +11,7 @@
   onExpire: ReturnToPool
   onResolve: Remove
   leaveMessage: The courier moves on to find someone else to help him.
-  prompt: A courier asks the party to carry a sealed letter in case they find the recipient.
+  prompt: A courier asks the party to carry a sealed letter in case they find the recipient. Take the letter?
   options:
     - name: Take the Letter
       results:

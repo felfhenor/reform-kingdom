@@ -120,7 +120,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   leaveMessage: Someone else reaches the cart first.
-  prompt: An overturned cart sits here. The owner seems to be missing.
+  prompt: An overturned cart sits here. The owner seems to be missing. What should the party do?
   options:
     - name: Search the Wreckage
       results:
@@ -186,7 +186,7 @@
     - carrina-cart-helped
   onResolve: ReturnToPool
   leaveMessage: The cart owner leaves for home.
-  prompt: The cart owner comes across the party, seeking to reward them for their good deeds.
+  prompt: The cart owner comes across the party, seeking to reward them for their good deeds. Accept the gift?
   options:
     - name: Accept the Gift
       results:
@@ -224,7 +224,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   leaveMessage: The goblins pack up their tollway and go find something else to do.
-  prompt: Goblins block the pathway and demand a toll.
+  prompt: Goblins block the pathway and demand a toll. How should the party get past?
   options:
     - name: Pay the Toll
       costs:

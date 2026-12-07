@@ -50,7 +50,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   leaveMessage: Someone managed to remove the wagon from the swampy mire.
-  prompt: A wagon sits here, slowly sinking into the mire. The party needs to do something about it.
+  prompt: A wagon sits here, slowly sinking into the mire. What should the party do?
   options:
     - name: Pull the Wagon Out
       costs:
@@ -112,7 +112,7 @@
     - mire-wagon-helped
   onResolve: ReturnToPool
   leaveMessage: The Orcwell trader left in search of those who helped him.
-  prompt: The Orcwell trader would like to give the party a gift for helping him!
+  prompt: The Orcwell trader would like to give the party a gift for helping him! Accept the gift?
   options:
     - name: Accept the Gift
       results:
@@ -158,7 +158,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   leaveMessage: The restless graves settle.
-  prompt: Nearby restless graves scream at those who pass by, including the party.
+  prompt: Nearby restless graves scream at those who pass by, including the party. What should the party do?
   options:
     - name: Pay Respects
       costs:
@@ -228,7 +228,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   leaveMessage: The mire mist thins.
-  prompt: The party enters a thick patch of mire mist.
+  prompt: The party enters a thick patch of mire mist. How should the party find its way through?
   options:
     - name: Hire an Orc Guide
       costs:
