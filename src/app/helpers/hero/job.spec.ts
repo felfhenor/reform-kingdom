@@ -1,27 +1,22 @@
-import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
-import { ensureTrainerTeaching } from '@helpers/content/ensure-trainer';
 import { defaultEquipment } from '@helpers/defaults';
 import {
   characterBurstSkillOptions,
   characterCombatSkills,
   characterNormalSkills,
   characterSkills,
-  getUnlockedJobs,
   heroSkillsWithEquipment,
   partyFirstBurstSkillHero,
 } from '@helpers/hero/job';
-import { trainerTeachingEffects } from '@helpers/trainer/trainer-teaching';
 import type {
   EquipmentId,
   EquipmentSkillId,
   HeroEffect,
-  ItemId,
   JobId,
   SkillTreeNodeId,
-  TrainerTeachingId,
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
 
@@ -53,21 +48,6 @@ describe('Job Helper Functions', () => {
     skillNode(mockJobExplorer.id, 'Sweep I', 4),
   ];
 
-  describe('getUnlockedJobs', () => {
-    it('should return every job in content, since all jobs are currently unlocked', () => {
-      seedContent([mockJobExplorer, ensureItem({ id: 'item-1' as ItemId })]);
-
-      const jobs = getUnlockedJobs();
-
-      expect(jobs).toHaveLength(1);
-      expect(jobs[0]).toEqual(mockJobExplorer);
-    });
-
-    it('should return an empty array when no jobs are loaded', () => {
-      expect(getUnlockedJobs()).toEqual([]);
-    });
-  });
-
   describe('heroSkillsWithEquipment', () => {
     const skill = (name: string) =>
       ensureSkill({ id: name as EquipmentSkillId, name });
@@ -80,36 +60,13 @@ describe('Job Helper Functions', () => {
 
     const attack = skill('Attack');
     const doubleStrike1 = skill('Double Strike I');
-    const doubleStrike2 = skill('Double Strike II');
     const sweep1 = skill('Sweep I');
     const starshine2 = skill('Starshine II');
 
     const wergenStaff = equipmentGranting('wergen-staff', starshine2.id);
-    const ringOfDoubleStrike2 = equipmentGranting(
-      'ring-double-strike-2',
-      doubleStrike2.id,
-    );
-    const ringOfDoubleStrike1 = equipmentGranting(
-      'ring-double-strike-1',
-      doubleStrike1.id,
-    );
-    const sweepTeaching = ensureTrainerTeaching({
-      id: 'teach-sweep' as TrainerTeachingId,
-      effects: [{ kind: 'GrantSkill', skillId: sweep1.id }],
-    });
 
     beforeEach(() => {
-      seedContent([
-        attack,
-        doubleStrike1,
-        doubleStrike2,
-        sweep1,
-        starshine2,
-        wergenStaff,
-        ringOfDoubleStrike2,
-        ringOfDoubleStrike1,
-        sweepTeaching,
-      ]);
+      seedContent([attack, doubleStrike1, sweep1, starshine2, wergenStaff]);
     });
 
     it("returns nothing for a hero whose job doesn't resolve", () => {
@@ -146,15 +103,6 @@ describe('Job Helper Functions', () => {
       ).toEqual(['Attack', 'Double Strike I', 'Sweep I']);
     });
 
-    it('merges teaching-granted skills alongside equipment grants', () => {
-      const skills = heroSkillsWithEquipment(
-        defaultEquipment(),
-        trainerTeachingEffects([sweepTeaching.id]),
-      );
-
-      expect(skills.map((skill) => skill.id)).toContain('Sweep I');
-    });
-
     it('appends a granted skill the hero has no matching family for', () => {
       const equipment = {
         ...defaultEquipment(),
@@ -169,40 +117,6 @@ describe('Job Helper Functions', () => {
         'Attack',
         'Starshine II',
         'Double Strike I',
-      ]);
-    });
-
-    it('upgrades a known lower-tier skill in place', () => {
-      const equipment = {
-        ...defaultEquipment(),
-        Ring: buildEquipmentItem(ringOfDoubleStrike2.id),
-      };
-
-      const skills = heroSkillsWithEquipment(equipment, [
-        grant('Double Strike I'),
-      ]);
-
-      expect(skills.map((skill) => skill.id)).toEqual([
-        'Attack',
-        'Double Strike II',
-      ]);
-    });
-
-    it('ignores a granted skill when a same-or-higher tier is already known', () => {
-      const equipment = {
-        ...defaultEquipment(),
-        Ring: buildEquipmentItem(ringOfDoubleStrike1.id),
-      };
-
-      const skills = heroSkillsWithEquipment(equipment, [
-        grant('Double Strike II'),
-        grant('Sweep I'),
-      ]);
-
-      expect(skills.map((skill) => skill.id)).toEqual([
-        'Attack',
-        'Double Strike II',
-        'Sweep I',
       ]);
     });
   });

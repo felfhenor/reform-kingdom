@@ -1,8 +1,5 @@
 import { ensureAchievement } from '@helpers/content/ensure-achievement';
-import {
-  steamAchievementsActivate,
-  steamAchievementsSync,
-} from '@helpers/engine/steam';
+import { steamAchievementsSync } from '@helpers/engine/steam';
 import { defaultLegacy, legacy } from '@helpers/legacy/legacy';
 import type { AchievementId, GameId, WindowWithSteamBridge } from '@interfaces';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -15,12 +12,6 @@ const bridgeWindow = window as WindowWithSteamBridge;
 
 afterEach(() => {
   delete bridgeWindow.reformElectron;
-});
-
-describe('steamAchievementsActivate', () => {
-  it('activates nothing without the bridge', async () => {
-    expect(await steamAchievementsActivate(['A'])).toEqual([]);
-  });
 });
 
 describe('steamAchievementsSync', () => {

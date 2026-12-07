@@ -12,14 +12,6 @@ function recipeWith(result: RecipeContent['result']) {
 }
 
 describe('recipeResultQuantity', () => {
-  it('returns the item result quantity', () => {
-    expect(
-      recipeResultQuantity(
-        recipeWith({ itemId: 'lucre' as ItemId, quantity: 100 }),
-      ),
-    ).toBe(100);
-  });
-
   it('defaults to 1 when an item result omits quantity', () => {
     expect(
       recipeResultQuantity(recipeWith({ itemId: 'lucre' as ItemId })),

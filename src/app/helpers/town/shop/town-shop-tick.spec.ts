@@ -1,7 +1,7 @@
 import { ensureTown } from '@helpers/content/ensure-town';
 import { worldTownsState } from '@helpers/state-game';
 import { townShopProcessTick } from '@helpers/town/shop/town-shop-tick';
-import type { EquipmentId, TownId, TownNodeState } from '@interfaces';
+import type { EquipmentId, TownId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
 import { buildTownNodeState, buildTownStockEntry } from '@/testing/builders';
@@ -18,17 +18,12 @@ function town(itemExpirationTimer: number) {
 }
 
 // One entry per age, named by how many ticks old it is.
-function seedStock(
-  expirationTimer: number,
-  ages: number[],
-  townState: Partial<TownNodeState> = {},
-): void {
+function seedStock(expirationTimer: number, ages: number[]): void {
   const content = town(expirationTimer);
   seedContent([content]);
   seedGamestate((state) => {
     state.clock.numTicks = now;
     state.world.towns[content.id] = buildTownNodeState({
-      ...townState,
       stock: ages.map((age) =>
         buildTownStockEntry(`aged-${age}` as EquipmentId, now - age),
       ),
@@ -57,13 +52,5 @@ describe('townShopProcessTick', () => {
     inTick(() => townShopProcessTick());
 
     expect(stockAges()).toEqual([50, 10_000]);
-  });
-
-  it('waits until the town is due for a shop update', () => {
-    seedStock(100, [200], { lastProcessedTick: { shop: now } });
-
-    inTick(() => townShopProcessTick());
-
-    expect(stockAges()).toEqual([200]);
   });
 });

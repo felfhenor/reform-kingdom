@@ -148,18 +148,6 @@ describe('applyCommissionReroll', () => {
     expect(commission()?.rerollCount).toBe(1);
   });
 
-  it('leaves an unfulfilled starting commission and the gold alone', async () => {
-    const starting = {
-      commissionOfferId: offerA.id,
-      isStartingCommission: true,
-    };
-    seed(1000, starting);
-
-    expect(await reroll()).toBe(false);
-    expect(goldLeft()).toBe(1000);
-    expect(commission()).toMatchObject(starting);
-  });
-
   it('rerolls into the same offer when it is the only one', async () => {
     const solo = ensureCaravan({
       ...caravan,

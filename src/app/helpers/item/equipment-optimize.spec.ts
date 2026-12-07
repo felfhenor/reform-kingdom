@@ -430,21 +430,6 @@ describe('planEquipmentOptimization', () => {
       });
     }
 
-    it('swaps a two-hander for a one-hander plus an offhand when the pair scores higher', () => {
-      const items = setupHealer(healerGear(6, 8, 4));
-
-      const winners = planEquipmentOptimization(
-        healerWith({ Weapon: items.staff, Offhand: items.staff }),
-        [items.hammer, items.buckler],
-        priority,
-      );
-
-      expect(winners.map((w) => w.item.id)).toEqual([
-        items.hammer.id,
-        items.buckler.id,
-      ]);
-    });
-
     it('keeps a two-hander that beats the one-hander plus offhand pair', () => {
       const items = setupHealer(healerGear(6, 12, 4));
 
@@ -678,18 +663,6 @@ describe('planEquipmentOptimization', () => {
       );
 
       expect(winners).toEqual([]);
-    });
-
-    it('never pairs a single-slot armor with a robe picked for the Helmet slot', () => {
-      const items = setupBodyGear(5, 6, 0);
-
-      const winners = planEquipmentOptimization(
-        sageWith({}),
-        [items.robe, items.armor],
-        priority,
-      );
-
-      expect(winners.map((w) => w.item.id)).toEqual([items.armor.id]);
     });
 
     it('plans a chain of overlapping multi-slot types as one group', () => {

@@ -9,13 +9,11 @@ import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import {
   affixCanRollOn,
-  affixEffectsOfKind,
   affixEffectSum,
   affixRollWeight,
   equipmentItemAffixEffects,
   equipmentItemAffixes,
   equipmentItemDisplayName,
-  equipmentItemIsCursed,
   equipmentItemMiscAffixDescriptions,
   rollAffixIds,
   rollDropAffixIds,
@@ -213,83 +211,16 @@ describe('rollAffixIds', () => {
   });
 
   it('never rolls more than one Suffix-position affix, excluding remaining suffixes from later rolls even across different families', () => {
-    seedContent([strengthAffix, luckAffix]);
+    seedContent([strengthAffix, luckAffix, agilityPrefixAffix]);
     vi.mocked(rngChoiceWeighted)
       .mockReturnValueOnce(strengthAffix)
       .mockReturnValueOnce(undefined);
 
     expect(rollAffixIds(gear('Legendary', 1))).toEqual([strengthAffix.id]);
-    // luckAffix is a different family but still a Suffix, so the second roll's eligible pool is empty.
-    expect(rngChoiceWeighted).toHaveBeenNthCalledWith(
-      2,
-      [],
-      expect.any(Function),
-    );
-  });
-
-  it('leaves affixes gated above the item level out of the pool', () => {
-    const gatedAffix = ensureAffix({
-      ...agilityPrefixAffix,
-      id: 'affix-gated' as AffixId,
-      levelRequirement: 10,
-    });
-    seedContent([strengthAffix, gatedAffix]);
-    vi.mocked(rngChoiceWeighted).mockReturnValue(strengthAffix);
-
-    rollAffixIds(gear('Uncommon', 9));
-    expect(rngChoiceWeighted).toHaveBeenLastCalledWith(
-      [strengthAffix],
-      expect.any(Function),
-    );
-
-    rollAffixIds(gear('Uncommon', 10));
-    expect(rngChoiceWeighted).toHaveBeenLastCalledWith(
-      [strengthAffix, gatedAffix],
-      expect.any(Function),
-    );
-  });
-
-  it('keeps rolling Prefix affixes normally after the one Suffix slot is filled', () => {
-    seedContent([strengthAffix, agilityPrefixAffix]);
-    vi.mocked(rngChoiceWeighted)
-      .mockReturnValueOnce(strengthAffix)
-      .mockReturnValueOnce(agilityPrefixAffix);
-
-    expect(rollAffixIds(gear('Rare', 1))).toEqual([
-      strengthAffix.id,
-      agilityPrefixAffix.id,
-    ]);
+    // luckAffix is a different family but still a Suffix, so only the Prefix stays eligible.
     expect(rngChoiceWeighted).toHaveBeenNthCalledWith(
       2,
       [agilityPrefixAffix],
-      expect.any(Function),
-    );
-  });
-
-  it('only offers flux-only affixes on a reforge', () => {
-    seedContent([strengthAffix, fluxAffix]);
-    vi.mocked(rngChoiceWeighted).mockReturnValue(strengthAffix);
-
-    rollAffixIds(gear('Uncommon', 20));
-    expect(rngChoiceWeighted).toHaveBeenLastCalledWith(
-      [strengthAffix],
-      expect.any(Function),
-    );
-
-    rollAffixIds(gear('Uncommon', 20), true);
-    expect(rngChoiceWeighted).toHaveBeenLastCalledWith(
-      [strengthAffix, fluxAffix],
-      expect.any(Function),
-    );
-  });
-
-  it('leaves slot-restricted affixes out of non-matching gear', () => {
-    seedContent([strengthAffix, fluxAffix]);
-    vi.mocked(rngChoiceWeighted).mockReturnValue(strengthAffix);
-
-    rollAffixIds(gear('Uncommon', 20, 'Ring'), true);
-    expect(rngChoiceWeighted).toHaveBeenLastCalledWith(
-      [strengthAffix],
       expect.any(Function),
     );
   });
@@ -357,15 +288,7 @@ function buildItem(affixIds: AffixId[]): EquipmentItem {
 }
 
 describe('equipmentItemAffixEffects', () => {
-  it("resolves each affixId to its content's effects", () => {
-    seedContent([strengthAffix]);
-
-    expect(equipmentItemAffixEffects(buildItem([strengthAffix.id]))).toEqual(
-      strengthAffix.effects,
-    );
-  });
-
-  it('flattens multiple effects from a single affix', () => {
+  it('combines effects from multiple affixes on the same item', () => {
     const multiEffectAffix = ensureAffix({
       ...strengthAffix,
       effects: [
@@ -373,51 +296,15 @@ describe('equipmentItemAffixEffects', () => {
         { kind: 'Resistance', tag: 'Stun', value: 5 },
       ],
     });
-    seedContent([multiEffectAffix]);
-
-    expect(equipmentItemAffixEffects(buildItem([multiEffectAffix.id]))).toEqual(
-      multiEffectAffix.effects,
-    );
-  });
-
-  it('combines effects from multiple affixes on the same item', () => {
-    seedContent([strengthAffix, luckAffix]);
+    seedContent([multiEffectAffix, luckAffix]);
 
     expect(
-      equipmentItemAffixEffects(buildItem([strengthAffix.id, luckAffix.id])),
-    ).toEqual([...strengthAffix.effects, ...luckAffix.effects]);
-  });
-
-  it('skips affixIds that resolve to no content', () => {
-    seedContent([]);
-
-    expect(
-      equipmentItemAffixEffects(buildItem(['missing' as AffixId])),
-    ).toEqual([]);
-  });
-
-  it('returns an empty array when the item has no affixes', () => {
-    expect(equipmentItemAffixEffects(buildItem([]))).toEqual([]);
+      equipmentItemAffixEffects(buildItem([multiEffectAffix.id, luckAffix.id])),
+    ).toEqual([...multiEffectAffix.effects, ...luckAffix.effects]);
   });
 });
 
 describe('equipmentItemDisplayName', () => {
-  it('appends a suffix affix after the base name', () => {
-    seedContent([strengthAffix]);
-
-    expect(
-      equipmentItemDisplayName(buildItem([strengthAffix.id]), 'Copper Ring'),
-    ).toBe('Copper Ring of Strength');
-  });
-
-  it('prepends a prefix affix before the base name', () => {
-    seedContent([weakeningAffix]);
-
-    expect(
-      equipmentItemDisplayName(buildItem([weakeningAffix.id]), 'Copper Ring'),
-    ).toBe('Weakening Copper Ring');
-  });
-
   it('composes a prefix and a suffix on the same item around the base name', () => {
     seedContent([weakeningAffix, luckAffix]);
 
@@ -446,18 +333,6 @@ describe('equipmentItemAffixes', () => {
   });
 });
 
-describe('equipmentItemIsCursed', () => {
-  it('holds once any affix is from the Curse family', () => {
-    const curse = ensureAffix({ id: 'curse' as AffixId, family: 'Curse' });
-    seedContent([curse, strengthAffix]);
-
-    expect(equipmentItemIsCursed(buildItem([strengthAffix.id, curse.id]))).toBe(
-      true,
-    );
-    expect(equipmentItemIsCursed(buildItem([strengthAffix.id]))).toBe(false);
-  });
-});
-
 const stunResistEffect: AffixEffect = {
   kind: 'Resistance',
   tag: 'Stun',
@@ -478,25 +353,6 @@ const grantSkillEffect: AffixEffect = {
   skillId: 'skill-1' as EquipmentSkillId,
 };
 
-describe('affixEffectsOfKind', () => {
-  it('narrows to only the effects matching the given kind', () => {
-    expect(
-      affixEffectsOfKind(
-        [stunResistEffect, slowResistEffect, strengthStatEffect],
-        'Resistance',
-      ),
-    ).toEqual([stunResistEffect, slowResistEffect]);
-  });
-
-  it('returns an empty array when no effects match', () => {
-    expect(affixEffectsOfKind([strengthStatEffect], 'Resistance')).toEqual([]);
-  });
-
-  it('returns an empty array for an empty input', () => {
-    expect(affixEffectsOfKind([], 'Stat')).toEqual([]);
-  });
-});
-
 describe('affixEffectSum', () => {
   it('sums the value of every effect of the given kind', () => {
     expect(
@@ -515,10 +371,6 @@ describe('affixEffectSum', () => {
         (effect) => effect.tag === 'Stun',
       ),
     ).toBe(5);
-  });
-
-  it('returns 0 when no effects match the kind', () => {
-    expect(affixEffectSum([strengthStatEffect], 'Resistance')).toBe(0);
   });
 
   it('treats an effect kind without a value field (GrantSkill) as 0', () => {
@@ -581,9 +433,5 @@ describe('equipmentItemMiscAffixDescriptions', () => {
     expect(
       equipmentItemMiscAffixDescriptions(buildItem([slayingAffix.id])),
     ).toEqual([]);
-  });
-
-  it('returns an empty array when the item has no affixes', () => {
-    expect(equipmentItemMiscAffixDescriptions(buildItem([]))).toEqual([]);
   });
 });

@@ -55,12 +55,9 @@ describe('combat-manual', () => {
     expect(combatAutomationAllowedAt('Mire')).toBe(true);
   });
 
-  it('lets Decree fights play themselves wherever the Decree may go', () => {
+  it('is manual unless Auto Mode fights on a sealed map, or anywhere when no seal is required', () => {
     seed({ manual: true, sealed: false, auto: true, requireSeal: false });
     expect(combatIsManual()).toBe(false);
-  });
-
-  it('is manual unless Auto Mode fights on a sealed map', () => {
     seed({ manual: true, sealed: true, auto: true });
     expect(combatIsManual()).toBe(false);
     seed({ manual: true, sealed: false, auto: true });

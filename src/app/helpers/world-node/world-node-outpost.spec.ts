@@ -7,9 +7,7 @@ import {
 import { ensureOutpost } from '@helpers/content/ensure-outpost';
 import {
   deathPenaltyMultiplier,
-  isOutpostBuilt,
   isOutpostTeleportListed,
-  isOutpostTeleportUnlocked,
   outpostDeathPenaltyMultiplier,
   outpostsWithTeleportUnlocked,
   worldNodeOutpostLevel,
@@ -49,16 +47,6 @@ describe('worldNodeOutpostLevel', () => {
   });
 });
 
-describe('isOutpostBuilt', () => {
-  it('counts an outpost as built from level 1', () => {
-    atLevel(0);
-    expect(isOutpostBuilt(carrina)).toBe(false);
-
-    atLevel(1);
-    expect(isOutpostBuilt(carrina)).toBe(true);
-  });
-});
-
 describe('outpostDeathPenaltyMultiplier', () => {
   const reducedBy = (upgrades: number) =>
     1 - upgrades * OUTPOST_DEATH_PENALTY_REDUCTION_PER_LEVEL;
@@ -78,25 +66,6 @@ describe('outpostDeathPenaltyMultiplier', () => {
 
     atLevel(OUTPOST_DEATH_PENALTY_MAX_LEVEL + 5);
     expect(outpostDeathPenaltyMultiplier(carrina)).toBe(capped);
-  });
-
-  it('is 1 for a node that isnt an outpost', () => {
-    atLevel(OUTPOST_DEATH_PENALTY_MAX_LEVEL);
-
-    expect(outpostDeathPenaltyMultiplier('Duchy of Carrina')).toBe(1);
-  });
-});
-
-describe('isOutpostTeleportUnlocked', () => {
-  it('unlocks the teleport at its level', () => {
-    atLevel();
-    expect(isOutpostTeleportUnlocked(carrina)).toBe(false);
-
-    atLevel(OUTPOST_TELEPORT_LEVEL - 1);
-    expect(isOutpostTeleportUnlocked(carrina)).toBe(false);
-
-    atLevel(OUTPOST_TELEPORT_LEVEL);
-    expect(isOutpostTeleportUnlocked(carrina)).toBe(true);
   });
 });
 

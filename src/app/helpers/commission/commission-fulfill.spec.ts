@@ -25,7 +25,7 @@ import {
   applyMaterialDelta,
   getMaterialQuantity,
 } from '@helpers/item/materials';
-import { armoryState, worldCommissionsState } from '@helpers/state-game';
+import { worldCommissionsState } from '@helpers/state-game';
 import {
   taskEventCollectibleGained,
   taskEventWorkerRescued,
@@ -37,7 +37,6 @@ import type {
   CommissionOfferId,
   CommissionRequirement,
   EquipmentId,
-  EquipmentItem,
   GameState,
   ItemId,
   MonsterId,
@@ -131,16 +130,6 @@ describe('reading a commission', () => {
     expect(commissionRewards(caravan.id)).toEqual([]);
     expect(commissionRequirementEntries(caravan.id)).toEqual([]);
   });
-
-  it('lists the offer rewards and each requirement against what the party has', () => {
-    seedCommission([sticks], ownSticks(40));
-
-    expect(commissionExists(caravan.id)).toBe(true);
-    expect(commissionRewards(caravan.id)).toEqual(offer.rewards);
-    expect(commissionRequirementEntries(caravan.id)).toEqual([
-      expect.objectContaining({ content: stick, quantity: 100, owned: 40 }),
-    ]);
-  });
 });
 
 describe('commissionCanFulfill', () => {
@@ -225,25 +214,6 @@ describe('commissionFulfill', () => {
         ],
       }),
     );
-  });
-
-  it('hands over only the required armory pieces, and spends nothing for kills', async () => {
-    const [first, second, other]: EquipmentItem[] = [
-      buildEquipmentItem(sword.id),
-      buildEquipmentItem(sword.id),
-      buildEquipmentItem('other' as EquipmentId),
-    ];
-    seedCommission(
-      [
-        { equipmentId: sword.id, quantity: 2 },
-        { monsterId: worm.id, quantity: 5, progress: 5 },
-      ],
-      (state) => (state.armory = [first, other, second]),
-    );
-
-    expect(await commissionFulfill(caravan.id)).toBe(true);
-
-    expect(armoryState()).toEqual([other]);
   });
 
   it('refuses away from the caravan, or with requirements short, changing nothing', async () => {

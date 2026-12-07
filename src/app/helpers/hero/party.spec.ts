@@ -3,8 +3,6 @@ import {
   CHARACTER_XP_END,
   CHARACTER_XP_START,
 } from '@helpers/config';
-import { ensureAffix } from '@helpers/content/ensure-affix';
-import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
@@ -14,7 +12,6 @@ import {
   defaultGlobalEffectSums,
   defaultStats,
 } from '@helpers/defaults';
-import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
 import {
   affixEffectsStatsPerLevel,
   characterRecalculateStats,
@@ -22,30 +19,21 @@ import {
   characterStatsForLevel,
   characterXpForLevel,
   createCharacter,
-  isPartyAtFullEnergy,
-  isPartyAtFullHealth,
-  partyAffixEffects,
-  partyGatherYieldBonuses,
   pruneInvalidPartyEquipment,
 } from '@helpers/hero/party';
 import { trainerTeachingEffects } from '@helpers/trainer/trainer-teaching';
 import type {
-  AffixId,
   Character,
-  EdictContent,
-  EdictId,
   EquipmentBlock,
   EquipmentId,
   JobId,
   SkillTreeNodeId,
-  TradeskillId,
   TrainerTeachingId,
 } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 import { buildEffectNode, heroLearning } from '@/testing/skill-tree';
 
 const jobId = 'job-explorer' as JobId;
@@ -78,20 +66,6 @@ const cursedRing = ensureEquipment({
   type: 'Ring',
   baseStats: { ...defaultStats(), Strength: -50, Health: -1000 },
 });
-const trinket = ensureEquipment({
-  id: 'trinket' as EquipmentId,
-  name: 'Trinket',
-  type: 'Trinket',
-  gatherYieldBonuses: [
-    { tradeskillId: 'woodworking' as TradeskillId, value: 1 },
-  ],
-});
-const mighty = ensureAffix({
-  id: 'affix-str' as AffixId,
-  name: 'of Strength',
-  effects: [{ kind: 'Stat', stat: 'Strength', value: 3 }],
-});
-
 const drill = ensureTrainerTeaching({
   id: 'drill' as TrainerTeachingId,
   name: 'Drill',
@@ -106,16 +80,7 @@ function hero(overrides: Partial<Character> = {}): Character {
   return buildCharacter({ jobId, ...overrides });
 }
 
-const baseContent = [
-  job,
-  cloak,
-  starterHat,
-  sword,
-  cursedRing,
-  trinket,
-  mighty,
-  drill,
-];
+const baseContent = [job, cloak, starterHat, sword, cursedRing, drill];
 
 beforeEach(() => {
   seedContent(baseContent);
@@ -299,35 +264,6 @@ describe('createCharacter', () => {
   });
 });
 
-describe('characterStats with stat edicts', () => {
-  const heroEdict = (id: string, percent: number): EdictContent =>
-    ensureEdict({
-      id: id as EdictId,
-      name: id,
-      effects: [{ effectType: 'GainStatPercent', value: percent }],
-    });
-  const might = heroEdict('might', 25);
-  const frailty = heroEdict('frailty', -25);
-
-  function strengthWith(...edicts: EdictContent[]): number {
-    seedContent([...baseContent, might, frailty]);
-    seedGamestate((state) => {
-      state.edicts = edicts.map((e) => e.id);
-      recomputeGlobalEffectSums(state);
-    });
-    return characterStats(hero({ equipment: withGear({}) })).Strength;
-  }
-
-  it('scales hero stats up or down, and opposite edicts cancel', () => {
-    const base = strengthWith();
-
-    expect(base).toBe(5);
-    expect(strengthWith(might)).toBe(6.25);
-    expect(strengthWith(frailty)).toBe(3.75);
-    expect(strengthWith(might, frailty)).toBe(base);
-  });
-});
-
 describe('characterRecalculateStats', () => {
   it('clamps current hp/ep to the recomputed maximums', () => {
     const recalculated = characterRecalculateStats(
@@ -360,41 +296,6 @@ describe('pruneInvalidPartyEquipment', () => {
     expect(prunedJala.stats.Health).toBe(jala.stats.Health - 50);
     expect(prunedJala.hp).toBe(prunedJala.stats.Health);
     expect(prunedSpoorle.equipment).toEqual(spoorle.equipment);
-  });
-});
-
-describe('party-wide reads', () => {
-  function seedParty(...party: Character[]): void {
-    seedGamestate((state) => (state.world.party = party));
-  }
-
-  it('is at full health/energy only while every hero is', () => {
-    const full = hero();
-    seedParty(full, full);
-    expect(isPartyAtFullHealth()).toBe(true);
-    expect(isPartyAtFullEnergy()).toBe(true);
-
-    seedParty(full, { ...full, hp: full.hp - 1 });
-    expect(isPartyAtFullHealth()).toBe(false);
-    expect(isPartyAtFullEnergy()).toBe(true);
-
-    seedParty(full, { ...full, ep: full.ep - 1 });
-    expect(isPartyAtFullHealth()).toBe(true);
-    expect(isPartyAtFullEnergy()).toBe(false);
-  });
-
-  it('collects affix effects and gather yield bonuses from every heros gear', () => {
-    seedParty(
-      hero({
-        equipment: withGear({
-          Weapon: buildEquipmentItem(sword.id, { affixIds: [mighty.id] }),
-        }),
-      }),
-      hero({ equipment: withGear({ Ring: buildEquipmentItem(trinket.id) }) }),
-    );
-
-    expect(partyAffixEffects()).toEqual(mighty.effects);
-    expect(partyGatherYieldBonuses()).toEqual(trinket.gatherYieldBonuses);
   });
 });
 

@@ -29,21 +29,15 @@ describe('worldNodeVisit', () => {
     inTick(() => worldNodeVisit(nodes[woods]));
     const { foundAt } = visitedWorldNodesState()[woods]!;
     inTick(() => worldNodeVisit(nodes[woods]));
-
-    expect(isWorldNodeVisited(woods)).toBe(true);
-    expect(visitedWorldNodesState()[woods]!.foundAt).toBe(foundAt);
-    expect(events).toEqual([`World:GatherNode:Discover:${woods}`]);
-  });
-
-  it('records non-gather nodes too', () => {
-    const nodes = seedNodes();
-    seedGamestate();
-    const events = captureAnalyticsEvents();
-
     inTick(() => worldNodeVisit(nodes[shrine]));
 
+    expect(isWorldNodeVisited(woods)).toBe(true);
     expect(isWorldNodeVisited(shrine)).toBe(true);
-    expect(events).toEqual([`World:Shrine:Discover:${shrine}`]);
+    expect(visitedWorldNodesState()[woods]!.foundAt).toBe(foundAt);
+    expect(events).toEqual([
+      `World:GatherNode:Discover:${woods}`,
+      `World:Shrine:Discover:${shrine}`,
+    ]);
   });
 
   it('keeps the foundAt of a node visited before', () => {

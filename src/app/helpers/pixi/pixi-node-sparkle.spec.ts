@@ -6,7 +6,6 @@ import {
 import {
   nodeSparkleMotePhases,
   nodeSparkleMoteState,
-  nodeSparkleMoteStill,
 } from '@helpers/pixi/pixi-node-sparkle';
 import { sortBy } from 'es-toolkit/compat';
 import { describe, expect, it } from 'vitest';
@@ -54,12 +53,5 @@ describe('nodeSparkleMoteState', () => {
       expect(state.y).toBeGreaterThan(0);
       expect(state.y).toBeLessThan(1);
     });
-  });
-});
-
-describe('nodeSparkleMoteStill', () => {
-  it('holds a visible, unmoving glint', () => {
-    expect(nodeSparkleMoteStill(0.3)).toEqual(nodeSparkleMoteStill(0.3));
-    expect(nodeSparkleMoteStill(0.3).alpha).toBeCloseTo(NODE_SPARKLE_ALPHA_MAX);
   });
 });

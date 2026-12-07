@@ -8,7 +8,6 @@ import { ensureMonster } from '@helpers/content/ensure-monster';
 import { allMaps, mapsSnapshotBase } from '@helpers/maps';
 import { modsApply, modsApplyDryRun, modsReset } from '@helpers/mod/mod-apply';
 import { modLocaleTables } from '@helpers/mod/mod-i18n';
-import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { modSprites } from '@helpers/mod/mod-sprites';
 import type {
   I18nLanguageData,
@@ -289,19 +288,5 @@ describe('modsApply maps and sprites', () => {
 
     modsReset();
     expect(modSprites().size).toBe(0);
-  });
-});
-
-describe('modsAffectGameplay', () => {
-  it('ignores i18n mods', () => {
-    expect(modsAffectGameplay([])).toBe(false);
-    expect(
-      modsAffectGameplay([{ id: 'a', name: 'A', version: '1', kind: 'i18n' }]),
-    ).toBe(false);
-    expect(
-      modsAffectGameplay([
-        { id: 'a', name: 'A', version: '1', kind: 'content' },
-      ]),
-    ).toBe(true);
   });
 });

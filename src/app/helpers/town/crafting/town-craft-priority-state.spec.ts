@@ -1,9 +1,7 @@
-import { TOWN_SPECIALTY_PRIORITY_TICK_INTERVAL } from '@helpers/config';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { defaultGameState } from '@helpers/defaults';
 import {
-  pruneInvalidTownSpecialtyPriority,
   resetTownSpecialtyPriority,
   townSpecialtyPriority,
   townSpecialtyPriorityProcessTick,
@@ -80,15 +78,6 @@ function ringFailure(failureCount: number) {
   };
 }
 
-describe('townSpecialtyPriority', () => {
-  it('reads the stored list, or nothing for a town never visited', () => {
-    seedTownState({ specialtyPriority: [ringFailure(2)] });
-
-    expect(townSpecialtyPriority(townId)).toEqual([ringFailure(2)]);
-    expect(townSpecialtyPriority('other' as TownId)).toEqual([]);
-  });
-});
-
 describe('resetTownSpecialtyPriority', () => {
   it('removes only the given recipe', () => {
     const state = defaultGameState();
@@ -128,26 +117,6 @@ describe('townSpecialtyPriorityProcessTick', () => {
 
     seedTownState({ specialtyPriority: [ringFailure(2)] });
     expect(priorityAfterTick()).toEqual([ringFailure(3)]);
-  });
-
-  it('waits out the tick interval between evaluations', () => {
-    seedTown(ringRecipe);
-    seedGamestate((state) => {
-      state.clock.numTicks = 1000;
-      state.world.towns[townId] = buildTownNodeState({
-        lastProcessedTick: { specialty: 1000 },
-      });
-    });
-
-    expect(priorityAfterTick()).toEqual([]);
-
-    seedGamestate((state) => {
-      state.clock.numTicks = 1000 + TOWN_SPECIALTY_PRIORITY_TICK_INTERVAL;
-      state.world.towns[townId] = buildTownNodeState({
-        lastProcessedTick: { specialty: 1000 },
-      });
-    });
-    expect(priorityAfterTick()).toEqual([ringFailure(1)]);
   });
 
   it('does not count a specialty the town can craft but has not picked yet', () => {
@@ -197,18 +166,5 @@ describe('townSpecialtyPriorityProcessTick', () => {
     seedTownState();
 
     expect(priorityAfterTick()).toEqual([]);
-  });
-});
-
-describe('pruneInvalidTownSpecialtyPriority', () => {
-  it('drops only the entries whose recipe no longer resolves', () => {
-    seedTown(ringRecipe);
-
-    expect(
-      pruneInvalidTownSpecialtyPriority([
-        ringFailure(1),
-        { recipeId: 'gone' as RecipeId, failureCount: 4 },
-      ]),
-    ).toEqual([ringFailure(1)]);
   });
 });

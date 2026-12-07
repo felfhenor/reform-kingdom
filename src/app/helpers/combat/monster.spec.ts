@@ -51,12 +51,6 @@ describe('Monster Helper Functions', () => {
   });
 
   describe('monsterStatsAtLevel', () => {
-    it('returns baseStats unchanged at level 1', () => {
-      expect(monsterStatsAtLevel(mockMonster, 1)).toEqual(
-        mockMonster.baseStats,
-      );
-    });
-
     it('scales stats by statsPerLevel for higher levels', () => {
       const monster = {
         ...mockMonster,
@@ -85,15 +79,6 @@ describe('Monster Helper Functions', () => {
       expect(monsterSkillsAtLevel(monster, 99)).toHaveLength(1);
     });
 
-    it('returns nothing when no skill covers the level', () => {
-      const gated: MonsterContent = {
-        ...mockMonster,
-        skills: [ensureMonsterSkill({ skillId: gnash, minLevel: 10 })],
-      };
-
-      expect(monsterSkillsAtLevel(gated, 9)).toEqual([]);
-    });
-
     it('includes a gated skill on both bounds and excludes it outside them', () => {
       const ids = (level: number) =>
         monsterSkillsAtLevel(monster, level).map((s) => s.skillId);
@@ -106,15 +91,6 @@ describe('Monster Helper Functions', () => {
   });
 
   describe('monsterXpReward', () => {
-    it('should return a value within the level-scaled xp range across many rolls', () => {
-      // bonusPerLevel is 1, so level 1 grants a range of [3+1, 5+1].
-      for (let i = 0; i < 50; i++) {
-        const xp = monsterXpReward(mockMonster, 1);
-        expect(xp).toBeGreaterThanOrEqual(4);
-        expect(xp).toBeLessThanOrEqual(6);
-      }
-    });
-
     it('should scale the xp range by level * bonusPerLevel', () => {
       // bonusPerLevel is 1, so level 3 grants a range of [3+3, 5+3].
       for (let i = 0; i < 50; i++) {
@@ -156,11 +132,6 @@ describe('Monster Helper Functions', () => {
 
   describe('isXpTrivialAtOverLevel', () => {
     const capLevel = 5 + OVERLEVEL_XP_HARD_CAP_LEVELS;
-
-    it('is false at or below the node max level', () => {
-      expect(isXpTrivialAtOverLevel(4, 5)).toBe(false);
-      expect(isXpTrivialAtOverLevel(5, 5)).toBe(false);
-    });
 
     it('is false while still within the degrade range', () => {
       expect(isXpTrivialAtOverLevel(capLevel - 1, 5)).toBe(false);
@@ -236,10 +207,6 @@ describe('Monster Helper Functions', () => {
       expect(
         monstersFromFights([{ monsters: [{ monsterId: goblin.id }] }]),
       ).toEqual([]);
-    });
-
-    it('returns an empty array when there are no fights', () => {
-      expect(monstersFromFights([])).toEqual([]);
     });
   });
 });

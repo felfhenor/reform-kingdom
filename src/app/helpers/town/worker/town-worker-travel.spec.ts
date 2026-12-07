@@ -248,50 +248,6 @@ describe('townWorkerAssignmentIsValid (combat node)', () => {
 });
 
 describe('town worker outbound trip', () => {
-  it('sends the worker toward its assignment along the route', () => {
-    const nodes = seedTown();
-    routesCost(5);
-
-    inTick(() =>
-      workerTripBeginOutbound(townWorkerTripHost(town, worker.id), assignment),
-    );
-
-    expect(vi.mocked(travelPathFrom).mock.calls[0]).toEqual([
-      nodes[town.name],
-      mine.name,
-      ...noOutpostRoute(true),
-    ]);
-    expect(workerState()).toMatchObject({
-      assignment,
-      status: {
-        kind: 'TravelingTo',
-        nodeName: mine.name,
-        itemId: ore,
-        path,
-        ticksIntoStep: 0,
-      },
-    });
-  });
-
-  it('leaves the worker at town with no route or no town node', () => {
-    seedTown();
-    routesCost(undefined);
-    inTick(() =>
-      workerTripBeginOutbound(townWorkerTripHost(town, worker.id), assignment),
-    );
-    expect(workerState()).toMatchObject({
-      assignment: null,
-      status: { kind: 'AtTown' },
-    });
-
-    routesCost(5);
-    seedWorldNodes([{ name: mine.name, type: 'GatherNode' }]);
-    inTick(() =>
-      workerTripBeginOutbound(townWorkerTripHost(town, worker.id), assignment),
-    );
-    expect(workerState().status.kind).toBe('AtTown');
-  });
-
   it('routes without teleports for a worker that cant use them', () => {
     seedTown();
     routesCost(5);

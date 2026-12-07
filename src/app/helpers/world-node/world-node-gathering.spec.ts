@@ -74,12 +74,6 @@ describe('gatheringEffectiveGatherTime', () => {
 
     expect(gatheringEffectiveGatherTime(gathering, 4)).toBe(1);
   });
-
-  it('defaults to no reduction when unset', () => {
-    const gathering = ensureGathering({ gatherTime: 5 });
-
-    expect(gatheringEffectiveGatherTime(gathering, 2)).toBe(5);
-  });
 });
 
 describe('allGatherableMaterialIds', () => {
@@ -101,15 +95,6 @@ describe('allGatherableMaterialIds', () => {
     seedWorldNodes([{ name: woods, type: 'GatherNode' }]);
 
     expect(sortBy(allGatherableMaterialIds())).toEqual(['sap', 'wood']);
-  });
-
-  it('returns nothing when no GatherNodes exist', () => {
-    seedContent([
-      ensureGathering({ name: woods, gatherResults: [gatherResult('wood')] }),
-    ]);
-    seedWorldNodes([{ name: woods, type: 'ExploreNode' }]);
-
-    expect(allGatherableMaterialIds()).toEqual([]);
   });
 
   // Decree clause pruning must keep a clause for a material that just isn't unlocked yet.

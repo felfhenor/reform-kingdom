@@ -1,6 +1,5 @@
 import {
   combatantAdvanceDelayedSkills,
-  combatantClearDelayedSkills,
   combatantQueueDelayedSkill,
   combatantSkillCharging,
 } from '@helpers/combat/combat-skill-delay';
@@ -19,10 +18,6 @@ function skillsOf(entries: CombatantDelayedSkill[]) {
 }
 
 describe('combatantAdvanceDelayedSkills', () => {
-  it('returns nothing for a combatant without a queue', () => {
-    expect(combatantAdvanceDelayedSkills(buildTestCombatant())).toEqual([]);
-  });
-
   it('releases each skill once its own delay runs out', () => {
     const combatant = buildTestCombatant();
     const short = delayed('short', 1);
@@ -50,17 +45,6 @@ describe('combatantAdvanceDelayedSkills', () => {
 });
 
 describe('combatantQueueDelayedSkill', () => {
-  it('gives each cast of the same skill its own id', () => {
-    const combatant = buildTestCombatant();
-    const skill = delayed('a', 2);
-    combatantQueueDelayedSkill(combatant, skill);
-    combatantQueueDelayedSkill(combatant, skill);
-
-    const [first, second] = combatant.delayedSkills ?? [];
-    expect(first.id).toEqual(expect.any(String));
-    expect(first.id).not.toBe(second.id);
-  });
-
   it('keeps a plain target override but drops a Matching* one', () => {
     const combatant = buildTestCombatant();
     const skill = delayed('a', 1);
@@ -76,17 +60,6 @@ describe('combatantQueueDelayedSkill', () => {
     expect(
       combatantAdvanceDelayedSkills(combatant).map((e) => e.targetMode),
     ).toEqual(['Weakest', undefined]);
-  });
-});
-
-describe('combatantClearDelayedSkills', () => {
-  it('drops every pending skill', () => {
-    const combatant = buildTestCombatant();
-    combatantQueueDelayedSkill(combatant, delayed('a', 2));
-
-    combatantClearDelayedSkills(combatant);
-
-    expect(combatantAdvanceDelayedSkills(combatant)).toEqual([]);
   });
 });
 

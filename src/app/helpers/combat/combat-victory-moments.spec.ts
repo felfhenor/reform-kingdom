@@ -40,12 +40,12 @@ describe('combatVictoryMoments', () => {
     expect(won()).toEqual([]);
   });
 
-  it('marks a win in the ambush round', () => {
+  it('marks an ambush-round win, a cover death and a retaliation kill', () => {
     expect(won({ rounds: 0 })).toEqual(['AmbushVictory']);
-  });
-
-  it('marks a win after a hero died covering an ally', () => {
     expect(won({ heroDiedCovering: true })).toEqual(['CoverDeathVictory']);
+    expect(won({ heroRetaliationKill: true })).toEqual([
+      'RetaliationKillVictory',
+    ]);
   });
 
   it('marks a win over a monster 10+ levels above the strongest hero', () => {
@@ -63,12 +63,6 @@ describe('combatVictoryMoments', () => {
     expect(fightAt(30)).toEqual(['GiantSlayerVictory']);
     expect(fightAt(29)).toEqual([]);
     expect(fightAt(30, 'boss')).toEqual([]);
-  });
-
-  it("marks a win after a hero's retaliation killed an enemy", () => {
-    expect(won({ heroRetaliationKill: true })).toEqual([
-      'RetaliationKillVictory',
-    ]);
   });
 
   it('marks a win with one hero left standing at 5% HP or less', () => {

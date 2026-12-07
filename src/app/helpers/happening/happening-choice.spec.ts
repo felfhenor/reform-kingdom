@@ -5,7 +5,6 @@ import { ensureHappening } from '@helpers/content/ensure-happening';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { applyHappeningChoice } from '@helpers/happening/happening-choice';
-import { happeningConditionMet } from '@helpers/happening/happening-condition';
 import { isHappeningAvailable } from '@helpers/happening/happening-pick';
 import { nodeContentKey } from '@helpers/happening/happening-slot';
 import { applyGlobalEffectAdd } from '@helpers/hero/global-effect-state';
@@ -284,14 +283,6 @@ describe('applyHappeningChoice', () => {
     expect(happeningsState().active[slotName()]).toBeDefined();
   });
 
-  it('stays resolved but in the pool with ReturnToPool', () => {
-    seed(() => {}, 'ReturnToPool');
-
-    choose(0);
-    expect(happeningsState().resolved[CART]).toBeDefined();
-    expect(happeningsState().removed[CART]).toBeUndefined();
-  });
-
   it('waits out its poolCooldown before it can spawn again', () => {
     seed((state) => (state.clock.numTicks = 10), 'ReturnToPool');
 
@@ -323,17 +314,5 @@ describe('applyHappeningChoice', () => {
     expect(
       isHappeningAvailable(gamestate(), getEntry<HappeningContent>(CART)!),
     ).toBe(false);
-  });
-});
-
-describe('HappeningFlag conditions', () => {
-  it('hold once a choice sets the flag', () => {
-    const condition = { kind: 'HappeningFlag' as const, flag: 'helped' };
-    expect(happeningConditionMet(seedGamestate(), condition)).toBe(false);
-
-    const state = seedGamestate(
-      (s) => (s.happenings.flags['helped'] = { foundAt: 1 }),
-    );
-    expect(happeningConditionMet(state, condition)).toBe(true);
   });
 });

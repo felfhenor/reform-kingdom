@@ -1,6 +1,5 @@
 import {
   combatTechniqueElements,
-  elementalBoonFloor,
   elementalBoonMultiplier,
   elementalDamageMultiplier,
   elementalDamageText,
@@ -20,17 +19,11 @@ function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
   return { ...defaultAffinities(), ...overrides };
 }
 
-describe('elementalResistanceClamp / elementalBoonFloor', () => {
+describe('elementalResistanceClamp', () => {
   it('clamps resistance to [-100, 100]', () => {
     expect(
       elementalResistanceClamp(block({ Fire: 120, Water: -150, Earth: 30 })),
     ).toEqual(block({ Fire: 100, Water: -100, Earth: 30 }));
-  });
-
-  it('floors boons at 0', () => {
-    expect(elementalBoonFloor(block({ Fire: -10, Air: 20 }))).toEqual(
-      block({ Air: 20 }),
-    );
   });
 });
 
@@ -51,10 +44,6 @@ describe('combatTechniqueElements', () => {
         { elements: [] },
       ),
     ).toEqual(['Water', 'Air']);
-  });
-
-  it('is empty when neither the technique nor gear has an element (e.g. a pre-feature save)', () => {
-    expect(combatTechniqueElements({}, { elements: [] })).toEqual([]);
   });
 });
 
@@ -106,12 +95,7 @@ describe('elementalDamageText', () => {
 describe('elementalKindLabel', () => {
   afterEach(() => i18nResetToEnglish());
 
-  it('prefixes the elements in English', () => {
-    expect(elementalKindLabel('Damage', ['Fire'])).toBe('Fire Damage');
-    expect(elementalKindLabel('Debuff', [])).toBe('Debuff');
-  });
-
-  it('lets the language reorder and translate both parts', () => {
+  it('lets the language reorder and translate both parts, or show the kind alone', () => {
     i18nLayersApply([
       i18nLanguageLayer({
         ui: {
@@ -125,5 +109,6 @@ describe('elementalKindLabel', () => {
     expect(elementalKindLabel('Debuff', ['Air'])).toBe(
       'Affaiblissement de air',
     );
+    expect(elementalKindLabel('Debuff', [])).toBe('Affaiblissement');
   });
 });

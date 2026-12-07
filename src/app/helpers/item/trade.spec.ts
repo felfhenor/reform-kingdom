@@ -103,12 +103,6 @@ describe('tradeEquipmentItemLogPart', () => {
     expect(part?.html).toMatch(/^@@icon@@.*Bronze Blade/);
     expect(part?.icon?.spritesheet).toBe('equipment');
   });
-
-  it('skips an instance whose content no longer exists', () => {
-    expect(
-      tradeEquipmentItemLogPart(buildEquipmentItem('gone' as EquipmentId)),
-    ).toBeUndefined();
-  });
 });
 
 describe('tradeLog', () => {

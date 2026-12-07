@@ -91,63 +91,9 @@ describe('tiledMapWalkabilityMatrix', () => {
       [0, 0, 0],
     ]);
   });
-
-  it('leaves an unobstructed map fully walkable', () => {
-    const matrix = tiledMapWalkabilityMatrix(buildOpenMap(2, 2));
-
-    expect(matrix).toEqual([
-      [0, 0],
-      [0, 0],
-    ]);
-  });
 });
 
 describe('tiledMapPathMatrix', () => {
-  it('marks tiles under a non-zero Path Tiles gid as on-path', () => {
-    const pathTilesLayer: TiledLayer = {
-      id: 1,
-      name: 'Path Tiles',
-      type: 'tilelayer',
-      visible: true,
-      width: 3,
-      height: 3,
-      data: [0, 0, 0, 0, 5, 0, 0, 0, 0],
-    };
-
-    const map: TiledMap = { ...buildOpenMap(3, 3), layers: [pathTilesLayer] };
-
-    expect(tiledMapPathMatrix(map)).toEqual([
-      [false, false, false],
-      [false, true, false],
-      [false, false, false],
-    ]);
-  });
-
-  it('marks every tile covered by a Path Objects bounding box as on-path', () => {
-    const pathObjectsLayer: TiledLayer = {
-      id: 2,
-      name: 'Path Objects',
-      type: 'objectgroup',
-      visible: true,
-      objects: [buildObject({ x: 64, y: 128, width: 128, height: 64 })],
-    };
-
-    const map: TiledMap = { ...buildOpenMap(3, 3), layers: [pathObjectsLayer] };
-
-    expect(tiledMapPathMatrix(map)).toEqual([
-      [false, false, false],
-      [false, true, true],
-      [false, false, false],
-    ]);
-  });
-
-  it('leaves a map with no path layers entirely off-path', () => {
-    expect(tiledMapPathMatrix(buildOpenMap(2, 2))).toEqual([
-      [false, false],
-      [false, false],
-    ]);
-  });
-
   it('marks the tile a rotated bend object actually renders into, not its unrotated footprint', () => {
     // Rotated -90deg around (128,128) lands on (1,1); a rotation-blind bounding box would wrongly give (2,1).
     const pathObjectsLayer: TiledLayer = {

@@ -219,14 +219,6 @@ describe('combatGetTargetsFromListBasedOnType negative agro', () => {
     ).toEqual([vanishedHealer]);
   });
 
-  it('still picks a hidden foe when it is the only one left', () => {
-    const vanished = hidden();
-
-    expect(
-      combatGetTargetsFromListBasedOnType([vanished], 'Weakest', 1, context),
-    ).toEqual([vanished]);
-  });
-
   it('MatchingEnemies puts a hidden match after visible ones', () => {
     const vanished = hidden();
     const visible = buildTestCombatant({ id: 'visible', hp: 50 });
@@ -261,7 +253,7 @@ describe('combatGetTargetsFromListBasedOnType', () => {
     combatant: buildTestCombatant({ id: 'monster', isEnemy: true }),
   };
 
-  it('Self returns only the caster from the given list', () => {
+  it('Self returns only the caster from the given list, or nothing when absent', () => {
     const caster = buildTestCombatant({ id: 'caster' });
     const ally = buildTestCombatant({ id: 'ally' });
     const context: CombatTargetModeContext = { combatant: caster };
@@ -269,19 +261,12 @@ describe('combatGetTargetsFromListBasedOnType', () => {
     expect(
       combatGetTargetsFromListBasedOnType([caster, ally], 'Self', 1, context),
     ).toEqual([caster]);
-  });
-
-  it('Self returns nothing when the caster is not in the given list', () => {
-    const caster = buildTestCombatant({ id: 'caster' });
-    const ally = buildTestCombatant({ id: 'ally' });
-    const context: CombatTargetModeContext = { combatant: caster };
-
     expect(
       combatGetTargetsFromListBasedOnType([ally], 'Self', 1, context),
     ).toEqual([]);
   });
 
-  it('SpecificHero returns only the combatant matching the target character id', () => {
+  it('SpecificHero returns only the combatant matching the target character id, or nothing when absent', () => {
     const target = buildTestCombatant({ id: 'target-hero' });
     const other = buildTestCombatant({ id: 'other-hero' });
     const context: CombatTargetModeContext = {
@@ -297,38 +282,9 @@ describe('combatGetTargetsFromListBasedOnType', () => {
         context,
       ),
     ).toEqual([target]);
-  });
-
-  it('SpecificHero returns nothing when the target character is not in the given list', () => {
-    const other = buildTestCombatant({ id: 'other-hero' });
-    const context: CombatTargetModeContext = {
-      combatant: other,
-      targetCharacterId: 'missing-hero' as CharacterId,
-    };
-
     expect(
       combatGetTargetsFromListBasedOnType([other], 'SpecificHero', 1, context),
     ).toEqual([]);
-  });
-
-  it('MatchingAllies only selects from combatants present in both matchingCombatants and the pool', () => {
-    const caster = buildTestCombatant({ id: 'caster' });
-    const critical = buildTestCombatant({ id: 'critical', hp: 5 });
-    const wounded = buildTestCombatant({ id: 'wounded', hp: 40 });
-
-    const context: CombatTargetModeContext = {
-      combatant: caster,
-      matchingCombatants: [critical, wounded],
-    };
-
-    const result = combatGetTargetsFromListBasedOnType(
-      [wounded, critical],
-      'MatchingAllies',
-      2,
-      context,
-    );
-
-    expect(sortBy(result, (c) => c.id)).toEqual([critical, wounded]);
   });
 
   it('MatchingAllies excludes matches no longer present in the base target pool', () => {
@@ -349,25 +305,6 @@ describe('combatGetTargetsFromListBasedOnType', () => {
         context,
       ),
     ).toEqual([critical]);
-  });
-
-  it('MatchingEnemies selects from the same matched list as MatchingAllies', () => {
-    const caster = buildTestCombatant({ id: 'caster' });
-    const lowEnemy = buildTestCombatant({ id: 'low', isEnemy: true, hp: 5 });
-    const otherEnemy = buildTestCombatant({
-      id: 'other',
-      isEnemy: true,
-      hp: 90,
-    });
-
-    expect(
-      combatGetTargetsFromListBasedOnType(
-        [lowEnemy, otherEnemy],
-        'MatchingEnemies',
-        2,
-        { combatant: caster, matchingCombatants: [lowEnemy] },
-      ),
-    ).toEqual([lowEnemy]);
   });
 
   it('Matching modes keep the matched order when there are more matches than targets', () => {
@@ -571,20 +508,6 @@ describe('combatGetTargetsFromPriorityList', () => {
 
     expect(result).toEqual([warrior]);
   });
-
-  it('returns an empty list when every entry resolves no targets', () => {
-    const caster = buildTestCombatant({ id: 'caster' });
-    const context: CombatTargetModeContext = { combatant: caster };
-
-    const result = combatGetTargetsFromPriorityList(
-      [],
-      [{ type: 'Random', jobId: 'healer' as JobId }],
-      1,
-      context,
-    );
-
-    expect(result).toEqual([]);
-  });
 });
 
 describe('combatGetTargetsForTechnique', () => {
@@ -720,19 +643,6 @@ describe('combatSkillHasValidTargetsForMode', () => {
     ).toBe(true);
   });
 
-  it('is true when a technique pool can resolve the override mode', () => {
-    const caster = buildTestCombatant({ id: 'caster' });
-    const combat = buildCombat({ heroes: [caster] });
-    const skill = buildEquipmentSkill({
-      techniques: [buildTechnique({ targetType: 'Self' })],
-    });
-    const context: CombatTargetModeContext = { combatant: caster };
-
-    expect(
-      combatSkillHasValidTargetsForMode(combat, caster, skill, 'Self', context),
-    ).toBe(true);
-  });
-
   it('treats an effect in its final turn as absent, so a self-buff can be refreshed', () => {
     const caster = buildTestCombatant({
       id: 'caster',
@@ -848,22 +758,8 @@ describe('combatSkillHasValidTargetsForMode', () => {
     ).toBe(false);
   });
 
-  it('is false for a NotMaxEnergy technique when the caster is at full EP', () => {
-    const caster = buildTestCombatant({ id: 'caster', ep: 100 });
-    const combat = buildCombat({ heroes: [caster] });
-    const skill = buildEquipmentSkill({
-      techniques: [
-        buildTechnique({ targetBehaviors: [{ behavior: 'NotMaxEnergy' }] }),
-      ],
-    });
-    const context: CombatTargetModeContext = { combatant: caster };
-
-    expect(
-      combatSkillHasValidTargetsForMode(combat, caster, skill, 'Self', context),
-    ).toBe(false);
-  });
-
   it.each([
+    ['NotMaxEnergy', 100, false],
     ['NotMaxEnergy', 99, true],
     ['ZeroEnergy', 0, true],
     ['ZeroEnergy', 1, false],

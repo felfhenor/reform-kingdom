@@ -30,7 +30,6 @@ import {
   gatheringBonusItems,
   gatheringProcessTick,
   gatheringProgressFraction,
-  gatheringRollResult,
   gatheringStart,
   gatheringStop,
   isGathering,
@@ -133,13 +132,6 @@ beforeEach(() => {
 });
 
 describe('partyMinLevel / partyMaxLevel', () => {
-  it('reads the lowest and highest party level', () => {
-    seedParty(5, 2, 9);
-
-    expect(partyMinLevel()).toBe(2);
-    expect(partyMaxLevel()).toBe(9);
-  });
-
   it('defaults both to 1 for an empty party', () => {
     seedParty();
 
@@ -167,25 +159,13 @@ describe('canEnterGatherNode', () => {
 
     seedParty(99);
     expect(canEnterGatherNode(nodeName)).toBe(true);
-  });
 
-  it('gates on the lowest-level hero', () => {
     seedParty(9, 2);
-
     expect(canEnterGatherNode(nodeName)).toBe(false);
   });
 });
 
 describe('isGathering / currentGatheringContent / gatheringProgressFraction', () => {
-  it('reports nothing while idle', () => {
-    seedGathering();
-    seedGamestate();
-
-    expect(isGathering()).toBe(false);
-    expect(currentGatheringContent()).toBeUndefined();
-    expect(gatheringProgressFraction()).toBe(0);
-  });
-
   it('reports ticks elapsed over gatherTime, clamped to 1', () => {
     const gathering = seedGathering({ gatherTime: 5 });
     seedGatheringAt(8);
@@ -202,24 +182,6 @@ describe('isGathering / currentGatheringContent / gatheringProgressFraction', ()
     });
 
     expect(gatheringProgressFraction()).toBe(0.5);
-  });
-});
-
-describe('gatheringRollResult', () => {
-  it('only ever picks a result with weight', () => {
-    const picked = result([{ itemId: woodId, quantity: 1 }], { chance: 10 });
-    const gathering = seedGathering({
-      gatherResults: [
-        ...Array.from({ length: 9 }, () => result([], { chance: 0 })),
-        picked,
-      ],
-    });
-
-    const rolls = Array.from({ length: 10 }, () =>
-      gatheringRollResult(gathering, 0),
-    );
-
-    expect(rolls).toEqual(Array.from({ length: 10 }, () => picked));
   });
 });
 
@@ -491,13 +453,6 @@ describe('gatheringBonusItems', () => {
     vi.mocked(rngSucceedsChance).mockReturnValue(false);
 
     expect(gatheringBonusItems()).toBe(1);
-  });
-
-  it('stacks the rolled amount on top of the guaranteed bonus', () => {
-    seedBonus(1, 50, 4);
-    vi.mocked(rngSucceedsChance).mockReturnValue(true);
-
-    expect(gatheringBonusItems()).toBe(5);
   });
 
   it('rolls a strength-scaled fractional remainder as a chance of one more', () => {

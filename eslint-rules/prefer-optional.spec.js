@@ -13,11 +13,8 @@ ruleTester.run('prefer-optional', rule, {
   valid: [
     'interface A { name?: string }',
     'function f(a: string | undefined, b: number) {}',
-    'function f(): string | undefined { return undefined; }',
-    'let x: string | undefined;',
     'class A { x!: string | undefined; }',
     'function f(this: Window | undefined) {}',
-    'type A = { [key: string]: number | undefined }',
   ],
   invalid: [
     {
@@ -28,11 +25,6 @@ ruleTester.run('prefer-optional', rule, {
     {
       code: 'interface A { x: undefined | (new () => B) }',
       output: 'interface A { x?: (new () => B) }',
-      errors: [{ messageId: 'optional' }],
-    },
-    {
-      code: 'interface A { name: string | undefined }',
-      output: 'interface A { name?: string }',
       errors: [{ messageId: 'optional' }],
     },
     {

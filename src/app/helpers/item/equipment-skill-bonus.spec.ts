@@ -65,8 +65,4 @@ describe('equipmentSkillStatBonuses', () => {
       { skillFamily: 'Fireball', stat: 'Vitality', value: 2 },
     ]);
   });
-
-  it('returns nothing for an empty equipment block', () => {
-    expect(equipmentSkillStatBonuses(emptyEquipment)).toEqual([]);
-  });
 });

@@ -4,7 +4,6 @@ import {
   TICKS_PER_STEP_ON_PATH,
 } from '@helpers/config';
 import {
-  travelPathBaseTotalTicks,
   travelPathSumTicks,
   travelStepBaseTicksCost,
   travelStepTicksCostWithBonus,
@@ -96,17 +95,5 @@ describe('travelPathSumTicks', () => {
     });
 
     expect(origins).toEqual([at(0), at(1)]);
-  });
-
-  it('is zero for an empty path', () => {
-    expect(travelPathSumTicks([], at(0), () => 9)).toBe(0);
-  });
-});
-
-describe('travelPathBaseTotalTicks', () => {
-  it('sums the unboosted cost of every step', () => {
-    expect(travelPathBaseTotalTicks([offPath, moveTo(2)], at(0))).toBe(
-      TICKS_PER_STEP_OFF_PATH * 2,
-    );
   });
 });

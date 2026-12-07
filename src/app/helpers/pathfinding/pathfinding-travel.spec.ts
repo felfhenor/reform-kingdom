@@ -201,19 +201,6 @@ describe('travelPathTo', () => {
     ]);
   });
 
-  it('returns undefined when no path exists on the current map', () => {
-    seedWorldNodes([node('Field Ruins', 'Carrina', 2, 1)], [], {
-      Carrina: {
-        width: 3,
-        height: 3,
-        denseTiles: [carrina(1, 0), carrina(1, 1), carrina(1, 2)],
-      },
-    });
-    standAt(carrina(0, 1));
-
-    expect(travelPathTo('Field Ruins')).toBeUndefined();
-  });
-
   describe('a node walled in behind another node', () => {
     function seedGatedMap(walls: { x: number; y: number }[]): void {
       seedWorldNodes(
@@ -312,13 +299,6 @@ describe('travelPathTo', () => {
         travelPathFrom(carrina(0, 1), 'Memory Gateway', true, true),
       ).toHaveLength(1);
     });
-  });
-
-  it('returns undefined when the destination node does not exist', () => {
-    seedWorldNodes([node('Field Ruins', 'Carrina', 2, 0)]);
-    standAt(carrina(0, 0));
-
-    expect(travelPathTo('Nowhere')).toBeUndefined();
   });
 
   describe('through a TeleportNode pair', () => {

@@ -40,13 +40,6 @@ describe('equipmentSlotGroups', () => {
     ]);
   });
 
-  it('groups any slots a new multi-slot type bridges', () => {
-    addType('Robe', ['Armor', 'Helmet']);
-
-    expect(equipmentSlotGroups()).toContainEqual(['Armor', 'Helmet']);
-    expect(equipmentSlotGroups()).not.toContainEqual(['Armor']);
-  });
-
   it('merges groups chained through overlapping types', () => {
     addType('Robe', ['Armor', 'Helmet']);
     addType('Mantle', ['Helmet', 'Accessory']);
@@ -56,6 +49,7 @@ describe('equipmentSlotGroups', () => {
       'Helmet',
       'Accessory',
     ]);
+    expect(equipmentSlotGroups()).not.toContainEqual(['Armor']);
   });
 });
 

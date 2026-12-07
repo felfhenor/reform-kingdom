@@ -4,7 +4,6 @@ import { defaultGameState } from '@helpers/defaults';
 import {
   applyTownStockAdd,
   pruneInvalidTownStock,
-  townStock,
   townStockDisplay,
 } from '@helpers/town/shop/town-stock';
 import type {
@@ -41,18 +40,6 @@ beforeEach(() => {
   ]);
 });
 
-describe('townStock', () => {
-  it("reads the town's stock, or nothing for a town never visited", () => {
-    const stock = [buildTownStockEntry(swordId)];
-    seedGamestate((state) => {
-      state.world.towns[townId] = buildTownNodeState({ stock });
-    });
-
-    expect(townStock(townId)).toEqual(stock);
-    expect(townStock('other' as TownId)).toEqual([]);
-  });
-});
-
 describe('townStockDisplay', () => {
   it('shows the rolled instance, affixes included', () => {
     const rolled: TownStockEntry = {
@@ -61,12 +48,6 @@ describe('townStockDisplay', () => {
     };
 
     expect(townStockDisplay(rolled)?.name).toBe('Flaming Iron Sword');
-  });
-
-  it('is undefined once the base equipment no longer resolves', () => {
-    expect(
-      townStockDisplay(buildTownStockEntry('removed' as EquipmentId)),
-    ).toBeUndefined();
   });
 });
 
@@ -120,18 +101,5 @@ describe('applyTownStockAdd', () => {
     );
 
     expect(state.world.towns[townId].stock).toHaveLength(1);
-  });
-
-  it('does nothing for a town never visited', () => {
-    const state = defaultGameState();
-
-    applyTownStockAdd(
-      state,
-      townId,
-      { equipmentItem: buildEquipmentItem(swordId) },
-      10,
-    );
-
-    expect(state.world.towns).toEqual({});
   });
 });

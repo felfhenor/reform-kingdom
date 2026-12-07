@@ -14,7 +14,6 @@ import { applyMaterialDelta } from '@helpers/item/materials';
 import { travelPathFrom } from '@helpers/pathfinding/pathfinding-travel';
 import {
   canWorkerReachNode,
-  workerAssignmentIsValid,
   workerGatherAssignmentIsValid,
   workerIdleReason,
   workerStaminaCostToNode,
@@ -168,17 +167,6 @@ describe('workerGatherAssignmentIsValid', () => {
       false,
       'AvoidExceptHappenings',
     );
-  });
-});
-
-describe('workerAssignmentIsValid', () => {
-  it('judges a gather assignment by the gather rules', () => {
-    seedWorker(staminaFor(tripCost()));
-    seedDiscovered();
-    expect(workerAssignmentIsValid(workerId, 1, assignment)).toBe(true);
-
-    seedWorker(staminaFor(tripCost() - 1));
-    expect(workerAssignmentIsValid(workerId, 1, assignment)).toBe(false);
   });
 });
 

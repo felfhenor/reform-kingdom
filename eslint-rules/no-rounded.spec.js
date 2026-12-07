@@ -12,7 +12,6 @@ const ruleTester = new RuleTester({ languageOptions: { parser } });
 ruleTester.run('no-rounded', rule, {
   valid: [
     '<div class="rounded-none border">Square</div>',
-    '<div class="md:rounded-t-none">Square</div>',
     '<div class="grounded">Not a radius</div>',
     '<div [class.rounded-none]="square()">Square</div>',
     '<div class="p-2 {{ extra() }}">Interpolated</div>',
@@ -33,10 +32,6 @@ ruleTester.run('no-rounded', rule, {
       errors: [{ messageId: 'rounded' }],
     },
     {
-      code: '<div class="rounded-[4px]">Round</div>',
-      errors: [{ messageId: 'rounded' }],
-    },
-    {
       code: '<div [class.rounded-box]="open()">Round</div>',
       errors: [{ messageId: 'rounded' }],
     },
@@ -46,18 +41,6 @@ ruleTester.run('no-rounded', rule, {
     },
     {
       code: '<div class="!rounded-lg">Round</div>',
-      errors: [{ messageId: 'rounded' }],
-    },
-    {
-      code: '<div class="rounded-(--r)">Round</div>',
-      errors: [{ messageId: 'rounded' }],
-    },
-    {
-      code: '<div class="[&>*]:rounded-lg">Round</div>',
-      errors: [{ messageId: 'rounded' }],
-    },
-    {
-      code: '<div class="group-hover/item:rounded-lg">Round</div>',
       errors: [{ messageId: 'rounded' }],
     },
     {

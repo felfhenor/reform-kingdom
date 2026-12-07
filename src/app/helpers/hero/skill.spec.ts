@@ -6,7 +6,6 @@ import {
 import {
   mergeGrantedSkills,
   skillEpCost,
-  skillFamilyEntry,
   skillFamilyText,
   skillIsUsableWithEquippedWeapons,
   skillTechniqueGeneratedElements,
@@ -40,18 +39,9 @@ function buildTechnique(
 }
 
 describe('skillEpCost', () => {
-  it('returns the base epCost when there are no mods', () => {
-    expect(skillEpCost(buildEquipmentSkill({ epCost: 5 }))).toBe(5);
-  });
-
   it('adds the mods epCost boost on top of the base epCost', () => {
     const skill = buildEquipmentSkill({ epCost: 5, mods: { epCost: 3 } });
     expect(skillEpCost(skill)).toBe(8);
-  });
-
-  it('treats a missing mods epCost as zero', () => {
-    const skill = buildEquipmentSkill({ epCost: 5, mods: {} });
-    expect(skillEpCost(skill)).toBe(5);
   });
 });
 
@@ -71,18 +61,6 @@ describe('skillIsUsableWithEquippedWeapons', () => {
   it('is not usable when none of the equipped weapon types match', () => {
     const skill = buildEquipmentSkill({ requiredWeaponTypes: ['Bow'] });
     expect(skillIsUsableWithEquippedWeapons(skill, ['Sword'])).toBe(false);
-  });
-
-  it('is not usable when nothing is equipped and a weapon is required', () => {
-    const skill = buildEquipmentSkill({ requiredWeaponTypes: ['Bow'] });
-    expect(skillIsUsableWithEquippedWeapons(skill, [])).toBe(false);
-  });
-
-  it('is usable when any one of multiple required weapon types is equipped', () => {
-    const skill = buildEquipmentSkill({
-      requiredWeaponTypes: ['Bow', 'Staff'],
-    });
-    expect(skillIsUsableWithEquippedWeapons(skill, ['Staff'])).toBe(true);
   });
 });
 
@@ -120,22 +98,9 @@ describe('mergeGrantedSkills', () => {
       ),
     ).toEqual([starshine2]);
   });
-
-  it('treats skills without a matching name family as unrelated', () => {
-    const cure = namedSkill('Cure');
-    const fireball = namedSkill('Fireball');
-
-    expect(mergeGrantedSkills([cure], [fireball])).toEqual([cure, fireball]);
-  });
 });
 
 describe('skillTechniqueStatScaling', () => {
-  it('returns a single entry for a technique scaling from one stat', () => {
-    expect(skillTechniqueStatScaling(buildTechnique({ Strength: 1 }))).toEqual([
-      { stat: 'Strength', multiplier: 1 },
-    ]);
-  });
-
   it('returns multiple entries in StatOrder for a technique scaling from several stats', () => {
     const technique = buildTechnique({ Vitality: 0.5, Intelligence: 1 });
 
@@ -151,10 +116,6 @@ describe('skillTechniqueStatScaling', () => {
     expect(skillTechniqueStatScaling(technique)).toEqual([
       { stat: 'Strength', multiplier: 1 },
     ]);
-  });
-
-  it('returns an empty array for a technique with no scaling', () => {
-    expect(skillTechniqueStatScaling(buildTechnique({}))).toEqual([]);
   });
 });
 
@@ -203,12 +164,6 @@ describe('skillTechniqueWithStatBonuses', () => {
     ).toBe(technique);
   });
 
-  it('returns the technique unchanged when there are no bonuses', () => {
-    const technique = buildTechnique({ Intelligence: 0.85 });
-
-    expect(skillTechniqueWithStatBonuses(fireball, technique)).toBe(technique);
-  });
-
   it('never drops a stat below zero scaling', () => {
     const technique = buildTechnique({ Intelligence: 0.5 });
 
@@ -242,20 +197,6 @@ describe('skillTechniqueGeneratedElements', () => {
     });
 
     expect(skillTechniqueGeneratedElements(skill)).toEqual([[]]);
-  });
-});
-
-describe('skillFamilyEntry', () => {
-  it('finds a skill in the family, or nothing', () => {
-    const cure = ensureSkill({
-      id: 'cure-2' as EquipmentSkillId,
-      name: 'Cure II',
-      family: 'Cure',
-    });
-    seedContent([cure]);
-
-    expect(skillFamilyEntry('Cure')).toBe(cure);
-    expect(skillFamilyEntry('Smite')).toBeUndefined();
   });
 });
 

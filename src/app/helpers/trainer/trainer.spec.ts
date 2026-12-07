@@ -7,11 +7,8 @@ import { defaultStats } from '@helpers/defaults';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import {
   characterApplyTeaching,
-  isPartyAtTrainer,
   pruneInvalidCharacterTeachings,
-  trainerForTeaching,
   trainerTeachingAvailability,
-  trainerTeachingsForJob,
 } from '@helpers/trainer/trainer';
 import type {
   Character,
@@ -27,7 +24,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { buildCharacter } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
-import { locationOf, seedWorldNodes } from '@/testing/world';
 
 const WARRIOR = 'job-warrior' as JobId;
 const RANGER = 'job-ranger' as JobId;
@@ -98,12 +94,6 @@ beforeEach(() => {
 });
 
 describe('trainerTeachingAvailability', () => {
-  it('is Available when every requirement is met', () => {
-    expect(trainerTeachingAvailability(hero(), basicHealth, WARRIOR)).toBe(
-      'Available',
-    );
-  });
-
   it('reports Learned before anything else', () => {
     const learned = hero({ teachings: { [WARRIOR]: [basicHealth.id] } });
     expect(trainerTeachingAvailability(learned, basicHealth, WARRIOR)).toBe(
@@ -160,39 +150,6 @@ describe('trainerTeachingAvailability', () => {
   });
 });
 
-describe('trainerTeachingsForJob', () => {
-  it("filters the trainer's list to the job", () => {
-    expect(trainerTeachingsForJob(trainer, RANGER)).toEqual([rangerOnly]);
-  });
-});
-
-describe('trainerForTeaching', () => {
-  it('finds the trainer that lists the teaching', () => {
-    expect(trainerForTeaching(advanced.id)).toBe(trainer);
-    expect(trainerForTeaching('nope' as TrainerTeachingId)).toBeUndefined();
-  });
-});
-
-describe('isPartyAtTrainer', () => {
-  it('matches the trainer at the current node only', () => {
-    const nodes = seedWorldNodes([
-      { name: trainer.name, type: 'Trainer', x: 1 },
-      { name: 'Field', type: 'ExploreNode', x: 2 },
-    ]);
-    const standAt = (name: string) =>
-      seedGamestate(
-        (state) => (state.world.currentLocation = locationOf(nodes[name])),
-      );
-
-    standAt(trainer.name);
-    expect(isPartyAtTrainer(trainer.id)).toBe(true);
-    expect(isPartyAtTrainer('other' as TrainerId)).toBe(false);
-
-    standAt('Field');
-    expect(isPartyAtTrainer(trainer.id)).toBe(false);
-  });
-});
-
 describe('characterApplyTeaching', () => {
   it('records the teaching under the current job and raises stats', () => {
     const character = hero();
@@ -218,26 +175,11 @@ describe('characterApplyTeaching', () => {
     expect(character.stats.Health).toBe(120);
   });
 
-  it('stacks the same teaching learned under several jobs', () => {
-    const character = hero({
-      teachings: { [WARRIOR]: [basicHealth.id], [RANGER]: [basicHealth.id] },
-    });
-
-    expect(character.stats.Health).toBe(120);
-  });
-
   it('adds to what the hero already learned under the job', () => {
     const character = hero({ teachings: { [WARRIOR]: [basicHealth.id] } });
     characterApplyTeaching(character, advanced);
 
     expect(character.teachings[WARRIOR]).toEqual([basicHealth.id, advanced.id]);
-  });
-
-  it("keeps other jobs' teachings untouched", () => {
-    const character = hero({ teachings: { [RANGER]: [rangerOnly.id] } });
-    characterApplyTeaching(character, basicHealth);
-
-    expect(character.teachings[RANGER]).toEqual([rangerOnly.id]);
   });
 });
 

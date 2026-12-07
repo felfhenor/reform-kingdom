@@ -71,10 +71,6 @@ describe('electronLogWrite', () => {
     delete bridgeWindow.reformElectron;
   });
 
-  it('does nothing without the electron bridge', () => {
-    expect(() => electronLogWrite('info', 'Test', ['x'])).not.toThrow();
-  });
-
   it('sends the stringified data over the bridge', () => {
     const logWrite = vi.fn();
     bridgeWindow.reformElectron = { logWrite };

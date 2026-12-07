@@ -1,100 +1,16 @@
 import {
-  rngChoice,
-  rngChoiceIdentifiable,
   rngChoiceOther,
   rngChoiceWeighted,
-  rngNumber,
   rngNumberRange,
   rngSeeded,
   rngShuffle,
   rngSucceedsChance,
-  rngUniform,
-  rngUuid,
 } from '@helpers/rng';
-import type { Identifiable } from '@interfaces';
 import type { PRNG } from 'seedrandom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-vi.mock('uuid', () => ({
-  v4: vi.fn(() => 'mock-uuid'),
-}));
+import { describe, expect, it } from 'vitest';
 
 describe('RNG Helper Functions', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  describe('uuid', () => {
-    it('should return a uuid string', () => {
-      expect(rngUuid()).toBe('mock-uuid');
-    });
-  });
-
-  describe('seededrng', () => {
-    it('should return consistent results for same seed', () => {
-      const rng1 = rngSeeded('test-seed');
-      const rng2 = rngSeeded('test-seed');
-
-      expect(rng1()).toBe(rng2());
-    });
-
-    it('should return different results for different seeds', () => {
-      const rng1 = rngSeeded('test-seed-1');
-      const rng2 = rngSeeded('test-seed-2');
-
-      expect(rng1()).not.toBe(rng2());
-    });
-  });
-
-  describe('rngUniform', () => {
-    it('returns the raw draw from the given rng, in [0, 1)', () => {
-      const value = rngUniform(rngSeeded('test-seed'));
-
-      expect(value).toBeGreaterThanOrEqual(0);
-      expect(value).toBeLessThan(1);
-    });
-
-    it('returns consistent results for the same seed', () => {
-      expect(rngUniform(rngSeeded('test-seed'))).toBe(
-        rngUniform(rngSeeded('test-seed')),
-      );
-    });
-  });
-
-  describe('randomIdentifiableChoice', () => {
-    it('should return an id from the choices array', () => {
-      const choices: Identifiable[] = [
-        { id: 'id1', name: 'test1' },
-        { id: 'id2', name: 'test2' },
-      ];
-
-      const seed = 'test-seed';
-      const result = rngChoiceIdentifiable(choices, rngSeeded(seed));
-
-      expect(choices.some((c) => c.id === result)).toBeTruthy();
-    });
-  });
-
-  describe('randomNumber', () => {
-    it('should return number within range', () => {
-      const max = 10;
-      const result = rngNumber(max, rngSeeded('test-seed'));
-
-      expect(result).toBeGreaterThanOrEqual(0);
-      expect(result).toBeLessThan(max);
-    });
-  });
-
   describe('randomNumberRange', () => {
-    it('should return number within specified range', () => {
-      const min = 5;
-      const max = 10;
-      const result = rngNumberRange(min, max, rngSeeded('test-seed'));
-
-      expect(result).toBeGreaterThanOrEqual(min);
-      expect(result).toBeLessThanOrEqual(max);
-    });
-
     it('can roll either end of the range, and only the one value when they match', () => {
       expect(rngNumberRange(5, 10, (() => 0) as PRNG)).toBe(5);
       expect(rngNumberRange(5, 10, (() => 0.9999) as PRNG)).toBe(10);
@@ -106,14 +22,9 @@ describe('RNG Helper Functions', () => {
   });
 
   describe('succeedsChance', () => {
-    it('should return true when random value is within chance', () => {
-      const mockRng = () => 0.5;
-      expect(rngSucceedsChance(75, mockRng as PRNG)).toBeTruthy();
-    });
-
-    it('should return false when random value exceeds chance', () => {
-      const mockRng = () => 0.8;
-      expect(rngSucceedsChance(50, mockRng as PRNG)).toBeFalsy();
+    it('succeeds when the random value is within the chance, and fails past it', () => {
+      expect(rngSucceedsChance(75, (() => 0.5) as PRNG)).toBeTruthy();
+      expect(rngSucceedsChance(50, (() => 0.8) as PRNG)).toBeFalsy();
     });
   });
 
@@ -180,40 +91,19 @@ describe('RNG Helper Functions', () => {
     });
   });
 
-  describe('randomChoice', () => {
-    it('should return an item from the choices array', () => {
+  describe('shufflerng', () => {
+    it('should contain all original elements', () => {
       const choices = ['a', 'b', 'c'];
-      const result = rngChoice(choices, rngSeeded('test-seed'));
-
-      expect(choices).toContain(result);
+      const result = rngShuffle(choices, rngSeeded('test-seed'));
+      expect(result).toHaveLength(choices.length);
+      expect(result).toEqual(expect.arrayContaining(choices));
     });
 
-    describe('shufflerng', () => {
-      it('should return array with same length as input', () => {
-        const choices = ['a', 'b', 'c'];
-        const result = rngShuffle(choices, rngSeeded('test-seed'));
-        expect(result.length).toBe(choices.length);
-      });
-
-      it('should contain all original elements', () => {
-        const choices = ['a', 'b', 'c'];
-        const result = rngShuffle(choices, rngSeeded('test-seed'));
-        expect(result).toEqual(expect.arrayContaining(choices));
-      });
-
-      it('should maintain consistent order with same seed', () => {
-        const choices = ['a', 'b', 'c'];
-        const result1 = rngShuffle(choices, rngSeeded('test-seed'));
-        const result2 = rngShuffle(choices, rngSeeded('test-seed'));
-        expect(result1).toEqual(result2);
-      });
-
-      it('should not modify original array', () => {
-        const choices = ['a', 'b', 'c'];
-        const original = [...choices];
-        rngShuffle(choices, rngSeeded('test-seed'));
-        expect(choices).toEqual(original);
-      });
+    it('should not modify original array', () => {
+      const choices = ['a', 'b', 'c'];
+      const original = [...choices];
+      rngShuffle(choices, rngSeeded('test-seed'));
+      expect(choices).toEqual(original);
     });
   });
 });

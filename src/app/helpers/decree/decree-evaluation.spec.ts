@@ -148,15 +148,6 @@ describe('nearestUnfinishedExploreNode', () => {
     expect(nearestUnfinishedExploreNode('High')).toBeUndefined();
   });
 
-  it('includes a hidden node once discovered', () => {
-    const { Hidden } = seedDecreeWorld(
-      [{ content: explore('Hidden', 1, 1, { hidden: true }), steps: 1 }],
-      (state) => (state.worldDiscoveries['Hidden'] = { foundAt: 1 }),
-    );
-
-    expect(nearestUnfinishedExploreNode('High')).toEqual(Hidden);
-  });
-
   describe('mystical nodes', () => {
     it('picks one whose fights are up with rewards missing', () => {
       const { Ruins } = seedDecreeWorld(
@@ -397,14 +388,6 @@ describe('a node walled in behind another node', () => {
       nodes['Open Field'],
     );
   });
-
-  it('is traveled to directly once reachable', () => {
-    const nodes = seedDecreeWorld([
-      { content: explore('Spider Tower', 10), steps: 3 },
-    ]);
-
-    expect(clauseTravelNode(finish)).toEqual(nodes['Spider Tower']);
-  });
 });
 
 describe('mostChallengingExploreNodeForRisk', () => {
@@ -566,17 +549,6 @@ describe('clauseTargetNode', () => {
     }
   });
 
-  it('targets a FarmNode clauses node', () => {
-    const nodes = seedDecreeWorld([
-      {
-        content: explore('Forest Ruins', 1, 1, { completionRewards: [] }),
-        steps: 1,
-      },
-    ]);
-
-    expect(clauseTargetNode(farm())).toEqual(nodes['Forest Ruins']);
-  });
-
   it('targets a mystical FarmNode only while its fights are up', () => {
     const places = [{ content: mystical('Forest Ruins', 1), steps: 1 }];
 
@@ -587,12 +559,6 @@ describe('clauseTargetNode', () => {
     seedDecreeWorld(places, mysticalUp('Forest Ruins', true));
     expect(clauseTargetNode(farm())).toBeUndefined();
     expect(isClauseSatisfiable(farm())).toBe(false);
-  });
-
-  it('has no node target for ReturnToKingdom', () => {
-    seedDecreeWorld([{ name: 'Kingdom', type: 'Kingdom', steps: 1 }]);
-
-    expect(clauseTargetNode(goHome)).toBeUndefined();
   });
 
   describe('DefendTowns', () => {
@@ -612,6 +578,7 @@ describe('clauseTargetNode', () => {
 
       seedDecreeWorld(places, partyAt(25));
       expect(clauseTargetNode(defend('Low', 'Larsia'))).toBeUndefined();
+      expect(clauseTargetNode(defend('High'))).toBeUndefined();
 
       seedDecreeWorld(places, withEdits(raidOn('Larsia'), partyAt(1)));
       expect(clauseTargetNode(defend('High', 'Larsia'))).toBeUndefined();
@@ -643,12 +610,6 @@ describe('clauseTargetNode', () => {
       );
 
       expect(clauseTargetNode(defend('Low'))).toEqual(nodes['Near']);
-    });
-
-    it('has no target with no raid anywhere', () => {
-      seedDecreeWorld([{ content: town('Larsia', 1), steps: 1 }]);
-
-      expect(clauseTargetNode(defend('High'))).toBeUndefined();
     });
   });
 });

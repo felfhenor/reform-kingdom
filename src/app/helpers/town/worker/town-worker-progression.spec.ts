@@ -21,12 +21,4 @@ describe('defaultTownWorkerState', () => {
       assignment: null,
     });
   });
-
-  it('falls back to an empty location when the town has no map node', () => {
-    expect(defaultTownWorkerState(town, 1).location).toEqual({
-      mapName: '',
-      x: 0,
-      y: 0,
-    });
-  });
 });

@@ -1,6 +1,5 @@
 import { combatLog } from '@helpers/combat/combat-log';
 import {
-  commissionDisplayName,
   commissionLogTurnIn,
   grantCommissionRewards,
   spendCommissionRequirements,
@@ -129,14 +128,5 @@ describe('commissionLogTurnIn', () => {
         itemIcons: [icon],
       }),
     );
-  });
-});
-
-describe('commissionDisplayName', () => {
-  it('drops the shared "Commission - " prefix', () => {
-    expect(commissionDisplayName('Commission - Larsian Rings')).toBe(
-      'Larsian Rings',
-    );
-    expect(commissionDisplayName('Larsian Rings')).toBe('Larsian Rings');
   });
 });

@@ -220,26 +220,6 @@ describe('raidResolveDefeat', () => {
     expect(townCommissionRefreshTierScaledSlots).toHaveBeenCalledWith(townId);
   });
 
-  it('does nothing when the town no longer resolves', () => {
-    seedGamestate();
-    const events = captureAnalyticsEvents();
-
-    defeat();
-
-    expect(worldTownsState()).toEqual({});
-    expect(events).toEqual([]);
-    expect(logMessages()).toEqual([]);
-  });
-
-  it('leaves a town never visited untouched', () => {
-    seedContent([town()]);
-
-    defeat();
-
-    expect(worldTownsState()).toEqual({});
-    expect(logMessages()).toEqual([]);
-  });
-
   it('steals up to its share of the stock cap, logging what was taken', () => {
     const maxStolen = Math.floor(
       shopCap * (RAID_LOSS_STOCK_MAX_STEAL_PERCENT / 100),

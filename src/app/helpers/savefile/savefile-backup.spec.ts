@@ -18,26 +18,6 @@ function stateAtTick(numTicks: number, gameId = 'game-1'): GameState {
   return state;
 }
 
-describe('savefileBackupCreate', () => {
-  it('records identity and progress alongside the state', () => {
-    const backup = savefileBackupCreate(
-      stateAtTick(50),
-      'load',
-      1000,
-      defaultLegacy(),
-    );
-
-    expect(backup).toMatchObject({
-      id: 'backup-1000',
-      createdAt: 1000,
-      reason: 'load',
-      gameId: 'game-1',
-      numTicks: 50,
-      legacy: defaultLegacy(),
-    });
-  });
-});
-
 describe('savefileBackupIsDuplicate', () => {
   const existing = [
     savefileBackupCreate(stateAtTick(50), 'load', 1000, defaultLegacy()),

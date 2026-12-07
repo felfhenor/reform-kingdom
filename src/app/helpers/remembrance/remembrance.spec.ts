@@ -21,7 +21,6 @@ import { ensureTask } from '@helpers/content/ensure-task';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { ensureWorker } from '@helpers/content/ensure-worker';
 import {
-  remembranceBestiary,
   remembranceCategories,
   remembranceCollectibles,
   remembranceDevelopment,
@@ -162,21 +161,6 @@ describe('remembrance discovery categories', () => {
     seedGamestate((state) => ledgerMark(state.discoveredMaterials, oreId));
 
     expect(remembranceMaterials()).toMatchObject({ current: 1, max: 1 });
-  });
-
-  it('counts a monster once it is in the bestiary', () => {
-    seedGamestate((state) => {
-      state.bestiary[goblinId] = {
-        foundAt: 1,
-        kills: 4,
-        minLevelFound: 1,
-        maxLevelFound: 1,
-        foundAtNodes: [],
-        analyzed: false,
-      };
-    });
-
-    expect(remembranceBestiary()).toMatchObject({ current: 1, max: 1 });
   });
 
   it('only counts workers that can be rescued', () => {

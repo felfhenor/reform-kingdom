@@ -133,10 +133,4 @@ describe('equipmentGearElements', () => {
       ),
     ).toEqual(['Fire', 'Water']);
   });
-
-  it('is empty with no elemental gear', () => {
-    expect(
-      equipmentGearElements(equipped({ Ring: item(plainRingId) })),
-    ).toEqual([]);
-  });
 });

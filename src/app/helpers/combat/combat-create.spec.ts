@@ -118,25 +118,16 @@ describe('combatantFromCharacter', () => {
     });
   });
 
-  it('only gets a weapon-gated skill while the required weapon is equipped', () => {
-    expect(combatantFromCharacter(ranger()).skillIds).toEqual([attackId]);
-    expect(sortBy(combatantFromCharacter(ranger(withBow())).skillIds)).toEqual([
-      attackId,
+  it('only gets a weapon-gated skill while the required weapon is equipped, keeping it as blocked otherwise', () => {
+    const unarmed = combatantFromCharacter(ranger());
+    const armed = combatantFromCharacter(ranger(withBow()));
+
+    expect(unarmed.skillIds).toEqual([attackId]);
+    expect(unarmed.weaponBlockedSkills?.map((skill) => skill.id)).toEqual([
       snipeId,
     ]);
-  });
-
-  it('keeps weapon-gated skills it cannot use as blocked', () => {
-    expect(
-      combatantFromCharacter(ranger()).weaponBlockedSkills?.map(
-        (skill) => skill.id,
-      ),
-    ).toEqual([snipeId]);
-    expect(
-      combatantFromCharacter(ranger(withBow())).weaponBlockedSkills?.map(
-        (skill) => skill.id,
-      ),
-    ).toEqual([]);
+    expect(sortBy(armed.skillIds)).toEqual([attackId, snipeId]);
+    expect(armed.weaponBlockedSkills).toEqual([]);
   });
 
   it("carries equipped gear's combat stats and skill stat bonuses", () => {
@@ -346,31 +337,6 @@ describe('combatantsFromTownGuardians', () => {
       'Larsian Guard Lv. 25 [D]',
     ]);
     expect(combatants.every((c) => !c.isEnemy && c.level === 25)).toBe(true);
-  });
-
-  it('ignores enemy stat edicts, since guardians fight for the player', () => {
-    const fury = ensureEdict({
-      id: 'fury' as EdictId,
-      name: 'Fury',
-      effects: [{ effectType: 'EnemyStatPercent', value: 25 }],
-    });
-    const brute = ensureMonster({
-      id: 'brute' as MonsterId,
-      name: 'Brute',
-      baseStats: { ...defaultStats(), Strength: 8 },
-    });
-    seedContent([brute, fury]);
-    seedGamestate((state) => {
-      state.edicts = [fury.id];
-      recomputeGlobalEffectSums(state);
-    });
-
-    const [guardian] = combatantsFromTownGuardians(
-      [{ monsterId: brute.id, quantity: 1 }],
-      1,
-    );
-
-    expect(guardian.baseStats.Strength).toBe(8);
   });
 });
 

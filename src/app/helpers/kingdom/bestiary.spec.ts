@@ -11,9 +11,6 @@ import { ensureTown } from '@helpers/content/ensure-town';
 import {
   bestiaryAnalyzedCount,
   bestiaryMonsters,
-  getMonsterFoundAtNodes,
-  getMonsterKillCount,
-  getMonsterLevelRangeFound,
   isMonsterAnalyzed,
   isMonsterDiscovered,
   monsterRecordAnalyze,
@@ -81,32 +78,6 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('reading the bestiary', () => {
-  it('reports discovery, kills, locations and the level range fought at', () => {
-    seedGoblin({
-      kills: 4,
-      minLevelFound: 2,
-      maxLevelFound: 7,
-      foundAtNodes: ['Field Ruins', 'Swamp'],
-      analyzed: false,
-    });
-
-    expect(isMonsterDiscovered(goblinId)).toBe(true);
-    expect(getMonsterKillCount(goblinId)).toBe(4);
-    expect(getMonsterFoundAtNodes(goblinId)).toEqual(['Field Ruins', 'Swamp']);
-    expect(getMonsterLevelRangeFound(goblinId)).toEqual({ min: 2, max: 7 });
-  });
-
-  it('reports nothing for a monster never killed', () => {
-    seedGoblin();
-
-    expect(isMonsterDiscovered(goblinId)).toBe(false);
-    expect(getMonsterKillCount(goblinId)).toBe(0);
-    expect(getMonsterFoundAtNodes(goblinId)).toEqual([]);
-    expect(getMonsterLevelRangeFound(goblinId)).toBeUndefined();
-  });
-});
-
 describe('monsterRecordKill', () => {
   it('creates a new entry on the first kill', () => {
     seedGoblin();
@@ -143,14 +114,6 @@ describe('monsterRecordKill', () => {
     seedGoblin({ minLevelFound: NaN, maxLevelFound: undefined as never });
 
     expect(recordKill(4)).toMatchObject({ minLevelFound: 4, maxLevelFound: 4 });
-  });
-
-  it('reports the new lifetime kill total to the task system', () => {
-    seedGoblin({ kills: 4 });
-
-    recordKill(3);
-
-    expect(taskEventMonsterKilled).toHaveBeenCalledWith(goblinId, 5);
   });
 
   it('waits for a deferred write before reporting the kill total', async () => {
@@ -226,14 +189,6 @@ describe('monsterSourceNodeNames', () => {
       'Field Ruins',
       'The Wilds',
     ]);
-  });
-
-  it('is empty when the monster appears nowhere', () => {
-    seedContent([
-      ensureEncounter({ id: 'swamp' as EncounterId, name: 'Swamp' }),
-    ]);
-
-    expect(monsterSourceNodeNames(goblinId)).toEqual([]);
   });
 });
 

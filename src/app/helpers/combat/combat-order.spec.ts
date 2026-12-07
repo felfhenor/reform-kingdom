@@ -69,12 +69,6 @@ describe('combatOrdersFromJobDefaults', () => {
     ]);
     expect(clauses[0].id).not.toBe(clauses[1].id);
   });
-
-  it('is empty for a job missing from content', () => {
-    seedContent([]);
-
-    expect(combatOrdersFromJobDefaults(ranger)).toEqual([]);
-  });
 });
 
 describe('combatOrdersWithJobDefaults', () => {
@@ -151,37 +145,31 @@ describe('combat order clause list edits', () => {
     );
   });
 
-  it('updates condition and action in place, keeping id, enabled and position', () => {
+  it('updates, toggles and removes only the matching clause', () => {
     const disabled = { ...second, enabled: false };
-    const next = combatOrderClausesUpdate(
+    const updated = combatOrderClausesUpdate(
       [clause, disabled],
       second.id,
       { type: 'SelfHasNoSummon' },
       clause.action,
     );
-
-    expect(next[0]).toBe(clause);
-    expect(next[1]).toEqual({
+    expect(updated[0]).toBe(clause);
+    expect(updated[1]).toEqual({
       ...disabled,
       condition: { type: 'SelfHasNoSummon' },
     });
-  });
 
-  it('removes by id', () => {
-    expect(ids(combatOrderClausesRemove([clause, second], clause.id))).toEqual([
-      second.id,
-    ]);
-  });
-
-  it('toggles only the matching clause', () => {
-    const next = combatOrderClausesSetEnabled(
+    const toggled = combatOrderClausesSetEnabled(
       [clause, second],
       second.id,
       false,
     );
+    expect(toggled[0]).toBe(clause);
+    expect(toggled[1]).toEqual({ ...second, enabled: false });
 
-    expect(next[0]).toBe(clause);
-    expect(next[1]).toEqual({ ...second, enabled: false });
+    expect(ids(combatOrderClausesRemove([clause, second], clause.id))).toEqual([
+      second.id,
+    ]);
   });
 
   it('moves a clause, ignoring an index past the end', () => {

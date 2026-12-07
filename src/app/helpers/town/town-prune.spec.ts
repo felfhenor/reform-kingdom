@@ -1,11 +1,16 @@
+import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
 import { pruneInvalidTowns } from '@helpers/town/town-prune';
 import type {
+  CommissionOfferId,
   EquipmentId,
   GameStateTowns,
   ItemId,
+  RecipeId,
+  TownCommissionSlotId,
   TownId,
   TradeskillId,
   WorkerId,
@@ -22,6 +27,8 @@ const newHireId = 'new-hire' as WorkerId;
 const oreId = 'copper-ore' as ItemId;
 const swordId = 'sword' as EquipmentId;
 const blacksmithingId = 'blacksmithing' as TradeskillId;
+const offerId = 'offer-a' as CommissionOfferId;
+const recipeId = 'ring-recipe' as RecipeId;
 
 function seedTown(workers: WorkerId[] = [darwinId]): void {
   seedContent([
@@ -34,6 +41,8 @@ function seedTown(workers: WorkerId[] = [darwinId]): void {
     ensureItem({ id: oreId }),
     ensureEquipment({ id: swordId }),
     ensureTradeskill({ id: blacksmithingId, name: 'Blacksmithing' }),
+    ensureCommissionOffer({ id: offerId }),
+    ensureRecipe({ id: recipeId }),
   ]);
 }
 
@@ -76,7 +85,18 @@ describe('pruneInvalidTowns', () => {
     );
   });
 
-  it('drops materials and stock that no longer resolve to content', () => {
+  it('drops materials, stock, commission slots and specialty priority that no longer resolve to content', () => {
+    const slot = (offerId: string) => ({
+      id: `slot-${offerId}` as TownCommissionSlotId,
+      commissionOfferId: offerId as CommissionOfferId,
+      requirements: [],
+      generatedAtTick: 0,
+    });
+    const priority = (recipeId: string) => ({
+      recipeId: recipeId as RecipeId,
+      failureCount: 1,
+    });
+
     const result = prunedTown({
       [townId]: buildTownNodeState({
         materials: { [oreId]: 5, ['gone' as ItemId]: 2 },
@@ -84,6 +104,8 @@ describe('pruneInvalidTowns', () => {
           buildTownStockEntry(swordId),
           buildTownStockEntry('gone' as EquipmentId),
         ],
+        commissionSlots: [slot(offerId), slot('gone')],
+        specialtyPriority: [priority(recipeId), priority('gone')],
       }),
     });
 
@@ -91,6 +113,8 @@ describe('pruneInvalidTowns', () => {
     expect(
       result.stock.map((entry) => entry.equipmentItem.equipmentId),
     ).toEqual([swordId]);
+    expect(result.commissionSlots).toEqual([slot(offerId)]);
+    expect(result.specialtyPriority).toEqual([priority(recipeId)]);
   });
 
   it('drops tradeskills that no longer exist and re-seeds known ones from content', () => {

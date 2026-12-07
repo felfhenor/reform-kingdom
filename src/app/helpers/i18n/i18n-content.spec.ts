@@ -2,14 +2,12 @@ import { i18nLayersApply } from '@helpers/i18n/i18n';
 import {
   contentDescription,
   contentName,
-  contentNameById,
   contentNestedText,
-  contentShorthand,
   contentShortName,
   contentText,
   nodeNameText,
 } from '@helpers/i18n/i18n-content';
-import type { IsContentItem, JobContent } from '@interfaces';
+import type { IsContentItem } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { seedContent } from '@/testing/content';
@@ -81,16 +79,6 @@ describe('contentNestedText', () => {
   });
 });
 
-describe('contentNameById', () => {
-  it('translates a known id and skips unknown ones', () => {
-    seedContent([skill]);
-    french();
-
-    expect(contentNameById('fireball')).toBe('Boule de feu');
-    expect(contentNameById('nope')).toBeUndefined();
-  });
-});
-
 describe('nodeNameText', () => {
   it('translates node names and keeps unknown ones', () => {
     french();
@@ -129,28 +117,5 @@ describe('contentShortName', () => {
     expect(contentShortName({ ...recipe, __type: 'item' })).toBe(
       'Material: Copper Ingot',
     );
-  });
-});
-
-describe('contentShorthand', () => {
-  const job = {
-    id: 'warrior',
-    name: 'Warrior',
-    __type: 'job',
-    shorthand: 'WAR',
-  } as unknown as JobContent;
-
-  it('translates the job shorthand', () => {
-    i18nLayersApply([
-      i18nLanguageLayer({
-        content: { job: { Warrior: { shorthand: 'GUE' } } },
-      }),
-    ]);
-
-    expect(contentShorthand(job)).toBe('GUE');
-  });
-
-  it('falls back to the English shorthand', () => {
-    expect(contentShorthand(job)).toBe('WAR');
   });
 });

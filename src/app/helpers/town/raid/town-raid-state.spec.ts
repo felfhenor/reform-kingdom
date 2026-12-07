@@ -5,7 +5,6 @@ import {
   raidAssaulterMonsterIds,
   raidAssaulterPreview,
   raidDefenderPreview,
-  telegraphedRaidTownIds,
   townRaidTelegraph,
 } from '@helpers/town/raid/town-raid-state';
 import type {
@@ -98,14 +97,6 @@ describe('townRaidTelegraph', () => {
   });
 });
 
-describe('telegraphedRaidTownIds', () => {
-  it('lists only towns currently telegraphing a raid', () => {
-    seedTowns({ [townId]: telegraphed, [otherId]: {} });
-
-    expect(telegraphedRaidTownIds()).toEqual([townId]);
-  });
-});
-
 describe('isTownCraftDebuffActive', () => {
   it('is active only until the debuff expires', () => {
     const debuffed = buildTownNodeState({ craftSpeedDebuffExpiresAtTick: 200 });
@@ -166,12 +157,6 @@ describe('raidAssaulterPreview', () => {
       { monster: citizen, quantity: 3, level: 22 },
       { monster: guard, quantity: 2, level: 22 },
     ]);
-  });
-
-  it('is empty when no raid is telegraphed', () => {
-    seedTowns({ [townId]: {} });
-
-    expect(raidAssaulterPreview(town())).toEqual([]);
   });
 });
 

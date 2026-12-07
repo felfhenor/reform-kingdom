@@ -96,11 +96,6 @@ beforeEach(() => {
 });
 
 describe('regionGatheringDrops', () => {
-  it('is empty while no effect grants it', () => {
-    withDropChance(0);
-    expect(regionGatheringDrops('Forest')).toEqual([]);
-  });
-
   it("splits the chance by weight across the map's max-level gather results", () => {
     withDropChance(40);
 

@@ -32,7 +32,9 @@ describe('combatEventScopeRun', () => {
       'sim:hero-1',
       'hero-1',
     ]);
-    expect(combatantSkillCastEvents()[0]?.combatantId).toBe('sim:hero-1');
+    expect(combatantSkillCastEvents()).toMatchObject([
+      { combatantId: 'sim:hero-1', skillName: 'Slash', skillSprite: 'slash' },
+    ]);
   });
 
   it('drops events while muted, and restores the scope after a throw', () => {

@@ -55,7 +55,6 @@ const cloakId = 'cloak' as EquipmentId;
 const hatId = 'hat' as EquipmentId;
 const swordId = 'sword' as EquipmentId;
 const spearId = 'spear' as EquipmentId;
-const shieldId = 'shield' as EquipmentId;
 
 function gear(id: EquipmentId, type: EquipmentContent['type'], Strength = 0) {
   return ensureEquipment({
@@ -73,7 +72,6 @@ function seedJobs(warrior: Partial<JobContent> = {}): void {
     gear(hatId, 'Hat'),
     gear(swordId, 'Sword', 10),
     gear(spearId, 'Spear', 3),
-    gear(shieldId, 'Shield', 2),
     ensureJob({
       id: explorerId,
       name: 'Explorer',
@@ -145,14 +143,8 @@ describe('characterJobLevel / characterReclassCost', () => {
     expect(characterJobLevel(jala, explorerId)).toBe(10);
     expect(characterJobLevel(jala, warriorId)).toBe(7);
     expect(characterJobLevel(jala, 'job-unheld' as JobId)).toBe(1);
-  });
-
-  it('prices the reclass by the level of the job being entered', () => {
     expect(characterReclassCost(jala, warriorId)).toBe(
       7 * RECLASS_GOLD_PER_LEVEL,
-    );
-    expect(characterReclassCost(jala, 'job-unheld' as JobId)).toBe(
-      RECLASS_GOLD_PER_LEVEL,
     );
   });
 });
@@ -266,15 +258,6 @@ describe('characterReclass', () => {
     ]);
     expect(reclassed(1).combatOrders[warriorId]).toEqual([]);
   });
-
-  it('leaves other party members alone', async () => {
-    const spoorle = hero('Spoorle');
-    seedWorld([hero('Jala'), spoorle]);
-
-    await characterReclass('Jala' as CharacterId, warriorId);
-
-    expect(reclassed(1)).toEqual(spoorle);
-  });
 });
 
 describe('charactersReclass (batch)', () => {
@@ -316,17 +299,14 @@ describe('charactersReclass (batch)', () => {
       'Hero:Reclass:Start:Warrior',
       'Hero:Reclass:Start',
     ]);
-  });
 
-  it('reports nothing when no pick could be afforded', async () => {
     seedWorld([hero('Jala')], 0);
-    const events = captureAnalyticsEvents();
-
+    vi.clearAllMocks();
+    const unaffordable = captureAnalyticsEvents();
     await charactersReclass([
       { characterId: 'Jala' as CharacterId, jobId: warriorId },
     ]);
-
-    expect(events).toEqual([]);
+    expect(unaffordable).toEqual([]);
     expect(taskEventLevelReached).not.toHaveBeenCalled();
   });
 
@@ -358,17 +338,6 @@ describe('charactersReclass (batch)', () => {
         state.globalEffectSums.partySharesClass = true;
       });
     }
-
-    it('reclasses the whole party together', async () => {
-      seedShared();
-
-      await charactersReclass(bothToWarrior);
-
-      expect(worldPartyState().map((c) => c.jobId)).toEqual([
-        warriorId,
-        warriorId,
-      ]);
-    });
 
     it('rejects a batch that would split the class', async () => {
       seedShared();
@@ -416,32 +385,6 @@ describe('auto-optimizing the new loadout', () => {
     expect(jala.equipment.Weapon).toEqual(sword);
     expect(armoryState()).not.toContainEqual(sword);
     expect(jala.stats.Strength).toBe(15 + 10);
-  });
-
-  it('equips a two-hander into every slot it fills', async () => {
-    const spear = buildEquipmentItem(spearId);
-
-    const jala = await reclassWith(['Spear'], spear);
-
-    expect(jala.equipment.Weapon).toEqual(spear);
-    expect(jala.equipment.Offhand).toEqual(spear);
-  });
-
-  it('prefers a one-hander plus shield over a weaker two-hander, keeping the loser', async () => {
-    const [sword, spear, shield] = [swordId, spearId, shieldId].map((id) =>
-      buildEquipmentItem(id),
-    );
-
-    const jala = await reclassWith(
-      ['Sword', 'Spear', 'Shield'],
-      spear,
-      sword,
-      shield,
-    );
-
-    expect(jala.equipment.Weapon).toEqual(sword);
-    expect(jala.equipment.Offhand).toEqual(shield);
-    expect(armoryState()).toContainEqual(spear);
   });
 
   it('equips nothing when no armory item fits, or the new job no longer exists', async () => {

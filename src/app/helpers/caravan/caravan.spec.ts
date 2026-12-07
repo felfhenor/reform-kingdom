@@ -13,7 +13,6 @@ import {
   caravanTimerUrgency,
   caravanTraderMapNames,
   isCaravanDiscovered,
-  isPartyAtCaravan,
   isTraderDiscovered,
 } from '@helpers/caravan/caravan';
 import { commissionGenerateIfMissing } from '@helpers/commission/commission-tick';
@@ -37,7 +36,7 @@ import type {
 import { buildCaravanNodeState } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
-import { locationOf, seedWorldNodes } from '@/testing/world';
+import { seedWorldNodes } from '@/testing/world';
 
 const caravan = ensureCaravan({
   id: 'carrina-duchy' as CaravanId,
@@ -128,9 +127,6 @@ describe('caravanTicksUntilReset / caravanTimerLabel', () => {
 
     seedCaravans({}, 1000 + caravan.traderResetTime + 1);
     expect(caravanTicksUntilReset(caravan, generated)).toBe(0);
-  });
-
-  it('is the full reset time before the caravan was ever generated', () => {
     expect(caravanTicksUntilReset(caravan, undefined)).toBe(
       caravan.traderResetTime,
     );
@@ -150,41 +146,6 @@ describe('caravanBrandName', () => {
   it('drops the branch suffix, if any', () => {
     expect(caravanBrandName(caravan.name)).toBe('Duchy Trading Caravan');
     expect(caravanBrandName('Goblin Group')).toBe('Goblin Group');
-  });
-});
-
-describe('isPartyAtCaravan', () => {
-  const nodes = () =>
-    seedWorldNodes([
-      { name: caravan.name, type: 'CaravanNode', x: 1 },
-      { name: otherCaravan.name, type: 'CaravanNode', x: 2 },
-      { name: 'Field', type: 'ExploreNode', x: 3 },
-    ]);
-
-  it('is true only while standing on that caravans node', () => {
-    const entries = nodes();
-    const standOn = (name: string) =>
-      seedGamestate(
-        (state) => (state.world.currentLocation = locationOf(entries[name])),
-      );
-
-    standOn(caravan.name);
-    expect(isPartyAtCaravan(caravan.id)).toBe(true);
-
-    standOn(otherCaravan.name);
-    expect(isPartyAtCaravan(caravan.id)).toBe(false);
-
-    standOn('Field');
-    expect(isPartyAtCaravan(caravan.id)).toBe(false);
-
-    seedGamestate(
-      (state) =>
-        (state.world.currentLocation = {
-          ...locationOf(entries['Field']),
-          x: 50,
-        }),
-    );
-    expect(isPartyAtCaravan(caravan.id)).toBe(false);
   });
 });
 

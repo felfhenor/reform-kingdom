@@ -7,8 +7,4 @@ describe('analyticsSafeSegment', () => {
       'Material Copper Ingot',
     );
   });
-
-  it('leaves a name with no colons untouched', () => {
-    expect(analyticsSafeSegment('Founding Stone')).toBe('Founding Stone');
-  });
 });

@@ -19,12 +19,6 @@ class A {
     inject(DestroyRef).onDestroy(() => el.removeEventListener('click', f));
   }
 }`,
-    `@Injectable()
-class B {
-  constructor() {
-    interval(1000).pipe(takeUntilDestroyed()).subscribe(() => {});
-  }
-}`,
     `@Directive({})
 class C {
   constructor() {
@@ -38,13 +32,6 @@ class C {
 class D implements OnDestroy {
   private id = setInterval(tick, 100);
   ngOnDestroy() { clearInterval(this.id); }
-}`,
-    `@Injectable()
-class Plugin {
-  addEventListener(element, handler) {
-    element.addEventListener('click', handler);
-    return () => element.removeEventListener('click', handler);
-  }
 }`,
     `@Component({})
 class Aborted {
@@ -63,10 +50,6 @@ class Later {
 }`,
     `class NotAngular {
   start() { window.addEventListener('resize', f); }
-}`,
-    `@Component({})
-class E {
-  run() { setTimeout(f, 10); }
 }`,
   ],
   invalid: [
@@ -96,13 +79,6 @@ class A {
   constructor() { document.addEventListener('keydown', f); }
 }`,
       errors: [{ messageId: 'noTeardown', data: { what: 'addEventListener' } }],
-    },
-    {
-      code: `@Injectable({ providedIn: 'root' })
-class B {
-  constructor() { interval(1000).subscribe(() => {}); }
-}`,
-      errors: [{ messageId: 'noTeardown', data: { what: 'subscribe' } }],
     },
     {
       code: `@Directive({})

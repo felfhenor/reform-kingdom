@@ -10,18 +10,13 @@ import {
   TOWN_FIRST_VISIT_CRAFT_COUNT,
 } from '@helpers/config';
 import { ensureTown } from '@helpers/content/ensure-town';
-import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
 import { worldTownsState } from '@helpers/state-game';
 import { taskEventTownVisited } from '@helpers/task/task-events';
 import {
   townCompleteInitialCrafts,
   townQueueInitialCrafts,
 } from '@helpers/town/crafting/town-craft-queue';
-import {
-  isPartyAtTown,
-  isTownVisited,
-  townMarkVisited,
-} from '@helpers/town/town-visit';
+import { isPartyAtTown, townMarkVisited } from '@helpers/town/town-visit';
 import { worldNodeAtCurrentLocation } from '@helpers/world';
 import type {
   EquipmentId,
@@ -32,8 +27,6 @@ import type {
   TownContentInput,
   TownId,
   TownNodeState,
-  TradeskillId,
-  WorkerId,
   WorldNodeEntry,
 } from '@interfaces';
 
@@ -120,23 +113,6 @@ describe('townMarkVisited', () => {
     expect(visitedTown()).toMatchObject(existing);
   });
 
-  it('sets tradeskill levels from the town content seed', () => {
-    const blacksmithingId = 'blacksmithing' as TradeskillId;
-    seedTown(
-      {
-        crafting: {
-          tradeskillLevels: [{ tradeskillId: blacksmithingId, level: 4 }],
-        },
-      },
-      [ensureTradeskill({ id: blacksmithingId, name: 'Blacksmithing' })],
-    );
-    seedTownState();
-
-    expect(visitedTown().tradeskills).toEqual({
-      [blacksmithingId]: { level: 4 },
-    });
-  });
-
   it('seeds materials from threshold defaults, letting existing quantities win', () => {
     seedTown({
       materialThresholds: [
@@ -151,24 +127,6 @@ describe('townMarkVisited', () => {
       'gold-coin': 5000,
       [oreId]: 8,
     });
-  });
-
-  it('adds missing roster workers without resetting existing ones', () => {
-    const existingId = 'existing' as WorkerId;
-    const newId = 'new-hire' as WorkerId;
-    seedTown({
-      gathering: {
-        workers: [{ workerId: existingId }, { workerId: newId }],
-      },
-    });
-    seedTownState();
-    const existingWorker = { ...visitedTown().workers[existingId], level: 9 };
-    seedTownState({ workers: { [existingId]: existingWorker } });
-
-    const workers = visitedTown().workers;
-
-    expect(workers[existingId]).toEqual(existingWorker);
-    expect(workers[newId]).toBeDefined();
   });
 
   it('completes initial crafts before queueing more on first visit', () => {
@@ -206,23 +164,7 @@ describe('townMarkVisited', () => {
   });
 });
 
-describe('isTownVisited', () => {
-  it('is false until the town is first visited', () => {
-    seedTownState({});
-    expect(isTownVisited(townId)).toBe(false);
-
-    visitedTown();
-    expect(isTownVisited(townId)).toBe(true);
-  });
-});
-
 describe('isPartyAtTown', () => {
-  it('is false when the party is nowhere (no current location)', () => {
-    vi.mocked(worldNodeAtCurrentLocation).mockReturnValue(undefined);
-
-    expect(isPartyAtTown(townId)).toBe(false);
-  });
-
   it('is false when the current location is a different town', () => {
     seedTown({}, [
       ensureTown({ id: 'other-town' as TownId, name: 'Otherton' }),

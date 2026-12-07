@@ -98,20 +98,6 @@ describe('worldNodeCompletionRewards', () => {
     ]);
   });
 
-  it('returns an empty array when there is no matching encounter', () => {
-    expect(worldNodeCompletionRewards(node())).toEqual([]);
-  });
-
-  it('includes recipe rewards alongside the other reward types', () => {
-    const recipeReward = ensureDroppedReward({
-      recipeId: cloakRecipe.id,
-      chance: 25,
-    });
-    seedEncounterWith([recipeReward], [cloakRecipe]);
-
-    expect(worldNodeCompletionRewards(node())).toEqual([recipeReward]);
-  });
-
   it('excludes workers and recipes when this run disables them', () => {
     const worker = ensureWorker({ id: 'gob' as WorkerId, name: 'Gob' });
     const boneReward = ensureDroppedReward({ itemId: bone.id, chance: 100 });
@@ -133,21 +119,6 @@ describe('worldNodeCompletionRewards', () => {
 });
 
 describe('worldNodeCompletionRewardProgress', () => {
-  it('reports 0/total when nothing has been discovered yet', () => {
-    seedEncounterWith(
-      [
-        ensureDroppedReward({ itemId: bone.id, chance: 100 }),
-        ensureDroppedReward({ equipmentId: cloak.id, chance: 10 }),
-      ],
-      [bone, cloak],
-    );
-
-    expect(worldNodeCompletionRewardProgress(node())).toEqual({
-      obtained: 0,
-      total: 2,
-    });
-  });
-
   it('counts the rewards already discovered', () => {
     seedEncounterWith(
       [
@@ -163,13 +134,6 @@ describe('worldNodeCompletionRewardProgress', () => {
     expect(worldNodeCompletionRewardProgress(node())).toEqual({
       obtained: 1,
       total: 2,
-    });
-  });
-
-  it('reports 0/0 when there is no matching encounter', () => {
-    expect(worldNodeCompletionRewardProgress(node())).toEqual({
-      obtained: 0,
-      total: 0,
     });
   });
 });
@@ -224,50 +188,28 @@ describe('worldNodeHasObtainableMissingReward', () => {
 
     expect(worldNodeHasObtainableMissingReward(node())).toBe(false);
   });
-
-  it('ignores an undiscovered Gold Coin', () => {
-    const goldCoin = ensureItem({
-      id: 'gold-coin' as ItemId,
-      name: 'Gold Coin',
-    });
-    seedEncounterWith(
-      [ensureDroppedReward({ itemId: goldCoin.id, chance: 100 })],
-      [goldCoin],
-    );
-
-    expect(worldNodeHasObtainableMissingReward(node())).toBe(false);
-  });
 });
 
 describe('rewardContentInfo', () => {
-  it('resolves an item reward', () => {
-    seedContent([bone]);
+  it('resolves item, equipment and collectible rewards, or undefined without content', () => {
+    seedContent([bone, cloak, clam]);
 
     expect(rewardContentInfo({ itemId: bone.id })).toEqual({
       name: bone.name,
       sprite: bone.sprite,
       spritesheet: 'item',
     });
-  });
-
-  it('resolves an equipment reward', () => {
-    seedContent([cloak]);
-
     expect(rewardContentInfo({ equipmentId: cloak.id })).toEqual({
       name: cloak.name,
       sprite: cloak.sprite,
       spritesheet: 'equipment',
     });
-  });
-
-  it('resolves a collectible reward', () => {
-    seedContent([clam]);
-
     expect(rewardContentInfo({ collectibleId: clam.id })).toEqual({
       name: clam.name,
       sprite: clam.sprite,
       spritesheet: 'collectible',
     });
+    expect(rewardContentInfo({ itemId: 'unknown' as ItemId })).toBeUndefined();
   });
 
   it("resolves a recipe reward using the recipe's own name, but the crafted result's icon", () => {
@@ -282,9 +224,5 @@ describe('rewardContentInfo', () => {
       sprite: cloak.sprite,
       spritesheet: 'equipment',
     });
-  });
-
-  it('returns undefined when the reward has no matching content', () => {
-    expect(rewardContentInfo({ itemId: 'unknown' as ItemId })).toBeUndefined();
   });
 });

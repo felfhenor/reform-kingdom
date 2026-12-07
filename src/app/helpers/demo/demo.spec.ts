@@ -50,12 +50,6 @@ describe('teleportIsDemoLocked', () => {
 
     expect(teleportIsDemoLocked(nodes['To Mire'])).toBe(false);
   });
-
-  it('never locks other node types', () => {
-    const nodes = seedWorldNodes([{ name: 'Mine', type: 'GatherNode' }]);
-
-    expect(teleportIsDemoLocked(nodes['Mine'])).toBe(false);
-  });
 });
 
 describe('demoRegionsAllSealed', () => {

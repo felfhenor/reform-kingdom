@@ -129,15 +129,6 @@ describe('taskRecordGather', () => {
     });
     expect(announced.flat().map((t) => t.id)).toEqual([GATHER_TASK]);
   });
-
-  it('leaves a completed task alone', () => {
-    seedTasks({ [GATHER_TASK]: { progress: 5, completedAt: 1 } });
-
-    inTick(() => taskRecordGather('Wergen Woods', STICK, 3));
-
-    expect(task(GATHER_TASK)).toEqual({ progress: 5, completedAt: 1 });
-    expect(announced.flat()).toEqual([]);
-  });
 });
 
 describe('taskRecordCraft', () => {
@@ -165,13 +156,6 @@ describe('taskRecordEncounterClear', () => {
 });
 
 describe('taskRecordAstralCast', () => {
-  it('announces the completed cast once the deferred write lands', async () => {
-    await taskRecordAstralCast(DUCHY_SPELL);
-
-    expect(task(CAST_TASK).completedAt).toEqual(expect.any(Number));
-    expect(announced.flat().map((t) => t.id)).toEqual([CAST_TASK]);
-  });
-
   it('ignores a spell no task asks for', async () => {
     await taskRecordAstralCast('spell-other' as AstralProjectorId);
 

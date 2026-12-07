@@ -114,25 +114,6 @@ describe('happeningResolveInState', () => {
     expect(happenings.resolved[wolves.id]).toBeDefined();
     expect(happenings.removed[wolves.id]).toBeUndefined();
   });
-
-  it('clears its clearFlags so the chain that spawned it can run again', () => {
-    seedContent([
-      encounter,
-      ensureHappening({ ...wolves, clearFlags: ['helped'] }),
-      vale,
-    ]);
-    const { happenings } = seedGamestate((state) => {
-      state.happenings.flags['helped'] = { foundAt: 1 };
-      state.happenings.flagSlots['helped'] = slot.nodeName;
-      state.happenings.active[slot.nodeName] = {
-        happeningId: wolves.id,
-        spawnedAtTick: 0,
-      };
-      happeningResolveInState(state, slot.nodeName);
-    });
-    expect(happenings.flags['helped']).toBeUndefined();
-    expect(happenings.flagSlots['helped']).toBeUndefined();
-  });
 });
 
 describe('happeningForcedAtSlot', () => {

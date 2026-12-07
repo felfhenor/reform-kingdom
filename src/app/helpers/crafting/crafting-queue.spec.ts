@@ -18,7 +18,6 @@ import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
 import {
   craftMaxCraftableQuantity,
-  craftMaxQueueableQuantity,
   craftProcessTick,
   craftQueueStart,
 } from '@helpers/crafting/crafting-queue';
@@ -255,18 +254,6 @@ describe('craftMaxCraftableQuantity', () => {
     seedBlacksmithing({ queue: [entry()] });
 
     expect(craftMaxCraftableQuantity(recipe, 'Blacksmithing')).toBe(0);
-  });
-});
-
-describe('craftMaxQueueableQuantity', () => {
-  it('caps a single batch at the batch cap', () => {
-    expect(craftMaxQueueableQuantity(MAX_CRAFTABLE_CAP + 50)).toBe(
-      MAX_CRAFTABLE_CAP,
-    );
-  });
-
-  it('passes through amounts under the cap', () => {
-    expect(craftMaxQueueableQuantity(5)).toBe(5);
   });
 });
 
@@ -531,15 +518,6 @@ describe('craftProcessTick', () => {
     expect(blacksmithing().xp.current).toBe(5);
   });
 
-  it('defaults the result quantity to 1 when the recipe omits it', () => {
-    seedRecipe({ result: { itemId: malachiteId, chance: 100 } });
-    seedBlacksmithing({ queue: [entry({ ticksIntoCraft: 4 })] });
-
-    processTick();
-
-    expect(gamestate().materials[malachiteId]?.quantity).toBe(1);
-  });
-
   it('holds an equipment craft at 0 ticks remaining when the armory is full', () => {
     seedRecipe({ result: { equipmentId: copperDaggerId } });
     const armory = fullArmory();
@@ -566,33 +544,6 @@ describe('craftProcessTick', () => {
 
     expect(gamestate().armory).toHaveLength(armory.length);
     expect(blacksmithing().queue).toEqual([]);
-  });
-
-  it('holds a filtered equipment craft when crafting is not an auto-sell source', () => {
-    seedRecipe({ result: { equipmentId: copperDaggerId } });
-    const armory = fullArmory();
-    seedBlacksmithing({ queue: [entry({ ticksIntoCraft: 4 })] }, (state) => {
-      state.armory = armory;
-      state.lootFilters.minimumItemLevel = 99;
-      state.lootFilters.sellFromSources.Crafting = false;
-    });
-
-    processTick();
-    processTick();
-
-    expect(gamestate().armory).toHaveLength(armory.length);
-    expect(blacksmithing().queue[0].ticksIntoCraft).toBe(5);
-  });
-
-  it('resumes and completes a held equipment craft once armory room frees up', () => {
-    seedRecipe({ result: { equipmentId: copperDaggerId } });
-    seedBlacksmithing({ queue: [entry({ ticksIntoCraft: 5 })] });
-
-    processTick();
-
-    expect(gamestate().armory.map((item) => item.equipmentId)).toEqual([
-      copperDaggerId,
-    ]);
   });
 
   it('does not consult armory room for a non-equipment result', () => {

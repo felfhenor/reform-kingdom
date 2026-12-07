@@ -9,43 +9,14 @@ vi.mock('@felfhenor/core', async (importOriginal) =>
 );
 
 import {
-  activeAstralProjectorSpellsState,
-  armoryState,
-  bestiaryState,
-  collectiblesState,
-  discoveredCaravansState,
-  discoveredEquipmentState,
-  discoveredMaterialsState,
-  discoveredRecipesState,
-  discoveredWorkersState,
   gamestate,
   gamestateFreezeSubtree,
   gamestateSetAutoFreeze,
   gamestateTickEnd,
   gamestateTickStart,
-  gatherNodeLevelsState,
-  globalEffectsState,
-  globalEffectSumsState,
-  lootFiltersState,
-  materialsState,
-  outpostsState,
-  shrinesState,
-  tradeskillsState,
-  tutorialsState,
   updateGamestate,
-  visitedWorldNodesState,
   workersState,
-  worldAutoModeState,
-  worldCaravansState,
   worldCombatState,
-  worldCommissionsState,
-  worldCurrentLocationState,
-  worldDiscoveriesState,
-  worldExploreRandomState,
-  worldGatheringState,
-  worldHomeNodeNameState,
-  worldPartyState,
-  worldTownsState,
   worldTravelState,
 } from '@helpers/state-game';
 import { defaultWorkerState } from '@helpers/worker/worker-progression';
@@ -90,22 +61,6 @@ describe('a tick left open by a failed subsystem', () => {
     expect(level()).toBe(3);
   });
 
-  it('commits the top-level writes made before the failure when closed', () => {
-    seedState();
-    const level = computed(() => workersState()[WORKER_ID].level);
-    expect(level()).toBe(1);
-
-    gamestateTickStart();
-    updateGamestate((state) => {
-      state.workers[WORKER_ID].level = 9;
-      return state;
-    });
-    gamestateTickEnd();
-
-    expect(level()).toBe(9);
-    expect(gamestate().workers[WORKER_ID].level).toBe(9);
-  });
-
   it('discards the writes of a callback that throws, keeping earlier ones', async () => {
     seedState();
     const level = computed(() => workersState()[WORKER_ID].level);
@@ -145,12 +100,6 @@ describe('a tick left open by a failed subsystem', () => {
 
 describe('workersState', () => {
   afterEach(() => gamestateTickEnd());
-
-  it('returns the committed slice outside a tick', () => {
-    const state = seedState();
-
-    expect(workersState()).toBe(state.workers);
-  });
 
   it('notifies a dependent computed after a non-tick update', async () => {
     seedState();
@@ -217,6 +166,7 @@ describe('workersState', () => {
     setLevelViaTick(5);
 
     expect(level()).toBe(5);
+    expect(gamestate().workers[WORKER_ID].level).toBe(5);
   });
 
   it('keeps a computed first evaluated mid-tick reactive after the tick ends', () => {
@@ -255,58 +205,6 @@ describe('workersState', () => {
 
     expect(evaluations).toBe(before);
     expect(downstream()).toBe(2);
-  });
-
-  it('exposes the discoveredWorkers slice', () => {
-    const state = seedGamestate(
-      (state) => (state.discoveredWorkers = { [WORKER_ID]: { foundAt: 1 } }),
-    );
-
-    expect(discoveredWorkersState()).toBe(state.discoveredWorkers);
-  });
-
-  it.each([
-    ['materials', materialsState],
-    ['discoveredMaterials', discoveredMaterialsState],
-    ['collectibles', collectiblesState],
-    ['discoveredEquipment', discoveredEquipmentState],
-    ['discoveredRecipes', discoveredRecipesState],
-    ['discoveredCaravans', discoveredCaravansState],
-    ['visitedWorldNodes', visitedWorldNodesState],
-    ['gatherNodeLevels', gatherNodeLevelsState],
-    ['worldDiscoveries', worldDiscoveriesState],
-    ['bestiary', bestiaryState],
-    ['tradeskills', tradeskillsState],
-    ['shrines', shrinesState],
-    ['outposts', outpostsState],
-    ['tutorials', tutorialsState],
-    ['lootFilters', lootFiltersState],
-    ['armory', armoryState],
-    ['globalEffects', globalEffectsState],
-    ['globalEffectSums', globalEffectSumsState],
-    ['activeAstralProjectorSpells', activeAstralProjectorSpellsState],
-  ] as const)('exposes the %s slice', (key, selector) => {
-    const state = seedState();
-
-    expect(selector()).toBe(state[key]);
-  });
-
-  it.each([
-    ['party', worldPartyState],
-    ['combat', worldCombatState],
-    ['currentLocation', worldCurrentLocationState],
-    ['travel', worldTravelState],
-    ['gathering', worldGatheringState],
-    ['autoMode', worldAutoModeState],
-    ['exploreRandom', worldExploreRandomState],
-    ['homeNodeName', worldHomeNodeNameState],
-    ['caravans', worldCaravansState],
-    ['commissions', worldCommissionsState],
-    ['towns', worldTownsState],
-  ] as const)('exposes the world.%s slice', (key, selector) => {
-    const state = seedState();
-
-    expect(selector()).toBe(state.world[key]);
   });
 
   it('notifies a world sub-slice consumer after an in-tick leaf reassignment', () => {

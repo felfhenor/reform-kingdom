@@ -12,11 +12,8 @@ function withBonus(bonus: number, craftTime: number) {
 }
 
 describe('recipeCraftTime', () => {
-  it('returns the base time with no bonus', () => {
-    expect(withBonus(0, 60)).toBe(60);
-  });
-
   it('scales by the bonus, rounded to whole ticks', () => {
+    expect(withBonus(0, 60)).toBe(60);
     expect(withBonus(-0.5, 60)).toBe(30);
     expect(withBonus(-0.5, 5)).toBe(3);
     expect(withBonus(0.5, 60)).toBe(90);

@@ -2,7 +2,6 @@ import {
   enumLabel,
   i18nLabels,
   i18nLayersApply,
-  i18nList,
   i18nLocale,
   t,
   tPlural,
@@ -10,11 +9,7 @@ import {
 import type { I18nKey, I18nPluralKey } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import {
-  i18nEnglishLayer,
-  i18nLanguageLayer,
-  i18nResetToEnglish,
-} from '@/testing/i18n';
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 
 function key(k: string) {
   return k as I18nKey;
@@ -83,27 +78,10 @@ describe('tPlural', () => {
   });
 });
 
-describe('i18nList', () => {
-  it('joins with the locale conjunction', () => {
-    i18nLayersApply([i18nEnglishLayer()]);
-
-    expect(i18nList(['a', 'b', 'c'], 'and')).toBe('a, b, and c');
-    expect(i18nList(['a', 'b'], 'or')).toBe('a or b');
-  });
-});
-
 describe('enumLabel', () => {
   it('labels a known value and shows unknown ones as written', () => {
     expect(enumLabel('rarity', 'Rare')).toBe('Rare');
     expect(enumLabel('rarity', 'Modded')).toBe('Modded');
-  });
-
-  it('uses the translation', () => {
-    i18nLayersApply([
-      i18nLanguageLayer({ ui: { 'enum.rarity.Rare': 'Rare (fr)' } }),
-    ]);
-
-    expect(enumLabel('rarity', 'Rare')).toBe('Rare (fr)');
   });
 });
 

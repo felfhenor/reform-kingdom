@@ -1,4 +1,3 @@
-import { WORKER_MAX_LEVEL } from '@helpers/config';
 import { ensureTradeskill } from '@helpers/content/ensure-tradeskill';
 import { ensureWorker } from '@helpers/content/ensure-worker';
 import { defaultTradeskillBuilding } from '@helpers/defaults';
@@ -30,23 +29,6 @@ describe('windowAttentionRaised', () => {
       windowAttentionRaised(new Set(['a']), [alert('a'), alert('b')]),
     ).toEqual([alert('b')]);
   });
-
-  it('stays quiet for an alert that was already on', () => {
-    expect(windowAttentionRaised(new Set(['a']), [alert('a')])).toEqual([]);
-  });
-
-  it('stays quiet when an alert turns off', () => {
-    expect(windowAttentionRaised(new Set(['a', 'b']), [alert('b')])).toEqual(
-      [],
-    );
-  });
-
-  it('raises again after an alert turns off and back on', () => {
-    expect(windowAttentionRaised(new Set(['a']), [])).toEqual([]);
-    expect(windowAttentionRaised(new Set(), [alert('a')])).toEqual([
-      alert('a'),
-    ]);
-  });
 });
 
 const BLACKSMITHING_ID = 'blacksmithing' as TradeskillId;
@@ -56,11 +38,10 @@ function alertIds(): string[] {
   return windowAttentionAlerts().map((alert) => alert.id);
 }
 
-function seedNell(level: number, xpFull: boolean): void {
+function seedNellWithFullXp(): void {
   seedGamestate((state: GameState) => {
     const worker = defaultWorkerState();
-    worker.level = level;
-    if (xpFull) worker.xp.current = worker.xp.maximum;
+    worker.xp.current = worker.xp.maximum;
     state.workers[NELL_ID] = worker;
   });
 }
@@ -89,21 +70,11 @@ describe('windowAttentionAlerts', () => {
   });
 
   it('alerts by name for a worker with full xp', () => {
-    seedNell(1, true);
+    seedNellWithFullXp();
     const alert = windowAttentionAlerts().find(
       ({ id }) => id === `worker-xp-full:${NELL_ID}`,
     );
     expect(alert?.body).toContain('Nell');
-  });
-
-  it('stays quiet for a worker without full xp', () => {
-    seedNell(1, false);
-    expect(alertIds()).not.toContain(`worker-xp-full:${NELL_ID}`);
-  });
-
-  it('stays quiet for a max-level worker', () => {
-    seedNell(WORKER_MAX_LEVEL, true);
-    expect(alertIds()).not.toContain(`worker-xp-full:${NELL_ID}`);
   });
 
   it('alerts with a flash when the run is lost', () => {

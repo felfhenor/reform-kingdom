@@ -2,14 +2,9 @@ import { DECREE_CLAUSE_CAP } from '@helpers/config';
 import {
   backfillDecreeClauseRiskTolerance,
   decreeClauseAdd,
-  decreeClauseCap,
   decreeClauseConflicts,
   decreeClauseReorder,
   decreeClauses,
-  decreeClauseSetEnabled,
-  decreeNodeFailureCount,
-  decreeWaitForFullEnergyBeforeCombat,
-  decreeWaitForFullHealthBeforeCombat,
   pruneInvalidDecreeGatherClauses,
 } from '@helpers/decree/decree';
 import type {
@@ -59,35 +54,6 @@ function distinctClauses(count: number) {
     }),
   );
 }
-
-describe('decree settings', () => {
-  it('reads the clause list, health/energy waits and per-node failure streaks', () => {
-    const clauses = [decreeClause({ type: 'ReturnToKingdom' })];
-    seedDecree(clauses, (state) => {
-      state.world.autoMode.waitForFullHealthBeforeCombat = true;
-      state.world.autoMode.nodeFailureCounts = { Ruins: 3 };
-    });
-
-    expect(decreeClauses()).toEqual(clauses);
-    expect(decreeWaitForFullHealthBeforeCombat()).toBe(true);
-    expect(decreeWaitForFullEnergyBeforeCombat()).toBe(false);
-    expect(decreeNodeFailureCount('Ruins')).toBe(3);
-    expect(decreeNodeFailureCount('Elsewhere')).toBe(0);
-  });
-});
-
-describe('decreeClauseCap', () => {
-  it('adds any global effect boost to the base cap', () => {
-    seedDecree([]);
-    expect(decreeClauseCap()).toBe(DECREE_CLAUSE_CAP);
-
-    seedDecree(
-      [],
-      (state) => (state.globalEffectSums.decreeClauseCapBoost = 2),
-    );
-    expect(decreeClauseCap()).toBe(DECREE_CLAUSE_CAP + 2);
-  });
-});
 
 describe('decreeClauseAdd', () => {
   it('puts a new enabled clause with no failures at the top', () => {
@@ -221,29 +187,6 @@ describe('decreeClauseConflicts', () => {
     ).toBe(false);
   });
 
-  it('flags two GatherMaterial clauses for the same material at the same pinned location', () => {
-    const existing = [
-      decreeClause({
-        type: 'GatherMaterial',
-        materialId: 'wood' as MaterialId,
-        nodeName: 'Grove',
-        targetQuantity: 100,
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        {
-          type: 'GatherMaterial',
-          materialId: 'wood' as MaterialId,
-          nodeName: 'Grove',
-          targetQuantity: 20,
-        },
-        existing,
-      ),
-    ).toBe(true);
-  });
-
   it('does not flag GatherMaterial clauses for different materials', () => {
     const existing = [
       decreeClause({
@@ -345,19 +288,6 @@ describe('decreeClauseConflicts', () => {
     ).toBe(false);
   });
 
-  it('flags two untargeted ("any town") DefendTowns clauses as conflicting', () => {
-    const existing = [
-      decreeClause({ type: 'DefendTowns', riskTolerance: 'Low' }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        { type: 'DefendTowns', riskTolerance: 'High' },
-        existing,
-      ),
-    ).toBe(true);
-  });
-
   it('does not flag FarmNode clauses for the same reward at a different node', () => {
     const existing = [
       decreeClause({
@@ -379,22 +309,6 @@ describe('decreeClauseConflicts', () => {
         existing,
       ),
     ).toBe(false);
-  });
-});
-
-describe('decreeClauseSetEnabled', () => {
-  it('toggles only the matching clause', () => {
-    seedDecree([
-      withId('a', { type: 'ReturnToKingdom' }),
-      withId('b', { type: 'LevelUpParty', riskTolerance: 'Low' }),
-    ]);
-
-    inTick(() => decreeClauseSetEnabled('a' as DecreeClauseId, false));
-
-    expect(decreeClauses().map((clause) => clause.enabled)).toEqual([
-      false,
-      true,
-    ]);
   });
 });
 

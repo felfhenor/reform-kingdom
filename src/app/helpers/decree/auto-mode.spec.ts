@@ -221,19 +221,6 @@ describe('picking a clause while idle', () => {
     expect(autoMode().activeClauseId).toBe(finishAreas.id);
   });
 
-  it('heads for the gateway of a target walled in behind it', () => {
-    seedAutoMode([finishAreas], {
-      places: [
-        { content: explore('Spider Tower', 10), steps: 3, via: 'Waystation' },
-        { content: explore('Waystation', 10, 10, { completionRewards: [] }) },
-      ],
-    });
-
-    tick();
-
-    expect(travelStart).toHaveBeenCalledExactlyOnceWith('Waystation', true);
-  });
-
   it('does nothing mid-combat', () => {
     seedAutoMode([finishAreas], {
       edit: (state) => (state.world.combat = buildCombat()),

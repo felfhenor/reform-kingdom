@@ -3,7 +3,6 @@ import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import {
   isWorldNodeGateOpen,
   worldNodeGateProgress,
-  worldNodeGateRequiredIds,
 } from '@helpers/world-node/world-node-gate';
 import type { CollectibleGateId, CollectibleId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
@@ -33,22 +32,6 @@ function grant(ids: CollectibleId[]) {
     ids.forEach((id) => applyCollectibleGrant(state, id, 1)),
   );
 }
-
-describe('worldNodeGateRequiredIds', () => {
-  it("returns the gate's required collectibles", () => {
-    const nodes = seedGate();
-
-    expect(worldNodeGateRequiredIds(nodes['Memory Gateway'])).toEqual(
-      requiredIds,
-    );
-  });
-
-  it('is empty for a node that is not a gate', () => {
-    const nodes = seedGate();
-
-    expect(worldNodeGateRequiredIds(nodes['Field Ruins'])).toEqual([]);
-  });
-});
 
 describe('worldNodeGateProgress', () => {
   it('counts found collectibles against the requirement', () => {

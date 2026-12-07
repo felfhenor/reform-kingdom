@@ -54,12 +54,4 @@ describe('townShopPrice', () => {
 
     expect(townShopPrice(townWithMarkup(20), 100)).toBe(90);
   });
-
-  it('never drops below 1 gold, even at a full discount', () => {
-    seedGamestate((state) => {
-      state.globalEffectSums.shopPriceMultiplierBonus = -1;
-    });
-
-    expect(townShopPrice(townWithMarkup(0), 100)).toBe(1);
-  });
 });

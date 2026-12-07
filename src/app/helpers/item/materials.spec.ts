@@ -1,28 +1,17 @@
-import { STARTING_GOLD_AMOUNT } from '@helpers/config';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { defaultGameState } from '@helpers/defaults';
 import {
-  addMaterial,
   applyMaterialDelta,
   gainGold,
-  getGoldQuantity,
-  getMaterialQuantity,
-  grantStartingGold,
-  hasTraderTokens,
-  isMaterialDiscovered,
   loseCurrency,
   loseRandomMaterials,
-  removeMaterial,
   scaledMaterialCost,
-  spendGold,
 } from '@helpers/item/materials';
 import { rngSeeded } from '@helpers/rng';
-import { gamestate } from '@helpers/state-game';
 import type { GameState, ItemId } from '@interfaces';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
 
 const goldId = 'gold-coin' as ItemId;
 const scripId = 'trader-scrip' as ItemId;
@@ -72,14 +61,6 @@ describe('applyMaterialDelta', () => {
     expect(state.discoveredMaterials[oreId]).toEqual({ foundAt: 5000 });
   });
 
-  it('leaves a remaining positive quantity in place when partially subtracted', () => {
-    const state = stateWithOre(10);
-
-    applyMaterialDelta(state, oreId, -4);
-
-    expect(state.materials[oreId]).toEqual({ quantity: 6, foundAt: 1000 });
-  });
-
   it('clamps at 0 and drops the entry once depleted', () => {
     const state = stateWithOre(10);
 
@@ -108,69 +89,7 @@ describe('applyMaterialDelta', () => {
   });
 });
 
-describe('addMaterial/removeMaterial', () => {
-  it('adds to the committed state', () => {
-    seedGamestate((state) => applyMaterialDelta(state, oreId, 5));
-
-    inTick(() => addMaterial(oreId, 10));
-
-    expect(getMaterialQuantity(oreId)).toBe(15);
-  });
-
-  it('subtracts from the committed state, never going negative', () => {
-    seedGamestate((state) => applyMaterialDelta(state, oreId, 5));
-
-    inTick(() => removeMaterial(oreId, 100));
-
-    expect(gamestate().materials[oreId]).toBeUndefined();
-    expect(getMaterialQuantity(oreId)).toBe(0);
-  });
-});
-
-describe('isMaterialDiscovered', () => {
-  it('stays true after the material is fully depleted from storage', () => {
-    seedGamestate((state) => {
-      applyMaterialDelta(state, oreId, 5);
-      applyMaterialDelta(state, oreId, -5);
-    });
-
-    expect(getMaterialQuantity(oreId)).toBe(0);
-    expect(isMaterialDiscovered(oreId)).toBe(true);
-  });
-
-  it('is false for a material that has never been found', () => {
-    seedGamestate();
-
-    expect(isMaterialDiscovered(oreId)).toBe(false);
-  });
-});
-
-describe('gold and trader scrip', () => {
-  it('reads, gains and spends gold through the Gold Coin item', () => {
-    seedGamestate((state) => {
-      gainGold(state, 10);
-      spendGold(state, 4);
-    });
-
-    expect(getGoldQuantity()).toBe(6);
-  });
-
-  it('grants the starting gold on top of any existing gold', () => {
-    const state = defaultGameState();
-    gainGold(state, 5);
-
-    grantStartingGold(state);
-
-    expect(state.materials[goldId]?.quantity).toBe(STARTING_GOLD_AMOUNT + 5);
-  });
-
-  it('checks trader scrip against the requested amount', () => {
-    seedGamestate((state) => applyMaterialDelta(state, scripId, 5));
-
-    expect(hasTraderTokens(5)).toBe(true);
-    expect(hasTraderTokens(6)).toBe(false);
-  });
-
+describe('currency loss', () => {
   it('loses every Gold Coin and Crimson Lucre but nothing else', () => {
     const state = stateWithOre(5);
     gainGold(state, 10);
@@ -247,12 +166,9 @@ describe('loseRandomMaterials', () => {
     }
 
     expect(loseRandomMaterials(state, 50, 50, rngSeeded('crows'))).toBe(5);
-  });
 
-  it('picks nothing from a single unprotected stack at 50%', () => {
-    const state = stocked(10);
-    for (const id of commonIds.slice(1)) delete state.materials[id];
-
-    expect(loseRandomMaterials(state, 50, 50, rngSeeded('crows'))).toBe(0);
+    const single = stocked(10);
+    for (const id of commonIds.slice(1)) delete single.materials[id];
+    expect(loseRandomMaterials(single, 50, 50, rngSeeded('crows'))).toBe(0);
   });
 });

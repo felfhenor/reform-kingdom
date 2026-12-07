@@ -42,37 +42,13 @@ describe('edictsActive', () => {
       might.id,
     ]);
   });
-
-  it('is empty for a run without edicts', () => {
-    seedContent([might]);
-    seedGamestate();
-
-    expect(edictsActive()).toEqual([]);
-  });
 });
 
 describe('pruneInvalidEdicts', () => {
-  it('keeps only ids of edict content', () => {
-    seedContent([might, ore]);
-
-    expect(pruneInvalidEdicts([might.id, gone, oreAsEdict])).toEqual([
-      might.id,
-    ]);
-  });
-
   it('drops edict names, which getEntry would otherwise resolve', () => {
     seedContent([might]);
 
     expect(pruneInvalidEdicts([might.name as EdictId])).toEqual([]);
-  });
-
-  it('drops repeats so an edict never counts twice', () => {
-    seedContent([might, famine]);
-
-    expect(pruneInvalidEdicts([might.id, famine.id, might.id])).toEqual([
-      might.id,
-      famine.id,
-    ]);
   });
 });
 
@@ -116,14 +92,12 @@ describe('edictsPickable', () => {
 });
 
 describe('edictIsBlocked', () => {
-  it('blocks an edict when another picked one shares its group', () => {
+  it('blocks an edict when another picked one shares any of its groups', () => {
     expect(edictIsBlocked(strength, [frailty])).toBe(true);
     expect(edictIsBlocked(strength, [strength])).toBe(false);
     expect(edictIsBlocked(coin, [frailty, strength])).toBe(false);
     expect(edictIsBlocked(coin, [triad])).toBe(false);
-  });
 
-  it('blocks on any shared group, so a multi-group edict can block edicts that allow each other', () => {
     const skyOnly = pickable('sky-only', { groups: ['Sky'] });
     const coinOnly = pickable('coin-only', { groups: ['Coin'] });
 

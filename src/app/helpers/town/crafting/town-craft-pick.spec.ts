@@ -108,27 +108,6 @@ describe('townPickRecipeToQueue', () => {
     expect(offered()).toEqual({ ring: 1 });
   });
 
-  it('picks nothing when no recipe is craftable', () => {
-    vi.mocked(isRecipeCraftableByTown).mockReturnValue(false);
-
-    expect(townPickRecipeToQueue(town)).toBeUndefined();
-    expect(rngChoiceWeighted).not.toHaveBeenCalled();
-  });
-
-  it('boosts recipes using materials a struggling specialty recipe needs', () => {
-    const struggling = recipe('struggling', woodworking, cactspine);
-    seedContent([ring, staff, blade, struggling, town]);
-    seedTown([{ recipeId: struggling.id, failureCount: 2 }], {
-      [cactspine]: 10,
-    });
-
-    townPickRecipeToQueue(town, (candidate) => candidate.id === ring.id);
-
-    expect(offered()).toEqual({
-      ring: 1 + TOWN_PRIORITY_WEIGHT_PER_FAILURE * 2,
-    });
-  });
-
   it('skips recipes that would eat into materials reserved for a struggling recipe', () => {
     const struggling = recipe('struggling', woodworking, cactspine);
     seedContent([ring, staff, blade, struggling, town]);

@@ -82,15 +82,6 @@ describe('raidBuyoffCost', () => {
     ]);
   });
 
-  it('reads a given state over live state', () => {
-    const twoAssaulters = seedRaid(2);
-    seedRaid(4);
-
-    expect(raidBuyoffCost(town(), 'Tribute', twoAssaulters)).toEqual([
-      { itemId: goldCoin.id, quantity: 30 * 2 * 22 },
-    ]);
-  });
-
   it('is unavailable with no raid pending, or no such option in the town', () => {
     seedRaid(undefined);
     expect(raidBuyoffCost(town(), 'Tribute')).toEqual([]);

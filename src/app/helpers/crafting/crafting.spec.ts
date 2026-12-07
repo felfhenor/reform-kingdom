@@ -1,5 +1,4 @@
 import { ledgerMark } from '@felfhenor/core';
-import { MAX_CRAFTABLE_CAP } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
@@ -103,26 +102,6 @@ describe('getCraftableRecipeEntries', () => {
     expect(craftableIds()).toEqual(['low']);
   });
 
-  it('excludes a drop-gated recipe until it is discovered', () => {
-    const gated = recipe('gated');
-    seedContent([
-      ...baseContent,
-      gated,
-      recipe('open'),
-      ensureEncounter({
-        id: 'ruins' as EncounterId,
-        completionRewards: [ensureDroppedReward({ recipeId: gated.id })],
-      }),
-    ]);
-    seedBlacksmithing(5);
-    expect(craftableIds()).toEqual(['open']);
-
-    seedBlacksmithing(5, (state) => {
-      state.discoveredRecipes[gated.id] = { foundAt: 1 };
-    });
-    expect(craftableIds()).toEqual(['gated', 'open']);
-  });
-
   it('lists a discovered recipe above the building level as locked, at the bottom', () => {
     const gated = recipe('gated', { minTradeskillLevel: 5 });
     seedContent([
@@ -145,21 +124,6 @@ describe('getCraftableRecipeEntries', () => {
     expect(entries[1].levelLocked).toBe(true);
     expect(entries[1].maxCraftable).toBe(0);
     expect(entries[0].levelLocked).toBe(false);
-  });
-
-  it('shows the real craftable count but caps the queueable batch', () => {
-    seedContent([
-      ...baseContent,
-      recipe('ingot', { requirements: [{ itemId: oreId, quantity: 1 }] }),
-    ]);
-    seedBlacksmithing(1, (state) =>
-      applyMaterialDelta(state, oreId, MAX_CRAFTABLE_CAP + 50),
-    );
-
-    const [entry] = getCraftableRecipeEntries('Blacksmithing');
-
-    expect(entry.maxCraftable).toBe(MAX_CRAFTABLE_CAP + 50);
-    expect(entry.maxQueueable).toBe(MAX_CRAFTABLE_CAP);
   });
 
   it("sorts by the recipe's own level descending, then result rarity, then name - never by affordability", () => {

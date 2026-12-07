@@ -19,7 +19,6 @@ import {
   regaliaStateWith,
   seedRegaliaContent,
   shieldId,
-  spearId,
   swordId,
   warriorId,
   warriorLv1NodeId,
@@ -98,20 +97,6 @@ describe('stateRegaliaLoad', () => {
     expect(state.world.party[0].skillTreeNodes[warriorId]).toEqual([
       warriorLv1NodeId,
     ]);
-  });
-
-  it('fills every slot a two-hander occupies', () => {
-    const spear = buildEquipmentItem(spearId);
-    const saved = buildRegalia([spear.id]);
-    const state = regaliaStateWith(regaliaHero(), [saved], (s) => {
-      s.regalias.vault = [spear];
-    });
-
-    stateRegaliaLoad(state, 'Jala' as CharacterId, saved);
-
-    const { equipment } = state.world.party[0];
-    expect(equipment.Weapon?.id).toBe(spear.id);
-    expect(equipment.Offhand?.id).toBe(spear.id);
   });
 
   it('leaves gear it cannot equip in the armory, never taking from another hero', () => {

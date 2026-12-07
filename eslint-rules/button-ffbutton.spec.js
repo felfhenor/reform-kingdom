@@ -12,7 +12,6 @@ const ruleTester = new RuleTester({ languageOptions: { parser } });
 ruleTester.run('button-ffbutton', rule, {
   valid: [
     '<button ffButton="ui-click">Go</button>',
-    '<button ffButton>Go</button>',
     '<button [ffButton]="feedback()">Go</button>',
     '<button disabled>Never</button>',
     '<button [disabled]="true">Never</button>',

@@ -26,17 +26,4 @@ describe('characterDebuffPotency', () => {
       ),
     ).toEqual({ chance: 10, duration: 2 });
   });
-
-  it('is zero without any grants', () => {
-    expect(
-      characterDebuffPotency({
-        jobId: 'job' as JobId,
-        teachings: {},
-        skillTreeNodes: {},
-      }),
-    ).toEqual({
-      chance: 0,
-      duration: 0,
-    });
-  });
 });

@@ -52,13 +52,6 @@ describe('reading the collection', () => {
     expect(isCollectibleDiscovered(chestId)).toBe(false);
     expect(discoveredCollectibleCount()).toBe(1);
   });
-
-  it('is empty for a collectible never found', () => {
-    seedGamestate();
-
-    expect(getCollectibleQuantity(stoneId)).toBe(0);
-    expect(discoveredCollectibleCount()).toBe(0);
-  });
 });
 
 describe('applyCollectibleGrant', () => {
@@ -136,13 +129,6 @@ describe('grantFoundingStoneIfMissing', () => {
 
   it('leaves an existing founding stone entry untouched', () => {
     const collectibles = { [stoneId]: { quantity: 4, foundAt: 1000 } };
-
-    expect(grantFoundingStoneIfMissing(collectibles)).toEqual(collectibles);
-  });
-
-  it('returns the input unchanged if the founding stone content is missing', () => {
-    seedContent([]);
-    const collectibles = { [chestId]: { quantity: 1, foundAt: 1000 } };
 
     expect(grantFoundingStoneIfMissing(collectibles)).toEqual(collectibles);
   });

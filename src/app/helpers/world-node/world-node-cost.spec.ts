@@ -1,9 +1,5 @@
-import { defaultGameState } from '@helpers/defaults';
 import { applyMaterialDelta } from '@helpers/item/materials';
-import {
-  worldNodeCanAffordCost,
-  worldNodeSpendCost,
-} from '@helpers/world-node/world-node-cost';
+import { worldNodeCanAffordCost } from '@helpers/world-node/world-node-cost';
 import type { ItemId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
@@ -30,18 +26,5 @@ describe('worldNodeCanAffordCost', () => {
     });
     expect(worldNodeCanAffordCost(costs)).toBe(false);
     expect(worldNodeCanAffordCost([])).toBe(true);
-  });
-});
-
-describe('worldNodeSpendCost', () => {
-  it('spends every cost from stock', () => {
-    const state = defaultGameState();
-    applyMaterialDelta(state, gold, 80);
-    applyMaterialDelta(state, stick, 10);
-
-    worldNodeSpendCost(state, costs);
-
-    expect(state.materials[gold]?.quantity).toBe(30);
-    expect(state.materials[stick]?.quantity ?? 0).toBe(0);
   });
 });

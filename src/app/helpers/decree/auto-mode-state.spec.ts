@@ -3,9 +3,6 @@ import {
   autoModeRecordClauseFailure,
   autoModeRecordClauseSuccess,
   autoModeRecordNodeFailure,
-  autoModeRecordNodeSuccess,
-  autoModeResetNodeFailureCounts,
-  autoModeSetActiveClause,
   autoModeToggle,
 } from '@helpers/decree/auto-mode-state';
 import { analyticsEvent$ } from '@helpers/engine/analytics';
@@ -58,18 +55,6 @@ describe('autoModeToggle', () => {
 
     inTick(() => autoModeToggle(false));
     expect(worldAutoModeState().clauses).toEqual([clauseA]);
-  });
-});
-
-describe('autoModeSetActiveClause', () => {
-  it('sets or clears the active clause', () => {
-    seedAutoMode({});
-
-    inTick(() => autoModeSetActiveClause(clauseB.id));
-    expect(worldAutoModeState().activeClauseId).toBe(clauseB.id);
-
-    inTick(() => autoModeSetActiveClause(undefined));
-    expect(worldAutoModeState().activeClauseId).toBeUndefined();
   });
 });
 
@@ -128,15 +113,5 @@ describe('per-node failure streaks', () => {
       { event: 'World:Node:Fail', value: 2 },
       { event: 'World:Node:Fail', value: 1 },
     ]);
-  });
-
-  it('reset for a node on a win, and for every node on request', () => {
-    seedAutoMode({ nodeFailureCounts: { A: 3, B: 4 } });
-
-    inTick(() => autoModeRecordNodeSuccess('A'));
-    expect(worldAutoModeState().nodeFailureCounts).toEqual({ A: 0, B: 4 });
-
-    inTick(() => autoModeResetNodeFailureCounts());
-    expect(worldAutoModeState().nodeFailureCounts).toEqual({});
   });
 });

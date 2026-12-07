@@ -18,30 +18,24 @@ function nodeOfType(type: WorldNodeType): WorldNodeEntry {
 }
 
 describe('worldNodeLevelRange', () => {
-  it("reads the level range from the matching encounter's data", () => {
+  it("reads the matching encounter's or gathering's range, or none without content", () => {
+    expect(worldNodeLevelRange(nodeOfType('ExploreNode'))).toBeUndefined();
+
     seedContent([
       ensureEncounter({ name: nodeName, levelRange: { min: 2, max: 5 } }),
     ]);
-
     expect(worldNodeLevelRange(nodeOfType('ExploreNode'))).toEqual({
       min: 2,
       max: 5,
     });
-  });
 
-  it("reads the level range from the matching gathering's data", () => {
     seedContent([
       ensureGathering({ name: nodeName, levelRange: { min: 4, max: 9 } }),
     ]);
-
     expect(worldNodeLevelRange(nodeOfType('GatherNode'))).toEqual({
       min: 4,
       max: 9,
     });
-  });
-
-  it('returns undefined when there is no matching content', () => {
-    expect(worldNodeLevelRange(nodeOfType('ExploreNode'))).toBeUndefined();
   });
 
   it("collapses a town's single level into a min-max range", () => {

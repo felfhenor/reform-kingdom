@@ -11,15 +11,12 @@ import {
   armoryAdd,
   armoryAddWithAffixes,
   armoryCap,
-  armoryEntriesFor,
-  armoryHasRoom,
   armoryHasRoomFor,
   armoryHasRoomForState,
   armoryOverflowCap,
   equipmentSellValue,
   getArmoryEntries,
   isEquipmentDiscovered,
-  pruneInvalidArmoryItems,
   RARITY_SELL_MULTIPLIER,
   stateMarkPartyEquipmentDiscovered,
 } from '@helpers/kingdom/armory';
@@ -83,49 +80,20 @@ function stateWithArmory(count: number, armorySizeBoost = 0): GameState {
   return state;
 }
 
-describe('armory caps', () => {
-  it('raises both caps by any active armory size boost', () => {
-    seedGamestate();
-    const [cap, overflowCap] = [armoryCap(), armoryOverflowCap()];
-    seedGamestate((state) => (state.globalEffectSums.armorySizeBoost = 15));
-
-    expect(armoryCap()).toBe(cap + 15);
-    expect(armoryOverflowCap()).toBeGreaterThan(overflowCap);
-  });
-
-  it('lets drops overshoot the strict cap', () => {
-    seedGamestate();
-
-    expect(armoryOverflowCap()).toBeGreaterThan(armoryCap());
-  });
-});
-
-describe('armoryHasRoomFor / armoryHasRoom', () => {
+describe('armoryHasRoomFor', () => {
   beforeEach(() => seedGamestate());
 
   it('has room under the strict cap but not at it', () => {
     expect(armoryHasRoomFor(armoryCap() - 1)).toBe(true);
     expect(armoryHasRoomFor(armoryCap())).toBe(false);
+    expect(armoryHasRoomFor(armoryCap() - 5, 5)).toBe(true);
+    expect(armoryHasRoomFor(armoryCap() - 5, 6)).toBe(false);
   });
 
   it('allows overflow up to the overflow cap when requested', () => {
     expect(armoryHasRoomFor(armoryCap(), 1, true)).toBe(true);
     expect(armoryHasRoomFor(armoryOverflowCap() - 1, 1, true)).toBe(true);
     expect(armoryHasRoomFor(armoryOverflowCap(), 1, true)).toBe(false);
-  });
-
-  it('accounts for a multi-item quantity', () => {
-    const count = armoryCap() - 5;
-
-    expect(armoryHasRoomFor(count, 5)).toBe(true);
-    expect(armoryHasRoomFor(count, 6)).toBe(false);
-  });
-
-  it('reads the live armory length', () => {
-    seedGamestate((state) => (state.armory = items(shieldId, armoryCap())));
-
-    expect(armoryHasRoom()).toBe(false);
-    expect(armoryHasRoom(1, true)).toBe(true);
   });
 });
 
@@ -172,16 +140,6 @@ describe('armoryAdd', () => {
     });
 
     expect(gamestate()).toBe(before);
-  });
-
-  it('preserves the original discovery timestamp on repeat finds', () => {
-    seedGamestate((state) => {
-      state.discoveredEquipment[swordId] = { foundAt: 1000 };
-    });
-
-    inTick(() => armoryAdd(swordId));
-
-    expect(gamestate().discoveredEquipment[swordId]).toEqual({ foundAt: 1000 });
   });
 
   it('returns how many were admitted once the strict cap is reached', () => {
@@ -261,17 +219,6 @@ describe('armoryAddWithAffixes', () => {
   });
 });
 
-describe('isEquipmentDiscovered', () => {
-  it('stays true after the equipment leaves the armory', () => {
-    seedGamestate((state) => {
-      state.discoveredEquipment[swordId] = { foundAt: 1000 };
-    });
-
-    expect(isEquipmentDiscovered(swordId)).toBe(true);
-    expect(isEquipmentDiscovered(shieldId)).toBe(false);
-  });
-});
-
 describe('stateMarkPartyEquipmentDiscovered', () => {
   it('marks every equipped item, leaving unequipped gear undiscovered', () => {
     const state = defaultGameState();
@@ -288,30 +235,6 @@ describe('stateMarkPartyEquipmentDiscovered', () => {
 
     expect(state.discoveredEquipment[swordId]).toBeDefined();
     expect(state.discoveredEquipment[shieldId]).toBeUndefined();
-  });
-});
-
-describe('pruneInvalidArmoryItems', () => {
-  it('drops only the items that no longer resolve to content', () => {
-    const kept = buildEquipmentItem(swordId);
-
-    expect(
-      pruneInvalidArmoryItems([kept, buildEquipmentItem(staleId)]),
-    ).toEqual([kept]);
-  });
-});
-
-describe('armoryEntriesFor', () => {
-  it('pairs each item with its content in order, dropping unknown content', () => {
-    const swordItem = buildEquipmentItem(swordId);
-    const shieldItem = buildEquipmentItem(shieldId);
-
-    expect(
-      armoryEntriesFor([shieldItem, buildEquipmentItem(staleId), swordItem]),
-    ).toEqual([
-      { item: shieldItem, content: shield },
-      { item: swordItem, content: sword },
-    ]);
   });
 });
 

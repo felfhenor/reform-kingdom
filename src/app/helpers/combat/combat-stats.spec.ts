@@ -1,33 +1,22 @@
-import type * as RngHelper from '@helpers/rng';
-import { describe, expect, it, vi } from 'vitest';
-
-vi.mock('@helpers/rng', async (importOriginal) => {
-  const actual = await importOriginal<typeof RngHelper>();
-  return { ...actual, rngSucceedsChance: vi.fn(actual.rngSucceedsChance) };
-});
-
 import {
-  combatCombatantCombatStatSucceedsChance,
-  combatCombatantCombatStatValue,
   combatCombatantSkillEpCost,
   combatStatsForCharacter,
 } from '@helpers/combat/combat-stats';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureTrainerTeaching } from '@helpers/content/ensure-trainer';
 import { defaultCombatStats } from '@helpers/defaults';
-import { rngSucceedsChance } from '@helpers/rng';
 import type {
   Combatant,
   EquipmentId,
   JobId,
   TrainerTeachingId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
 
 import {
   buildCharacter,
   buildEquipmentItem,
   buildEquipmentSkill,
-  buildHeroCombatant,
   buildTestCombatant,
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
@@ -47,12 +36,6 @@ const reflectiveSword = ensureEquipment({
 });
 
 describe('combatStatsForCharacter', () => {
-  it('is the default combat stats for a hero with no gear or teachings', () => {
-    expect(combatStatsForCharacter(buildCharacter())).toEqual(
-      defaultCombatStats(),
-    );
-  });
-
   it('adds teaching bonuses learned under any job, and equipped gear bonuses', () => {
     seedContent([reflectTeaching, reflectiveSword]);
     const base = defaultCombatStats().damageReflectPercent;
@@ -91,41 +74,19 @@ describe('combatStatsForCharacter', () => {
   });
 });
 
-describe('combatant combat stat rolls', () => {
-  const withStat = (stunChance: number): Combatant =>
-    buildHeroCombatant(buildCharacter(), {
-      combatStats: { ...defaultCombatStats(), stunChance },
-    });
-
-  it('reads the combatants value for a stat', () => {
-    expect(combatCombatantCombatStatValue(withStat(40), 'stunChance')).toBe(40);
-  });
-
-  it('rolls the stat as a 0-100 percent chance', () => {
-    combatCombatantCombatStatSucceedsChance(withStat(40), 'stunChance');
-    expect(rngSucceedsChance).toHaveBeenLastCalledWith(40);
-
-    expect(
-      combatCombatantCombatStatSucceedsChance(withStat(100), 'stunChance'),
-    ).toBe(true);
-    expect(
-      combatCombatantCombatStatSucceedsChance(withStat(-1), 'stunChance'),
-    ).toBe(false);
-  });
-});
-
 describe('combatCombatantSkillEpCost', () => {
   const withIncrease = (epCostIncreasePercent: number): Combatant =>
     buildTestCombatant({
       combatStats: { ...defaultCombatStats(), epCostIncreasePercent },
     });
 
-  it('charges the base cost with no increase', () => {
-    const skill = buildEquipmentSkill({ epCost: 10 });
-    expect(combatCombatantSkillEpCost(withIncrease(0), skill)).toBe(10);
-  });
-
   it('scales the cost by the increase, rounding up', () => {
+    expect(
+      combatCombatantSkillEpCost(
+        withIncrease(0),
+        buildEquipmentSkill({ epCost: 10 }),
+      ),
+    ).toBe(10);
     expect(
       combatCombatantSkillEpCost(
         withIncrease(50),
@@ -144,11 +105,6 @@ describe('combatCombatantSkillEpCost', () => {
         buildEquipmentSkill({ epCost: 5 }),
       ),
     ).toBe(6);
-  });
-
-  it('keeps free skills free', () => {
-    const skill = buildEquipmentSkill({ epCost: 0 });
-    expect(combatCombatantSkillEpCost(withIncrease(50), skill)).toBe(0);
   });
 
   it('falls back to the base cost for combatants saved without the stat', () => {

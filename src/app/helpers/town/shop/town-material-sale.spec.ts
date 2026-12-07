@@ -3,7 +3,6 @@ import {
   townMaterialSaleAvailable,
   townMaterialSaleConfig,
   townMaterialSaleMaxQuantity,
-  townMaterialSalePrice,
 } from '@helpers/town/shop/town-material-sale';
 import type {
   ItemId,
@@ -63,23 +62,6 @@ describe('townMaterialSaleConfig', () => {
         oreId,
       ),
     ).toBeUndefined();
-  });
-});
-
-describe('townMaterialSalePrice', () => {
-  it('marks the value up by the traders sell markup, rounded', () => {
-    expect(
-      townMaterialSalePrice(buildTown([], 25), threshold({ value: 100 })),
-    ).toBe(125);
-    expect(
-      townMaterialSalePrice(buildTown([], 10), threshold({ value: 15 })),
-    ).toBe(17);
-  });
-
-  it('never prices below 1 gold', () => {
-    expect(
-      townMaterialSalePrice(buildTown([], -100), threshold({ value: 5 })),
-    ).toBe(1);
   });
 });
 

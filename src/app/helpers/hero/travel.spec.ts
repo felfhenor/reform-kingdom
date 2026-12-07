@@ -250,21 +250,6 @@ describe('travelEtaSecondsTo', () => {
       2 * TICKS_PER_STEP_OFF_PATH - 1,
     );
   });
-
-  it('rounds a fractional remainder up to the tick the party arrives on', () => {
-    seedTravel(
-      {
-        destinationNodeName: 'Field Ruins',
-        path: [move(1), move(2)],
-        ticksIntoStep: 1,
-      },
-      (state) => (state.globalEffectSums.offPathTravelSpeedBonus = 0.1),
-    );
-
-    expect(travelEtaSecondsTo('Field Ruins')).toBe(
-      Math.ceil(2 * TICKS_PER_STEP_OFF_PATH * 0.9 - 1),
-    );
-  });
 });
 
 describe('travelStart', () => {

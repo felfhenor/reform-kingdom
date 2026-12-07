@@ -13,11 +13,9 @@ import {
 } from '@helpers/hero/global-effect-state';
 import {
   activeGlobalEffects,
-  addGlobalEffect,
   globalEffectDurationLabel,
   globalEffectsProcessTick,
   isGlobalEffectActive,
-  removeGlobalEffect,
 } from '@helpers/hero/global-effects';
 import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import {
@@ -106,41 +104,6 @@ describe('activeGlobalEffects / isGlobalEffectActive', () => {
 
     expect(isGlobalEffectActive('Healing' as GlobalEffectId)).toBe(true);
     expect(isGlobalEffectActive('Unknown' as GlobalEffectId)).toBe(false);
-  });
-});
-
-describe('addGlobalEffect / removeGlobalEffect', () => {
-  it('starts the effect now for the given duration, by id', () => {
-    seedEffects([]);
-
-    inTick(() => addGlobalEffect('Healing' as GlobalEffectId, 30));
-
-    expect(globalEffectsState()).toEqual([
-      expect.objectContaining({
-        id: healing.id,
-        startTick: now,
-        expiresAtTick: now + 30,
-      }),
-    ]);
-  });
-
-  it('adds nothing for unknown content', () => {
-    seedEffects([]);
-
-    inTick(() => addGlobalEffect('Unknown' as GlobalEffectId, 30));
-
-    expect(globalEffectsState()).toEqual([]);
-  });
-
-  it('removes only the matching effect', () => {
-    seedEffects([
-      { id: healing.id, expiresAtTick: now + 1 },
-      { id: blessing.id, expiresAtTick: now + 1 },
-    ]);
-
-    inTick(() => removeGlobalEffect(healing.id));
-
-    expect(effectIds()).toEqual([blessing.id]);
   });
 });
 

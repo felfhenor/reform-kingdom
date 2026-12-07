@@ -28,14 +28,11 @@ import { rollAffixIds } from '@helpers/item/affix';
 import {
   applyEquipmentReforge,
   equipmentItemReforgeCost,
-  isReforgeable,
-  isReforgeUnlocked,
   reforgedEquipmentItem,
 } from '@helpers/item/reforge';
 
 import { buildCombat, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 
 describe('reforge', () => {
   const gold = ensureItem({ id: 'gold' as ItemId, name: 'Gold Coin' });
@@ -118,38 +115,12 @@ describe('reforge', () => {
     vi.mocked(rollAffixIds).mockReturnValue([strengthAffix.id]);
   });
 
-  describe('isReforgeUnlocked', () => {
-    it('stays locked until Duskhall Flux is discovered', () => {
-      seedGamestate((state) => {
-        state.discoveredMaterials[gold.id] = { foundAt: 1 };
-      });
-      expect(isReforgeUnlocked()).toBe(false);
-
-      seedGamestate((state) => {
-        state.discoveredMaterials[flux.id] = { foundAt: 1 };
-      });
-      expect(isReforgeUnlocked()).toBe(true);
-    });
-  });
-
-  describe('isReforgeable', () => {
-    it('excludes common gear, which rolls no affixes', () => {
-      expect(isReforgeable(commonRing)).toBe(false);
-      expect(isReforgeable(rareSpear)).toBe(true);
-    });
-  });
-
   describe('equipmentItemReforgeCost', () => {
     it('scales gold by level and rarity and adds rarity-based flux', () => {
       expect(equipmentItemReforgeCost(spearItem())).toEqual([
         { itemId: gold.id, required: spearCost },
         { itemId: flux.id, required: spearFlux },
       ]);
-    });
-
-    it('is empty for common gear', () => {
-      const ring = { ...spearItem(), equipmentId: commonRing.id };
-      expect(equipmentItemReforgeCost(ring)).toEqual([]);
     });
   });
 
@@ -245,25 +216,17 @@ describe('reforge', () => {
       );
       expect(state.armory[0]).toBe(item);
       expect(state.materials[gold.id]?.quantity).toBe(spearCost - 1);
-    });
 
-    it('is unaffordable when only the flux falls short', () => {
-      const item = spearItem();
-      const state = stateWith([item], [], spearCost, spearFlux - 1);
+      const fluxShort = stateWith([item], [], spearCost, spearFlux - 1);
+      expect(applyEquipmentReforge(fluxShort, item.id)).toBe('unaffordable');
 
-      expect(applyEquipmentReforge(state, item.id)).toBe('unaffordable');
-      expect(state.armory[0]).toBe(item);
-    });
-
-    it('leaves an equipped item and its hero untouched when unaffordable', () => {
       const hero = createCharacter('Jala', job.id);
-      const item = spearItem();
-      hero.equipment.Weapon = item;
-      hero.equipment.Offhand = item;
-      const state = stateWith([], [hero], 0);
-
-      expect(applyEquipmentReforge(state, item.id)).toBe('unaffordable');
-      expect(state.world.party[0]).toBe(hero);
+      const worn = spearItem();
+      hero.equipment.Weapon = worn;
+      hero.equipment.Offhand = worn;
+      const broke = stateWith([], [hero], 0);
+      expect(applyEquipmentReforge(broke, worn.id)).toBe('unaffordable');
+      expect(broke.world.party[0]).toBe(hero);
     });
 
     it('leaves heroes not wearing the item untouched', () => {

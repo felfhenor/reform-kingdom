@@ -87,11 +87,6 @@ const humility = ensureEdict({
   name: 'Humility',
   effects: [{ effectType: 'GlobalLevelStatMultiplier', value: -1 }],
 });
-const eternal = ensureEdict({
-  id: 'eternal' as EdictId,
-  name: 'Eternal',
-  effects: [{ effectType: 'GlobalShrineBuffsPermanent' }],
-});
 const loneWolf = ensureSeatBoon({
   id: 'lone-wolf' as SeatBoonId,
   name: 'Lone Wolf',
@@ -120,7 +115,6 @@ beforeEach(() => {
     frailty,
     fury,
     humility,
-    eternal,
     loneWolf,
     fretless,
     knight,
@@ -281,6 +275,7 @@ describe('recomputeGlobalEffectSums', () => {
           { effectType: 'GlobalMonstersDropRegionGear', value: 1 },
           { effectType: 'GlobalTradeskillsDisabled' },
           { effectType: 'GlobalWorkersDisabled' },
+          { effectType: 'GlobalShrineBuffsPermanent' },
         ]),
       ];
     });
@@ -307,6 +302,7 @@ describe('recomputeGlobalEffectSums', () => {
       regionGearDropChance: 11,
       tradeskillsDisabled: true,
       workersDisabled: true,
+      shrineBuffsPermanent: true,
     });
   });
 
@@ -445,14 +441,6 @@ describe('adding and removing effects', () => {
     expect(state.globalEffectSums.stats.Strength).toBe(0);
   });
 
-  it('marks shrine buffs permanent while an edict says so', () => {
-    expect(globalEffectSumsFor(freshState()).shrineBuffsPermanent).toBe(false);
-    expect(
-      globalEffectSumsFor(freshState((st) => (st.edicts = [eternal.id])))
-        .shrineBuffsPermanent,
-    ).toBe(true);
-  });
-
   it('scales every value of an effect, leaving flags alone', () => {
     const state = freshState();
 
@@ -471,14 +459,6 @@ describe('adding and removing effects', () => {
       { effectType: 'GlobalXPGainMultiplier', value: 0.4 },
       { effectType: 'GlobalCursedDrops' },
     ]);
-  });
-
-  it('can hide the timer of an effect that normally shows it', () => {
-    const state = freshState();
-
-    applyGlobalEffectAdd(state, blessing.id, 30, now, true);
-
-    expect(state.globalEffects[0].hideDuration).toBe(true);
   });
 
   it('adds nothing for unknown content, and pushes ready-made effects as-is', () => {

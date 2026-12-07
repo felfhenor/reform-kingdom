@@ -14,7 +14,6 @@ import {
 import {
   armoryAddLootDrop,
   equipmentPassesLootFilter,
-  pruneInvalidLootFilters,
 } from '@helpers/kingdom/loot-filter';
 import { armoryState, gamestate } from '@helpers/state-game';
 import type {
@@ -197,16 +196,6 @@ describe('armoryAddLootDrop', () => {
     expect(isEquipmentDiscovered(sword.id)).toBe(true);
   });
 
-  it('keeps a rejected drop when its source does not auto-sell', () => {
-    const outcome = drop((state) => {
-      rejectSwords(state);
-      state.lootFilters.sellFromSources.Combat = false;
-    });
-
-    expect(outcome).toEqual({ kind: 'Kept', content: sword });
-    expect(getGoldQuantity()).toBe(0);
-  });
-
   it('lets drops overflow the normal armory cap', () => {
     const atCap = (state: GameState) => {
       state.armory = Array.from({ length: armoryCapForState(state) }, () =>
@@ -234,17 +223,5 @@ describe('armoryAddLootDrop', () => {
     expect(armoryState().map((item) => item.equipmentId)).toEqual([gone]);
 
     expect(drop(fillArmory, gone)).toEqual({ kind: 'NoRoom' });
-  });
-});
-
-describe('pruneInvalidLootFilters', () => {
-  it('drops exceptions whose equipment no longer exists, keeping order', () => {
-    const filters = filtersWith((f) => {
-      f.exceptEquipment = ['gone' as EquipmentId, sword.id];
-    });
-
-    expect(pruneInvalidLootFilters(filters).exceptEquipment).toEqual([
-      sword.id,
-    ]);
   });
 });

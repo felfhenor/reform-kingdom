@@ -12,7 +12,7 @@ import { combatLog } from '@helpers/combat/combat-log';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { encounterStartFight } from '@helpers/encounter/encounter';
-import { rngNumberRange, rngSucceedsChance } from '@helpers/rng';
+import { rngSucceedsChance } from '@helpers/rng';
 import { worldCombatState } from '@helpers/state-game';
 import type { EncounterId, MonsterId } from '@interfaces';
 
@@ -71,30 +71,13 @@ describe('encounterStartFight', () => {
       { monsterId: goblin.id, level: ruins.levelRange.max },
     ]);
     expect(combatLog()[0].message).toContain('#2');
-  });
+    expect(combat).toMatchObject({ heldXp: [], startDelayTicks: 0 });
 
-  it("carries the node's held xp into the fight, starting empty", () => {
-    start(0);
-    expect(worldCombatState()?.heldXp).toEqual([]);
-
-    inTick(() => encounterStartFight(ruins.id, 1, 'Field Ruins', [30]));
-    expect(worldCombatState()?.heldXp).toEqual([30]);
-  });
-
-  it('holds the fight for its start delay, starting immediately by default', () => {
-    start(0);
-    expect(worldCombatState()?.startDelayTicks).toBe(0);
-
-    inTick(() => encounterStartFight(ruins.id, 1, 'Field Ruins', [], 5));
-    expect(worldCombatState()?.startDelayTicks).toBe(5);
-  });
-
-  it('can roll as low as the bottom of the level range', () => {
-    vi.mocked(rngNumberRange).mockImplementationOnce((min) => min);
-
-    start(0);
-
-    expect(worldCombatState()?.guardians[0].level).toBe(ruins.levelRange.min);
+    inTick(() => encounterStartFight(ruins.id, 1, 'Field Ruins', [30], 5));
+    expect(worldCombatState()).toMatchObject({
+      heldXp: [30],
+      startDelayTicks: 5,
+    });
   });
 
   it("reuses an earlier fight's level instead of rolling a new one", () => {

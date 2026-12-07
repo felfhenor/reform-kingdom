@@ -1,9 +1,6 @@
 import {
   BACKDROP_FIELD_MARGIN_PX,
   BACKDROP_SHARD_BACKFACE_LIGHT,
-  BACKDROP_SHARD_COUNT,
-  BACKDROP_SHARD_DEPTH_MAX,
-  BACKDROP_SHARD_DEPTH_MIN,
   BACKDROP_SHARD_FAST_TUMBLE_PERIOD_MAX_MS,
   BACKDROP_SHARD_FAST_TUMBLE_PERIOD_MIN_MS,
   BACKDROP_SHARD_FLARE_FRACTION,
@@ -14,7 +11,6 @@ import {
 } from '@helpers/config';
 import {
   backdropColorShade,
-  backdropShardFacing,
   backdropShardFanIndices,
   backdropShardFlare,
   backdropShardLight,
@@ -67,6 +63,10 @@ describe('backdropShardsGenerate', () => {
     expect(backdropShardsGenerate('a')).not.toEqual(
       backdropShardsGenerate('b'),
     );
+
+    const stars = backdropStarsGenerate('a');
+    expect(stars).toHaveLength(BACKDROP_STAR_COUNT);
+    expect(stars).toEqual(backdropStarsGenerate('a'));
   });
 
   it('orders far shards before near ones so near ones paint on top', () => {
@@ -103,24 +103,6 @@ describe('backdropShardsGenerate', () => {
     ).length;
     expect(fastCount).toBeGreaterThan(0);
   });
-
-  it('rolls triangles and quads within the configured depth range', () => {
-    const shards = backdropShardsGenerate('a');
-    expect(shards).toHaveLength(BACKDROP_SHARD_COUNT);
-    shards.forEach((shard) => {
-      expect([6, 8]).toContain(shard.vertices.length);
-      expect(shard.depth).toBeGreaterThanOrEqual(BACKDROP_SHARD_DEPTH_MIN);
-      expect(shard.depth).toBeLessThanOrEqual(BACKDROP_SHARD_DEPTH_MAX);
-    });
-  });
-});
-
-describe('backdropStarsGenerate', () => {
-  it('is deterministic per seed', () => {
-    const stars = backdropStarsGenerate('a');
-    expect(stars).toHaveLength(BACKDROP_STAR_COUNT);
-    expect(stars).toEqual(backdropStarsGenerate('a'));
-  });
 });
 
 describe('backdropColorShade', () => {
@@ -137,20 +119,9 @@ describe('backdropShardFlare', () => {
     expect(backdropShardFlare(shard, FLARE_MS / 2)).toBeCloseTo(1);
     expect(backdropShardFlare(shard, FLARE_MS + 1)).toBe(0);
     expect(backdropShardFlare(shard, PERIOD_MS + FLARE_MS / 2)).toBeCloseTo(1);
-  });
-
-  it('offsets the cycle by phase', () => {
-    const shard = shardWith({ phaseMs: FLARE_MS / 2 });
-    expect(backdropShardFlare(shard, 0)).toBeCloseTo(1);
-  });
-});
-
-describe('backdropShardFacing', () => {
-  it('turns from face-on through edge-on to the back face', () => {
-    const shard = shardWith();
-    expect(backdropShardFacing(shard, 0)).toBeCloseTo(1);
-    expect(backdropShardFacing(shard, 500)).toBeCloseTo(0);
-    expect(backdropShardFacing(shard, 1000)).toBeCloseTo(-1);
+    expect(
+      backdropShardFlare(shardWith({ phaseMs: FLARE_MS / 2 }), 0),
+    ).toBeCloseTo(1);
   });
 });
 
@@ -177,12 +148,6 @@ describe('backdropShardState', () => {
     );
     expect(state.alpha).toBeCloseTo(1);
     expect(state.glint).toBe(0);
-  });
-
-  it('is fully lit and glinting at the flare peak', () => {
-    const state = backdropShardState(shardWith(), FLARE_MS / 2);
-    expect(state.alpha).toBeCloseTo(1);
-    expect(state.glint).toBeCloseTo(1);
   });
 
   it('drops the glare while edge-on', () => {

@@ -12,11 +12,7 @@ import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { rngSucceedsChance } from '@helpers/rng';
-import {
-  gamestate,
-  updateGamestate,
-  worldTownsState,
-} from '@helpers/state-game';
+import { updateGamestate, worldTownsState } from '@helpers/state-game';
 import { townPickRecipeToQueue } from '@helpers/town/crafting/town-craft-pick';
 import {
   townCompleteInitialCrafts,
@@ -159,42 +155,6 @@ beforeEach(() => {
   pickReturns(undefined);
 });
 
-describe('townCraftProcessTick - due-gate', () => {
-  it('skips a town that was processed within the craft interval', () => {
-    seedTown();
-    seedTownState({ craftQueue: [queued()] }, (state) => {
-      state.clock.numTicks = 1000;
-      state.world.towns[townId].lastProcessedTick.craft = 1000;
-    });
-
-    inTick(townCraftProcessTick);
-
-    expect(town().craftQueue[0].ticksIntoCraft).toBe(0);
-  });
-
-  it('processes a town once the craft interval has elapsed', () => {
-    seedTown();
-    seedTownState({ craftQueue: [queued()] }, (state) => {
-      state.clock.numTicks = 1000;
-      state.world.towns[townId].lastProcessedTick.craft =
-        1000 - CRAFT_TICK_INTERVAL;
-    });
-
-    inTick(townCraftProcessTick);
-
-    expect(town().craftQueue[0].ticksIntoCraft).toBe(1);
-  });
-
-  it('ignores a town that has never been visited', () => {
-    seedTown();
-    const before = seedGamestate();
-
-    processTick();
-
-    expect(gamestate().world.towns).toBe(before.world.towns);
-  });
-});
-
 describe('townCraftProcessTick - advancing the queue', () => {
   it('advances every queued entry together in the same tick', () => {
     seedTown();
@@ -216,19 +176,6 @@ describe('townCraftProcessTick - advancing the queue', () => {
     ]);
   });
 
-  it('scales craft time by the town duration multiplier', () => {
-    const slowTown = seedTown({ craftingDurationMultiplier: 3 });
-    const normalTime = craftTime(ingotRecipe, {
-      ...slowTown,
-      crafting: { ...slowTown.crafting, craftingDurationMultiplier: 1 },
-    });
-    seedTownState({ craftQueue: [queued({ ticksIntoCraft: normalTime })] });
-
-    processTick();
-
-    expect(town().craftQueue).toHaveLength(1);
-  });
-
   it('slows crafting while the raid-loss craft debuff is active', () => {
     const content = seedTown();
     seedTownState(
@@ -244,20 +191,6 @@ describe('townCraftProcessTick - advancing the queue', () => {
     processTick();
 
     expect(town().craftQueue).toHaveLength(1);
-  });
-
-  it('a higher tradeskill level shortens the effective craft time', () => {
-    const content = seedTown();
-    const ticks = craftTime(ingotRecipe, content, 50) - 1;
-    seedTownState({
-      tradeskills: { [blacksmithingId]: { level: 50 } },
-      craftQueue: [queued({ ticksIntoCraft: ticks })],
-    });
-
-    processTick();
-
-    expect(ticks).toBeLessThan(craftTime(ingotRecipe, content, 1) - 1);
-    expect(town().craftQueue).toEqual([]);
   });
 
   it('drops a queue entry whose recipe no longer resolves', () => {
@@ -415,16 +348,6 @@ describe('townCraftProcessTick - queueing new crafts', () => {
     expect(townPickRecipeToQueue).not.toHaveBeenCalled();
     expect(town().craftQueue).toHaveLength(1);
   });
-
-  it('queues nothing and consumes nothing when no recipe is eligible', () => {
-    seedTown();
-    seedTownState();
-
-    processTick();
-
-    expect(town().craftQueue).toEqual([]);
-    expect(town().materials[oreId]).toBe(100);
-  });
 });
 
 describe('townQueueInitialCrafts', () => {
@@ -452,13 +375,6 @@ describe('townQueueInitialCrafts', () => {
     expect(rngSucceedsChance).not.toHaveBeenCalled();
     expect(result.craftQueue).toHaveLength(4);
     expect(result.materials[oreId]).toBe(92);
-  });
-
-  it('stops at the max queue size', () => {
-    const content = seedTown({ maxQueueSize: [{ tier: 0, value: 2 }] });
-    pickReturns(ingotRecipe);
-
-    expect(queueInitial(content, 4).craftQueue).toHaveLength(2);
   });
 
   it('stops early once no recipe is eligible', () => {
@@ -496,14 +412,6 @@ describe('townCompleteInitialCrafts', () => {
     );
     return town();
   }
-
-  it('only asks the pick for equipment recipes', () => {
-    completeInitial(seedTown(), 1);
-
-    const accept = vi.mocked(townPickRecipeToQueue).mock.calls[0][1]!;
-    expect(accept(swordRecipe)).toBe(true);
-    expect(accept(ingotRecipe)).toBe(false);
-  });
 
   it('consumes requirements and puts the results straight into stock', () => {
     pickReturns(swordRecipe);

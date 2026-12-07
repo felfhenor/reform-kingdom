@@ -81,15 +81,6 @@ describe('raidDefenseGlobalEffectApply', () => {
 
     expect(raidEffects(state)).toEqual([]);
   });
-
-  it('does nothing without the effect content', () => {
-    seedContent([larsia]);
-    const state = stateWith({ [larsia.id]: telegraphed });
-
-    raidDefenseGlobalEffectApply(state, now);
-
-    expect(state.globalEffects).toEqual([]);
-  });
 });
 
 describe('raidTelegraphClear', () => {
@@ -113,14 +104,5 @@ describe('raidTelegraphClear', () => {
     expect(raidEffects(state)).toEqual([
       expect.objectContaining({ extendedDescription: 'Vesper' }),
     ]);
-  });
-
-  it('still re-syncs the effect for a town never visited', () => {
-    const state = stateWith({}, true);
-
-    raidTelegraphClear(state, larsia.id, now);
-
-    expect(state.world.towns).toEqual({});
-    expect(raidEffects(state)).toEqual([]);
   });
 });

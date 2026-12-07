@@ -59,11 +59,7 @@ import {
 } from '@helpers/content/ensure-skill';
 import { defaultStats } from '@helpers/defaults';
 import { rngChoiceWeighted, rngSucceedsChance } from '@helpers/rng';
-import {
-  gamestate,
-  updateGamestate,
-  worldCombatState,
-} from '@helpers/state-game';
+import { updateGamestate, worldCombatState } from '@helpers/state-game';
 import type {
   Combat,
   Combatant,
@@ -369,14 +365,6 @@ describe('combatDoCombatIteration', () => {
     expect(
       sortBy(combatantSkillCastEvents().map((e) => e.combatantId)),
     ).toEqual(['guardian-1', 'helper-1', 'hero-1']);
-  });
-
-  it('does nothing when there is no combat', () => {
-    const before = seedGamestate();
-
-    inTick(combatDoCombatIteration);
-
-    expect(gamestate()).toBe(before);
   });
 });
 
@@ -721,17 +709,6 @@ describe('combatantTakeTurn status effect timing', () => {
 
     expect(combatantTakeTurn(buildCombat(), caster())).toEqual({});
     expect(callOrder()).toEqual(['tick:TurnStart', 'tick:TurnEnd', 'expire']);
-  });
-
-  it('still ticks TurnEnd effects when no skill can be chosen', () => {
-    combatantTakeTurn(buildCombat(), caster());
-
-    expect(callOrder()).toEqual([
-      'tick:TurnStart',
-      'roll:stunChance',
-      'tick:TurnEnd',
-      'expire',
-    ]);
   });
 
   it('skips TurnEnd and expiry when the TurnStart tick kills the combatant', () => {

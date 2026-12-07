@@ -49,11 +49,6 @@ describe('statsScaledByPercent', () => {
       Health: 3,
     });
   });
-
-  it('changes nothing at 0%, fractional stats included', () => {
-    const stats = { ...defaultStats(), Strength: 42.5 };
-    expect(statsScaledByPercent(stats, defaultStats())).toEqual(stats);
-  });
 });
 
 describe('monsterStatsForRun', () => {

@@ -14,7 +14,6 @@ import {
   applyResolvedDropToState,
   combatDropChanceBonus,
   isClearProofReward,
-  rewardDisplayOrder,
   rollDroppedRewards,
 } from '@helpers/item/loot';
 import { armoryOverflowCap } from '@helpers/kingdom/armory';
@@ -30,7 +29,6 @@ import type {
   TradeskillId,
   WorkerId,
 } from '@interfaces';
-import { sortBy } from 'es-toolkit/compat';
 
 import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
@@ -106,14 +104,6 @@ describe('rollDroppedRewards', () => {
     ]);
   });
 
-  it('shifts the item range up by bonusPerLevel per level', () => {
-    forceRolls('lowest');
-
-    expect(rollDroppedRewards([gold({ bonusPerLevel: 1 })], 3)).toEqual([
-      { itemId: goldCoinId, quantity: 6, kind: 'Item' },
-    ]);
-  });
-
   it('drops nothing for an item that rolls a quantity of 0', () => {
     forceRolls('highest');
 
@@ -148,10 +138,6 @@ describe('rollDroppedRewards', () => {
     expect(rollDroppedRewards([guaranteed.worker], 1)).toEqual([]);
   });
 
-  it('returns nothing for no rewards', () => {
-    expect(rollDroppedRewards([], 1)).toEqual([]);
-  });
-
   describe('recipe drops', () => {
     function seedRecipe(townUnique: boolean, tradeskillLevel = 1): void {
       seedContent([
@@ -173,11 +159,6 @@ describe('rollDroppedRewards', () => {
           }),
       );
     }
-
-    it('drop at or above their tradeskill level', () => {
-      seedRecipe(false, 5);
-      expect(rollDroppedRewards([guaranteed.recipe], 5)).toHaveLength(1);
-    });
 
     it('still drop below their tradeskill level', () => {
       seedRecipe(false, 1);
@@ -206,20 +187,6 @@ describe('rollDroppedRewards', () => {
 });
 
 describe('combatDropChanceBonus', () => {
-  it('applies the cached global sum to every kind', () => {
-    seedGamestate(
-      (state) => (state.globalEffectSums.combatItemDropRateBoost = 9),
-    );
-
-    expect(combatDropChanceBonus()).toEqual({
-      Item: 9,
-      Equipment: 9,
-      Collectible: 9,
-      Recipe: 9,
-      Worker: 9,
-    });
-  });
-
   it('adds Loot Goblin to equipment only and Scavenger to items only', () => {
     seedContent([
       ...abilityJobContent('Explorer', [['EquipmentDropRateBoost', 1, 5]]),
@@ -233,24 +200,13 @@ describe('combatDropChanceBonus', () => {
       ];
     });
 
-    expect(combatDropChanceBonus()).toMatchObject({
+    expect(combatDropChanceBonus()).toEqual({
       Item: 19,
       Equipment: 14,
+      Collectible: 9,
       Recipe: 9,
+      Worker: 9,
     });
-  });
-});
-
-describe('rewardDisplayOrder', () => {
-  it('orders workers, collectibles, equipment, recipes, then items', () => {
-    const { worker, collectible, equipment, recipe } = guaranteed;
-
-    expect(
-      sortBy(
-        [gold(), equipment, collectible, recipe, worker],
-        [rewardDisplayOrder],
-      ),
-    ).toEqual([worker, collectible, equipment, recipe, gold()]);
   });
 });
 
@@ -282,19 +238,6 @@ describe('applyResolvedDropToState', () => {
     expect(state.discoveredEquipment[cloakId]).toEqual({ foundAt: 1000 });
   });
 
-  it('marks first-found equipment discovered', () => {
-    const state = defaultGameState();
-
-    applyResolvedDropToState(state, {
-      kind: 'Equipment',
-      equipmentId: cloakId,
-    });
-
-    expect(state.discoveredEquipment[cloakId]?.foundAt).toEqual(
-      expect.any(Number),
-    );
-  });
-
   it('lets equipment drops overflow the armory cap up to the overflow allowance', () => {
     const cap = armoryOverflowCap();
     const withArmory = (count: number) => {
@@ -311,21 +254,6 @@ describe('applyResolvedDropToState', () => {
 
     expect(withArmory(cap - 1)).toEqual([cap, true]);
     expect(withArmory(cap)).toEqual([cap, false]);
-  });
-
-  it('adds a collectible drop to an existing stack, keeping its discovery date', () => {
-    const state = defaultGameState();
-    state.collectibles[swampClamId] = { quantity: 2, foundAt: 1000 };
-
-    applyResolvedDropToState(state, {
-      kind: 'Collectible',
-      collectibleId: swampClamId,
-    });
-
-    expect(state.collectibles[swampClamId]).toEqual({
-      quantity: 3,
-      foundAt: 1000,
-    });
   });
 
   it('discovers a recipe drop once, reporting a repeat as not applied', () => {

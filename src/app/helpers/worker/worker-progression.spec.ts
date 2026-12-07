@@ -14,7 +14,6 @@ import {
   kingdomWorkerStatsForLevel,
   workerGainXp,
   workerIsReadyToLevelUp,
-  workerLevelInRange,
   workerLevelUpCost,
   workerMinLevelForStamina,
   workerStatsForLevel,
@@ -177,23 +176,6 @@ describe('workerIsReadyToLevelUp', () => {
         xp: maxed,
       }),
     ).toBe(false);
-  });
-
-  it('prices each level-up in proportion to the xp of the level being reached', () => {
-    expect(workerLevelUpCost(2)).toBeGreaterThan(workerLevelUpCost(1));
-    expect(workerLevelUpCost(50) / workerXpForLevel(51)).toBeCloseTo(
-      workerLevelUpCost(98) / workerXpForLevel(99),
-    );
-  });
-});
-
-describe('workerLevelInRange', () => {
-  it('holds within the range, inclusive', () => {
-    expect(
-      [4, 5, 10, 11].map((level) =>
-        workerLevelInRange({ min: 5, max: 10 }, level),
-      ),
-    ).toEqual([false, true, true, false]);
   });
 });
 

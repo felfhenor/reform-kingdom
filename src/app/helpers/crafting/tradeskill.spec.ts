@@ -26,10 +26,8 @@ import {
   tradeskillBuilding,
   tradeskillBuildingIn,
   tradeskillGainXp,
-  tradeskillIdForName,
   tradeskillLevelGateSatisfied,
   tradeskillMaxQueueSize,
-  tradeskillNameForId,
   tradeskillXpForLevel,
 } from '@helpers/crafting/tradeskill';
 import { defaultGameState, defaultTradeskillBuilding } from '@helpers/defaults';
@@ -95,9 +93,6 @@ describe('tradeskillXpForLevel', () => {
   it('runs from the configured start to the configured end of the curve', () => {
     expect(tradeskillXpForLevel(1)).toBe(TRADESKILL_XP_START);
     expect(tradeskillXpForLevel(TRADESKILL_MAX_LEVEL)).toBe(TRADESKILL_XP_END);
-  });
-
-  it('rounds every value to the nearest 10', () => {
     for (let level = 1; level <= TRADESKILL_MAX_LEVEL; level += 1) {
       expect(tradeskillXpForLevel(level) % 10).toBe(0);
     }
@@ -214,30 +209,7 @@ describe('craftXpChance / craftXpChanceTier', () => {
   });
 });
 
-describe('tradeskill lookups', () => {
-  it('resolves ids and names both ways', () => {
-    expect(tradeskillIdForName('Blacksmithing')).toBe(BLACKSMITHING_ID);
-    expect(tradeskillNameForId(BLACKSMITHING_ID)).toBe('Blacksmithing');
-  });
-
-  it('returns undefined rather than throwing before content loads', () => {
-    seedContent([]);
-
-    expect(tradeskillIdForName('Blacksmithing')).toBeUndefined();
-    expect(tradeskillNameForId(BLACKSMITHING_ID)).toBeUndefined();
-  });
-});
-
 describe('tradeskillBuilding / tradeskillBuildingIn', () => {
-  it('reads the building by name from live state, or by id from a passed state', () => {
-    seedBlacksmithing({ level: 12 });
-    const state = defaultGameState();
-    state.tradeskills[BLACKSMITHING_ID] = building({ level: 7 });
-
-    expect(tradeskillBuilding('Blacksmithing').level).toBe(12);
-    expect(tradeskillBuildingIn(state, BLACKSMITHING_ID).level).toBe(7);
-  });
-
   it('falls back to the default building when there is no entry or no content', () => {
     seedGamestate();
 

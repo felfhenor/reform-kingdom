@@ -47,13 +47,7 @@ function onto(entry: WorldNodeEntry): TravelStep {
 }
 
 describe('firstCrossedNode', () => {
-  it('finds the first node tile walked through', () => {
-    expect(firstCrossedNode([move(1), onto(gateway), onto(target)])).toEqual(
-      gateway,
-    );
-  });
-
-  it('walks over an empty happening slot', () => {
+  it('finds the first node tile walked through, past an empty happening slot', () => {
     expect(firstCrossedNode([move(1), onto(gateway), onto(target)])).toEqual(
       gateway,
     );

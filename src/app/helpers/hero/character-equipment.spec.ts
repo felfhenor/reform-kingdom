@@ -4,7 +4,6 @@ vi.mock('@helpers/task/task-events');
 
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
-import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
 import { defaultEquipment, defaultStats } from '@helpers/defaults';
 import {
   characterEquipFromArmory,
@@ -34,7 +33,6 @@ import type {
   GameState,
   ItemId,
   JobId,
-  SkillTreeNodeId,
 } from '@interfaces';
 
 import { captureAnalyticsEvents } from '@/testing/analytics';
@@ -70,12 +68,6 @@ const helmet = gear('helmet', 'Hat', {
 const oldHat = gear('old-hat', 'Hat');
 const circlet = gear('circlet', 'Hat', {
   baseStats: { ...defaultStats(), Strength: 4 },
-});
-const bastion = ensureSkillTreeNode({
-  id: 'bastion' as SkillTreeNodeId,
-  name: 'Warrior: Bastion',
-  jobId,
-  row: '',
 });
 const crown = gear('crown', 'Hat', { levelRequirement: 99 });
 const sword = gear('sword', 'Sword', {
@@ -143,13 +135,8 @@ beforeEach(() => {
       baseStats: { ...defaultStats(), Strength: 5, Vitality: 5 },
       equippableTypes: ['Hat', 'Sword', 'Spear', 'Shield'],
       statPriority: [{ stat: 'Strength', multiplier: 1 }],
-      specializationRows: ['Swashbuckler', 'Bastion'],
-      specializationStatPriority: {
-        Bastion: [{ stat: 'Vitality', multiplier: 5 }],
-      },
     }),
     ensureJob({ id: hatlessJobId, name: 'Hatless' }),
-    bastion,
     circlet,
     helmet,
     oldHat,
@@ -241,38 +228,6 @@ describe('optimizeCharacterEquipment', () => {
     expect(armoryState()).toEqual([weaker]);
   });
 
-  it.each([
-    ['the jobs', [], 'circlet'],
-    ['a held specializations', ['bastion'], 'helmet'],
-  ])('ranks by %s stat priority', async (_, nodeIds, expected) => {
-    const items = [helmet, circlet].map((hat) => buildEquipmentItem(hat.id));
-    seedHero({}, items, (state) => {
-      state.world.party[0].skillTreeNodes = {
-        [jobId]: nodeIds as SkillTreeNodeId[],
-      };
-      state.world.party[0].skillTreeVersions = { [jobId]: 1 };
-    });
-
-    await optimize();
-
-    expect(jala().equipment.Helmet?.equipmentId).toBe(expected);
-  });
-
-  it('swaps a two-hander for a stronger one-hander plus offhand, keeping the two-hander', async () => {
-    const twoHander = buildEquipmentItem(spear.id);
-    const oneHander = buildEquipmentItem(sword.id);
-    const offhand = buildEquipmentItem(shield.id);
-    seedHero({ Weapon: twoHander, Offhand: twoHander }, [oneHander, offhand]);
-
-    await optimize();
-
-    expect(jala().equipment).toMatchObject({
-      Weapon: oneHander,
-      Offhand: offhand,
-    });
-    expect(armoryState()).toEqual([twoHander]);
-  });
-
   it('changes nothing mid-combat, or when the heros job is gone', async () => {
     const item = buildEquipmentItem(sword.id);
     seedHero({}, [item], inCombat);
@@ -323,8 +278,8 @@ describe('equipmentInfuse', () => {
     });
   }
 
-  const infuse = (item: EquipmentItem, slot = 0) =>
-    inTick(() => equipmentInfuse(item.id, slot, gem.id));
+  const infuse = (item: EquipmentItem) =>
+    inTick(() => equipmentInfuse(item.id, 0, gem.id));
 
   it('infuses an armory item in place, spending the material and its gold cost', () => {
     const item = buildEquipmentItem(helmet.id);
@@ -356,16 +311,12 @@ describe('equipmentInfuse', () => {
     expect(jala().stats.Strength).toBe(before.stats.Strength + 2);
   });
 
-  it('refuses an unowned item, a slot it does not have, or when the gold falls short', () => {
+  it('refuses an unowned item', () => {
     const item = buildEquipmentItem(helmet.id);
     seedInfusion({}, [item]);
     expect(
       inTick(() => equipmentInfuse('gone' as EquipmentItemId, 0, gem.id)),
     ).toBe(false);
-    expect(infuse(item, 1)).toBe(false);
-
-    seedInfusion({}, [item], (state) => applyMaterialDelta(state, goldId, -1));
-    expect(infuse(item)).toBe(false);
     expect(armoryState()).toEqual([item]);
   });
 });

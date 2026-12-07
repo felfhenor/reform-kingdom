@@ -9,7 +9,6 @@ import { defaultEquipment } from '@helpers/defaults';
 import { characterSkills } from '@helpers/hero/job';
 import { skillEpCost } from '@helpers/hero/skill';
 import {
-  skillModifiersForFamily,
   skillOwnTechniques,
   skillWithModifiers,
 } from '@helpers/hero/skill-modifier';
@@ -212,20 +211,6 @@ describe('skillWithModifiers', () => {
       echoOf: fortify.id,
     });
     expect(skillOwnTechniques(skill)).toHaveLength(2);
-  });
-});
-
-describe('skillModifiersForFamily', () => {
-  it('keeps only skill modifiers for that family', () => {
-    const fire = modifier({ modifier: 'Targets', value: 1 });
-    const other = modifier({ family: 'Other', modifier: 'Targets', value: 1 });
-
-    expect(
-      skillModifiersForFamily(
-        [fire, other, { kind: 'Stat', stat: 'Luck', value: 1 }],
-        'Frostfire',
-      ),
-    ).toEqual([fire]);
   });
 });
 

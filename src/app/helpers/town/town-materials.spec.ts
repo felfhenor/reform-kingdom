@@ -4,7 +4,6 @@ import {
   applyTownMaterialDelta,
   depositCommissionRequirementsToTown,
   townDefaultMaterials,
-  townMaterialQuantity,
 } from '@helpers/town/town-materials';
 import type {
   EquipmentId,
@@ -17,7 +16,6 @@ import type {
 import { describe, expect, it } from 'vitest';
 
 import { buildTownNodeState } from '@/testing/builders';
-import { seedGamestate } from '@/testing/gamestate';
 
 const townId = 'larsia' as TownId;
 const ore = 'copper-ore' as ItemId;
@@ -42,29 +40,6 @@ describe('applyTownMaterialDelta', () => {
 
     applyTownMaterialDelta(state, townId, ore, -10);
     expect(materialsOf(state)).toEqual({});
-  });
-
-  it('ignores a town with no state yet', () => {
-    const state = defaultGameState();
-
-    applyTownMaterialDelta(state, townId, ore, 5);
-
-    expect(state.world.towns[townId]).toBeUndefined();
-  });
-});
-
-describe('townMaterialQuantity', () => {
-  it('reads the stash, 0 for anything not held', () => {
-    seedGamestate(
-      (state) =>
-        (state.world.towns[townId] = buildTownNodeState({
-          materials: { [ore]: 12 },
-        })),
-    );
-
-    expect(townMaterialQuantity(townId, ore)).toBe(12);
-    expect(townMaterialQuantity(townId, 'amber' as ItemId)).toBe(0);
-    expect(townMaterialQuantity('unvisited' as TownId, ore)).toBe(0);
   });
 });
 

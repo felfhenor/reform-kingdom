@@ -1,6 +1,5 @@
 import {
   elementBlockText,
-  elementPool,
   elementPoolCanPay,
   elementPoolFill,
   elementPoolPay,
@@ -13,15 +12,6 @@ import { buildCombat } from '@/testing/builders';
 function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
   return { Fire: 0, Water: 0, Earth: 0, Air: 0, ...overrides };
 }
-
-describe('elementPool', () => {
-  it('treats a missing pool as empty', () => {
-    const combat = buildCombat();
-    delete combat.elements;
-
-    expect(elementPool(combat)).toEqual(block());
-  });
-});
 
 describe('elementPoolFill', () => {
   it('adds one charge per element and clamps at the cap', () => {

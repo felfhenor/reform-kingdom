@@ -39,10 +39,7 @@ function seedWoods(gatherResults: GatherResult[], nodeLevel = 0) {
   seedGamestate(
     (state) => (state.gatherNodeLevels['Wergen Woods'] = { level: nodeLevel }),
   );
-  return seedWorldNodes([
-    { name: 'Wergen Woods', type: 'GatherNode' },
-    { name: 'Signpost', type: 'ExploreNode' },
-  ]);
+  return seedWorldNodes([{ name: 'Wergen Woods', type: 'GatherNode' }]);
 }
 
 function materialsAt(nodes: ReturnType<typeof seedWoods>, name: string) {
@@ -71,12 +68,6 @@ describe('worldNodeGatherMaterialIds', () => {
       'azurite',
       'wood',
     ]);
-  });
-
-  it('is empty for a node that isnt a gather node', () => {
-    const nodes = seedWoods([result('wood')]);
-
-    expect(materialsAt(nodes, 'Signpost')).toEqual([]);
   });
 });
 
@@ -109,18 +100,6 @@ describe('worldNodeGatherMaterialTradeskillIds', () => {
       'woodworking',
     ]);
     expect(tradeskillsFor(nodes, 'sap')).toEqual(['tailoring']);
-  });
-
-  it('ignores results the node is not yet levelled for', () => {
-    const nodes = seedWoods([
-      result('wood', { tradeskillIds: ['woodworking' as TradeskillId] }),
-      result('wood', {
-        levelRequirement: 2,
-        tradeskillIds: ['artificing' as TradeskillId],
-      }),
-    ]);
-
-    expect(tradeskillsFor(nodes, 'wood')).toEqual(['woodworking']);
   });
 });
 

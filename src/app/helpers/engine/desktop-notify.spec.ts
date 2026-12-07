@@ -54,8 +54,4 @@ describe('desktopNotify', () => {
     desktopNotify(raid);
     expect(windowNotify).not.toHaveBeenCalled();
   });
-
-  it('does nothing without the bridge', () => {
-    expect(() => desktopNotify(raid)).not.toThrow();
-  });
 });

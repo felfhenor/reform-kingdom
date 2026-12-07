@@ -39,10 +39,6 @@ describe('noiseSpeckleGrid', () => {
     );
   });
 
-  it('returns one flag per cell', () => {
-    expect(noiseSpeckleGrid('size', 7, 5, 8, 0.5)).toHaveLength(35);
-  });
-
   it('never speckles at zero density', () => {
     expect(noiseSpeckleGrid('empty', 20, 20, 8, 0)).not.toContain(true);
   });

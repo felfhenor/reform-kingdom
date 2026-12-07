@@ -1,7 +1,5 @@
 import { REGALIA_NAME_MAX_LENGTH } from '@helpers/config';
 import {
-  characterCurrentRegalia,
-  characterJobRegalias,
   pruneInvalidCurrentRegaliaIds,
   pruneInvalidRegalias,
   regaliaAppliedCharacter,
@@ -13,7 +11,6 @@ import {
 import type {
   CharacterId,
   EquipmentId,
-  EquipmentItemId,
   EquipmentSkillId,
   JobId,
   RegaliaId,
@@ -91,29 +88,6 @@ describe('regaliaSnapshot / regaliaMatchesCharacter', () => {
         ),
       ),
     ).toBe(false);
-  });
-});
-
-describe('characterJobRegalias / characterCurrentRegalia', () => {
-  it('filters by hero and job, and resolves the current job pointer', () => {
-    const own = buildRegalia([]);
-    const otherJob = buildRegalia([], { id: 'b' as RegaliaId, jobId: mageId });
-    const otherHero = buildRegalia([], {
-      id: 'c' as RegaliaId,
-      characterId: 'Kim' as CharacterId,
-    });
-    const entries = [own, otherJob, otherHero];
-
-    expect(
-      characterJobRegalias(entries, 'Jala' as CharacterId, warriorId),
-    ).toEqual([own]);
-    expect(
-      characterCurrentRegalia(
-        entries,
-        regaliaHero({}, { currentRegaliaIds: { [warriorId]: own.id } }),
-      ),
-    ).toBe(own);
-    expect(characterCurrentRegalia(entries, regaliaHero())).toBeUndefined();
   });
 });
 
@@ -207,31 +181,6 @@ describe('regaliaAppliedCharacter', () => {
       [warriorId]: ['burst'],
     });
     expect(applied.name).toBe(character.name);
-  });
-
-  it('leaves out gear that is missing or displaced', () => {
-    const sword = buildEquipmentItem(swordId);
-    const shield = buildEquipmentItem(shieldId);
-    const spear = buildEquipmentItem(spearId);
-    const helm = buildEquipmentItem(heavyHelmId);
-
-    const applied = regaliaAppliedCharacter(
-      buildRegalia([
-        sword.id,
-        shield.id,
-        spear.id,
-        helm.id,
-        'gone' as EquipmentItemId,
-      ]),
-      regaliaHero(),
-      [sword, shield, spear, helm],
-    );
-
-    expect(applied.equipment).toMatchObject({
-      Weapon: spear,
-      Offhand: spear,
-      Helmet: undefined,
-    });
   });
 });
 

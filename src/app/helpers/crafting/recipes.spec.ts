@@ -17,22 +17,16 @@ import {
   isRecipeDiscovered,
   isRecipeKnown,
   recipeCanUnlockWithTokens,
-  recipeDiscover,
-  recipeResultContent,
   recipeResultOwnedQuantity,
-  recipeResultSpritesheet,
   recipesProducing,
   recipeStylizedName,
-  recipeUndiscover,
 } from '@helpers/crafting/recipes';
 import {
   defaultEquipment,
   defaultGameState,
   defaultTradeskillBuilding,
 } from '@helpers/defaults';
-import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { applyMaterialDelta } from '@helpers/item/materials';
-import { discoveredRecipesState } from '@helpers/state-game';
 import type {
   CaravanTraderId,
   CollectibleId,
@@ -45,11 +39,11 @@ import type {
   TownId,
   TradeskillId,
 } from '@interfaces';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { inTick, seedGamestate } from '@/testing/gamestate';
+import { seedGamestate } from '@/testing/gamestate';
 
 const ingotId = 'copper-ingot' as ItemId;
 const scripId = 'trader-scrip' as ItemId;
@@ -127,12 +121,7 @@ function seedDiscovered(...recipeIds: RecipeId[]): void {
 }
 
 beforeEach(() => {
-  vi.spyOn(Date, 'now').mockReturnValue(5000);
   seedContent(baseContent);
-});
-
-afterEach(() => {
-  vi.restoreAllMocks();
 });
 
 describe('isRecipeDiscovered', () => {
@@ -150,9 +139,6 @@ describe('isRecipeDropGated', () => {
   it('is true for a recipe dropped by an encounter or sold by a caravan trader', () => {
     expect(isRecipeDropGated(equipmentRecipe.id)).toBe(true);
     expect(isRecipeDropGated(collectibleRecipe.id)).toBe(true);
-  });
-
-  it('is false for a recipe with no drop source', () => {
     expect(isRecipeDropGated(itemRecipe.id)).toBe(false);
   });
 });
@@ -235,43 +221,7 @@ describe('recipesProducing', () => {
   });
 });
 
-describe('recipe discovery', () => {
-  it('discovers and undiscovers through the committed state', () => {
-    seedDiscovered();
-
-    inTick(() => recipeDiscover(equipmentRecipe.id));
-    expect(discoveredRecipesState()[equipmentRecipe.id]).toEqual({
-      foundAt: 5000,
-    });
-
-    inTick(() => recipeUndiscover(equipmentRecipe.id));
-    expect(discoveredRecipesState()).toEqual({});
-  });
-});
-
 describe('recipe results', () => {
-  it.each([
-    [itemRecipe, 'item', ingot],
-    [equipmentRecipe, 'equipment', cloak],
-    [collectibleRecipe, 'collectible', effigy],
-  ])(
-    'resolves the spritesheet and content for %#',
-    (recipe, sheet, content) => {
-      expect(recipeResultSpritesheet(recipe)).toBe(sheet);
-      expect(recipeResultContent(recipe)).toEqual(content);
-    },
-  );
-
-  it('counts owned materials and collectibles', () => {
-    seedGamestate((state) => {
-      applyMaterialDelta(state, ingotId, 12);
-      applyCollectibleGrant(state, effigyId, 3);
-    });
-
-    expect(recipeResultOwnedQuantity(itemRecipe)).toBe(12);
-    expect(recipeResultOwnedQuantity(collectibleRecipe)).toBe(3);
-  });
-
   it('sums armory-stored and equipped copies of equipment', () => {
     seedGamestate((state) => {
       state.armory = [

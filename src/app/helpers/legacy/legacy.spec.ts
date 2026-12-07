@@ -78,13 +78,10 @@ describe('legacyRunFromGame', () => {
     });
     expect(record.stats.completion.length).toBeGreaterThan(0);
     expect(record.timed).toBe(false);
-  });
 
-  it('marks runs that showed a timer', () => {
     seedGamestate((draft) => {
       draft.globalEffectSums.showRunTimer = true;
     });
-
     expect(legacyRunFromGame('Completed').timed).toBe(true);
   });
 });

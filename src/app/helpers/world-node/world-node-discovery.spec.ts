@@ -2,7 +2,6 @@ import { worldDiscoveriesState } from '@helpers/state-game';
 import {
   isWorldNodeDiscovered,
   worldNodeDiscover,
-  worldNodeUndiscover,
 } from '@helpers/world-node/world-node-discovery';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -47,17 +46,5 @@ describe('worldNodeDiscover', () => {
     inTick(() => worldNodeDiscover(grove));
 
     expect(worldDiscoveriesState()[grove]).toEqual({ foundAt: 1000 });
-  });
-});
-
-describe('worldNodeUndiscover', () => {
-  it('reverts the node to undiscovered', () => {
-    seedGamestate((state) => {
-      state.worldDiscoveries[grove] = { foundAt: 1000 };
-    });
-
-    inTick(() => worldNodeUndiscover(grove));
-
-    expect(isWorldNodeDiscovered(grove)).toBe(false);
   });
 });

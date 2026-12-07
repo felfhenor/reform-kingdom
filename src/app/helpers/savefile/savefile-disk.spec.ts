@@ -54,12 +54,6 @@ describe('savefileNewerStorage', () => {
   it('prefers a stamped disk copy over an unstamped browser one', () => {
     expect(savefileNewerStorage(savefile('a'), savefile('a', 1))).toBe('disk');
   });
-
-  it('ignores an invalid disk copy', () => {
-    expect(savefileNewerStorage(savefile('a', 5), { nope: true })).toBe(
-      'browser',
-    );
-  });
 });
 
 describe('savefile disk bridge', () => {

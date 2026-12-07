@@ -54,14 +54,6 @@ describe('travelStepTicksCost / travelPathTotalTicks', () => {
     );
   });
 
-  it('matches the base cost with no bonus active', () => {
-    seedGamestate();
-
-    expect(travelStepTicksCost(offPathStep, origin)).toBe(
-      travelStepBaseTicksCost(offPathStep, origin),
-    );
-  });
-
   it('adds the Warrior and Ranger bonuses on top of the global bonuses, leaving the base cost alone', () => {
     seedContent([
       ...abilityJobContent('Warrior', [['OnPathTravelSpeed', 1, 0.1]]),

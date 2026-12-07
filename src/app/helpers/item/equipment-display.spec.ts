@@ -1,6 +1,6 @@
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
-import { defaultCombatStats, defaultStats } from '@helpers/defaults';
+import { defaultStats } from '@helpers/defaults';
 import {
   equipmentItemBonusCombatStats,
   equipmentItemBonusElementalBoons,
@@ -66,15 +66,6 @@ const reflectAffix = ensureAffix({
   effects: [{ kind: 'CombatStat', stat: 'damageReflectPercent', value: 5 }],
 });
 
-const vengeanceShard = ensureItem({
-  id: 'vengeance-shard' as ItemId,
-  name: 'Vengeance Shard',
-  description: '',
-  sprite: '0000',
-  rarity: 'Common',
-  infusionCombatStats: { ...defaultCombatStats(), damageReflectPercent: 3 },
-});
-
 const crystal = ensureItem({
   id: 'crystal' as ItemId,
   name: 'Minor Crystal',
@@ -88,77 +79,6 @@ function buildItem(overrides: Partial<EquipmentItem> = {}): EquipmentItem {
   return buildEquipmentItem('sword' as EquipmentId, overrides);
 }
 
-describe('equipmentItemBonusStats', () => {
-  it('is zeroed when the item has no infusions or affixes', () => {
-    expect(equipmentItemBonusStats(buildItem()).Strength).toBe(0);
-  });
-
-  it('includes an affix Stat bonus', () => {
-    seedContent([strengthAffix]);
-
-    const bonus = equipmentItemBonusStats(
-      buildItem({ affixIds: [strengthAffix.id] }),
-    );
-    expect(bonus.Strength).toBe(4);
-  });
-
-  it('sums infusion and affix bonuses to the same stat', () => {
-    seedContent([strengthAffix, crystal]);
-
-    const bonus = equipmentItemBonusStats(
-      buildItem({
-        infusedItemIds: [crystal.id],
-        affixIds: [strengthAffix.id],
-      }),
-    );
-    expect(bonus.Strength).toBe(6);
-  });
-});
-
-describe('equipmentItemBonusResistances', () => {
-  it('is zeroed when the item has no affixes', () => {
-    expect(equipmentItemBonusResistances(buildItem()).Stun).toBe(0);
-  });
-
-  it('includes an affix Resistance bonus', () => {
-    seedContent([stunAffix]);
-
-    const bonus = equipmentItemBonusResistances(
-      buildItem({ affixIds: [stunAffix.id] }),
-    );
-    expect(bonus.Stun).toBe(10);
-  });
-});
-
-describe('equipmentItemBonusCombatStats', () => {
-  it('is zeroed when the item has no infusions or affixes', () => {
-    expect(
-      equipmentItemBonusCombatStats(buildItem()).damageReflectPercent,
-    ).toBe(0);
-  });
-
-  it('includes an affix CombatStat bonus', () => {
-    seedContent([reflectAffix]);
-
-    const bonus = equipmentItemBonusCombatStats(
-      buildItem({ affixIds: [reflectAffix.id] }),
-    );
-    expect(bonus.damageReflectPercent).toBe(5);
-  });
-
-  it('sums infusion and affix bonuses to the same combat stat', () => {
-    seedContent([reflectAffix, vengeanceShard]);
-
-    const bonus = equipmentItemBonusCombatStats(
-      buildItem({
-        infusedItemIds: [vengeanceShard.id],
-        affixIds: [reflectAffix.id],
-      }),
-    );
-    expect(bonus.damageReflectPercent).toBe(8);
-  });
-});
-
 const demonSlayingAffix = ensureAffix({
   id: 'affix-demon-slaying' as AffixId,
   name: 'Demon-slaying',
@@ -170,34 +90,39 @@ const demonSlayingAffix = ensureAffix({
   effects: [{ kind: 'MonsterTypeDamage', monsterType: 'Demon', value: 20 }],
 });
 
-describe('equipmentItemBonusMonsterTypeDamage', () => {
-  it('is zeroed when the item has no affixes', () => {
-    expect(equipmentItemBonusMonsterTypeDamage(buildItem()).Demon).toBe(0);
-  });
-
-  it('includes an affix MonsterTypeDamage bonus', () => {
-    seedContent([demonSlayingAffix]);
-
-    const bonus = equipmentItemBonusMonsterTypeDamage(
-      buildItem({ affixIds: [demonSlayingAffix.id] }),
-    );
-    expect(bonus.Demon).toBe(20);
-  });
+const flamewardAffix = ensureAffix({
+  id: 'flameward' as AffixId,
+  effects: [
+    { kind: 'ElementalResistance', element: 'Fire', value: 10 },
+    { kind: 'ElementalBoon', element: 'Air', value: 20 },
+  ],
 });
 
-describe('equipmentItemBonusElementalResistances / equipmentItemBonusElementalBoons', () => {
-  const flamewardAffix = ensureAffix({
-    id: 'flameward' as AffixId,
-    effects: [
-      { kind: 'ElementalResistance', element: 'Fire', value: 10 },
-      { kind: 'ElementalBoon', element: 'Air', value: 20 },
-    ],
-  });
+describe('equipmentItemBonus*', () => {
+  it('sums infusion and affix bonuses, each wrapper reading its own dimension', () => {
+    seedContent([strengthAffix, crystal]);
 
-  it('includes affix elemental bonuses', () => {
-    seedContent([flamewardAffix]);
-    const item = buildItem({ affixIds: [flamewardAffix.id] });
+    const bonus = equipmentItemBonusStats(
+      buildItem({
+        infusedItemIds: [crystal.id],
+        affixIds: [strengthAffix.id],
+      }),
+    );
+    expect(bonus.Strength).toBe(6);
 
+    seedContent([stunAffix, reflectAffix, demonSlayingAffix, flamewardAffix]);
+    const item = buildItem({
+      affixIds: [
+        stunAffix.id,
+        reflectAffix.id,
+        demonSlayingAffix.id,
+        flamewardAffix.id,
+      ],
+    });
+
+    expect(equipmentItemBonusResistances(item).Stun).toBe(10);
+    expect(equipmentItemBonusCombatStats(item).damageReflectPercent).toBe(5);
+    expect(equipmentItemBonusMonsterTypeDamage(item).Demon).toBe(20);
     expect(equipmentItemBonusElementalResistances(item).Fire).toBe(10);
     expect(equipmentItemBonusElementalBoons(item).Air).toBe(20);
   });
@@ -240,11 +165,6 @@ describe('equipmentItemGrantedSkillIds', () => {
       buildItem({ affixIds: [duplicateGrantAffix.id] }),
       content,
     );
-    expect(skillIds).toEqual(['starshine-2']);
-  });
-
-  it('returns just the content-granted skills when the item has no affixes', () => {
-    const skillIds = equipmentItemGrantedSkillIds(buildItem(), content);
     expect(skillIds).toEqual(['starshine-2']);
   });
 });

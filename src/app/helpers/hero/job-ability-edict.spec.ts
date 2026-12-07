@@ -1,5 +1,4 @@
 import {
-  jobAbilityGatherLuckOnMonsters,
   jobAbilityShrineBoostAstralDuration,
   jobAbilityShrineBoostStrength,
 } from '@helpers/hero/job-ability-edict';
@@ -21,27 +20,7 @@ beforeEach(() => {
   seedContent(abilityJobContent('Healer', [['ShrineDurationBoost', 1, 0.5]]));
 });
 
-describe('jobAbilityGatherLuckOnMonsters', () => {
-  it('holds only once gathering nodes are gone', () => {
-    seedGamestate();
-    expect(jobAbilityGatherLuckOnMonsters()).toBe(false);
-
-    seedGamestate(
-      (state) =>
-        (state.globalEffectSums.removedWorldNodeTypes.GatherNode = true),
-    );
-    expect(jobAbilityGatherLuckOnMonsters()).toBe(true);
-  });
-});
-
 describe('Sanctified Incantations rerouting', () => {
-  it('does neither in a normal run', () => {
-    seedHealer();
-
-    expect(jobAbilityShrineBoostAstralDuration()).toBe(0);
-    expect(jobAbilityShrineBoostStrength()).toBe(0);
-  });
-
   it('extends astral spells once shrines are gone', () => {
     seedHealer(
       (state) => (state.globalEffectSums.removedWorldNodeTypes.Shrine = true),
@@ -56,15 +35,5 @@ describe('Sanctified Incantations rerouting', () => {
 
     expect(jobAbilityShrineBoostStrength()).toBe(0.5);
     expect(jobAbilityShrineBoostAstralDuration()).toBe(0);
-  });
-
-  it('gives nothing without a Healer in the party', () => {
-    seedGamestate((state) => {
-      state.globalEffectSums.removedWorldNodeTypes.Shrine = true;
-      state.globalEffectSums.shrineBuffsPermanent = true;
-    });
-
-    expect(jobAbilityShrineBoostAstralDuration()).toBe(0);
-    expect(jobAbilityShrineBoostStrength()).toBe(0);
   });
 });

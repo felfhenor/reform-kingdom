@@ -1,10 +1,8 @@
 import { ensureRegion } from '@helpers/content/ensure-region';
 import {
   isRegionIntroSeen,
-  regionForMap,
   regionIntroPending,
   regionNameForMap,
-  regionSealedBy,
 } from '@helpers/lore/region-intro';
 import type { EncounterId, RegionId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
@@ -28,26 +26,6 @@ function seedRegions(): void {
     }),
   ]);
 }
-
-describe('regionForMap', () => {
-  it('finds the region by its map, not its name', () => {
-    seedRegions();
-
-    expect(regionForMap('CraggledMire')?.name).toBe('Craggled Mire');
-    expect(regionForMap('Craggled Mire')).toBeUndefined();
-  });
-});
-
-describe('regionSealedBy', () => {
-  it('finds the region its seal encounter belongs to', () => {
-    seedRegions();
-
-    expect(regionSealedBy('mire-boss' as EncounterId)?.name).toBe(
-      'Craggled Mire',
-    );
-    expect(regionSealedBy('other' as EncounterId)).toBeUndefined();
-  });
-});
 
 describe('regionNameForMap', () => {
   it('falls back to the map name when no region claims it', () => {

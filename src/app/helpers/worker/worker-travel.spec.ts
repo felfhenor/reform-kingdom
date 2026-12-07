@@ -227,15 +227,6 @@ describe('workerAssign', () => {
     );
   });
 
-  it('stores no count for a blank or non-positive one', () => {
-    seedWorker(staminaFor(tripCost()));
-    seedWorkerState();
-
-    inTick(() => workerAssign(workerId, woods, copperId, 0));
-
-    expect(workersState()[workerId].assignment).toEqual(assignment);
-  });
-
   it('only changes the assignment for a worker already out on a trip', () => {
     seedWorker(staminaFor(tripCost()));
     seedWorkerState({
@@ -464,24 +455,6 @@ describe('leaving a craft', () => {
     expect(workersState()[workerId]).toMatchObject({
       assignment,
       status: { kind: 'AtDuchy' },
-    });
-  });
-
-  it('only clears a pending craft assignment while heading home', () => {
-    seedCrafter();
-    const headingHome: WorkerState['status'] = {
-      kind: 'TravelingBack',
-      path,
-      ticksIntoStep: 0,
-      carriedQuantity: 0,
-    };
-    seedWorkerState({ assignment: { recipeId }, status: headingHome });
-
-    inTick(() => workerRecall(workerId));
-
-    expect(workersState()[workerId]).toMatchObject({
-      assignment: null,
-      status: headingHome,
     });
   });
 

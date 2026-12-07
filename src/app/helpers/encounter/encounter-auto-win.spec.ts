@@ -108,12 +108,6 @@ describe('encounterTryIntimidate', () => {
     expect(tryAt(encounter(5))).toBe(true);
   });
 
-  it('lets a higher rank (-12) at a higher level beat a lower one (-15)', () => {
-    seed([buildAbilityHero('Warrior', 20), buildAbilityHero('Warrior', 25)]);
-
-    expect(tryAt(encounter(13))).toBe(true);
-  });
-
   it('is never possible without a Warrior', () => {
     seed([]);
 

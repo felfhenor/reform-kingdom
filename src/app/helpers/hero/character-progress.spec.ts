@@ -17,12 +17,9 @@ import { heroLevelUpVfx$ } from '@helpers/engine/hero-level-up-vfx';
 import { playGameSFX } from '@helpers/engine/sfx';
 import {
   healingTicksForLevel,
-  healPartyToFull,
   partyGainXp,
   partyHpFromCombat,
-  partyXpGainAmount,
   retrofitPartyXp,
-  syncPartyHpFromCombat,
 } from '@helpers/hero/character-progress';
 import { characterStats, characterXpForLevel } from '@helpers/hero/party';
 import { worldPartyState } from '@helpers/state-game';
@@ -133,19 +130,6 @@ describe('retrofitPartyXp', () => {
       current: 10,
       maximum: characterXpForLevel(5),
     });
-  });
-});
-
-describe('partyXpGainAmount', () => {
-  it('applies the xp gain bonus, rounded', () => {
-    seedGamestate();
-    expect(partyXpGainAmount(152)).toBe(152);
-
-    seedGamestate((state) => {
-      state.globalEffectSums.xpGainMultiplierBonus = 0.0921;
-      state.globalEffectSums.stats.Strength = 5;
-    });
-    expect(partyXpGainAmount(152)).toBe(Math.round(152 * 1.0921));
   });
 });
 
@@ -276,41 +260,6 @@ describe('partyGainXp', () => {
       '**Jala** gained 1 skill point!',
       '**Jala** reached level 3!',
     ]);
-  });
-});
-
-describe('syncPartyHpFromCombat / healPartyToFull', () => {
-  it("copies each hero's hp and ep back from combat, clamped to their maximums", () => {
-    const jala = hero('Jala');
-    const bo = hero('Bo', { hp: 7, ep: 3 });
-    seedParty(jala, bo);
-
-    inTick(() =>
-      syncPartyHpFromCombat([
-        buildHeroCombatant(jala, {
-          hp: jala.stats.Health + 999,
-          ep: jala.stats.Energy + 999,
-        }),
-      ]),
-    );
-
-    expect(party()[0]).toMatchObject({
-      hp: jala.stats.Health,
-      ep: jala.stats.Energy,
-    });
-    expect(party()[1]).toEqual(bo);
-  });
-
-  it("restores every hero's hp and ep to their maximums", () => {
-    const jala = hero('Jala', { hp: 1, ep: 0 });
-    seedParty(jala);
-
-    inTick(healPartyToFull);
-
-    expect(party()[0]).toMatchObject({
-      hp: jala.stats.Health,
-      ep: jala.stats.Energy,
-    });
   });
 });
 

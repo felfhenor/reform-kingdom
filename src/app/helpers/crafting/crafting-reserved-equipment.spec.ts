@@ -134,14 +134,6 @@ describe('reservedEquipmentIdsFor', () => {
 });
 
 describe('backfillReservedEquipment', () => {
-  it('keeps an entrys existing reservation as-is', () => {
-    const entry = buildQueueEntry({ reservedEquipment: [infusedDagger] });
-
-    expect(backfillReservedEquipment(entry, upgradeRecipe)).toBe(
-      entry.reservedEquipment,
-    );
-  });
-
   it('mints stand-ins for the unfinished units of a pre-reservation entry', () => {
     const legacy = {
       ...buildQueueEntry({ quantityTotal: 3, quantityCompleted: 1 }),

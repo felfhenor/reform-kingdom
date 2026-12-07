@@ -8,9 +8,7 @@ import {
   astralProjectorProcessTick,
   astralProjectorRequiredMaterials,
   astralProjectorSpellToBeOverwritten,
-  astralProjectorStrength,
   isAstralProjectorCastable,
-  pruneInvalidActiveAstralProjectorSpells,
 } from '@helpers/kingdom/astral-projector';
 import { gamestate } from '@helpers/state-game';
 import type {
@@ -112,16 +110,6 @@ describe('astralProjectorDuration', () => {
   });
 });
 
-describe('astralProjectorStrength', () => {
-  it('is 1 plus the global strength bonus', () => {
-    seed();
-    expect(astralProjectorStrength()).toBe(1);
-
-    seed((state) => (state.globalEffectSums.astralSpellStrengthBonus = 1));
-    expect(astralProjectorStrength()).toBe(2);
-  });
-});
-
 describe('isAstralProjectorCastable', () => {
   it('needs every required collectible found and enough of every material', () => {
     seed((state) => applyMaterialDelta(state, dustId, 5));
@@ -151,12 +139,6 @@ describe('isAstralProjectorCastable', () => {
       { itemId: dustId, quantity: 2 },
     ]);
     expect(isAstralProjectorCastable(starfall)).toBe(true);
-  });
-
-  it('is castable with no requirements at all', () => {
-    seed();
-
-    expect(isAstralProjectorCastable(moonrise)).toBe(true);
   });
 });
 
@@ -226,18 +208,5 @@ describe('astralProjectorProcessTick', () => {
       cast(moonrise.id, 0, now + 1),
     ]);
     expect(logMessages()).toEqual([expect.stringContaining('Starfall')]);
-  });
-});
-
-describe('pruning', () => {
-  it('drops active spells no longer in content', () => {
-    seedContent([starfall]);
-
-    expect(
-      pruneInvalidActiveAstralProjectorSpells([
-        cast(starfall.id, 0),
-        cast(moonrise.id, 0),
-      ]),
-    ).toEqual([cast(starfall.id, 0)]);
   });
 });

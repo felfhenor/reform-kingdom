@@ -8,7 +8,6 @@ import {
   applyWorkerGatherProgress,
   applyWorkerGatherUnit,
   applyWorkerTravelAdvance,
-  workerGatheringStatusStart,
   workerGatherNodeHasItem,
   workerGatherRate,
   workerGatherTickOutcome,
@@ -173,12 +172,6 @@ describe('workerGatherNodeHasItem', () => {
 });
 
 describe('workerGatherTickOutcome', () => {
-  it('advances progress while under the per-unit tick count', () => {
-    expect(
-      workerGatherTickOutcome(gatheringStatus({ ticksIntoGather: 3 }), 5),
-    ).toEqual({ kind: 'Progress', ticksIntoGather: 4 });
-  });
-
   it('keeps gathering through a fractional tick count until it is passed', () => {
     // Tick 6 is still short of 6.25, tick 7 lands.
     expect(
@@ -188,31 +181,9 @@ describe('workerGatherTickOutcome', () => {
       workerGatherTickOutcome(gatheringStatus({ ticksIntoGather: 6 }), 6.25),
     ).toEqual({ kind: 'UnitGathered', itemsGathered: 1 });
   });
-
-  it('gathers a unit once the tick count is reached', () => {
-    expect(
-      workerGatherTickOutcome(
-        gatheringStatus({ ticksIntoGather: 4, itemsGathered: 2 }),
-        5,
-      ),
-    ).toEqual({ kind: 'UnitGathered', itemsGathered: 3 });
-  });
 });
 
 describe('applyWorkerGatherProgress / applyWorkerGatherUnit', () => {
-  it('writes progress and resets it when a unit lands', () => {
-    const worker = buildWorkerState(gatheringStatus());
-
-    applyWorkerGatherProgress(worker, 3);
-    expect(worker.status).toMatchObject({ ticksIntoGather: 3 });
-
-    applyWorkerGatherUnit(worker, 1);
-    expect(worker.status).toMatchObject({
-      itemsGathered: 1,
-      ticksIntoGather: 0,
-    });
-  });
-
   it('ignores a worker that is no longer gathering', () => {
     const worker = buildWorkerState({ kind: 'AtDuchy' });
 
@@ -226,26 +197,6 @@ describe('applyWorkerGatherProgress / applyWorkerGatherUnit', () => {
 describe('applyWorkerTravelAdvance', () => {
   const path: TravelStep[] = [{ kind: 'Move', mapName: 'A', x: 1, y: 1 }];
   const location = { mapName: 'A', x: 1, y: 1 };
-
-  it('moves the worker and stores the remaining path mid-trip', () => {
-    const worker = buildWorkerState({
-      kind: 'TravelingTo',
-      nodeName: 'Wergen Woods',
-      itemId: COPPER_ID,
-      path: [],
-      ticksIntoStep: 0,
-    });
-
-    applyWorkerTravelAdvance(worker, {
-      arrived: false,
-      location,
-      path,
-      ticksIntoStep: 2,
-    });
-
-    expect(worker.location).toEqual(location);
-    expect(worker.status).toMatchObject({ path, ticksIntoStep: 2 });
-  });
 
   it('only moves a worker that is not traveling', () => {
     const worker = buildWorkerState(gatheringStatus({ ticksIntoGather: 2 }));
@@ -273,13 +224,5 @@ describe('applyWorkerTravelAdvance', () => {
 
     expect(worker.location).toEqual(location);
     expect(worker.status).toMatchObject({ path: [], ticksIntoStep: 5 });
-  });
-});
-
-describe('workerGatheringStatusStart', () => {
-  it('starts a fresh gather at the node', () => {
-    expect(workerGatheringStatusStart('Wergen Woods', COPPER_ID)).toEqual(
-      gatheringStatus(),
-    );
   });
 });

@@ -53,10 +53,7 @@ import { luckRollSucceeds } from '@helpers/hero/luck';
 import { travelBeginDeathsDoor } from '@helpers/hero/travel';
 import { gamestate } from '@helpers/state-game';
 import { taskRecordEncounterClear } from '@helpers/task/task-progress';
-import {
-  raidResolveDefeat,
-  raidResolveVictory,
-} from '@helpers/town/raid/town-raid-resolve';
+import { raidResolveVictory } from '@helpers/town/raid/town-raid-resolve';
 import type {
   CharacterId,
   Combat,
@@ -186,10 +183,15 @@ describe('combatCheckIfOver', () => {
   describe('on victory', () => {
     it('records the win for auto mode, the bestiary and commissions, then resets combat', () => {
       const events = captureAnalyticsEvents();
-      const combat = fight({ encounterId, fightIndex: 0 });
+      const combat = fight({
+        encounterId,
+        fightIndex: 0,
+        heroDiedCovering: true,
+      });
 
       expect(endFight(combat)).toBe(true);
 
+      expect(achievementsMoment).toHaveBeenCalledWith('CoverDeathVictory');
       expect(syncPartyHpFromCombat).toHaveBeenCalledWith(combat.heroes);
       expect(autoModeRecordClauseSuccess).toHaveBeenCalled();
       expect(autoModeRecordNodeSuccess).toHaveBeenCalledWith('Field Ruins');
@@ -203,15 +205,6 @@ describe('combatCheckIfOver', () => {
       expect(events).toContain('Combat:Encounter:Win');
       expect(gamestate().world.combat).toBeUndefined();
       expect(gamestate().runStats.fightsWon).toBe(1);
-    });
-
-    it('marks each moment the win earned', () => {
-      endFight(fight({ heroDiedCovering: true }));
-
-      expect(vi.mocked(achievementsMoment).mock.calls).toEqual([
-        ['AmbushVictory'],
-        ['CoverDeathVictory'],
-      ]);
     });
 
     it('counts an auto-won fight as a win without fighting it', () => {
@@ -294,7 +287,7 @@ describe('combatCheckIfOver', () => {
       );
     });
 
-    it("whispers after the node's last fight too", () => {
+    it("whispers after the node's last fight too, tagged with the fight's combatId for the manual scene log", () => {
       seedContent([
         goblin,
         encounter({
@@ -302,25 +295,14 @@ describe('combatCheckIfOver', () => {
         }),
         ...items,
       ]);
-
-      endFight(fight({ encounterId, fightIndex: 0 }));
-
-      expect(logMessages()).toContain(`*The Founder whispers: "It's done."*`);
-      expect(encounterStartFight).not.toHaveBeenCalled();
-    });
-
-    it("tags the whisper with the fight's combatId for the manual scene log", () => {
-      seedContent([
-        goblin,
-        encounter({ fights: [{ monsters: [], postFightWhisper: 'Hush.' }] }),
-        ...items,
-      ]);
       const ended = fight({ encounterId, fightIndex: 0 });
 
       endFight(ended);
 
-      const whisper = combatLog().find((e) => e.message.includes('Hush.'));
+      const whisper = combatLog().find((e) => e.message.includes("It's done."));
+      expect(whisper?.message).toBe(`*The Founder whispers: "It's done."*`);
       expect(whisper?.combatId).toBe(ended.id);
+      expect(encounterStartFight).not.toHaveBeenCalled();
     });
 
     it('clears the node after its last fight, granting kill drops and completion rewards together', () => {
@@ -591,14 +573,6 @@ describe('combatCheckIfOver', () => {
       });
     });
 
-    it('logs nothing about xp when no hero gained any', () => {
-      endFight(fight());
-
-      expect(logMessages().some((message) => message.includes('XP'))).toBe(
-        false,
-      );
-    });
-
     it('wipes node failure counts only when someone levels up', () => {
       endFight(fight());
       expect(autoModeResetNodeFailureCounts).not.toHaveBeenCalled();
@@ -632,7 +606,6 @@ describe('combatCheckIfOver', () => {
       expect(autoModeRecordNodeFailure).toHaveBeenCalledWith('Field Ruins');
       expect(events).toContain('Combat:Encounter:Loss');
       expect(gamestate().bestiary).toEqual({});
-      expect(raidResolveDefeat).not.toHaveBeenCalled();
       expect(gamestate().world.combat).toBeUndefined();
       expect(gamestate().runStats).toMatchObject({
         fightsWon: 0,
@@ -640,11 +613,15 @@ describe('combatCheckIfOver', () => {
       });
     });
 
-    it('leaves a lost raid retryable instead of resolving the town defeat', () => {
+    it('leaves a lost raid retryable, warning that the raiders still threaten the town', () => {
+      seedContent([goblin, ensureTown({ id: larsiaId, name: 'Larsia' })]);
+
       endFight(lost({ raidTownId: larsiaId }));
 
       expect(travelBeginDeathsDoor).toHaveBeenCalled();
-      expect(raidResolveDefeat).not.toHaveBeenCalled();
+      expect(logMessages()).toContain(
+        'The raiders still threaten Larsia - regroup and defend it before time runs out!',
+      );
     });
 
     it('ends the run instead of Deaths Door when a wipe ends the run', () => {

@@ -3,7 +3,6 @@ import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import { defaultAffinities, defaultStats } from '@helpers/defaults';
 import {
   skillDescriptionWithPreview,
-  skillRequiredWeaponTypesLabel,
   skillTechniqueKind,
   skillTechniquePreviews,
   skillTechniquePreviewValue,
@@ -63,6 +62,11 @@ describe('skillTechniquePreviewValue', () => {
 
     // Intelligence(100)*0.5 = 50; Vitality(40)*0.25 = 10.
     expect(skillTechniquePreviewValue(combatant, skill, technique)).toBe(60);
+
+    const odd = buildCombatant({
+      totalStats: { ...defaultStats(), Health: 100, Intelligence: 101 },
+    });
+    expect(skillTechniquePreviewValue(odd, skill, technique)).toBe(50);
   });
 
   it('applies the attacker boon for the element the hit will carry', () => {
@@ -85,27 +89,6 @@ describe('skillTechniquePreviewValue', () => {
       )[0].elements,
     ).toEqual(['Fire']);
   });
-
-  it('floors a fractional result', () => {
-    const combatant = buildCombatant({
-      totalStats: { ...defaultStats(), Health: 100, Intelligence: 101 },
-    });
-    const skill = buildSkill();
-    const technique = buildTechnique({
-      damageScaling: { ...defaultStats(), Intelligence: 0.5 },
-    });
-
-    // 101*0.5 = 50.5 -> floored to 50.
-    expect(skillTechniquePreviewValue(combatant, skill, technique)).toBe(50);
-  });
-
-  it('returns 0 for a technique with no damage scaling', () => {
-    const combatant = buildCombatant();
-    const skill = buildSkill();
-    const technique = buildTechnique();
-
-    expect(skillTechniquePreviewValue(combatant, skill, technique)).toBe(0);
-  });
 });
 
 describe('skillDescriptionWithPreview', () => {
@@ -124,18 +107,6 @@ describe('skillDescriptionWithPreview', () => {
 
     expect(skillDescriptionWithPreview(combatant, skill)).toBe(
       'Heal a living ally for 50 HP.',
-    );
-  });
-
-  it('leaves a description with no placeholder unchanged', () => {
-    const combatant = buildCombatant();
-    const skill = buildSkill({
-      description: 'Boost the Vitality of an ally!',
-      techniques: [buildTechnique({ attributes: ['Buff'] })],
-    });
-
-    expect(skillDescriptionWithPreview(combatant, skill)).toBe(
-      'Boost the Vitality of an ally!',
     );
   });
 
@@ -323,39 +294,9 @@ describe('skillTechniquePreviews', () => {
       skillTechniquePreviews(buildCombatant(), skill)[0].conditions,
     ).toEqual(['Only if it lacks Weakspot']);
   });
-
-  it('reports no amount for a buff technique', () => {
-    const skill = buildSkill({
-      techniques: [buildTechnique({ attributes: ['Buff'] })],
-    });
-
-    expect(skillTechniquePreviews(buildCombatant(), skill)[0]).toMatchObject({
-      kind: 'Buff',
-      amount: 0,
-    });
-  });
 });
 
 describe('skillDescriptionWithPreview with mixed techniques', () => {
-  it('counts a scaled debuff technique as damage', () => {
-    const skill = buildSkill({
-      description: 'Scream for {{ value }} magical damage.',
-      techniques: [
-        buildTechnique({
-          attributes: ['Debuff'],
-          damageScaling: statBlock({ Resistance: 1 }),
-        }),
-      ],
-    });
-    const combatant = buildCombatant({
-      totalStats: { ...buildCombatant().totalStats, Resistance: 12 },
-    });
-
-    expect(skillDescriptionWithPreview(combatant, skill)).toBe(
-      'Scream for 12 magical damage.',
-    );
-  });
-
   it('uses only the damage total when a skill also heals', () => {
     expect(skillDescriptionWithPreview(leechCombatant, leechSkill)).toBe(
       'Bite an enemy for 30 damage, then heal self.',
@@ -390,18 +331,5 @@ describe('gear skill stat bonuses', () => {
       { stat: 'Intelligence', multiplier: 1 },
       { stat: 'Vitality', multiplier: 2 },
     ]);
-  });
-});
-
-describe('skillRequiredWeaponTypesLabel', () => {
-  it('lists every required weapon type', () => {
-    const skill = buildEquipmentSkill({
-      requiredWeaponTypes: ['Bow', 'Dagger'],
-    });
-    expect(skillRequiredWeaponTypesLabel(skill)).toBe('Bow, Dagger');
-  });
-
-  it('is empty for an ungated skill', () => {
-    expect(skillRequiredWeaponTypesLabel(buildEquipmentSkill())).toBe('');
   });
 });

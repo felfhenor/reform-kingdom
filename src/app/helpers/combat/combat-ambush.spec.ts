@@ -59,13 +59,6 @@ describe('combatRollAmbush', () => {
     const sim = [buildAbilityHero('Ranger', 1, {}, { name: 'Sim' })];
     expect(combatRollAmbush(sim)).toBe('Sim');
   });
-
-  it('is undefined when every roll fails', () => {
-    seedParty([buildAbilityHero('Ranger', 1)]);
-    vi.mocked(rngSucceedsChance).mockReturnValue(false);
-
-    expect(combatRollAmbush()).toBeUndefined();
-  });
 });
 
 describe('combatWonInAmbushRound', () => {

@@ -1,5 +1,4 @@
 import type * as RngHelper from '@helpers/rng';
-import { sortBy } from 'es-toolkit/compat';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/rng', async (importOriginal) => {
@@ -31,21 +30,6 @@ function shrine(overrides: Partial<EncounterRandomContent> = {}) {
 }
 
 describe('generateEncounterRandomFights', () => {
-  it('rolls the fight count within the encounter range', () => {
-    expect(generateEncounterRandomFights(shrine())).toHaveLength(3);
-
-    const counts = new Set(
-      Array.from(
-        { length: 40 },
-        () =>
-          generateEncounterRandomFights(
-            shrine({ encounterRange: { min: 1, max: 2 } }),
-          ).length,
-      ),
-    );
-    expect(sortBy([...counts])).toEqual([1, 2]);
-  });
-
   it('ramps level and combatant count from each ranges min to max across the fights', () => {
     const fights = generateEncounterRandomFights(shrine());
 

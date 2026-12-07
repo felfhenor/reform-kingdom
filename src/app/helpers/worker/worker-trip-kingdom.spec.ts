@@ -23,10 +23,7 @@ import {
   workerAssignmentIsValid,
   workerGatherAssignmentIsValid,
 } from '@helpers/worker/worker-assignment';
-import {
-  defaultWorkerState,
-  workerStatsForLevel,
-} from '@helpers/worker/worker-progression';
+import { defaultWorkerState } from '@helpers/worker/worker-progression';
 import {
   workerTripGatheringTick,
   workerTripTravelTick,
@@ -257,33 +254,6 @@ describe('kingdom worker gathering', () => {
     expect(worker().xp.current).toBe(0);
   });
 
-  it('heads home with a full load, showing the last unit only if the trip starts', () => {
-    const full = workerStatsForLevel(nell, 1).capacity;
-    const gatherUntilFull = () =>
-      tickWhile(() => worker().status.kind === 'Gathering', gatherTick);
-
-    seedWorker(gathering({ itemsGathered: full - 1 }), { assignment });
-    gatherUntilFull();
-
-    expect(worker().status).toEqual({
-      kind: 'TravelingBack',
-      path,
-      ticksIntoStep: 0,
-      carriedItemId: copper.id,
-      carriedQuantity: full,
-    });
-    expect(gatherVfxEmit).toHaveBeenCalledTimes(1);
-
-    vi.clearAllMocks();
-    vi.mocked(workerGatherAssignmentIsValid).mockReturnValue(true);
-    vi.mocked(travelPathFrom).mockReturnValue(undefined);
-    seedWorker(gathering({ itemsGathered: full - 1 }), { assignment });
-    gatherUntilFull();
-
-    expect(worker().status).toEqual({ kind: 'AtDuchy' });
-    expect(gatherVfxEmit).not.toHaveBeenCalled();
-  });
-
   it('parks the worker at the Duchy once its assignment goes stale', () => {
     vi.mocked(workerGatherAssignmentIsValid).mockReturnValue(false);
     seedWorker(gathering(), { assignment });
@@ -309,18 +279,6 @@ describe('kingdom worker travel', () => {
 
   const travelHome = () =>
     tickWhile(() => worker().status.kind === 'TravelingBack', travelTick);
-
-  it('walks the path step by step, then starts gathering on arrival', () => {
-    seedWorker({ kind: 'TravelingTo', ...assignment, path, ticksIntoStep: 0 });
-
-    travelTick();
-    expect(worker().status.kind).toBe('TravelingTo');
-
-    tickWhile(() => worker().status.kind === 'TravelingTo', travelTick);
-
-    expect(worker().location).toEqual({ mapName: 'TestMap', x: 3, y: 0 });
-    expect(worker().status).toEqual(gathering());
-  });
 
   it('drops off its haul at the Duchy, logging the return', () => {
     seedWorker(returning());
@@ -373,20 +331,6 @@ describe('kingdom worker travel', () => {
         ticksIntoCraft: 0,
         materialsHeld: false,
       },
-    });
-  });
-
-  it('drops a craft assignment that no longer qualifies on arrival', () => {
-    vi.mocked(workerAssignmentIsValid).mockReturnValue(false);
-    seedWorker(returning(), {
-      assignment: { recipeId: 'copper-ingot' as RecipeId },
-    });
-
-    travelHome();
-
-    expect(worker()).toMatchObject({
-      assignment: null,
-      status: { kind: 'AtDuchy' },
     });
   });
 

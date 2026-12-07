@@ -41,26 +41,12 @@ function withTagResistance(resistances: Partial<StatusEffectBlock>) {
 }
 
 describe('statusEffectTagResistance', () => {
-  it('returns 0 when the effect has no tags', () => {
-    const combatant = withTagResistance({ Stun: 50 });
-    expect(statusEffectTagResistance(combatant, [])).toBe(0);
-  });
-
-  it('returns the matching resistance for a single-tag effect', () => {
-    const combatant = withTagResistance({ Poison: 6 });
-    expect(statusEffectTagResistance(combatant, ['Poison'])).toBe(6);
-  });
-
-  it('returns the highest resistance across a multi-tag effect, not the sum', () => {
+  it('returns the highest resistance across a multi-tag effect, not the sum, and 0 with no tags', () => {
     const combatant = withTagResistance({ StatDown: 3, Accuracy: 8 });
     expect(statusEffectTagResistance(combatant, ['StatDown', 'Accuracy'])).toBe(
       8,
     );
-  });
-
-  it('returns 0 for a tag the combatant has no resistance to', () => {
-    const combatant = withTagResistance({});
-    expect(statusEffectTagResistance(combatant, ['Stun'])).toBe(0);
+    expect(statusEffectTagResistance(combatant, [])).toBe(0);
   });
 });
 

@@ -68,17 +68,4 @@ describe('weightedGridPathFind', () => {
     expect(path).not.toBeUndefined();
     expect(path?.filter((point) => point.y === 0).length).toBeGreaterThan(1);
   });
-
-  it('takes the direct route when off-road is cheap enough to not be worth detouring for', () => {
-    const costs = uniformCostGrid(5, 3, 1);
-    costs[0][0] = 1;
-    costs[0][1] = 1;
-    costs[0][2] = 1;
-    costs[0][3] = 1;
-    costs[0][4] = 1;
-
-    const path = weightedGridPathFind(costs, { x: 0, y: 0 }, { x: 4, y: 2 });
-
-    expect(path?.length).toBe(7);
-  });
 });

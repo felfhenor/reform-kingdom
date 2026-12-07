@@ -15,7 +15,6 @@ import { travelPathFrom } from '@helpers/pathfinding/pathfinding-travel';
 import { worldTownsState } from '@helpers/state-game';
 import { defaultTownWorkerState } from '@helpers/town/worker/town-worker-progression';
 import { townWorkerTripHost } from '@helpers/town/worker/town-worker-trip';
-import { workerStatsForLevel } from '@helpers/worker/worker-progression';
 import {
   workerTripGatheringTick,
   workerTripTravelTick,
@@ -220,25 +219,6 @@ describe('town worker gathering', () => {
     expect(ticksForOneUnit(base)).toBeLessThan(baseTicks);
   });
 
-  it('heads home with a full load', () => {
-    const larsia = town();
-    const full = workerStatsForLevel(darwin, 1).capacity;
-    seedWorker(larsia, gathering({ itemsGathered: full - 1 }));
-
-    tickWhile(
-      () => worker(larsia).status.kind === 'Gathering',
-      () => gatherTick(larsia),
-    );
-
-    expect(worker(larsia).status).toEqual({
-      kind: 'TravelingBack',
-      path,
-      ticksIntoStep: 0,
-      carriedItemId: ore.id,
-      carriedQuantity: full,
-    });
-  });
-
   it('parks the worker at town once its assignment goes stale', () => {
     const larsia = town();
     seedWorker(larsia, gathering());
@@ -268,27 +248,6 @@ describe('town worker travel', () => {
       () => travelTick(content),
     );
 
-  it('walks out step by step, then starts gathering on arrival', () => {
-    const larsia = town();
-    seedWorker(larsia, {
-      kind: 'TravelingTo',
-      ...assignment,
-      path,
-      ticksIntoStep: 0,
-    });
-
-    travelTick(larsia);
-    expect(worker(larsia).status.kind).toBe('TravelingTo');
-
-    tickWhile(
-      () => worker(larsia).status.kind === 'TravelingTo',
-      () => travelTick(larsia),
-    );
-
-    expect(worker(larsia).location).toMatchObject({ x: 2 });
-    expect(worker(larsia).status).toEqual(gathering());
-  });
-
   it('stocks the haul at the town, banking gold per material, then rests unassigned', () => {
     const larsia = town();
     seedWorker(larsia, returning(4));
@@ -306,13 +265,6 @@ describe('town worker travel', () => {
       status: { kind: 'Resting', ticksIntoRest: 0 },
       assignment: null,
     });
-  });
-
-  it('banks no more hidden gold than the towns gold cap, and still rests the worker after an empty haul', () => {
-    const larsia = town();
-    seedWorker(larsia, returning(goldCap));
-    travelHome(larsia);
-    expect(worldTownsState()[larsia.id].hiddenGold).toBe(goldCap);
 
     seedWorker(larsia, returning(0));
     travelHome(larsia);

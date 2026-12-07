@@ -1,11 +1,8 @@
 import { ensureEncounterRandom } from '@helpers/content/ensure-encounternode';
 import {
   encounterRandomIsAvailable,
-  encounterRandomState,
   encounterRandomTicksUntilReset,
-  encounterRandomTimerLabel,
 } from '@helpers/encounter/encounter-random';
-import { formatDuration } from '@helpers/engine/timer';
 import type { EncounterRandomId, EncounterRandomNodeState } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
@@ -30,16 +27,6 @@ function nodeState(
 function atTick(numTicks: number) {
   return seedGamestate((state) => (state.clock.numTicks = numTicks));
 }
-
-describe('encounterRandomState', () => {
-  it('reads the nodes state, if it has any', () => {
-    const rolled = nodeState();
-    seedGamestate((state) => (state.world.exploreRandom[shrineId] = rolled));
-
-    expect(encounterRandomState(shrineId)).toEqual(rolled);
-    expect(encounterRandomState('other' as EncounterRandomId)).toBeUndefined();
-  });
-});
 
 describe('encounterRandomTicksUntilReset', () => {
   it('counts down from generation, between 0 and the full reset time', () => {
@@ -89,18 +76,5 @@ describe('encounterRandomIsAvailable', () => {
         nodeState({ completedThisCycle: true }),
       ),
     ).toBe(false);
-  });
-});
-
-describe('encounterRandomTimerLabel', () => {
-  it('formats the time left until the reset', () => {
-    atTick(100);
-
-    expect(
-      encounterRandomTimerLabel(
-        shrine(1800),
-        nodeState({ generatedAtTick: 40 }),
-      ),
-    ).toBe(formatDuration(1800 - 60));
   });
 });

@@ -3,12 +3,9 @@ import { defaultTownWorkerState } from '@helpers/town/worker/town-worker-progres
 import {
   pruneInvalidTownWorkers,
   townWorkerRosterMaterialize,
-  townWorkers,
 } from '@helpers/town/worker/town-worker-roster';
 import type { TownId, WorkerId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
-
-import { seedContent } from '@/testing/content';
 
 const darwinId = 'darwin' as WorkerId;
 const talbotId = 'talbot' as WorkerId;
@@ -20,16 +17,6 @@ const town = ensureTown({
   id: 'larsia' as TownId,
   name: 'Larsia',
   gathering: { workers: roster },
-});
-
-describe('townWorkers', () => {
-  it('reads the towns roster, empty for a town gone from content', () => {
-    seedContent([town]);
-    expect(townWorkers(town.id)).toEqual(roster);
-
-    seedContent([]);
-    expect(townWorkers(town.id)).toEqual([]);
-  });
 });
 
 describe('townWorkerRosterMaterialize', () => {

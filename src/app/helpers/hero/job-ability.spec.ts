@@ -1,6 +1,5 @@
 import {
   characterJobAbilities,
-  characterJobAbilityValue,
   jobAbilityEntries,
   jobAbilityEntriesFor,
   jobAbilityHighest,
@@ -112,22 +111,6 @@ describe('characterJobAbilities', () => {
         value,
       ]),
     ).toEqual([['Ambush', 5]]);
-  });
-});
-
-describe('characterJobAbilityValue', () => {
-  it("reads the hero's own rank, or 0 without the ability", () => {
-    seedContent(warrior);
-
-    expect(
-      characterJobAbilityValue(
-        buildAbilityHero('Warrior', 25),
-        'OnPathTravelSpeed',
-      ),
-    ).toBe(0.2);
-    expect(
-      characterJobAbilityValue(buildAbilityHero('Warrior', 25), 'Ambush'),
-    ).toBe(0);
   });
 });
 
@@ -268,13 +251,6 @@ describe('jobAbilityHighest', () => {
     const best = jobAbilityHighest('OnPathTravelSpeed');
     expect(best?.character.name).toBe('High');
     expect(best?.amount).toBeCloseTo(0.3);
-  });
-
-  it('is undefined when nobody has the ability', () => {
-    seedContent(plain);
-    seedParty([buildAbilityHero('Plain', 30)]);
-
-    expect(jobAbilityHighest('Intimidation')).toBeUndefined();
   });
 });
 

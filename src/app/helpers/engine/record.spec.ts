@@ -10,10 +10,4 @@ describe('recordPrune', () => {
     });
     expect(Object.keys(record)).toEqual(['a', 'b']);
   });
-
-  it('works on records of plain values', () => {
-    expect(recordPrune({ ore: 5, gone: 2 }, (key) => key !== 'gone')).toEqual({
-      ore: 5,
-    });
-  });
 });

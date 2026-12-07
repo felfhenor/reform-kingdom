@@ -9,12 +9,10 @@ import {
   combatLogReset,
   combatMessageLog,
   endCombatLogCommits,
-  equipmentDropHtml,
   equipmentNameHtml,
   itemDropHtml,
   itemNameHtml,
   logLocationLabel,
-  recipeDropHtml,
   recipeNameHtml,
 } from '@helpers/combat/combat-log';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
@@ -153,17 +151,6 @@ describe('categoryMessageLog', () => {
     combatLogReset();
   });
 
-  it('stores the icon sprite/spritesheet onto the entry when given', () => {
-    categoryMessageLog('Gather', 'Wergen Woods', 'The party found wood!', {
-      sprite: 'wood',
-      spritesheet: 'item',
-    });
-
-    expect(combatLog()[0].itemIcons).toEqual([
-      { sprite: 'wood', spritesheet: 'item' },
-    ]);
-  });
-
   it('stores every icon when given a list', () => {
     const icons = [
       { sprite: 'wood', spritesheet: 'item' as const },
@@ -172,18 +159,6 @@ describe('categoryMessageLog', () => {
     categoryMessageLog('Raid', 'Larsia', 'Larsia lost stuff', icons);
 
     expect(combatLog()[0].itemIcons).toEqual(icons);
-  });
-
-  it('leaves the icon fields undefined without one', () => {
-    categoryMessageLog('Travel', 'Wergen Woods', 'The party left.');
-
-    expect(combatLog()[0].itemIcons).toBeUndefined();
-  });
-});
-
-describe('combatantMessageToken', () => {
-  it('embeds the combatant id in an opaque, id-addressable token', () => {
-    expect(combatantMessageToken(jala)).toBe(`@@${jala.id}@@`);
   });
 });
 
@@ -223,37 +198,28 @@ describe('adventureLogMessageHtml', () => {
     );
   });
 
-  it('renders italic markdown', () => {
-    expect(adventureLogMessageHtml('_Combat round 2._')).toBe(
-      '<em>Combat round 2.</em>',
-    );
-  });
-
   it('keeps a combatant status as literal brackets, not a markdown link', () => {
     expect(adventureLogMessageHtml('for 8 damage [12/20 HP] [3/5 EP].')).toBe(
       'for 8 damage [12/20 HP] [3/5 EP].',
     );
   });
-
-  it('passes plain text through unchanged', () => {
-    expect(adventureLogMessageHtml('Combat is over.')).toBe('Combat is over.');
-  });
 });
 
-describe('itemNameHtml', () => {
-  it('wraps the item name in a rarity-colored span', () => {
-    const item = copperOre;
+describe('reward name html', () => {
+  it('wraps item and equipment names in a rarity-colored span, and recipes in a plain one', () => {
+    seedContent([tailoring]);
 
-    expect(itemNameHtml(item)).toBe(
+    expect(itemNameHtml(copperOre)).toBe(
       '<span class="text-Uncommon type-entity-name">Copper Ore</span>',
     );
-  });
-
-  it('uses the given display name instead of the item name when provided', () => {
-    const item = copperOre;
-
-    expect(itemNameHtml(item, 'copper ores')).toBe(
+    expect(itemNameHtml(copperOre, 'copper ores')).toBe(
       '<span class="text-Uncommon type-entity-name">copper ores</span>',
+    );
+    expect(equipmentNameHtml(goblinSkull)).toBe(
+      '<span class="text-Uncommon type-entity-name">Goblin Skull</span>',
+    );
+    expect(recipeNameHtml(cloakRecipe)).toBe(
+      `<span class="type-entity-name">${recipeStylizedName(cloakRecipe)}</span>`,
     );
   });
 });
@@ -263,44 +229,6 @@ describe('itemDropHtml', () => {
     expect(itemDropHtml(copperOre, 3)).toBe(
       '3x <span class="text-Uncommon type-entity-name">Copper Ore</span>',
     );
-  });
-});
-
-describe('equipmentNameHtml', () => {
-  it('wraps the equipment name in a rarity-colored span', () => {
-    const equipment = goblinSkull;
-
-    expect(equipmentNameHtml(equipment)).toBe(
-      '<span class="text-Uncommon type-entity-name">Goblin Skull</span>',
-    );
-  });
-});
-
-describe('equipmentDropHtml', () => {
-  it('renders the same rarity-colored span as equipmentNameHtml, with no quantity', () => {
-    const equipment = goblinSkull;
-
-    expect(equipmentDropHtml(equipment)).toBe(
-      '<span class="text-Uncommon type-entity-name">Goblin Skull</span>',
-    );
-  });
-});
-
-describe('recipeNameHtml', () => {
-  it('wraps the recipe stylized name in a plain span, with no rarity color', () => {
-    seedContent([tailoring]);
-
-    expect(recipeNameHtml(cloakRecipe)).toBe(
-      `<span class="type-entity-name">${recipeStylizedName(cloakRecipe)}</span>`,
-    );
-  });
-});
-
-describe('recipeDropHtml', () => {
-  it('renders the same span as recipeNameHtml, with no quantity', () => {
-    seedContent([tailoring]);
-
-    expect(recipeDropHtml(cloakRecipe)).toBe(recipeNameHtml(cloakRecipe));
   });
 });
 

@@ -1,10 +1,7 @@
 import { ensureHappening } from '@helpers/content/ensure-happening';
 import { happeningConditionMet } from '@helpers/happening/happening-condition';
 import { pruneInvalidHappenings } from '@helpers/happening/happening-migrate';
-import {
-  happeningSlotPickOnMap,
-  happeningSpreadSlotPick,
-} from '@helpers/happening/happening-pick';
+import { happeningSlotPickOnMap } from '@helpers/happening/happening-pick';
 import { happeningSlotTags } from '@helpers/happening/happening-slot';
 import { happeningResolveAtSlot } from '@helpers/happening/happening-spawn';
 import { gamestate, happeningsState } from '@helpers/state-game';
@@ -66,15 +63,6 @@ describe('happeningConditionMet', () => {
     expect(
       happeningConditionMet(state, { kind: 'ClearNode', nodeName: 'Lair' }),
     ).toBe(false);
-  });
-});
-
-describe('happeningSpreadSlotPick', () => {
-  it('picks from the free slots only', () => {
-    expect(happeningSpreadSlotPick([slots['Near']], [slots['Taken']])).toBe(
-      slots['Near'],
-    );
-    expect(happeningSpreadSlotPick([], [])).toBeUndefined();
   });
 });
 

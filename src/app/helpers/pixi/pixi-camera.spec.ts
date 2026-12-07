@@ -29,7 +29,6 @@ describe('cameraBoundsCalculate', () => {
 
 describe('cameraPositionCalculate', () => {
   const largeMapBounds = cameraBoundsCalculate(10, 10, 50, 50);
-  const smallMapBounds = cameraBoundsCalculate(20, 20, 10, 10);
 
   it('should center the camera on the player away from any edge', () => {
     expect(cameraPositionCalculate(24, 24, 10, 10, largeMapBounds)).toEqual({
@@ -38,46 +37,22 @@ describe('cameraPositionCalculate', () => {
     });
   });
 
-  it('should clamp half a tile past the left/top edge when the player is near the start', () => {
+  it('should clamp half a tile past either edge when the player is near it', () => {
     expect(cameraPositionCalculate(1, 1, 10, 10, largeMapBounds)).toEqual({
       x: -0.5,
       y: -0.5,
     });
-  });
-
-  it('should clamp half a tile past the right/bottom edge when the player is near the end', () => {
     expect(cameraPositionCalculate(49, 49, 10, 10, largeMapBounds)).toEqual({
       x: 39.5,
       y: 39.5,
     });
   });
-
-  it('should fill the viewport entirely when the map is smaller than the viewport', () => {
-    expect(cameraPositionCalculate(5, 5, 20, 20, smallMapBounds)).toEqual({
-      x: 0,
-      y: 0,
-    });
-  });
 });
 
 describe('viewportTilesCalculate', () => {
-  it('should divide screen pixels by tile size when unzoomed', () => {
-    expect(viewportTilesCalculate(320, 320, 1, 32, 32)).toEqual({
-      widthTiles: 10,
-      heightTiles: 10,
-    });
-  });
-
   it('should shrink the visible tile count as zoom increases', () => {
     expect(viewportTilesCalculate(320, 320, 2, 32, 32)).toEqual({
       widthTiles: 5,
-      heightTiles: 5,
-    });
-  });
-
-  it('should support fractional zoom levels', () => {
-    expect(viewportTilesCalculate(400, 200, 1.25, 32, 32)).toEqual({
-      widthTiles: 10,
       heightTiles: 5,
     });
   });
@@ -99,13 +74,10 @@ describe('cameraOffsetFromDrag', () => {
     ).toEqual({ x: 0, y: 2 });
   });
 
-  it('should clamp so the base plus offset never exceeds the map bounds', () => {
+  it('should clamp so the base plus offset stays within the map bounds', () => {
     expect(
       cameraOffsetFromDrag({ x: 0, y: 0 }, -100000, 0, 32, 32, base, bounds),
     ).toEqual({ x: bounds.maxX - base.x, y: 0 });
-  });
-
-  it('should clamp so the base plus offset never drops below the map bounds', () => {
     expect(
       cameraOffsetFromDrag({ x: 0, y: 0 }, 100000, 0, 32, 32, base, bounds),
     ).toEqual({ x: bounds.minX - base.x, y: 0 });

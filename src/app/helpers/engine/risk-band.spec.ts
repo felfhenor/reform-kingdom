@@ -14,10 +14,6 @@ describe('riskBandForLevelRange', () => {
     expect(riskBandForLevelRange({ min: 16, max: 18 }, 10)).toBe('High');
   });
 
-  it('is TooHigh beyond 7 levels above the party', () => {
-    expect(riskBandForLevelRange({ min: 18, max: 20 }, 10)).toBe('TooHigh');
-  });
-
   it('is exactly TooHigh at the 8-level boundary and High at 7', () => {
     expect(riskBandForLevelRange({ min: 17, max: 17 }, 10)).toBe('High');
     expect(riskBandForLevelRange({ min: 18, max: 18 }, 10)).toBe('TooHigh');

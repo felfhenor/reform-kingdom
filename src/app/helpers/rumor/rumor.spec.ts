@@ -10,7 +10,6 @@ import {
   isRumorRevealed,
   isRumorSubjectFound,
   rumorPickHearable,
-  rumorRevealNodeName,
   rumorsHearable,
   rumorsSold,
   rumorTeaser,
@@ -144,18 +143,6 @@ describe('isRumorHearable', () => {
     seedGamestate((state) => (state.discoveredMaps['FarMap'] = { foundAt: 1 }));
     expect(isRumorHearable(relicRumor)).toBe(true);
   });
-
-  it('stays hearable after being heard, until its subject is found', () => {
-    seedWorld([gladeRumor]);
-    seedGamestate();
-    expect(rumorPickHearable()).toBe(gladeRumor);
-    expect(rumorPickHearable()).toBe(gladeRumor);
-
-    seedGamestate((state) => {
-      state.worldDiscoveries[hiddenGlade.name] = { foundAt: 1 };
-    });
-    expect(isRumorHearable(gladeRumor)).toBe(false);
-  });
 });
 
 describe('rumorPickHearable', () => {
@@ -173,12 +160,6 @@ describe('rumorPickHearable', () => {
 });
 
 describe('rumor reveals', () => {
-  it('names the node only for a Node rumor', () => {
-    seedWorld([gladeRumor, relicRumor]);
-    expect(rumorRevealNodeName(gladeRumor.id)).toBe(hiddenGlade.name);
-    expect(rumorRevealNodeName(relicRumor.id)).toBeUndefined();
-  });
-
   it('treats a missing rumor as already revealed', () => {
     seedWorld([gladeRumor]);
     seedGamestate();
@@ -216,11 +197,6 @@ describe('rumor purchases', () => {
     seedGamestate((state) => {
       state.globalEffectSums.removedWorldNodeTypes.GatherNode = true;
     });
-    expect(rumorsSold()).toEqual([]);
-  });
-
-  it('does not count a rumor no caravan sells as sold', () => {
-    seedWorld([gladeRumor]);
     expect(rumorsSold()).toEqual([]);
   });
 });

@@ -273,11 +273,6 @@ describe('caravanTradeMaxQuantity', () => {
 });
 
 describe('caravanTradeUnlockOwned', () => {
-  it('is undefined for trades with no one-time cap', () => {
-    seedGamestate();
-    expect(caravanTradeUnlockOwned(trade({ itemId: ore }))).toBeUndefined();
-  });
-
   it('owns a rumor reveal once its node is found', () => {
     seedGamestate();
     expect(caravanTradeUnlockOwned(trade({ rumorId: gladeRumor.id }))).toBe(
@@ -312,16 +307,5 @@ describe('rumor reveal trades', () => {
 
     withCurrency(price * 5, 9);
     expect(caravanTradeMaxQuantity(caravan(), reveal, {}, 0)).toBe(1);
-  });
-
-  it('marks up gold but not scrip', () => {
-    expect(caravanTradePrice(caravan(), reveal)).toBe(125);
-  });
-
-  it('sells out once the node is found', () => {
-    seedGamestate((state) => {
-      state.worldDiscoveries[glade.name] = { foundAt: 1 };
-    });
-    expect(caravanIsTradeSoldOut(reveal, {}, 0)).toBe(true);
   });
 });

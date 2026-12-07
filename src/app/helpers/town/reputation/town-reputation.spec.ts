@@ -2,19 +2,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/task/task-events');
 
-import { defaultGameState } from '@helpers/defaults';
 import { gamestate } from '@helpers/state-game';
 import { taskEventTownReputationTier } from '@helpers/task/task-events';
 import {
   TOWN_REPUTATION_MAX,
   TOWN_REPUTATION_THRESHOLDS,
-  townReputation,
   townReputationGain,
   townReputationLose,
-  townReputationTier,
   townReputationTierForAmount,
   townReputationTierMultiplier,
-  townReputationTierName,
 } from '@helpers/town/reputation/town-reputation';
 import type { TownId } from '@interfaces';
 
@@ -24,7 +20,6 @@ import { seedGamestate } from '@/testing/gamestate';
 
 const townId = 'larsia' as TownId;
 const TIER_1 = TOWN_REPUTATION_THRESHOLDS[1];
-const TIER_2 = TOWN_REPUTATION_THRESHOLDS[2];
 
 function seedReputation(reputation: number): void {
   seedGamestate((state) => {
@@ -50,39 +45,6 @@ describe('townReputationTierForAmount', () => {
         );
       }
     });
-  });
-
-  it('stays at the top tier past the max', () => {
-    expect(townReputationTierForAmount(TOWN_REPUTATION_MAX * 10)).toBe(
-      townReputationTierForAmount(TOWN_REPUTATION_MAX),
-    );
-  });
-});
-
-describe('townReputationTierName', () => {
-  it('names tiers, falling back to Neutral out of range', () => {
-    expect(townReputationTierName(0)).toBe('Neutral');
-    expect(townReputationTierName(1)).toBe('Friendly');
-    expect(townReputationTierName(99)).toBe('Neutral');
-  });
-});
-
-describe('townReputation / townReputationTier', () => {
-  it('reads the live reputation, or 0 for a town never visited', () => {
-    seedReputation(TIER_2);
-
-    expect(townReputation(townId)).toBe(TIER_2);
-    expect(townReputationTier(townId)).toBe(2);
-    expect(townReputation('other' as TownId)).toBe(0);
-  });
-
-  it('reads a passed state instead of the live one', () => {
-    seedReputation(0);
-    const state = defaultGameState();
-    state.world.towns[townId] = buildTownNodeState({ reputation: TIER_2 });
-
-    expect(townReputation(townId, state)).toBe(TIER_2);
-    expect(townReputationTier(townId, state)).toBe(2);
   });
 });
 

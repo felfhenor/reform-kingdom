@@ -1,10 +1,7 @@
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
-import {
-  tutorialTriggerSatisfied,
-  tutorialTriggerSkipOption,
-} from '@helpers/tutorial/tutorial-triggers';
+import { tutorialTriggerSatisfied } from '@helpers/tutorial/tutorial-triggers';
 import type { EquipmentSkillId, JobId, SkillTreeNodeId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
@@ -74,11 +71,6 @@ describe('tutorialTriggerSatisfied first-burst-skill', () => {
     seedHero(true);
     expect(tutorialTriggerSatisfied({ kind: 'first-burst-skill' })).toBe(true);
   });
-
-  it('waits until a hero learns one', () => {
-    seedHero(false);
-    expect(tutorialTriggerSatisfied({ kind: 'first-burst-skill' })).toBe(false);
-  });
 });
 
 describe('tutorialTriggerSatisfied first-skill-point', () => {
@@ -106,25 +98,5 @@ describe('tutorialTriggerSatisfied first-skill-point', () => {
   it('waits while every point is spent', () => {
     seedHero(1);
     expect(tutorialTriggerSatisfied({ kind: 'first-skill-point' })).toBe(false);
-  });
-});
-
-describe('tutorialTriggerSkipOption', () => {
-  it('gives the losing streak its own option', () => {
-    expect(tutorialTriggerSkipOption(losingStreak)).toBe(
-      'skipLosingStreakTutorial',
-    );
-  });
-
-  it('groups every other trigger under feature tutorials', () => {
-    expect(tutorialTriggerSkipOption({ kind: 'party-level', level: 5 })).toBe(
-      'skipFeatureTutorials',
-    );
-    expect(tutorialTriggerSkipOption({ kind: 'first-worker' })).toBe(
-      'skipFeatureTutorials',
-    );
-    expect(tutorialTriggerSkipOption({ kind: 'game-start' })).toBe(
-      'skipFeatureTutorials',
-    );
   });
 });

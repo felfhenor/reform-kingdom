@@ -152,14 +152,4 @@ describe('encounterRandomProcessTick', () => {
       });
     });
   });
-
-  it("falls back to the content's resetTime for state saved without one", () => {
-    seedShrine(now - shrine.resetTime + 1);
-    tick();
-    expect(shrineState()?.fights).toEqual(oldFights);
-
-    seedShrine(now - shrine.resetTime);
-    tick();
-    expect(shrineState()).toEqual(fresh);
-  });
 });

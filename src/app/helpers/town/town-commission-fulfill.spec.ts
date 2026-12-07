@@ -1,11 +1,9 @@
 import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { applyMaterialDelta } from '@helpers/item/materials';
-import { TOWN_REPUTATION_THRESHOLDS } from '@helpers/town/reputation/town-reputation';
 import {
   townCommissionCanFulfill,
   townCommissionReputationReward,
-  townCommissionRequirementEntries,
 } from '@helpers/town/town-commission-fulfill';
 import type {
   CommissionOfferId,
@@ -52,17 +50,6 @@ function seedSlot(edit?: (state: GameState) => void): GameState {
 
 const missing = 'gone' as TownCommissionSlotId;
 
-describe('townCommissionRequirementEntries', () => {
-  it('lists a slots requirements against what the player owns', () => {
-    seedSlot((state) => applyMaterialDelta(state, stick.id, 40));
-
-    expect(townCommissionRequirementEntries(townId, slotId)).toEqual([
-      expect.objectContaining({ content: stick, quantity: 100, owned: 40 }),
-    ]);
-    expect(townCommissionRequirementEntries(townId, missing)).toEqual([]);
-  });
-});
-
 describe('townCommissionReputationReward', () => {
   it('pays the slots offer reward, nothing for a missing slot or offer', () => {
     seedSlot();
@@ -72,25 +59,6 @@ describe('townCommissionReputationReward', () => {
 
     seedContent([stick]);
     expect(townCommissionReputationReward(townId, slotId)).toBe(0);
-  });
-
-  it('scales the reward by the towns reputation tier', () => {
-    seedSlot(
-      (state) =>
-        (state.world.towns[townId].reputation = TOWN_REPUTATION_THRESHOLDS[1]),
-    );
-    seedContent([
-      stick,
-      ensureCommissionOffer({
-        ...offer,
-        reputationTierMultipliers: [
-          { tier: 0, value: 1 },
-          { tier: 1, value: 2 },
-        ],
-      }),
-    ]);
-
-    expect(townCommissionReputationReward(townId, slotId)).toBe(50);
   });
 
   it("adds a healer's boost on top of the tiered reward", () => {

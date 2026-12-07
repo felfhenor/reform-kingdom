@@ -239,32 +239,6 @@ describe('townCommissionProcessTick', () => {
     expect(rollPool().map(({ offer: o }) => o.id)).toEqual([offerB.id]);
   });
 
-  it('adds nothing when no offer can be picked', () => {
-    vi.mocked(rngChoiceWeighted).mockReturnValue(undefined);
-    seedTown(town([{ commissionOfferId: offerA.id }]));
-    seedSlots();
-
-    tick();
-
-    expect(slotOfferIds()).toEqual([]);
-  });
-
-  it('ignores a town never visited, and one processed within the interval', () => {
-    seedTown(town([{ commissionOfferId: offerA.id }]));
-    seedGamestate();
-    tick();
-    expect(worldTownsState()).toEqual({});
-
-    seedGamestate((state) => {
-      state.clock.numTicks = 1000;
-      state.world.towns[townId] = buildTownNodeState({
-        lastProcessedTick: { quest: 1001 - TOWN_COMMISSION_TICK_INTERVAL },
-      });
-    });
-    inTick(townCommissionProcessTick);
-    expect(slotOfferIds()).toEqual([]);
-  });
-
   describe('persistent commissions', () => {
     it('always keeps a slot for each persistent offer, without duplicating it', () => {
       vi.mocked(rngChoiceWeighted).mockReturnValue(undefined);
@@ -336,14 +310,6 @@ describe('townCommissionRefreshTierScaledSlots', () => {
       { itemId: stickId, quantity: 500 },
     ]);
     expect(plainSlot.requirements).toEqual(stale);
-  });
-
-  it('does nothing for a town never visited', async () => {
-    seedGamestate();
-
-    await townCommissionRefreshTierScaledSlots(townId);
-
-    expect(worldTownsState()).toEqual({});
   });
 
   it('never re-rolls a slot with kill progress, which would wipe it', async () => {

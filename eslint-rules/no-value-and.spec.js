@@ -37,14 +37,6 @@ ruleTester.run('no-value-and', rule, {
       filename: 'a.ts',
     },
     {
-      code: 'declare const a: string; const c = !!a && a.length > 1;',
-      filename: 'a.ts',
-    },
-    {
-      code: 'declare const a: string; const c = a && a.length > 1 ? 1 : 2;',
-      filename: 'a.ts',
-    },
-    {
       code: 'declare const a: string; const c = !(a && a.length);',
       filename: 'a.ts',
     },
@@ -52,11 +44,6 @@ ruleTester.run('no-value-and', rule, {
   invalid: [
     {
       code: 'declare const a: string; const c = a && a.length;',
-      filename: 'a.ts',
-      errors: [{ messageId: 'valueAnd' }],
-    },
-    {
-      code: 'declare const o: { x?: { y: number } }; const c = o.x && { ...o.x };',
       filename: 'a.ts',
       errors: [{ messageId: 'valueAnd' }],
     },

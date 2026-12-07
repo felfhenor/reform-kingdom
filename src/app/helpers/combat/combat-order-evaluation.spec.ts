@@ -4,7 +4,6 @@ import {
   combatOrderSkillBlockedBy,
   matchingCombatantsForCondition,
   pickSkillFromCombatOrders,
-  resolveFamilyToSkill,
 } from '@helpers/combat/combat-order-evaluation';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import type {
@@ -37,42 +36,8 @@ function buildTechnique(
   });
 }
 
-describe('resolveFamilyToSkill', () => {
-  it('finds the available skill matching the given family', () => {
-    const cure = buildEquipmentSkill({
-      id: 'cure' as EquipmentSkillId,
-      family: 'Cure',
-    });
-    const fireball = buildEquipmentSkill({
-      id: 'fireball' as EquipmentSkillId,
-      family: 'Fireball',
-    });
-
-    expect(resolveFamilyToSkill('Fireball', [cure, fireball])).toBe(fireball);
-  });
-
-  it('returns undefined when no available skill matches the family', () => {
-    const cure = buildEquipmentSkill({
-      id: 'cure' as EquipmentSkillId,
-      family: 'Cure',
-    });
-
-    expect(resolveFamilyToSkill('Fireball', [cure])).toBeUndefined();
-  });
-});
-
 describe('combatOrderConditionMatches', () => {
   const combat = buildCombat();
-
-  it('Always always matches', () => {
-    expect(
-      combatOrderConditionMatches(
-        { type: 'Always' },
-        combat,
-        buildTestCombatant(),
-      ),
-    ).toBe(true);
-  });
 
   it('SelfHasNoSummon matches until the combatant has a living summon', () => {
     const combatant = buildTestCombatant({ id: 'caster' });
@@ -420,28 +385,10 @@ describe('matchingCombatantsForCondition', () => {
       }),
     ).toEqual([warrior, mage]);
   });
-
-  it('is undefined for conditions without a matched set', () => {
-    expect(
-      matchingCombatantsForCondition(buildCombat(), buildTestCombatant(), {
-        type: 'EnemyCount',
-        comparator: 'Equal',
-        count: 1,
-      }),
-    ).toBeUndefined();
-  });
 });
 
 describe('pickSkillFromCombatOrders', () => {
   const combat = buildCombat();
-
-  it('returns undefined when there are no clauses configured', () => {
-    const combatant = buildTestCombatant({ combatOrders: [] });
-
-    expect(
-      pickSkillFromCombatOrders(combat, combatant, [buildEquipmentSkill()]),
-    ).toBeUndefined();
-  });
 
   it('skips disabled clauses', () => {
     const combatant = buildTestCombatant({

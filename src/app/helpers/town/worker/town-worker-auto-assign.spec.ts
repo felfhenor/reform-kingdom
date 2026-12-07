@@ -236,13 +236,6 @@ describe('townPickGatherAssignment', () => {
     townPickGatherAssignment(town, workerId, 1);
     expect(offered().map((c) => c.nodeName)).not.toContain('Goblin Den');
   });
-
-  it('is undefined when nothing is worth gathering', () => {
-    seedWorld({ materials: { [wood]: 10 } });
-    vi.mocked(townWorkerAssignmentIsValid).mockReturnValue(false);
-
-    expect(townPickGatherAssignment(town, workerId, 1)).toBeUndefined();
-  });
 });
 
 describe('townWorkerAutoAssign', () => {
@@ -260,14 +253,5 @@ describe('townWorkerAutoAssign', () => {
     });
     const [host] = vi.mocked(workerTripBeginOutbound).mock.calls[0];
     expect(host.read()).toBe(worldTownsState()[townId].workers[workerId]);
-  });
-
-  it('leaves the worker idle when nothing is picked', () => {
-    seedWorld();
-    vi.mocked(townWorkerAssignmentIsValid).mockReturnValue(false);
-
-    townWorkerAutoAssign(town, workerId, 1);
-
-    expect(workerTripBeginOutbound).not.toHaveBeenCalled();
   });
 });

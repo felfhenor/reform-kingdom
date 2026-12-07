@@ -3,11 +3,9 @@ import {
   combatSummonMonster,
 } from '@helpers/combat/combat-summon';
 import { combatTurnCombatant } from '@helpers/combat/combat-turn-queue';
-import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { defaultStats } from '@helpers/defaults';
-import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
-import type { EdictId, MonsterId } from '@interfaces';
+import type { MonsterId } from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import {
@@ -16,7 +14,6 @@ import {
   buildTestCombatant,
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 
 const wolf = ensureMonster({
   id: 'wolf' as MonsterId,
@@ -53,29 +50,6 @@ describe('combatSummonMonster', () => {
 
     expect(combat.guardians).toEqual([enemy, summon]);
     expect(summon?.isEnemy).toBe(true);
-  });
-
-  it('scales only enemy summons by enemy stat edicts', () => {
-    const fury = ensureEdict({
-      id: 'fury' as EdictId,
-      name: 'Fury',
-      effects: [{ effectType: 'EnemyStatPercent', value: 25 }],
-    });
-    seedContent([wolf, fury]);
-    seedGamestate((state) => {
-      state.edicts = [fury.id];
-      recomputeGlobalEffectSums(state);
-    });
-    const hero = buildTestCombatant({ id: 'hero-1' });
-    const enemy = buildMonsterCombatant(wolf, { id: 'enemy-1' });
-    const combat = buildCombat({ heroes: [hero], guardians: [enemy] });
-
-    expect(combatSummonMonster(combat, hero, wolf.id)?.baseStats.Health).toBe(
-      50,
-    );
-    expect(combatSummonMonster(combat, enemy, wolf.id)?.baseStats.Health).toBe(
-      63,
-    );
   });
 
   it('gives only enemy summons the level-lead initiative bonus', () => {

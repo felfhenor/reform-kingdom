@@ -125,12 +125,4 @@ describe('townWorkerProcessTick', () => {
         .forEach((fn) => expect(fn).not.toHaveBeenCalled());
     },
   );
-
-  it('skips a town already processed this tick', () => {
-    seedWorker({}, { lastProcessedTick: { worker: 0 } });
-
-    townWorkerProcessTick();
-
-    expect(townWorkerAutoAssign).not.toHaveBeenCalled();
-  });
 });

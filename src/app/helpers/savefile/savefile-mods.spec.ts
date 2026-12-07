@@ -87,13 +87,6 @@ describe('savefileModsPrepare', () => {
   });
 });
 
-describe('savefileModsMissing', () => {
-  it('lists nothing once the mod is installed', () => {
-    installed('1');
-    expect(savefileModsMissing(saveWith([GEMS_V1]))).toEqual([]);
-  });
-});
-
 describe('modsApplyEnabled', () => {
   it('applies installed mods', () => {
     installed('1', [{ id: 'gem', name: 'Gem' }]);

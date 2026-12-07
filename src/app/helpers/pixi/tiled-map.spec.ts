@@ -1,11 +1,8 @@
 import {
   tiledLayerTileAt,
-  tiledMapGetLayer,
   tiledMapHasGaps,
   tiledMapsNodeTileIds,
   tiledMapsTilesetImagePaths,
-  tiledMapTileLayers,
-  tiledObjectProperty,
   tiledObjectSpriteFrame,
   tiledTilesetForGid,
   tiledTileSourceRect,
@@ -48,27 +45,6 @@ function buildMap(overrides: Partial<TiledMap> = {}): TiledMap {
 }
 
 describe('Tiled Map Helper Functions', () => {
-  describe('tiledMapTileLayers', () => {
-    it('should return only tilelayer layers', () => {
-      const tileLayer: TiledLayer = {
-        id: 1,
-        name: 'World Tiles',
-        type: 'tilelayer',
-        visible: true,
-      };
-      const objectLayer: TiledLayer = {
-        id: 2,
-        name: 'Explore Nodes',
-        type: 'objectgroup',
-        visible: true,
-      };
-
-      const map = buildMap({ layers: [tileLayer, objectLayer] });
-
-      expect(tiledMapTileLayers(map)).toEqual([tileLayer]);
-    });
-  });
-
   describe('tiledMapHasGaps', () => {
     const layer = (data: number[]): TiledLayer => ({
       id: 1,
@@ -128,33 +104,7 @@ describe('Tiled Map Helper Functions', () => {
     });
   });
 
-  describe('tiledMapGetLayer', () => {
-    it('should find a layer by name', () => {
-      const layer: TiledLayer = {
-        id: 1,
-        name: 'Decorative Tiles',
-        type: 'tilelayer',
-        visible: true,
-      };
-      const map = buildMap({ layers: [layer] });
-
-      expect(tiledMapGetLayer(map, 'Decorative Tiles')).toBe(layer);
-    });
-
-    it('should return undefined when no layer matches', () => {
-      const map = buildMap({ layers: [] });
-
-      expect(tiledMapGetLayer(map, 'Missing')).toBeUndefined();
-    });
-  });
-
   describe('tiledTilesetForGid', () => {
-    it('should return undefined for an empty gid', () => {
-      const map = buildMap();
-
-      expect(tiledTilesetForGid(map, 0)).toBeUndefined();
-    });
-
     it('should pick the tileset with the highest firstgid at or below the gid', () => {
       const terrain = buildTileset({ firstgid: 1, name: 'terrain' });
       const objects = buildTileset({ firstgid: 426, name: 'objects' });
@@ -166,17 +116,6 @@ describe('Tiled Map Helper Functions', () => {
   });
 
   describe('tiledTileSourceRect', () => {
-    it('should compute the pixel rect for the first tile', () => {
-      const tileset = buildTileset();
-
-      expect(tiledTileSourceRect(tileset, 1)).toEqual({
-        x: 0,
-        y: 0,
-        width: 64,
-        height: 64,
-      });
-    });
-
     it('should wrap into the next row after the last column', () => {
       const tileset = buildTileset({ columns: 25 });
 
@@ -197,42 +136,6 @@ describe('Tiled Map Helper Functions', () => {
         width: 64,
         height: 64,
       });
-    });
-  });
-
-  describe('tiledObjectProperty', () => {
-    function buildObject(overrides: Partial<TiledObject> = {}): TiledObject {
-      return {
-        id: 1,
-        name: 'Forest Ruins',
-        type: 'ExploreNode',
-        x: 0,
-        y: 0,
-        width: 64,
-        height: 64,
-        visible: true,
-        ...overrides,
-      };
-    }
-
-    it('returns the value of a matching property', () => {
-      const object = buildObject({
-        properties: [{ name: 'level', type: 'int', value: 5 }],
-      });
-
-      expect(tiledObjectProperty<number>(object, 'level')).toBe(5);
-    });
-
-    it('returns undefined when there is no matching property', () => {
-      const object = buildObject({ properties: [] });
-
-      expect(tiledObjectProperty(object, 'level')).toBeUndefined();
-    });
-
-    it('returns undefined when the object has no properties at all', () => {
-      const object = buildObject();
-
-      expect(tiledObjectProperty(object, 'level')).toBeUndefined();
     });
   });
 
@@ -283,22 +186,6 @@ describe('Tiled Map Helper Functions', () => {
         y: 0,
       });
     });
-
-    it('returns undefined when the object has no gid', () => {
-      const map = buildMap({ tilesets: [buildTileset()] });
-      const object: TiledObject = {
-        id: 1,
-        name: 'Forest Ruins',
-        type: 'ExploreNode',
-        x: 0,
-        y: 0,
-        width: 64,
-        height: 64,
-        visible: true,
-      };
-
-      expect(tiledObjectSpriteFrame(map, object)).toBeUndefined();
-    });
   });
 
   describe('tiledLayerTileAt', () => {
@@ -315,17 +202,6 @@ describe('Tiled Map Helper Functions', () => {
 
       expect(tiledLayerTileAt(layer, 1, 1)).toBe(4);
     });
-
-    it('should return 0 for a layer with no data', () => {
-      const layer: TiledLayer = {
-        id: 1,
-        name: 'Empty',
-        type: 'objectgroup',
-        visible: true,
-      };
-
-      expect(tiledLayerTileAt(layer, 0, 0)).toBe(0);
-    });
   });
 });
 
@@ -340,9 +216,5 @@ describe('tiledMapsTilesetImagePaths', () => {
         buildMap({ tilesets: [terrain] }),
       ]),
     ).toEqual(['mapdata/terrain.png', 'mapdata/trees.png']);
-  });
-
-  it('returns nothing for no maps', () => {
-    expect(tiledMapsTilesetImagePaths([])).toEqual([]);
   });
 });

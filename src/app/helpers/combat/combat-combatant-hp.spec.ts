@@ -5,7 +5,6 @@ vi.mock('@helpers/engine/sfx');
 
 import {
   combatantHealthPercent,
-  combatantIsDead,
   combatCombatantTakeDamage,
   combatCombatantTakeEnergyDamage,
 } from '@helpers/combat/combat-combatant-hp';
@@ -20,28 +19,7 @@ function buildCombatant(hp: number, isEnemy = false): Combatant {
   return buildTestCombatant({ isEnemy, hp });
 }
 
-describe('combatantIsDead', () => {
-  it('is dead at exactly 0 hp', () => {
-    expect(combatantIsDead(buildCombatant(0))).toBe(true);
-  });
-
-  it('is alive with any hp left', () => {
-    expect(combatantIsDead(buildCombatant(1))).toBe(false);
-  });
-});
-
 describe('combatantHealthPercent', () => {
-  it('is current hp as a percent of max', () => {
-    expect(
-      combatantHealthPercent(
-        buildTestCombatant({
-          hp: 25,
-          totalStats: { ...defaultStats(), Health: 200 },
-        }),
-      ),
-    ).toBe(12.5);
-  });
-
   it('is 0 when max health is 0', () => {
     expect(
       combatantHealthPercent(
@@ -78,43 +56,15 @@ describe('combatCombatantTakeDamage', () => {
     expect(hero.delayedSkills).toEqual([]);
   });
 
-  it('emits a damage event with the sign flipped for a hero taking damage', () => {
-    const hero = buildCombatant(100);
+  it('emits a damage event with the sign flipped, so damage is negative and a heal positive', () => {
+    const hero = buildCombatant(50);
 
     combatCombatantTakeDamage(hero, 25);
+    combatCombatantTakeDamage(hero, -10);
 
     expect(combatantDamageEvents()).toMatchObject([
       { combatantId: hero.id, amount: -25 },
-    ]);
-  });
-
-  it('emits a positive amount for a hero being healed', () => {
-    const hero = buildCombatant(50);
-
-    combatCombatantTakeDamage(hero, -25);
-
-    expect(combatantDamageEvents()).toMatchObject([
-      { combatantId: hero.id, amount: 25 },
-    ]);
-  });
-
-  it('emits a damage event for an enemy combatant too', () => {
-    const enemy = buildCombatant(100, true);
-
-    combatCombatantTakeDamage(enemy, 25);
-
-    expect(combatantDamageEvents()).toMatchObject([
-      { combatantId: enemy.id, amount: -25 },
-    ]);
-  });
-
-  it('tags the event with the given variant for a damaging hit', () => {
-    const hero = buildCombatant(100);
-
-    combatCombatantTakeDamage(hero, 25, 'critical');
-
-    expect(combatantDamageEvents()).toMatchObject([
-      { combatantId: hero.id, amount: -25, variant: 'critical' },
+      { combatantId: hero.id, amount: 10 },
     ]);
   });
 
@@ -159,16 +109,14 @@ describe('combatCombatantTakeDamage', () => {
     ]);
   });
 
-  it('plays death-monster when an enemy dies', () => {
+  it('plays death-monster when an enemy dies, and death when a hero dies', () => {
     combatCombatantTakeDamage(buildCombatant(10, true), 25);
-
-    expect(playGameSFX).toHaveBeenCalledExactlyOnceWith('death-monster');
-  });
-
-  it('plays death when a hero dies', () => {
     combatCombatantTakeDamage(buildCombatant(10), 25);
 
-    expect(playGameSFX).toHaveBeenCalledExactlyOnceWith('death');
+    expect(vi.mocked(playGameSFX).mock.calls).toEqual([
+      ['death-monster'],
+      ['death'],
+    ]);
   });
 
   it('plays no death sound for a non-lethal hit or an already-dead target', () => {

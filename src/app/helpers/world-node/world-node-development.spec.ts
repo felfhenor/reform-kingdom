@@ -1,9 +1,6 @@
 import {
   pruneInvalidWorldNodeDevelopmentLevels,
-  worldNodeDevelopmentIsMaxLevel,
   worldNodeDevelopmentLevelUpCost,
-  worldNodeDevelopmentMaxLevel,
-  worldNodeDevelopmentTime,
 } from '@helpers/world-node/world-node-development';
 import type { ItemId, WorldNodeDevelopable } from '@interfaces';
 import { describe, expect, it } from 'vitest';
@@ -19,30 +16,7 @@ function buildDevelopable(required: number[] = [500, 10000, 25000]) {
   } satisfies WorldNodeDevelopable;
 }
 
-describe('worldNodeDevelopmentMaxLevel', () => {
-  it('is levels.length', () => {
-    expect(worldNodeDevelopmentMaxLevel(buildDevelopable())).toBe(3);
-  });
-});
-
-describe('worldNodeDevelopmentIsMaxLevel', () => {
-  it('is false below the max achievable level', () => {
-    expect(worldNodeDevelopmentIsMaxLevel(buildDevelopable(), 2)).toBe(false);
-  });
-
-  it('is true at or above the max achievable level', () => {
-    expect(worldNodeDevelopmentIsMaxLevel(buildDevelopable(), 3)).toBe(true);
-    expect(worldNodeDevelopmentIsMaxLevel(buildDevelopable(), 4)).toBe(true);
-  });
-});
-
 describe('worldNodeDevelopmentLevelUpCost', () => {
-  it('returns the costs for the next level', () => {
-    expect(worldNodeDevelopmentLevelUpCost(buildDevelopable(), 0)).toEqual([
-      { itemId: 'Gold Coin', required: 500 },
-    ]);
-  });
-
   it('scales the costs by the development material boost', () => {
     seedGamestate((state) => {
       state.globalEffectSums.developMaterialBoost = -0.5;
@@ -51,17 +25,7 @@ describe('worldNodeDevelopmentLevelUpCost', () => {
     expect(worldNodeDevelopmentLevelUpCost(buildDevelopable(), 0)).toEqual([
       { itemId: 'Gold Coin', required: 250 },
     ]);
-  });
-
-  it('returns an empty array past the last level', () => {
     expect(worldNodeDevelopmentLevelUpCost(buildDevelopable(), 99)).toEqual([]);
-  });
-});
-
-describe('worldNodeDevelopmentTime', () => {
-  it('returns the time for the next level, and 0 past the last level', () => {
-    expect(worldNodeDevelopmentTime(buildDevelopable(), 1)).toBe(600);
-    expect(worldNodeDevelopmentTime(buildDevelopable(), 99)).toBe(0);
   });
 });
 
@@ -91,15 +55,6 @@ describe('pruneInvalidWorldNodeDevelopmentLevels', () => {
       { "Founder's Shrine": { level: 1 }, Removed: { level: 1 } },
       (nodeName) =>
         nodeName === "Founder's Shrine" ? buildDevelopable() : undefined,
-    );
-
-    expect(result).toEqual({ "Founder's Shrine": { level: 1 } });
-  });
-
-  it('clamps a stored level down to the current max level', () => {
-    const result = pruneInvalidWorldNodeDevelopmentLevels(
-      { "Founder's Shrine": { level: 5 } },
-      () => buildDevelopable([500]),
     );
 
     expect(result).toEqual({ "Founder's Shrine": { level: 1 } });

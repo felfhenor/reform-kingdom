@@ -379,15 +379,14 @@ describe('characterSpecNode', () => {
     });
 
     expect(characterSpecNode(jala)?.id).toBe('left');
-  });
-
-  it('is undefined without a learned spec option', () => {
-    const jala = hero({
-      skillTreeNodes: { [jobId]: ids('strike', 'oath') },
-      skillTreeVersions: { [jobId]: 2 },
-    });
-
-    expect(characterSpecNode(jala)).toBeUndefined();
+    expect(
+      characterSpecNode(
+        hero({
+          skillTreeNodes: { [jobId]: ids('strike', 'oath') },
+          skillTreeVersions: { [jobId]: 2 },
+        }),
+      ),
+    ).toBeUndefined();
   });
 
   it('reads another job when asked', () => {

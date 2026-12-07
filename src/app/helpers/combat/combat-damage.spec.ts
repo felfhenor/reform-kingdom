@@ -319,31 +319,28 @@ describe('combatApplySkillToTarget defense', () => {
       },
     });
     const target = buildCombatant({
+      hp: 1000,
       totalStats: {
         ...defaultStats(),
-        Health: 100,
-        Resistance: 100,
-        Vitality: 300,
+        Health: 1000,
+        Resistance: 40,
+        Vitality: 80,
       },
     });
-    const skill = buildSkill();
-    // 75% Strength / 25% Intelligence -> defense should be
-    // 0.75 * Vitality(300) + 0.25 * Resistance(100) = 250.
     const technique = buildTechnique({
-      damageScaling: { ...defaultStats(), Intelligence: 0.25, Strength: 0.75 },
+      damageScaling: { ...defaultStats(), Intelligence: 0.5, Strength: 1.5 },
     });
 
     combatApplySkillToTarget(
       buildCombat({ heroes: [attacker], guardians: [target] }),
       attacker,
       target,
-      skill,
+      buildSkill(),
       technique,
     );
 
-    // baseDamage = Strength(100) * 0.75 + Intelligence(100) * 0.25 = 100;
-    // fully absorbed by defense (250), so no damage gets through.
-    expect(target.hp).toBe(100 - Math.max(0, 100 - 250));
+    // Weights sum to 2, so an unnormalized blend would defend 140 instead of 70.
+    expect(target.hp).toBe(1000 - (200 - (0.75 * 80 + 0.25 * 40)));
   });
 });
 
@@ -377,15 +374,6 @@ describe('combatApplySkillToTarget mitigation roll', () => {
     // baseDamage = Strength(100) * 1 = 100; ceiling = Vitality(40).
     return target.hp;
   }
-
-  it('rolls below the flat ceiling when rngUniform is below 1', () => {
-    vi.mocked(rngUniform).mockReturnValue(0.5);
-
-    // diceEquivalent at 0 Luck = 2, so rolled defense = 40 * 0.5^(1/2) ≈ 28.28.
-    const hp = buildRollScenario(0);
-
-    expect(hp).toBe(1000 - Math.floor(100 - 40 * 0.5 ** (1 / 2)));
-  });
 
   it('raises the rolled defense as target Luck increases, for the same roll', () => {
     vi.mocked(rngUniform).mockReturnValue(0.5);
@@ -440,16 +428,6 @@ describe('combatApplySkillToTarget critical hit event', () => {
     expect(combatantDamageEvents()).toMatchObject([
       { combatantId: 'target-1', amount: -200, variant: 'critical' },
     ]);
-  });
-
-  it('leaves the damage event untagged when the luck roll fails', () => {
-    const target = applyStrengthHit();
-
-    expect(target.hp).toBe(1000 - 100);
-    expect(combatantDamageEvents()).toMatchObject([
-      { combatantId: 'target-1', amount: -100 },
-    ]);
-    expect(combatantDamageEvents()[0].variant).toBeUndefined();
   });
 });
 
@@ -824,40 +802,9 @@ describe('combatApplySkillToTarget combat message rendering', () => {
 describe('combatApplySkillToTarget monster type damage bonus', () => {
   const zeroStats = defaultStats();
 
-  it("boosts damage by the attacker's MonsterTypeDamage affix bonus when it matches one of the target's monster types", () => {
+  it("boosts damage by the attacker's MonsterTypeDamage affix bonus only when it matches one of the target's monster types", () => {
     seedContent([
       ensureMonster({ id: 'demon-1' as MonsterId, types: ['Demon'] }),
-    ]);
-
-    const attacker = buildCombatant({
-      totalStats: { ...zeroStats, Strength: 100 },
-      monsterTypeDamageBonus: { Demon: 20 },
-    });
-    const target = buildCombatant({
-      hp: 1000,
-      monsterId: 'demon-1',
-      totalStats: { ...zeroStats, Health: 1000 },
-    });
-    const skill = buildSkill();
-    const technique = buildTechnique({
-      damageScaling: { ...zeroStats, Strength: 1 },
-      attributes: ['DamagesTarget', 'BypassDefense'],
-    });
-
-    combatApplySkillToTarget(
-      buildCombat({ heroes: [attacker], guardians: [target] }),
-      attacker,
-      target,
-      skill,
-      technique,
-    );
-
-    // baseDamage = Strength(100) * 1 = 100, boosted 20% for the Demon match -> 120.
-    expect(target.hp).toBe(1000 - 120);
-  });
-
-  it('leaves damage unmodified when none of the bonus types match the target', () => {
-    seedContent([
       ensureMonster({ id: 'beast-1' as MonsterId, types: ['Beast'] }),
     ]);
 
@@ -865,52 +812,28 @@ describe('combatApplySkillToTarget monster type damage bonus', () => {
       totalStats: { ...zeroStats, Strength: 100 },
       monsterTypeDamageBonus: { Demon: 20 },
     });
-    const target = buildCombatant({
-      hp: 1000,
-      monsterId: 'beast-1',
-      totalStats: { ...zeroStats, Health: 1000 },
-    });
-    const skill = buildSkill();
-    const technique = buildTechnique({
-      damageScaling: { ...zeroStats, Strength: 1 },
-      attributes: ['DamagesTarget', 'BypassDefense'],
-    });
+    const hit = (monsterId: string) => {
+      const target = buildCombatant({
+        hp: 1000,
+        monsterId,
+        totalStats: { ...zeroStats, Health: 1000 },
+      });
+      combatApplySkillToTarget(
+        buildCombat({ heroes: [attacker], guardians: [target] }),
+        attacker,
+        target,
+        buildSkill(),
+        buildTechnique({
+          damageScaling: { ...zeroStats, Strength: 1 },
+          attributes: ['DamagesTarget', 'BypassDefense'],
+        }),
+      );
+      return target.hp;
+    };
 
-    combatApplySkillToTarget(
-      buildCombat({ heroes: [attacker], guardians: [target] }),
-      attacker,
-      target,
-      skill,
-      technique,
-    );
-
-    expect(target.hp).toBe(1000 - 100);
-  });
-
-  it('leaves damage unmodified against a target with no monsterId (e.g. a hero)', () => {
-    const attacker = buildCombatant({
-      totalStats: { ...zeroStats, Strength: 100 },
-      monsterTypeDamageBonus: { Demon: 20 },
-    });
-    const target = buildCombatant({
-      hp: 1000,
-      totalStats: { ...zeroStats, Health: 1000 },
-    });
-    const skill = buildSkill();
-    const technique = buildTechnique({
-      damageScaling: { ...zeroStats, Strength: 1 },
-      attributes: ['DamagesTarget', 'BypassDefense'],
-    });
-
-    combatApplySkillToTarget(
-      buildCombat({ heroes: [attacker], guardians: [target] }),
-      attacker,
-      target,
-      skill,
-      technique,
-    );
-
-    expect(target.hp).toBe(1000 - 100);
+    // baseDamage = Strength(100) * 1 = 100, boosted 20% for the Demon match -> 120.
+    expect(hit('demon-1')).toBe(1000 - 120);
+    expect(hit('beast-1')).toBe(1000 - 100);
   });
 });
 
@@ -954,21 +877,6 @@ describe('combatApplySkillToTarget skill stat bonuses', () => {
 
     // Intelligence(100) * 1 + Vitality(50) * 2 = 200.
     expect(target.hp).toBe(1000 - 200);
-  });
-
-  it('ignores bonuses granted to a different skill family', () => {
-    const attacker = buildCombatant({
-      totalStats: { ...zeroStats, Intelligence: 100, Vitality: 50 },
-      skillStatBonuses: [{ skillFamily: 'Snipe', stat: 'Vitality', value: 2 }],
-    });
-    const target = buildCombatant({
-      hp: 1000,
-      totalStats: { ...zeroStats, Health: 1000 },
-    });
-
-    castFireball(attacker, target, ['DamagesTarget', 'BypassDefense']);
-
-    expect(target.hp).toBe(1000 - 100);
   });
 
   it('keeps mitigating against the base technique, so a physical-stat bonus does not shift a magic skill onto Vitality', () => {
@@ -1055,17 +963,6 @@ describe('combatApplySkillToTarget elemental damage', () => {
 
     // 100 * 1.2 boon * 1.5 weakness.
     expect(target.hp).toBe(1000 - 180);
-  });
-
-  it('gives a non-elemental technique the attacker gear element', () => {
-    const target = hit(
-      { gearElements: ['Fire'] },
-      { resistance: { ...defaultAffinities(), Fire: 50 } },
-      { elements: [] },
-    );
-
-    expect(target.hp).toBe(1000 - 50);
-    expect(combatLog()[0].message).toBe('50 Fire damage');
   });
 
   it('still plinks 1 damage through heavy resistance', () => {

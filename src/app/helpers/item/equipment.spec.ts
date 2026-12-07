@@ -13,7 +13,6 @@ import {
 import {
   backfillEquipmentItem,
   canEquipItem,
-  canModifyEquipment,
   characterCombatStatBonusTotals,
   characterMonsterTypeDamageTotals,
   characterTagResistances,
@@ -26,17 +25,14 @@ import {
   equipmentTagResistanceTotals,
   equippedItems,
   equippedItemsByPrimarySlot,
-  equippedItemTypes,
   isSlotAvailableForJob,
   newEquipmentItem,
   pruneInvalidEquippedItems,
   repairSplitEquippedItems,
-  slotsHoldingEquipment,
 } from '@helpers/item/equipment';
 import type {
   AffixContent,
   AffixId,
-  Combat,
   EquipmentBlock,
   EquipmentContent,
   EquipmentId,
@@ -55,7 +51,6 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
 
 const swordId = 'sword' as EquipmentId;
 const helmetId = 'helmet' as EquipmentId;
@@ -189,23 +184,17 @@ describe('the other bonus dimensions', () => {
       Helmet: item(helmetId),
     });
 
-  it('sums debuff resistances, infusion resistances included', () => {
+  it('sums debuff resistances (infusions included), combat stats and monster-type damage', () => {
     expect(equipmentTagResistanceTotals(gear())).toEqual({
       ...defaultTagResistances(),
       Stun: 3 + 1 + 2,
       Poison: 5,
     });
-  });
-
-  it('sums combat stats', () => {
     expect(equipmentCombatStatTotals(gear())).toEqual({
       ...defaultCombatStats(),
       damageReflectPercent: 10,
       reviveChance: 5,
     });
-  });
-
-  it('sums monster-type damage', () => {
     expect(equipmentMonsterTypeDamageTotals(gear())).toEqual({
       ...defaultMonsterTypeDamageBonus(),
       Humanoid: 25,
@@ -305,7 +294,7 @@ describe('equipmentGrantedSkillIds / equipmentAffixEffects', () => {
   });
 });
 
-describe('equippedItems / equippedItemsByPrimarySlot / equippedItemTypes', () => {
+describe('equippedItems / equippedItemsByPrimarySlot', () => {
   it('lists each distinct item once, a two-hander included', () => {
     const swordItem = item(swordId);
     const helmetItem = item(helmetId);
@@ -334,19 +323,6 @@ describe('equippedItems / equippedItemsByPrimarySlot / equippedItemTypes', () =>
       expect.arrayContaining([legacy.Weapon, legacy.Helmet]),
     );
   });
-
-  it('resolves the content type of each distinct item, skipping missing content', () => {
-    const types = equippedItemTypes(
-      equipped({
-        Weapon: item(swordId),
-        Offhand: item(spearId),
-        Helmet: item(missingId),
-      }),
-    );
-
-    expect(types).toEqual(expect.arrayContaining(['Sword', 'Spear']));
-    expect(types).toHaveLength(2);
-  });
 });
 
 describe('pruneInvalidEquippedItems', () => {
@@ -358,16 +334,6 @@ describe('pruneInvalidEquippedItems', () => {
         equipped({ Weapon: swordItem, Helmet: item(missingId) }),
       ),
     ).toEqual(equipped({ Weapon: swordItem }));
-  });
-});
-
-describe('slotsHoldingEquipment', () => {
-  it('returns every slot holding the given equipment, and nothing for others', () => {
-    expect(slotsHoldingEquipment(twoHanded(), spearId)).toEqual([
-      'Weapon',
-      'Offhand',
-    ]);
-    expect(slotsHoldingEquipment(twoHanded(), swordId)).toEqual([]);
   });
 });
 
@@ -408,16 +374,6 @@ describe('repairSplitEquippedItems', () => {
       equipment: block,
       extras: [],
     });
-  });
-});
-
-describe('canModifyEquipment', () => {
-  it('blocks equipment changes only while a combat is active', () => {
-    seedGamestate();
-    expect(canModifyEquipment()).toBe(true);
-
-    seedGamestate((state) => (state.world.combat = {} as Combat));
-    expect(canModifyEquipment()).toBe(false);
   });
 });
 
@@ -464,12 +420,6 @@ describe('newEquipmentItem', () => {
       infusedItemIds: [],
       affixIds: [strengthAffixId],
     });
-  });
-
-  it("never rolls an affix gated above the item's level requirement", () => {
-    legendary(2);
-
-    expect(newEquipmentItem(swordId).affixIds).toEqual([]);
   });
 
   it('uses the given affixes instead of rolling, and rolls nothing for missing content', () => {

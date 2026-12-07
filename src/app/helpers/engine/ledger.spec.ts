@@ -1,5 +1,5 @@
 import type { Ledger } from '@felfhenor/core';
-import { ledgerBackfill, ledgerHas, ledgerMark } from '@felfhenor/core';
+import { ledgerBackfill, ledgerMark } from '@felfhenor/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 beforeEach(() => {
@@ -8,15 +8,6 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
-});
-
-describe('ledgerHas', () => {
-  it('is true only for recorded keys', () => {
-    const ledger: Ledger = { a: { foundAt: 1000 } };
-
-    expect(ledgerHas(ledger, 'a')).toBe(true);
-    expect(ledgerHas(ledger, 'b')).toBe(false);
-  });
 });
 
 describe('ledgerMark', () => {

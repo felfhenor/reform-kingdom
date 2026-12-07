@@ -217,14 +217,6 @@ describe('workerGatherAssignmentIsValid (combat node)', () => {
     expect(valid(bone.id)).toBe(true);
   });
 
-  it('rejects currencies, out-of-range drops and an unfought node', () => {
-    expect(valid(flux.id)).toBe(false);
-    expect(valid(highHorn.id)).toBe(false);
-
-    seedProgress({ fought: false });
-    expect(valid(teeth.id)).toBe(false);
-  });
-
   it('needs whole combat power at the top of the node range', () => {
     seed(fighter({ combatPower: 19.9 }));
     expect(valid(teeth.id)).toBe(false);

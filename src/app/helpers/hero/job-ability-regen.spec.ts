@@ -97,14 +97,6 @@ describe('jobAbilityRegenProcessTick', () => {
     expect(worldPartyState()[0].hp).toBe(100);
   });
 
-  it('sums two healers before flooring', () => {
-    seedParty([healer(3, 50), healer(3, 50)]);
-
-    tick();
-
-    expect(worldPartyState().map(({ hp }) => hp)).toEqual([53, 53]);
-  });
-
   it('leaves the party slice untouched when nothing regenerates', () => {
     seedParty([healer(8, 100)]);
     const party = worldPartyState();

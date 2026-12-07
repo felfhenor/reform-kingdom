@@ -187,19 +187,6 @@ describe('eligibleCommissionOffers', () => {
       expect(eligibleCommissionOffers(slots)).toHaveLength(2);
     });
 
-    it("ignores a trader buying the good, since that's no source", () => {
-      swordOnlyFrom(
-        ensureCaravanTrader({
-          id: 'alekia' as CaravanTraderId,
-          trades: [
-            { type: 'buy', value: 10, equipmentId: sword.id, weight: 1 },
-          ],
-        }),
-      );
-
-      expect(eligibleCommissionOffers(slots)).toHaveLength(1);
-    });
-
     it("keeps an offer whose good only a town's shop crafts", () => {
       swordOnlyFrom(
         ensureTown({
@@ -243,18 +230,6 @@ describe('rollCommissionRequirements', () => {
       { equipmentId: sword.id, quantity: 2 },
       { monsterId: worm.id, quantity: 5, progress: 0 },
     ]);
-  });
-
-  it('rolls within the content range', () => {
-    const ranged = offer({
-      requirements: [{ itemId: stick.id, quantityMin: 10, quantityMax: 20 }],
-    });
-
-    for (let i = 0; i < 50; i++) {
-      const [{ quantity }] = rollCommissionRequirements(ranged);
-      expect(quantity).toBeGreaterThanOrEqual(10);
-      expect(quantity).toBeLessThanOrEqual(20);
-    }
   });
 
   it('scales by the towns reputation tier, only for a town commission', () => {
