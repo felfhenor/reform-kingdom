@@ -125,3 +125,89 @@
     - effectType: DebuffResistanceTag
       tag: Poison
       value: 15
+
+- id: a8ce3d4e-c6fa-47ee-9213-ccb377c5f9dd
+  name: Akroki Respect
+  sprite: '0036'
+  description: The respect of the Akroki gives the party power.
+  effects:
+    - effectType: GlobalCombatItemDropRateBoost
+      value: 5
+    - effectType: GainStats
+      stat: Strength
+      value: 3
+
+- id: 906fdffb-9ae1-4ce7-86b5-80f25f77ae15
+  name: Refreshed
+  sprite: '0037'
+  description: The party managed to find hydration in the middle of the desert.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: 0.1
+    - effectType: DebuffResistanceTag
+      tag: Burn
+      value: 15
+
+- id: 7474cb3b-9adf-4e63-8697-7448b7aaa702
+  name: Heathaze
+  sprite: '0038'
+  description: The party is overwhelmed by the heat of the desert, drinking from mirages.
+  effects:
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: -0.2
+    - effectType: GainStats
+      stat: Intelligence
+      value: -3
+
+- id: 07e4cbeb-43e9-420d-9115-61edf309854b
+  name: Cimmerian Insight
+  sprite: '0039'
+  description: The blessing of the Cimmerians, imparted upon the party.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: 0.1
+    - effectType: GainStats
+      stat: Intelligence
+      value: 3
+    - effectType: DebuffResistance
+      value: 10
+
+- id: 7b753669-68b7-4684-a575-324f3b6a17b2
+  name: Cimmerian Curse
+  sprite: '0040'
+  description: The curse of the Cimmerians, imparted upon the party.
+  effects:
+    - effectType: GlobalGoldGainMultiplier
+      value: -0.05
+    - effectType: GainStats
+      stat: Luck
+      value: -3
+
+- id: 665076b2-bc08-4264-971f-0448790fecdd
+  name: Larsian Goodwill
+  sprite: '0041'
+  description: The Larsians appreciate the efforts of the party.
+  effects:
+    - effectType: GlobalTraderPriceMultiplier
+      value: -0.1
+    - effectType: GlobalOnPathTravelSpeedBoost
+      value: 0.1
+
+- id: 42d572e5-114b-43ac-9c4b-868153fa1a6d
+  name: Overcharged
+  sprite: '0042'
+  description: The party's haggling is becoming more widely-known to the world.
+  effects:
+    - effectType: GlobalTraderPriceMultiplier
+      value: 0.1
+
+- id: 13815c5c-9ae4-4e38-a6c8-4c640727419f
+  name: Sand-blind
+  sprite: '0043'
+  description: The party got sand in their eyes.
+  effects:
+    - effectType: DebuffResistanceTag
+      tag: Accuracy
+      value: -15
+    - effectType: GlobalOnPathTravelSpeedBoost
+      value: -0.1

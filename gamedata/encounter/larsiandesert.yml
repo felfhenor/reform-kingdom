@@ -223,3 +223,192 @@
 
     - equipmentId: Ascetic's Prayer Beads
       chance: 20
+
+- id: d282ce56-9c2b-4ac6-bb57-75067176225e
+  name: Akroki Raid
+  description: Akroki raiders roam the area, preparing an assault!
+  background: desert-camp
+
+  levelRange:
+    min: 26
+    max: 28
+
+  fights:
+    - monsters:
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+    - monsters:
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Mage
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Mage
+    - monsters:
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Mage
+        - monsterId: Akroki Mage
+        - monsterId: Akroki Mage
+        - monsterId: Akroki Mage
+
+  completionRewards:
+    - itemId: Akroki Muscle
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Akroki Eye
+      min: 2
+      max: 3
+      chance: 100
+    - itemId: Cactspine
+      min: 8
+      max: 12
+      chance: 100
+    - itemId: Gold Coin
+      min: 800
+      max: 1000
+      chance: 100
+    - equipmentId: Cactspine Bracers
+      chance: 35
+
+- id: acb614aa-39cf-49ff-a4dd-5666cb060ec9
+  name: Duelist's Challenge
+  description: An accomplished Akroki duelist seeks a challenge.
+  background: desert-camp
+
+  levelRange:
+    min: 30
+    max: 31
+
+  fights:
+    - monsters:
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Vanguard
+    - monsters:
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Vanguard
+    - monsters:
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Vanguard
+        - monsterId: Akroki Vanguard
+
+  completionRewards:
+    - itemId: Akroki Muscle
+      min: 4
+      max: 6
+      chance: 100
+    - itemId: Akroki Eye
+      min: 2
+      max: 4
+      chance: 100
+    - itemId: Gold Coin
+      min: 600
+      max: 800
+      chance: 100
+    - equipmentId: Swashbuckler's Cloak
+      chance: 40
+
+- id: be88d51d-733f-4d38-a913-0a6ecc202e2d
+  name: Waking the Altar
+  description: Many brightwisps guard the altar here.
+  background: desert-ruins
+
+  levelRange:
+    min: 30
+    max: 32
+
+  fights:
+    - monsters:
+        - monsterId: Brightwisp
+        - monsterId: Brightwisp
+    - monsters:
+        - monsterId: Brightwisp
+        - monsterId: Brightwisp
+        - monsterId: Brightwisp
+    - monsters:
+        - monsterId: Brightwisp
+        - monsterId: Brightwisp
+        - monsterId: Brightwisp
+        - monsterId: Brightwisp
+
+  completionRewards:
+    - itemId: Brightwisp Core
+      min: 2
+      max: 4
+      chance: 100
+    - itemId: Cimmerian Dust
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Star Fragment
+      min: 1
+      max: 2
+      chance: 75
+    - itemId: Gold Coin
+      min: 800
+      max: 1000
+      chance: 100
+    - equipmentId: Star-Etched Circlet
+      chance: 40
+
+- id: 9d7723c0-04fb-49f3-a8c8-0e1a7d63dfb2
+  name: Bloodmoth Cloud
+  description: A cloud of bloodmoths floats through the desert air.
+  background: desert-palms
+
+  levelRange:
+    min: 24
+    max: 26
+
+  fights:
+    - monsters:
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+    - monsters:
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+    - monsters:
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+        - monsterId: Bloodmoth
+
+  completionRewards:
+    - itemId: Preserved Bloodmoth
+      min: 3
+      max: 5
+      chance: 100
+    - itemId: Timberfuzz
+      min: 8
+      max: 12
+      chance: 100
+    - itemId: Strongreed
+      min: 5
+      max: 8
+      chance: 100
+    - itemId: Gold Coin
+      min: 500
+      max: 700
+      chance: 100

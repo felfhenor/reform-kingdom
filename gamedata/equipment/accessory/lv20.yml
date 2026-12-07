@@ -32,3 +32,22 @@
 
   elementalResistances:
     Water: 5
+
+- id: b8a9ff31-9336-498b-88e4-02de6247202d
+  name: Cactspine Bracers
+  description: Spiky bracers worn by Akroki. They help them damage their attackers, making defense and offense interchangeable.
+  levelRequirement: 27
+  rarity: Mystical
+  type: Accessory
+  sprite: '0347'
+  slots: 2
+  baseStats:
+    Vitality: 6.2
+    Resistance: 5.3
+    Strength: 3.1
+
+  combatStats:
+    damageReflectPercent: 6
+
+  debuffResistances:
+    Bleed: 50

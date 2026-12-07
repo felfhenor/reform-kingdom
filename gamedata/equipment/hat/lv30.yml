@@ -65,3 +65,28 @@
 
   grantedSkillIds:
     - Shadowburn II
+
+- id: 8ca3b158-4ad1-4aee-a361-dc69938521c9
+  name: Star-Etched Circlet
+  description: A Cimmerian-style chain worn by magicians.
+  levelRequirement: 31
+  rarity: Mystical
+  type: Hat
+  sprite: '0350'
+  slots: 2
+  baseStats:
+    Intelligence: 8.4
+    Resistance: 7.6
+    Health: 22
+    Energy: 22
+
+  debuffResistances:
+    Accuracy: 50
+
+  skillStatBonuses:
+    - skillFamily: Thunderbolt
+      stat: Intelligence
+      value: 1
+
+  grantedSkillIds:
+    - Thunderbolt II

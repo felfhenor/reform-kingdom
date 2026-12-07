@@ -42,3 +42,27 @@
 
   elementalResistances:
     Fire: 10
+
+- id: a9f1ce24-262a-4f3b-9bcc-6e8357979342
+  name: Swashbuckler's Cloak
+  description: A cloak worn by the finest Akroki swashbucklers, or those who best them.
+  levelRequirement: 30
+  rarity: Mystical
+  type: Cloth Armor
+  sprite: '0349'
+  slots: 2
+  baseStats:
+    Agility: 12.4
+    Resistance: 9.2
+    Strength: 4.7
+
+  combatStats:
+    repeatActionChance: 5
+
+  skillStatBonuses:
+    - skillFamily: Sweep
+      stat: Agility
+      value: 1
+
+  grantedSkillIds:
+    - Sweep II

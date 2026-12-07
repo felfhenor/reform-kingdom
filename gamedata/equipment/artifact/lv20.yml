@@ -92,3 +92,27 @@
 
   grantedSkillIds:
     - Sonic Screech I
+
+- id: 3045c518-65f3-4767-9304-6b5f5f3963d4
+  name: Caravan Master's Compass
+  description: A compass used by the master of caravans to navigate mire mist, desert storms, and all manner of natural blockers.
+  levelRequirement: 29
+  rarity: Mystical
+  type: Artifact
+  sprite: '0348'
+  slots: 2
+  baseStats:
+    Strength: 6.2
+    Intelligence: 5.1
+    Luck: 4.8
+
+  monsterTypeDamage:
+    Humanoid: 12
+
+  skillStatBonuses:
+    - skillFamily: Pocket Sand
+      stat: Strength
+      value: 1
+
+  grantedSkillIds:
+    - Pocket Sand

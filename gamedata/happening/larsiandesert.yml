@@ -1,0 +1,451 @@
+- id: e12bf78d-ca5f-4210-b816-c178481dbf17
+  name: Akroki Raiders
+  kind: Fight
+  encounterId: Akroki Raid
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0100'
+  maps:
+    - LarsianDesert
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Rolling Sands
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Akroki raiders take to the sandroads!
+  leaveMessage: The raiders dissipate back into the dunes.
+
+- id: 66a05cce-78fd-423c-9c72-00836b9769b1
+  name: Akroki Duelist
+  kind: Choice
+  description: An Akroki duelist roams the desert seeking a worthy adversary.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0092'
+  maps:
+    - LarsianDesert
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Rolling Sands
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The duelist is unable to find an adversary.
+  prompt: The Akroki duelist hisses a challenge at the party's strongest fighter. Accept the challenge?
+  options:
+    - name: Accept the Duel
+      results:
+        - weight: 1
+          description: The Akroki draw their blades!
+          happeningId: Akroki Duel
+
+    - name: Offer Tribute
+      costs:
+        - itemId: Akroki Muscle
+          required: 5
+      results:
+        - weight: 3
+          description: The Akroki hisses approvingly.
+          globalEffects:
+            - globalEffectId: Akroki Respect
+              duration: 1800
+        - weight: 1
+          description: The Akroki takes the tribute and hisses in disappointment.
+
+    - name: Decline
+      results:
+        - weight: 1
+          description: The Akroki hisses disappointedly.
+
+- id: 8be154a5-3340-4896-9ffe-20cd8b1653a1
+  name: Akroki Duel
+  kind: Fight
+  encounterId: Duelist's Challenge
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0092'
+  onResolve: Remove
+
+- id: 7d72f6c8-dcc3-48dd-912a-817934f3d7e5
+  name: Mirage Oasis
+  kind: Choice
+  description: A shimmering oasis shows on the map where there wasn't one before.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0042'
+  maps:
+    - LarsianDesert
+  preferredTag: OffRoad
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The oasis shimmer fades.
+  prompt: An oasis shimmers in the heat. What should the party do?
+  options:
+    - name: Drink
+      results:
+        - weight: 5
+          description: The water is real!
+          rewards:
+            - itemId: Firmwater
+              min: 5
+              max: 8
+              chance: 100
+          globalEffects:
+            - globalEffectId: Refreshed
+              duration: 1800
+        - weight: 4
+          description: The party drinks a face full of sand.
+          globalEffects:
+            - globalEffectId: Heathaze
+              duration: 1800
+        - weight: 3
+          description: The oasis vanishes as the party reaches into it.
+
+    - name: Fill the Waterskins
+      results:
+        - weight: 3
+          description: The party fills their waterskins.
+          rewards:
+            - itemId: Firmwater
+              min: 10
+              max: 15
+              chance: 100
+        - weight: 1
+          description: The waterskins are full of solids instead of liquids.
+
+    - name: Walk On
+      results:
+        - weight: 1
+          description: The party keeps walking.
+
+- id: 8367788d-97bd-4d9f-ae1a-731101db0acb
+  name: Sand-Swallowed Altar
+  kind: Choice
+  description: Shifting sands uncover a Cimmerian altar surrounded by glowing wisps.
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0104'
+  maps:
+    - LarsianDesert
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Cimmerian Temple
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: The altar returns to the sands.
+  prompt: An ornate Cimmerian altar sits half buried, buzzing with ancient magic. What should the party do?
+  options:
+    - name: Make an Offering
+      costs:
+        - itemId: Cimmerian Dust
+          required: 3
+      results:
+        - weight: 3
+          description: The altar glows softly.
+          globalEffects:
+            - globalEffectId: Cimmerian Insight
+              duration: 1800
+        - weight: 1
+          description: The dust blows in the wind, and nothing happens.
+
+    - name: Pry Out the Gems
+      results:
+        - weight: 5
+          description: The party pries the gems loose!
+          rewards:
+            - itemId: Sunfire Onyx
+              min: 1
+              max: 2
+              chance: 100
+            - itemId: Amber
+              min: 2
+              max: 4
+              chance: 100
+            - itemId: Star Fragment
+              min: 1
+              max: 1
+              chance: 50
+        - weight: 4
+          description: The altar curses the party!
+          globalEffects:
+            - globalEffectId: Cimmerian Curse
+              duration: 1800
+        - weight: 3
+          description: The gems turn out to be worthless pieces of glass!
+
+    - name: Wake the Guardian
+      results:
+        - weight: 1
+          description: Brightwisps angrily charge the party from around the altar.
+          happeningId: Altar Guardian
+
+    - name: Leave It Be
+      results:
+        - weight: 1
+          description: The party leaves the altar alone and keeps moving.
+
+- id: 15dc3a3e-eb31-4913-8a2b-b747fa025117
+  name: Altar Guardian
+  kind: Fight
+  encounterId: Waking the Altar
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0104'
+  onResolve: Remove
+
+- id: 235c4a7d-0d92-49a5-9dcb-824874c5df71
+  name: Bloodmoth Swarm
+  kind: Fight
+  encounterId: Bloodmoth Cloud
+  rarity: Common
+  spritesheet: monster
+  sprite: '0108'
+  maps:
+    - LarsianDesert
+  preferredTag: Remote
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Migratory bloodmoths swarm the desert!
+  leaveMessage: The bloodmoths scatter into the desert winds.
+
+- id: 79273d2b-113a-42be-8bc7-03f08eadb255
+  name: Larsian Street Hawker
+  kind: Choice
+  description: A Larsian hawker selling genuine relics from the era of the Founder, allegedly.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0116'
+  maps:
+    - LarsianDesert
+  preferredTag: NearSettlement
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The hawker packs up and moves on.
+  prompt: The hawker swears these are genuine relics from the era of the Founder. Buy one?
+  options:
+    - name: Buy One
+      costs:
+        - itemId: Gold Coin
+          required: 8000
+      results:
+        - weight: 5
+          description: The relic is indeed real!
+          rewards:
+            - itemId: Sunfire Onyx
+              min: 1
+              max: 1
+              chance: 100
+        - weight: 2
+          description: The relic is a painted rock...
+
+    - name: Haggle
+      costs:
+        - itemId: Gold Coin
+          required: 2000
+      results:
+        - weight: 4
+          description: The hawker grumbles and hands over the relic.
+          rewards:
+            - itemId: Sunfire Onyx
+              min: 1
+              max: 1
+              chance: 100
+        - weight: 3
+          description: The hawker takes offense at the party's haggling!
+          globalEffects:
+            - globalEffectId: Overcharged
+              duration: 1800
+        - weight: 2
+          description: The relic is a painted rock...
+
+    - name: Report Him
+      results:
+        - weight: 3
+          description: The Larsian guards thank the party for alerting them to this activity.
+          globalEffects:
+            - globalEffectId: Larsian Goodwill
+              duration: 1800
+        - weight: 1
+          description: The guards whistle and walk away with shiny coins in their hands.
+
+    - name: Walk Away
+      results:
+        - weight: 1
+          description: The party walks away.
+
+- id: 73df2180-69a5-4baa-81e3-5fffcc44226d
+  name: Sand-Buried Caravan
+  kind: Choice
+  description: A Larsian caravan sits here, half-buried in the dunes.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0043'
+  maps:
+    - LarsianDesert
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Deadwoods
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 9000
+  leaveMessage: The dune swallows the caravan and passengers whole.
+  prompt: A survivor says the rest of the caravan walked into the dunes and never came back. What should the party do?
+  options:
+    - name: Dig Out the Survivor
+      costs:
+        - itemId: Firmwater
+          required: 15
+      results:
+        - weight: 1
+          description: The survivor points the way to the caravan.
+          setFlags:
+            - desert-caravan-found
+
+    - name: Loot the Cargo
+      results:
+        - weight: 6
+          description: The party loots the caravan's cargo.
+          rewards:
+            - itemId: Petrifiwood
+              min: 8
+              max: 12
+              chance: 100
+            - itemId: Strongreed
+              min: 8
+              max: 12
+              chance: 100
+            - itemId: Gold Coin
+              min: 1000
+              max: 1200
+              chance: 100
+        - weight: 4
+          description: The dune shifts and blinds the party with sand.
+          globalEffects:
+            - globalEffectId: Sand-blind
+              duration: 1800
+        - weight: 3
+          description: The cargo is just... sand?
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the caravan.
+
+- id: 14bec6a1-75bb-4e53-8c42-31d068c035d5
+  name: Wandering Caravaneers
+  kind: Choice
+  description: There are lost caravaneers wandering in circles here, seemingly looking for something.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - LarsianDesert
+  preferredTag: Remote
+  spawnConditions:
+    - kind: HappeningFlag
+      flag: desert-caravan-found
+  clearFlags:
+    - desert-caravan-found
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  leaveMessage: The caravaneers wander off into the dunes, never to be seen again.
+  prompt: The caravaneers swear the dunes keep moving and Larsia is gone. Help them?
+  options:
+    - name: Share Water
+      costs:
+        - itemId: Firmwater
+          required: 10
+      results:
+        - weight: 1
+          description: The caravaneers drink water and follow the party's guidance.
+          setFlags:
+            - desert-caravan-guided
+
+    - name: Point the Way
+      results:
+        - weight: 7
+          description: The caravaneers set off toward Larsia, thirsty but eager.
+          setFlags:
+            - desert-caravan-guided
+        - weight: 3
+          description: The caravaneers argue and wander off the wrong way.
+
+    - name: Leave Them
+      results:
+        - weight: 1
+          description: The party leaves them to the dunes.
+
+- id: 860464bf-a82d-46c0-b210-2e3982351d72
+  name: Reunited Caravan
+  kind: Choice
+  description: The missing caravan party made it back to Larsia.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - LarsianDesert
+  preferredTag: NearSettlement
+  spawnConditions:
+    - kind: HappeningFlag
+      flag: desert-caravan-guided
+  clearFlags:
+    - desert-caravan-guided
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The caravan master heads back out on the trade roads, hoping to not get lost again.
+  prompt: The caravan master wants to repay the party for bringing the caravan home. Accept the reward?
+  options:
+    - name: Accept the Reward
+      results:
+        - weight: 1
+          description: The caravan master shares the caravan's goods.
+          rewards:
+            - itemId: Petrifiwood
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Strongreed
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Cactspine
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Amber
+              min: 3
+              max: 5
+              chance: 75
+            - itemId: Gold Coin
+              min: 600
+              max: 800
+              chance: 100
+            - equipmentId: Caravan Master's Compass
+              chance: 100
+          globalEffects:
+            - globalEffectId: Larsian Goodwill
+              duration: 1800
+
+    - name: Decline the Reward
+      results:
+        - weight: 1
+          description: The party declines the reward.
