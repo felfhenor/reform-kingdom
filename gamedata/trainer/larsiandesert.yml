@@ -14,8 +14,6 @@
   name: Lucky Leaper
   description: A secretive trainer who hides in plain sight. He trains those that find him to be more lucky.
   background: forest-mushroom
-  sprite: '0076'
-  spritesheet: monster
   hidden: true
 
   trainerTeachingIds:
