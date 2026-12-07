@@ -97,10 +97,19 @@ describe('travelPathAdvanceTick', () => {
     });
   });
 
-  it('honors a fractional cost across a path: 10 steps at 2.7 ticks take 27 ticks, not 30', () => {
-    vi.mocked(travelStepTicksCost).mockReturnValue(2.7);
+  it.each([
+    [
+      'honors a fractional cost across a path: 10 steps at 2.7 ticks take 27 ticks, not 30',
+      { cost: 2.7, ticks: 27 },
+    ],
+    [
+      'does not lose a tick to float error over many exactly-paid steps',
+      { cost: 0.1, ticks: 1 },
+    ],
+  ])('%s', (_title, { cost, ticks }) => {
+    vi.mocked(travelStepTicksCost).mockReturnValue(cost);
 
-    expect(ticksToArrive(moveSteps(10))).toBe(27);
+    expect(ticksToArrive(moveSteps(10))).toBe(ticks);
   });
 
   it('spends a single tick across several sub-tick steps', () => {
@@ -135,12 +144,6 @@ describe('travelPathAdvanceTick', () => {
     vi.mocked(travelStepTicksCost).mockReturnValue(0.25);
 
     expect(travelPathAdvanceTick(moveSteps(1), 0, origin).arrived).toBe(true);
-  });
-
-  it('does not lose a tick to float error over many exactly-paid steps', () => {
-    vi.mocked(travelStepTicksCost).mockReturnValue(0.1);
-
-    expect(ticksToArrive(moveSteps(10))).toBe(1);
   });
 
   it('carries a float-noisy cost without drift', () => {

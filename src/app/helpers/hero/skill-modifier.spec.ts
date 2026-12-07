@@ -152,20 +152,22 @@ describe('skillWithModifiers', () => {
     ).toEqual([['NeverMisses'], ['NeverMisses']]);
   });
 
-  it('cuts the EP cost by a percent of the tier cost', () => {
-    const pricey = { ...frostfire, epCost: 25 };
-    const skill = skillWithModifiers(pricey, [
-      modifier({ modifier: 'EpCost', value: 40 }),
-    ]);
+  it.each([
+    [
+      'cuts the EP cost by a percent of the tier cost',
+      { epCost: 25, cuts: [40], expected: 15 },
+    ],
+    [
+      'never cuts the EP cost below free',
+      { epCost: 10, cuts: [60, 60], expected: 0 },
+    ],
+  ])('%s', (_title, { epCost, cuts, expected }) => {
+    const skill = skillWithModifiers(
+      { ...frostfire, epCost },
+      cuts.map((value) => modifier({ modifier: 'EpCost', value })),
+    );
 
-    expect(skillEpCost(skill)).toBe(15);
-  });
-
-  it('never cuts the EP cost below free', () => {
-    const cheap = { ...frostfire, epCost: 10 };
-    const cut = modifier({ modifier: 'EpCost', value: 60 });
-
-    expect(skillEpCost(skillWithModifiers(cheap, [cut, cut]))).toBe(0);
+    expect(skillEpCost(skill)).toBe(expected);
   });
 
   it('raises accuracy up to a sure hit', () => {

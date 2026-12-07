@@ -66,12 +66,14 @@ describe('statusEffectDamage', () => {
     targetStats: defaultStats(),
   });
 
-  it('floors a debuff at 1 so it never lands as -0', () => {
-    expect(statusEffectDamage(weakEffect('Debuff'))).toBe(1);
-  });
-
-  it('leaves non-debuffs unclamped', () => {
-    expect(statusEffectDamage(weakEffect('Buff'))).toBe(0);
+  it.each([
+    [
+      'floors a debuff at 1 so it never lands as -0',
+      { effectType: 'Debuff', expected: 1 },
+    ],
+    ['leaves non-debuffs unclamped', { effectType: 'Buff', expected: 0 }],
+  ] as const)('%s', (_title, { effectType, expected }) => {
+    expect(statusEffectDamage(weakEffect(effectType))).toBe(expected);
   });
 
   it('round-trips a stat-down debuff to the original stat on unapply', () => {

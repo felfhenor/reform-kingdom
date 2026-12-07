@@ -13,6 +13,7 @@ import type {
   ItemId,
   JobId,
   MonsterId,
+  TaskRequirementStateBased,
   TownId,
   TradeskillId,
   TrainerId,
@@ -105,15 +106,66 @@ describe('taskStateRequirementSatisfied', () => {
     ).toBe(false);
   });
 
-  it('needs the collectible currently owned', () => {
+  it.each<
+    [
+      string,
+      {
+        requirement: TaskRequirementStateBased;
+        unlock: (state: GameState) => void;
+      },
+    ]
+  >([
+    [
+      'needs the collectible currently owned',
+      {
+        requirement: { kind: 'OwnCollectible', collectibleId: RUBY },
+        unlock: (state) =>
+          (state.collectibles[RUBY] = { quantity: 1, foundAt: 1 }),
+      },
+    ],
+    [
+      'checks the worker discovery ledger for RescueWorker',
+      {
+        requirement: { kind: 'RescueWorker', workerId: WORKER },
+        unlock: (state) => (state.discoveredWorkers[WORKER] = { foundAt: 1 }),
+      },
+    ],
+    [
+      'reads lifetime bestiary kills for DefeatMonster',
+      {
+        requirement: {
+          kind: 'DefeatMonster',
+          monsterId: 'goblin' as MonsterId,
+          quantity: 25,
+        },
+        unlock: (state) =>
+          (state.bestiary['goblin' as MonsterId] = {
+            foundAt: 1,
+            kills: 25,
+            minLevelFound: 1,
+            maxLevelFound: 2,
+            foundAtNodes: [],
+            analyzed: false,
+          }),
+      },
+    ],
+    [
+      'treats an unbuilt shrine as level 0',
+      {
+        requirement: {
+          kind: 'ShrineLevel',
+          nodeName: 'Shrine of the Founder',
+          level: 1,
+        },
+        unlock: (state) =>
+          (state.shrines['Shrine of the Founder'] = { level: 1 }),
+      },
+    ],
+  ])('%s', (_title, { requirement, unlock }) => {
     const state = defaultGameState();
-    const requirement = {
-      kind: 'OwnCollectible' as const,
-      collectibleId: RUBY,
-    };
 
     expect(taskStateRequirementSatisfied(state, requirement)).toBe(false);
-    state.collectibles[RUBY] = { quantity: 1, foundAt: 1 };
+    unlock(state);
     expect(taskStateRequirementSatisfied(state, requirement)).toBe(true);
   });
 
@@ -140,35 +192,6 @@ describe('taskStateRequirementSatisfied', () => {
     ).toBe(false);
   });
 
-  it('checks the worker discovery ledger for RescueWorker', () => {
-    const state = defaultGameState();
-    const requirement = { kind: 'RescueWorker' as const, workerId: WORKER };
-
-    expect(taskStateRequirementSatisfied(state, requirement)).toBe(false);
-    state.discoveredWorkers[WORKER] = { foundAt: 1 };
-    expect(taskStateRequirementSatisfied(state, requirement)).toBe(true);
-  });
-
-  it('reads lifetime bestiary kills for DefeatMonster', () => {
-    const state = defaultGameState();
-    const requirement = {
-      kind: 'DefeatMonster' as const,
-      monsterId: 'goblin' as MonsterId,
-      quantity: 25,
-    };
-
-    expect(taskStateRequirementSatisfied(state, requirement)).toBe(false);
-    state.bestiary['goblin' as MonsterId] = {
-      foundAt: 1,
-      kills: 25,
-      minLevelFound: 1,
-      maxLevelFound: 2,
-      foundAtNodes: [],
-      analyzed: false,
-    };
-    expect(taskStateRequirementSatisfied(state, requirement)).toBe(true);
-  });
-
   it('counts analyzed bestiary entries for AnalyzeMonsters', () => {
     const state = defaultGameState();
     const requirement = { kind: 'AnalyzeMonsters' as const, quantity: 2 };
@@ -184,19 +207,6 @@ describe('taskStateRequirementSatisfied', () => {
     state.bestiary['b' as MonsterId] = { ...entry, analyzed: false };
     expect(taskStateRequirementSatisfied(state, requirement)).toBe(false);
     state.bestiary['b' as MonsterId] = { ...entry, analyzed: true };
-    expect(taskStateRequirementSatisfied(state, requirement)).toBe(true);
-  });
-
-  it('treats an unbuilt shrine as level 0', () => {
-    const state = defaultGameState();
-    const requirement = {
-      kind: 'ShrineLevel' as const,
-      nodeName: 'Shrine of the Founder',
-      level: 1,
-    };
-
-    expect(taskStateRequirementSatisfied(state, requirement)).toBe(false);
-    state.shrines['Shrine of the Founder'] = { level: 1 };
     expect(taskStateRequirementSatisfied(state, requirement)).toBe(true);
   });
 

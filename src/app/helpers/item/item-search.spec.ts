@@ -32,15 +32,17 @@ describe('filterBySearchWords', () => {
   const filter = (text: string) =>
     filterBySearchWords(entries, text, (entry) => entry);
 
-  it('returns everything for blank input', () => {
-    expect(filter('   ')).toEqual(entries);
-  });
-
-  it('requires every word, in any order, case-insensitively', () => {
-    expect(filter('ORE copper')).toEqual(['Copper Ore']);
-  });
-
-  it('matches partial words', () => {
-    expect(filter('cop')).toEqual(['Copper Ore', 'Copper Bar']);
+  it.each([
+    ['returns everything for blank input', { text: '   ', expected: entries }],
+    [
+      'requires every word, in any order, case-insensitively',
+      { text: 'ORE copper', expected: ['Copper Ore'] },
+    ],
+    [
+      'matches partial words',
+      { text: 'cop', expected: ['Copper Ore', 'Copper Bar'] },
+    ],
+  ])('%s', (_title, { text, expected }) => {
+    expect(filter(text)).toEqual(expected);
   });
 });

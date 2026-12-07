@@ -61,64 +61,83 @@ beforeEach(() => {
 });
 
 describe('task events', () => {
-  it('only latches ReachLevel once the reported level meets it', () => {
-    void inTick(() => taskEventLevelReached(4));
-    expect(isComplete('level')).toBe(false);
+  it.each<
+    [
+      string,
+      {
+        task: string;
+        misses: (() => Promise<void>)[];
+        hit: () => Promise<void>;
+      },
+    ]
+  >([
+    [
+      'only latches ReachLevel once the reported level meets it',
+      {
+        task: 'level',
+        misses: [() => taskEventLevelReached(4)],
+        hit: () => taskEventLevelReached(5),
+      },
+    ],
+    [
+      'matches TradeskillLevel on both the tradeskill and the level',
+      {
+        task: 'tradeskill',
+        misses: [
+          () =>
+            taskEventTradeskillLevel('tradeskill-tailoring' as TradeskillId, 9),
+          () => taskEventTradeskillLevel(BLACKSMITHING, 4),
+        ],
+        hit: () => taskEventTradeskillLevel(BLACKSMITHING, 5),
+      },
+    ],
+    [
+      'compares the lifetime kill total for DefeatMonster',
+      {
+        task: 'goblins',
+        misses: [() => taskEventMonsterKilled(GOBLIN, 24)],
+        hit: () => taskEventMonsterKilled(GOBLIN, 25),
+      },
+    ],
+    [
+      'matches ShrineLevel on the shrine node and level',
+      {
+        task: 'shrine',
+        misses: [() => taskEventShrineLevel('Shrine of the Founder', 1)],
+        hit: () => taskEventShrineLevel('Shrine of Izchak', 1),
+      },
+    ],
+    [
+      'matches TownReputationTier on the town and tier',
+      {
+        task: 'reputation',
+        misses: [() => taskEventTownReputationTier(LARSIA, 1)],
+        hit: () => taskEventTownReputationTier(LARSIA, 2),
+      },
+    ],
+    [
+      'credits LearnTeaching only for a teaching that trainer offers',
+      {
+        task: 'teaching',
+        misses: [
+          () => taskEventTeachingLearned('teaching-other' as TrainerTeachingId),
+        ],
+        hit: () => taskEventTeachingLearned(REYN_TEACHING),
+      },
+    ],
+    [
+      'latches SetCombatOrders once the enabled count meets it',
+      {
+        task: 'orders',
+        misses: [() => taskEventCombatOrdersSet(2)],
+        hit: () => taskEventCombatOrdersSet(3),
+      },
+    ],
+  ])('%s', (_title, { task, misses, hit }) => {
+    misses.forEach((miss) => void inTick(miss));
+    expect(isComplete(task)).toBe(false);
 
-    void inTick(() => taskEventLevelReached(5));
-    expect(isComplete('level')).toBe(true);
-  });
-
-  it('matches TradeskillLevel on both the tradeskill and the level', () => {
-    void inTick(() =>
-      taskEventTradeskillLevel('tradeskill-tailoring' as TradeskillId, 9),
-    );
-    void inTick(() => taskEventTradeskillLevel(BLACKSMITHING, 4));
-    expect(isComplete('tradeskill')).toBe(false);
-
-    void inTick(() => taskEventTradeskillLevel(BLACKSMITHING, 5));
-    expect(isComplete('tradeskill')).toBe(true);
-  });
-
-  it('compares the lifetime kill total for DefeatMonster', () => {
-    void inTick(() => taskEventMonsterKilled(GOBLIN, 24));
-    expect(isComplete('goblins')).toBe(false);
-
-    void inTick(() => taskEventMonsterKilled(GOBLIN, 25));
-    expect(isComplete('goblins')).toBe(true);
-  });
-
-  it('matches ShrineLevel on the shrine node and level', () => {
-    void inTick(() => taskEventShrineLevel('Shrine of the Founder', 1));
-    expect(isComplete('shrine')).toBe(false);
-
-    void inTick(() => taskEventShrineLevel('Shrine of Izchak', 1));
-    expect(isComplete('shrine')).toBe(true);
-  });
-
-  it('matches TownReputationTier on the town and tier', () => {
-    void inTick(() => taskEventTownReputationTier(LARSIA, 1));
-    expect(isComplete('reputation')).toBe(false);
-
-    void inTick(() => taskEventTownReputationTier(LARSIA, 2));
-    expect(isComplete('reputation')).toBe(true);
-  });
-
-  it('credits LearnTeaching only for a teaching that trainer offers', () => {
-    void inTick(() =>
-      taskEventTeachingLearned('teaching-other' as TrainerTeachingId),
-    );
-    expect(isComplete('teaching')).toBe(false);
-
-    void inTick(() => taskEventTeachingLearned(REYN_TEACHING));
-    expect(isComplete('teaching')).toBe(true);
-  });
-
-  it('latches SetCombatOrders once the enabled count meets it', () => {
-    void inTick(() => taskEventCombatOrdersSet(2));
-    expect(isComplete('orders')).toBe(false);
-
-    void inTick(() => taskEventCombatOrdersSet(3));
-    expect(isComplete('orders')).toBe(true);
+    void inTick(hit);
+    expect(isComplete(task)).toBe(true);
   });
 });

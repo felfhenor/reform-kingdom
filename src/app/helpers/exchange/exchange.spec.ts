@@ -208,14 +208,6 @@ describe('exchange', () => {
       expect(rollAffixIds).not.toHaveBeenCalled();
     });
 
-    it('rejects gear that is not in the armory', () => {
-      const state = stateWith([], { [water.id]: 10 });
-
-      expect(applyEquipmentExchange(state, well.name, 0, swordItem().id)).toBe(
-        'missing',
-      );
-    });
-
     it('rejects an unaffordable exchange without changing anything', () => {
       const item = swordItem();
       const state = stateWith([item], { [water.id]: 9 });
@@ -227,21 +219,26 @@ describe('exchange', () => {
       expect(state.materials[water.id]?.quantity).toBe(9);
     });
 
-    it('rejects an item that does not match the exchange input', () => {
-      const item = swordItem({ equipmentId: purifiedSword.id });
-      const state = stateWith([item], { [water.id]: 10 });
+    const sword = swordItem();
+    const purified = swordItem({ equipmentId: purifiedSword.id });
+    it.each([
+      [
+        'rejects gear that is not in the armory',
+        { armory: [], item: sword, index: 0, expected: 'missing' },
+      ],
+      [
+        'rejects an item that does not match the exchange input',
+        { armory: [purified], item: purified, index: 0, expected: 'invalid' },
+      ],
+      [
+        'rejects an exchange index of the wrong kind',
+        { armory: [sword], item: sword, index: 1, expected: 'invalid' },
+      ],
+    ])('%s', (_title, { armory, item, index, expected }) => {
+      const state = stateWith(armory, { [water.id]: 10 });
 
-      expect(applyEquipmentExchange(state, well.name, 0, item.id)).toBe(
-        'invalid',
-      );
-    });
-
-    it('rejects an exchange index of the wrong kind', () => {
-      const item = swordItem();
-      const state = stateWith([item], { [water.id]: 10 });
-
-      expect(applyEquipmentExchange(state, well.name, 1, item.id)).toBe(
-        'invalid',
+      expect(applyEquipmentExchange(state, well.name, index, item.id)).toBe(
+        expected,
       );
     });
   });
@@ -257,17 +254,20 @@ describe('exchange', () => {
       expect(state.discoveredMaterials[purifiedHorn.id]).toBeDefined();
     });
 
-    it('rejects when the input is missing', () => {
-      const state = stateWith([], { [horn.id]: 4, [water.id]: 3 });
+    it.each([
+      [
+        'rejects when the input is missing',
+        { horns: 4, waters: 3, expected: 'missing' },
+      ],
+      [
+        'rejects when costs are unaffordable',
+        { horns: 5, waters: 2, expected: 'unaffordable' },
+      ],
+    ])('%s', (_title, { horns, waters, expected }) => {
+      const state = stateWith([], { [horn.id]: horns, [water.id]: waters });
 
-      expect(applyItemExchange(state, well.name, 1)).toBe('missing');
-    });
-
-    it('rejects when costs are unaffordable', () => {
-      const state = stateWith([], { [horn.id]: 5, [water.id]: 2 });
-
-      expect(applyItemExchange(state, well.name, 1)).toBe('unaffordable');
-      expect(state.materials[horn.id]?.quantity).toBe(5);
+      expect(applyItemExchange(state, well.name, 1)).toBe(expected);
+      expect(state.materials[horn.id]?.quantity).toBe(horns);
     });
   });
 

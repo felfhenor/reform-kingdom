@@ -165,24 +165,28 @@ describe('townMarkVisited', () => {
 });
 
 describe('isPartyAtTown', () => {
-  it('is false when the current location is a different town', () => {
-    seedTown({}, [
-      ensureTown({ id: 'other-town' as TownId, name: 'Otherton' }),
-    ]);
+  it.each([
+    [
+      'is false when the current location is a different town',
+      {
+        otherContent: [
+          ensureTown({ id: 'other-town' as TownId, name: 'Otherton' }),
+        ],
+        nodeName: 'Otherton',
+        expected: false,
+      },
+    ],
+    [
+      'is true when the current location resolves to this town',
+      { otherContent: [], nodeName: 'Larsia', expected: true },
+    ],
+  ])('%s', (_title, { otherContent, nodeName, expected }) => {
+    seedTown({}, otherContent);
     vi.mocked(worldNodeAtCurrentLocation).mockReturnValue({
-      nodeName: 'Otherton',
+      nodeName,
       nodeData: { type: 'NonPlayerKingdom' },
     } as WorldNodeEntry);
 
-    expect(isPartyAtTown(townId)).toBe(false);
-  });
-
-  it('is true when the current location resolves to this town', () => {
-    vi.mocked(worldNodeAtCurrentLocation).mockReturnValue({
-      nodeName: 'Larsia',
-      nodeData: { type: 'NonPlayerKingdom' },
-    } as WorldNodeEntry);
-
-    expect(isPartyAtTown(townId)).toBe(true);
+    expect(isPartyAtTown(townId)).toBe(expected);
   });
 });

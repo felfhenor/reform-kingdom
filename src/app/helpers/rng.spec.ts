@@ -42,16 +42,18 @@ describe('RNG Helper Functions', () => {
   });
 
   describe('rngChoiceWeighted', () => {
-    it('returns undefined for an empty list', () => {
+    it.each([
+      ['returns undefined for an empty list', { items: [], weight: 1 }],
+      [
+        'returns undefined when every weight is zero',
+        {
+          items: ['a', 'b'],
+          weight: 0,
+        },
+      ],
+    ])('%s', (_title, { items, weight }) => {
       expect(
-        rngChoiceWeighted([], () => 1, rngSeeded('test-seed')),
-      ).toBeUndefined();
-    });
-
-    it('returns undefined when every weight is zero', () => {
-      const items = ['a', 'b'];
-      expect(
-        rngChoiceWeighted(items, () => 0, rngSeeded('test-seed')),
+        rngChoiceWeighted(items, () => weight, rngSeeded('test-seed')),
       ).toBeUndefined();
     });
 

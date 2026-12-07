@@ -23,19 +23,27 @@ function seedLosses(level: number, nodeFailureCounts: Record<string, number>) {
 }
 
 describe('tutorialTriggerSatisfied losing-streak', () => {
-  it('counts losses across every node', () => {
-    seedLosses(5, { A: 1, B: 2 });
-    expect(tutorialTriggerSatisfied(losingStreak)).toBe(true);
-  });
-
-  it('needs the full loss count', () => {
-    seedLosses(5, { A: 2, B: 0 });
-    expect(tutorialTriggerSatisfied(losingStreak)).toBe(false);
-  });
-
-  it('stops once the party reaches the level cap', () => {
-    seedLosses(10, { A: 5 });
-    expect(tutorialTriggerSatisfied(losingStreak)).toBe(false);
+  it.each<
+    [
+      string,
+      { level: number; losses: Record<string, number>; expected: boolean },
+    ]
+  >([
+    [
+      'counts losses across every node',
+      { level: 5, losses: { A: 1, B: 2 }, expected: true },
+    ],
+    [
+      'needs the full loss count',
+      { level: 5, losses: { A: 2, B: 0 }, expected: false },
+    ],
+    [
+      'stops once the party reaches the level cap',
+      { level: 10, losses: { A: 5 }, expected: false },
+    ],
+  ])('%s', (_title, { level, losses, expected }) => {
+    seedLosses(level, losses);
+    expect(tutorialTriggerSatisfied(losingStreak)).toBe(expected);
   });
 });
 

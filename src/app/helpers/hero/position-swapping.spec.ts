@@ -18,36 +18,48 @@ function partyIds() {
   return worldPartyState().map((character) => character.id);
 }
 
+// `order` lists the seeded heroes' indices in their expected final order.
+function expectMove(
+  move: (character: Character) => void,
+  size: number,
+  pick: (party: Character[]) => Character,
+  order: number[],
+): void {
+  const party = seedParty(size);
+  inTick(() => move(pick(party)));
+  expect(partyIds()).toEqual(order.map((index) => party[index].id));
+}
+
 describe('demoteHero', () => {
-  it('swaps a hero with the one behind it', () => {
-    const [a, b, c] = seedParty(3);
-    inTick(() => demoteHero(a));
-    expect(partyIds()).toEqual([b.id, a.id, c.id]);
-  });
-
-  it('leaves the last hero of a smaller party in place', () => {
-    const [a, b] = seedParty(2);
-    inTick(() => demoteHero(b));
-    expect(partyIds()).toEqual([a.id, b.id]);
-  });
-
-  it('ignores a hero who is not in the party', () => {
-    const [a, b] = seedParty(2);
-    inTick(() => demoteHero(buildCharacter()));
-    expect(partyIds()).toEqual([a.id, b.id]);
+  it.each([
+    [
+      'swaps a hero with the one behind it',
+      { size: 3, pick: (party: Character[]) => party[0], order: [1, 0, 2] },
+    ],
+    [
+      'leaves the last hero of a smaller party in place',
+      { size: 2, pick: (party: Character[]) => party[1], order: [0, 1] },
+    ],
+    [
+      'ignores a hero who is not in the party',
+      { size: 2, pick: () => buildCharacter(), order: [0, 1] },
+    ],
+  ])('%s', (_title, { size, pick, order }) => {
+    expectMove(demoteHero, size, pick, order);
   });
 });
 
 describe('promoteHero', () => {
-  it('swaps a hero with the one ahead of it', () => {
-    const [a, b] = seedParty(2);
-    inTick(() => promoteHero(b));
-    expect(partyIds()).toEqual([b.id, a.id]);
-  });
-
-  it('leaves the leader in place', () => {
-    const [a, b] = seedParty(2);
-    inTick(() => promoteHero(a));
-    expect(partyIds()).toEqual([a.id, b.id]);
+  it.each([
+    [
+      'swaps a hero with the one ahead of it',
+      { pick: (party: Character[]) => party[1], order: [1, 0] },
+    ],
+    [
+      'leaves the leader in place',
+      { pick: (party: Character[]) => party[0], order: [0, 1] },
+    ],
+  ])('%s', (_title, { pick, order }) => {
+    expectMove(promoteHero, 2, pick, order);
   });
 });

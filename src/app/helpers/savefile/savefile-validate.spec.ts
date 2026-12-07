@@ -7,13 +7,13 @@ import {
 import { describe, expect, it } from 'vitest';
 
 describe('savefileValidationErrors', () => {
-  it('accepts a default game state', () => {
-    expect(savefileValidationErrors(defaultGameState())).toEqual([]);
-  });
-
-  it('accepts a pre-party save whose world has no party yet', () => {
-    const state = { ...defaultGameState(), world: {} };
-
+  it.each([
+    ['accepts a default game state', { state: defaultGameState() }],
+    [
+      'accepts a pre-party save whose world has no party yet',
+      { state: { ...defaultGameState(), world: {} } },
+    ],
+  ])('%s', (_title, { state }) => {
     expect(savefileValidationErrors(state)).toEqual([]);
   });
 
@@ -43,18 +43,20 @@ describe('savefileValidationErrors', () => {
 });
 
 describe('savefileIsWorthKeeping', () => {
-  it('skips a valid save that was never set up', () => {
-    expect(savefileIsWorthKeeping(defaultGameState())).toBe(false);
-  });
+  const setUp = defaultGameState();
+  setUp.meta.isSetup = true;
 
-  it('keeps a valid, set-up save', () => {
-    const state = defaultGameState();
-    state.meta.isSetup = true;
-
-    expect(savefileIsWorthKeeping(state)).toBe(true);
-  });
-
-  it('skips an invalid save even if flagged as set up', () => {
-    expect(savefileIsWorthKeeping({ meta: { isSetup: true } })).toBe(false);
+  it.each<[string, { state: unknown; expected: boolean }]>([
+    [
+      'skips a valid save that was never set up',
+      { state: defaultGameState(), expected: false },
+    ],
+    ['keeps a valid, set-up save', { state: setUp, expected: true }],
+    [
+      'skips an invalid save even if flagged as set up',
+      { state: { meta: { isSetup: true } }, expected: false },
+    ],
+  ])('%s', (_title, { state, expected }) => {
+    expect(savefileIsWorthKeeping(state)).toBe(expected);
   });
 });

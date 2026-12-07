@@ -8,22 +8,25 @@ import {
 import { describe, expect, it } from 'vitest';
 
 describe('cameraBoundsCalculate', () => {
-  it('should extend half a tile past each edge when the map exceeds the viewport', () => {
-    expect(cameraBoundsCalculate(10, 10, 50, 50)).toEqual({
-      minX: -0.5,
-      maxX: 39.5,
-      minY: -0.5,
-      maxY: 39.5,
-    });
-  });
-
-  it('should pin the camera to zero when the map fits entirely in the viewport', () => {
-    expect(cameraBoundsCalculate(20, 20, 10, 10)).toEqual({
-      minX: 0,
-      maxX: 0,
-      minY: 0,
-      maxY: 0,
-    });
+  it.each([
+    [
+      'should extend half a tile past each edge when the map exceeds the viewport',
+      {
+        viewport: 10,
+        map: 50,
+        bounds: { minX: -0.5, maxX: 39.5, minY: -0.5, maxY: 39.5 },
+      },
+    ],
+    [
+      'should pin the camera to zero when the map fits entirely in the viewport',
+      {
+        viewport: 20,
+        map: 10,
+        bounds: { minX: 0, maxX: 0, minY: 0, maxY: 0 },
+      },
+    ],
+  ])('%s', (_title, { viewport, map, bounds }) => {
+    expect(cameraBoundsCalculate(viewport, viewport, map, map)).toEqual(bounds);
   });
 });
 
@@ -62,16 +65,29 @@ describe('cameraOffsetFromDrag', () => {
   const base = { x: 19, y: 19 };
   const bounds = { minX: -0.5, maxX: 39.5, minY: -0.5, maxY: 39.5 };
 
-  it('should move the offset opposite the drag direction, in tiles', () => {
-    expect(
-      cameraOffsetFromDrag({ x: 0, y: 0 }, 32, 16, 32, 32, base, bounds),
-    ).toEqual({ x: -1, y: -0.5 });
-  });
-
-  it('should accumulate onto an existing offset', () => {
-    expect(
-      cameraOffsetFromDrag({ x: -1, y: 2 }, -32, 0, 32, 32, base, bounds),
-    ).toEqual({ x: 0, y: 2 });
+  it.each([
+    [
+      'should move the offset opposite the drag direction, in tiles',
+      {
+        offset: { x: 0, y: 0 },
+        dx: 32,
+        dy: 16,
+        expected: { x: -1, y: -0.5 },
+      },
+    ],
+    [
+      'should accumulate onto an existing offset',
+      {
+        offset: { x: -1, y: 2 },
+        dx: -32,
+        dy: 0,
+        expected: { x: 0, y: 2 },
+      },
+    ],
+  ])('%s', (_title, { offset, dx, dy, expected }) => {
+    expect(cameraOffsetFromDrag(offset, dx, dy, 32, 32, base, bounds)).toEqual(
+      expected,
+    );
   });
 
   it('should clamp so the base plus offset stays within the map bounds', () => {

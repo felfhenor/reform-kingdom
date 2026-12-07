@@ -193,14 +193,18 @@ describe('Infusion Helper Functions', () => {
       });
     }
 
-    it('ignores discovered materials that grant nothing when infused', () => {
-      discover(plainMaterial.id, goldCoin.id);
-      expect(isInfusionUnlocked()).toBe(false);
-    });
-
-    it('unlocks once any infusion material is discovered', () => {
-      discover(plainMaterial.id, crystal.id);
-      expect(isInfusionUnlocked()).toBe(true);
+    it.each([
+      [
+        'ignores discovered materials that grant nothing when infused',
+        { discovered: [plainMaterial.id, goldCoin.id], expected: false },
+      ],
+      [
+        'unlocks once any infusion material is discovered',
+        { discovered: [plainMaterial.id, crystal.id], expected: true },
+      ],
+    ])('%s', (_title, { discovered, expected }) => {
+      discover(...discovered);
+      expect(isInfusionUnlocked()).toBe(expected);
     });
   });
 
@@ -233,24 +237,25 @@ describe('Infusion Helper Functions', () => {
       ).toBe(true);
     });
 
-    it('is false when infusionStats is present but all zero', () => {
-      expect(
-        isInfusionMaterial({
-          ...plainMaterial,
-          infusionStats: { ...defaultStats() },
-        }),
-      ).toBe(false);
-    });
-
-    it('is false when infusionSkillStatBonuses is present but all zero', () => {
-      expect(
-        isInfusionMaterial({
-          ...plainMaterial,
-          infusionSkillStatBonuses: [
-            { skillFamily: 'Fireball', stat: 'Vitality', value: 0 },
-          ],
-        }),
-      ).toBe(false);
+    it.each([
+      [
+        'is false when infusionStats is present but all zero',
+        { overrides: { infusionStats: { ...defaultStats() } } },
+      ],
+      [
+        'is false when infusionSkillStatBonuses is present but all zero',
+        {
+          overrides: {
+            infusionSkillStatBonuses: [
+              { skillFamily: 'Fireball', stat: 'Vitality' as const, value: 0 },
+            ],
+          },
+        },
+      ],
+    ])('%s', (_title, { overrides }) => {
+      expect(isInfusionMaterial({ ...plainMaterial, ...overrides })).toBe(
+        false,
+      );
     });
   });
 
@@ -272,34 +277,41 @@ describe('Infusion Helper Functions', () => {
       expect(infusionMaterialCost(crystal.id)).toBe(750);
     });
 
-    it('costs GOLD_PER_SKILL_STAT_BONUS_POINT per 1.0x of scaling, weighted by the boosted stat', () => {
-      seedContent([
-        ensureItem({
-          ...plainMaterial,
-          infusionSkillStatBonuses: [
-            { skillFamily: 'Fireball', stat: 'Vitality', value: 0.5 },
-          ],
-        }),
-      ]);
+    it.each([
+      [
+        'costs GOLD_PER_SKILL_STAT_BONUS_POINT per 1.0x of scaling, weighted by the boosted stat',
+        {
+          overrides: {
+            infusionSkillStatBonuses: [
+              {
+                skillFamily: 'Fireball',
+                stat: 'Vitality' as const,
+                value: 0.5,
+              },
+            ],
+          },
+          expected:
+            GOLD_PER_SKILL_STAT_BONUS_POINT *
+            0.5 *
+            VALUE_MULTIPLIER_PER_STAT.Vitality,
+        },
+      ],
+      [
+        'costs elemental resistance per point, weighted by element',
+        {
+          overrides: {
+            infusionElementalResistances: { ...defaultAffinities(), Fire: 5 },
+          },
+          expected:
+            GOLD_PER_ELEMENT_RESIST_POINT *
+            5 *
+            VALUE_MULTIPLIER_PER_ELEMENT.Fire,
+        },
+      ],
+    ])('%s', (_title, { overrides, expected }) => {
+      seedContent([ensureItem({ ...plainMaterial, ...overrides })]);
 
-      expect(infusionMaterialCost(plainMaterial.id)).toBe(
-        GOLD_PER_SKILL_STAT_BONUS_POINT *
-          0.5 *
-          VALUE_MULTIPLIER_PER_STAT.Vitality,
-      );
-    });
-
-    it('costs elemental resistance per point, weighted by element', () => {
-      seedContent([
-        ensureItem({
-          ...plainMaterial,
-          infusionElementalResistances: { ...defaultAffinities(), Fire: 5 },
-        }),
-      ]);
-
-      expect(infusionMaterialCost(plainMaterial.id)).toBe(
-        GOLD_PER_ELEMENT_RESIST_POINT * 5 * VALUE_MULTIPLIER_PER_ELEMENT.Fire,
-      );
+      expect(infusionMaterialCost(plainMaterial.id)).toBe(expected);
     });
 
     // fangShard grants +10 Beast damage; VALUE_MULTIPLIER_PER_MONSTER_TYPE.Beast is 5, GOLD_PER_MONSTER_TYPE_DAMAGE_POINT is 50: 50 * 10 * 5 = 2500g.
@@ -318,8 +330,25 @@ describe('Infusion Helper Functions', () => {
       stock(1000, 6600);
     });
 
-    it('allows infusing an empty slot when material and gold are available', () => {
-      expect(canInfuseEquipmentItem(swordItem, 0, crystal.id)).toBe(true);
+    it.each([
+      [
+        'allows infusing an empty slot when material and gold are available',
+        { slot: 0, material: crystal.id, expected: true },
+      ],
+      [
+        'rejects a negative slot index',
+        { slot: -1, material: crystal.id, expected: false },
+      ],
+      [
+        'rejects a slot index at or beyond the item slot count',
+        { slot: 2, material: crystal.id, expected: false },
+      ],
+      [
+        'rejects a material with no infusionStats',
+        { slot: 0, material: plainMaterial.id, expected: false },
+      ],
+    ])('%s', (_title, { slot, material, expected }) => {
+      expect(canInfuseEquipmentItem(swordItem, slot, material)).toBe(expected);
     });
 
     it('allows overwriting an already-infused slot', () => {
@@ -330,27 +359,17 @@ describe('Infusion Helper Functions', () => {
       expect(canInfuseEquipmentItem(infused, 0, crystal.id)).toBe(true);
     });
 
-    it('rejects a negative slot index', () => {
-      expect(canInfuseEquipmentItem(swordItem, -1, crystal.id)).toBe(false);
-    });
-
-    it('rejects a slot index at or beyond the item slot count', () => {
-      expect(canInfuseEquipmentItem(swordItem, 2, crystal.id)).toBe(false);
-    });
-
-    it('rejects a material with no infusionStats', () => {
-      expect(canInfuseEquipmentItem(swordItem, 0, plainMaterial.id)).toBe(
-        false,
-      );
-    });
-
-    it('rejects when the player does not own the material', () => {
-      stock(0, 6600);
-      expect(canInfuseEquipmentItem(swordItem, 0, crystal.id)).toBe(false);
-    });
-
-    it('rejects when the player cannot afford the gold cost', () => {
-      stock(1000, 0);
+    it.each([
+      [
+        'rejects when the player does not own the material',
+        { materialQty: 0, goldQty: 6600 },
+      ],
+      [
+        'rejects when the player cannot afford the gold cost',
+        { materialQty: 1000, goldQty: 0 },
+      ],
+    ])('%s', (_title, { materialQty, goldQty }) => {
+      stock(materialQty, goldQty);
       expect(canInfuseEquipmentItem(swordItem, 0, crystal.id)).toBe(false);
     });
   });

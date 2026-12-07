@@ -54,24 +54,39 @@ describe('equipmentSlotGroups', () => {
 });
 
 describe('equipmentSlotLayouts', () => {
-  it('lists every non-overlapping cover of the slots, including leaving them as-is', () => {
-    const layouts = equipmentSlotLayouts(
-      ['Weapon', 'Offhand'],
-      [['Weapon', 'Offhand'], ['Weapon'], ['Offhand']],
-    );
-
-    expect(layouts).toEqual([
-      [],
-      [['Offhand']],
-      [['Weapon', 'Offhand']],
-      [['Weapon']],
-      [['Weapon'], ['Offhand']],
-    ]);
-  });
-
-  it('skips patterns that reach outside the given slots', () => {
-    expect(
-      equipmentSlotLayouts(['Armor'], [['Armor', 'Helmet'], ['Armor']]),
-    ).toEqual([[], [['Armor']]]);
+  it.each<
+    [
+      string,
+      {
+        slots: EquipmentSlot[];
+        patterns: EquipmentSlot[][];
+        expected: EquipmentSlot[][][];
+      },
+    ]
+  >([
+    [
+      'lists every non-overlapping cover of the slots, including leaving them as-is',
+      {
+        slots: ['Weapon', 'Offhand'],
+        patterns: [['Weapon', 'Offhand'], ['Weapon'], ['Offhand']],
+        expected: [
+          [],
+          [['Offhand']],
+          [['Weapon', 'Offhand']],
+          [['Weapon']],
+          [['Weapon'], ['Offhand']],
+        ],
+      },
+    ],
+    [
+      'skips patterns that reach outside the given slots',
+      {
+        slots: ['Armor'],
+        patterns: [['Armor', 'Helmet'], ['Armor']],
+        expected: [[], [['Armor']]],
+      },
+    ],
+  ])('%s', (_title, { slots, patterns, expected }) => {
+    expect(equipmentSlotLayouts(slots, patterns)).toEqual(expected);
   });
 });

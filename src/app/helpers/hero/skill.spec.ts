@@ -14,8 +14,10 @@ import {
 } from '@helpers/hero/skill';
 import { i18nLayersApply } from '@helpers/i18n/i18n';
 import type {
+  EquipmentItemType,
   EquipmentSkillContentTechnique,
   EquipmentSkillId,
+  SkillStatBonus,
   StatBlock,
 } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -46,42 +48,56 @@ describe('skillEpCost', () => {
 });
 
 describe('skillIsUsableWithEquippedWeapons', () => {
-  it('is usable when the skill has no weapon requirement', () => {
-    const skill = buildEquipmentSkill({ requiredWeaponTypes: [] });
-    expect(skillIsUsableWithEquippedWeapons(skill, [])).toBe(true);
-  });
-
-  it('is usable when one of the equipped weapon types matches', () => {
-    const skill = buildEquipmentSkill({ requiredWeaponTypes: ['Bow'] });
-    expect(skillIsUsableWithEquippedWeapons(skill, ['Sword', 'Bow'])).toBe(
-      true,
-    );
-  });
-
-  it('is not usable when none of the equipped weapon types match', () => {
-    const skill = buildEquipmentSkill({ requiredWeaponTypes: ['Bow'] });
-    expect(skillIsUsableWithEquippedWeapons(skill, ['Sword'])).toBe(false);
+  it.each<
+    [
+      string,
+      {
+        required: EquipmentItemType[];
+        equipped: EquipmentItemType[];
+        usable: boolean;
+      },
+    ]
+  >([
+    [
+      'is usable when the skill has no weapon requirement',
+      { required: [], equipped: [], usable: true },
+    ],
+    [
+      'is usable when one of the equipped weapon types matches',
+      { required: ['Bow'], equipped: ['Sword', 'Bow'], usable: true },
+    ],
+    [
+      'is not usable when none of the equipped weapon types match',
+      { required: ['Bow'], equipped: ['Sword'], usable: false },
+    ],
+  ])('%s', (_title, { required, equipped, usable }) => {
+    const skill = buildEquipmentSkill({ requiredWeaponTypes: required });
+    expect(skillIsUsableWithEquippedWeapons(skill, equipped)).toBe(usable);
   });
 });
 
 describe('mergeGrantedSkills', () => {
-  it('appends a granted skill the hero does not already know', () => {
-    const attack = namedSkill('Attack');
-    const starshine2 = namedSkill('Starshine II');
-
-    expect(mergeGrantedSkills([attack], [starshine2])).toEqual([
-      attack,
-      starshine2,
-    ]);
-  });
-
-  it('upgrades a known lower-tier skill of the same family in place', () => {
-    const starshine1 = namedSkill('Starshine I');
-    const starshine2 = namedSkill('Starshine II');
-
-    expect(mergeGrantedSkills([starshine1], [starshine2])).toEqual([
-      starshine2,
-    ]);
+  it.each([
+    [
+      'appends a granted skill the hero does not already know',
+      {
+        known: ['Attack'],
+        granted: ['Starshine II'],
+        merged: ['Attack', 'Starshine II'],
+      },
+    ],
+    [
+      'upgrades a known lower-tier skill of the same family in place',
+      {
+        known: ['Starshine I'],
+        granted: ['Starshine II'],
+        merged: ['Starshine II'],
+      },
+    ],
+  ])('%s', (_title, { known, granted, merged }) => {
+    expect(
+      mergeGrantedSkills(known.map(namedSkill), granted.map(namedSkill)),
+    ).toEqual(merged.map(namedSkill));
   });
 
   it('ignores a granted skill when a same-or-higher tier is already known', () => {
@@ -101,21 +117,28 @@ describe('mergeGrantedSkills', () => {
 });
 
 describe('skillTechniqueStatScaling', () => {
-  it('returns multiple entries in StatOrder for a technique scaling from several stats', () => {
-    const technique = buildTechnique({ Vitality: 0.5, Intelligence: 1 });
-
-    expect(skillTechniqueStatScaling(technique)).toEqual([
-      { stat: 'Intelligence', multiplier: 1 },
-      { stat: 'Vitality', multiplier: 0.5 },
-    ]);
-  });
-
-  it('omits stats with a zero multiplier', () => {
-    const technique = buildTechnique({ Strength: 1, Intelligence: 0 });
-
-    expect(skillTechniqueStatScaling(technique)).toEqual([
-      { stat: 'Strength', multiplier: 1 },
-    ]);
+  it.each([
+    [
+      'returns multiple entries in StatOrder for a technique scaling from several stats',
+      {
+        scaling: { Vitality: 0.5, Intelligence: 1 },
+        expected: [
+          { stat: 'Intelligence', multiplier: 1 },
+          { stat: 'Vitality', multiplier: 0.5 },
+        ],
+      },
+    ],
+    [
+      'omits stats with a zero multiplier',
+      {
+        scaling: { Strength: 1, Intelligence: 0 },
+        expected: [{ stat: 'Strength', multiplier: 1 }],
+      },
+    ],
+  ])('%s', (_title, { scaling, expected }) => {
+    expect(skillTechniqueStatScaling(buildTechnique(scaling))).toEqual(
+      expected,
+    );
   });
 });
 
@@ -144,24 +167,30 @@ describe('skillTechniqueWithStatBonuses', () => {
     expect(technique.damageScaling.Vitality).toBe(0);
   });
 
-  it('ignores bonuses for other skill families', () => {
-    const technique = buildTechnique({ Intelligence: 0.85 });
-
-    expect(
-      skillTechniqueWithStatBonuses(fireball, technique, [
-        { skillFamily: 'Snipe', stat: 'Agility', value: 0.5 },
-      ]),
-    ).toBe(technique);
-  });
-
-  it('leaves techniques with no stat scaling untouched', () => {
-    const technique = buildTechnique({}, { attributes: ['Buff'] });
-
-    expect(
-      skillTechniqueWithStatBonuses(fireball, technique, [
-        { skillFamily: 'Fireball', stat: 'Vitality', value: 2 },
-      ]),
-    ).toBe(technique);
+  it.each<
+    [
+      string,
+      { technique: EquipmentSkillContentTechnique; bonus: SkillStatBonus },
+    ]
+  >([
+    [
+      'ignores bonuses for other skill families',
+      {
+        technique: buildTechnique({ Intelligence: 0.85 }),
+        bonus: { skillFamily: 'Snipe', stat: 'Agility', value: 0.5 },
+      },
+    ],
+    [
+      'leaves techniques with no stat scaling untouched',
+      {
+        technique: buildTechnique({}, { attributes: ['Buff'] }),
+        bonus: { skillFamily: 'Fireball', stat: 'Vitality', value: 2 },
+      },
+    ],
+  ])('%s', (_title, { technique, bonus }) => {
+    expect(skillTechniqueWithStatBonuses(fireball, technique, [bonus])).toBe(
+      technique,
+    );
   });
 
   it('never drops a stat below zero scaling', () => {

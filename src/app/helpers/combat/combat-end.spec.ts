@@ -540,37 +540,35 @@ describe('combatCheckIfOver', () => {
           `**${combatantMessageToken(combatant)}** gained ${xp} XP!`,
         );
 
-      it('logs a single party line when every hero gained the same amount', () => {
-        vi.mocked(partyGainXp).mockReturnValueOnce([
-          gain('hero-1', 60),
-          gain('hero-2', 60),
-        ]);
+      it.each([
+        [
+          'logs a single party line when every hero gained the same amount',
+          {
+            gains: [gain('hero-1', 60), gain('hero-2', 60)],
+            lines: ['The party gained 60 XP!'],
+          },
+        ],
+        [
+          'logs one line per hero for differing amounts',
+          {
+            gains: [gain('hero-1', 100), gain('hero-2', 50)],
+            lines: [heroLine(first, 100), heroLine(second, 50)],
+          },
+        ],
+        [
+          'logs a per-hero line when only some heroes gained',
+          {
+            gains: [gain('hero-1', 60)],
+            lines: [heroLine(first, 60)],
+          },
+        ],
+      ])('%s', (_title, { gains, lines }) => {
+        vi.mocked(partyGainXp).mockReturnValueOnce(gains);
 
         endFight(fight({ heroes: [first, second] }));
 
-        expect(xpLines()).toEqual(['The party gained 60 XP!']);
-      });
-
-      it('logs one line per hero for differing amounts', () => {
-        vi.mocked(partyGainXp).mockReturnValueOnce([
-          gain('hero-1', 100),
-          gain('hero-2', 50),
-        ]);
-
-        endFight(fight({ heroes: [first, second] }));
-
-        expect(xpLines()).toHaveLength(2);
-        expect(xpLines()).toEqual(
-          expect.arrayContaining([heroLine(first, 100), heroLine(second, 50)]),
-        );
-      });
-
-      it('logs a per-hero line when only some heroes gained', () => {
-        vi.mocked(partyGainXp).mockReturnValueOnce([gain('hero-1', 60)]);
-
-        endFight(fight({ heroes: [first, second] }));
-
-        expect(xpLines()).toEqual([heroLine(first, 60)]);
+        expect(xpLines()).toHaveLength(lines.length);
+        expect(xpLines()).toEqual(expect.arrayContaining(lines));
       });
     });
 

@@ -263,16 +263,21 @@ describe('skillTreePrune', () => {
     );
   });
 
-  it('keeps one option per oath', () => {
-    expect(skillTreePrune(jobId, ids('left', 'right'), 15)).toEqual(
-      ids('left'),
-    );
-  });
-
-  it('refunds from the highest level down when over budget', () => {
-    expect(
-      skillTreePrune(jobId, ids('strike', 'aura', 'strike2', 'left'), 3),
-    ).toEqual(ids('strike', 'aura'));
+  it.each([
+    [
+      'keeps one option per oath',
+      { learned: ['left', 'right'], level: 15, kept: ['left'] },
+    ],
+    [
+      'refunds from the highest level down when over budget',
+      {
+        learned: ['strike', 'aura', 'strike2', 'left'],
+        level: 3,
+        kept: ['strike', 'aura'],
+      },
+    ],
+  ])('%s', (_title, { learned, level, kept }) => {
+    expect(skillTreePrune(jobId, ids(...learned), level)).toEqual(ids(...kept));
   });
 
   it('counts the per-level SP bonus in the budget', () => {

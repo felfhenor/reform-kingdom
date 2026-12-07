@@ -110,29 +110,28 @@ describe('isRecipeCraftableByTown', () => {
     ).toBe(false);
   });
 
-  it('never crafts a collectible result', () => {
-    seedTown();
-
-    expect(
-      isRecipeCraftableByTown(
-        recipe({
+  it.each([
+    [
+      'never crafts a collectible result',
+      {
+        candidate: recipe({
           requirements: [],
           result: { collectibleId: 'trophy' as CollectibleId },
         }),
-        town(),
-      ),
-    ).toBe(false);
-  });
-
-  it("never crafts a recipe in the town's bannedRecipeIds", () => {
+        content: town(),
+      },
+    ],
+    [
+      "never crafts a recipe in the town's bannedRecipeIds",
+      {
+        candidate: recipe(),
+        content: town({ bannedRecipeIds: [recipe().id] }),
+      },
+    ],
+  ])('%s', (_title, { candidate, content }) => {
     seedTown();
 
-    expect(
-      isRecipeCraftableByTown(
-        recipe(),
-        town({ bannedRecipeIds: [recipe().id] }),
-      ),
-    ).toBe(false);
+    expect(isRecipeCraftableByTown(candidate, content)).toBe(false);
   });
 
   it('stops crafting a material once the town holds its threshold', () => {

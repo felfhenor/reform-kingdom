@@ -330,14 +330,35 @@ describe('travelPathTo', () => {
       expect(travelPathTo('Forest Ruins')).toEqual(onToRuins);
     });
 
-    it('refuses to cross maps at all when allowTeleport is false, even through an unlocked pair', () => {
-      expect(travelPathTo('Forest Ruins', false)).toBeUndefined();
+    it.each([
+      [
+        'refuses to cross maps at all when allowTeleport is false, even through an unlocked pair',
+        { destination: 'Forest Ruins' },
+      ],
+      [
+        'refuses to travel directly to a TeleportNode at all when allowTeleport is false',
+        { destination: 'To Craggled Mire' },
+      ],
+    ])('%s', (_title, { destination }) => {
+      expect(travelPathTo(destination, false)).toBeUndefined();
     });
 
-    it('does not route through a pair still locked behind a collectible gate', () => {
-      lockBehindCollectible('To Craggled Mire', 'To Carrina');
+    it.each([
+      [
+        'does not route through a pair still locked behind a collectible gate',
+        {
+          locked: ['To Craggled Mire', 'To Carrina'],
+          destination: 'Forest Ruins',
+        },
+      ],
+      [
+        'refuses to travel directly to a TeleportNode still locked behind a collectible gate',
+        { locked: ['To Craggled Mire'], destination: 'To Craggled Mire' },
+      ],
+    ])('%s', (_title, { locked, destination }) => {
+      lockBehindCollectible(...locked);
 
-      expect(travelPathTo('Forest Ruins')).toBeUndefined();
+      expect(travelPathTo(destination)).toBeUndefined();
     });
 
     it('routes through a locked pair when ignoreCollectibleGate is set', () => {
@@ -352,16 +373,6 @@ describe('travelPathTo', () => {
 
     it('has no route to a TeleportNode on another map', () => {
       standAt({ mapName: 'CraggledMire', x: 4, y: 4 });
-
-      expect(travelPathTo('To Craggled Mire')).toBeUndefined();
-    });
-
-    it('refuses to travel directly to a TeleportNode at all when allowTeleport is false', () => {
-      expect(travelPathTo('To Craggled Mire', false)).toBeUndefined();
-    });
-
-    it('refuses to travel directly to a TeleportNode still locked behind a collectible gate', () => {
-      lockBehindCollectible('To Craggled Mire');
 
       expect(travelPathTo('To Craggled Mire')).toBeUndefined();
     });

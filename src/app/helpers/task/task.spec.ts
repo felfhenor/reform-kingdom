@@ -26,33 +26,44 @@ beforeEach(() => {
 });
 
 describe('taskRequirementNodeName', () => {
-  it('uses the node name directly for node requirements', () => {
-    const requirement = ensureTaskRequirement({
-      kind: 'ShrineLevel',
-      nodeName: 'Shrine of the Founder',
-    });
-    expect(taskRequirementNodeName(requirement)).toBe('Shrine of the Founder');
-  });
-
-  it('resolves trainer requirements to the trainer node', () => {
-    const requirement = ensureTaskRequirement({
-      kind: 'LearnTeaching',
-      trainerId: TRAINER,
-    });
-    expect(taskRequirementNodeName(requirement)).toBe('Reyn Astra');
-  });
-
-  it('resolves town requirements to the town node', () => {
-    const requirement = ensureTaskRequirement({
-      kind: 'TownReputationTier',
-      townId: TOWN,
-    });
-    expect(taskRequirementNodeName(requirement)).toBe('Elfheim');
-  });
-
-  it('is undefined for requirements with no node', () => {
-    const requirement = ensureTaskRequirement({ kind: 'ReachLevel' });
-    expect(taskRequirementNodeName(requirement)).toBeUndefined();
+  it.each<
+    [
+      string,
+      {
+        requirement: Parameters<typeof ensureTaskRequirement>[0];
+        expected?: string;
+      },
+    ]
+  >([
+    [
+      'uses the node name directly for node requirements',
+      {
+        requirement: { kind: 'ShrineLevel', nodeName: 'Shrine of the Founder' },
+        expected: 'Shrine of the Founder',
+      },
+    ],
+    [
+      'resolves trainer requirements to the trainer node',
+      {
+        requirement: { kind: 'LearnTeaching', trainerId: TRAINER },
+        expected: 'Reyn Astra',
+      },
+    ],
+    [
+      'resolves town requirements to the town node',
+      {
+        requirement: { kind: 'TownReputationTier', townId: TOWN },
+        expected: 'Elfheim',
+      },
+    ],
+    [
+      'is undefined for requirements with no node',
+      { requirement: { kind: 'ReachLevel' } },
+    ],
+  ])('%s', (_title, { requirement, expected }) => {
+    expect(taskRequirementNodeName(ensureTaskRequirement(requirement))).toBe(
+      expected,
+    );
   });
 });
 

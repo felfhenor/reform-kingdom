@@ -46,18 +46,26 @@ describe('worldNodeGateProgress', () => {
 });
 
 describe('isWorldNodeGateOpen', () => {
-  it('is shut until every required collectible is found', () => {
+  it.each([
+    [
+      'is shut until every required collectible is found',
+      {
+        found: requiredIds.slice(0, 2),
+        open: false,
+      },
+    ],
+    [
+      'opens once every required collectible is found',
+      {
+        found: requiredIds,
+        open: true,
+      },
+    ],
+  ])('%s', (_title, { found, open }) => {
     const nodes = seedGate();
-    grant(requiredIds.slice(0, 2));
+    grant(found);
 
-    expect(isWorldNodeGateOpen(nodes['Memory Gateway'])).toBe(false);
-  });
-
-  it('opens once every required collectible is found', () => {
-    const nodes = seedGate();
-    grant(requiredIds);
-
-    expect(isWorldNodeGateOpen(nodes['Memory Gateway'])).toBe(true);
+    expect(isWorldNodeGateOpen(nodes['Memory Gateway'])).toBe(open);
   });
 
   it('never blocks a node that is not a gate', () => {

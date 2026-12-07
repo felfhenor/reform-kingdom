@@ -38,19 +38,20 @@ function stockAges() {
 }
 
 describe('townShopProcessTick', () => {
-  it('expires stock once it reaches the towns expiration age', () => {
-    seedStock(100, [50, 99, 100, 200]);
+  it.each([
+    [
+      'expires stock once it reaches the towns expiration age',
+      { timer: 100, ages: [50, 99, 100, 200], kept: [50, 99] },
+    ],
+    [
+      'keeps stock forever in a town with expiration turned off',
+      { timer: 0, ages: [50, 10_000], kept: [50, 10_000] },
+    ],
+  ])('%s', (_title, { timer, ages, kept }) => {
+    seedStock(timer, ages);
 
     inTick(() => townShopProcessTick());
 
-    expect(stockAges()).toEqual([50, 99]);
-  });
-
-  it('keeps stock forever in a town with expiration turned off', () => {
-    seedStock(0, [50, 10_000]);
-
-    inTick(() => townShopProcessTick());
-
-    expect(stockAges()).toEqual([50, 10_000]);
+    expect(stockAges()).toEqual(kept);
   });
 });

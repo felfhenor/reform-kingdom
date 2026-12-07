@@ -349,17 +349,33 @@ describe('expiry', () => {
     expect(happeningsState().flagSlots['helped']).toBeUndefined();
   });
 
-  it('waits while the party is fighting there', () => {
-    seedExpiring('Remove', (state) => {
-      state.world.combat = { locationName: slots['A'].nodeName } as Combat;
-    });
-    expect(activeIds()).toEqual(['brief']);
-  });
-
-  it('waits while the party stands on it', () => {
-    seedExpiring('Remove', (state) => {
-      state.world.currentLocation = locationOf(slots['A']);
-    });
+  it.each<[string, { edit: (state: GameState) => void }]>([
+    [
+      'waits while the party is fighting there',
+      {
+        edit: (state) => {
+          state.world.combat = { locationName: slots['A'].nodeName } as Combat;
+        },
+      },
+    ],
+    [
+      'waits while the party stands on it',
+      {
+        edit: (state) => {
+          state.world.currentLocation = locationOf(slots['A']);
+        },
+      },
+    ],
+    [
+      'waits while the party is travelling to it',
+      {
+        edit: (state) => {
+          state.world.travel.destinationNodeName = slots['A'].nodeName;
+        },
+      },
+    ],
+  ])('%s', (_title, { edit }) => {
+    seedExpiring('Remove', edit);
     expect(activeIds()).toEqual(['brief']);
   });
 
@@ -382,12 +398,5 @@ describe('expiry', () => {
 
     expect(activeIds()).toEqual([]);
     expect(happeningsState().removed['buyer' as HappeningId]).toBeUndefined();
-  });
-
-  it('waits while the party is travelling to it', () => {
-    seedExpiring('Remove', (state) => {
-      state.world.travel.destinationNodeName = slots['A'].nodeName;
-    });
-    expect(activeIds()).toEqual(['brief']);
   });
 });

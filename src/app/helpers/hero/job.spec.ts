@@ -175,16 +175,23 @@ describe('Job Helper Functions', () => {
       ]);
     });
 
-    it('lets a lower tier be chosen over a higher one', () => {
+    it.each([
+      [
+        'lets a lower tier be chosen over a higher one',
+        { chosen: ['Inferno I'], level: 5, skills: ['Strike', 'Inferno I'] },
+      ],
+      [
+        'fights with normal skills plus only the chosen burst skill',
+        {
+          chosen: ['Tempest', 'Unknown'],
+          level: 1,
+          skills: ['Strike', 'Tempest'],
+        },
+      ],
+    ])('%s', (_title, { chosen, level, skills }) => {
       expect(
-        characterCombatSkills(hero(['Inferno I'], 5)).map((s) => s.id),
-      ).toEqual(['Strike', 'Inferno I']);
-    });
-
-    it('fights with normal skills plus only the chosen burst skill', () => {
-      expect(
-        characterCombatSkills(hero(['Tempest', 'Unknown'])).map((s) => s.id),
-      ).toEqual(['Strike', 'Tempest']);
+        characterCombatSkills(hero(chosen, level)).map((s) => s.id),
+      ).toEqual(skills);
     });
 
     it('finds the first party hero with a burst skill', () => {

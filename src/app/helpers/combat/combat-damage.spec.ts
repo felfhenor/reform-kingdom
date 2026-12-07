@@ -248,65 +248,49 @@ describe('combatApplySkillToTarget energy drain', () => {
 });
 
 describe('combatApplySkillToTarget defense', () => {
-  it('mitigates a purely physical technique using only the target Vitality stat', () => {
+  // The other defense stat is 100, so using it would let no damage through.
+  it.each([
+    [
+      'mitigates a purely physical technique using only the target Vitality stat',
+      {
+        scalingStat: 'Strength',
+        defenseStat: 'Vitality',
+        otherStat: 'Resistance',
+      },
+    ],
+    [
+      'mitigates a purely magical technique using only the target Resistance stat',
+      {
+        scalingStat: 'Intelligence',
+        defenseStat: 'Resistance',
+        otherStat: 'Vitality',
+      },
+    ],
+  ] as const)('%s', (_title, { scalingStat, defenseStat, otherStat }) => {
     const attacker = buildCombatant({
-      totalStats: { ...defaultStats(), Health: 100, Strength: 100 },
+      totalStats: { ...defaultStats(), Health: 100, [scalingStat]: 100 },
     });
     const target = buildCombatant({
       hp: 1000,
       totalStats: {
         ...defaultStats(),
         Health: 1000,
-        Resistance: 100,
-        Vitality: 20,
+        [defenseStat]: 20,
+        [otherStat]: 100,
       },
     });
-    const skill = buildSkill();
     const technique = buildTechnique({
-      damageScaling: { ...defaultStats(), Strength: 1 },
+      damageScaling: { ...defaultStats(), [scalingStat]: 1 },
     });
 
     combatApplySkillToTarget(
       buildCombat({ heroes: [attacker], guardians: [target] }),
       attacker,
       target,
-      skill,
+      buildSkill(),
       technique,
     );
 
-    // baseDamage = Strength(100) * 1 = 100; defended purely by
-    // Vitality (20), never by the target's much larger Resistance (100).
-    expect(target.hp).toBe(1000 - (100 - 20));
-  });
-
-  it('mitigates a purely magical technique using only the target Resistance stat', () => {
-    const attacker = buildCombatant({
-      totalStats: { ...defaultStats(), Health: 100, Intelligence: 100 },
-    });
-    const target = buildCombatant({
-      hp: 1000,
-      totalStats: {
-        ...defaultStats(),
-        Health: 1000,
-        Resistance: 20,
-        Vitality: 100,
-      },
-    });
-    const skill = buildSkill();
-    const technique = buildTechnique({
-      damageScaling: { ...defaultStats(), Intelligence: 1 },
-    });
-
-    combatApplySkillToTarget(
-      buildCombat({ heroes: [attacker], guardians: [target] }),
-      attacker,
-      target,
-      skill,
-      technique,
-    );
-
-    // baseDamage = Intelligence(100) * 1 = 100; defended purely by
-    // Resistance (20), never by the target's much larger Vitality (100).
     expect(target.hp).toBe(1000 - (100 - 20));
   });
 
@@ -465,14 +449,20 @@ describe('combatApplySkillToTarget damage reflect', () => {
     return attacker;
   }
 
-  it('reflects a percent of the damage back at the attacker for a CanBeReflected technique', () => {
-    expect(hitReflectingTarget(['DamagesTarget', 'CanBeReflected']).hp).toBe(
-      1000 - 50,
-    );
-  });
-
-  it('does not reflect a technique without CanBeReflected', () => {
-    expect(hitReflectingTarget(['DamagesTarget']).hp).toBe(1000);
+  it.each([
+    [
+      'reflects a percent of the damage back at the attacker for a CanBeReflected technique',
+      {
+        attributes: ['DamagesTarget', 'CanBeReflected'],
+        attackerHp: 1000 - 50,
+      },
+    ],
+    [
+      'does not reflect a technique without CanBeReflected',
+      { attributes: ['DamagesTarget'], attackerHp: 1000 },
+    ],
+  ] as const)('%s', (_title, { attributes, attackerHp }) => {
+    expect(hitReflectingTarget([...attributes]).hp).toBe(attackerHp);
   });
 
   it("flags the fight once a hero's reflected damage kills an enemy", () => {
@@ -955,44 +945,53 @@ describe('combatApplySkillToTarget elemental damage', () => {
     expect(combatLog()[0].message).toBe('50 Fire damage');
   });
 
-  it('amplifies a hit against a weakness and applies the attacker boon', () => {
-    const target = hit(
-      { affinity: { ...defaultAffinities(), Water: 20 } },
-      { resistance: { ...defaultAffinities(), Water: -50 } },
-      { elements: ['Water'] },
-    );
-
-    // 100 * 1.2 boon * 1.5 weakness.
-    expect(target.hp).toBe(1000 - 180);
-  });
-
-  it('still plinks 1 damage through heavy resistance', () => {
-    const target = hit(
-      { totalStats: { ...zeroStats, Strength: 1 } },
-      { resistance: { ...defaultAffinities(), Fire: 75 } },
+  it.each<
+    [
+      string,
       {
-        elements: ['Fire'],
-        attributes: ['DamagesTarget', 'BypassDefense', 'AllowPlink'],
+        attacker: Partial<Combatant>;
+        target: Partial<Combatant>;
+        technique: Partial<EquipmentSkillContentTechnique>;
+        hp: number;
       },
-    );
-
-    expect(target.hp).toBe(1000 - 1);
-  });
-
-  it('leaves heals untouched by elemental boon/resistance', () => {
-    const target = hit(
-      { affinity: { ...defaultAffinities(), Water: 100 } },
+    ]
+  >([
+    [
+      'amplifies a hit against a weakness and applies the attacker boon',
       {
-        hp: 500,
-        resistance: { ...defaultAffinities(), Water: 75 },
+        attacker: { affinity: { ...defaultAffinities(), Water: 20 } },
+        target: { resistance: { ...defaultAffinities(), Water: -50 } },
+        technique: { elements: ['Water'] },
+        // 100 * 1.2 boon * 1.5 weakness.
+        hp: 1000 - 180,
       },
+    ],
+    [
+      'still plinks 1 damage through heavy resistance',
       {
-        elements: ['Water'],
-        attributes: ['HealsTarget', 'BypassDefense'],
+        attacker: { totalStats: { ...zeroStats, Strength: 1 } },
+        target: { resistance: { ...defaultAffinities(), Fire: 75 } },
+        technique: {
+          elements: ['Fire'],
+          attributes: ['DamagesTarget', 'BypassDefense', 'AllowPlink'],
+        },
+        hp: 1000 - 1,
       },
-    );
-
-    expect(target.hp).toBe(600);
+    ],
+    [
+      'leaves heals untouched by elemental boon/resistance',
+      {
+        attacker: { affinity: { ...defaultAffinities(), Water: 100 } },
+        target: { hp: 500, resistance: { ...defaultAffinities(), Water: 75 } },
+        technique: {
+          elements: ['Water'],
+          attributes: ['HealsTarget', 'BypassDefense'],
+        },
+        hp: 600,
+      },
+    ],
+  ])('%s', (_title, { attacker, target, technique, hp }) => {
+    expect(hit(attacker, target, technique).hp).toBe(hp);
   });
 
   it('renders damageText for a fully-blocked hit', () => {

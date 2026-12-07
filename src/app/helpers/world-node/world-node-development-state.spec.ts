@@ -110,18 +110,28 @@ describe('worldNodeDevelopmentApplyStartingLevels', () => {
     return draft;
   }
 
-  it('levels only the node types with a starting level', () => {
-    const draft = applyWith({ Outpost: 1 });
+  it.each([
+    [
+      'levels only the node types with a starting level',
+      {
+        starting: { Outpost: 1 },
+        outpostLevel: { level: 1 },
+        gladeLevel: undefined,
+      },
+    ],
+    [
+      'caps each node at its max level',
+      {
+        starting: { Outpost: 5, GatherNode: 5 },
+        outpostLevel: { level: 2 },
+        gladeLevel: { level: 1 },
+      },
+    ],
+  ])('%s', (_title, { starting, outpostLevel, gladeLevel }) => {
+    const draft = applyWith(starting);
 
-    expect(draft.outposts[outpost.name]).toEqual({ level: 1 });
-    expect(draft.gatherNodeLevels[glade.name]).toBeUndefined();
-  });
-
-  it('caps each node at its max level', () => {
-    const draft = applyWith({ Outpost: 5, GatherNode: 5 });
-
-    expect(draft.outposts[outpost.name]).toEqual({ level: 2 });
-    expect(draft.gatherNodeLevels[glade.name]).toEqual({ level: 1 });
+    expect(draft.outposts[outpost.name]).toEqual(outpostLevel);
+    expect(draft.gatherNodeLevels[glade.name]).toEqual(gladeLevel);
   });
 
   it('skips node types removed for the run', () => {

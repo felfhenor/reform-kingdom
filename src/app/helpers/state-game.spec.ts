@@ -366,19 +366,25 @@ describe('updateGamestate with Immer drafts', () => {
 describe('gamestateFreezeSubtree', () => {
   afterEach(() => gamestateSetAutoFreeze(true));
 
-  it('freezes the whole subtree while Immer auto-freezes', () => {
+  it.each([
+    [
+      'freezes the whole subtree while Immer auto-freezes',
+      {
+        autoFreeze: true,
+      },
+    ],
+    [
+      'freezes only the root once auto-freeze is off',
+      {
+        autoFreeze: false,
+      },
+    ],
+  ])('%s', (_title, { autoFreeze }) => {
+    gamestateSetAutoFreeze(autoFreeze);
     const subtree = gamestateFreezeSubtree({ inner: { hp: 1 } });
 
     expect(Object.isFrozen(subtree)).toBe(true);
-    expect(Object.isFrozen(subtree.inner)).toBe(true);
-  });
-
-  it('freezes only the root once auto-freeze is off', () => {
-    gamestateSetAutoFreeze(false);
-    const subtree = gamestateFreezeSubtree({ inner: { hp: 1 } });
-
-    expect(Object.isFrozen(subtree)).toBe(true);
-    expect(Object.isFrozen(subtree.inner)).toBe(false);
+    expect(Object.isFrozen(subtree.inner)).toBe(autoFreeze);
   });
 
   it('commits a frozen subtree through updateGamestate', () => {

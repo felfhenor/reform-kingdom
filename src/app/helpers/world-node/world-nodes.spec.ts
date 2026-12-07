@@ -142,16 +142,37 @@ describe('encounter-backed node accessors', () => {
   });
 
   describe('isWorldNodeVisible', () => {
-    it('is true for a non-hidden node', () => {
-      seedContent([buildEncounter({ hidden: false })]);
+    it.each<
+      [string, { encounter: Partial<EncounterContent>; visible: boolean }]
+    >([
+      [
+        'is true for a non-hidden node',
+        {
+          encounter: { hidden: false },
+          visible: true,
+        },
+      ],
+      [
+        'is false for a hidden node that has not been discovered',
+        {
+          encounter: { hidden: true },
+          visible: false,
+        },
+      ],
+      [
+        'is false for a collectible-gated node whose gate is unmet, even though it is not hidden',
+        {
+          encounter: {
+            hidden: false,
+            invisibleUntilCollectibleIdsFound: ['Gobweb' as CollectibleId],
+          },
+          visible: false,
+        },
+      ],
+    ])('%s', (_title, { encounter, visible }) => {
+      seedContent([buildEncounter(encounter)]);
 
-      expect(isWorldNodeVisible(buildEntry())).toBe(true);
-    });
-
-    it('is false for a hidden node that has not been discovered', () => {
-      seedContent([buildEncounter({ hidden: true })]);
-
-      expect(isWorldNodeVisible(buildEntry())).toBe(false);
+      expect(isWorldNodeVisible(buildEntry())).toBe(visible);
     });
 
     it('is true for a hidden node that has been discovered', () => {
@@ -159,17 +180,6 @@ describe('encounter-backed node accessors', () => {
       found({ node: true });
 
       expect(isWorldNodeVisible(buildEntry())).toBe(true);
-    });
-
-    it('is false for a collectible-gated node whose gate is unmet, even though it is not hidden', () => {
-      seedContent([
-        buildEncounter({
-          hidden: false,
-          invisibleUntilCollectibleIdsFound: ['Gobweb' as CollectibleId],
-        }),
-      ]);
-
-      expect(isWorldNodeVisible(buildEntry())).toBe(false);
     });
   });
 
@@ -193,29 +203,32 @@ describe('encounter-backed node accessors', () => {
       expect(isWorldNodeCollectibleGateMet(nodes['Forest Ruins'])).toBe(true);
     });
 
-    it('is false when any required collectible has not been found', () => {
+    it.each([
+      [
+        'is false when any required collectible has not been found',
+        {
+          required: ['Gobweb', 'Venom Orb'],
+          collectibles: ['Gobweb'],
+          met: false,
+        },
+      ],
+      [
+        'is true once every required collectible has been found',
+        {
+          required: ['Gobweb'],
+          collectibles: ['Gobweb', 'ruby'],
+          met: true,
+        },
+      ],
+    ])('%s', (_title, { required, collectibles, met }) => {
       seedContent([
         buildEncounter({
-          invisibleUntilCollectibleIdsFound: [
-            'Gobweb' as CollectibleId,
-            'Venom Orb' as CollectibleId,
-          ],
+          invisibleUntilCollectibleIdsFound: required as CollectibleId[],
         }),
       ]);
-      found({ collectibles: ['Gobweb'] });
+      found({ collectibles });
 
-      expect(isWorldNodeCollectibleGateMet(buildEntry())).toBe(false);
-    });
-
-    it('is true once every required collectible has been found', () => {
-      seedContent([
-        buildEncounter({
-          invisibleUntilCollectibleIdsFound: ['Gobweb' as CollectibleId],
-        }),
-      ]);
-      found({ collectibles: ['Gobweb', 'ruby'] });
-
-      expect(isWorldNodeCollectibleGateMet(buildEntry())).toBe(true);
+      expect(isWorldNodeCollectibleGateMet(buildEntry())).toBe(met);
     });
 
     it('hides an edict reward exchange until the run has cleared one of its edicts', () => {

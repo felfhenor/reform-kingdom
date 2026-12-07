@@ -69,30 +69,45 @@ describe('combatAvailableSkillsForCombatant', () => {
     ]);
   });
 
-  it('excludes a skill made unaffordable by an EP cost increase', () => {
-    const skill = buildEquipmentSkill({ epCost: 10 });
-    const combatant = buildTestCombatant({
-      ep: 10,
-      skillRefs: [skill],
-      combatStats: { ...defaultCombatStats(), epCostIncreasePercent: 50 },
-    });
-
-    expect(combatAvailableSkillsForCombatant(combat, combatant)).toEqual([]);
-  });
-
-  it('still excludes skills that are out of uses even if ep is available', () => {
-    const skill = buildEquipmentSkill({
-      id: 'limited' as EquipmentSkillId,
-      epCost: 0,
-      usesPerCombat: 1,
-    });
-    const combatant = buildTestCombatant({
-      ep: 10,
-      skillRefs: [skill],
-      skillUses: { ['limited' as EquipmentSkillId]: 1 },
-    });
-
-    expect(combatAvailableSkillsForCombatant(combat, combatant)).toEqual([]);
+  it.each([
+    [
+      'excludes a skill made unaffordable by an EP cost increase',
+      {
+        skill: buildEquipmentSkill({ epCost: 10 }),
+        combatant: {
+          ep: 10,
+          combatStats: { ...defaultCombatStats(), epCostIncreasePercent: 50 },
+        },
+      },
+    ],
+    [
+      'still excludes skills that are out of uses even if ep is available',
+      {
+        skill: buildEquipmentSkill({
+          id: 'limited' as EquipmentSkillId,
+          epCost: 0,
+          usesPerCombat: 1,
+        }),
+        combatant: {
+          ep: 10,
+          skillUses: { ['limited' as EquipmentSkillId]: 1 },
+        },
+      },
+    ],
+    [
+      'excludes a skill on cooldown',
+      {
+        skill: buildEquipmentSkill({ id: 'burst' as EquipmentSkillId }),
+        combatant: { skillCooldowns: { ['burst' as EquipmentSkillId]: 1 } },
+      },
+    ],
+  ])('%s', (_title, { skill, combatant }) => {
+    expect(
+      combatAvailableSkillsForCombatant(
+        combat,
+        buildTestCombatant({ skillRefs: [skill], ...combatant }),
+      ),
+    ).toEqual([]);
   });
 
   it('excludes a skill whose element costs exceed the pool', () => {
@@ -110,16 +125,6 @@ describe('combatAvailableSkillsForCombatant', () => {
 
     expect(combatAvailableSkillsForCombatant(short, combatant)).toEqual([]);
     expect(combatAvailableSkillsForCombatant(full, combatant)).toEqual([skill]);
-  });
-
-  it('excludes a skill on cooldown', () => {
-    const skill = buildEquipmentSkill({ id: 'burst' as EquipmentSkillId });
-    const combatant = buildTestCombatant({
-      skillRefs: [skill],
-      skillCooldowns: { ['burst' as EquipmentSkillId]: 1 },
-    });
-
-    expect(combatAvailableSkillsForCombatant(combat, combatant)).toEqual([]);
   });
 
   it('excludes a skill that is still charging', () => {

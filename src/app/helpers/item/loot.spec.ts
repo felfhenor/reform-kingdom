@@ -160,14 +160,18 @@ describe('rollDroppedRewards', () => {
       );
     }
 
-    it('still drop below their tradeskill level', () => {
-      seedRecipe(false, 1);
-      expect(rollDroppedRewards([guaranteed.recipe], 5)).toHaveLength(1);
-    });
-
-    it('dont drop when only a town crafts them', () => {
-      seedRecipe(true, 5);
-      expect(rollDroppedRewards([guaranteed.recipe], 5)).toEqual([]);
+    it.each([
+      [
+        'still drop below their tradeskill level',
+        { townUnique: false, tradeskillLevel: 1, drops: 1 },
+      ],
+      [
+        'dont drop when only a town crafts them',
+        { townUnique: true, tradeskillLevel: 5, drops: 0 },
+      ],
+    ])('%s', (_title, { townUnique, tradeskillLevel, drops }) => {
+      seedRecipe(townUnique, tradeskillLevel);
+      expect(rollDroppedRewards([guaranteed.recipe], 5)).toHaveLength(drops);
     });
 
     it('dont drop while crafting is disabled', () => {

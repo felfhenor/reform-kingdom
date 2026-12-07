@@ -117,198 +117,175 @@ describe('decreeClauseAdd', () => {
 });
 
 describe('decreeClauseConflicts', () => {
-  it('flags two clauses of the same type as conflicting regardless of risk tolerance', () => {
-    const existing = [
-      decreeClause({ type: 'LevelUpParty', riskTolerance: 'Low' }),
-    ];
+  const wood = 'wood' as MaterialId;
+  const bone = { itemId: 'bone' as ItemId };
 
-    expect(
-      decreeClauseConflicts(
-        { type: 'LevelUpParty', riskTolerance: 'High' },
-        existing,
-      ),
-    ).toBe(true);
-  });
-
-  it('does not flag different clause types as conflicting', () => {
-    const existing = [
-      decreeClause({ type: 'LevelUpParty', riskTolerance: 'Medium' }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        { type: 'FinishUnfinishedAreas', riskTolerance: 'Medium' },
-        existing,
-      ),
-    ).toBe(false);
-  });
-
-  it('flags two GatherMaterial clauses for the same material regardless of quantity', () => {
-    const existing = [
-      decreeClause({
-        type: 'GatherMaterial',
-        materialId: 'wood' as MaterialId,
-        targetQuantity: 100,
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        {
+  it.each<
+    [
+      string,
+      {
+        existing: DecreeClauseAction;
+        incoming: DecreeClauseAction;
+        conflicts: boolean;
+      },
+    ]
+  >([
+    [
+      'flags two clauses of the same type as conflicting regardless of risk tolerance',
+      {
+        existing: { type: 'LevelUpParty', riskTolerance: 'Low' },
+        incoming: { type: 'LevelUpParty', riskTolerance: 'High' },
+        conflicts: true,
+      },
+    ],
+    [
+      'does not flag different clause types as conflicting',
+      {
+        existing: { type: 'LevelUpParty', riskTolerance: 'Medium' },
+        incoming: { type: 'FinishUnfinishedAreas', riskTolerance: 'Medium' },
+        conflicts: false,
+      },
+    ],
+    [
+      'flags two GatherMaterial clauses for the same material regardless of quantity',
+      {
+        existing: {
           type: 'GatherMaterial',
-          materialId: 'wood' as MaterialId,
+          materialId: wood,
+          targetQuantity: 100,
+        },
+        incoming: {
+          type: 'GatherMaterial',
+          materialId: wood,
           targetQuantity: 20,
         },
-        existing,
-      ),
-    ).toBe(true);
-  });
-
-  it('does not flag GatherMaterial clauses for the same material at different pinned locations', () => {
-    const existing = [
-      decreeClause({
-        type: 'GatherMaterial',
-        materialId: 'wood' as MaterialId,
-        nodeName: 'Grove',
-        targetQuantity: 100,
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        {
+        conflicts: true,
+      },
+    ],
+    [
+      'does not flag GatherMaterial clauses for the same material at different pinned locations',
+      {
+        existing: {
           type: 'GatherMaterial',
-          materialId: 'wood' as MaterialId,
+          materialId: wood,
+          nodeName: 'Grove',
+          targetQuantity: 100,
+        },
+        incoming: {
+          type: 'GatherMaterial',
+          materialId: wood,
           nodeName: 'Old Forest',
           targetQuantity: 20,
         },
-        existing,
-      ),
-    ).toBe(false);
-  });
-
-  it('does not flag GatherMaterial clauses for different materials', () => {
-    const existing = [
-      decreeClause({
-        type: 'GatherMaterial',
-        materialId: 'wood' as MaterialId,
-        targetQuantity: 100,
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        {
+        conflicts: false,
+      },
+    ],
+    [
+      'does not flag GatherMaterial clauses for different materials',
+      {
+        existing: {
+          type: 'GatherMaterial',
+          materialId: wood,
+          targetQuantity: 100,
+        },
+        incoming: {
           type: 'GatherMaterial',
           materialId: 'stone' as MaterialId,
           targetQuantity: 20,
         },
-        existing,
-      ),
-    ).toBe(false);
-  });
-
-  it('flags two FarmNode clauses for the same node and reward regardless of quantity', () => {
-    const existing = [
-      decreeClause({
-        type: 'FarmNode',
-        nodeName: 'Forest Ruins',
-        reward: { itemId: 'bone' as ItemId },
-        targetQuantity: 100,
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        {
+        conflicts: false,
+      },
+    ],
+    [
+      'flags two FarmNode clauses for the same node and reward regardless of quantity',
+      {
+        existing: {
           type: 'FarmNode',
           nodeName: 'Forest Ruins',
-          reward: { itemId: 'bone' as ItemId },
+          reward: bone,
+          targetQuantity: 100,
+        },
+        incoming: {
+          type: 'FarmNode',
+          nodeName: 'Forest Ruins',
+          reward: bone,
           targetQuantity: 5,
         },
-        existing,
-      ),
-    ).toBe(true);
-  });
-
-  it('does not flag FarmNode clauses for the same node but a different reward', () => {
-    const existing = [
-      decreeClause({
-        type: 'FarmNode',
-        nodeName: 'Forest Ruins',
-        reward: { itemId: 'bone' as ItemId },
-        targetQuantity: 100,
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        {
+        conflicts: true,
+      },
+    ],
+    [
+      'does not flag FarmNode clauses for the same node but a different reward',
+      {
+        existing: {
+          type: 'FarmNode',
+          nodeName: 'Forest Ruins',
+          reward: bone,
+          targetQuantity: 100,
+        },
+        incoming: {
           type: 'FarmNode',
           nodeName: 'Forest Ruins',
           reward: { itemId: 'ash' as ItemId },
           targetQuantity: 100,
         },
-        existing,
-      ),
-    ).toBe(false);
-  });
-
-  it('flags two DefendTowns clauses targeting the same town', () => {
-    const existing = [
-      decreeClause({
-        type: 'DefendTowns',
-        riskTolerance: 'Low',
-        townName: 'Larsia',
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        { type: 'DefendTowns', riskTolerance: 'High', townName: 'Larsia' },
-        existing,
-      ),
-    ).toBe(true);
-  });
-
-  it('does not flag DefendTowns clauses targeting different towns', () => {
-    const existing = [
-      decreeClause({
-        type: 'DefendTowns',
-        riskTolerance: 'Low',
-        townName: 'Larsia',
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        { type: 'DefendTowns', riskTolerance: 'Low', townName: 'Carrina' },
-        existing,
-      ),
-    ).toBe(false);
-  });
-
-  it('does not flag FarmNode clauses for the same reward at a different node', () => {
-    const existing = [
-      decreeClause({
-        type: 'FarmNode',
-        nodeName: 'Forest Ruins',
-        reward: { itemId: 'bone' as ItemId },
-        targetQuantity: 100,
-      }),
-    ];
-
-    expect(
-      decreeClauseConflicts(
-        {
+        conflicts: false,
+      },
+    ],
+    [
+      'flags two DefendTowns clauses targeting the same town',
+      {
+        existing: {
+          type: 'DefendTowns',
+          riskTolerance: 'Low',
+          townName: 'Larsia',
+        },
+        incoming: {
+          type: 'DefendTowns',
+          riskTolerance: 'High',
+          townName: 'Larsia',
+        },
+        conflicts: true,
+      },
+    ],
+    [
+      'does not flag DefendTowns clauses targeting different towns',
+      {
+        existing: {
+          type: 'DefendTowns',
+          riskTolerance: 'Low',
+          townName: 'Larsia',
+        },
+        incoming: {
+          type: 'DefendTowns',
+          riskTolerance: 'Low',
+          townName: 'Carrina',
+        },
+        conflicts: false,
+      },
+    ],
+    [
+      'does not flag FarmNode clauses for the same reward at a different node',
+      {
+        existing: {
           type: 'FarmNode',
-          nodeName: 'Old Ruins',
-          reward: { itemId: 'bone' as ItemId },
+          nodeName: 'Forest Ruins',
+          reward: bone,
           targetQuantity: 100,
         },
-        existing,
-      ),
-    ).toBe(false);
+        incoming: {
+          type: 'FarmNode',
+          nodeName: 'Old Ruins',
+          reward: bone,
+          targetQuantity: 100,
+        },
+        conflicts: false,
+      },
+    ],
+  ])('%s', (_title, { existing, incoming, conflicts }) => {
+    expect(decreeClauseConflicts(incoming, [decreeClause(existing)])).toBe(
+      conflicts,
+    );
   });
 });
 

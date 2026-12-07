@@ -162,91 +162,104 @@ describe('craftMaxCraftableQuantity', () => {
     return craftMaxCraftableQuantity(recipe, 'Blacksmithing');
   }
 
-  it('is uncapped (up to the batch cap) with no requirements', () => {
-    expect(maxCraftable({ requirements: [] })).toBe(MAX_CRAFTABLE_CAP);
-  });
-
-  it('takes the minimum across every item requirement', () => {
-    const quantity = maxCraftable(
+  it.each<
+    [
+      string,
       {
-        requirements: [
-          { itemId: oreId, quantity: 2 },
-          { itemId: ingotId, quantity: 1 },
-        ],
+        recipe: Partial<RecipeContent>;
+        edit?: (state: GameState) => void;
+        expected: number;
       },
-      (state) => {
-        applyMaterialDelta(state, oreId, 10);
-        applyMaterialDelta(state, ingotId, 3);
-      },
-    );
-
-    expect(quantity).toBe(3);
-  });
-
-  it('reports the real resource count past the batch cap', () => {
-    const ore = (MAX_CRAFTABLE_CAP + 1) * 2;
-
-    expect(
-      maxCraftable(
-        { requirements: [{ itemId: oreId, quantity: 2 }] },
-        withOre(ore),
-      ),
-    ).toBe(MAX_CRAFTABLE_CAP + 1);
-  });
-
-  it('treats a 0-quantity requirement as unlimited rather than uncraftable', () => {
-    expect(
-      maxCraftable({ requirements: [{ itemId: oreId, quantity: 0 }] }),
-    ).toBe(MAX_CRAFTABLE_CAP);
-  });
-
-  it('counts equipment requirements from the armory', () => {
-    const quantity = maxCraftable(
-      { requirements: [{ equipmentId: daggerId }] },
-      (state) => {
-        state.armory = [
-          buildEquipmentItem(daggerId),
-          buildEquipmentItem(daggerId),
-          buildEquipmentItem(swordId),
-        ];
-      },
-    );
-
-    expect(quantity).toBe(2);
-  });
-
-  it('is 0 when a collectible requirement (a possession gate) is not owned', () => {
-    expect(maxCraftable({ requirements: [{ collectibleId: toolId }] })).toBe(0);
-  });
-
-  it('ignores an owned collectible requirement in the resource math (never consumed)', () => {
-    const quantity = maxCraftable(
-      { requirements: [{ collectibleId: toolId }] },
-      (state) => applyCollectibleGrant(state, toolId, 1),
-    );
-
-    expect(quantity).toBe(MAX_CRAFTABLE_CAP);
-  });
-
-  it('caps a unique-collectible result to 1 even with abundant resources', () => {
-    const quantity = maxCraftable(
+    ]
+  >([
+    [
+      'is uncapped (up to the batch cap) with no requirements',
       {
-        requirements: [{ itemId: oreId, quantity: 1 }],
-        result: { collectibleId: effigyId },
+        recipe: { requirements: [] },
+        expected: MAX_CRAFTABLE_CAP,
       },
-      withOre(500),
-    );
-
-    expect(quantity).toBe(1);
-  });
-
-  it('is 0 for a unique-collectible result that is already owned', () => {
-    const quantity = maxCraftable(
-      { result: { collectibleId: effigyId } },
-      (state) => applyCollectibleGrant(state, effigyId, 1),
-    );
-
-    expect(quantity).toBe(0);
+    ],
+    [
+      'takes the minimum across every item requirement',
+      {
+        recipe: {
+          requirements: [
+            { itemId: oreId, quantity: 2 },
+            { itemId: ingotId, quantity: 1 },
+          ],
+        },
+        edit: (state) => {
+          applyMaterialDelta(state, oreId, 10);
+          applyMaterialDelta(state, ingotId, 3);
+        },
+        expected: 3,
+      },
+    ],
+    [
+      'reports the real resource count past the batch cap',
+      {
+        recipe: { requirements: [{ itemId: oreId, quantity: 2 }] },
+        edit: withOre((MAX_CRAFTABLE_CAP + 1) * 2),
+        expected: MAX_CRAFTABLE_CAP + 1,
+      },
+    ],
+    [
+      'treats a 0-quantity requirement as unlimited rather than uncraftable',
+      {
+        recipe: { requirements: [{ itemId: oreId, quantity: 0 }] },
+        expected: MAX_CRAFTABLE_CAP,
+      },
+    ],
+    [
+      'counts equipment requirements from the armory',
+      {
+        recipe: { requirements: [{ equipmentId: daggerId }] },
+        edit: (state) => {
+          state.armory = [
+            buildEquipmentItem(daggerId),
+            buildEquipmentItem(daggerId),
+            buildEquipmentItem(swordId),
+          ];
+        },
+        expected: 2,
+      },
+    ],
+    [
+      'is 0 when a collectible requirement (a possession gate) is not owned',
+      {
+        recipe: { requirements: [{ collectibleId: toolId }] },
+        expected: 0,
+      },
+    ],
+    [
+      'ignores an owned collectible requirement in the resource math (never consumed)',
+      {
+        recipe: { requirements: [{ collectibleId: toolId }] },
+        edit: (state) => applyCollectibleGrant(state, toolId, 1),
+        expected: MAX_CRAFTABLE_CAP,
+      },
+    ],
+    [
+      'caps a unique-collectible result to 1 even with abundant resources',
+      {
+        recipe: {
+          requirements: [{ itemId: oreId, quantity: 1 }],
+          result: { collectibleId: effigyId },
+        },
+        edit: withOre(500),
+        expected: 1,
+      },
+    ],
+    [
+      'is 0 for a unique-collectible result that is already owned',
+      {
+        recipe: { result: { collectibleId: effigyId } },
+        edit: (state) => applyCollectibleGrant(state, effigyId, 1),
+        expected: 0,
+      },
+    ],
+  ])('%s', (_title, { recipe, edit, expected }) => {
+    expect(maxCraftable(recipe, edit)).toBe(expected);
   });
 
   it('is 0 for a unique-collectible result that is already queued', () => {
@@ -267,35 +280,53 @@ describe('craftQueueStart', () => {
     expect(gamestate()).toBe(before);
   }
 
-  it('fails when the recipe does not belong to the tradeskill', () => {
-    seedRecipe({ tradeskillId: WOODWORKING_ID });
-    seedBlacksmithing();
+  it.each<
+    [
+      string,
+      {
+        recipe: Partial<RecipeContent>;
+        building?: () => Partial<TradeskillBuildingState>;
+        edit?: (state: GameState) => void;
+        quantity: number;
+      },
+    ]
+  >([
+    [
+      'fails when the recipe does not belong to the tradeskill',
+      {
+        recipe: { tradeskillId: WOODWORKING_ID },
+        quantity: 1,
+      },
+    ],
+    [
+      'fails when the building has not reached the recipe level yet',
+      {
+        recipe: { minTradeskillLevel: 5 },
+        building: () => ({ level: 1 }),
+        quantity: 1,
+      },
+    ],
+    [
+      'fails when the queue is full and the recipe has no stackable entry',
+      {
+        recipe: oreRecipe,
+        building: () => ({ queue: otherRecipeEntries(fullQueueSize()) }),
+        edit: withOre(100),
+        quantity: 20,
+      },
+    ],
+    [
+      'fails when nothing is craftable, even though clamp() alone would let the request through as 1',
+      {
+        recipe: oreRecipe,
+        quantity: 1,
+      },
+    ],
+  ])('%s', (_title, { recipe, building, edit, quantity }) => {
+    seedRecipe(recipe);
+    seedBlacksmithing(building?.(), edit);
 
-    expectRejected(1);
-  });
-
-  it('fails when the building has not reached the recipe level yet', () => {
-    seedRecipe({ minTradeskillLevel: 5 });
-    seedBlacksmithing({ level: 1 });
-
-    expectRejected(1);
-  });
-
-  it('fails when the queue is full and the recipe has no stackable entry', () => {
-    seedRecipe(oreRecipe);
-    seedBlacksmithing(
-      { queue: otherRecipeEntries(fullQueueSize()) },
-      withOre(100),
-    );
-
-    expectRejected(20);
-  });
-
-  it('fails when nothing is craftable, even though clamp() alone would let the request through as 1', () => {
-    seedRecipe(oreRecipe);
-    seedBlacksmithing();
-
-    expectRejected(1);
+    expectRejected(quantity);
   });
 
   it('still stacks onto an already-queued recipe when the queue is otherwise full', () => {

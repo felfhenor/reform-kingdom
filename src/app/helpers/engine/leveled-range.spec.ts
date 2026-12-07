@@ -16,11 +16,22 @@ describe('rangeAtLevel', () => {
 });
 
 describe('rangeLabel', () => {
-  it('renders a "min-max" span when min and max differ', () => {
-    expect(rangeLabel({ min: 3, max: 10 })).toBe('3-10');
-  });
-
-  it('collapses to a single number when min equals max', () => {
-    expect(rangeLabel({ min: 5, max: 5 })).toBe('5');
+  it.each([
+    [
+      'renders a "min-max" span when min and max differ',
+      {
+        range: { min: 3, max: 10 },
+        label: '3-10',
+      },
+    ],
+    [
+      'collapses to a single number when min equals max',
+      {
+        range: { min: 5, max: 5 },
+        label: '5',
+      },
+    ],
+  ])('%s', (_title, { range, label }) => {
+    expect(rangeLabel(range)).toBe(label);
   });
 });

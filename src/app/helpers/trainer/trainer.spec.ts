@@ -16,6 +16,7 @@ import type {
   CollectibleId,
   JobId,
   TrainerId,
+  TrainerTeachingAvailability,
   TrainerTeachingContent,
   TrainerTeachingId,
 } from '@interfaces';
@@ -94,37 +95,54 @@ beforeEach(() => {
 });
 
 describe('trainerTeachingAvailability', () => {
-  it('reports Learned before anything else', () => {
-    const learned = hero({ teachings: { [WARRIOR]: [basicHealth.id] } });
-    expect(trainerTeachingAvailability(learned, basicHealth, WARRIOR)).toBe(
-      'Learned',
-    );
-  });
-
-  it('only counts a teaching as learned under the job being checked', () => {
-    const learnedAsRanger = hero({ teachings: { [RANGER]: [basicHealth.id] } });
-    expect(
-      trainerTeachingAvailability(learnedAsRanger, basicHealth, WARRIOR),
-    ).toBe('Available');
-  });
-
-  it("uses the hero's level in the job being checked, not the current one", () => {
-    const warriorAtTen = hero({
-      level: 10,
-      jobId: RANGER,
-      jobProgress: {
-        [WARRIOR]: { level: 1, xp: { current: 0, maximum: 100 } },
+  it.each<
+    [
+      string,
+      {
+        overrides: Partial<Character>;
+        teaching: TrainerTeachingContent;
+        expected: TrainerTeachingAvailability;
       },
-    });
-    expect(trainerTeachingAvailability(warriorAtTen, advanced, WARRIOR)).toBe(
-      'LevelTooLow',
-    );
-  });
-
-  it('rejects a job the teaching is not offered to', () => {
-    expect(trainerTeachingAvailability(hero(), rangerOnly, WARRIOR)).toBe(
-      'WrongJob',
-    );
+    ]
+  >([
+    [
+      'reports Learned before anything else',
+      {
+        overrides: { teachings: { [WARRIOR]: [basicHealth.id] } },
+        teaching: basicHealth,
+        expected: 'Learned',
+      },
+    ],
+    [
+      'only counts a teaching as learned under the job being checked',
+      {
+        overrides: { teachings: { [RANGER]: [basicHealth.id] } },
+        teaching: basicHealth,
+        expected: 'Available',
+      },
+    ],
+    [
+      "uses the hero's level in the job being checked, not the current one",
+      {
+        overrides: {
+          level: 10,
+          jobId: RANGER,
+          jobProgress: {
+            [WARRIOR]: { level: 1, xp: { current: 0, maximum: 100 } },
+          },
+        },
+        teaching: advanced,
+        expected: 'LevelTooLow',
+      },
+    ],
+    [
+      'rejects a job the teaching is not offered to',
+      { overrides: {}, teaching: rangerOnly, expected: 'WrongJob' },
+    ],
+  ])('%s', (_title, { overrides, teaching, expected }) => {
+    expect(
+      trainerTeachingAvailability(hero(overrides), teaching, WARRIOR),
+    ).toBe(expected);
   });
 
   it('checks level, then prerequisites, then collectibles', () => {

@@ -160,16 +160,27 @@ describe('worldNodeHasObtainableMissingReward', () => {
     );
   });
 
-  it('counts a recipe even below its tradeskill level', () => {
-    withTailoringLevel(cloakRecipe.minTradeskillLevel - 1);
+  it.each([
+    [
+      'counts a recipe even below its tradeskill level',
+      {
+        level: cloakRecipe.minTradeskillLevel - 1,
+        recipeFound: false,
+        missing: true,
+      },
+    ],
+    [
+      'is false once every reward is discovered',
+      {
+        level: cloakRecipe.minTradeskillLevel,
+        recipeFound: true,
+        missing: false,
+      },
+    ],
+  ])('%s', (_title, { level, recipeFound, missing }) => {
+    withTailoringLevel(level, recipeFound);
 
-    expect(worldNodeHasObtainableMissingReward(node())).toBe(true);
-  });
-
-  it('is false once every reward is discovered', () => {
-    withTailoringLevel(cloakRecipe.minTradeskillLevel, true);
-
-    expect(worldNodeHasObtainableMissingReward(node())).toBe(false);
+    expect(worldNodeHasObtainableMissingReward(node())).toBe(missing);
   });
 
   it('ignores a town-exclusive recipe', () => {

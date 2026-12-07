@@ -123,17 +123,20 @@ describe('happeningForcedAtSlot', () => {
     occupy();
   }
 
-  it('is a choice fight, which has no maps', () => {
-    occupyWith({ maps: [] });
-    expect(happeningForcedAtSlot(slot.nodeName)?.id).toBe(wolves.id);
-  });
-
-  it('is any choice', () => {
-    occupyWith({
-      maps: ['TestMap'],
-      kind: 'Choice',
-      encounterId: '' as EncounterId,
-    });
+  it.each<[string, { overrides: Partial<HappeningContent> }]>([
+    ['is a choice fight, which has no maps', { overrides: { maps: [] } }],
+    [
+      'is any choice',
+      {
+        overrides: {
+          maps: ['TestMap'],
+          kind: 'Choice',
+          encounterId: '' as EncounterId,
+        },
+      },
+    ],
+  ])('%s', (_title, { overrides }) => {
+    occupyWith(overrides);
     expect(happeningForcedAtSlot(slot.nodeName)?.id).toBe(wolves.id);
   });
 

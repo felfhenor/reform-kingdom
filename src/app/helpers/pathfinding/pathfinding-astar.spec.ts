@@ -32,24 +32,32 @@ describe('weightedGridPathFind', () => {
     expect(path?.some((point) => point.x === 1 && point.y === 1)).toBe(false);
   });
 
-  it('returns undefined when no path exists', () => {
+  it.each([
+    [
+      'returns undefined when no path exists',
+      {
+        blocked: [
+          { x: 1, y: 0 },
+          { x: 1, y: 1 },
+          { x: 1, y: 2 },
+        ],
+        start: { x: 0, y: 1 },
+        end: { x: 2, y: 1 },
+      },
+    ],
+    [
+      'returns undefined when the start or end tile is blocked',
+      {
+        blocked: [{ x: 0, y: 0 }],
+        start: { x: 0, y: 0 },
+        end: { x: 2, y: 2 },
+      },
+    ],
+  ])('%s', (_title, { blocked, start, end }) => {
     const costs = uniformCostGrid(3, 3, 1);
-    costs[0][1] = Number.POSITIVE_INFINITY;
-    costs[1][1] = Number.POSITIVE_INFINITY;
-    costs[2][1] = Number.POSITIVE_INFINITY;
+    blocked.forEach(({ x, y }) => (costs[y][x] = Number.POSITIVE_INFINITY));
 
-    expect(
-      weightedGridPathFind(costs, { x: 0, y: 1 }, { x: 2, y: 1 }),
-    ).toBeUndefined();
-  });
-
-  it('returns undefined when the start or end tile is blocked', () => {
-    const costs = uniformCostGrid(3, 3, 1);
-    costs[0][0] = Number.POSITIVE_INFINITY;
-
-    expect(
-      weightedGridPathFind(costs, { x: 0, y: 0 }, { x: 2, y: 2 }),
-    ).toBeUndefined();
+    expect(weightedGridPathFind(costs, start, end)).toBeUndefined();
   });
 
   it('prefers a longer route through cheaper tiles over a shorter route through expensive ones', () => {

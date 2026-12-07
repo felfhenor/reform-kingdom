@@ -7,7 +7,7 @@ import {
   savefileBackupsAdd,
   savefileBackupsNewestFirst,
 } from '@helpers/savefile/savefile-backup';
-import type { GameState } from '@interfaces';
+import type { GameState, SavefileBackupReason } from '@interfaces';
 import { omit } from 'es-toolkit';
 import { describe, expect, it } from 'vitest';
 
@@ -19,35 +19,64 @@ function stateAtTick(numTicks: number, gameId = 'game-1'): GameState {
 }
 
 describe('savefileBackupIsDuplicate', () => {
-  const existing = [
-    savefileBackupCreate(stateAtTick(50), 'load', 1000, defaultLegacy()),
-  ];
-
-  it('matches the same game at the same tick', () => {
-    expect(savefileBackupIsDuplicate(stateAtTick(50), 'load', existing)).toBe(
-      true,
-    );
-  });
-
-  it('does not match later progress in the same game', () => {
-    expect(savefileBackupIsDuplicate(stateAtTick(51), 'load', existing)).toBe(
-      false,
-    );
-  });
-
-  it('does not match a different game at the same tick', () => {
-    expect(
-      savefileBackupIsDuplicate(stateAtTick(50, 'game-2'), 'load', existing),
-    ).toBe(false);
-  });
-
-  it('does not let a periodic copy stand in for a safety backup', () => {
-    const periodic = [
-      savefileBackupCreate(stateAtTick(50), 'periodic', 1000, defaultLegacy()),
+  it.each<
+    [
+      string,
+      {
+        existingReason: SavefileBackupReason;
+        state: GameState;
+        reason: SavefileBackupReason;
+        expected: boolean;
+      },
+    ]
+  >([
+    [
+      'matches the same game at the same tick',
+      {
+        existingReason: 'load',
+        state: stateAtTick(50),
+        reason: 'load',
+        expected: true,
+      },
+    ],
+    [
+      'does not match later progress in the same game',
+      {
+        existingReason: 'load',
+        state: stateAtTick(51),
+        reason: 'load',
+        expected: false,
+      },
+    ],
+    [
+      'does not match a different game at the same tick',
+      {
+        existingReason: 'load',
+        state: stateAtTick(50, 'game-2'),
+        reason: 'load',
+        expected: false,
+      },
+    ],
+    [
+      'does not let a periodic copy stand in for a safety backup',
+      {
+        existingReason: 'periodic',
+        state: stateAtTick(50),
+        reason: 'restore',
+        expected: false,
+      },
+    ],
+  ])('%s', (_title, { existingReason, state, reason, expected }) => {
+    const existing = [
+      savefileBackupCreate(
+        stateAtTick(50),
+        existingReason,
+        1000,
+        defaultLegacy(),
+      ),
     ];
-    expect(
-      savefileBackupIsDuplicate(stateAtTick(50), 'restore', periodic),
-    ).toBe(false);
+
+    expect(savefileBackupIsDuplicate(state, reason, existing)).toBe(expected);
   });
 });
 
@@ -114,31 +143,25 @@ describe('savefileBackupsNewestFirst', () => {
 });
 
 describe('savefileBackupIsWellFormed', () => {
-  it('accepts a created backup', () => {
-    expect(
-      savefileBackupIsWellFormed(
-        savefileBackupCreate(stateAtTick(1), 'load', 1000, defaultLegacy()),
-      ),
-    ).toBe(true);
-  });
+  const backup = savefileBackupCreate(
+    stateAtTick(1),
+    'load',
+    1000,
+    defaultLegacy(),
+  );
 
-  it('accepts a backup made before Legacy was backed up', () => {
-    const backup = savefileBackupCreate(
-      stateAtTick(1),
-      'load',
-      1000,
-      defaultLegacy(),
-    );
-    expect(savefileBackupIsWellFormed(omit(backup, ['legacy']))).toBe(true);
-  });
-
-  it('rejects a backup whose state is corrupt', () => {
-    expect(
-      savefileBackupIsWellFormed({ id: 'backup-1', createdAt: 1, state: {} }),
-    ).toBe(false);
-  });
-
-  it('rejects non-objects', () => {
-    expect(savefileBackupIsWellFormed(undefined)).toBe(false);
+  it.each<[string, { value: unknown; expected: boolean }]>([
+    ['accepts a created backup', { value: backup, expected: true }],
+    [
+      'accepts a backup made before Legacy was backed up',
+      { value: omit(backup, ['legacy']), expected: true },
+    ],
+    [
+      'rejects a backup whose state is corrupt',
+      { value: { id: 'backup-1', createdAt: 1, state: {} }, expected: false },
+    ],
+    ['rejects non-objects', { value: undefined, expected: false }],
+  ])('%s', (_title, { value, expected }) => {
+    expect(savefileBackupIsWellFormed(value)).toBe(expected);
   });
 });

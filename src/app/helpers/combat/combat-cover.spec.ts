@@ -72,16 +72,18 @@ describe('combatCoveringAlly', () => {
     ).toBeUndefined();
   });
 
-  it('never covers a dead target', () => {
-    expect(cover([hero('t', 0, { hp: 0 }), hero('a', 100)])).toBeUndefined();
-  });
-
-  it('never covers a taunting target', () => {
-    const taunter = wounded('t', {
-      combatStats: { ...defaultCombatStats(), agroValue: 10 },
-    });
-
-    expect(cover([taunter, hero('a', 100)])).toBeUndefined();
+  it.each([
+    ['never covers a dead target', { target: hero('t', 0, { hp: 0 }) }],
+    [
+      'never covers a taunting target',
+      {
+        target: wounded('t', {
+          combatStats: { ...defaultCombatStats(), agroValue: 10 },
+        }),
+      },
+    ],
+  ])('%s', (_title, { target }) => {
+    expect(cover([target, hero('a', 100)])).toBeUndefined();
   });
 
   it("lets a confused attacker's side-mates cover, but never the attacker", () => {

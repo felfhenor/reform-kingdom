@@ -119,9 +119,26 @@ describe('townSpecialtyPriorityProcessTick', () => {
     expect(priorityAfterTick()).toEqual([ringFailure(3)]);
   });
 
-  it('does not count a specialty the town can craft but has not picked yet', () => {
-    seedTown(ringRecipe);
-    seedTownState({ materials: { [gemId]: 2 } });
+  it.each([
+    [
+      'does not count a specialty the town can craft but has not picked yet',
+      { specialty: ringRecipe, crafting: {}, materials: { [gemId]: 2 } },
+    ],
+    [
+      'does not count a specialty whose output is capped, since more gathering cannot fix that',
+      { specialty: dustRecipe, crafting: {}, materials: { [dustId]: 10 } },
+    ],
+    [
+      'does not count a specialty the town also bans',
+      {
+        specialty: ringRecipe,
+        crafting: { bannedRecipeIds: [ringRecipe.id] },
+        materials: {},
+      },
+    ],
+  ])('%s', (_title, { specialty, crafting, materials }) => {
+    seedTown(specialty, crafting);
+    seedTownState({ materials });
 
     expect(priorityAfterTick()).toEqual([]);
   });
@@ -152,19 +169,5 @@ describe('townSpecialtyPriorityProcessTick', () => {
     seedTownState();
 
     expect(priorityAfterTick()).toEqual([ringFailure(1)]);
-  });
-
-  it('does not count a specialty whose output is capped, since more gathering cannot fix that', () => {
-    seedTown(dustRecipe);
-    seedTownState({ materials: { [dustId]: 10 } });
-
-    expect(priorityAfterTick()).toEqual([]);
-  });
-
-  it('does not count a specialty the town also bans', () => {
-    seedTown(ringRecipe, { bannedRecipeIds: [ringRecipe.id] });
-    seedTownState();
-
-    expect(priorityAfterTick()).toEqual([]);
   });
 });

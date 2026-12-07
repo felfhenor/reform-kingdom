@@ -8,14 +8,30 @@ import type { WindowWithElectronLogBridge } from '@interfaces';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 describe('logDataToString', () => {
-  it('joins strings and serializes objects', () => {
-    expect(logDataToString(['a', { b: 1 }, [2], 3, null])).toBe(
-      'a {"b":1} [2] 3 null',
-    );
-  });
-
-  it('keeps undefined and functions readable', () => {
-    expect(logDataToString([undefined, () => 1])).toBe('undefined () => 1');
+  it.each([
+    [
+      'joins strings and serializes objects',
+      {
+        data: ['a', { b: 1 }, [2], 3, null],
+        text: 'a {"b":1} [2] 3 null',
+      },
+    ],
+    [
+      'keeps undefined and functions readable',
+      {
+        data: [undefined, () => 1],
+        text: 'undefined () => 1',
+      },
+    ],
+    [
+      'handles bigints and nested functions',
+      {
+        data: [{ n: 5n, f: () => 1 }],
+        text: '{"n":"5n","f":"[Function]"}',
+      },
+    ],
+  ])('%s', (_title, { data, text }) => {
+    expect(logDataToString(data)).toBe(text);
   });
 
   it('includes the stack and cause of errors', () => {
@@ -55,12 +71,6 @@ describe('logDataToString', () => {
 
     expect(text).toBe(
       `${'a'.repeat(LOG_FILE_MAX_ENTRY_LENGTH)}... [truncated 5 chars]`,
-    );
-  });
-
-  it('handles bigints and nested functions', () => {
-    expect(logDataToString([{ n: 5n, f: () => 1 }])).toBe(
-      '{"n":"5n","f":"[Function]"}',
     );
   });
 });

@@ -636,28 +636,21 @@ describe('pickSkillFromCombatOrders', () => {
     });
   });
 
-  it('RandomSkill always matches and stops, picking an available skill', () => {
-    const cure = buildEquipmentSkill({
-      id: 'cure' as EquipmentSkillId,
-      family: 'Cure',
-    });
-    const combatant = buildTestCombatant({
-      combatOrders: [
-        {
-          id: 'c1' as CombatOrderClauseId,
-          enabled: true,
-          condition: { type: 'Always' },
-          action: { type: 'RandomSkill' },
-        },
-      ],
-    });
-
-    expect(pickSkillFromCombatOrders(combat, combatant, [cure])).toEqual({
-      skill: cure,
-    });
+  const cure = buildEquipmentSkill({
+    id: 'cure' as EquipmentSkillId,
+    family: 'Cure',
   });
 
-  it('RandomSkill returns undefined when nothing is currently available', () => {
+  it.each([
+    [
+      'RandomSkill always matches and stops, picking an available skill',
+      { skills: [cure], expected: { skill: cure } },
+    ],
+    [
+      'RandomSkill returns undefined when nothing is currently available',
+      { skills: [], expected: undefined },
+    ],
+  ])('%s', (_title, { skills, expected }) => {
     const combatant = buildTestCombatant({
       combatOrders: [
         {
@@ -669,7 +662,9 @@ describe('pickSkillFromCombatOrders', () => {
       ],
     });
 
-    expect(pickSkillFromCombatOrders(combat, combatant, [])).toBeUndefined();
+    expect(pickSkillFromCombatOrders(combat, combatant, skills)).toEqual(
+      expected,
+    );
   });
 });
 

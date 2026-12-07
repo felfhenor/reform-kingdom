@@ -2,16 +2,30 @@ import { riskBandForLevelRange } from '@helpers/engine/risk-band';
 import { describe, expect, it } from 'vitest';
 
 describe('riskBandForLevelRange', () => {
-  it('is Low when the range is at or below the party level', () => {
-    expect(riskBandForLevelRange({ min: 5, max: 10 }, 10)).toBe('Low');
-  });
-
-  it('is Medium when the party can clear the floor but not the ceiling', () => {
-    expect(riskBandForLevelRange({ min: 8, max: 12 }, 10)).toBe('Medium');
-  });
-
-  it('is High when the floor itself is above the party, within the hard cap', () => {
-    expect(riskBandForLevelRange({ min: 16, max: 18 }, 10)).toBe('High');
+  it.each([
+    [
+      'is Low when the range is at or below the party level',
+      {
+        range: { min: 5, max: 10 },
+        band: 'Low',
+      },
+    ],
+    [
+      'is Medium when the party can clear the floor but not the ceiling',
+      {
+        range: { min: 8, max: 12 },
+        band: 'Medium',
+      },
+    ],
+    [
+      'is High when the floor itself is above the party, within the hard cap',
+      {
+        range: { min: 16, max: 18 },
+        band: 'High',
+      },
+    ],
+  ])('%s', (_title, { range, band }) => {
+    expect(riskBandForLevelRange(range, 10)).toBe(band);
   });
 
   it('is exactly TooHigh at the 8-level boundary and High at 7', () => {

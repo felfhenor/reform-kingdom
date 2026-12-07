@@ -122,47 +122,29 @@ describe('planEquipmentOptimization', () => {
     expect(winners).toEqual([{ item: highItem, content: highLevel }]);
   });
 
-  it('leaves a slot untouched when the currently equipped item already beats every armory candidate', () => {
-    const weakSword = {
+  it.each([
+    [
+      'leaves a slot untouched when the currently equipped item already beats every armory candidate',
+      { equippedStrength: 20, armoryStrength: 2 },
+    ],
+    [
+      'leaves a slot untouched when an armory candidate exactly ties the currently equipped item',
+      { equippedStrength: 10, armoryStrength: 10 },
+    ],
+  ])('%s', (_title, { equippedStrength, armoryStrength }) => {
+    const armorySword = {
       ...sword,
-      id: 'weak' as EquipmentId,
-      baseStats: { ...sword.baseStats, Strength: 2 },
-    };
-    const strongEquipped = {
-      ...sword,
-      id: 'equipped' as EquipmentId,
-      baseStats: { ...sword.baseStats, Strength: 20 },
-    };
-    mockContentEntries(weakSword, strongEquipped);
-    const equippedItem = mockEquipmentItem(strongEquipped.id);
-    const armoryItem = mockEquipmentItem(weakSword.id);
-    const character = buildCharacter({
-      equipment: { ...emptyEquipment, Weapon: equippedItem },
-    });
-
-    const winners = planEquipmentOptimization(
-      character,
-      [armoryItem],
-      [{ stat: 'Strength', multiplier: 1 }],
-    );
-
-    expect(winners).toEqual([]);
-  });
-
-  it('leaves a slot untouched when an armory candidate exactly ties the currently equipped item', () => {
-    const tiedSword = {
-      ...sword,
-      id: 'tied' as EquipmentId,
-      baseStats: { ...sword.baseStats, Strength: 10 },
+      id: 'armory' as EquipmentId,
+      baseStats: { ...sword.baseStats, Strength: armoryStrength },
     };
     const equippedSword = {
       ...sword,
       id: 'equipped' as EquipmentId,
-      baseStats: { ...sword.baseStats, Strength: 10 },
+      baseStats: { ...sword.baseStats, Strength: equippedStrength },
     };
-    mockContentEntries(tiedSword, equippedSword);
+    mockContentEntries(armorySword, equippedSword);
     const equippedItem = mockEquipmentItem(equippedSword.id);
-    const armoryItem = mockEquipmentItem(tiedSword.id);
+    const armoryItem = mockEquipmentItem(armorySword.id);
     const character = buildCharacter({
       equipment: { ...emptyEquipment, Weapon: equippedItem },
     });
@@ -769,19 +751,20 @@ describe('characterStatPriority', () => {
     ]);
   });
 
-  it('uses the held specializations priority', () => {
-    expect(characterStatPriority(hunter(['stalker']), job)).toEqual(
-      stalkerPriority,
-    );
-  });
-
-  it('falls back to the jobs priority without a specialization', () => {
-    expect(characterStatPriority(hunter([]), job)).toEqual(job.statPriority);
-  });
-
-  it('falls back to the jobs priority when the specialization has none', () => {
-    expect(characterStatPriority(hunter(['wayfinder']), job)).toEqual(
-      job.statPriority,
-    );
+  it.each([
+    [
+      'uses the held specializations priority',
+      { nodeIds: ['stalker'], expected: stalkerPriority },
+    ],
+    [
+      'falls back to the jobs priority without a specialization',
+      { nodeIds: [], expected: job.statPriority },
+    ],
+    [
+      'falls back to the jobs priority when the specialization has none',
+      { nodeIds: ['wayfinder'], expected: job.statPriority },
+    ],
+  ])('%s', (_title, { nodeIds, expected }) => {
+    expect(characterStatPriority(hunter(nodeIds), job)).toEqual(expected);
   });
 });
