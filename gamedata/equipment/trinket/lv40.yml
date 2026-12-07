@@ -59,7 +59,7 @@
 
 - id: e22294d2-27dd-42a6-a209-38f92acac37b
   name: Wayfinder's Lodestone
-  description: Aa lodestone from a lost explorer's cache that points home, always.
+  description: A lodestone from a lost explorer's cache that points home, always.
   levelRequirement: 46
   rarity: Mystical
   type: Trinket

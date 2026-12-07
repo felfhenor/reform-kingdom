@@ -91,7 +91,7 @@
 
 - id: 98caeb6a-55f1-4565-8aa2-7e874943324b
   name: Gather 25 Miremetal Ore
-  description: Travel to the Miremetal Mines and gather until you have collected 25 Miremetal Ore.
+  description: Travel to the Miremetal Mines and gather until you have collected 25 miremetal ore.
   order: 290
   requireMapVisit: CraggledMire
   requirement:
@@ -108,7 +108,7 @@
 
 - id: 51752971-87c2-475b-bbd9-4cc03fd42585
   name: Gather 50 Mireweed
-  description: Travel to Swampfields and gather until you have collected 50 Mireweed.
+  description: Travel to Swampfields and gather until you have collected 50 mireweed.
   order: 300
   requireMapVisit: CraggledMire
   requirement:
@@ -155,7 +155,7 @@
 
 - id: 883535da-f8a5-4d93-a0ef-78b238a5a14c
   name: Earn Your First Trader Scrip
-  description: Fulfill a caravan commission to earn Trader Scrip.
+  description: Fulfill a caravan commission to earn trader scrip.
   whisper: The traders may seem unscrupulous, but they're your allies. They were mine, too.
   order: 330
   requireMapVisit: Carrina

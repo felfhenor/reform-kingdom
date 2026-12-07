@@ -160,7 +160,7 @@
 
 - id: 0be50d27-99f7-4e81-8115-9ec78c0571e7
   name: Gather 25 Crimson Ore
-  description: Travel to the Elfheim Royal Mines and gather until you have collected 25 Crimson Ore.
+  description: Travel to the Elfheim Royal Mines and gather until you have collected 25 crimson ore.
   order: 620
   requireMapVisit: ErdenWoodland
   requirement:

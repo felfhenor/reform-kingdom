@@ -272,7 +272,7 @@
     - name: Refuse the Offer
       results:
         - weight: 1
-          description: The peddler implies he's not going anywhere, and will still be here if the party changes its mind.
+          description: The peddler implies he's not going anywhere, and will still be here if the party changes their mind.
 
 - id: 06a31dc6-fd07-4175-9581-0f8174014559
   name: Mirage Merchant

@@ -29,7 +29,7 @@
 
 - id: 75b0006f-18f2-4e62-92ca-22f01c487b6b
   name: Gather 25 Frozen Felrock
-  description: Travel to the Felfrost Cellar and acquire 25 Frozen Felrock.
+  description: Travel to the Felfrost Cellar and acquire 25 frozen felrock.
   order: 810
   requireMapVisit: FelSummit
   requirement:
@@ -87,7 +87,7 @@
 
 - id: f6acd3e4-7964-4b77-b428-8397be716692
   name: Gather 25 Felfrost
-  description: Travel to the Felfrost Cellar and acquire 25 Felfrost.
+  description: Travel to the Felfrost Cellar and acquire 25 felfrost.
   order: 830
   requireMapVisit: FelSummit
   whisper: Even the frost here remembers being something else. Nothing the Fel touch stays what it was.

@@ -1,6 +1,6 @@
 - id: 5671c1ac-eab2-4f1a-a676-4439f66a9c92
   name: Gather 5 Wergen Sticks
-  description: Travel to Wergen Woods and gather until you have collected 5 Wergen Sticks.
+  description: Travel to Wergen Woods and gather until you have collected 5 wergen sticks.
   order: 10
   requireMapVisit: Carrina
   whisper: Everyone starts somewhere. Every kingdom begins with a few sticks. Mine certainly did.
@@ -15,7 +15,7 @@
 
 - id: 7a5fe5a5-05f9-432b-93e8-81fab89c6207
   name: Gather 5 Copper Ore
-  description: Travel to the Carrina Copper Mines and gather until you have collected 5 Copper Ore.
+  description: Travel to the Carrina Copper Mines and gather until you have collected 5 copper ore.
   order: 20
   requireMapVisit: Carrina
   requirement:
@@ -29,7 +29,7 @@
 
 - id: b2089603-5e42-4d01-b418-f79e1f1ff928
   name: Craft a Copper Ingot
-  description: Head to the Kingdom and craft a Copper Ingot in the Blacksmithing building.
+  description: Head to the Kingdom and craft a copper ingot in the Blacksmithing building.
   order: 30
   requireMapVisit: Carrina
   requirement:
@@ -128,7 +128,7 @@
 
 - id: cf616a33-bb6b-4457-b90b-ef48f3f123e0
   name: Gather 15 Flax Flowers
-  description: Travel to Fieren Fields and gather until you have collected 15 Flax Flowers.
+  description: Travel to Fieren Fields and gather until you have collected 15 flax flowers.
   order: 100
   requireMapVisit: Carrina
   requirement:

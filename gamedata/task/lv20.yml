@@ -62,7 +62,7 @@
 
 - id: bbecb33f-a0b5-4c10-b0a5-758f91739905
   name: Gather 50 Cactspine
-  description: Travel to the Mescalin Expanse in the Larsian Desert and gather until you have collected 50 Cactspine.
+  description: Travel to the Mescalin Expanse in the Larsian Desert and gather until you have collected 50 cactspine.
   order: 440
   requireMapVisit: LarsianDesert
   requirement:
@@ -79,7 +79,7 @@
 
 - id: df440f08-e595-4b96-a341-a7b5a698402b
   name: Gather 25 Timberfuzz
-  description: Travel to the Oasis Wellspring in the Larsian Desert and gather until you have collected 25 Timberfuzz.
+  description: Travel to the Oasis Wellspring in the Larsian Desert and gather until you have collected 25 timberfuzz.
   order: 450
   requireMapVisit: LarsianDesert
   requirement:

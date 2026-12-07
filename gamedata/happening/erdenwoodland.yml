@@ -292,7 +292,7 @@
               max: 8
               chance: 100
         - weight: 4
-          description: The taint seeps into the party itself.
+          description: The taint seeps into the party themselves.
           globalEffects:
             - globalEffectId: Pale Taint
               duration: 1800
@@ -361,7 +361,7 @@
               max: 25
               chance: 100
         - weight: 1
-          description: The camp has nothing leftover in it.
+          description: The camp has nothing left over in it.
 
     - name: Leave
       results:

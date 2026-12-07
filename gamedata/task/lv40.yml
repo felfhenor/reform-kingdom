@@ -12,10 +12,10 @@
 
 - id: 1258af94-171a-4bf5-80ba-07b78c0d409b
   name: Gather 25 Felrock
-  description: Travel to the Felrock Quarry and acquire 25 Felrock.
+  description: Travel to the Felrock Quarry and acquire 25 felrock.
   order: 700
   requireMapVisit: Felway
-  whisper: I see, they call it Felrock. It wasn't always this color. It wasn't always called this.
+  whisper: I see, they call it felrock. It wasn't always this color. It wasn't always called this.
   requirement:
     kind: GatherItem
     nodeName: Felrock Quarry
