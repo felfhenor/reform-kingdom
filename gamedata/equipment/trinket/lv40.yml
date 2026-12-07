@@ -56,3 +56,22 @@
 
   combatStats:
     skillStrikeAgainChance: 5
+
+- id: e22294d2-27dd-42a6-a209-38f92acac37b
+  name: Wayfinder's Lodestone
+  description: Aa lodestone from a lost explorer's cache that points home, always.
+  levelRequirement: 46
+  rarity: Mystical
+  type: Trinket
+  sprite: '0357'
+  slots: 2
+  baseStats:
+    Luck: 11.6
+    Agility: 9.2
+
+  combatStats:
+    debuffIgnoreChance: 5
+
+  debuffResistances:
+    StatDown: 30
+    Accuracy: 30

@@ -1,18 +1,24 @@
 - id: 5469cbf1-008f-429b-99ad-cf4b16b2f1bd
   name: Windwyld Blessing
   sprite: '0024'
-  description: The blessing of the wind elves gives the party the ability to travel faster.
+  description: The blessing of the wind gives the party the ability to travel faster.
   effects:
     - effectType: GlobalOnPathTravelSpeedBoost
       value: 0.1
+    - effectType: GainStats
+      stat: Agility
+      value: 3
 
 - id: b9ad32ba-063d-44e2-93d9-662f54df2124
   name: Bloodied
   sprite: '0023'
-  description: The party is bloodied from failing to upturn the cart.
+  description: The party is bloodied from making a mistake.
   effects:
     - effectType: GlobalXPGainMultiplier
       value: -0.1
+    - effectType: GainStats
+      stat: Vitality
+      value: -3
 
 - id: 628f2109-d47c-4485-9a62-7e8de5dacbef
   name: Goblin Trailblazing
@@ -21,6 +27,8 @@
   effects:
     - effectType: GlobalOffPathTravelSpeedBoost
       value: 0.15
+    - effectType: GlobalGatheringItemDropRateBoost
+      value: 5
 
 - id: ccd73692-7cb7-41ae-9ca8-580c93a4d68d
   name: Pickpocketed by Goblins
@@ -29,6 +37,9 @@
   effects:
     - effectType: GlobalGoldGainMultiplier
       value: -0.1
+    - effectType: GainStats
+      stat: Luck
+      value: -3
 
 - id: 95452793-b46c-422f-bbb5-9c86caac8e4b
   name: Elven Charm
@@ -37,6 +48,9 @@
   effects:
     - effectType: GlobalXPGainMultiplier
       value: 0.15
+    - effectType: GainStats
+      stat: Intelligence
+      value: 3
 
 - id: e72d17ee-4d74-4036-b174-f4f213d37ac0
   name: Orcish Goodwill
@@ -62,7 +76,7 @@
 - id: d0f88c4c-de96-4680-9a85-2fd600d0ad5a
   name: Ancestral Nod
   sprite: '0030'
-  description: The party has gotten the approval of the ancient spirits of the mire.
+  description: The party has gotten the approval of the ancient spirits.
   effects:
     - effectType: GlobalXPGainMultiplier
       value: 0.1
@@ -118,7 +132,7 @@
 - id: 97e11614-b3be-41f7-b49a-ad544f9aa5f0
   name: Pilgrim's Blessing
   sprite: '0035'
-  description: Parcilyte's pilgrims have blessed the party.
+  description: Pilgrims have blessed the party.
   effects:
     - effectType: GlobalXPGainMultiplier
       value: 0.05
@@ -200,6 +214,8 @@
   effects:
     - effectType: GlobalTraderPriceMultiplier
       value: 0.1
+    - effectType: GlobalGoldGainMultiplier
+      value: -0.05
 
 - id: 13815c5c-9ae4-4e38-a6c8-4c640727419f
   name: Sand-blind
@@ -232,3 +248,13 @@
       value: -0.1
     - effectType: DebuffResistance
       value: -10
+
+- id: 4d3e34d9-7c97-44ac-8f0e-26b09e68774b
+  name: Forgetful
+  sprite: '0046'
+  description: The party is struck with a bout of forgetfulness.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: -0.1
+    - effectType: GlobalOnPathTravelSpeedBoost
+      value: -0.1

@@ -615,14 +615,14 @@
       chance: 100
 
     - itemId: Small Asura Tendon
-      min: 2
-      max: 4
+      min: 8
+      max: 20
       chance: 100
 
     - itemId: Orc Bone
-      min: 2
-      max: 4
-      chance: 100
+      min: 8
+      max: 20
+      chance: 60
 
 - id: b7bc35cf-fda9-4c4f-8130-29e96c874398
   name: Cart Ambush
@@ -650,8 +650,8 @@
       chance: 100
 
     - itemId: Orc Bone
-      min: 1
-      max: 3
+      min: 5
+      max: 12
       chance: 100
 
 - id: f93a5ea6-3b97-4fed-a30d-8bbdb2c1ac01
@@ -692,8 +692,8 @@
       chance: 100
 
     - itemId: Small Goblin Bone
-      min: 6
-      max: 12
+      min: 15
+      max: 30
       chance: 100
 
 - id: c906827e-570a-4633-a4ad-d4affb6ed623

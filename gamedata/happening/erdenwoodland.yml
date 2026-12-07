@@ -27,13 +27,13 @@
           description: The elf thanks the party!
           rewards:
             - itemId: Elfsilk
-              min: 3
-              max: 5
+              min: 8
+              max: 20
               chance: 100
             - itemId: Elven Corewood
-              min: 5
-              max: 8
-              chance: 100
+              min: 10
+              max: 25
+              chance: 75
             - equipmentId: Outpost Remembrance Band
               chance: 100
           globalEffects:
@@ -74,8 +74,8 @@
           description: The corruption burns away, leaving only a screaming elf.
           rewards:
             - itemId: Dewsilk
-              min: 3
-              max: 5
+              min: 8
+              max: 20
               chance: 100
           globalEffects:
             - globalEffectId: Elven Charm
@@ -132,17 +132,17 @@
           description: The outlaws trade their goods with the party.
           rewards:
             - itemId: Elven Corewood
-              min: 4
-              max: 6
+              min: 10
+              max: 25
               chance: 100
             - itemId: Strong Spider Silk
-              min: 3
-              max: 5
-              chance: 100
+              min: 10
+              max: 25
+              chance: 75
             - itemId: Bloodflower
-              min: 4
-              max: 6
-              chance: 100
+              min: 10
+              max: 25
+              chance: 75
         - weight: 1
           description: The outlaws vanish into the trees with the lucre.
 
@@ -272,13 +272,13 @@
           description: The spring runs clean and pure once again.
           rewards:
             - itemId: Dewsilk
-              min: 3
-              max: 5
+              min: 8
+              max: 20
               chance: 100
             - itemId: Bloodflower
-              min: 4
-              max: 6
-              chance: 100
+              min: 10
+              max: 25
+              chance: 75
         - weight: 1
           description: The water does nothing, and the taint returns.
 
@@ -289,7 +289,7 @@
           rewards:
             - itemId: Hexdust
               min: 3
-              max: 5
+              max: 8
               chance: 100
         - weight: 4
           description: The taint seeps into the party itself.
@@ -320,3 +320,50 @@
   poolCooldown: 1800
   announcement: A woodwolf pack is on the hunt!
   leaveMessage: The woodwolves slink back into the trees, satisfied with their hunt.
+
+- id: 1a5e0f6d-2c47-4b8e-9d31-7f6a0b2c4e85
+  name: Abandoned Camp
+  kind: Choice
+  description: A cold, empty explorer's camp, its owner long gone - perhaps towards the Felway.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0137'
+  maps:
+    - ErdenWoodland
+  preferredTag: Remote
+  unlockConditions:
+    - kind: VisitMap
+      mapName: Felway
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: Wildlife scatters the camp, including any journals that might have been there.
+  prompt: The camp's journal ends mid-sentence with 'the path just wasn't there anymore'. What should the party do?
+  options:
+    - name: Take the Journal
+      results:
+        - weight: 1
+          description: The party keeps the journal, hoping to find its owner.
+          rewards:
+            - itemId: Faded Journal
+              min: 1
+              max: 1
+              chance: 100
+
+    - name: Search the Camp
+      results:
+        - weight: 3
+          description: The party finds the explorer's leftover resources.
+          rewards:
+            - itemId: Elven Corewood
+              min: 10
+              max: 25
+              chance: 100
+        - weight: 1
+          description: The camp has nothing leftover in it.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the camp as they found it.

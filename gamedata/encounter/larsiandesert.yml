@@ -260,17 +260,17 @@
 
   completionRewards:
     - itemId: Akroki Muscle
-      min: 3
-      max: 5
+      min: 8
+      max: 20
       chance: 100
     - itemId: Akroki Eye
-      min: 2
-      max: 3
-      chance: 100
+      min: 3
+      max: 8
+      chance: 40
     - itemId: Cactspine
-      min: 8
-      max: 12
-      chance: 100
+      min: 15
+      max: 30
+      chance: 75
     - itemId: Gold Coin
       min: 800
       max: 1000
@@ -312,13 +312,13 @@
 
   completionRewards:
     - itemId: Akroki Muscle
-      min: 4
-      max: 6
+      min: 8
+      max: 20
       chance: 100
     - itemId: Akroki Eye
-      min: 2
-      max: 4
-      chance: 100
+      min: 3
+      max: 8
+      chance: 40
     - itemId: Gold Coin
       min: 600
       max: 800
@@ -351,17 +351,17 @@
 
   completionRewards:
     - itemId: Brightwisp Core
-      min: 2
-      max: 4
+      min: 8
+      max: 20
       chance: 100
     - itemId: Cimmerian Dust
       min: 3
-      max: 5
-      chance: 100
+      max: 8
+      chance: 40
     - itemId: Star Fragment
-      min: 1
-      max: 2
-      chance: 75
+      min: 2
+      max: 5
+      chance: 40
     - itemId: Gold Coin
       min: 800
       max: 1000
@@ -397,17 +397,17 @@
 
   completionRewards:
     - itemId: Preserved Bloodmoth
-      min: 3
-      max: 5
+      min: 8
+      max: 20
       chance: 100
     - itemId: Timberfuzz
-      min: 8
-      max: 12
-      chance: 100
+      min: 15
+      max: 30
+      chance: 75
     - itemId: Strongreed
-      min: 5
-      max: 8
-      chance: 100
+      min: 8
+      max: 20
+      chance: 60
     - itemId: Gold Coin
       min: 500
       max: 700

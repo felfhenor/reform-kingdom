@@ -258,22 +258,22 @@
 
   completionRewards:
     - itemId: Mireweed
-      min: 8
-      max: 12
+      min: 15
+      max: 30
       chance: 100
     - itemId: Craggled Mossweed
-      min: 5
-      max: 8
-      chance: 100
+      min: 10
+      max: 25
+      chance: 75
     - itemId: Gold Coin
       min: 600
       max: 800
       chance: 100
 
     - itemId: Oozehide
-      min: 2
-      max: 4
-      chance: 100
+      min: 10
+      max: 25
+      chance: 75
 
     - equipmentId: Frogrider's Spurs
       chance: 35
@@ -313,8 +313,8 @@
 
   completionRewards:
     - itemId: Mireweed
-      min: 6
-      max: 10
+      min: 15
+      max: 30
       chance: 100
     - itemId: Gold Coin
       min: 300
@@ -322,9 +322,9 @@
       chance: 100
 
     - itemId: Oozehide
-      min: 3
-      max: 6
-      chance: 100
+      min: 10
+      max: 25
+      chance: 75
 
     - equipmentId: Oozehide Mantle
       chance: 35
@@ -365,26 +365,26 @@
   completionRewards:
     - itemId: Ghostwood
       min: 8
-      max: 12
+      max: 20
       chance: 100
     - itemId: Ghost Peridot
       min: 3
-      max: 5
-      chance: 100
+      max: 8
+      chance: 40
     - itemId: Gold Coin
       min: 900
       max: 1200
       chance: 100
 
     - itemId: Ectopowder
-      min: 1
-      max: 2
-      chance: 100
+      min: 5
+      max: 12
+      chance: 60
 
     - itemId: Spirit Flesh
-      min: 3
-      max: 5
-      chance: 100
+      min: 10
+      max: 25
+      chance: 75
 
     - equipmentId: Lamenting Veil
       chance: 40
@@ -420,8 +420,8 @@
 
   completionRewards:
     - itemId: Ghostwood
-      min: 6
-      max: 10
+      min: 8
+      max: 20
       chance: 100
     - itemId: Gold Coin
       min: 400
@@ -429,14 +429,14 @@
       chance: 100
 
     - itemId: Ectopowder
-      min: 1
-      max: 1
-      chance: 100
+      min: 5
+      max: 12
+      chance: 60
 
     - itemId: Spirit Flesh
-      min: 2
-      max: 4
-      chance: 100
+      min: 10
+      max: 25
+      chance: 75
 
 - id: 1dbeac59-709c-41f7-8609-1af86c7e5b59
   name: Pilgrim Robbery
@@ -466,19 +466,19 @@
 
   completionRewards:
     - itemId: Miremetal Ore
-      min: 10
-      max: 15
+      min: 15
+      max: 30
       chance: 100
     - itemId: Peridot
       min: 3
-      max: 5
-      chance: 100
+      max: 8
+      chance: 40
     - itemId: Gold Coin
       min: 800
       max: 1000
       chance: 100
 
     - itemId: Orc Bone
-      min: 2
-      max: 4
-      chance: 100
+      min: 8
+      max: 20
+      chance: 60

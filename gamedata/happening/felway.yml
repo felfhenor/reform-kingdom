@@ -1,0 +1,436 @@
+- id: 871ac98f-5156-4232-a5ba-d7f8563e1387
+  name: Quarry Work Gang
+  kind: Choice
+  description: Demons drive goblin laborers to dig felrock at a quarry.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0140'
+  maps:
+    - Felway
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Sharitsa
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The work gang hauls its felrock back to Sharitsa.
+  prompt: The overseers haven't spotted the party yet, and the laborers look exhausted. What should the party do?
+  options:
+    - name: Sabotage the Quarry
+      results:
+        - weight: 1
+          description: The party wrecks the tools and the overseers attack!
+          happeningId: Quarry Sabotage
+
+    - name: Pocket Some Felrock
+      results:
+        - weight: 3
+          description: The party slips away with a few chunks of felrock.
+          rewards:
+            - itemId: Felrock
+              min: 10
+              max: 25
+              chance: 100
+        - weight: 1
+          description: An overseer looks over - the party drops the felrock and backs off.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the quarry to its work.
+
+- id: 253ec03e-a69a-497b-9f78-772227a77ee4
+  name: Quarry Sabotage
+  kind: Fight
+  encounterId: Quarry Overseers
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0140'
+  onResolve: Remove
+
+- id: 7ffe4f59-a9bb-4ff8-a788-f4d0de523308
+  name: Temple Procession
+  kind: Choice
+  description: Pale-robed demons carry a strange idol toward the Demonstone Temple.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0136'
+  maps:
+    - Felway
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Qualan
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The procession reaches the temple and the road clears.
+  prompt: The procession chants as the party nears. It's heavily guarded by demon knights. What should the party do?
+  options:
+    - name: Hide and Watch
+      results:
+        - weight: 3
+          description: The party hides and learns how the demons move unseen and swiftly.
+          globalEffects:
+            - globalEffectId: Unseen
+              duration: 1800
+        - weight: 1
+          description: The procession passes and the party learns nothing useful.
+
+    - name: Disrupt the Procession
+      results:
+        - weight: 1
+          description: The party charges the procession and the guards turn to them immediately.
+          happeningId: Procession Disrupted
+
+    - name: Wait for It to Pass
+      results:
+        - weight: 1
+          description: The party waits at a distance until the chanting fades.
+
+- id: 9635d55e-9f35-4410-8b1c-dff148b1795a
+  name: Procession Disrupted
+  kind: Fight
+  encounterId: Procession Guard
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0144'
+  onResolve: Remove
+
+- id: 77e94f68-1db7-44bc-99e4-59fa1e40b5d3
+  name: Fading Memories
+  kind: Choice
+  description: The party stops and can't remember which way they came - it must be Fel messing with their memory.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0079'
+  maps:
+    - Felway
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Taulen
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The fog in the party's minds clears on its own.
+  prompt: Nobody remembers the road behind them, and a Fel villager offers to guide them for coin. What should the party do?
+  options:
+    - name: Retrace the Steps
+      costs:
+        - itemId: Gold Coin
+          required: 10500
+      results:
+        - weight: 3
+          description: The villager leads them back along a path littered with useful materials!
+          rewards:
+            - itemId: Fel Essence
+              min: 8
+              max: 20
+              chance: 100
+            - itemId: Felwood
+              min: 10
+              max: 25
+              chance: 75
+        - weight: 1
+          description: The villager takes the gold and then also forgets where to go.
+
+    - name: Press On
+      results:
+        - weight: 5
+          description: Pushing forward, the party finds fel essence pooled where memories run thin.
+          rewards:
+            - itemId: Fel Essence
+              min: 8
+              max: 20
+              chance: 100
+        - weight: 3
+          description: The party pushes on and forgets more than the road.
+          globalEffects:
+            - globalEffectId: Forgetful
+              duration: 1800
+        - weight: 2
+          description: The party wanders in circles until the road looks familiar again.
+
+    - name: Rest and Recall
+      results:
+        - weight: 1
+          description: The party rests until their memories return.
+
+- id: 6d173025-3445-487a-bb11-56b5550f7750
+  name: Pale Rift
+  kind: Choice
+  description: A tear in the world leaking a faint blue light from the Pale.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0079'
+  maps:
+    - Felway
+    - ErdenWoodland
+  preferredTag: NearWater
+  unlockConditions:
+    - kind: VisitMap
+      mapName: Felway
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The rift seals itself, leaving a pale mark on the nearby ground.
+  prompt: Pale blue light spills from a tear in the air, and the area nearby is turning blue. What should the party do?
+  options:
+    - name: Seal the Rift
+      costs:
+        - itemId: Elven Purity Water
+          required: 1
+      results:
+        - weight: 3
+          description: The purity water closes the rift and leaves fel essence behind.
+          rewards:
+            - itemId: Fel Essence
+              min: 8
+              max: 20
+              chance: 100
+          globalEffects:
+            - globalEffectId: Elven Charm
+              duration: 1800
+        - weight: 1
+          description: The purity water fizzles and the rift stays open.
+
+    - name: Reach Inside
+      results:
+        - weight: 5
+          description: The party pulls a fistful of fel essence out of the rift.
+          rewards:
+            - itemId: Fel Essence
+              min: 8
+              max: 20
+              chance: 100
+        - weight: 3
+          description: The Pale clings to the party's hands.
+          globalEffects:
+            - globalEffectId: Pale Taint
+              duration: 1800
+        - weight: 2
+          description: The party's hands come back empty and cold.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party keeps their distance from the rift.
+
+- id: eda4a87c-0aa6-43da-8e5e-2273008cc7b8
+  name: Holdout Villagers
+  kind: Choice
+  description: Fel villagers who still remember the kingdom hide nearby.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0140'
+  maps:
+    - Felway
+  preferredTag: NearSettlement
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Chiuni
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The villagers move their hiding place before the demons find them.
+  prompt: The villagers are hungry and wary, but they still remember the kingdom. What should the party do?
+  options:
+    - name: Share Supplies
+      costs:
+        - itemId: Gold Coin
+          required: 20000
+      results:
+        - weight: 3
+          description: The villagers share felwood and an old blessing to thank the party.
+          rewards:
+            - itemId: Felwood
+              min: 10
+              max: 25
+              chance: 100
+          globalEffects:
+            - globalEffectId: Ancestral Nod
+              duration: 1800
+        - weight: 1
+          description: The villagers take the supplies and slip away without a word.
+
+    - name: Ask What They Remember
+      results:
+        - weight: 3
+          description: The villagers tell a story of the old kingdom that steadies the party.
+          globalEffects:
+            - globalEffectId: Pilgrim's Blessing
+              duration: 1800
+        - weight: 1
+          description: The villagers can't remember anything worth telling.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the villagers to their hiding.
+
+- id: 091c2b9e-23ad-4c1f-a2a2-c11521761010
+  name: Duchy Deserter
+  kind: Choice
+  description: A Duchy scout who fled the Felway is trying to get home.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0008'
+  maps:
+    - Felway
+    - ErdenWoodland
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: VisitMap
+      mapName: Felway
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The deserter slips away toward Carrina.
+  prompt: The scout is terrified of the Felway and refuses to go back to their mission. What should the party do?
+  options:
+    - name: Talk Them Down
+      results:
+        - weight: 3
+          description: The scout calms down and shows the party a faster way to get around.
+          globalEffects:
+            - globalEffectId: Windwyld Blessing
+              duration: 1800
+        - weight: 1
+          description: The scout won't listen and runs off.
+
+    - name: Take Their Supplies
+      results:
+        - weight: 3
+          description: The party takes the scout's fel supplies, and the guilt weighs on them.
+          rewards:
+            - itemId: Fel Copper Ingot
+              min: 5
+              max: 12
+              chance: 100
+            - itemId: Fel Fiber
+              min: 10
+              max: 25
+              chance: 75
+          globalEffects:
+            - globalEffectId: Bloodied
+              duration: 1800
+        - weight: 1
+          description: The scout's pack turns out to be empty.
+
+    - name: Let Them Go
+      results:
+        - weight: 1
+          description: The party lets the scout go home.
+
+- id: c3ff7a97-3fb6-450d-a918-1313f3b961ab
+  name: Demon Knight Patrol
+  kind: Fight
+  encounterId: Demonic Patrol
+  rarity: Common
+  spritesheet: monster
+  sprite: '0144'
+  maps:
+    - Felway
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Diurtar
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: A demon knight patrol from the Diurtar garrison is sweeping the Felway.
+  leaveMessage: The patrol returns to the Diurtar garrison.
+
+- id: 6fd590c7-856f-4d4f-8cef-8fdd27fe648a
+  name: Wandering Amnesiac
+  kind: Choice
+  description: The explorer from the Erden camp, wandering the Felway with no memory of who they are.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - Felway
+  preferredTag: NearSettlement
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Faded Journal
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  hideRewards: true
+  leaveMessage: The amnesiac wanders off and is lost from sight. Again.
+  prompt: The explorer doesn't recognize their own name, but the journal the party carries is theirs. Read them the journal?
+  options:
+    - name: Read Them Their Journal
+      costs:
+        - itemId: Faded Journal
+          required: 1
+      results:
+        - weight: 1
+          description: Hearing their own words, the explorer remembers the route they found to the hidden pass.
+          rewards:
+            - itemId: Remembered Route
+              min: 1
+              max: 1
+              chance: 100
+
+    - name: Leave Them
+      results:
+        - weight: 1
+          description: The party keeps the journal for now, unsure what they might cause the explorer to remember.
+
+- id: 9f512d88-e156-4a1d-8713-46cada23833c
+  name: Hidden Pass
+  kind: Choice
+  description: The hidden route the explorer remembered, a pass the demons have forgotten.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0138'
+  maps:
+    - Felway
+    - FelSummit
+  preferredTag: OffRoad
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Remembered Route
+      quantity: 1
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  hideRewards: true
+  leaveMessage: The hidden pass fades from the party's memory.
+  prompt: The remembered route leads to a pass hidden from the purview of the Fel. Follow the route?
+  options:
+    - name: Follow the Route
+      costs:
+        - itemId: Remembered Route
+          required: 1
+      results:
+        - weight: 1
+          description: At the end of the pass is the explorer's old cache, with a special treasure they could have used to get home.
+          rewards:
+            - itemId: Felrock
+              min: 10
+              max: 25
+              chance: 100
+            - itemId: Fel Essence
+              min: 8
+              max: 20
+              chance: 60
+            - equipmentId: Wayfinder's Lodestone
+              chance: 100
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The party marks the pass and moves on, seeking treasure elsewhere.

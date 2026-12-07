@@ -29,3 +29,19 @@
   keyItem: true
 
   sprite: '0136'
+
+- id: 28259590-a046-4d26-afc9-31c700b73555
+  name: Faded Journal
+  description: A lost explorer's journal whose entries slowly descend into madness.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0137'
+
+- id: 39ddb47b-5b26-4932-a4c5-41037e586c49
+  name: Remembered Route
+  description: The route remembered by the amnesiac explorer.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0138'

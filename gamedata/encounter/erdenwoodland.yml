@@ -250,16 +250,16 @@
   completionRewards:
     - itemId: Hexdust
       min: 3
-      max: 5
+      max: 8
       chance: 100
     - itemId: Demon Horn
-      min: 2
-      max: 3
-      chance: 100
+      min: 5
+      max: 12
+      chance: 60
     - itemId: Bloodflower
-      min: 4
-      max: 6
-      chance: 100
+      min: 10
+      max: 25
+      chance: 75
     - itemId: Gold Coin
       min: 900
       max: 1100
@@ -304,17 +304,17 @@
 
   completionRewards:
     - itemId: Hawk Feather
-      min: 3
-      max: 5
+      min: 8
+      max: 20
       chance: 100
     - itemId: Elven Wood
       min: 8
-      max: 12
-      chance: 100
+      max: 20
+      chance: 60
     - itemId: Elfsilk
-      min: 2
-      max: 3
-      chance: 100
+      min: 5
+      max: 12
+      chance: 60
     - itemId: Gold Coin
       min: 700
       max: 900
@@ -357,17 +357,17 @@
 
   completionRewards:
     - itemId: Demon Horn
-      min: 2
-      max: 4
+      min: 8
+      max: 20
       chance: 100
     - itemId: Hexdust
-      min: 2
-      max: 3
-      chance: 100
-    - itemId: Bat Wing
       min: 3
-      max: 5
-      chance: 100
+      max: 8
+      chance: 40
+    - itemId: Bat Wing
+      min: 8
+      max: 20
+      chance: 60
     - itemId: Crimson Lucre
       min: 80
       max: 150
@@ -404,13 +404,13 @@
 
   completionRewards:
     - itemId: Wolf Pelt
-      min: 4
-      max: 6
+      min: 8
+      max: 20
       chance: 100
     - itemId: Elven Wood
-      min: 6
-      max: 10
-      chance: 100
+      min: 8
+      max: 20
+      chance: 60
     - itemId: Gold Coin
       min: 500
       max: 700

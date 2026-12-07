@@ -46,3 +46,22 @@
 
   grantedSkillIds:
     - Chilling Touch III
+
+- id: b54a2581-3741-4f3b-b9cb-4fba8fb80069
+  name: Demonstone Idol
+  description: A mysterious glowing felrock idol carried by demonic processions.
+  levelRequirement: 48
+  rarity: Mystical
+  type: Artifact
+  sprite: '0358'
+  slots: 2
+  baseStats:
+    Intelligence: 24.1
+    Resistance: 9.8
+    Spirit: 3.5
+
+  combatStats:
+    skillStrikeAgainChance: 4
+
+  monsterTypeDamage:
+    Demon: 15

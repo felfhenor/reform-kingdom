@@ -76,17 +76,17 @@
 
   completionRewards:
     - itemId: Ghostcopper Dust
-      min: 2
-      max: 4
+      min: 8
+      max: 20
       chance: 100
     - itemId: Ectopowder
-      min: 2
-      max: 3
-      chance: 100
+      min: 5
+      max: 12
+      chance: 60
     - itemId: Spirit Flesh
-      min: 4
-      max: 6
-      chance: 100
+      min: 10
+      max: 25
+      chance: 75
     - itemId: Gold Coin
       min: 800
       max: 1000
@@ -124,13 +124,13 @@
 
   completionRewards:
     - itemId: Ghostcopper Dust
-      min: 2
-      max: 3
+      min: 5
+      max: 12
       chance: 100
     - itemId: Copper Ingot
-      min: 4
-      max: 6
-      chance: 100
+      min: 8
+      max: 20
+      chance: 60
     - itemId: Gold Coin
       min: 700
       max: 900

@@ -51,3 +51,25 @@
     Air: 10
     Earth: 10
     Water: 10
+
+- id: e04cb146-639b-4827-a306-376ddbf5cbc6
+  name: Quarrybreaker Gauntlets
+  description: Heavy gauntlets utilized by demons to help them break down felrock.
+  levelRequirement: 45
+  rarity: Mystical
+  type: Accessory
+  sprite: '0359'
+  slots: 2
+  baseStats:
+    Strength: 10.2
+    Vitality: 6.8
+    Resistance: 4.4
+
+  combatStats:
+    damageReflectPercent: 6
+
+  debuffResistances:
+    Stun: 30
+
+  elementalResistances:
+    Earth: 15

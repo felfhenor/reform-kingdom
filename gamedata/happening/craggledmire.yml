@@ -71,13 +71,13 @@
           description: The party loots what's left of the cart and quickly makes their escape.
           rewards:
             - itemId: Mirewood
-              min: 10
-              max: 15
+              min: 15
+              max: 30
               chance: 100
             - itemId: Miremetal Ore
-              min: 8
-              max: 12
-              chance: 100
+              min: 15
+              max: 30
+              chance: 75
             - itemId: Gold Coin
               min: 1500
               max: 1800
@@ -120,21 +120,21 @@
           description: The trader gifts many goods to the party as a token of his appreciation!
           rewards:
             - itemId: Miremetal Ingot
-              min: 3
-              max: 5
+              min: 8
+              max: 20
               chance: 100
             - itemId: Mirewood
-              min: 10
-              max: 15
-              chance: 100
+              min: 15
+              max: 30
+              chance: 75
             - itemId: Mireweed
-              min: 10
-              max: 15
-              chance: 100
+              min: 15
+              max: 30
+              chance: 75
             - itemId: Oozehide
-              min: 2
-              max: 4
-              chance: 100
+              min: 10
+              max: 25
+              chance: 75
             - itemId: Gold Coin
               min: 400
               max: 600
@@ -179,17 +179,17 @@
           description: The rumbling settles, and the party finds some antiques buried with the ancient ones.
           rewards:
             - itemId: Ghost Peridot
-              min: 2
-              max: 3
+              min: 3
+              max: 8
               chance: 100
             - itemId: Gold Coin
               min: 800
               max: 1000
               chance: 100
             - itemId: Spirit Flesh
-              min: 2
-              max: 4
-              chance: 100
+              min: 10
+              max: 25
+              chance: 75
         - weight: 5
           description: The ancient ones smite the party for desecrating their graves!
           globalEffects:

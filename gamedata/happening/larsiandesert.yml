@@ -94,8 +94,8 @@
           description: The water is real!
           rewards:
             - itemId: Firmwater
-              min: 5
-              max: 8
+              min: 10
+              max: 25
               chance: 100
           globalEffects:
             - globalEffectId: Refreshed
@@ -114,8 +114,8 @@
           description: The party fills their waterskins.
           rewards:
             - itemId: Firmwater
-              min: 10
-              max: 15
+              min: 15
+              max: 30
               chance: 100
         - weight: 1
           description: The waterskins are full of solids instead of liquids.
@@ -164,17 +164,17 @@
           description: The party pries the gems loose!
           rewards:
             - itemId: Sunfire Onyx
-              min: 1
-              max: 2
+              min: 2
+              max: 5
               chance: 100
             - itemId: Amber
-              min: 2
-              max: 4
-              chance: 100
+              min: 3
+              max: 8
+              chance: 40
             - itemId: Star Fragment
               min: 1
-              max: 1
-              chance: 50
+              max: 3
+              chance: 40
         - weight: 4
           description: The altar curses the party!
           globalEffects:
@@ -247,7 +247,7 @@
           rewards:
             - itemId: Sunfire Onyx
               min: 1
-              max: 1
+              max: 3
               chance: 100
         - weight: 2
           description: The relic is a painted rock...
@@ -262,7 +262,7 @@
           rewards:
             - itemId: Sunfire Onyx
               min: 1
-              max: 1
+              max: 3
               chance: 100
         - weight: 3
           description: The hawker takes offense at the party's haggling!
@@ -326,13 +326,13 @@
           description: The party loots the caravan's cargo.
           rewards:
             - itemId: Petrifiwood
-              min: 8
-              max: 12
+              min: 15
+              max: 30
               chance: 100
             - itemId: Strongreed
               min: 8
-              max: 12
-              chance: 100
+              max: 20
+              chance: 60
             - itemId: Gold Coin
               min: 1000
               max: 1200
@@ -438,21 +438,21 @@
           description: The caravan master shares the caravan's goods.
           rewards:
             - itemId: Petrifiwood
-              min: 10
-              max: 15
+              min: 15
+              max: 30
               chance: 100
             - itemId: Strongreed
-              min: 10
-              max: 15
-              chance: 100
+              min: 8
+              max: 20
+              chance: 60
             - itemId: Cactspine
-              min: 10
-              max: 15
-              chance: 100
+              min: 15
+              max: 30
+              chance: 75
             - itemId: Amber
               min: 3
-              max: 5
-              chance: 100
+              max: 8
+              chance: 40
             - itemId: Gold Coin
               min: 600
               max: 800
