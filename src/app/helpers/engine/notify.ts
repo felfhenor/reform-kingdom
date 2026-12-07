@@ -21,9 +21,9 @@ export function notifyError(message: string): void {
   notification.next({ message, type: 'error', category: 'Error' });
 }
 
-export function notifyWarning(message: string): void {
+export function notifyWarning(message: string, onClick?: () => void): void {
   if (!ffIsPageVisible()) return;
-  notification.next({ message, type: 'warning', category: 'Warning' });
+  notification.next({ message, type: 'warning', category: 'Warning', onClick });
 }
 
 export function notifySuccess(message: string, onClick?: () => void): void {

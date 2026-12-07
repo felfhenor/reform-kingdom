@@ -397,6 +397,8 @@ export const NODE_REVEAL_POP_MS = 450;
 // easeOutBack's overshoot; ~1.7 peaks about 10% past full size before settling.
 export const NODE_REVEAL_OVERSHOOT = 1.70158;
 export const NODE_REVEAL_RING_RADIUS_TILES = 1.5;
+export const NODE_REVEAL_COLOR = 0xfde68a;
+export const NODE_BLOCKED_PULSE_COLOR = 0xfb923c;
 export const NODE_FORGOTTEN_ALPHA = 0.4;
 // One full loop of an animated node's frames, however many it has.
 export const NODE_ANIMATION_CYCLE_MS = 1000;

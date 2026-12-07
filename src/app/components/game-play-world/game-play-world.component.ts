@@ -36,6 +36,7 @@ import {
   MAP_CURSOR_REACH_TILES,
   MAP_CURSOR_SECRET_REACH_TILES,
   MAP_CURSOR_TILES_PER_SECOND,
+  NODE_BLOCKED_PULSE_COLOR,
   PARTY_FORMATION_CATCHUP_MS,
   PARTY_FORMATION_FOLLOW_DELAY_MS,
   PARTY_FORMATION_HISTORY_MAX_AGE_MS,
@@ -56,6 +57,7 @@ import {
   setGamePlayView,
   worldCameraRequest,
   worldMapReady,
+  worldNodeBlockedPulseRequest,
 } from '@helpers/engine/ui';
 import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
@@ -502,6 +504,16 @@ export class GamePlayWorldComponent implements OnDestroy {
           ? this.focusCamera(request.target)
           : this.recenterOnParty(),
       );
+    });
+
+    let isFirstPulseRequestCheck = true;
+    effect(() => {
+      const request = worldNodeBlockedPulseRequest();
+      if (isFirstPulseRequestCheck) {
+        isFirstPulseRequestCheck = false;
+        return;
+      }
+      if (request) untracked(() => this.pulseBlockedNode(request.nodeName));
     });
 
     const destroyRef = inject(DestroyRef);
@@ -1921,6 +1933,21 @@ export class GamePlayWorldComponent implements OnDestroy {
         !!nodePosition && entry.update(now - entry.spawnedAt, nodePosition);
       if (!alive) entry.container.destroy({ children: true });
       return alive;
+    });
+  }
+
+  private pulseBlockedNode(nodeName: string): void {
+    const wrapper = this.nodeWrappers?.get(nodeName);
+    if (!wrapper || !this.map) return;
+
+    this.activeNodeReveals.push({
+      update: pixiNodeRevealCreate(
+        wrapper,
+        this.map.tilewidth,
+        NODE_BLOCKED_PULSE_COLOR,
+        false,
+      ),
+      spawnedAt: performance.now(),
     });
   }
 

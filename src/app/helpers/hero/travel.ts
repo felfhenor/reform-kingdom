@@ -27,6 +27,7 @@ import {
   isGlobalEffectActive,
 } from '@helpers/hero/global-effects';
 import { regionBuffsSync } from '@helpers/hero/region-buffs';
+import { travelReportBlocked } from '@helpers/hero/travel-blocked';
 import {
   travelStepUnitsCost,
   travelTicksRemaining,
@@ -173,20 +174,6 @@ function travelTollTo(
   };
 }
 
-function travelLogBlocked(
-  destinationNodeName: string,
-  blockedBy: string,
-): void {
-  categoryMessageLog(
-    'Travel',
-    worldCurrentLocationState().mapName,
-    t('travel.thePathIsBlocked', {
-      destinationNodeName: nodeNameText(destinationNodeName),
-      blockedBy: nodeNameText(blockedBy),
-    }),
-  );
-}
-
 // Manual travel fully disables Auto Mode (not just pauses it) - the player has taken the wheel back.
 export function travelStart(
   destinationNodeName: string,
@@ -218,7 +205,8 @@ export function travelStart(
     return false;
   }
   const { path } = route;
-  if (route.blockedBy) travelLogBlocked(destinationNodeName, route.blockedBy);
+  if (route.blockedBy)
+    travelReportBlocked(destinationNodeName, route.blockedBy);
   if (route.blockedBy && route.path.length === 0) return false;
   const target = route.nodeName;
   // Manual click on the current tile is a no-op (avoids stray re-triggers); Auto Mode falls

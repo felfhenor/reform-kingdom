@@ -35,6 +35,7 @@ export * from './skill-tree-state';
 export * from './skill-tree.ui';
 export * from './stat-dimension';
 export * from './travel';
+export * from './travel-blocked';
 export * from './travel-cost';
 export * from './travel-cost-base';
 export * from './travel-progress';

@@ -31,6 +31,7 @@ import type {
   WorkerId,
   WorldCameraRequest,
   WorldNodeEntry,
+  WorldNodePulseRequest,
 } from '@interfaces';
 
 // Change-detection nudge ticking once a second independent of the gameloop, so live countdowns re-render even without a gameloop tick.
@@ -167,6 +168,15 @@ export function worldCameraRecenter(): void {
 
 export function worldCameraFocus(target: CameraPosition): void {
   worldCameraRequest.set({ target });
+}
+
+// A fresh object per request, like the camera, so pulsing the same node again still fires.
+export const worldNodeBlockedPulseRequest = signal<
+  WorldNodePulseRequest | undefined
+>(undefined);
+
+export function worldNodeBlockedPulse(nodeName: string): void {
+  worldNodeBlockedPulseRequest.set({ nodeName });
 }
 
 export const selectedMapNode = signal<WorldNodeEntry | undefined>(undefined);
