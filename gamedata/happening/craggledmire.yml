@@ -1,0 +1,348 @@
+- id: 13dc33a2-cfa8-41a6-95f5-88bf7f11a6cf
+  name: Frog Rider Patrol
+  kind: Fight
+  encounterId: Frog Rider Ambush
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0076'
+  maps:
+    - CraggledMire
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Mirefrog Marsh
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Frog riders unite to patrol the mire!
+  leaveMessage: The frog riders leave back to their marshes.
+
+- id: 6deb0502-fe73-4319-a792-fe58957b7680
+  name: Toad Spawning
+  kind: Fight
+  encounterId: Toad Swarm
+  rarity: Common
+  spritesheet: monster
+  sprite: ''
+  maps:
+    - CraggledMire
+  preferredTag: NearWater
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: A large spawn of toads have crept out of the swamps of the mire.
+  leaveMessage: The spawn of toads have retreated back into the swamps.
+
+- id: 1dc25907-a9ea-4c04-9a4f-c2b7519b7a6d
+  name: Sinking Wagon
+  kind: Choice
+  description: A wagon is sinking into the soft, swampy land.
+  rarity: Common
+  spritesheet: item
+  sprite: '0035'
+  maps:
+    - CraggledMire
+  preferredTag: NearWater
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: Someone managed to remove the wagon from the swampy mire.
+  prompt: A wagon sits here, slowly sinking into the mire. The party needs to do something about it.
+  options:
+    - name: Pull the Wagon Out
+      costs:
+        - itemId: Mirewood
+          required: 20
+      results:
+        - weight: 1
+          description: The orcs who lost the cart return to see the party unearthing it. They express their good will to the party.
+          globalEffects:
+            - globalEffectId: Orcish Goodwill
+              duration: 1800
+          setFlags:
+            - mire-wagon-helped
+
+    - name: Loot What Floats
+      results:
+        - weight: 6
+          description: The party loots what's left of the cart and quickly makes their escape.
+          rewards:
+            - itemId: Mirewood
+              min: 10
+              max: 15
+              chance: 100
+            - itemId: Miremetal Ore
+              min: 8
+              max: 12
+              chance: 100
+            - itemId: Gold Coin
+              min: 1500
+              max: 1800
+              chance: 100
+        - weight: 4
+          description: The party finds nothing in the cart but a lot of wet feet.
+          globalEffects:
+            - globalEffectId: Mire-soaked
+              duration: 1800
+
+    - name: Leave It Be
+      results:
+        - weight: 1
+          description: The party leaves the cart where it is.
+
+- id: d6ae65b1-7636-4036-a97f-99c9fb6d50ae
+  name: Grateful Orcwell Trader
+  kind: Choice
+  description: The cart's trader is very grateful to the party for unstucking his cart!
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0040'
+  maps:
+    - CraggledMire
+  spawnConditions:
+    - kind: HappeningFlag
+      flag: mire-wagon-helped
+  spawnInPlace: true
+  clearFlags:
+    - mire-wagon-helped
+  onResolve: ReturnToPool
+  leaveMessage: The Orcwell trader left in search of those who helped him.
+  prompt: The Orcwell trader would like to give the party a gift for helping him!
+  options:
+    - name: Accept the Gift
+      results:
+        - weight: 1
+          description: The trader gifts many goods to the party as a token of his appreciation!
+          rewards:
+            - itemId: Miremetal Ingot
+              min: 3
+              max: 5
+              chance: 75
+            - itemId: Mirewood
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Mireweed
+              min: 10
+              max: 15
+              chance: 75
+            - itemId: Oozehide
+              min: 2
+              max: 4
+              chance: 75
+            - itemId: Gold Coin
+              min: 400
+              max: 600
+              chance: 100
+
+- id: f98d639a-a5cf-430e-8f5a-b5ecd132e085
+  name: Restless Grave
+  kind: Choice
+  description: Scattered gravestones shudder and scream, seemingly in harmony with each other.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0068'
+  maps:
+    - CraggledMire
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Craggleorc Bluff
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The restless graves settle.
+  prompt: Nearby restless graves scream at those who pass by, including the party.
+  options:
+    - name: Pay Respects
+      costs:
+        - itemId: Ectopowder
+          required: 1
+      results:
+        - weight: 1
+          description: The ancestors buried here give a nod to the party.
+          globalEffects:
+            - globalEffectId: Ancestral Nod
+              duration: 1800
+
+    - name: Dig It Up
+      results:
+        - weight: 5
+          description: The rumbling settles, and the party finds some antiques buried with the ancient ones.
+          rewards:
+            - itemId: Ghost Peridot
+              min: 2
+              max: 3
+              chance: 100
+            - itemId: Gold Coin
+              min: 800
+              max: 1000
+              chance: 100
+            - itemId: Spirit Flesh
+              min: 2
+              max: 4
+              chance: 100
+        - weight: 5
+          description: The ancient ones smite the party for desecrating their graves!
+          globalEffects:
+            - globalEffectId: Haunted
+              duration: 1800
+
+    - name: Exorcise the Spirit
+      results:
+        - weight: 1
+          description: The ancient ones rise up to fight the party!
+          happeningId: Restless Spirits
+
+- id: 2133ec82-a5d5-4f7d-be37-f06e3201397a
+  name: Restless Spirits
+  kind: Fight
+  encounterId: Grave Exorcism
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0068'
+  onResolve: Remove
+
+- id: e8095ad4-23b1-4276-a42b-3abcedfe6541
+  name: The Miserable Mist
+  kind: Choice
+  description: The mire mist here is thicker than normal.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0031'
+  maps:
+    - CraggledMire
+  preferredTag: Blocker
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The mire mist thins.
+  prompt: The party enters a thick patch of mire mist.
+  options:
+    - name: Hire an Orc Guide
+      costs:
+        - itemId: Gold Coin
+          required: 400
+      results:
+        - weight: 1
+          description: The orc guides the party through the mire mist safely.
+          globalEffects:
+            - globalEffectId: Mire Guidance
+              duration: 1800
+
+    - name: Follow the Wisp
+      results:
+        - weight: 5
+          description: A glowing wisp guides the party through the mire mist.
+          globalEffects:
+            - globalEffectId: Wisp's Path
+              duration: 1800
+        - weight: 5
+          description: The glowing wisp guides the party right into the mire. Laughter is heard in the distance...
+          globalEffects:
+            - globalEffectId: Mire-soaked
+              duration: 1800
+
+    - name: Wait It Out
+      results:
+        - weight: 1
+          description: The party waits it out, but still manages to make a mistake navigating the mire.
+          globalEffects:
+            - globalEffectId: Mire-soaked
+              duration: 600
+
+- id: 886d0132-5ef4-4277-9a2d-3523e3cb2e8a
+  name: Parcilyte Pilgrims
+  kind: Choice
+  description: A pack of pilgrims are making a pilgrimage to the Shrine of Parcilyte.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0044'
+  maps:
+    - CraggledMire
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Craggleorc Bluff
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The pilgrimage has made it to the Shrine of Parcilyte.
+  prompt: There is a pack of pilgrims here that greet the party. How should the party respond?
+  options:
+    - name: Donate to the Pilgrims
+      costs:
+        - itemId: Gold Coin
+          required: 500
+      results:
+        - weight: 1
+          description: The donation is well-received, and the pilgrims impart Parcilyte's Favor on the party!
+          globalEffects:
+            - globalEffectId: Parcilyte's Favor
+              duration: 1800
+
+    - name: Join the Prayer
+      results:
+        - weight: 1
+          description: The pilgrims bless the party!
+          globalEffects:
+            - globalEffectId: Pilgrim's Blessing
+              duration: 900
+
+    - name: Rob the Pilgrims
+      results:
+        - weight: 1
+          description: The pilgrim guards step in to defend them!
+          happeningId: Pilgrim Guards
+
+- id: 882e4005-e5f3-4577-a9e0-6bdb0be8823b
+  name: Pilgrim Guards
+  kind: Fight
+  encounterId: Pilgrim Robbery
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0040'
+  onResolve: Remove
+
+- id: dc5fd598-94a8-4b9f-86c8-349ba98a0fd7
+  name: Screamchanter Seance
+  kind: Exchange
+  exchangeNodeId: Seance Offerings
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0044'
+  maps:
+    - CraggledMire
+  preferredTag: NearSettlement
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: An extraordinary amount of screaming can be heard in the mire!
+  leaveMessage: The screaming in the mire subsides.
+
+- id: a60f28cb-3648-4cc4-9a76-df029891e26f
+  name: Banshee's Lament
+  kind: Fight
+  encounterId: Lamenting Banshees
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0072'
+  maps:
+    - CraggledMire
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Ghostyard
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: The excessive wailing of banshees resounds throughout the mire!
+  leaveMessage: The banshee wailing subsides.
