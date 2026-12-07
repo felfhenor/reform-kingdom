@@ -3,6 +3,11 @@ import {
   achievementRunEarner,
   achievementRunMatches,
 } from '@helpers/achievement/achievement-run';
+import {
+  ACHIEVEMENT_ONE_TRICK_MIN_USES,
+  ACHIEVEMENT_ONE_TRICK_PERCENT,
+  ACHIEVEMENT_PACIFIST_HEALER_MIN_KILLS,
+} from '@helpers/config';
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import type {
   AchievementConditionCompleteRun,
@@ -109,36 +114,69 @@ describe('achievementRunMatches', () => {
     ).toBe(false);
   });
 
-  it('finds a one-trick hero, judging other skills apart from the fallback Attack', () => {
-    const run = (skillUses: Record<string, number>) =>
-      buildRunRecord({
-        party: [hero('a', { skillUses })],
-        stats: trackedStats,
-      });
+  const minUses = ACHIEVEMENT_ONE_TRICK_MIN_USES;
+  const topUses = Math.ceil((minUses * ACHIEVEMENT_ONE_TRICK_PERCENT) / 100);
 
-    const isOneTrick = (skillUses: Record<string, number>) =>
-      achievementRunMatches(run(skillUses), { heroFeat: 'OneTrick' });
+  it.each<[string, { skillUses: Record<string, number>; expected: boolean }]>([
+    [
+      'finds a one-trick hero at the threshold share of uses',
+      {
+        skillUses: { Attack: topUses, Fire: minUses - topUses },
+        expected: true,
+      },
+    ],
+    [
+      'judges other skills apart from the fallback Attack',
+      {
+        skillUses: {
+          Attack: minUses * 5,
+          Fire: topUses,
+          Ice: minUses - topUses,
+        },
+        expected: true,
+      },
+    ],
+    [
+      'rejects a top skill just under the threshold share',
+      {
+        skillUses: { Fire: topUses - 1, Ice: minUses - topUses + 1 },
+        expected: false,
+      },
+    ],
+    [
+      'rejects an even split even when Attack is set aside',
+      {
+        skillUses: { Attack: minUses, Fire: minUses, Ice: minUses },
+        expected: false,
+      },
+    ],
+    [
+      'rejects a single skill used too few times',
+      { skillUses: { Fire: minUses - 1 }, expected: false },
+    ],
+  ])('%s', (_title, { skillUses, expected }) => {
+    const run = buildRunRecord({
+      party: [hero('a', { skillUses })],
+      stats: trackedStats,
+    });
 
-    expect(isOneTrick({ Attack: 96, Fire: 4 })).toBe(true);
-    expect(isOneTrick({ Attack: 500, Fire: 96, Ice: 4 })).toBe(true);
-    expect(isOneTrick({ Attack: 60, Fire: 30, Ice: 10 })).toBe(false);
-    expect(isOneTrick({ Fire: 90, Ice: 10 })).toBe(false);
-    expect(isOneTrick({ Fire: 20 })).toBe(false);
+    expect(achievementRunMatches(run, { heroFeat: 'OneTrick' })).toBe(expected);
   });
 
-  it('finds a pacifist healer who still took lives', () => {
+  it('finds a pacifist healer who still took enough lives', () => {
     const run = (kills: number) =>
       buildRunRecord({
         party: [hero('a', { healing: 500, damageDealt: 100, kills })],
         stats: trackedStats,
       });
+    const minKills = ACHIEVEMENT_PACIFIST_HEALER_MIN_KILLS;
 
-    expect(achievementRunMatches(run(10), { heroFeat: 'PacifistHealer' })).toBe(
-      true,
-    );
-    expect(achievementRunMatches(run(2), { heroFeat: 'PacifistHealer' })).toBe(
-      false,
-    );
+    expect(
+      achievementRunMatches(run(minKills), { heroFeat: 'PacifistHealer' }),
+    ).toBe(true);
+    expect(
+      achievementRunMatches(run(minKills - 1), { heroFeat: 'PacifistHealer' }),
+    ).toBe(false);
   });
 
   it('skips hero feats on runs whose stats started late', () => {

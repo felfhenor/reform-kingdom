@@ -2,6 +2,7 @@ import {
   GOLD_PER_ELEMENT_RESIST_POINT,
   GOLD_PER_SKILL_STAT_BONUS_POINT,
   VALUE_MULTIPLIER_PER_ELEMENT,
+  VALUE_MULTIPLIER_PER_MONSTER_TYPE,
   VALUE_MULTIPLIER_PER_STAT,
 } from '@helpers/config';
 import { ensureAffix } from '@helpers/content/ensure-affix';
@@ -29,9 +30,13 @@ import type {
   EquipmentId,
   EquipmentItem,
   EquipmentItemId,
+  ItemContent,
   ItemId,
+  MonsterType,
+  StatBlock,
   TradeskillId,
 } from '@interfaces';
+import { sortBy } from 'es-toolkit/compat';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { buildEquipmentItem } from '@/testing/builders';
@@ -260,21 +265,52 @@ describe('Infusion Helper Functions', () => {
   });
 
   describe('infusionMaterialCost', () => {
-    // crystal grants +1 Strength; Strength's VALUE_MULTIPLIER_PER_STAT is 5, so 30g * 1 * 5 = 150g.
-    it('costs 30g per stat point, scaled by VALUE_MULTIPLIER_PER_STAT for the stat', () => {
-      expect(infusionMaterialCost(crystal.id)).toBe(150);
+    function costOf(overrides: Partial<ItemContent>): number {
+      seedContent([ensureItem({ ...plainMaterial, ...overrides })]);
+      return infusionMaterialCost(plainMaterial.id);
+    }
+
+    function statCost(stats: Partial<StatBlock>): number {
+      return costOf({ infusionStats: { ...defaultStats(), ...stats } });
+    }
+
+    // Weighted keys with the lowest and highest multiplier, so a missing weight changes the answer.
+    function cheapestAndDearest<K extends string>(
+      multipliers: Record<K, number>,
+    ): [K, K] {
+      const keys = sortBy(
+        Object.keys(multipliers) as K[],
+        (key) => multipliers[key],
+      );
+      return [keys[0], keys[keys.length - 1]];
+    }
+
+    // Rounding of the total allows each side to be off by up to half a gold.
+    const ROUNDING_SLACK = 1;
+
+    it('costs stat points linearly, scaled by VALUE_MULTIPLIER_PER_STAT for the stat', () => {
+      const [cheapStat, dearStat] = cheapestAndDearest(
+        VALUE_MULTIPLIER_PER_STAT,
+      );
+      const onePoint = statCost({ [dearStat]: 1 });
+
+      expect(onePoint).toBeGreaterThan(0);
+      expect(
+        Math.abs(statCost({ [dearStat]: 10 }) - 10 * onePoint),
+      ).toBeLessThanOrEqual(10 * ROUNDING_SLACK);
+      expect(onePoint).toBeGreaterThan(statCost({ [cheapStat]: 1 }));
     });
 
-    // Strength (x5) + Luck (x10): 30g * (1*5 + 2*10) = 30g * 25 = 750g.
     it('weights each stat independently when a material grants more than one', () => {
-      seedContent([
-        ensureItem({
-          ...crystal,
-          infusionStats: { ...crystal.infusionStats, Strength: 1, Luck: 2 },
-        }),
-      ]);
+      const [cheapStat, dearStat] = cheapestAndDearest(
+        VALUE_MULTIPLIER_PER_STAT,
+      );
+      const separate =
+        statCost({ [cheapStat]: 1 }) + statCost({ [dearStat]: 2 });
 
-      expect(infusionMaterialCost(crystal.id)).toBe(750);
+      expect(
+        Math.abs(statCost({ [cheapStat]: 1, [dearStat]: 2 }) - separate),
+      ).toBeLessThanOrEqual(ROUNDING_SLACK);
     });
 
     it.each([
@@ -314,14 +350,40 @@ describe('Infusion Helper Functions', () => {
       expect(infusionMaterialCost(plainMaterial.id)).toBe(expected);
     });
 
-    // fangShard grants +10 Beast damage; VALUE_MULTIPLIER_PER_MONSTER_TYPE.Beast is 5, GOLD_PER_MONSTER_TYPE_DAMAGE_POINT is 50: 50 * 10 * 5 = 2500g.
-    it('costs GOLD_PER_MONSTER_TYPE_DAMAGE_POINT per point, scaled by VALUE_MULTIPLIER_PER_MONSTER_TYPE for the type', () => {
-      expect(infusionMaterialCost(fangShard.id)).toBe(2500);
+    it('costs monster-type damage per point, scaled by VALUE_MULTIPLIER_PER_MONSTER_TYPE for the type', () => {
+      const [cheapType, dearType] = cheapestAndDearest(
+        VALUE_MULTIPLIER_PER_MONSTER_TYPE,
+      );
+      const damageCost = (damage: Partial<Record<MonsterType, number>>) =>
+        costOf({
+          infusionMonsterTypeDamage: {
+            ...defaultMonsterTypeDamageBonus(),
+            ...damage,
+          },
+        });
+      const onePoint = damageCost({ [dearType]: 1 });
+
+      expect(onePoint).toBeGreaterThan(0);
+      expect(
+        Math.abs(damageCost({ [dearType]: 10 }) - 10 * onePoint),
+      ).toBeLessThanOrEqual(10 * ROUNDING_SLACK);
+      expect(onePoint).toBeGreaterThan(damageCost({ [cheapType]: 1 }));
     });
 
-    // woodShard grants +1 Woodworking yield; GOLD_PER_GATHER_YIELD_POINT is 200, no per-tradeskill weighting: 200 * 1 = 200g.
-    it('costs GOLD_PER_GATHER_YIELD_POINT per point of GatherYield value, unweighted', () => {
-      expect(infusionMaterialCost(woodShard.id)).toBe(200);
+    it('costs GatherYield per point of value, unweighted by tradeskill', () => {
+      const yieldCost = (tradeskillId: string, value: number) =>
+        costOf({
+          infusionGatherYieldBonuses: [
+            { tradeskillId: tradeskillId as TradeskillId, value },
+          ],
+        });
+      const onePoint = yieldCost('Woodworking', 1);
+
+      expect(onePoint).toBeGreaterThan(0);
+      expect(yieldCost('Blacksmithing', 1)).toBe(onePoint);
+      expect(
+        Math.abs(yieldCost('Woodworking', 10) - 10 * onePoint),
+      ).toBeLessThanOrEqual(10 * ROUNDING_SLACK);
     });
   });
 

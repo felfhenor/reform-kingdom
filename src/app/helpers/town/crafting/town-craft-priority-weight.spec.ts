@@ -1,7 +1,6 @@
 import {
   TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT,
   TOWN_PRIORITY_WEIGHT_PER_FAILURE,
-  TOWN_SPECIALTY_COMMISSION_WEIGHT_PER_FAILURE,
   TOWN_SPECIALTY_FAILURE_HOLD_THRESHOLD,
   TOWN_SPECIALTY_FAILURE_HOLD_WEIGHT_PENALTY,
 } from '@helpers/config';
@@ -87,15 +86,14 @@ beforeEach(() => {
 
 describe('townItemPriorityWeight', () => {
   it('raises the weight of a struggling recipes materials with each failure, up to the cap', () => {
-    expect(townItemPriorityWeight(struggling(4, ring), cactspine)).toBe(
-      weightAt(4),
-    );
-    expect(
-      townItemPriorityWeight(
-        struggling(TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT + 50, ring),
-        cactspine,
-      ),
-    ).toBe(weightAt(TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT));
+    const at = (failures: number) =>
+      townItemPriorityWeight(struggling(failures, ring), cactspine);
+    const cap = TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT;
+
+    expect(at(1)).toBeGreaterThan(1);
+    expect(at(2)).toBeGreaterThan(at(1));
+    expect(at(cap)).toBeGreaterThan(at(cap - 1));
+    expect(at(cap + 50)).toBe(at(cap));
   });
 
   it('stays neutral for unneeded materials, untouched recipes and recipes gone from content', () => {
@@ -213,16 +211,23 @@ describe('townCommissionPriorityWeight', () => {
   }
 
   it('boosts an offer feeding a struggling recipe without a cap, whatever its own weight', () => {
-    const failures = TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT * 100;
-    const priority = struggling(failures, ring);
+    const cap = TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT;
     const linked = offer(ring.id);
-    const dominance =
-      1 + TOWN_SPECIALTY_COMMISSION_WEIGHT_PER_FAILURE * failures;
-
-    expect(townCommissionPriorityWeight(priority, linked, 1)).toBe(dominance);
-    expect(townCommissionPriorityWeight(priority, linked, 5) * 5).toBeCloseTo(
-      dominance,
+    const linkedAt = (failures: number, offerWeight = 1) =>
+      townCommissionPriorityWeight(
+        struggling(failures, ring),
+        linked,
+        offerWeight,
+      );
+    const materialOnly = townCommissionPriorityWeight(
+      struggling(cap * 10, ring),
+      offer('x' as RecipeId, cactspine),
+      1,
     );
+
+    expect(linkedAt(cap * 10)).toBeGreaterThan(materialOnly);
+    expect(linkedAt(cap * 10)).toBeGreaterThan(linkedAt(cap));
+    expect(linkedAt(cap * 10, 5) * 5).toBeCloseTo(linkedAt(cap * 10));
   });
 
   it('otherwise follows the weight of the materials it asks for', () => {

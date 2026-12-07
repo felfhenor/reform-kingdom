@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import { t } from '@helpers/i18n/i18n';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import {
   tradeArmoryHasRoom,
@@ -44,8 +45,8 @@ describe('tradeCommit', () => {
     expect(await tradeCommit(() => 'vanished')).toBe(false);
 
     expect(notifications.map((n) => n.message)).toEqual([
-      'Your armory is full.',
-      'That item has disappeared from the shop.',
+      t('trade.failure.armoryFull'),
+      t('trade.failure.vanished'),
     ]);
   });
 });
@@ -58,7 +59,7 @@ describe('tradeArmoryHasRoom', () => {
     expect(tradeArmoryHasRoom(1)).toBe(true);
     expect(tradeArmoryHasRoom(Number.MAX_SAFE_INTEGER)).toBe(false);
     expect(notifications.map((n) => n.message)).toEqual([
-      'Your armory is full.',
+      t('trade.failure.armoryFull'),
     ]);
   });
 });
@@ -130,7 +131,9 @@ describe('tradeLog', () => {
   it('omits the price clause when there is no price', () => {
     tradeLog('Larsia', 'claimed', [{ html: 'a thing' }], [undefined]);
 
-    expect(combatLog()[0].message).toBe('You claimed a thing.');
+    expect(combatLog()[0].message).toBe(
+      t('trade.claimed', { goods: 'a thing' }),
+    );
   });
 
   it('logs nothing when no goods resolve', () => {

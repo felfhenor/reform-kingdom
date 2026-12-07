@@ -1,19 +1,11 @@
-import type * as RngHelper from '@helpers/rng';
-import { describe, expect, it, vi } from 'vitest';
-
-vi.mock('@helpers/rng', async (importOriginal) => {
-  const actual = await importOriginal<typeof RngHelper>();
-  return { ...actual, rngChoiceWeighted: vi.fn(actual.rngChoiceWeighted) };
-});
-
 import { ensureEncounterRandom } from '@helpers/content/ensure-encounternode';
 import { generateEncounterRandomFights } from '@helpers/encounter/encounter-random-generate';
-import { rngChoiceWeighted } from '@helpers/rng';
 import type {
   EncounterRandomContent,
   EncounterRandomId,
   MonsterId,
 } from '@interfaces';
+import { describe, expect, it } from 'vitest';
 
 const slime = { monsterId: 'Slime' as MonsterId, weight: 3 };
 
@@ -46,23 +38,27 @@ describe('generateEncounterRandomFights', () => {
     expect(fight.monsters).toHaveLength(6);
   });
 
-  it('picks each monster from the pool by its weight', () => {
-    const goblin = { monsterId: 'Goblin' as MonsterId, weight: 1 };
-    const content = shrine({
-      encounterRange: { min: 1, max: 1 },
-      combatantRange: { min: 2, max: 2 },
-      creaturePool: [slime],
-    });
+  it.each([
+    [
+      'never picks a weight-0 monster',
+      { goblinWeight: 0, slimeWeight: 3, only: 'Slime' },
+    ],
+    [
+      'picks only the weighted monster',
+      { goblinWeight: 1, slimeWeight: 0, only: 'Goblin' },
+    ],
+  ])('%s', (_title, { goblinWeight, slimeWeight, only }) => {
+    const pool = [
+      { monsterId: 'Goblin' as MonsterId, weight: goblinWeight },
+      { ...slime, weight: slimeWeight },
+    ];
 
-    expect(generateEncounterRandomFights(content)[0].monsters).toEqual([
-      { monsterId: 'Slime' },
-      { monsterId: 'Slime' },
-    ]);
+    const picked = generateEncounterRandomFights(
+      shrine({ creaturePool: pool }),
+    ).flatMap((fight) => fight.monsters.map((m) => m.monsterId));
 
-    generateEncounterRandomFights(shrine({ creaturePool: [goblin, slime] }));
-    const [pool, weightOf] = vi.mocked(rngChoiceWeighted).mock.lastCall!;
-    expect(pool).toEqual([goblin, slime]);
-    expect(weightOf(slime)).toBe(3);
+    expect(picked.length).toBeGreaterThan(0);
+    expect(new Set(picked)).toEqual(new Set([only]));
   });
 
   it('fills slots with UNKNOWN when the pool is empty', () => {

@@ -29,6 +29,7 @@ import type {
   EquipmentSkillId,
   TradeskillId,
 } from '@interfaces';
+import { AffixCountByRarity } from '@interfaces';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { buildEquipmentItem } from '@/testing/builders';
@@ -154,9 +155,24 @@ describe('rollAffixIds', () => {
     seedContent([strengthAffix, luckAffix]);
   });
 
-  it('rolls zero affixes for Common rarity', () => {
-    expect(rollAffixIds(gear('Common', 1))).toEqual([]);
-    expect(rngChoiceWeighted).not.toHaveBeenCalled();
+  it.each<[string, DropRarity]>([
+    ['rolls AffixCountByRarity affixes for Common rarity', 'Common'],
+    ['rolls AffixCountByRarity affixes for Uncommon rarity', 'Uncommon'],
+  ])('%s', (_title, rarity) => {
+    const prefixes = Array.from({ length: 5 }, (_, index) =>
+      ensureAffix({
+        id: `affix-prefix-${index}` as AffixId,
+        levelRequirement: 1,
+        family: `Prefix${index}`,
+        position: 'Prefix',
+      }),
+    );
+    seedContent(prefixes);
+    vi.mocked(rngChoiceWeighted).mockImplementation((pool) => pool[0]);
+
+    expect(rollAffixIds(gear(rarity, 1))).toHaveLength(
+      AffixCountByRarity[rarity],
+    );
   });
 
   it('keeps Curse-family affixes out of the pool when curses are disallowed', () => {
@@ -174,13 +190,6 @@ describe('rollAffixIds', () => {
     expect(vi.mocked(rngChoiceWeighted).mock.calls[0][0]).toEqual([
       strengthAffix,
     ]);
-  });
-
-  it('rolls one affix for Uncommon rarity', () => {
-    vi.mocked(rngChoiceWeighted).mockReturnValueOnce(strengthAffix);
-
-    expect(rollAffixIds(gear('Uncommon', 1))).toEqual([strengthAffix.id]);
-    expect(rngChoiceWeighted).toHaveBeenCalledTimes(1);
   });
 
   it('excludes an already-rolled family from subsequent rolls', () => {
@@ -275,11 +284,12 @@ describe('affixCanRollOn', () => {
 
 describe('affixRollWeight', () => {
   it('boosts flux-only affixes only on a reforge', () => {
-    expect(affixRollWeight(fluxAffix, false)).toBe(3);
-    expect(affixRollWeight(fluxAffix, true)).toBe(15);
-    expect(
-      affixRollWeight(ensureAffix({ ...fluxAffix, fluxOnly: false }), true),
-    ).toBe(3);
+    const plainAffix = ensureAffix({ ...fluxAffix, fluxOnly: false });
+    const dropWeight = affixRollWeight(fluxAffix, false);
+
+    expect(affixRollWeight(fluxAffix, true)).toBeGreaterThan(dropWeight);
+    expect(affixRollWeight(plainAffix, true)).toBe(dropWeight);
+    expect(affixRollWeight(plainAffix, false)).toBe(dropWeight);
   });
 });
 

@@ -1,6 +1,4 @@
 // @vitest-environment jsdom
-vi.mock('@helpers/town/town-visit');
-
 import { ffModalCloseAll, ffModalOpen } from '@felfhenor/ui/core';
 import { ensureTown } from '@helpers/content/ensure-town';
 import {
@@ -13,11 +11,13 @@ import {
   setGamePlayView,
   townOpen,
 } from '@helpers/engine/ui';
-import { townMarkVisited } from '@helpers/town/town-visit';
+import { worldTownsState } from '@helpers/state-game';
+import { isTownVisited } from '@helpers/town/town-visit';
 import type { TownId, WorldNodeEntry } from '@interfaces';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import { seedContent } from '@/testing/content';
+import { inTick, seedGamestate } from '@/testing/gamestate';
 
 function node(nodeName: string): WorldNodeEntry {
   return {
@@ -73,7 +73,6 @@ describe('townOpen', () => {
   beforeEach(() => {
     ffModalCloseAll();
     setGamePlayView('world');
-    vi.clearAllMocks();
   });
 
   it('sets the active town node and switches to the town view', () => {
@@ -87,18 +86,20 @@ describe('townOpen', () => {
 
   it('marks the town visited when the node resolves to a town', () => {
     seedContent([larsia]);
+    seedGamestate();
 
-    townOpen(node('Larsia'));
+    inTick(() => townOpen(node('Larsia')));
 
-    expect(townMarkVisited).toHaveBeenCalledWith('larsia');
+    expect(isTownVisited(larsia.id)).toBe(true);
   });
 
   it('does not mark a visit when the node has no town content', () => {
     seedContent([larsia]);
+    const before = seedGamestate().world.towns;
 
-    townOpen(node('Field Ruins'));
+    inTick(() => townOpen(node('Field Ruins')));
 
-    expect(townMarkVisited).not.toHaveBeenCalled();
+    expect(worldTownsState()).toBe(before);
     expect(gamePlayView()).toBe('town');
   });
 });

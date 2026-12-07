@@ -6,6 +6,11 @@ vi.mock('@helpers/rng', async (importOriginal) => {
   return { ...actual, rngNumberRange: vi.fn(actual.rngNumberRange) };
 });
 
+import {
+  REGION_GEAR_DROP_LEVELS_ABOVE,
+  REGION_GEAR_DROP_LEVELS_BELOW,
+  REGION_MATERIAL_DROP_COST_FRACTION,
+} from '@helpers/config';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
@@ -78,6 +83,10 @@ beforeEach(() => {
           developTime: 1,
           costs: [{ itemId: ingot, required: 30 }],
         }),
+        ensureShrineLevel({
+          developTime: 1,
+          costs: [{ itemId: ingot, required: 10 }],
+        }),
       ],
     }),
   ]);
@@ -85,13 +94,17 @@ beforeEach(() => {
 });
 
 describe('regionGearCandidates', () => {
-  it('keeps gear from 2 levels under to 5 over its requirement', () => {
+  it('keeps gear from REGION_GEAR_DROP_LEVELS_BELOW under to REGION_GEAR_DROP_LEVELS_ABOVE over its requirement', () => {
     const ids = (level: number) =>
       regionGearCandidates('Hills', level).map((equipment) => equipment.id);
-    expect(ids(1)).toEqual(['low']);
-    expect(ids(8)).toEqual(['low']);
-    expect(ids(9)).toEqual([]);
-    expect(ids(18)).toEqual(['high']);
+    const lowest = 3 - REGION_GEAR_DROP_LEVELS_BELOW;
+    const highest = 3 + REGION_GEAR_DROP_LEVELS_ABOVE;
+
+    expect(ids(lowest - 1)).toEqual([]);
+    expect(ids(lowest)).toEqual(['low']);
+    expect(ids(highest)).toEqual(['low']);
+    expect(ids(highest + 1)).toEqual([]);
+    expect(ids(20 - REGION_GEAR_DROP_LEVELS_BELOW)).toEqual(['high']);
   });
 });
 
@@ -127,8 +140,12 @@ describe('rollRegionMaterialDrop', () => {
       state.globalEffectSums.regionMaterialDropChance = 10;
     });
     vi.mocked(rngNumberRange).mockReturnValueOnce(9);
+    // Shrine costs are 30 and 10; only the 30 sizes the drop.
+    const quantity = Math.round(30 * REGION_MATERIAL_DROP_COST_FRACTION);
+
+    expect(quantity).toBeGreaterThan(1);
     expect(rollRegionMaterialDrop('Hills', 1)).toEqual([
-      { kind: 'Item', itemId: ingot, quantity: 3 },
+      { kind: 'Item', itemId: ingot, quantity },
     ]);
   });
 });
@@ -142,6 +159,6 @@ describe('regionMaterialWeights', () => {
     });
     expect(
       Object.fromEntries(regionMaterialWeights([home('ingot'), home('rare')])),
-    ).toEqual({ ingot: 30, rare: 15 });
+    ).toEqual({ ingot: 40, rare: 20 });
   });
 });

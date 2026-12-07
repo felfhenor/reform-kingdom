@@ -9,8 +9,6 @@ import {
   RAID_BASE_WARNING_TICKS,
   RAID_CHECK_INTERVAL_TICKS,
   RAID_COOLDOWN_TICKS,
-  RAID_WARNING_TICKS_PER_MAP_HOP,
-  RAID_WARNING_TICKS_PER_REPUTATION_TIER,
 } from '@helpers/config';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureTown } from '@helpers/content/ensure-town';
@@ -81,6 +79,11 @@ function tick() {
   return inTick(townRaidProcessTick);
 }
 
+function warningTicks(): number {
+  tick();
+  return (townState().raidEngageWindowExpiresAtTick ?? now) - now;
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   seedContent([larsia, raidEffect]);
@@ -109,16 +112,18 @@ describe('townRaidProcessTick', () => {
   });
 
   it('gives a more trusted town a longer warning', () => {
+    seedTown();
+    const neutral = warningTicks();
+
     seedTown({ reputation: TOWN_REPUTATION_THRESHOLDS[1] });
 
-    tick();
-
-    expect(townState().raidEngageWindowExpiresAtTick).toBe(
-      now + RAID_BASE_WARNING_TICKS + RAID_WARNING_TICKS_PER_REPUTATION_TIER,
-    );
+    expect(warningTicks()).toBeGreaterThan(neutral);
   });
 
   it('gives a town further from the Duchy a longer warning', () => {
+    seedTown();
+    const noHops = warningTicks();
+
     seedWorldNodes([
       { name: 'Duchy', type: 'Kingdom', mapName: 'Carrina', x: 1 },
       {
@@ -144,11 +149,7 @@ describe('townRaidProcessTick', () => {
     ]);
     seedTown();
 
-    tick();
-
-    expect(townState().raidEngageWindowExpiresAtTick).toBe(
-      now + RAID_BASE_WARNING_TICKS + RAID_WARNING_TICKS_PER_MAP_HOP,
-    );
+    expect(warningTicks()).toBeGreaterThan(noHops);
   });
 
   it('loses an undefended raid once its warning runs out, and not before', () => {

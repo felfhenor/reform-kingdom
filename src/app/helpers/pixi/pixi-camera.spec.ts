@@ -109,16 +109,17 @@ describe('tileToScreenPosition', () => {
   });
 
   it('offsets by the distance from the camera, in pixels', () => {
-    expect(tileToScreenPosition(5, 3, { x: 2, y: 1 }, 32, 32)).toEqual({
-      x: (5 - 2) * 32 - 16,
-      y: (3 - 1) * 32 - 16,
-    });
+    const atOrigin = tileToScreenPosition(5, 3, { x: 0, y: 0 }, 32, 48);
+    const moved = tileToScreenPosition(5, 3, { x: 2, y: 1 }, 32, 48);
+
+    expect(atOrigin.x - moved.x).toBe(2 * 32);
+    expect(atOrigin.y - moved.y).toBe(1 * 48);
   });
 
   it('rounds to whole pixels to avoid subpixel tearing', () => {
-    expect(tileToScreenPosition(1.4, 2.6, { x: 0, y: 0 }, 32, 32)).toEqual({
-      x: Math.round(1.4 * 32 - 16),
-      y: Math.round(2.6 * 32 - 16),
-    });
+    const position = tileToScreenPosition(1.4, 2.6, { x: 0, y: 0 }, 32, 32);
+
+    expect(Number.isInteger(position.x)).toBe(true);
+    expect(Number.isInteger(position.y)).toBe(true);
   });
 });

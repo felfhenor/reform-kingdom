@@ -445,9 +445,11 @@ describe('travelBeginDeathsDoor', () => {
   });
 
   it('applies the minimum when already on the home map', () => {
-    die((state) => (state.world.currentLocation = at(3)));
+    vi.mocked(mapHopsBetween).mockImplementation((from, to) =>
+      from === to ? 0 : 3,
+    );
 
-    expect(mapHopsBetween).toHaveBeenCalledWith('Carrina', 'Carrina');
+    die((state) => (state.world.currentLocation = at(3)));
 
     expect(deathsDoorTicks()).toBe(DEATHS_DOOR_MINIMUM_SECONDS);
   });

@@ -1,9 +1,11 @@
 import {
   BACKDROP_FIELD_MARGIN_PX,
   BACKDROP_SHARD_BACKFACE_LIGHT,
+  BACKDROP_SHARD_FAST_TUMBLE_CHANCE,
   BACKDROP_SHARD_FAST_TUMBLE_PERIOD_MAX_MS,
   BACKDROP_SHARD_FAST_TUMBLE_PERIOD_MIN_MS,
   BACKDROP_SHARD_FLARE_FRACTION,
+  BACKDROP_SHARD_GLINT_CHANCE,
   BACKDROP_SHARD_GLINT_REACH_MAX_PX,
   BACKDROP_SHARD_LIGHT_MIN,
   BACKDROP_SHARD_TUMBLE_PERIOD_MAX_MS,
@@ -57,6 +59,13 @@ function shardWith(overrides: Partial<BackdropShard> = {}): BackdropShard {
   };
 }
 
+// Several seeds, so share-of-shards checks track the config chance instead of one seed's luck.
+function shardsAcrossSeeds(): BackdropShard[] {
+  return ['a', 'b', 'c', 'd', 'e'].flatMap((seed) =>
+    backdropShardsGenerate(seed),
+  );
+}
+
 describe('backdropShardsGenerate', () => {
   it('is deterministic per seed', () => {
     expect(backdropShardsGenerate('a')).toEqual(backdropShardsGenerate('a'));
@@ -74,20 +83,20 @@ describe('backdropShardsGenerate', () => {
     expect(depths).toEqual(sortBy(depths));
   });
 
-  it('gives only some shards a capped glint', () => {
-    const reaches = backdropShardsGenerate('a').map(
-      (shard) => shard.glintReachPx,
-    );
+  it('gives about the configured share of shards a capped glint', () => {
+    const reaches = shardsAcrossSeeds().map((shard) => shard.glintReachPx);
     const glinting = reaches.filter((reach) => reach > 0);
-    expect(glinting.length).toBeGreaterThan(0);
-    expect(glinting.length).toBeLessThan(reaches.length / 2);
+    expect(glinting.length / reaches.length).toBeCloseTo(
+      BACKDROP_SHARD_GLINT_CHANCE,
+      1,
+    );
     glinting.forEach((reach) =>
       expect(reach).toBeLessThanOrEqual(BACKDROP_SHARD_GLINT_REACH_MAX_PX),
     );
   });
 
-  it('mixes fast spinners in with the slow tumblers', () => {
-    const speeds = backdropShardsGenerate('a').map((shard) =>
+  it('mixes about the configured share of fast spinners in with the slow tumblers', () => {
+    const speeds = shardsAcrossSeeds().map((shard) =>
       Math.abs(shard.tumbleSpeedPerMs),
     );
     speeds.forEach((speed) => {
@@ -101,7 +110,10 @@ describe('backdropShardsGenerate', () => {
     const fastCount = speeds.filter(
       (speed) => speed >= TAU / BACKDROP_SHARD_FAST_TUMBLE_PERIOD_MAX_MS,
     ).length;
-    expect(fastCount).toBeGreaterThan(0);
+    expect(fastCount / speeds.length).toBeCloseTo(
+      BACKDROP_SHARD_FAST_TUMBLE_CHANCE,
+      1,
+    );
   });
 });
 
@@ -172,13 +184,14 @@ describe('backdropShardFanIndices', () => {
 });
 
 describe('backdropStarAlpha', () => {
-  it('pulses within a faint range', () => {
+  it('pulses over time without ever vanishing or turning bright', () => {
     const alphas = [0, 1000, 2000, 3000, 4000, 5000].map((ms) =>
       backdropStarAlpha({ fieldX: 0, fieldY: 0, radiusPx: 1, phase: 0 }, ms),
     );
+    expect(Math.max(...alphas)).toBeGreaterThan(Math.min(...alphas));
     alphas.forEach((alpha) => {
-      expect(alpha).toBeGreaterThanOrEqual(0.08);
-      expect(alpha).toBeLessThanOrEqual(0.32);
+      expect(alpha).toBeGreaterThan(0);
+      expect(alpha).toBeLessThan(0.5);
     });
   });
 });

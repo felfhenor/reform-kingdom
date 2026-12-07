@@ -155,7 +155,11 @@ describe('edict scoring', () => {
     ]);
 
     expect(fragments).toBe(2);
-    expect(edictScoreMultiplier(fragments)).toBeCloseTo(1.2);
+    expect(edictScoreMultiplier(0)).toBe(1);
+    expect(edictScoreMultiplier(fragments)).toBeGreaterThan(
+      edictScoreMultiplier(1),
+    );
+    expect(edictScoreMultiplier(1)).toBeGreaterThan(1);
   });
 
   it('never drops the multiplier below its floor', () => {

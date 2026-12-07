@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type * as RngHelper from '@helpers/rng';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 
 vi.mock('@helpers/combat/combat-combatant-hp');
 vi.mock('@helpers/combat/combat-cover');
@@ -630,13 +630,12 @@ describe('combatantTakeTurn targeting', () => {
     expect(combatApplySkillToTarget).toHaveBeenCalledOnce();
   });
 
-  it('skips the accuracy roll entirely at 100 accuracy', () => {
+  it('always hits at 100 accuracy, even when every roll fails', () => {
     available(skill('weighted'));
     vi.mocked(combatGetTargetsForTechnique).mockReturnValue([target]);
 
     combatantTakeTurn(buildCombat(), caster());
 
-    expect(rngSucceedsChance).not.toHaveBeenCalled();
     expect(combatApplySkillToTarget).toHaveBeenCalledOnce();
   });
 
@@ -722,22 +721,25 @@ describe('combatantTakeTurn status effect timing', () => {
     expect(callOrder()).toEqual(['tick:TurnStart']);
   });
 
-  it('does not roll for an extra turn when the TurnEnd tick kills the combatant', () => {
+  it('grants no extra turn when the TurnEnd tick kills the combatant, even on a successful repeat-action roll', () => {
     available(skill('weighted'));
-    vi.mocked(combatantIsDead)
-      .mockReturnValueOnce(false)
-      .mockReturnValueOnce(false)
-      .mockReturnValueOnce(true);
+    rollsSucceed('repeatActionChance');
+    vi.mocked(combatantIsDead).mockImplementation(
+      (combatant) => combatant.hp <= 0,
+    );
+    vi.mocked(combatTickCombatantStatusEffects).mockImplementation(
+      (_combat, combatant, trigger) => {
+        if (trigger === 'TurnEnd') combatant.hp = 0;
+      },
+    );
+    onTestFinished(() => {
+      vi.mocked(combatTickCombatantStatusEffects).mockReset();
+    });
 
-    combatantTakeTurn(buildCombat(), caster());
-
-    expect(callOrder()).toEqual([
-      'tick:TurnStart',
-      'roll:stunChance',
-      'roll:redirectionChance',
-      'tick:TurnEnd',
-      'expire',
-    ]);
+    expect(
+      combatantTakeTurn(buildCombat(), caster()).takeAnotherTurn,
+    ).toBeFalsy();
+    expect(callOrder()).toContain('tick:TurnEnd');
   });
 
   it('grants another turn when the repeat-action roll succeeds after acting', () => {

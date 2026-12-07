@@ -1,6 +1,7 @@
 import type {
   AffixId,
   Character,
+  EquipmentContent,
   EquipmentId,
   EquipmentItem,
   EquipmentItemId,
@@ -81,10 +82,6 @@ describe('reforge', () => {
     strengthAffix,
   ];
 
-  // Rare, level 10: 10 * 25 * 3 gold, 2 flux.
-  const spearCost = 750;
-  const spearFlux = 2;
-
   let itemCounter = 0;
   function spearItem(overrides: Partial<EquipmentItem> = {}): EquipmentItem {
     return buildEquipmentItem(rareSpear.id, {
@@ -92,6 +89,10 @@ describe('reforge', () => {
       ...overrides,
     });
   }
+
+  seedContent(content);
+  const [{ required: spearCost }, { required: spearFlux }] =
+    equipmentItemReforgeCost(spearItem());
 
   function stateWith(
     armory: EquipmentItem[],
@@ -116,11 +117,36 @@ describe('reforge', () => {
   });
 
   describe('equipmentItemReforgeCost', () => {
+    function costOf(overrides: Partial<EquipmentContent>) {
+      const variant = ensureEquipment({
+        ...rareSpear,
+        id: 'spear-variant' as EquipmentId,
+        ...overrides,
+      });
+      seedContent([...content, variant]);
+      const [goldCost, fluxCost] = equipmentItemReforgeCost(
+        buildEquipmentItem(variant.id),
+      );
+      return { goldCost, fluxCost };
+    }
+
     it('scales gold by level and rarity and adds rarity-based flux', () => {
-      expect(equipmentItemReforgeCost(spearItem())).toEqual([
-        { itemId: gold.id, required: spearCost },
-        { itemId: flux.id, required: spearFlux },
-      ]);
+      const base = costOf({});
+      const doubleLevel = costOf({ levelRequirement: 20 });
+      const legendary = costOf({ rarity: 'Legendary' });
+
+      expect(base.goldCost.itemId).toBe(gold.id);
+      expect(base.fluxCost.itemId).toBe(flux.id);
+      expect(base.goldCost.required).toBeGreaterThan(0);
+      expect(base.fluxCost.required).toBeGreaterThan(0);
+      expect(doubleLevel.goldCost.required).toBe(2 * base.goldCost.required);
+      expect(doubleLevel.fluxCost.required).toBe(base.fluxCost.required);
+      expect(legendary.goldCost.required).toBeGreaterThan(
+        base.goldCost.required,
+      );
+      expect(legendary.fluxCost.required).toBeGreaterThan(
+        base.fluxCost.required,
+      );
     });
   });
 

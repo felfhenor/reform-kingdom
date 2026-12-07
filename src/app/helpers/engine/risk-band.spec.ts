@@ -1,3 +1,4 @@
+import { HIGH_RISK_LEVELS_ABOVE_PARTY } from '@helpers/config';
 import { riskBandForLevelRange } from '@helpers/engine/risk-band';
 import { describe, expect, it } from 'vitest';
 
@@ -28,8 +29,12 @@ describe('riskBandForLevelRange', () => {
     expect(riskBandForLevelRange(range, 10)).toBe(band);
   });
 
-  it('is exactly TooHigh at the 8-level boundary and High at 7', () => {
-    expect(riskBandForLevelRange({ min: 17, max: 17 }, 10)).toBe('High');
-    expect(riskBandForLevelRange({ min: 18, max: 18 }, 10)).toBe('TooHigh');
+  it('is High up to the hard cap above the party and TooHigh one level past it', () => {
+    const cap = 10 + HIGH_RISK_LEVELS_ABOVE_PARTY;
+
+    expect(riskBandForLevelRange({ min: cap, max: cap }, 10)).toBe('High');
+    expect(riskBandForLevelRange({ min: cap + 1, max: cap + 1 }, 10)).toBe(
+      'TooHigh',
+    );
   });
 });

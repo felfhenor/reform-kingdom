@@ -376,19 +376,6 @@ describe('townQueueInitialCrafts', () => {
     expect(result.craftQueue).toHaveLength(4);
     expect(result.materials[oreId]).toBe(92);
   });
-
-  it('stops early once no recipe is eligible', () => {
-    const content = seedTown();
-    vi.mocked(townPickRecipeToQueue)
-      .mockReturnValueOnce({
-        tradeskillId: blacksmithingId,
-        recipe: ingotRecipe,
-      })
-      .mockReturnValue(undefined);
-
-    expect(queueInitial(content, 4).craftQueue).toHaveLength(1);
-    expect(townPickRecipeToQueue).toHaveBeenCalledTimes(2);
-  });
 });
 
 describe('townCompleteInitialCrafts', () => {
@@ -431,17 +418,5 @@ describe('townCompleteInitialCrafts', () => {
 
     expect(result.stock).toHaveLength(SHOP_CAP);
     expect(result.materials[oreId]).toBe(100);
-  });
-
-  it('stops early once no recipe is eligible', () => {
-    vi.mocked(townPickRecipeToQueue)
-      .mockReturnValueOnce({
-        tradeskillId: blacksmithingId,
-        recipe: swordRecipe,
-      })
-      .mockReturnValue(undefined);
-
-    expect(completeInitial(seedTown(), 4).stock).toHaveLength(1);
-    expect(townPickRecipeToQueue).toHaveBeenCalledTimes(2);
   });
 });

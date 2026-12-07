@@ -9,6 +9,7 @@ import {
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureTown } from '@helpers/content/ensure-town';
 import {
+  ANALYZE_KILLS_BY_RARITY,
   bestiaryAnalyzedCount,
   bestiaryMonsters,
   isMonsterAnalyzed,
@@ -269,8 +270,8 @@ describe('monsterRecordAnalyze', () => {
 });
 
 describe('analysis by kills', () => {
-  it('analyzes a common monster on its 100th kill', () => {
-    seedGoblin({ kills: 98 });
+  it('analyzes a common monster on the kill that reaches its threshold', () => {
+    seedGoblin({ kills: ANALYZE_KILLS_BY_RARITY.Common - 2 });
 
     expect(inTick(() => monsterRecordKill(goblinId, 3))).toBe(false);
     expect(isMonsterAnalyzed(goblinId)).toBe(false);
@@ -278,13 +279,22 @@ describe('analysis by kills', () => {
     expect(isMonsterAnalyzed(goblinId)).toBe(true);
   });
 
-  it('analyzes a legendary monster on its first kill', () => {
+  it('analyzes a legendary monster at its own, lower kill threshold', () => {
     seedContent([
       ensureMonster({ id: goblinId, name: 'Goblin', rarity: 'Legendary' }),
     ]);
     seedGoblin();
+    const kills = ANALYZE_KILLS_BY_RARITY.Legendary;
 
-    expect(inTick(() => monsterRecordKill(goblinId, 3))).toBe(true);
+    const analyzedByKill = Array.from({ length: kills }, () =>
+      inTick(() => monsterRecordKill(goblinId, 3)),
+    );
+
+    expect(kills).toBeLessThan(ANALYZE_KILLS_BY_RARITY.Common);
+    expect(analyzedByKill).toEqual([
+      ...new Array<boolean>(kills - 1).fill(false),
+      true,
+    ]);
   });
 });
 
@@ -303,7 +313,10 @@ describe('syncBestiaryAnalyzed', () => {
 
   it('applies kill thresholds retroactively', () => {
     const synced = syncBestiaryAnalyzed({
-      [goblinId]: entry({ kills: 100, analyzed: false }),
+      [goblinId]: entry({
+        kills: ANALYZE_KILLS_BY_RARITY.Common,
+        analyzed: false,
+      }),
     });
 
     expect(synced[goblinId].analyzed).toBe(true);

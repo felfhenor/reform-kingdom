@@ -6,6 +6,7 @@ vi.mock('@helpers/rng', async (importOriginal) => {
   return { ...actual, rngNumberRange: vi.fn(actual.rngNumberRange) };
 });
 
+import { COMBAT_DROP_PITY_PERCENT_PER_MISS } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
@@ -44,9 +45,12 @@ function clear(): number {
   );
 }
 
+// Misses until three misses of pity lift the clam's chance past the roll.
+const landingRoll = clam.chance + 2.5 * COMBAT_DROP_PITY_PERCENT_PER_MISS;
+
 beforeEach(() => {
   seedGamestate();
-  vi.mocked(rngNumberRange).mockReturnValue(12);
+  vi.mocked(rngNumberRange).mockReturnValue(landingRoll);
 });
 
 describe('dropPityRollCompletionRewards', () => {

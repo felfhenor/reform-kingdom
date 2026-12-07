@@ -1,3 +1,8 @@
+import {
+  SKILL_TREE_MAX_COLUMN_LEVEL,
+  SKILL_TREE_SP_LEVEL_INTERVAL,
+  SKILL_TREE_STARTING_SP,
+} from '@helpers/config';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
@@ -99,11 +104,19 @@ beforeEach(() => {
 });
 
 describe('skillTreeEarnedSp', () => {
-  it('starts at 2, gains 1 every 2 levels and stops at level 50', () => {
-    expect(skillTreeEarnedSp(1)).toBe(2);
-    expect(skillTreeEarnedSp(3)).toBe(3);
-    expect(skillTreeEarnedSp(50)).toBe(26);
-    expect(skillTreeEarnedSp(99)).toBe(26);
+  it('starts at the starting SP, gains 1 per level interval and stops growing at the last column level', () => {
+    const interval = SKILL_TREE_SP_LEVEL_INTERVAL;
+    const capLevel = SKILL_TREE_MAX_COLUMN_LEVEL;
+
+    expect(skillTreeEarnedSp(1)).toBe(SKILL_TREE_STARTING_SP);
+    expect(skillTreeEarnedSp(interval)).toBe(SKILL_TREE_STARTING_SP);
+    expect(skillTreeEarnedSp(1 + interval)).toBe(SKILL_TREE_STARTING_SP + 1);
+    expect(skillTreeEarnedSp(capLevel)).toBeGreaterThan(
+      skillTreeEarnedSp(capLevel - interval),
+    );
+    expect(skillTreeEarnedSp(capLevel + 5 * interval)).toBe(
+      skillTreeEarnedSp(capLevel),
+    );
   });
 
   it('adds the per-level bonus for every level past 1, rounded down', () => {

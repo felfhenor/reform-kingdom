@@ -52,6 +52,8 @@ import {
 } from '@helpers/hero/character-progress';
 import { luckRollSucceeds } from '@helpers/hero/luck';
 import { travelBeginDeathsDoor } from '@helpers/hero/travel';
+import { t } from '@helpers/i18n/i18n';
+import { percentOf } from '@helpers/math';
 import { gamestate } from '@helpers/state-game';
 import { taskRecordEncounterClear } from '@helpers/task/task-progress';
 import { raidResolveVictory } from '@helpers/town/raid/town-raid-resolve';
@@ -661,13 +663,14 @@ describe('combatCheckIfOver', () => {
 
     it('lets the crows take materials before Deaths Door when a wipe loses materials', () => {
       const combat = lost();
+      const [stack, materialPercent] = [8, 50];
       seedGamestate((state) => {
         state.world.combat = combat;
-        state.globalEffectSums.wipeMaterialPercent = 50;
+        state.globalEffectSums.wipeMaterialPercent = materialPercent;
         state.globalEffectSums.wipeMaterialSelectionPercent = 50;
         state.materials['gold-coin' as ItemId] = { quantity: 50, foundAt: 1 };
-        state.materials[oreId] = { quantity: 8, foundAt: 1 };
-        state.materials['bark' as ItemId] = { quantity: 8, foundAt: 1 };
+        state.materials[oreId] = { quantity: stack, foundAt: 1 };
+        state.materials['bark' as ItemId] = { quantity: stack, foundAt: 1 };
         state.materials['crimson-lucre' as ItemId] = {
           quantity: 8,
           foundAt: 1,
@@ -680,10 +683,15 @@ describe('combatCheckIfOver', () => {
       expect(gamestate().materials['crimson-lucre' as ItemId]?.quantity).toBe(
         8,
       );
+      // A 50% selection of the two common stacks picks one, which loses the seeded percent.
       const commons = [oreId, 'bark' as ItemId].map(
-        (id) => gamestate().materials[id]?.quantity,
+        (id) => gamestate().materials[id]?.quantity ?? 0,
       );
-      expect(sortBy(commons)).toEqual([4, 8]);
+      expect(sortBy(commons)).toEqual([
+        stack - percentOf(stack, materialPercent),
+        stack,
+      ]);
+      expect(logMessages()).toContain(t('combatEnd.crowsPickThroughYour'));
       expect(travelBeginDeathsDoor).toHaveBeenCalled();
     });
   });

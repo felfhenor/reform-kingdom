@@ -25,6 +25,7 @@ import { gatherVfx$ } from '@helpers/engine/gather-vfx';
 import { partyGainXp } from '@helpers/hero/character-progress';
 import { luckRollSucceeds } from '@helpers/hero/luck';
 import { partyGatherYieldBonuses } from '@helpers/hero/party';
+import { t } from '@helpers/i18n/i18n';
 import {
   canEnterGatherNode,
   currentGatheringContent,
@@ -337,8 +338,9 @@ describe('gatheringProcessTick', () => {
       expect(luckRollSucceeds).toHaveBeenCalledTimes(1);
       expect(luckRollSucceeds).toHaveBeenCalledWith(40);
       expect(material(woodId)).toBe(4);
-      expect(combatLog()[0].message).toContain('Bram');
-      expect(combatLog()[0].message).toContain('luck doubled the haul!');
+      expect(combatLog()[0].message).toBe(
+        t('gathering.sLuckDoubledThe', { name: 'Bram' }),
+      );
     });
   });
 

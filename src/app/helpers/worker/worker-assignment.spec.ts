@@ -22,6 +22,7 @@ import { defaultWorkerState } from '@helpers/worker/worker-progression';
 import type {
   GatheringId,
   ItemId,
+  PathNodeRule,
   RecipeId,
   TravelStep,
   WorkerContent,
@@ -118,14 +119,20 @@ describe('workerStaminaCostToNode / canWorkerReachNode', () => {
     expect(canWorkerReachNode(woods, 9999)).toBe(false);
   });
 
-  it('can route through other nodes for a display-only cost', () => {
-    workerStaminaCostToNode(woods, true, 'PassThrough');
-    expect(travelPathFrom).toHaveBeenCalledWith(
-      duchy,
-      woods,
-      true,
-      false,
-      'PassThrough',
+  it('routes around nodes except happenings by default, or through them for a display-only cost', () => {
+    const shortcut = path.slice(0, 1);
+    const routes: Partial<Record<PathNodeRule, TravelStep[]>> = {
+      AvoidExceptHappenings: path,
+      PassThrough: shortcut,
+    };
+    vi.mocked(travelPathFrom).mockImplementation(
+      (_from, _to, _teleport, _ignoreGate, nodeRule) =>
+        nodeRule ? routes[nodeRule] : undefined,
+    );
+
+    expect(workerStaminaCostToNode(woods)).toBe(tripCost());
+    expect(workerStaminaCostToNode(woods, true, 'PassThrough')).toBe(
+      travelPathBaseTotalTicks(shortcut, duchy),
     );
   });
 });
@@ -154,19 +161,19 @@ describe('workerGatherAssignmentIsValid', () => {
     expect(workerGatherAssignmentIsValid(workerId, 1, assignment)).toBe(false);
   });
 
-  it("routes with the worker's canUseTeleports flag", () => {
-    seedWorker({ canUseTeleports: false });
-    seedDiscovered();
-
-    workerGatherAssignmentIsValid(workerId, 1, assignment);
-
-    expect(travelPathFrom).toHaveBeenCalledWith(
-      duchy,
-      woods,
-      false,
-      false,
-      'AvoidExceptHappenings',
+  it("routes with the worker's canUseTeleports flag, around nodes except happenings", () => {
+    vi.mocked(travelPathFrom).mockImplementation(
+      (_from, _to, teleport, _ignoreGate, nodeRule) =>
+        !teleport && nodeRule === 'AvoidExceptHappenings' ? path : undefined,
     );
+    const stats = staminaFor(tripCost());
+
+    seedWorker({ ...stats, canUseTeleports: false });
+    seedDiscovered();
+    expect(workerGatherAssignmentIsValid(workerId, 1, assignment)).toBe(true);
+
+    seedWorker({ ...stats, canUseTeleports: true });
+    expect(workerGatherAssignmentIsValid(workerId, 1, assignment)).toBe(false);
   });
 });
 

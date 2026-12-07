@@ -11,7 +11,6 @@ vi.mock('@helpers/rng', async (importOriginal) => {
   };
 });
 
-import { TOWN_PRIORITY_WEIGHT_PER_FAILURE } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import {
   ensureGathering,
@@ -166,20 +165,19 @@ describe('townPickGatherAssignment', () => {
   });
 
   it('boosts materials a struggling specialty recipe needs', () => {
+    const weightOf = (itemId: ItemId) =>
+      offered().find((choice) => choice.itemId === itemId)?.weight ?? 0;
+    seedWorld();
+    townPickGatherAssignment(town, workerId, 1);
+    const [baseOre, baseWood] = [weightOf(ore), weightOf(wood)];
+
     seedWorld({
       specialtyPriority: [{ recipeId: oreRecipe.id, failureCount: 2 }],
     });
-
     townPickGatherAssignment(town, workerId, 1);
 
-    expect(offered()).toEqual([
-      {
-        nodeName: mine.name,
-        itemId: ore,
-        weight: 5 * (1 + TOWN_PRIORITY_WEIGHT_PER_FAILURE * 2),
-      },
-      { nodeName: woods.name, itemId: wood, weight: 3 },
-    ]);
+    expect(weightOf(ore)).toBeGreaterThan(baseOre);
+    expect(weightOf(wood)).toBe(baseWood);
   });
 
   it('fights only for monster drops the town caps and still needs', () => {

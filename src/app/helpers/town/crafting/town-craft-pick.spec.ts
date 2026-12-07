@@ -12,10 +12,7 @@ vi.mock('@helpers/rng', async (importOriginal) => {
 
 import {
   SPECIALTY_RECIPE_WEIGHT,
-  TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT,
-  TOWN_PRIORITY_WEIGHT_PER_FAILURE,
   TOWN_SPECIALTY_FAILURE_HOLD_THRESHOLD,
-  TOWN_SPECIALTY_FAILURE_HOLD_WEIGHT_PENALTY,
 } from '@helpers/config';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureTown } from '@helpers/content/ensure-town';
@@ -123,23 +120,19 @@ describe('townPickRecipeToQueue', () => {
   it('deprioritizes, without excluding, recipes needing a material held for a long-failing recipe', () => {
     const struggling = recipe('struggling', woodworking, petrifiwood);
     seedContent([ring, staff, blade, struggling, town]);
-    seedTown(
-      [
-        {
-          recipeId: struggling.id,
-          failureCount: TOWN_SPECIALTY_FAILURE_HOLD_THRESHOLD + 1,
-        },
-      ],
-      { [petrifiwood]: 100 },
-    );
+    const bladeWeight = (failureCount: number) => {
+      seedTown([{ recipeId: struggling.id, failureCount }], {
+        [petrifiwood]: 100,
+      });
+      townPickRecipeToQueue(town, (candidate) => candidate.id === blade.id);
+      return offered()['blade'];
+    };
 
-    townPickRecipeToQueue(town, (candidate) => candidate.id === blade.id);
+    // Both sides are past the material-weight cap, so only the hold differs.
+    const unheld = bladeWeight(TOWN_SPECIALTY_FAILURE_HOLD_THRESHOLD - 1);
+    const held = bladeWeight(TOWN_SPECIALTY_FAILURE_HOLD_THRESHOLD + 1);
 
-    const materialBoost =
-      1 +
-      TOWN_PRIORITY_WEIGHT_PER_FAILURE * TOWN_PRIORITY_MAX_FAILURES_FOR_WEIGHT;
-    expect(offered()['blade']).toBeCloseTo(
-      materialBoost * TOWN_SPECIALTY_FAILURE_HOLD_WEIGHT_PENALTY,
-    );
+    expect(held).toBeGreaterThan(0);
+    expect(held).toBeLessThan(unheld);
   });
 });

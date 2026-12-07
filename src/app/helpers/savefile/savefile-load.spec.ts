@@ -353,16 +353,19 @@ describe('savefileReplace', () => {
 
   it('waits for an in-flight tick before touching state', async () => {
     current(5);
-    vi.mocked(gameloopIsProcessing)
-      .mockReturnValueOnce(true)
-      .mockReturnValueOnce(true);
+    let ticksInFlight = 2;
+    let migratedMidTick: boolean | undefined;
+    vi.mocked(gameloopIsProcessing).mockImplementation(
+      () => ticksInFlight-- > 0,
+    );
+    vi.mocked(migrateGameState).mockImplementation(
+      () => (migratedMidTick = ticksInFlight >= 0),
+    );
 
     await savefileReplace(setupState(99), 'import');
 
-    expect(gameloopIsProcessing).toHaveBeenCalledTimes(3);
-    expect(
-      vi.mocked(gameloopIsProcessing).mock.invocationCallOrder[2],
-    ).toBeLessThan(vi.mocked(migrateGameState).mock.invocationCallOrder[0]);
+    expect(migratedMidTick).toBe(false);
+    expect(gamestate().clock.numTicks).toBe(99);
   });
 
   it('rolls back without migrating when the replacement needs a missing mod', async () => {

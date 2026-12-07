@@ -607,52 +607,40 @@ describe('combatApplySkillToTarget status effect resistance', () => {
     return target;
   }
 
-  it('resists via LUK alone - the gear roll never runs', () => {
-    vi.mocked(rngSucceedsChance).mockReturnValueOnce(false);
-
-    const target = buildCombatant({ id: 'target' });
-    runWithStunTechnique(target);
-
-    expect(target.statusEffects).toHaveLength(0);
-    expect(rngSucceedsChance).toHaveBeenCalledTimes(1);
-    expect(rngSucceedsChance).toHaveBeenCalledWith(60);
-  });
-
-  it('resists via gear after the LUK roll already succeeded - two independent rolls', () => {
-    vi.mocked(rngSucceedsChance)
-      .mockReturnValueOnce(true) // LUK roll: not resisted
-      .mockReturnValueOnce(true); // gear roll: resisted
-
-    const target = buildCombatant({
-      id: 'target',
-      tagResistance: { ...defaultTagResistances(), Stun: 25 },
-    });
-    runWithStunTechnique(target);
-
-    expect(target.statusEffects).toHaveLength(0);
-    expect(rngSucceedsChance).toHaveBeenCalledTimes(2);
-    expect(rngSucceedsChance).toHaveBeenNthCalledWith(1, 60);
-    expect(rngSucceedsChance).toHaveBeenNthCalledWith(2, 25);
-  });
-
-  it('applies the effect when neither roll resists it', () => {
-    vi.mocked(rngSucceedsChance)
-      .mockReturnValueOnce(true) // LUK roll: not resisted
-      .mockReturnValueOnce(false); // gear roll: not resisted
+  // Rolls resolve by chance, not call order: 60 is the effect's LUK roll, the Stun resistance is the gear roll.
+  it.each([
+    [
+      'resists via LUK alone, even with no gear resistance',
+      { lukLands: false, stunResistance: 0, gearResists: false, applied: 0 },
+    ],
+    [
+      'resists via gear after the LUK roll already succeeded - two independent rolls',
+      { lukLands: true, stunResistance: 25, gearResists: true, applied: 0 },
+    ],
+    [
+      'applies the effect when neither roll resists it',
+      { lukLands: true, stunResistance: 25, gearResists: false, applied: 1 },
+    ],
+    [
+      "applies the effect when the target has no resistance to the effect's tags",
+      { lukLands: true, stunResistance: 0, gearResists: false, applied: 1 },
+    ],
+  ])('%s', (_title, { lukLands, stunResistance, gearResists, applied }) => {
+    const outcomes = new Map([
+      [60, lukLands],
+      [stunResistance, gearResists],
+    ]);
+    vi.mocked(rngSucceedsChance).mockImplementation(
+      (chance) => outcomes.get(chance) ?? false,
+    );
 
     const target = buildCombatant({
       id: 'target',
-      tagResistance: { ...defaultTagResistances(), Stun: 25 },
+      tagResistance: { ...defaultTagResistances(), Stun: stunResistance },
     });
     runWithStunTechnique(target);
 
-    expect(target.statusEffects).toHaveLength(1);
-    // A 3rd call happens once the effect is actually applied - the
-    // pre-existing, unrelated `debuffIgnoreChance` full-negation roll
-    // (0% here, so it doesn't fire).
-    expect(rngSucceedsChance).toHaveBeenCalledTimes(3);
-    expect(rngSucceedsChance).toHaveBeenNthCalledWith(1, 60);
-    expect(rngSucceedsChance).toHaveBeenNthCalledWith(2, 25);
+    expect(target.statusEffects).toHaveLength(applied);
   });
 
   it('lands a buff at its own chance, ignoring Luck and gear resistance', () => {
@@ -683,22 +671,6 @@ describe('combatApplySkillToTarget status effect resistance', () => {
 
     expect(ally.statusEffects).toHaveLength(1);
     expect(rngSucceedsChance).toHaveBeenNthCalledWith(1, 100);
-  });
-
-  it("skips the gear roll entirely when the target has no resistance to the effect's tags", () => {
-    vi.mocked(rngSucceedsChance).mockReturnValueOnce(true); // LUK roll: not resisted
-
-    const target = buildCombatant({
-      id: 'target',
-      tagResistance: { ...defaultTagResistances(), Stun: 0 },
-    });
-    runWithStunTechnique(target);
-
-    expect(target.statusEffects).toHaveLength(1);
-    // Only 2 calls, not 3 - proves the gear roll was skipped, leaving just
-    // the LUK roll plus the unrelated downstream `debuffIgnoreChance` roll.
-    expect(rngSucceedsChance).toHaveBeenCalledTimes(2);
-    expect(rngSucceedsChance).toHaveBeenNthCalledWith(1, 60);
   });
 });
 

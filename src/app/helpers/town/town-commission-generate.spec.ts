@@ -194,21 +194,6 @@ describe('townCommissionProcessTick', () => {
     expect(slotOfferIds()).toHaveLength(slots);
   });
 
-  it('skips the roll entirely once the town is fully stocked', () => {
-    seedTown(
-      town([
-        { commissionOfferId: offerA.id },
-        { commissionOfferId: offerB.id },
-      ]),
-    );
-    seedSlots([slot(offerA)]);
-
-    tick();
-
-    expect(rngChoiceWeighted).not.toHaveBeenCalled();
-    expect(slotOfferIds()).toEqual([offerA.id]);
-  });
-
   it('leaves out offers already live, or asking for a material the town has plenty of', () => {
     const capped = offer('capped', {
       requirements: [

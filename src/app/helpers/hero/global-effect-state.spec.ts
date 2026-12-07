@@ -16,6 +16,12 @@ import {
   globalEffectSumsFor,
   recomputeGlobalEffectSums,
 } from '@helpers/hero/global-effect-state';
+import {
+  CombatStatDimension,
+  StatShorthand,
+  StatusEffectTagDimension,
+} from '@helpers/hero/stat-dimension';
+import { t } from '@helpers/i18n/i18n';
 import type {
   CollectibleId,
   EdictId,
@@ -23,6 +29,8 @@ import type {
   GlobalEffect,
   GlobalEffectEffect,
   GlobalEffectId,
+  I18nKey,
+  I18nParams,
   JobId,
   SeatBoonId,
   TradeskillId,
@@ -123,62 +131,121 @@ beforeEach(() => {
 });
 
 describe('globalEffectEffectsDescription', () => {
-  it('renders each effect as a comma-joined "Label: +N[%]" fragment', () => {
-    expect(
-      globalEffectEffectsDescription([
+  it('words each effect with its own text and values, comma-joined', () => {
+    const cases: [GlobalEffectEffect, I18nKey, I18nParams][] = [
+      [
         { effectType: 'GainStats', stat: 'Strength', value: 5 },
+        'globalEffect.GainStats',
+        { stat: StatShorthand.Strength, signed: '+5' },
+      ],
+      [
         { effectType: 'GainStatPercent', value: 25 },
+        'globalEffect.GainStatPercent',
+        { stat: t('globalEffect.anyStat'), percent: '+25%' },
+      ],
+      [
         { effectType: 'EnemyStatPercent', stat: 'Health', value: -10 },
+        'globalEffect.EnemyStatPercent',
+        { stat: StatShorthand.Health, percent: '-10%' },
+      ],
+      [
         { effectType: 'GainCombatStat', combatStat: 'reviveChance', value: 2 },
+        'globalEffect.GainCombatStat',
+        { combatStat: CombatStatDimension.label.reviveChance, value: 2 },
+      ],
+      [
         { effectType: 'GainCombatStat', combatStat: 'agroValue', value: 3 },
+        'globalEffect.GainCombatStatFlat',
+        { combatStat: CombatStatDimension.label.agroValue, value: 3 },
+      ],
+      [
         { effectType: 'GlobalXPGainMultiplier', value: 0.1 },
+        'globalEffect.GlobalXPGainMultiplier',
+        { percent100: '+10%' },
+      ],
+      [
         { effectType: 'GlobalGoldGainMultiplier', value: 0.2 },
+        'globalEffect.GlobalGoldGainMultiplier',
+        { percent100: '+20%' },
+      ],
+      [
         { effectType: 'DebuffResistance', value: 10 },
+        'globalEffect.DebuffResistance',
+        { value: 10 },
+      ],
+      [
         { effectType: 'DebuffResistanceTag', tag: 'Accuracy', value: 5 },
+        'globalEffect.DebuffResistanceTag',
+        { tag: StatusEffectTagDimension.label.Accuracy, value: 5 },
+      ],
+      [
         { effectType: 'GlobalCombatItemDropRateBoost', value: 15 },
+        'globalEffect.GlobalCombatItemDropRateBoost',
+        { percent: '+15%' },
+      ],
+      [
         { effectType: 'GlobalGatheringItemDropRateBoost', value: 20 },
+        'globalEffect.GlobalGatheringItemDropRateBoost',
+        { percent: '+20%' },
+      ],
+      [
         { effectType: 'GlobalGatheringItemDropAmountBoost', value: 2 },
+        'globalEffect.GlobalGatheringItemDropAmountBoost',
+        { signed: '+2' },
+      ],
+      [
         { effectType: 'GlobalGatheringItemFlatBoost', value: 1 },
+        'globalEffect.GlobalGatheringItemFlatBoost',
+        { signed: '+1' },
+      ],
+      [
         { effectType: 'GlobalArmorySizeBoost', value: 5 },
+        'globalEffect.GlobalArmorySizeBoost',
+        { value: 5 },
+      ],
+      [
         {
           effectType: 'GlobalTradeskillQueueSizeBoost',
           tradeskillId: jewelcrafting.id,
           value: 1,
         },
+        'globalEffect.GlobalTradeskillQueueSizeBoost',
+        { tradeskill: jewelcrafting.name, value: 1 },
+      ],
+      [
         {
           effectType: 'GlobalTradeskillQueueSizeBoost',
           tradeskillId: 'gone' as TradeskillId,
           value: 1,
         },
-        { effectType: 'GlobalOffPathTravelSpeedBoost', value: 0.1 },
-        { effectType: 'GlobalOnPathTravelSpeedBoost', value: 0.05 },
-        { effectType: 'GlobalDecreeClauseCapBoost', value: 1 },
-        { effectType: 'GlobalMonstersDropRegionGathering', value: 50 },
-      ]),
-    ).toBe(
+        'globalEffect.GlobalTradeskillQueueSizeBoost',
+        { tradeskill: t('globalEffect.unknownTradeskill'), value: 1 },
+      ],
       [
-        'Hero STR: +5',
-        'Hero stats: +25%',
-        'Enemy HP: -10%',
-        'Hero Revive Chance: +2%',
-        'Hero Aggro: +3',
-        'XP Gain: +10%',
-        'Gold Gain: +20%',
-        'All Debuff Resist: +10%',
-        'Accuracy Down Resist: +5%',
-        'Item Drop Chance: +15%',
-        'Lucky Gather Item Chance: +20%',
-        'Lucky Gather Items on Success: +2',
-        'Guaranteed Gather Items: +1',
-        'Armory Size: +5',
-        'Jewelcrafting Queue Size: +1',
-        'Unknown Tradeskill Queue Size: +1',
-        'Off-Path Travel Speed: +10%',
-        'On-Path Travel Speed: +5%',
-        'Decree Clause Cap: +1',
-        'Monsters: 50% chance to drop regional gathering materials',
-      ].join(', '),
-    );
+        { effectType: 'GlobalOffPathTravelSpeedBoost', value: 0.1 },
+        'globalEffect.GlobalOffPathTravelSpeedBoost',
+        { percent100: '+10%' },
+      ],
+      [
+        { effectType: 'GlobalOnPathTravelSpeedBoost', value: 0.05 },
+        'globalEffect.GlobalOnPathTravelSpeedBoost',
+        { percent100: '+5%' },
+      ],
+      [
+        { effectType: 'GlobalDecreeClauseCapBoost', value: 1 },
+        'globalEffect.GlobalDecreeClauseCapBoost',
+        { value: 1 },
+      ],
+      [
+        { effectType: 'GlobalMonstersDropRegionGathering', value: 50 },
+        'globalEffect.GlobalMonstersDropRegionGathering',
+        { value: 50 },
+      ],
+    ];
+
+    expect(
+      globalEffectEffectsDescription(cases.map(([effect]) => effect)),
+    ).toBe(cases.map(([, key, params]) => t(key, params)).join(', '));
   });
 
   it('words fractional skill points as one every N levels', () => {

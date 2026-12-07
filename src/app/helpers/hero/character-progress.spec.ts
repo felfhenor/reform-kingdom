@@ -97,10 +97,14 @@ beforeEach(() => {
 });
 
 describe('healingTicksForLevel', () => {
-  it('is the minimum plus a per-level amount for the highest member, at least level 1', () => {
+  it('adds the base time to the highest member level, counting an empty party as level 1', () => {
     expect(healingTicksForLevel([{ level: 3 }, { level: 7 }])).toBe(
-      HEALING_MINIMUM_SECONDS + 7 * HEALING_SECONDS_PER_LEVEL,
+      healingTicksForLevel([{ level: 7 }]),
     );
+    expect(healingTicksForLevel([{ level: 7 }])).toBeGreaterThan(
+      healingTicksForLevel([{ level: 3 }]),
+    );
+    expect(healingTicksForLevel([])).toBe(healingTicksForLevel([{ level: 1 }]));
     expect(healingTicksForLevel([])).toBe(
       HEALING_MINIMUM_SECONDS + HEALING_SECONDS_PER_LEVEL,
     );

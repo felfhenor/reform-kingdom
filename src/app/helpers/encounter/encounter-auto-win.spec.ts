@@ -3,10 +3,8 @@ import type * as LootHelper from '@helpers/item/loot';
 import type * as RngHelper from '@helpers/rng';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('@helpers/combat/combat-rewards');
 vi.mock('@helpers/commission/commission-kill-progress');
 vi.mock('@helpers/decree/auto-mode-state');
-vi.mock('@helpers/hero/character-progress');
 vi.mock('@helpers/item/drop-pity');
 vi.mock('@helpers/kingdom/bestiary');
 vi.mock('@helpers/task/task-progress');
@@ -19,25 +17,16 @@ vi.mock('@helpers/rng', async (importOriginal) => {
   return { ...actual, rngNumberRange: vi.fn(actual.rngNumberRange) };
 });
 
-import { grantResolvedDrops } from '@helpers/combat/combat-rewards';
-import { INTIMIDATION_COOLDOWN_TICKS } from '@helpers/config';
+import { GOLD_COIN_NAME, INTIMIDATION_COOLDOWN_TICKS } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
+import { ensureItem } from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
-import {
-  autoModeRecordClauseSuccess,
-  autoModeRecordNodeSuccess,
-} from '@helpers/decree/auto-mode-state';
 import { encounterTryIntimidate } from '@helpers/encounter/encounter-auto-win';
-import {
-  partyGainXp,
-  syncPartyHpFromCombat,
-} from '@helpers/hero/character-progress';
 import { dropPityRollCompletionRewards } from '@helpers/item/drop-pity';
 import { rollDroppedRewards } from '@helpers/item/loot';
 import { monsterRecordKill } from '@helpers/kingdom/bestiary';
 import { rngNumberRange } from '@helpers/rng';
 import { gamestate, worldPartyState } from '@helpers/state-game';
-import { taskRecordEncounterClear } from '@helpers/task/task-progress';
 import type {
   Character,
   EncounterContent,
@@ -57,16 +46,11 @@ const warriorJob = abilityJobContent('Warrior', [
   ['Intimidation', 25, -12],
 ]);
 const goblin = ensureMonster({ id: 'goblin' as MonsterId, name: 'Goblin' });
-const pelt: ResolvedDrop = {
-  kind: 'Item',
-  itemId: 'pelt' as ItemId,
-  quantity: 1,
-};
-const chest: ResolvedDrop = {
-  kind: 'Item',
-  itemId: 'chest' as ItemId,
-  quantity: 1,
-};
+const gold = ensureItem({ id: 'gold' as ItemId, name: GOLD_COIN_NAME });
+const peltItem = ensureItem({ id: 'pelt' as ItemId, name: 'Pelt' });
+const chestItem = ensureItem({ id: 'chest' as ItemId, name: 'Chest' });
+const pelt: ResolvedDrop = { kind: 'Item', itemId: peltItem.id, quantity: 1 };
+const chest: ResolvedDrop = { kind: 'Item', itemId: chestItem.id, quantity: 1 };
 
 function encounter(maxLevel: number): EncounterContent {
   return ensureEncounter({
@@ -97,8 +81,7 @@ function tryAt(content: EncounterContent) {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.mocked(partyGainXp).mockReturnValue([]);
-  seedContent([goblin, ...warriorJob]);
+  seedContent([goblin, gold, ...warriorJob]);
 });
 
 describe('encounterTryIntimidate', () => {
@@ -134,20 +117,17 @@ describe('encounterTryIntimidate', () => {
     const warrior = buildAbilityHero('Warrior', 30, {}, { hp: 40, ep: 10 });
     seed([warrior]);
     const content = encounter(1);
-    seedContent([goblin, content, ...warriorJob]);
+    seedContent([goblin, gold, content, peltItem, chestItem, ...warriorJob]);
     vi.mocked(rollDroppedRewards).mockReturnValue([pelt]);
     vi.mocked(dropPityRollCompletionRewards).mockReturnValue([chest]);
 
     tryAt(content);
 
-    expect(partyGainXp).toHaveBeenCalledTimes(2);
-    expect(
-      vi.mocked(grantResolvedDrops).mock.calls.map(([, drops]) => drops),
-    ).toEqual([[pelt], [pelt, chest]]);
-    expect(taskRecordEncounterClear).toHaveBeenCalledExactlyOnceWith(nodeName);
-    expect(autoModeRecordClauseSuccess).toHaveBeenCalledTimes(1);
-    expect(autoModeRecordNodeSuccess).toHaveBeenCalledExactlyOnceWith(nodeName);
-    expect(syncPartyHpFromCombat).not.toHaveBeenCalled();
+    expect(gamestate().runStats.fightsWon).toBe(content.fights.length);
+    expect(gamestate().materials[peltItem.id]?.quantity).toBe(
+      content.fights.length,
+    );
+    expect(gamestate().materials[chestItem.id]?.quantity).toBe(1);
     expect(worldPartyState()[0]).toMatchObject({ hp: 40, ep: 10 });
     expect(gamestate().world.combat).toBeUndefined();
   });
@@ -155,7 +135,7 @@ describe('encounterTryIntimidate', () => {
   it('fights every fight at one level, rolled once', () => {
     seed([buildAbilityHero('Warrior', 30)]);
     const content = encounter(18);
-    seedContent([goblin, content, ...warriorJob]);
+    seedContent([goblin, gold, content, ...warriorJob]);
 
     tryAt(content);
 

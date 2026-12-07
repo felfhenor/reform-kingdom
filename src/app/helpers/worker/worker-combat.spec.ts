@@ -9,6 +9,7 @@ import {
   REFORGE_REAGENT_NAME,
   TRADER_TOKEN_NAME,
   WORKER_COMBAT_BASE_TICKS,
+  WORKER_COMBAT_MIN_DROP_CHANCE,
   WORKER_COMBAT_XP_POWER_WINDOW,
 } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
@@ -169,7 +170,7 @@ describe('workerCombatUnitTicks', () => {
 
   it('floors very rare drops and scales with combat speed', () => {
     expect(workerCombatUnitTicks(fighter(), 1, den, rareEye.id, true)).toBe(
-      WORKER_COMBAT_BASE_TICKS * 10,
+      (WORKER_COMBAT_BASE_TICKS * 100) / WORKER_COMBAT_MIN_DROP_CHANCE,
     );
     expect(
       workerCombatUnitTicks(fighter({ combatSpeed: 2 }), 1, den, bone.id, true),

@@ -15,6 +15,7 @@ import {
   recipeStylizedName,
 } from '@helpers/crafting/recipes';
 import { defaultStats } from '@helpers/defaults';
+import { t } from '@helpers/i18n/i18n';
 import {
   itemPreviewDisplay,
   resolveRewardDisplay,
@@ -250,7 +251,7 @@ describe('resolveRewardDisplay', () => {
 
     expect(resolveRewardDisplay({ rumorId: rumor.id })).toMatchObject({
       name: 'Rumor of a Glade',
-      description: 'Word of something hidden.',
+      description: t('rumor.wordOfSomethingHiddenNowhere'),
       sprite: '0103',
       spritesheet: 'item',
       rarity: 'Rare',

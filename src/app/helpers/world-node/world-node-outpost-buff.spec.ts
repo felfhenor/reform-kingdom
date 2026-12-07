@@ -40,11 +40,20 @@ beforeEach(() => {
 });
 
 describe('outpostBuffEffects', () => {
-  it('scales on- and off-path travel speed by level', () => {
-    const value = 3 * OUTPOST_TRAVEL_SPEED_BONUS_PER_LEVEL;
-    expect(outpostBuffEffects(3)).toEqual([
-      { effectType: 'GlobalOnPathTravelSpeedBoost', value },
-      { effectType: 'GlobalOffPathTravelSpeedBoost', value },
+  it('boosts on- and off-path travel speed equally, in proportion to level', () => {
+    const values = (level: number) =>
+      outpostBuffEffects(level).map((e) => ('value' in e ? e.value : NaN));
+    const [onPath, offPath] = values(1);
+
+    expect(outpostBuffEffects(1)).toEqual([
+      expect.objectContaining({ effectType: 'GlobalOnPathTravelSpeedBoost' }),
+      expect.objectContaining({ effectType: 'GlobalOffPathTravelSpeedBoost' }),
+    ]);
+    expect(onPath).toBeGreaterThan(0);
+    expect(offPath).toBe(onPath);
+    expect(values(3)).toEqual([
+      expect.closeTo(3 * onPath),
+      expect.closeTo(3 * offPath),
     ]);
   });
 });

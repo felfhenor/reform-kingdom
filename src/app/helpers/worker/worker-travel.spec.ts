@@ -20,6 +20,7 @@ import {
 } from '@helpers/worker/worker-trip';
 import { kingdomWorkerTripHost } from '@helpers/worker/worker-trip-kingdom';
 import type {
+  CurrentLocation,
   GameState,
   GatheringId,
   ItemId,
@@ -30,6 +31,7 @@ import type {
   WorkerState,
   WorldNodeEntry,
 } from '@interfaces';
+import { isEqual } from 'es-toolkit/compat';
 
 import { captureAnalyticsEvents } from '@/testing/analytics';
 import { seedContent } from '@/testing/content';
@@ -109,16 +111,29 @@ beforeEach(() => {
   seedWorker();
 });
 
+// A router that knows only this one route, so a wrong origin, destination or teleport flag finds no path.
+function routeOnly(
+  from: CurrentLocation,
+  to: string,
+  allowTeleport: boolean,
+): void {
+  vi.mocked(travelPathFrom).mockImplementation((f, t, teleport) =>
+    isEqual(f, from) && t === to && teleport === allowTeleport
+      ? path
+      : undefined,
+  );
+}
+
 describe('kingdom worker outbound trip', () => {
   it('sets the worker traveling to the node along the routed path', () => {
     seedWorker({ canUseTeleports: false });
     seedWorkerState();
+    routeOnly(duchy, woods, false);
 
     inTick(() =>
       workerTripBeginOutbound(kingdomWorkerTripHost(workerId), assignment),
     );
 
-    expect(travelPathFrom).toHaveBeenCalledWith(duchy, woods, false);
     expect(workersState()[workerId].status).toEqual({
       kind: 'TravelingTo',
       nodeName: woods,
@@ -146,6 +161,7 @@ describe('kingdom worker return trip', () => {
   it('heads home from where the worker is, carrying its haul', () => {
     seedWorker({ canUseTeleports: false });
     seedWorkerState({ location });
+    routeOnly(location, 'The Duchy', false);
 
     expect(
       inTick(() =>
@@ -155,7 +171,6 @@ describe('kingdom worker return trip', () => {
         }),
       ),
     ).toBe(true);
-    expect(travelPathFrom).toHaveBeenCalledWith(location, 'The Duchy', false);
     expect(workersState()[workerId].status).toEqual({
       kind: 'TravelingBack',
       path,

@@ -1,6 +1,7 @@
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
+import { skillTreeEarnedSp } from '@helpers/hero/skill-tree';
 import { tutorialTriggerSatisfied } from '@helpers/tutorial/tutorial-triggers';
 import type { EquipmentSkillId, JobId, SkillTreeNodeId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
@@ -84,27 +85,33 @@ describe('tutorialTriggerSatisfied first-burst-skill', () => {
 describe('tutorialTriggerSatisfied first-skill-point', () => {
   const job = ensureJob({ id: 'job-sp' as JobId, name: 'Pointer' });
 
-  // Lv 1 earns 2 SP, so two learned nodes leave nothing to spend.
-  function seedHero(level: number) {
+  const level = 5;
+
+  function seedHero(learnedCount: number) {
     seedContent([job]);
     seedGamestate((state) => {
       state.world.party = [
         buildCharacter({
           jobId: job.id,
           level,
-          skillTreeNodes: { [job.id]: ['a', 'b'] as SkillTreeNodeId[] },
+          skillTreeNodes: {
+            [job.id]: Array.from(
+              { length: learnedCount },
+              (_, i) => `node-${i}` as SkillTreeNodeId,
+            ),
+          },
         }),
       ];
     });
   }
 
   it('fires once a hero has a skill point to spend', () => {
-    seedHero(3);
+    seedHero(skillTreeEarnedSp(level) - 1);
     expect(tutorialTriggerSatisfied({ kind: 'first-skill-point' })).toBe(true);
   });
 
   it('waits while every point is spent', () => {
-    seedHero(1);
+    seedHero(skillTreeEarnedSp(level));
     expect(tutorialTriggerSatisfied({ kind: 'first-skill-point' })).toBe(false);
   });
 });

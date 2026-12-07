@@ -1,6 +1,7 @@
 import { ensureTrainer } from '@helpers/content/ensure-trainer';
 import { defaultEquipment, defaultGameState } from '@helpers/defaults';
 import { taskStateRequirementSatisfied } from '@helpers/task/task-requirement-state';
+import { TOWN_REPUTATION_THRESHOLDS } from '@helpers/town/reputation/town-reputation';
 import type {
   Character,
   CollectibleId,
@@ -218,10 +219,14 @@ describe('taskStateRequirementSatisfied', () => {
       tier: 2,
     };
 
-    state.world.towns[TOWN] = buildTownNodeState({ reputation: 599 });
+    state.world.towns[TOWN] = buildTownNodeState({
+      reputation: TOWN_REPUTATION_THRESHOLDS[2] - 1,
+    });
     expect(taskStateRequirementSatisfied(state, requirement)).toBe(false);
 
-    state.world.towns[TOWN] = buildTownNodeState({ reputation: 600 });
+    state.world.towns[TOWN] = buildTownNodeState({
+      reputation: TOWN_REPUTATION_THRESHOLDS[2],
+    });
     expect(taskStateRequirementSatisfied(state, requirement)).toBe(true);
   });
 

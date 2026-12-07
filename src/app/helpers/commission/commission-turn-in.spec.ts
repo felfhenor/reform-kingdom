@@ -7,6 +7,7 @@ import {
 import { ensureCommissionOffer } from '@helpers/content/ensure-commission';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { defaultGameState } from '@helpers/defaults';
+import { t } from '@helpers/i18n/i18n';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import type {
   CommissionOfferId,
@@ -123,8 +124,10 @@ describe('commissionLogTurnIn', () => {
     expect(combatLog()[0]).toEqual(
       expect.objectContaining({
         kind: 'Miscellaneous',
-        message:
-          'You got @@icon@@2 tokens, 5 reputation with Carrina from turning in "Sticks"!',
+        message: t('commissionTurnIn.youGotFromTurning', {
+          html: '@@icon@@2 tokens, 5 reputation with Carrina',
+          offerName: 'Sticks',
+        }),
         itemIcons: [icon],
       }),
     );

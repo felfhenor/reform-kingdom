@@ -1,4 +1,5 @@
 import { defaultGameState } from '@helpers/defaults';
+import { t } from '@helpers/i18n/i18n';
 import {
   savefileIsValid,
   savefileIsWorthKeeping,
@@ -28,10 +29,10 @@ describe('savefileValidationErrors', () => {
     const errors = savefileValidationErrors({ world: { party: {} } });
 
     expect(errors).toEqual([
-      'Savefile metadata is missing.',
-      'Game id is missing.',
-      'Game clock is missing or corrupt.',
-      'Party data is corrupt.',
+      t('savefileValidate.metadataMissing'),
+      t('savefileValidate.gameIdMissing'),
+      t('savefileValidate.clockMissing'),
+      t('savefileValidate.partyDataIsCorrupt'),
     ]);
   });
 

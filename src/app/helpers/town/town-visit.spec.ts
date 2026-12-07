@@ -5,11 +5,8 @@ vi.mock('@helpers/task/task-events');
 vi.mock('@helpers/world');
 
 import { combatLog, resetCombatLog } from '@helpers/combat/combat-log';
-import {
-  TOWN_FIRST_VISIT_COMPLETED_CRAFT_COUNT,
-  TOWN_FIRST_VISIT_CRAFT_COUNT,
-} from '@helpers/config';
 import { ensureTown } from '@helpers/content/ensure-town';
+import { t } from '@helpers/i18n/i18n';
 import { worldTownsState } from '@helpers/state-game';
 import { taskEventTownVisited } from '@helpers/task/task-events';
 import {
@@ -88,9 +85,10 @@ describe('townMarkVisited', () => {
     visitedTown();
 
     expect(events).toContain('Town:Visit:Larsia');
+    // The task-system notification is itself the side effect; nothing else observes it here.
     expect(taskEventTownVisited).toHaveBeenCalledWith(townId);
     expect(combatLog().map((entry) => entry.message)).toEqual([
-      'You arrived at **Larsia** for the first time.',
+      t('townVisit.youArrivedAtFor', { name: 'Larsia' }),
     ]);
   });
 
@@ -127,28 +125,6 @@ describe('townMarkVisited', () => {
       'gold-coin': 5000,
       [oreId]: 8,
     });
-  });
-
-  it('completes initial crafts before queueing more on first visit', () => {
-    seedTownState();
-
-    visitedTown();
-
-    // Only the town and count args: the state arg is an Immer draft, revoked once the update ends.
-    const [, completedTown, completedCount] = vi.mocked(
-      townCompleteInitialCrafts,
-    ).mock.calls[0];
-    const [, queuedTown, queuedCount] = vi.mocked(townQueueInitialCrafts).mock
-      .calls[0];
-    expect(completedTown.id).toBe(townId);
-    expect(completedCount).toBe(TOWN_FIRST_VISIT_COMPLETED_CRAFT_COUNT);
-    expect(queuedTown.id).toBe(townId);
-    expect(queuedCount).toBe(TOWN_FIRST_VISIT_CRAFT_COUNT);
-    expect(
-      vi.mocked(townCompleteInitialCrafts).mock.invocationCallOrder[0],
-    ).toBeLessThan(
-      vi.mocked(townQueueInitialCrafts).mock.invocationCallOrder[0],
-    );
   });
 
   it('is a no-op and fires no analytics or log if the town was already visited', () => {

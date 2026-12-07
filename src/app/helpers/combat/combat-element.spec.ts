@@ -8,6 +8,10 @@ import {
   elementalResistMultiplier,
   elementsLabel,
 } from '@helpers/combat/combat-element';
+import {
+  ELEMENT_RESISTANCE_MAX,
+  ELEMENT_RESISTANCE_MIN,
+} from '@helpers/config';
 import { defaultAffinities } from '@helpers/defaults';
 import { i18nLayersApply } from '@helpers/i18n/i18n';
 import type { ElementBlock } from '@interfaces';
@@ -20,10 +24,24 @@ function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
 }
 
 describe('elementalResistanceClamp', () => {
-  it('clamps resistance to [-100, 100]', () => {
+  it('clamps resistance to the configured min and max, leaving in-range values alone', () => {
+    const inRange = (ELEMENT_RESISTANCE_MIN + ELEMENT_RESISTANCE_MAX) / 2 + 1;
+
     expect(
-      elementalResistanceClamp(block({ Fire: 120, Water: -150, Earth: 30 })),
-    ).toEqual(block({ Fire: 100, Water: -100, Earth: 30 }));
+      elementalResistanceClamp(
+        block({
+          Fire: ELEMENT_RESISTANCE_MAX + 20,
+          Water: ELEMENT_RESISTANCE_MIN - 50,
+          Earth: inRange,
+        }),
+      ),
+    ).toEqual(
+      block({
+        Fire: ELEMENT_RESISTANCE_MAX,
+        Water: ELEMENT_RESISTANCE_MIN,
+        Earth: inRange,
+      }),
+    );
   });
 });
 

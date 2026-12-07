@@ -3,6 +3,7 @@ import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureCollectible } from '@helpers/content/ensure-item';
 import { ensureRegion } from '@helpers/content/ensure-region';
 import { ensureRumor } from '@helpers/content/ensure-rumor';
+import { t } from '@helpers/i18n/i18n';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import {
   isRumorBought,
@@ -212,8 +213,12 @@ describe('rumorTeaser', () => {
     ]);
 
     expect(rumorTeaser(relicRumor)).toBe(
-      'Word of something hidden in Far Reaches.',
+      t('rumor.wordOfSomethingHidden', { name: 'Far Reaches' }),
     );
-    expect(rumorTeaser(gladeRumor)).toBe('Word of something hidden.');
+    expect(rumorTeaser(relicRumor)).toContain('Far Reaches');
+    expect(rumorTeaser(gladeRumor)).toBe(
+      t('rumor.wordOfSomethingHiddenNowhere'),
+    );
+    expect(rumorTeaser(gladeRumor)).not.toContain(gladeRumor.description);
   });
 });
