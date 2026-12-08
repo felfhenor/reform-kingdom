@@ -8,15 +8,21 @@ import { notifyError } from '@helpers/engine/notify';
 import { stateOwnedEquipmentItem } from '@helpers/hero/character-equipment';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
-import { equipmentItemDisplayName } from '@helpers/item/affix';
+import {
+  equipmentItemAffixes,
+  equipmentItemDisplayName,
+} from '@helpers/item/affix';
 import { applyEquipmentReforge, isReforgeable } from '@helpers/item/reforge';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import type {
+  DropRarity,
   EquipmentContent,
   EquipmentItem,
   EquipmentItemId,
   EquipmentReforgeResult,
 } from '@interfaces';
+import { RARITY_PRIORITY } from '@interfaces';
+import { maxBy } from 'es-toolkit/compat';
 
 export function isEquipmentItemReforgeable(item: EquipmentItem): boolean {
   const content = getEntry<EquipmentContent>(item.equipmentId);
@@ -27,6 +33,16 @@ export function reforgeMayDestroyGems(item: EquipmentItem): boolean {
   const baseSlots = getEntry<EquipmentContent>(item.equipmentId)?.slots ?? 0;
   return item.infusedItemIds.some(
     (itemId, index) => !!itemId && index >= baseSlots,
+  );
+}
+
+export function reforgedBestAffixRarity(
+  equipmentItemId: EquipmentItemId,
+): DropRarity {
+  const item = stateOwnedEquipmentItem(gamestate(), equipmentItemId);
+  const affixes = item ? equipmentItemAffixes(item) : [];
+  return (
+    maxBy(affixes, (affix) => RARITY_PRIORITY[affix.rarity])?.rarity ?? 'Common'
   );
 }
 

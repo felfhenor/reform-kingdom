@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   inject,
   input,
   signal,
@@ -24,6 +25,7 @@ import { equipmentItemReforgeCost } from '@helpers/item/reforge';
 import {
   equipmentReforge,
   isEquipmentItemReforgeable,
+  reforgedBestAffixRarity,
   reforgeMayDestroyGems,
 } from '@helpers/item/reforge.ui';
 import { worldNodeCanAffordCost } from '@helpers/world-node/world-node-cost';
@@ -59,6 +61,10 @@ export class PanelKingdomWorkshopReforgeComponent {
   public actionOutlet = input.required<string>();
 
   private reforgeSwal = viewChild<SwalComponent>('reforgeSwal');
+  private preview = viewChild.required<
+    DetailItemPreviewComponent,
+    ElementRef<HTMLElement>
+  >('preview', { read: ElementRef });
 
   public reforging = signal(false);
 
@@ -115,11 +121,20 @@ export class PanelKingdomWorkshopReforgeComponent {
   public async confirmReforge(): Promise<void> {
     if (!this.canReforge()) return;
 
+    const itemId = this.item().id;
     this.reforging.set(true);
     try {
-      await equipmentReforge(this.item().id);
+      if (await equipmentReforge(itemId)) this.burstFromIcon(itemId);
     } finally {
       this.reforging.set(false);
     }
+  }
+
+  private burstFromIcon(itemId: EquipmentItem['id']): void {
+    const icon = this.preview().nativeElement.querySelector<HTMLElement>(
+      'app-slot-rarity-outline',
+    );
+    if (!icon) return;
+    this.anim.captureRewardBurst(icon, reforgedBestAffixRarity(itemId))(false);
   }
 }
