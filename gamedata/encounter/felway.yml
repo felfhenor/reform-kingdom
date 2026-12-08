@@ -326,3 +326,22 @@
       min: 2600
       max: 3200
       chance: 100
+
+- id: 45a3022c-d1c9-49d4-9861-38c763ed5dd4
+  name: Chests on the Road
+  description: Bright chests skitter across the Felway, too fast and too hard to catch easily.
+  background: ruins-brick
+
+  levelRange:
+    min: 54
+    max: 58
+
+  alwaysGivesFullXp: true
+
+  fights:
+    - monsters:
+        - monsterId: Gleaming Lootalike
+        - monsterId: Gleaming Lootalike
+          chance: 60
+        - monsterId: Gleaming Lootalike
+          chance: 30

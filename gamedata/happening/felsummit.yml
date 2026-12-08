@@ -397,3 +397,19 @@
   spritesheet: monster
   sprite: '0156'
   onResolve: Remove
+
+- id: f0465a71-280f-481a-a9c0-fe20d0855c18
+  name: Frosted Chests
+  kind: Fight
+  encounterId: Chests in the Snow
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0248'
+  maps:
+    - FelSummit
+  lifetime: 600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: Lootalikes have been spotted sliding across the Fel Summit.
+  leaveMessage: The Lootalikes vanish under the floes.

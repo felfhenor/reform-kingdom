@@ -8,8 +8,8 @@ import type {
 import type { GameElement } from '@interfaces/element';
 import type { GameStat } from '@interfaces/stat';
 
-// Held while the effect is active, or reapplied every time it ticks.
-export type StatusEffectPreviewTiming = 'Active' | 'PerTurn';
+// Held while active, reapplied every tick, or done once when it wears off.
+export type StatusEffectPreviewTiming = 'Active' | 'PerTurn' | 'Expire';
 
 // Signed from the afflicted combatant's view; flags (e.g. Frozen) have no amount.
 export type StatusEffectPreviewModifier = {

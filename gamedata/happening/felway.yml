@@ -475,3 +475,19 @@
       results:
         - weight: 1
           description: The party keeps the memory a while longer.
+
+- id: 5ad08ecb-709b-40e9-80b4-bea4a7d7f518
+  name: Gleaming Chests
+  kind: Fight
+  encounterId: Chests on the Road
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0248'
+  maps:
+    - Felway
+  lifetime: 600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: Lootalikes have been spotted skittering along the Felway.
+  leaveMessage: The Lootalikes skitter off the road and out of sight.

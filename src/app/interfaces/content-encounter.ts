@@ -13,6 +13,8 @@ export type EncounterId = Branded<string, 'EncounterId'>;
 
 export type EncounterFightMonster = {
   monsterId: MonsterId;
+  // Percent chance this monster joins the fight (default 100); keep at least one guaranteed.
+  chance?: number;
 };
 
 export type EncounterFight = {
@@ -32,6 +34,9 @@ export type EncounterContent = IsContentItem &
     __type: 'encounter';
 
     levelRange: LevelRange;
+
+    // Skips over-level XP decay and always shows as Hard, so it stays worth hunting at any level.
+    alwaysGivesFullXp: boolean;
 
     fights: EncounterFight[];
 

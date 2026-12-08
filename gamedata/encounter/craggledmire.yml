@@ -482,3 +482,18 @@
       min: 8
       max: 20
       chance: 60
+
+- id: 81ba62c0-0489-4dc8-b0e5-46a3e9d4a852
+  name: Chest in the Mire
+  description: A mud-caked chest wades through the swamp, gold bands glinting under the muck.
+  background: swamp-roots
+
+  levelRange:
+    min: 20
+    max: 25
+
+  alwaysGivesFullXp: true
+
+  fights:
+    - monsters:
+        - monsterId: Gilded Lootalike

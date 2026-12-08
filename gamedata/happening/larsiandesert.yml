@@ -508,3 +508,19 @@
       results:
         - weight: 1
           description: The party keeps the totem a while longer.
+
+- id: d1b7dae4-6423-4751-9fdb-b34fa7168241
+  name: Sandswept Chests
+  kind: Fight
+  encounterId: Chests in the Dunes
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0244'
+  maps:
+    - LarsianDesert
+  lifetime: 600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: Lootalikes have been spotted floundering across the Larsian Desert.
+  leaveMessage: The  Lootalikes burrow into the sand and vanish.

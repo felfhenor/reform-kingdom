@@ -415,3 +415,20 @@
       min: 500
       max: 700
       chance: 100
+
+- id: 74d0c2ec-e762-402f-a685-b8d932e66059
+  name: Chests in the Forest
+  description: Moss-covered chests hop between blades of grass, rattling with loot.
+  background: forest-clearing
+
+  levelRange:
+    min: 42
+    max: 46
+
+  alwaysGivesFullXp: true
+
+  fights:
+    - monsters:
+        - monsterId: Gilded Lootalike
+        - monsterId: Gilded Lootalike
+          chance: 50

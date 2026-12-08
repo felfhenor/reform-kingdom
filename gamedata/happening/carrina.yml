@@ -337,3 +337,19 @@
       results:
         - weight: 1
           description: The party leaves the keepsake in the ruins.
+
+- id: e72ae963-010c-4a86-b0ad-3551f1a67667
+  name: Scuttling Chest
+  kind: Fight
+  encounterId: Chest in the Grass
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0240'
+  maps:
+    - Carrina
+  lifetime: 600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: A Lootalike has been spotted scuttling through Carrina.
+  leaveMessage: The Lootalike scuttles out of sight.

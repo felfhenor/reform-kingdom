@@ -250,3 +250,47 @@ describe('status effect ticking and expiry', () => {
     expect(combatant.combatStats.stunChance).toBe(0);
   });
 });
+
+describe('Flee', () => {
+  function buildSkittish(): StatusEffect {
+    return {
+      ...ensureStatusEffect({
+        id: 'skittish' as StatusEffectId,
+        name: 'Skittish',
+        onUnapply: [
+          { type: 'Flee', combatMessage: '{{ combatant.name }} ran' },
+        ],
+      }),
+      duration: 1,
+      creatorStats: defaultStats(),
+      targetStats: defaultStats(),
+    };
+  }
+
+  beforeEach(() => combatLogReset());
+
+  it('takes a standing combatant out of the fight as fled when it wears off', () => {
+    const combat = buildCombat();
+    const combatant = buildCombatant();
+    combatApplyStatusEffectToTarget(combat, combatant, buildSkittish());
+
+    combatTickCombatantStatusEffects(combat, combatant, 'TurnStart');
+    combatExpireCombatantStatusEffects(combat, combatant);
+
+    expect(combatant).toMatchObject({ hp: 0, fled: true });
+    expect(combatLog().some((e) => e.message.includes('ran'))).toBe(true);
+  });
+
+  it('leaves a combatant killed before it wore off as a kill, without the flee line', () => {
+    const combat = buildCombat();
+    const combatant = buildCombatant();
+    combatApplyStatusEffectToTarget(combat, combatant, buildSkittish());
+    combatant.hp = 0;
+
+    combatTickCombatantStatusEffects(combat, combatant, 'TurnStart');
+    combatExpireCombatantStatusEffects(combat, combatant);
+
+    expect(combatant.fled).toBeUndefined();
+    expect(combatLog().some((e) => e.message.includes('ran'))).toBe(false);
+  });
+});

@@ -31,6 +31,7 @@ export type StatusEffectBehaviorType =
   | 'TakeCombatStatNumber'
   | 'HealDamage'
   | 'TakeDamage'
+  | 'Flee'
   | 'SendMessage';
 
 export type StatusEffectBehaviorSendMessage = {
@@ -81,8 +82,14 @@ export type StatusEffectBehaviorHealDamage = {
   combatMessage?: string;
 };
 
+export type StatusEffectBehaviorFlee = {
+  type: 'Flee';
+  combatMessage?: string;
+};
+
 export type StatusEffectBehavior =
   | StatusEffectBehaviorSendMessage
+  | StatusEffectBehaviorFlee
   | StatusEffectBehaviorDataChange
   | StatusEffectBehaviorTakeDamage
   | StatusEffectBehaviorHealDamage

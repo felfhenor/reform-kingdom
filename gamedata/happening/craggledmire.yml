@@ -406,3 +406,19 @@
       results:
         - weight: 1
           description: The party leaves the captive.
+
+- id: b774086b-d3b2-491b-b365-72042a7ae8d8
+  name: Mudcaked Chest
+  kind: Fight
+  encounterId: Chest in the Mire
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0244'
+  maps:
+    - CraggledMire
+  lifetime: 600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: A Lootalike has been spotted wading through the Craggled Mire.
+  leaveMessage: The Lootalike sinks back into the bog.

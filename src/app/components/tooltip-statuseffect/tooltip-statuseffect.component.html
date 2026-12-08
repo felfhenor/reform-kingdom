@@ -89,6 +89,10 @@
                 <span class="text-lighter">
                   {{ 'tooltipStatuseffect.perTurn' | t }}
                 </span>
+              } @else if (mod.timing === 'Expire') {
+                <span class="text-lighter">
+                  {{ 'tooltipStatuseffect.whenItWearsOff' | t }}
+                </span>
               }
             </div>
             @if (mod.description) {

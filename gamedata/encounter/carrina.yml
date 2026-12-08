@@ -735,3 +735,18 @@
 
     - equipmentId: Refined Copperslime Ring
       chance: 50
+
+- id: 0fb3a447-b94a-43f4-8c4a-a7676b2e8919
+  name: Chest in the Grass
+  description: A small chest scuttles through the tall grass.
+  background: field-meadow
+
+  levelRange:
+    min: 8
+    max: 12
+
+  alwaysGivesFullXp: true
+
+  fights:
+    - monsters:
+        - monsterId: Lootalike

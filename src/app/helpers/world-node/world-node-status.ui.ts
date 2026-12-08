@@ -58,9 +58,11 @@ export function worldNodeDifficultyTier(
   const gatherRange = worldNodeGathering(entry)?.levelRange;
   if (gatherRange) return gatherDifficultyTier(gatherRange, partyMinLevel());
 
+  const encounter = worldNodeEncounter(entry);
+  if (encounter?.alwaysGivesFullXp) return 'Hard';
+
   const exploreRange =
-    worldNodeEncounter(entry)?.levelRange ??
-    worldNodeEncounterRandom(entry)?.levelRange;
+    encounter?.levelRange ?? worldNodeEncounterRandom(entry)?.levelRange;
   return exploreRange
     ? exploreDifficultyTier(exploreRange, partyMinLevel())
     : undefined;

@@ -367,3 +367,19 @@
       results:
         - weight: 1
           description: The party leaves the camp as they found it.
+
+- id: f6e64c9f-0d47-4100-9132-8fa0292acac8
+  name: Mossy Chests
+  kind: Fight
+  encounterId: Chests in the Forest
+  rarity: Rare
+  spritesheet: monster
+  sprite: '0244'
+  maps:
+    - ErdenWoodland
+  lifetime: 600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: Lootalikes have been spotted among the trees of Erden Woodland.
+  leaveMessage: The Lootalikes hop off into the deep woods.

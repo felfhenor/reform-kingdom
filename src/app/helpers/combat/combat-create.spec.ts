@@ -19,6 +19,7 @@ import {
 } from '@helpers/content/ensure-monster';
 import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
+import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import {
   defaultAffinities,
   defaultCombatStats,
@@ -40,6 +41,7 @@ import type {
   MonsterContent,
   MonsterId,
   SkillTreeNodeId,
+  StatusEffectId,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -361,6 +363,32 @@ describe('combatCreateForEncounter', () => {
       'Larsian Citizen Lv. 12 [A]',
       'Larsian Guard Lv. 12 [B]',
     ]);
+  });
+
+  it("starts guardians with their starting status effects, running each one's onApply", () => {
+    const steeled = ensureStatusEffect({
+      id: 'steeled' as StatusEffectId,
+      name: 'Steeled',
+      effectType: 'Buff',
+      onApply: [
+        { type: 'AddCombatStatNumber', combatStat: 'missChance', value: 30 },
+      ],
+    });
+    seedContent([steeled]);
+    const chest = ensureMonster({
+      id: 'chest' as MonsterId,
+      startingStatusEffects: [
+        { statusEffectId: steeled.id, duration: 3 },
+        { statusEffectId: 'gone' as StatusEffectId, duration: 2 },
+      ],
+    });
+
+    const [guardian] = combatCreateForEncounter([], [chest], 1).guardians;
+
+    expect(
+      guardian.statusEffects.map(({ id, duration }) => ({ id, duration })),
+    ).toEqual([{ id: steeled.id, duration: 3 }]);
+    expect(guardian.combatStats.missChance).toBe(30);
   });
 
   it('speeds up monsters by their level lead over the party average', () => {

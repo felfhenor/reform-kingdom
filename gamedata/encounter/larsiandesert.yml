@@ -412,3 +412,20 @@
       min: 500
       max: 700
       chance: 100
+
+- id: c52412c1-7268-40c0-bed1-d7c9f1004827
+  name: Chests in the Dunes
+  description: Gold-banded chests flounder between the dunes, kicking up sand.
+  background: desert-ruins
+
+  levelRange:
+    min: 30
+    max: 35
+
+  alwaysGivesFullXp: true
+
+  fights:
+    - monsters:
+        - monsterId: Gilded Lootalike
+        - monsterId: Gilded Lootalike
+          chance: 50

@@ -1,4 +1,7 @@
-import { combatCombatantTakeDamage } from '@helpers/combat/combat-combatant-hp';
+import {
+  combatantIsDead,
+  combatCombatantTakeDamage,
+} from '@helpers/combat/combat-combatant-hp';
 import {
   elementalDamageText,
   elementalResistMultiplier,
@@ -11,10 +14,12 @@ import {
 } from '@helpers/combat/combat-log';
 import { combatCombatantCombatStatSucceedsChance } from '@helpers/combat/combat-stats';
 import { STATUS_EFFECT_DEBUFF_MIN_AMOUNT } from '@helpers/config';
+import { getEntry } from '@helpers/content/content';
 import { t } from '@helpers/i18n/i18n';
 import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
 import { runStatsRecordHit } from '@helpers/run-stats/run-stats-combat';
 import type { Combat, Combatant, CombatStatBlock } from '@interfaces/combat';
+import type { MonsterContent } from '@interfaces/content-monster';
 import type { EquipmentSkill } from '@interfaces/content-skill';
 import type {
   StatusEffect,
@@ -127,6 +132,24 @@ export function combatCreateStatusEffect(
   };
 }
 
+// Through the real apply path, so an effect's onApply runs and onUnapply has something to undo.
+export function combatApplyStartingStatusEffects(
+  combat: Combat,
+  combatant: Combatant,
+  monster: MonsterContent,
+): void {
+  monster.startingStatusEffects.forEach(({ statusEffectId, duration }) => {
+    const content = getEntry<StatusEffectContent>(statusEffectId);
+    if (!content) return;
+    combatApplyStatusEffectToTarget(combat, combatant, {
+      ...content,
+      duration,
+      creatorStats: { ...combatant.totalStats },
+      targetStats: { ...combatant.totalStats },
+    });
+  });
+}
+
 // False when nothing landed: already active, or the debuff was shrugged off.
 export function combatApplyStatusEffectToTarget(
   combat: Combat,
@@ -192,6 +215,9 @@ function combatHandleStatusEffectBehaviors(
   behavior: StatusEffectBehavior,
   suppressMessages = false,
 ): void {
+  // A fallen combatant can't run off, so a kill still counts as one.
+  if (behavior.type === 'Flee' && combatantIsDead(combatant)) return;
+
   const templateData = {
     damage: 0,
     healing: 0,
@@ -202,6 +228,10 @@ function combatHandleStatusEffectBehaviors(
 
   const behaviorTypes: Record<StatusEffectBehaviorType, () => void> = {
     SendMessage: () => {},
+    Flee: () => {
+      combatant.hp = 0;
+      combatant.fled = true;
+    },
     ModifyStatusEffectData: () => {
       const behaviorData = behavior as StatusEffectBehaviorDataChange;
       const { key, value } = behaviorData;

@@ -141,6 +141,7 @@ statusEffect:
     other: turns remaining
   dataLabel:
     isFrozen: Frozen (cannot act)
+  flees: Flees the fight
 armory:
   sellItems:
     one: Sell {{ count }} item
@@ -1715,6 +1716,7 @@ tooltipStatuseffect:
   heals: Heals
   hpPerTurn: HP per turn
   perTurn: per turn
+  whenItWearsOff: when it wears off
   resistedBy: 'Resisted by:'
 tutorialOverlay:
   stepOf: Step {{ stepIndex }} of {{ totalSteps }}

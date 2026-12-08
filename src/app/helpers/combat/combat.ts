@@ -88,6 +88,7 @@ function combatantMarkSkillUse(
 
 function combatantLogIfDefeated(combat: Combat, combatant: Combatant): boolean {
   if (!combatantIsDead(combatant)) return false;
+  if (combatant.fled) return true;
 
   combatMessageLog(
     combat,

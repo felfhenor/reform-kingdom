@@ -20,6 +20,7 @@ function ensureEncounterFightMonster(
 ): EncounterFightMonster {
   return {
     monsterId: monster.monsterId ?? ('UNKNOWN' as MonsterId),
+    chance: monster.chance,
   };
 }
 
@@ -42,6 +43,7 @@ export function ensureEncounter(
     __type: 'encounter',
     description: encounter.description ?? 'UNKNOWN',
     levelRange: encounter.levelRange ?? { min: 1, max: 1 },
+    alwaysGivesFullXp: encounter.alwaysGivesFullXp ?? false,
     fights: ensureArray(encounter.fights, ensureEncounterFight),
     completionRewards: ensureArray(
       encounter.completionRewards,

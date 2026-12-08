@@ -16,6 +16,8 @@ import type {
   MonsterContent,
   MonsterId,
   MonsterSkill,
+  MonsterStartingStatusEffect,
+  StatusEffectId,
   TargettingPriorityEntry,
 } from '@interfaces';
 
@@ -27,6 +29,15 @@ export function ensureMonsterSkill(
     weight: skill.weight ?? 1,
     minLevel: skill.minLevel ?? 0,
     maxLevel: skill.maxLevel ?? CHARACTER_MAX_LEVEL,
+  };
+}
+
+function ensureMonsterStartingStatusEffect(
+  effect: Partial<MonsterStartingStatusEffect> = {},
+): MonsterStartingStatusEffect {
+  return {
+    statusEffectId: effect.statusEffectId ?? ('UNKNOWN' as StatusEffectId),
+    duration: effect.duration ?? 1,
   };
 }
 
@@ -62,6 +73,10 @@ export function ensureMonster(
     xp: monster.xp ?? { min: 0, max: 0 },
     drops: ensureArray(monster.drops, ensureDroppedReward),
     skills: ensureArray(monster.skills, ensureMonsterSkill),
+    startingStatusEffects: ensureArray(
+      monster.startingStatusEffects,
+      ensureMonsterStartingStatusEffect,
+    ),
     types: ensureEnumArray(monster.types, VALID_MONSTER_TYPES),
     elementalResistances: ensureElementBlock(monster.elementalResistances),
     debuffResistances: ensureTagResistances(monster.debuffResistances),

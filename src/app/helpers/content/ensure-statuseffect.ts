@@ -60,6 +60,7 @@ function ensureStatusEffectBehavior(
 
     case 'HealDamage':
     case 'TakeDamage':
+    case 'Flee':
       return { type, combatMessage };
 
     default:

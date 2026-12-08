@@ -354,3 +354,22 @@
       min: 2500
       max: 3000
       chance: 100
+
+- id: dacbf863-e437-41b7-accf-2e6b0d3fc1fc
+  name: Chests in the Snow
+  description: Frost-laden chests slide across the snow, glittering in the snow.
+  background: arena-snow
+
+  levelRange:
+    min: 64
+    max: 68
+
+  alwaysGivesFullXp: true
+
+  fights:
+    - monsters:
+        - monsterId: Gleaming Lootalike
+        - monsterId: Gleaming Lootalike
+          chance: 60
+        - monsterId: Gleaming Lootalike
+          chance: 30

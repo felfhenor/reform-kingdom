@@ -1,7 +1,10 @@
 import type { HasAnimation } from '@interfaces/artable';
 import type { CombatStat, TargettingPriorityEntry } from '@interfaces/combat';
 import type { EquipmentSkillId } from '@interfaces/content-skill';
-import type { StatusEffectBlock } from '@interfaces/content-statuseffect';
+import type {
+  StatusEffectBlock,
+  StatusEffectId,
+} from '@interfaces/content-statuseffect';
 import type {
   DropLevelRange,
   DroppedReward,
@@ -29,6 +32,11 @@ export type MonsterSkill = DropLevelRange & {
   weight: number;
 };
 
+export type MonsterStartingStatusEffect = {
+  statusEffectId: StatusEffectId;
+  duration: number;
+};
+
 export type MonsterContent = IsContentItem &
   HasDescription &
   HasAnimation &
@@ -53,4 +61,6 @@ export type MonsterContent = IsContentItem &
     drops: DroppedReward[];
 
     skills: MonsterSkill[];
+
+    startingStatusEffects: MonsterStartingStatusEffect[];
   };

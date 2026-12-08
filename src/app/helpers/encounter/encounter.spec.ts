@@ -95,6 +95,34 @@ describe('encounterStartFight', () => {
     expect(worldCombatState()).toBeUndefined();
   });
 
+  it('brings a monster under 100% chance only when its roll succeeds', () => {
+    const chests = ensureEncounter({
+      id: 'chests' as EncounterId,
+      name: 'Chests',
+      fights: [
+        {
+          monsters: [
+            { monsterId: goblin.id },
+            { monsterId: slime.id, chance: 40 },
+            { monsterId: slime.id, chance: 30 },
+          ],
+        },
+      ],
+    });
+    seedContent([chests, goblin, slime]);
+    vi.mocked(rngSucceedsChance)
+      .mockReturnValueOnce(true)
+      .mockReturnValueOnce(false);
+
+    start(0, chests.id);
+
+    expect(worldCombatState()?.guardians.map((g) => g.monsterId)).toEqual([
+      goblin.id,
+      slime.id,
+    ]);
+    expect(rngSucceedsChance).toHaveBeenCalledTimes(2);
+  });
+
   it("rolls a Ranger's ambush afresh for every fight", () => {
     seedContent([
       ruins,

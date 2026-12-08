@@ -236,6 +236,18 @@ describe('combatCheckIfOver', () => {
       expect(gamestate().materials[oreId]).toBeUndefined();
     });
 
+    it('wins when every guardian fled, with no kill, xp or drops for them', () => {
+      const fled = buildMonsterCombatant(goblin, { hp: 0, fled: true });
+
+      endFight(fight({ encounterId, fightIndex: 0, guardians: [fled] }));
+
+      expect(gamestate().runStats.fightsWon).toBe(1);
+      expect(gamestate().bestiary[goblinId]).toBeUndefined();
+      expect(commissionRecordMonsterKill).not.toHaveBeenCalled();
+      expect(vi.mocked(partyGainXp).mock.calls[0][0](5)).toBe(0);
+      expect(gamestate().materials[oreId]).toBeUndefined();
+    });
+
     it('starts the next fight, granting this fights drops first, without resetting combat', () => {
       seedContent([
         goblin,
@@ -453,6 +465,14 @@ describe('combatCheckIfOver', () => {
       expect(xp(4)).toBe(xpForOverLevel(raw, 4, 5));
       expect(xp(7)).toBe(xpForOverLevel(raw, 7, 5));
       expect(xp(7)).toBeLessThan(xp(4));
+    });
+
+    it('pays full xp at any hero level for an encounter that always gives it', () => {
+      seedContent([goblin, encounter({ alwaysGivesFullXp: true }), ...items]);
+      const xp = xpAtLevel(fight({ encounterId, fightIndex: 0 }));
+
+      expect(xp(50)).toBe(xp(1));
+      expect(xp(50)).toBeGreaterThan(0);
     });
 
     it('holds xp until the last fight of the node, then pays out every held kill', () => {

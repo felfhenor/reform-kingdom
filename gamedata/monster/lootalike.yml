@@ -1,0 +1,203 @@
+- id: 73558a68-bced-43d7-af42-6931c406cf75
+  name: Lootalike
+  description: A small chest that grew legs. It steals everything it can see and runs faster than most.
+
+  types: [Amalgamation]
+  elementalResistances:
+    Fire: 80
+    Water: 80
+    Earth: 80
+    Air: 80
+
+  debuffResistances:
+    Stun: 100
+    StatDown: 100
+    Accuracy: 100
+    DamageOverTime: 100
+    Poison: 100
+    Burn: 100
+    Bleed: 100
+
+  sprite: '0240'
+  frames: 4
+
+  targetting:
+    - type: Random
+
+  rarity: Rare
+
+  startingStatusEffects:
+    - statusEffectId: Skittish
+      duration: 4
+
+  xp:
+    min: 100
+    max: 120
+    bonusPerLevel: 5
+
+  drops:
+    - itemId: Gold Coin
+      min: 5
+      max: 10
+      bonusPerLevel: 2
+      chance: 100
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+  baseStats:
+    Health: 6
+    Energy: 10
+    Luck: 20
+    Intelligence: 1
+    Strength: 2
+    Vitality: 20
+    Resistance: 20
+    Agility: 30
+
+  statsPerLevel:
+    Health: 0.4
+    Energy: 1
+    Luck: 1
+    Intelligence: 0.1
+    Strength: 0.3
+    Vitality: 3
+    Resistance: 3
+    Agility: 1
+
+- id: a8d7ae03-7444-49bb-93e6-6d17cc3650e5
+  name: Gilded Lootalike
+  description: A gold-banded chest that has spent years running from adventurers. It's pretty good at it.
+
+  types: [Amalgamation]
+  elementalResistances:
+    Fire: 80
+    Water: 80
+    Earth: 80
+    Air: 80
+
+  debuffResistances:
+    Stun: 100
+    StatDown: 100
+    Accuracy: 100
+    DamageOverTime: 100
+    Poison: 100
+    Burn: 100
+    Bleed: 100
+
+  sprite: '0244'
+  frames: 4
+
+  targetting:
+    - type: Random
+
+  rarity: Rare
+
+  startingStatusEffects:
+    - statusEffectId: Skittish
+      duration: 3
+
+  xp:
+    min: 200
+    max: 240
+    bonusPerLevel: 40
+
+  drops:
+    - itemId: Gold Coin
+      min: 5
+      max: 10
+      bonusPerLevel: 2
+      chance: 100
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+  baseStats:
+    Health: 10
+    Energy: 10
+    Luck: 20
+    Intelligence: 1
+    Strength: 2
+    Vitality: 30
+    Resistance: 30
+    Agility: 30
+
+  statsPerLevel:
+    Health: 0.5
+    Energy: 1
+    Luck: 1
+    Intelligence: 0.1
+    Strength: 0.3
+    Vitality: 4
+    Resistance: 4
+    Agility: 1
+
+- id: 804ee7b7-1988-4f03-9252-2a7b868ce810
+  name: Gleaming Lootalike
+  description: A chest gone bright and hard from years near the Fel. It lives by the mantra of living to flee another day.
+
+  types: [Amalgamation]
+  elementalResistances:
+    Fire: 80
+    Water: 80
+    Earth: 80
+    Air: 80
+
+  debuffResistances:
+    Stun: 100
+    StatDown: 100
+    Accuracy: 100
+    DamageOverTime: 100
+    Poison: 100
+    Burn: 100
+    Bleed: 100
+
+  sprite: '0248'
+  frames: 4
+
+  targetting:
+    - type: Random
+
+  rarity: Rare
+
+  startingStatusEffects:
+    - statusEffectId: Skittish
+      duration: 3
+
+  xp:
+    min: 1000
+    max: 1200
+    bonusPerLevel: 60
+
+  drops:
+    - itemId: Gold Coin
+      min: 5
+      max: 10
+      bonusPerLevel: 2
+      chance: 100
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+  baseStats:
+    Health: 16
+    Energy: 10
+    Luck: 20
+    Intelligence: 1
+    Strength: 2
+    Vitality: 40
+    Resistance: 40
+    Agility: 30
+
+  statsPerLevel:
+    Health: 0.6
+    Energy: 1
+    Luck: 1
+    Intelligence: 0.1
+    Strength: 0.3
+    Vitality: 5
+    Resistance: 5
+    Agility: 1

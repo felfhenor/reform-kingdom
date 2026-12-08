@@ -98,6 +98,12 @@ function behaviorModifier(
     case 'AddCombatStatNumber':
     case 'TakeCombatStatNumber':
       return combatStatModifier(behavior, timing);
+    case 'Flee':
+      return {
+        label: t('statusEffect.flees'),
+        isPercent: false,
+        timing,
+      };
     case 'ModifyStatusEffectData':
       if (!behavior.value) return undefined;
       return {
@@ -127,6 +133,11 @@ function statusEffectModifiers(
   return [
     ...behaviorModifiers(effect.onApply, amount, 'Active'),
     ...behaviorModifiers(effect.onTick, amount, 'PerTurn'),
+    ...behaviorModifiers(
+      effect.onUnapply.filter((behavior) => behavior.type === 'Flee'),
+      amount,
+      'Expire',
+    ),
   ];
 }
 

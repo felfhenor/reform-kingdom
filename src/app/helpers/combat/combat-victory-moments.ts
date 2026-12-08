@@ -31,6 +31,7 @@ function combatWonAgainstGiant(combat: Combat): boolean {
     combat.guardians.some(
       (guardian) =>
         !guardian.summonerId &&
+        !guardian.fled &&
         guardian.level - strongest >= ACHIEVEMENT_GIANT_SLAYER_LEVEL_GAP,
     )
   );

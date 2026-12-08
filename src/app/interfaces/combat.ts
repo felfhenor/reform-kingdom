@@ -141,6 +141,8 @@ export type Combatant = HasAnimation & {
 
   statusEffects: StatusEffect[];
   statusEffectData: CombatantStatusEffectData;
+  // Left the fight alive: counts as gone, but gives no XP, kill or drops.
+  fled?: boolean;
 
   sprite?: string;
 };

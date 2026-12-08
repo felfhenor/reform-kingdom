@@ -409,3 +409,16 @@
     - type: TakeCombatStatNumber
       combatStat: missChance
       value: -10
+
+- id: 2a3d4130-c74e-4872-9ce9-2c5b278a5212
+  name: Skittish
+  sprite: '0030'
+
+  effectType: Buff
+  elements: []
+
+  trigger: TurnEnd
+
+  onUnapply:
+    - type: Flee
+      combatMessage: '**{{ combatant.name }}** runs away!'

@@ -84,7 +84,7 @@ import type {
   TownContent,
   TownId,
 } from '@interfaces';
-import { sumBy } from 'es-toolkit/compat';
+import { sum, sumBy } from 'es-toolkit/compat';
 
 export function combatHasGuardiansAlive(): boolean {
   const combat = worldCombatState();
@@ -109,6 +109,7 @@ type DefeatedMonster = { monster: MonsterContent; level: number };
 
 function defeatedMonsters(guardians: Combatant[]): DefeatedMonster[] {
   return guardians
+    .filter((guardian) => !guardian.fled)
     .map((guardian) => {
       const monster = guardian.monsterId
         ? getEntry<MonsterContent>(guardian.monsterId)
@@ -150,6 +151,11 @@ function victoryXpAtLevel(
   combat: Combat,
   rawXps: number[],
 ): (heroLevel: number) => number {
+  const encounter = combat.encounterId
+    ? getEntry<EncounterContent>(combat.encounterId)
+    : undefined;
+  if (encounter?.alwaysGivesFullXp) return () => sum(rawXps);
+
   const maxLevel = encounterMaxLevel(combat);
   if (maxLevel === undefined) return () => 0;
 

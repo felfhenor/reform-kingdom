@@ -2,6 +2,7 @@ import { elementalResistanceClamp } from '@helpers/combat/combat-element';
 import { combatStatsForCharacter } from '@helpers/combat/combat-stats';
 import {
   combatApplyCombatStatNumberDeltaToCombatant,
+  combatApplyStartingStatusEffects,
   combatApplyStatDeltaToCombatant,
 } from '@helpers/combat/combat-statuseffects';
 import {
@@ -315,7 +316,7 @@ export function combatCreateForEncounter(
     combatantApplyInitiativeBonus(guardian, heroes),
   );
 
-  return {
+  const combat: Combat = {
     id: rngUuid() as CombatId,
     locationName,
     locationPosition: { x: 0, y: 0 },
@@ -325,4 +326,8 @@ export function combatCreateForEncounter(
     guardians,
     elements: defaultAffinities(),
   };
+  guardians.forEach((guardian, i) =>
+    combatApplyStartingStatusEffects(combat, guardian, monsters[i]),
+  );
+  return combat;
 }
