@@ -40,7 +40,7 @@
           description: A templar spots the party and the spirits haunt them.
           globalEffects:
             - globalEffectId: Haunted
-              duration: 1800
+              duration: 900
         - weight: 2
           description: The chanting is unintelligible to the party.
 
@@ -99,7 +99,7 @@
           description: The lookout calls upon the spirits to haunt the party!
           globalEffects:
             - globalEffectId: Haunted
-              duration: 1800
+              duration: 900
         - weight: 3
           description: The lookout yawns and doesn't notice the party.
 

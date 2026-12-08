@@ -5,9 +5,9 @@
   effects:
     - effectType: GlobalOnPathTravelSpeedBoost
       value: 0.1
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Agility
-      value: 3
+      value: 5
 
 - id: b9ad32ba-063d-44e2-93d9-662f54df2124
   name: Bloodied
@@ -16,9 +16,9 @@
   effects:
     - effectType: GlobalXPGainMultiplier
       value: -0.1
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Vitality
-      value: -3
+      value: -10
 
 - id: 628f2109-d47c-4485-9a62-7e8de5dacbef
   name: Goblin Trailblazing
@@ -37,9 +37,9 @@
   effects:
     - effectType: GlobalGoldGainMultiplier
       value: -0.1
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Luck
-      value: -3
+      value: -5
 
 - id: 95452793-b46c-422f-bbb5-9c86caac8e4b
   name: Elven Charm
@@ -48,9 +48,9 @@
   effects:
     - effectType: GlobalXPGainMultiplier
       value: 0.15
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Intelligence
-      value: 3
+      value: 10
 
 - id: e72d17ee-4d74-4036-b174-f4f213d37ac0
   name: Orcish Goodwill
@@ -69,9 +69,9 @@
   effects:
     - effectType: GlobalOffPathTravelSpeedBoost
       value: -0.1
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Agility
-      value: -3
+      value: -5
 
 - id: d0f88c4c-de96-4680-9a85-2fd600d0ad5a
   name: Ancestral Nod
@@ -79,9 +79,9 @@
   description: The party has gotten the approval of the ancient spirits.
   effects:
     - effectType: GlobalXPGainMultiplier
-      value: 0.1
+      value: 0.2
     - effectType: DebuffResistance
-      value: 10
+      value: 20
 
 - id: da399077-c678-4dc0-b911-dbbd4d4be377
   name: Haunted
@@ -89,10 +89,10 @@
   description: The party is haunted by their questionable choices.
   effects:
     - effectType: GlobalXPGainMultiplier
-      value: -0.05
+      value: -0.2
     - effectType: DebuffResistanceTag
       tag: Stun
-      value: -15
+      value: -30
 
 - id: 93df7e2d-8097-4628-ac5c-eafc68717797
   name: Mire Guidance
@@ -111,9 +111,9 @@
   effects:
     - effectType: GlobalOnPathTravelSpeedBoost
       value: 0.1
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Luck
-      value: 3
+      value: 5
 
 - id: 8d503812-d4e2-47a8-8890-108b6c40e10b
   name: Parcilyte's Favor
@@ -121,13 +121,13 @@
   description: The party has gained the favor of Parcilyte!
   effects:
     - effectType: GlobalCombatItemDropRateBoost
-      value: 5
-    - effectType: GainStats
+      value: 10
+    - effectType: GainStatPercent
       stat: Strength
-      value: 3
-    - effectType: GainStats
+      value: 20
+    - effectType: GainStatPercent
       stat: Vitality
-      value: 3
+      value: 20
 
 - id: 97e11614-b3be-41f7-b49a-ad544f9aa5f0
   name: Pilgrim's Blessing
@@ -146,10 +146,10 @@
   description: The respect of the Akroki gives the party power.
   effects:
     - effectType: GlobalCombatItemDropRateBoost
-      value: 5
-    - effectType: GainStats
+      value: 10
+    - effectType: GainStatPercent
       stat: Strength
-      value: 3
+      value: 20
 
 - id: 906fdffb-9ae1-4ce7-86b5-80f25f77ae15
   name: Refreshed
@@ -169,9 +169,9 @@
   effects:
     - effectType: GlobalOffPathTravelSpeedBoost
       value: -0.2
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Intelligence
-      value: -3
+      value: -10
 
 - id: 07e4cbeb-43e9-420d-9115-61edf309854b
   name: Cimmerian Insight
@@ -179,12 +179,12 @@
   description: The blessing of the Cimmerians, imparted upon the party.
   effects:
     - effectType: GlobalXPGainMultiplier
-      value: 0.1
-    - effectType: GainStats
+      value: 0.2
+    - effectType: GainStatPercent
       stat: Intelligence
-      value: 3
+      value: 20
     - effectType: DebuffResistance
-      value: 10
+      value: 20
 
 - id: 7b753669-68b7-4684-a575-324f3b6a17b2
   name: Cimmerian Curse
@@ -192,10 +192,10 @@
   description: The curse of the Cimmerians, imparted upon the party.
   effects:
     - effectType: GlobalGoldGainMultiplier
-      value: -0.05
-    - effectType: GainStats
+      value: -0.2
+    - effectType: GainStatPercent
       stat: Luck
-      value: -3
+      value: -20
 
 - id: 665076b2-bc08-4264-971f-0448790fecdd
   name: Larsian Goodwill
@@ -235,9 +235,9 @@
   effects:
     - effectType: GlobalOffPathTravelSpeedBoost
       value: 0.1
-    - effectType: GainStats
+    - effectType: GainStatPercent
       stat: Agility
-      value: 3
+      value: 5
 
 - id: 01fb2f86-ab04-4432-ba07-e43315a24d1b
   name: Pale Taint
@@ -245,9 +245,9 @@
   description: A feeling of demonic corruption from the pale clings to the party.
   effects:
     - effectType: GlobalXPGainMultiplier
-      value: -0.1
+      value: -0.2
     - effectType: DebuffResistance
-      value: -10
+      value: -20
 
 - id: 4d3e34d9-7c97-44ac-8f0e-26b09e68774b
   name: Forgetful
@@ -258,3 +258,35 @@
       value: -0.1
     - effectType: GlobalOnPathTravelSpeedBoost
       value: -0.1
+
+- id: 01ecf9d2-9e99-4b8a-9afd-27478665f78c
+  name: Official Paperwork
+  sprite: '0047'
+  description: The party carries stamped demon paperwork that gets them through checkpoints.
+  effects:
+    - effectType: GlobalOnPathTravelSpeedBoost
+      value: 0.1
+    - effectType: GlobalGoldGainMultiplier
+      value: 0.05
+
+- id: 45d26eb3-860f-464a-944d-38714c4c3a9c
+  name: Audited
+  sprite: '0048'
+  description: A demon tithe collector found errors in the party's finances and fined them.
+  effects:
+    - effectType: GlobalGoldGainMultiplier
+      value: -0.25
+    - effectType: GainStatPercent
+      stat: Intelligence
+      value: -20
+
+- id: 90dced85-e96b-43ab-847b-9c080f19f09c
+  name: Frostbitten
+  sprite: '0049'
+  description: The party is numb from the cold.
+  effects:
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: -0.15
+    - effectType: GainStatPercent
+      stat: Vitality
+      value: -10

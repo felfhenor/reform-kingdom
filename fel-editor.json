@@ -434,7 +434,9 @@
       },
       "Kingdom": {},
       "TeleportNode": {},
-      "RandomEvent": {}
+      "RandomEvent": {
+        "sharedName": true
+      }
     },
     "overrides": "nodeoverride",
     "links": [

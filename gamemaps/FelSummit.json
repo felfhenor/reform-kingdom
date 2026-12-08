@@ -1058,6 +1058,25 @@
                  "width":64,
                  "x":1856,
                  "y":960
+                }, 
+                {
+                 "gid":423,
+                 "height":64,
+                 "id":192,
+                 "name":"Random Event",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"tags",
+                         "type":"string",
+                         "value":"OffRoad,NearSettlement"
+                        }],
+                 "rotation":0,
+                 "type":"RandomEvent",
+                 "visible":true,
+                 "width":64,
+                 "x":2688,
+                 "y":2688
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1066,7 +1085,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":192,
+ "nextobjectid":193,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

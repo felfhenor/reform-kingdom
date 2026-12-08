@@ -34,7 +34,7 @@
   lifetime: 1800
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 1800
+  poolCooldown: 3600
   leaveMessage: The duelist is unable to find an adversary.
   prompt: The Akroki duelist hisses a challenge at the party's strongest fighter. Accept the challenge?
   options:
@@ -53,7 +53,7 @@
           description: The Akroki hisses approvingly.
           globalEffects:
             - globalEffectId: Akroki Respect
-              duration: 1800
+              duration: 3600
         - weight: 1
           description: The Akroki takes the tribute and hisses in disappointment.
 
@@ -154,7 +154,7 @@
           description: The altar glows softly.
           globalEffects:
             - globalEffectId: Cimmerian Insight
-              duration: 1800
+              duration: 3600
         - weight: 1
           description: The dust blows in the wind, and nothing happens.
 
@@ -179,7 +179,7 @@
           description: The altar curses the party!
           globalEffects:
             - globalEffectId: Cimmerian Curse
-              duration: 1800
+              duration: 900
         - weight: 3
           description: The gems turn out to be worthless pieces of glass!
 
@@ -467,3 +467,44 @@
       results:
         - weight: 1
           description: The party declines the reward.
+
+- id: 6def31e9-b2da-4bb6-a5a0-432701828dfc
+  name: Akroki Clan Elder
+  kind: Choice
+  description: A friendly Akroki elder seeks anyone who will answer his questions, asking travelers about a kinsman who went north and never came back.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0096'
+  maps:
+    - LarsianDesert
+  preferredTag: NearSettlement
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Frozen Akroki Totem
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  hideRewards: true
+  leaveMessage: The elder returns to the clan to keep waiting.
+  prompt: The elder recognizes the clan totem the party carries from Fel Summit. Return the totem?
+  options:
+    - name: Return the Totem
+      costs:
+        - itemId: Frozen Akroki Totem
+          required: 1
+      results:
+        - weight: 1
+          description: The elder mourns their kinsman, then gives the party the cold-resistant bracers of his clan in the hopes that the party does what the kinsman could not.
+          rewards:
+            - equipmentId: Coldscale Bracers
+              chance: 100
+          globalEffects:
+            - globalEffectId: Akroki Respect
+              duration: 3600
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The party keeps the totem a while longer.

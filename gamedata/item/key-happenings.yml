@@ -45,3 +45,19 @@
   keyItem: true
 
   sprite: '0138'
+
+- id: 878da763-e981-4e9c-aba5-e59fd31b6195
+  name: Stamped Requisition Form
+  description: A spare frostgolem requisition form. It's already stamped.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0139'
+
+- id: 5fdb69ae-2c5f-4703-994d-4cc4304c77f2
+  name: Frozen Akroki Totem
+  description: An Akroki clan totem chipped out of the ice on Fel Summit.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0140'

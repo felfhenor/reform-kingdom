@@ -71,3 +71,22 @@
 
   combatStats:
     agroValue: -5
+
+- id: 75fe7656-ae1e-4127-9a3b-02e22ef27eff
+  name: Harvester's Soul Chain
+  description: A demonic soul harvester that harnesses the power of the elements to trap souls and repurpose them.
+  levelRequirement: 56
+  rarity: Mystical
+  type: Artifact
+  sprite: '0361'
+  slots: 2
+  baseStats:
+    Intelligence: 25.2
+    Resistance: 10.8
+    Spirit: 3.8
+
+  elementalResistances:
+    Water: 15
+
+  combatStats:
+    repeatActionChance: 4

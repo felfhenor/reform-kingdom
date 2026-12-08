@@ -62,3 +62,25 @@
 
     - tradeskillId: Artificing
       value: 1
+
+- id: 12cab4cf-7605-44ef-b136-22b9d69f18c7
+  name: Coldscale Bracers
+  description: Insulatory Akroki bracers that keep the wearer warm and cold when they need to be.
+  levelRequirement: 54
+  rarity: Mystical
+  type: Accessory
+  sprite: '0360'
+  slots: 2
+  baseStats:
+    Strength: 10.9
+    Vitality: 7.2
+    Resistance: 4.7
+
+  elementalResistances:
+    Water: 15
+
+  debuffResistances:
+    StatDown: 30
+
+  combatStats:
+    damageReflectPercent: 7

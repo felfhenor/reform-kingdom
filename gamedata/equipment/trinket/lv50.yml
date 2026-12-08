@@ -72,3 +72,25 @@
 
   debuffResistances:
     StatDown: 10
+
+- id: b208b4a1-801b-43fe-92f9-78bd30c80b55
+  name: Requisitioned Clip
+  description: A clip commonly used to hold frostgolem parts together. They seem to be easy to requisition.
+  levelRequirement: 55
+  rarity: Mystical
+  type: Trinket
+  sprite: '0362'
+  slots: 2
+  baseStats:
+    Luck: 13.6
+    Agility: 8.4
+
+  elementalResistances:
+    Water: 15
+
+  debuffResistances:
+    Stun: 30
+    StatDown: 30
+
+  combatStats:
+    debuffIgnoreChance: 5

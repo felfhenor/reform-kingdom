@@ -1,7 +1,7 @@
 - id: 3c8e2b47-91d6-4f0a-b5e3-7a2d9c64f1b8
   name: Merchant
   shorthand: MER
-  description: PLACEHOLDER merchant job, not playable yet
+  description: Merchant job. Not playable.
   sprite: '0020'
   frames: 4
   unobtainable: true

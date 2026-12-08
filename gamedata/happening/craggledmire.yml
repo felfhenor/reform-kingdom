@@ -156,7 +156,7 @@
   lifetime: 1800
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 1800
+  poolCooldown: 3600
   leaveMessage: The restless graves settle.
   prompt: Nearby restless graves scream at those who pass by, including the party. What should the party do?
   options:
@@ -169,7 +169,7 @@
           description: The ancestors buried here give a nod to the party.
           globalEffects:
             - globalEffectId: Ancestral Nod
-              duration: 1800
+              duration: 3600
         - weight: 1
           description: The party pays their respects. The screaming carries on like nothing happened.
 
@@ -194,7 +194,7 @@
           description: The ancient ones smite the party for desecrating their graves!
           globalEffects:
             - globalEffectId: Haunted
-              duration: 1800
+              duration: 900
         - weight: 3
           description: The party digs for a while, only to find the grave empty. Someone got here first...
 
@@ -280,7 +280,7 @@
   lifetime: 1800
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 1800
+  poolCooldown: 3600
   leaveMessage: The pilgrimage has made it to the Shrine of Parcilyte.
   prompt: There is a pack of pilgrims here that greet the party. How should the party respond?
   options:
@@ -293,7 +293,7 @@
           description: The donation is well-received, and the pilgrims impart Parcilyte's Favor on the party!
           globalEffects:
             - globalEffectId: Parcilyte's Favor
-              duration: 1800
+              duration: 3600
         - weight: 1
           description: The pilgrims thank the party for the donation and continue on their way.
 
@@ -398,7 +398,7 @@
           description: The spiritual binding loosens.
           globalEffects:
             - globalEffectId: Ancestral Nod
-              duration: 1800
+              duration: 3600
         - weight: 1
           description: The binding holds fast on the spirit of the escapee.
 

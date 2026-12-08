@@ -231,3 +231,126 @@
 
     - equipmentId: Deathchill Bulwark
       chance: 20
+
+- id: 074b56e9-7df3-4d8a-acf5-8f60d70a8370
+  name: Frostcore Escort
+  description: A group of demons escorting a line of golems loaded with frostcores out of the refinery and to their assigned work.
+  background: arena-snow
+  levelRange:
+    min: 55
+    max: 57
+
+  fights:
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Frost Golem
+        - monsterId: Frost Golem
+        - monsterId: Fel Demon
+        - monsterId: Frost Golem
+        - monsterId: Frost Golem
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Frost Golem
+        - monsterId: Frost Golem
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Frost Golem
+        - monsterId: Frost Golem
+
+  completionRewards:
+    - itemId: Frozen Felrock
+      min: 10
+      max: 25
+      chance: 100
+    - itemId: Fel Steel Ingot
+      min: 5
+      max: 12
+      chance: 60
+    - itemId: Refined Frostcore
+      min: 1
+      max: 3
+      chance: 40
+    - itemId: Gold Coin
+      min: 3000
+      max: 3500
+      chance: 100
+
+- id: 434259c6-5af3-480a-98b1-639cbd469577
+  name: Soul Harvesters
+  description: A pack of demon harvesters chasing spirits that got out of the Frostsoul Forest.
+  background: forest-night
+  backgroundFilter: Frozen
+  levelRange:
+    min: 53
+    max: 55
+
+  fights:
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Vengeful Spirit
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Vengeful Spirit
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Vengeful Spirit
+        - monsterId: Vengeful Spirit
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Vengeful Spirit
+        - monsterId: Vengeful Spirit
+
+  completionRewards:
+    - itemId: Spellthread
+      min: 5
+      max: 12
+      chance: 100
+    - itemId: Fel Flux
+      min: 5
+      max: 12
+      chance: 60
+    - itemId: Gold Coin
+      min: 2500
+      max: 3000
+      chance: 100
+    - equipmentId: Harvester's Soul Chain
+      chance: 35
+
+- id: c78755b9-93b7-4f4f-bc07-e9d4d09fa52c
+  name: Tithe Enforcers
+  description: The tithe collector's demon enforcers, sent after anyone who refuses to pay.
+  background: castle-courtyard
+  levelRange:
+    min: 52
+    max: 54
+
+  fights:
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+    - monsters:
+        - monsterId: Fel Demon
+        - monsterId: Fel Demon
+        - monsterId: Frost Golem
+        - monsterId: Fel Demon
+        - monsterId: Frost Golem
+
+  completionRewards:
+    - itemId: Fel Flux
+      min: 5
+      max: 12
+      chance: 100
+    - itemId: Fel Iron Ingot
+      min: 5
+      max: 12
+      chance: 60
+    - itemId: Gold Coin
+      min: 2500
+      max: 3000
+      chance: 100

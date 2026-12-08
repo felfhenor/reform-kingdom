@@ -1,0 +1,399 @@
+- id: 927a954b-06e2-4953-b66f-c1a49ee07b95
+  name: Stray Frost Golem
+  kind: Choice
+  description: A frost golem has wandered far from the refinery, still hauling its load of gathered materials.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0156'
+  maps:
+    - FelSummit
+    - Felway
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Frostcore Refinery
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The golem remembers its orders and trudges back toward the refinery.
+  prompt: The golem's frostcore is flickering and it hasn't noticed the party. What should the party do?
+  options:
+    - name: Pry Out the Frostcore
+      results:
+        - weight: 5
+          description: The party pries the frostcore loose and the golem collapses into a pile of felfrost.
+          rewards:
+            - itemId: Refined Frostcore
+              min: 1
+              max: 1
+              chance: 100
+            - itemId: Felfrost
+              min: 10
+              max: 25
+              chance: 75
+        - weight: 3
+          description: The frostcore bursts in the party's hands and coats them in frost.
+          globalEffects:
+            - globalEffectId: Frostbitten
+              duration: 1800
+        - weight: 2
+          description: The frostcore crumbles to useless slush as it comes free.
+
+    - name: Take Its Load
+      results:
+        - weight: 3
+          description: The party unloads the golem's haul while it stands there.
+          rewards:
+            - itemId: Frozen Felrock
+              min: 15
+              max: 30
+              chance: 100
+            - itemId: Frostneedle
+              min: 10
+              max: 25
+              chance: 75
+        - weight: 1
+          description: The golem's load turns out to be nothing but packed snow.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party lets the golem wander on.
+
+- id: 73b4009d-da88-4721-a836-4542435e8e3f
+  name: Frostcore Convoy
+  kind: Fight
+  encounterId: Frostcore Escort
+  rarity: Common
+  spritesheet: monster
+  sprite: '0144'
+  maps:
+    - FelSummit
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Frostcore Refinery
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Demons are escorting a group of golems loaded with frostcores away from the refinery.
+  leaveMessage: The convoy reaches its destination and the road clears.
+
+- id: 83b1c864-aa30-4e82-b7e0-b2c78f18daa2
+  name: Harried Clerk
+  kind: Choice
+  description: A Koralin demon clerk buried in paperwork, muttering about golem quotas.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0140'
+  maps:
+    - FelSummit
+  preferredTag: NearSettlement
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Koralin
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: The clerk gathers their forms and hurries back to Koralin before their deadline.
+  prompt: The clerk begs for help finishing a stack of golem requisitions before the deadline. What should the party do?
+  options:
+    - name: Help with the Paperwork
+      results:
+        - weight: 1
+          description: The grateful clerk slips the party a spare stamped requisition form.
+          rewards:
+            - itemId: Stamped Requisition Form
+              min: 1
+              max: 1
+              chance: 100
+
+    - name: Read Over Their Shoulder
+      results:
+        - weight: 3
+          description: The party reads which checkpoints the demons stopped staffing.
+          globalEffects:
+            - globalEffectId: Official Paperwork
+              duration: 1800
+        - weight: 1
+          description: The clerk notices and shoos the party away.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the clerk to their quotas.
+
+- id: c190caf7-e0cc-43b4-be55-fdf43f7bcf68
+  name: Requisition Office
+  kind: Choice
+  description: A demon requisition booth where golem parts are handed out to whomever has authorized paperwork.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0140'
+  maps:
+    - FelSummit
+  preferredTag: NearSettlement
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Stamped Requisition Form
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  hideRewards: true
+  leaveMessage: The requisition window closes for a long demon lunch.
+  prompt: The demon at the window holds out a claw for paperwork without looking up. Hand over the requisition form?
+  options:
+    - name: Submit the Form
+      costs:
+        - itemId: Stamped Requisition Form
+          required: 1
+      results:
+        - weight: 1
+          description: The demon takes the form, stamps the form again without reading it, and pushes a crate of golem parts over to the party.
+          rewards:
+            - equipmentId: Requisitioned Clip
+              chance: 100
+            - itemId: Fel Iron Ingot
+              min: 8
+              max: 20
+              chance: 100
+            - itemId: Steelthread
+              min: 5
+              max: 12
+              chance: 60
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The party holds onto the form and steps away from the booth.
+
+- id: d6c73854-e9fd-4639-8ce7-2e02839f1804
+  name: Spirit Exodus
+  kind: Choice
+  description: Spirits flee through the snow away from the Frostsoul Forest, with demon harvesters chasing them.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0160'
+  maps:
+    - FelSummit
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Frostsoul Forest
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: The spirits scatter into the snow and the harvesters lose the trail.
+  prompt: The spirits drift toward the party for help while the harvesters approach. What should the party do?
+  options:
+    - name: Drive Off the Harvesters
+      results:
+        - weight: 1
+          description: The party steps between the spirits and the harvesters.
+          happeningId: Soul Harvest
+
+    - name: Hide the Spirits
+      results:
+        - weight: 3
+          description: The party hides the spirits until the harvesters pass, and the spirits bless them.
+          globalEffects:
+            - globalEffectId: Ancestral Nod
+              duration: 3600
+        - weight: 1
+          description: The harvesters sniff out the spirits anyway and the party can only watch as they're absorbed.
+
+    - name: Harvest Them First
+      results:
+        - weight: 3
+          description: The party takes the spirits before the demons can, and the spirits' wails follow them.
+          rewards:
+            - itemId: Spellthread
+              min: 8
+              max: 20
+              chance: 100
+          globalEffects:
+            - globalEffectId: Haunted
+              duration: 900
+        - weight: 1
+          description: The spirits slip through the party's fingers.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party stays away from the demons' harvest.
+
+- id: 8f957e9c-ca5d-41ac-ba4f-024f82415fb6
+  name: Soul Harvest
+  kind: Fight
+  encounterId: Soul Harvesters
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0140'
+  onResolve: Remove
+
+- id: b89da0e2-7509-43f6-8083-62d7507d45ae
+  name: Frozen Akroki
+  kind: Choice
+  description: An anachronistic Akroki traveler, frozen solid in the ice, clutching something to their chest.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0096'
+  maps:
+    - FelSummit
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Chillswept Snowfield
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: Fresh snow buries the frozen Akroki again.
+  prompt: A small carving is visible in the Akroki's claws under the ice. What should the party do?
+  options:
+    - name: Chip Out the Carving
+      results:
+        - weight: 1
+          description: The party works the carving free and recognizes it as an Akroki clan totem from the Larsian Desert.
+          rewards:
+            - itemId: Frozen Akroki Totem
+              min: 1
+              max: 1
+              chance: 100
+
+    - name: Search the Ice
+      results:
+        - weight: 3
+          description: The party finds what the traveler was carrying scattered through the ice.
+          rewards:
+            - itemId: Diamond Dust
+              min: 2
+              max: 5
+              chance: 100
+            - itemId: Frostneedle
+              min: 10
+              max: 25
+              chance: 75
+        - weight: 1
+          description: The ice is too thick and the party finds nothing.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the traveler to rest, forever.
+
+- id: 16739573-c2f7-47bb-b26c-4855f98c556e
+  name: Snowdrift Cache
+  kind: Choice
+  description: Something old pokes out of a deep snowdrift, forgotten since before the demons arrived.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0114'
+  maps:
+    - FelSummit
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Frigid Graveyard
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The wind piles fresh snow over the forgotten drift.
+  prompt: Whatever is buried here has been forgotten for a long time and digging will be cold, hard work. What should the party do?
+  options:
+    - name: Dig It Out
+      results:
+        - weight: 5
+          description: The party digs out an old woodpile from a forgotten homestead.
+          rewards:
+            - itemId: Frostwood
+              min: 15
+              max: 30
+              chance: 100
+            - itemId: Steelwood Core
+              min: 1
+              max: 3
+              chance: 40
+        - weight: 3
+          description: The party digs for hours and comes away with nothing but numbness.
+          globalEffects:
+            - globalEffectId: Frostbitten
+              duration: 1800
+        - weight: 2
+          description: It's just an old fence post...
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves it buried.
+
+- id: 180f8463-0891-488f-a02e-8e093bfd226f
+  name: Tithe Collector
+  kind: Choice
+  description: A demon tithe collector stops travelers on Fel's roads with a ledger and a stamp.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0140'
+  maps:
+    - FelSummit
+    - Felway
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: VisitMap
+      mapName: FelSummit
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The collector closes the ledger and moves along.
+  prompt: The collector demands Fel's tithe for using the road and waves a stack of forms at the party. What should the party do?
+  options:
+    - name: Pay the Tithe
+      costs:
+        - itemId: Gold Coin
+          required: 15000
+      results:
+        - weight: 3
+          description: The collector stamps the party's papers and they're cleared to use the roads.
+          globalEffects:
+            - globalEffectId: Official Paperwork
+              duration: 1800
+        - weight: 1
+          description: The collector pockets the gold and walks away.
+
+    - name: Argue the Paperwork
+      results:
+        - weight: 2
+          description: The collector gets lost in their own forms and stamps the party through by mistake.
+          globalEffects:
+            - globalEffectId: Official Paperwork
+              duration: 1800
+        - weight: 2
+          description: The collector finds an error in the party's finances and fines them for it.
+          globalEffects:
+            - globalEffectId: Audited
+              duration: 900
+        - weight: 1
+          description: The argument goes nowhere and the party walks away.
+
+    - name: Refuse to Pay
+      results:
+        - weight: 1
+          description: The collector calls for the tithe enforcement squad.
+          happeningId: Tithe Refused
+
+- id: e6fab44b-254f-423e-a8d4-413eaa82af57
+  name: Tithe Refused
+  kind: Fight
+  encounterId: Tithe Enforcers
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0156'
+  onResolve: Remove

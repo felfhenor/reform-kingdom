@@ -213,7 +213,7 @@
           description: The Pale clings to the party's hands.
           globalEffects:
             - globalEffectId: Pale Taint
-              duration: 1800
+              duration: 900
         - weight: 2
           description: The party's hands come back empty and cold.
 
@@ -238,7 +238,7 @@
   lifetime: 1800
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 1800
+  poolCooldown: 3600
   leaveMessage: The villagers move their hiding place before the demons find them.
   prompt: The villagers are hungry and wary, but they still remember the kingdom. What should the party do?
   options:
@@ -256,7 +256,7 @@
               chance: 100
           globalEffects:
             - globalEffectId: Ancestral Nod
-              duration: 1800
+              duration: 3600
         - weight: 1
           description: The villagers take the supplies and slip away without a word.
 
