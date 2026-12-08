@@ -112,21 +112,18 @@
 
       @for (group of workerCraftGroups(); track $index) {
         <div
-          class="grid grid-cols-2 grid-rows-2 w-16 h-16 flex-shrink-0"
-          [class.ml-2]="$first"
+          class="grid grid-cols-2 grid-rows-2 w-16 h-16 flex-shrink-0 flex justify-center items-center"
         >
           @for (slot of group; track slot.workerId) {
             <div
-              class="w-8 h-8 bg-base-300 overflow-hidden"
+              class="w-7 h-7 m-1 bg-base-300 overflow-hidden flex justify-center items-center"
               [class.opacity-40]="slot.waiting"
               [tp]="slot.tooltip"
               [tpPlacement]="'top'"
             >
-              <ff-atlas-image
-                class="zoom-row"
-                spritesheet="item"
-                [assetName]="slot.sprite"
-              />
+              <ff-slot-icon-blank class="zoom-row">
+                <ff-atlas-image spritesheet="item" [assetName]="slot.sprite" />
+              </ff-slot-icon-blank>
             </div>
           }
         </div>
