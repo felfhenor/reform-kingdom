@@ -134,9 +134,11 @@
                 <div class="text-sm">{{ statusLabel() }}</div>
               </div>
 
-              @if (missingMaterials().length) {
-                <app-row-cost-slots [costs]="missingMaterials()" />
-              }
+              <div class="min-h-[32px]">
+                @if (missingMaterials().length) {
+                  <app-row-cost-slots [costs]="missingMaterials()" />
+                }
+              </div>
             </div>
 
             <button
