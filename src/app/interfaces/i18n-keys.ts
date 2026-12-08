@@ -463,6 +463,7 @@ export type I18nKey =
   | 'gamePlayDecree.medium'
   | 'gamePlayDecree.mediumRiskDescription'
   | 'gamePlayDecree.noKeepIt'
+  | 'gamePlayDecree.owned'
   | 'gamePlayDecree.pinnedToTheTop'
   | 'gamePlayDecree.quantity'
   | 'gamePlayDecree.remove'

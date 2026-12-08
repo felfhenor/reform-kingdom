@@ -88,11 +88,21 @@
             (change)="setDraftMaterialId($event)"
           >
             <ng-template ng-option-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
 
             <ng-template ng-label-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
           </ng-select>
 
@@ -152,11 +162,21 @@
             (change)="setDraftMaterialId($event)"
           >
             <ng-template ng-option-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
 
             <ng-template ng-label-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
           </ng-select>
         }
@@ -174,11 +194,21 @@
             (change)="setDraftReward($event)"
           >
             <ng-template ng-option-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
 
             <ng-template ng-label-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
           </ng-select>
 
@@ -238,11 +268,21 @@
             (change)="setDraftReward($event)"
           >
             <ng-template ng-option-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
 
             <ng-template ng-label-tmp let-item="item">
-              <app-option-reward [reward]="item" />
+              <ng-container
+                *ngTemplateOutlet="
+                  ownedRewardOption;
+                  context: { $implicit: item }
+                "
+              />
             </ng-template>
           </ng-select>
         }
@@ -455,3 +495,15 @@
   [cancelButtonText]="'gamePlayDecree.noKeepIt' | t"
   (confirm)="removeEditing()"
 ></swal>
+
+<ng-template #ownedRewardOption let-item>
+  <div class="flex flex-row items-center justify-between gap-2">
+    <app-option-reward [reward]="item" />
+
+    @if (item.owned > 0) {
+      <span class="badge badge-data text-sm">
+        {{ 'gamePlayDecree.owned' | t: { owned: (item.owned | number) } }}
+      </span>
+    }
+  </div>
+</ng-template>

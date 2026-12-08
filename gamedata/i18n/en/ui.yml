@@ -657,6 +657,7 @@ gamePlayDecree:
   waitForFullEnergy: Wait for Full Energy Before Combat
   clauseType: Clause Type
   material: Material
+  owned: 'Owned: {{ owned }}'
   location: Location
   reward: Reward
   exploreLocation: Explore Location

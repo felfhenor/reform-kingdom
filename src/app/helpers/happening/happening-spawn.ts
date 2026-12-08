@@ -62,7 +62,8 @@ export function happeningLogSpawn(
   categoryMessageLog(
     'Travel',
     slot.mapName,
-    t('happening.appeared', { name: contentName(happening) }),
+    contentText(happening, 'announcement') ||
+      t('happening.appeared', { name: contentName(happening) }),
   );
   happeningAnnounce(happening, slot);
   analyticsSendDesignEvent(

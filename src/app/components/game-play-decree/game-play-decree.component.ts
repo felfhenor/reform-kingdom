@@ -1,5 +1,6 @@
 import type { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { DragDropModule } from '@angular/cdk/drag-drop';
+import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import type { AnimationCallbackEvent } from '@angular/core';
 import {
   ChangeDetectionStrategy,
@@ -61,6 +62,7 @@ import {
   decreeSetWaitForFullEnergyBeforeCombat,
   decreeSetWaitForFullHealthBeforeCombat,
 } from '@helpers/decree/decree.ui';
+import { farmNodeRewardQuantity } from '@helpers/decree/decree-farm-node';
 import {
   exploreNodeFarmOptions,
   exploreNodeFarmOptionsFor,
@@ -72,6 +74,7 @@ import { RISK_BAND_DIFFICULTY } from '@helpers/engine/difficulty-tier';
 import { uiScaleCurrent } from '@helpers/engine/ui-scale.ui';
 import { t } from '@helpers/i18n/i18n';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
+import { getMaterialQuantity } from '@helpers/item/materials';
 import { homeNodeGet } from '@helpers/town/town-spawn';
 import { visitedTowns } from '@helpers/town/town-visit.ui';
 import {
@@ -176,7 +179,7 @@ type RiskToleranceOption = {
   description: string;
 };
 
-type MaterialOption = RewardContentInfo & { id: MaterialId };
+type MaterialOption = RewardContentInfo & { id: MaterialId; owned: number };
 
 const DEFAULT_DECREE_GATHER_QUANTITY = 100;
 
@@ -225,6 +228,7 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
         name: contentName(item),
         sprite: item.sprite,
         spritesheet: 'item',
+        owned: getMaterialQuantity(item.id),
       })),
     (item) => item.name,
   );
@@ -234,6 +238,8 @@ function materialOptionsFor(ids: MaterialId[]): MaterialOption[] {
   selector: 'app-game-play-decree',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    DecimalPipe,
+    NgTemplateOutlet,
     FFButtonComponent,
     FFCardSectionComponent,
     FFBadgeCountComponent,
@@ -374,10 +380,17 @@ export class GamePlayDecreeComponent {
     }),
   );
 
-  public rewardOptions = computed<FarmNodeRewardOption[]>(() => {
-    if (this.isFarmByReward()) return farmableMaterialOptions();
+  public rewardOptions = computed(() => {
     const nodeName = this.draftNodeName();
-    return nodeName ? sortBy(farmNodeRewardOptions(nodeName), 'name') : [];
+    const options: FarmNodeRewardOption[] = this.isFarmByReward()
+      ? farmableMaterialOptions()
+      : nodeName
+        ? sortBy(farmNodeRewardOptions(nodeName), 'name')
+        : [];
+    return options.map((option) => ({
+      ...option,
+      owned: farmNodeRewardQuantity(option.reward),
+    }));
   });
 
   // Keyed by a stable string rather than the reward object, so it can drive ng-select's bindValue.
