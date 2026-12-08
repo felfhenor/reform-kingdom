@@ -38,6 +38,7 @@ import { stateCanAffordCost } from '@helpers/world-node/world-node-cost';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
 import type {
+  EquipmentContent,
   GlobalEffectContent,
   HappeningChoiceApplied,
   HappeningChoiceDropRow,
@@ -213,6 +214,10 @@ export function happeningChoiceDropRows(
   return drops.flatMap((drop) => {
     const reward = rewardContentInfo(drop);
     const quantity = drop.kind === 'Item' ? drop.quantity : 1;
-    return reward ? [{ reward, quantity }] : [];
+    const rarity =
+      drop.kind === 'Equipment'
+        ? getEntry<EquipmentContent>(drop.equipmentId)?.rarity
+        : undefined;
+    return reward ? [{ reward, quantity, rarity }] : [];
   });
 }

@@ -13,6 +13,7 @@ import {
   FFFocusRowDirective,
   ffModalClose,
   FFModalComponent,
+  ffModalIsOpen,
 } from '@felfhenor/ui';
 import { activeHappeningChoice } from '@helpers/engine/ui';
 import {
@@ -49,6 +50,9 @@ export class ModalHappeningChoiceComponent {
 
   // A second click before the first write lands would report a false error.
   private busy = signal(false);
+
+  // The dialog stays mounted when closed, so this stops the reward sparkle.
+  public isOpen = computed(() => ffModalIsOpen('happening-choice'));
 
   // Reset by each open, which sets a new active choice.
   public chosen = linkedSignal<

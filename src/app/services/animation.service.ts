@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { FFMotionService } from '@felfhenor/ui';
-import type { DamageEventVariant } from '@interfaces';
-import { animate, type JSAnimation } from 'animejs';
+import type { DamageEventVariant, DropRarity } from '@interfaces';
+import { animate, createTimer, type JSAnimation } from 'animejs';
 import { sumBy } from 'es-toolkit/compat';
 
 // hold: fraction of the lifetime spent fully opaque; rise: px travelled; tilt: total random rotation range in degrees.
@@ -25,6 +25,20 @@ const SHATTER_ROWS = 4;
 const SHATTER_EDGE_BLEED_PX = 48;
 const SHATTER_SHARD_MS = 650;
 const SHATTER_SMOKE_MS = 750;
+
+// burst: particles on arrival; reach: px past the slot edge; twinkleMs: idle spawn interval; glowPx: 0 for none.
+const REWARD_SPARKLE_TIERS: Record<
+  DropRarity,
+  { burst: number; reach: number; twinkleMs: number; glowPx: number }
+> = {
+  Common: { burst: 8, reach: 16, twinkleMs: 1100, glowPx: 0 },
+  Uncommon: { burst: 12, reach: 22, twinkleMs: 800, glowPx: 6 },
+  Rare: { burst: 18, reach: 30, twinkleMs: 550, glowPx: 10 },
+  Mystical: { burst: 26, reach: 38, twinkleMs: 380, glowPx: 14 },
+  Legendary: { burst: 36, reach: 48, twinkleMs: 240, glowPx: 18 },
+};
+const REWARD_SPARKLE_STAR =
+  'polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%)';
 
 @Injectable({
   providedIn: 'root',
@@ -277,6 +291,129 @@ export class AnimationService extends FFMotionService {
       ],
       delay: delay + 60,
       ease: 'outQuad',
+    });
+  }
+  // Bursts glitter in the rarity color out of `slot`, then keeps it twinkling and glowing until the returned stop is called.
+  rewardSparkle(slot: HTMLElement, rarity: DropRarity): () => void {
+    const tier = REWARD_SPARKLE_TIERS[rarity];
+    const color = `var(--color-${rarity.toLowerCase()})`;
+    // Effects sit in the dialog's top layer, since the modal body clips anything past its scroll box.
+    const layer = slot.closest('dialog') ?? document.body;
+    const stopGlow =
+      tier.glowPx > 0
+        ? this.rewardGlow(layer, slot, color, tier.glowPx)
+        : () => undefined;
+    if (this.isReduced()) return stopGlow;
+
+    animate(slot, { scale: [1.25, 1], duration: 500, ease: 'outBack' });
+    for (let i = 0; i < tier.burst; i++) {
+      this.sparkleParticle(layer, slot, color, tier.reach, Math.random() * 180);
+    }
+    const twinkle = createTimer({
+      duration: tier.twinkleMs,
+      loop: true,
+      onLoop: () =>
+        this.sparkleParticle(layer, slot, color, tier.reach * 0.4, 0),
+    });
+    return () => {
+      stopGlow();
+      twinkle.cancel();
+    };
+  }
+
+  // Follows the slot every frame, so it stays put while the modal body scrolls.
+  private rewardGlow(
+    layer: Element,
+    slot: HTMLElement,
+    color: string,
+    px: number,
+  ): () => void {
+    const el = document.createElement('div');
+    Object.assign(el.style, {
+      position: 'fixed',
+      pointerEvents: 'none',
+      zIndex: '999',
+    });
+    layer.appendChild(el);
+    this.rewardGlowFollow(el, slot);
+    const pulse = animate(el, {
+      boxShadow: [
+        `0 0 ${px * 2}px ${px / 2}px ${color}`,
+        `0 0 ${px * 0.6}px ${px / 6}px ${color}`,
+      ],
+      duration: 1100,
+      alternate: true,
+      loop: true,
+      ease: 'inOutSine',
+      onUpdate: () => this.rewardGlowFollow(el, slot),
+    });
+    return () => {
+      pulse.cancel();
+      el.remove();
+    };
+  }
+
+  private rewardGlowFollow(el: HTMLElement, slot: HTMLElement): void {
+    const rect = slot.getBoundingClientRect();
+    Object.assign(el.style, {
+      left: `${rect.left}px`,
+      top: `${rect.top}px`,
+      width: `${rect.width}px`,
+      height: `${rect.height}px`,
+      visibility:
+        rect.width > 0 && this.isInScrollView(slot, rect)
+          ? 'visible'
+          : 'hidden',
+    });
+  }
+
+  // Particles sit outside the modal's scroll box, so a scrolled-away slot would sparkle over the title or backdrop.
+  private isInScrollView(slot: HTMLElement, rect: DOMRect): boolean {
+    const box = slot.closest('.overflow-y-auto')?.getBoundingClientRect();
+    return !box || (rect.bottom > box.top && rect.top < box.bottom);
+  }
+
+  // One star that flies out from inside the slot and winks out; a white one now and then reads as glitter.
+  private sparkleParticle(
+    layer: Element,
+    slot: HTMLElement,
+    color: string,
+    reach: number,
+    delay: number,
+  ): void {
+    const rect = slot.getBoundingClientRect();
+    if (rect.width === 0 || !this.isInScrollView(slot, rect)) return;
+    const size = 5 + Math.random() * 6;
+    const angle = Math.random() * Math.PI * 2;
+    const start = Math.random() * 0.6 * (rect.width / 2);
+    const end = rect.width / 2 + Math.random() * reach;
+    const el = document.createElement('div');
+    Object.assign(el.style, {
+      position: 'fixed',
+      left: `${rect.left + rect.width / 2 - size / 2}px`,
+      top: `${rect.top + rect.height / 2 - size / 2}px`,
+      width: `${size}px`,
+      height: `${size}px`,
+      pointerEvents: 'none',
+      zIndex: '1000',
+      clipPath: REWARD_SPARKLE_STAR,
+      background: Math.random() < 0.25 ? 'var(--color-common)' : color,
+    });
+    layer.appendChild(el);
+
+    const duration = 650 + Math.random() * 450;
+    animate(el, {
+      translateX: [Math.cos(angle) * start, Math.cos(angle) * end],
+      translateY: [Math.sin(angle) * start, Math.sin(angle) * end + 6],
+      scale: [
+        { from: 0, to: 1.2, duration: duration * 0.25, ease: 'outQuad' },
+        { to: 0, duration: duration * 0.75, ease: 'inQuad' },
+      ],
+      rotate: (Math.random() - 0.5) * 360,
+      duration,
+      delay,
+      ease: 'outExpo',
+      onComplete: () => el.remove(),
     });
   }
 }

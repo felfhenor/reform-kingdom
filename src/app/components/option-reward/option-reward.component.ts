@@ -1,6 +1,15 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  effect,
+  type ElementRef,
+  inject,
+  input,
+  viewChild,
+} from '@angular/core';
 import { FFAtlasImageComponent, FFSlotIconBlankComponent } from '@felfhenor/ui';
-import type { RewardContentInfo } from '@interfaces';
+import type { DropRarity, RewardContentInfo } from '@interfaces';
+import { AnimationService } from '@services/animation.service';
 
 @Component({
   selector: 'app-option-reward',
@@ -8,15 +17,30 @@ import type { RewardContentInfo } from '@interfaces';
   host: { class: 'flex items-center gap-2' },
   imports: [FFAtlasImageComponent, FFSlotIconBlankComponent],
   template: `
-    <ff-slot-icon-blank class="zoom-row">
-      <ff-atlas-image
-        [spritesheet]="reward().spritesheet"
-        [assetName]="reward().sprite"
-      />
-    </ff-slot-icon-blank>
+    <span #slot class="inline-flex">
+      <ff-slot-icon-blank class="zoom-row">
+        <ff-atlas-image
+          [spritesheet]="reward().spritesheet"
+          [assetName]="reward().sprite"
+        />
+      </ff-slot-icon-blank>
+    </span>
     <span>{{ reward().name }}</span>
   `,
 })
 export class OptionRewardComponent {
+  private anim = inject(AnimationService);
+
   public reward = input.required<RewardContentInfo>();
+  public sparkle = input<DropRarity>();
+
+  private slot = viewChild.required<ElementRef<HTMLElement>>('slot');
+
+  constructor() {
+    effect((onCleanup) => {
+      const rarity = this.sparkle();
+      if (!rarity) return;
+      onCleanup(this.anim.rewardSparkle(this.slot().nativeElement, rarity));
+    });
+  }
 }
