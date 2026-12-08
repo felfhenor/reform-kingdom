@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ensureContent } from '@helpers/content/content-initializers';
 import { obtainabilitySources } from '@helpers/debug/analysis-obtainability-sources';
 import { randomEventSlotMapName } from '@helpers/maps';
 import fs from 'fs-extra';
@@ -67,6 +68,11 @@ const gateCollectibleNames = (
       : (entry.invisibleUntilCollectibleIdsFound ?? []),
   );
 
+const nestedValues = (entry: Entry, key: string): string[] =>
+  [
+    ...JSON.stringify(entry).matchAll(new RegExp(`"${key}":"([^"]+)"`, 'g')),
+  ].map(([, value]) => value);
+
 const cascadeReason = (
   entry: Entry,
   refs: ContentRef[],
@@ -78,10 +84,15 @@ const cascadeReason = (
     return `requires map ${entry.requireMapVisit}`;
   if (entry.maps?.length === 0) return 'no demo maps';
 
-  const missingNode = [
-    ...JSON.stringify(entry).matchAll(/"nodeName":"([^"]+)"/g),
-  ].find(([, nodeName]) => !nodeNames.has(nodeName));
-  if (missingNode) return `node ${missingNode[1]}`;
+  const missingMap = nestedValues(entry, 'mapName').find(
+    (mapName) => !manifest.maps.includes(mapName),
+  );
+  if (missingMap) return `map ${missingMap}`;
+
+  const missingNode = nestedValues(entry, 'nodeName').find(
+    (nodeName) => !nodeNames.has(nodeName),
+  );
+  if (missingNode) return `node ${missingNode}`;
 
   const ref = refs.find(isStrippedName);
   return ref ? `${ref.folder} ${ref.name}` : undefined;
@@ -89,7 +100,9 @@ const cascadeReason = (
 
 const sourceNames = (list: Array<{ folder: string; entry: Entry }>) => {
   const sources = obtainabilitySources((type) =>
-    list.filter(({ folder }) => folder === type).map(({ entry }) => entry),
+    list
+      .filter(({ folder }) => folder === type)
+      .map(({ folder, entry }) => ensureContent({ ...entry, __type: folder })),
   );
   return new Set([
     ...sources.items,
@@ -235,9 +248,12 @@ export const demoFilterContent = (
       .filter(
         ({ folder, entry }) =>
           manifest.orphans.includes(folder) &&
-          ![...manifest.keep, ...manifest.pinned, ...gateNames].includes(
-            entry.name,
-          ) &&
+          ![
+            ...manifest.keep,
+            ...manifest.unobtainable,
+            ...manifest.pinned,
+            ...gateNames,
+          ].includes(entry.name) &&
           !referenced.has(`${folder}/${entry.name}`),
       )
       .map(({ folder, entry }) => {

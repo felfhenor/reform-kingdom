@@ -29,6 +29,8 @@ keep:
   # Felway Gate (Carrina) and Look for Trouble II's summon
   - Fel Demon
   - Akroki Vanguard
+  # Gaius Reinhardt (Carrina trainer) borrows its sprite
+  - Cimmerian Ascetic
   # Pond of Memories costs that the demo does produce
   - Hawk Feather
   - Star Fragment
@@ -83,6 +85,7 @@ prune:
 orphans:
   - equipment
   - collectible
+  - item
 
 # Looked up by name in code, so the demo build fails if any of these get stripped.
 pinned:
