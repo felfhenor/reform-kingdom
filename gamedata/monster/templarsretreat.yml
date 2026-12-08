@@ -18,9 +18,9 @@
   rarity: Uncommon
 
   xp:
-    min: 36
-    max: 39
-    bonusPerLevel: 2
+    min: 14
+    max: 16
+    bonusPerLevel: 1
 
   drops:
     - itemId: Spirit Flesh
@@ -92,9 +92,9 @@
   rarity: Common
 
   xp:
-    min: 25
-    max: 28
-    bonusPerLevel: 2
+    min: 10
+    max: 11
+    bonusPerLevel: 1
 
   drops:
     - itemId: Spirit Flesh
@@ -157,9 +157,9 @@
   rarity: Uncommon
 
   xp:
-    min: 36
-    max: 39
-    bonusPerLevel: 2
+    min: 14
+    max: 16
+    bonusPerLevel: 1
 
   drops:
     - itemId: Spirit Flesh

@@ -18,9 +18,9 @@
   rarity: Common
 
   xp:
-    min: 23
-    max: 26
-    bonusPerLevel: 2
+    min: 9
+    max: 10
+    bonusPerLevel: 1
 
   drops:
     - itemId: Spirit Flesh
@@ -79,9 +79,9 @@
   rarity: Uncommon
 
   xp:
-    min: 26
-    max: 33
-    bonusPerLevel: 3
+    min: 10
+    max: 13
+    bonusPerLevel: 1
 
   drops:
     - itemId: Spirit Flesh
@@ -140,9 +140,9 @@
   rarity: Common
 
   xp:
-    min: 20
-    max: 23
-    bonusPerLevel: 2
+    min: 8
+    max: 9
+    bonusPerLevel: 1
 
   drops:
     - itemId: Oozehide
@@ -201,9 +201,9 @@
   rarity: Common
 
   xp:
-    min: 20
-    max: 23
-    bonusPerLevel: 2
+    min: 8
+    max: 9
+    bonusPerLevel: 1
 
   drops:
     - itemId: Oozehide
@@ -262,9 +262,9 @@
   rarity: Mystical
 
   xp:
-    min: 1347
-    max: 1401
-    bonusPerLevel: 45
+    min: 539
+    max: 560
+    bonusPerLevel: 18
 
   drops: []
 

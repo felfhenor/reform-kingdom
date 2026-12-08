@@ -20,9 +20,9 @@
   rarity: Mystical
 
   xp:
-    min: 4400
-    max: 4500
-    bonusPerLevel: 4
+    min: 1760
+    max: 1800
+    bonusPerLevel: 2
 
   drops:
     - itemId: Memory Flux
@@ -94,9 +94,9 @@
   rarity: Mystical
 
   xp:
-    min: 4400
-    max: 4500
-    bonusPerLevel: 4
+    min: 1760
+    max: 1800
+    bonusPerLevel: 2
 
   drops:
     - itemId: Memory Flux
@@ -168,9 +168,9 @@
   rarity: Mystical
 
   xp:
-    min: 4400
-    max: 4500
-    bonusPerLevel: 4
+    min: 1760
+    max: 1800
+    bonusPerLevel: 2
 
   drops:
     - itemId: Memory Flux
@@ -244,9 +244,9 @@
   rarity: Mystical
 
   xp:
-    min: 4400
-    max: 4500
-    bonusPerLevel: 4
+    min: 1760
+    max: 1800
+    bonusPerLevel: 2
 
   drops:
     - itemId: Memory Flux
@@ -319,9 +319,9 @@
   rarity: Mystical
 
   xp:
-    min: 4400
-    max: 4500
-    bonusPerLevel: 4
+    min: 1760
+    max: 1800
+    bonusPerLevel: 2
 
   drops:
     - itemId: Memory Flux
@@ -400,9 +400,9 @@
   rarity: Legendary
 
   xp:
-    min: 5200
-    max: 5300
-    bonusPerLevel: 5
+    min: 2080
+    max: 2120
+    bonusPerLevel: 2
 
   drops: []
 
@@ -474,9 +474,9 @@
   rarity: Legendary
 
   xp:
-    min: 5200
-    max: 5300
-    bonusPerLevel: 5
+    min: 2080
+    max: 2120
+    bonusPerLevel: 2
 
   drops: []
 
@@ -545,9 +545,9 @@
   rarity: Legendary
 
   xp:
-    min: 5200
-    max: 5300
-    bonusPerLevel: 5
+    min: 2080
+    max: 2120
+    bonusPerLevel: 2
 
   drops: []
 

@@ -19,9 +19,9 @@
   rarity: Uncommon
 
   xp:
-    min: 77
-    max: 79
-    bonusPerLevel: 3
+    min: 31
+    max: 32
+    bonusPerLevel: 1
 
   drops:
     - itemId: Frostcore
@@ -93,9 +93,9 @@
   rarity: Uncommon
 
   xp:
-    min: 75
-    max: 77
-    bonusPerLevel: 3
+    min: 30
+    max: 31
+    bonusPerLevel: 1
 
   drops:
     - itemId: Frostsoul
@@ -158,9 +158,9 @@
   rarity: Uncommon
 
   xp:
-    min: 72
-    max: 75
-    bonusPerLevel: 2
+    min: 29
+    max: 30
+    bonusPerLevel: 1
 
   drops:
     - itemId: Frostskin
@@ -229,9 +229,9 @@
   rarity: Mystical
 
   xp:
-    min: 3680
-    max: 3827
-    bonusPerLevel: 53
+    min: 1472
+    max: 1531
+    bonusPerLevel: 21
 
   drops: []
 
@@ -291,9 +291,9 @@
   rarity: Mystical
 
   xp:
-    min: 3680
-    max: 3827
-    bonusPerLevel: 53
+    min: 1472
+    max: 1531
+    bonusPerLevel: 21
 
   drops: []
 

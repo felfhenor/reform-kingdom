@@ -12,9 +12,9 @@
   rarity: Common
 
   xp:
-    min: 3
-    max: 4
-    bonusPerLevel: 2
+    min: 1
+    max: 2
+    bonusPerLevel: 1
 
   drops:
     - itemId: Gold Coin
@@ -86,9 +86,9 @@
   rarity: Common
 
   xp:
-    min: 8
-    max: 12
-    bonusPerLevel: 3
+    min: 3
+    max: 5
+    bonusPerLevel: 1
 
   drops:
     - itemId: Small Goblin Bone
@@ -163,9 +163,9 @@
   rarity: Common
 
   xp:
-    min: 8
-    max: 12
-    bonusPerLevel: 2
+    min: 3
+    max: 5
+    bonusPerLevel: 1
 
   drops:
     - itemId: Small Goblin Bone
@@ -231,9 +231,9 @@
   rarity: Uncommon
 
   xp:
-    min: 23
-    max: 27
-    bonusPerLevel: 3
+    min: 9
+    max: 11
+    bonusPerLevel: 1
 
   drops:
     - itemId: Small Asura Tendon
@@ -305,9 +305,9 @@
   rarity: Common
 
   xp:
-    min: 15
-    max: 19
-    bonusPerLevel: 2
+    min: 6
+    max: 8
+    bonusPerLevel: 1
 
   drops:
     - itemId: Green Slime Core
@@ -369,9 +369,9 @@
   rarity: Common
 
   xp:
-    min: 15
-    max: 19
-    bonusPerLevel: 3
+    min: 6
+    max: 8
+    bonusPerLevel: 1
 
   drops:
     - itemId: Purple Slime Core
@@ -435,9 +435,9 @@
   rarity: Common
 
   xp:
-    min: 15
-    max: 19
-    bonusPerLevel: 2
+    min: 6
+    max: 8
+    bonusPerLevel: 1
 
   drops:
     - itemId: Red Slime Core
@@ -497,9 +497,9 @@
   rarity: Common
 
   xp:
-    min: 15
-    max: 19
-    bonusPerLevel: 3
+    min: 6
+    max: 8
+    bonusPerLevel: 1
 
   drops:
     - itemId: Weak Spider Silk
@@ -554,9 +554,9 @@
   rarity: Common
 
   xp:
-    min: 19
-    max: 23
-    bonusPerLevel: 3
+    min: 8
+    max: 9
+    bonusPerLevel: 1
 
   drops:
     - itemId: Weak Spider Silk
@@ -613,9 +613,9 @@
   rarity: Rare
 
   xp:
-    min: 75
-    max: 113
-    bonusPerLevel: 8
+    min: 30
+    max: 45
+    bonusPerLevel: 3
 
   drops:
     - itemId: Silk Spool
@@ -679,9 +679,9 @@
   rarity: Common
 
   xp:
-    min: 19
-    max: 23
-    bonusPerLevel: 3
+    min: 8
+    max: 9
+    bonusPerLevel: 1
 
   drops:
     - itemId: Orc Bone
@@ -751,9 +751,9 @@
   rarity: Common
 
   xp:
-    min: 19
-    max: 23
-    bonusPerLevel: 4
+    min: 8
+    max: 9
+    bonusPerLevel: 2
 
   drops:
     - itemId: Orc Bone
@@ -818,9 +818,9 @@
   rarity: Common
 
   xp:
-    min: 17
-    max: 20
-    bonusPerLevel: 4
+    min: 7
+    max: 8
+    bonusPerLevel: 2
 
   drops:
     - itemId: Elven Wood
@@ -899,9 +899,9 @@
   rarity: Common
 
   xp:
-    min: 19
-    max: 23
-    bonusPerLevel: 4
+    min: 8
+    max: 9
+    bonusPerLevel: 2
 
   drops:
     - itemId: Elven Wood
@@ -980,9 +980,9 @@
   rarity: Common
 
   xp:
-    min: 19
-    max: 23
-    bonusPerLevel: 4
+    min: 8
+    max: 9
+    bonusPerLevel: 2
 
   drops:
     - itemId: Elven Wood
@@ -1065,9 +1065,9 @@
   rarity: Common
 
   xp:
-    min: 23
-    max: 27
-    bonusPerLevel: 3
+    min: 9
+    max: 11
+    bonusPerLevel: 1
 
   drops:
     - equipmentId: Hawk Charm
@@ -1126,9 +1126,9 @@
   rarity: Rare
 
   xp:
-    min: 163
-    max: 195
-    bonusPerLevel: 7
+    min: 65
+    max: 78
+    bonusPerLevel: 3
 
   drops:
     - itemId: Gold Coin
@@ -1199,9 +1199,9 @@
   rarity: Mystical
 
   xp:
-    min: 2155
-    max: 2241
-    bonusPerLevel: 108
+    min: 862
+    max: 896
+    bonusPerLevel: 43
 
   drops: []
 

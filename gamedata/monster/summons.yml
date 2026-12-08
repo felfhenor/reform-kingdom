@@ -18,9 +18,9 @@
   rarity: Rare
 
   xp:
-    min: 57
-    max: 59
-    bonusPerLevel: 3
+    min: 23
+    max: 24
+    bonusPerLevel: 1
 
   drops: []
 

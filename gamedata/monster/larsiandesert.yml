@@ -19,9 +19,9 @@
   rarity: Common
 
   xp:
-    min: 33
-    max: 36
-    bonusPerLevel: 3
+    min: 13
+    max: 14
+    bonusPerLevel: 1
 
   drops:
     - chance: 100
@@ -93,9 +93,9 @@
   rarity: Common
 
   xp:
-    min: 33
-    max: 36
-    bonusPerLevel: 3
+    min: 13
+    max: 14
+    bonusPerLevel: 1
 
   drops:
     - chance: 100
@@ -170,9 +170,9 @@
   rarity: Common
 
   xp:
-    min: 39
-    max: 43
-    bonusPerLevel: 4
+    min: 16
+    max: 17
+    bonusPerLevel: 2
 
   drops:
     - chance: 100
@@ -254,9 +254,9 @@
   rarity: Uncommon
 
   xp:
-    min: 33
-    max: 36
-    bonusPerLevel: 2
+    min: 13
+    max: 14
+    bonusPerLevel: 1
 
   drops:
     - chance: 10
@@ -319,9 +319,9 @@
   rarity: Common
 
   xp:
-    min: 26
-    max: 30
-    bonusPerLevel: 2
+    min: 10
+    max: 12
+    bonusPerLevel: 1
 
   drops:
     - chance: 10
@@ -385,9 +385,9 @@
   rarity: Mystical
 
   xp:
-    min: 2117
-    max: 2202
-    bonusPerLevel: 52
+    min: 847
+    max: 881
+    bonusPerLevel: 21
 
   drops: []
 

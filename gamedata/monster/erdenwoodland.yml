@@ -14,9 +14,9 @@
   rarity: Common
 
   xp:
-    min: 28
-    max: 31
-    bonusPerLevel: 3
+    min: 11
+    max: 12
+    bonusPerLevel: 1
 
   drops:
     - itemId: Weak Spider Silk
@@ -76,9 +76,9 @@
   rarity: Common
 
   xp:
-    min: 25
-    max: 28
-    bonusPerLevel: 3
+    min: 10
+    max: 11
+    bonusPerLevel: 1
 
   drops:
     - itemId: Bat Wing
@@ -128,9 +128,9 @@
   rarity: Common
 
   xp:
-    min: 31
-    max: 33
-    bonusPerLevel: 2
+    min: 12
+    max: 13
+    bonusPerLevel: 1
 
   drops:
     - itemId: Wolf Pelt
@@ -184,9 +184,9 @@
   rarity: Common
 
   xp:
-    min: 20
-    max: 25
-    bonusPerLevel: 2
+    min: 8
+    max: 10
+    bonusPerLevel: 1
 
   drops:
     - itemId: Elven Wood
@@ -273,9 +273,9 @@
   rarity: Mystical
 
   xp:
-    min: 4405
-    max: 4581
-    bonusPerLevel: 89
+    min: 1762
+    max: 1832
+    bonusPerLevel: 36
 
   drops: []
 
@@ -334,9 +334,9 @@
   rarity: Mystical
 
   xp:
-    min: 4405
-    max: 4581
-    bonusPerLevel: 89
+    min: 1762
+    max: 1832
+    bonusPerLevel: 36
 
   drops: []
 

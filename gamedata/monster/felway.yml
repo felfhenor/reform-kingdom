@@ -20,9 +20,9 @@
   rarity: Uncommon
 
   xp:
-    min: 69
-    max: 72
-    bonusPerLevel: 3
+    min: 28
+    max: 29
+    bonusPerLevel: 1
 
   drops:
     - itemId: Demon Horn
@@ -112,9 +112,9 @@
   rarity: Uncommon
 
   xp:
-    min: 57
-    max: 59
-    bonusPerLevel: 3
+    min: 23
+    max: 24
+    bonusPerLevel: 1
 
   drops:
     - itemId: Demon Horn
@@ -183,9 +183,9 @@
   rarity: Uncommon
 
   xp:
-    min: 68
-    max: 70
-    bonusPerLevel: 2
+    min: 27
+    max: 28
+    bonusPerLevel: 1
 
   drops:
     - itemId: Fel Essence
@@ -251,9 +251,9 @@
   rarity: Uncommon
 
   xp:
-    min: 68
-    max: 70
-    bonusPerLevel: 2
+    min: 27
+    max: 28
+    bonusPerLevel: 1
 
   drops:
     - itemId: Fel Essence
@@ -327,9 +327,9 @@
   rarity: Uncommon
 
   xp:
-    min: 70
-    max: 72
-    bonusPerLevel: 3
+    min: 28
+    max: 29
+    bonusPerLevel: 1
 
   drops:
     - itemId: Fel Essence
@@ -404,9 +404,9 @@
   rarity: Mystical
 
   xp:
-    min: 3895
-    max: 4051
-    bonusPerLevel: 65
+    min: 1558
+    max: 1620
+    bonusPerLevel: 26
 
   drops: []
 
