@@ -11,6 +11,7 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { notifyError } from '@helpers/engine/notify';
+import { durationText } from '@helpers/engine/timer.ui';
 import { happeningChoiceOpen } from '@helpers/engine/ui';
 import {
   applyHappeningChoice,
@@ -25,7 +26,7 @@ import {
   happeningLogSpawn,
 } from '@helpers/happening/happening-spawn';
 import { i18nLabels, t } from '@helpers/i18n/i18n';
-import { contentText } from '@helpers/i18n/i18n-content';
+import { contentName, contentText } from '@helpers/i18n/i18n-content';
 import { randomEventSlotMapName } from '@helpers/maps';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import {
@@ -37,6 +38,7 @@ import { stateCanAffordCost } from '@helpers/world-node/world-node-cost';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
 import type {
+  GlobalEffectContent,
   HappeningChoiceApplied,
   HappeningChoiceDropRow,
   HappeningChoiceOutcome,
@@ -65,6 +67,7 @@ function happeningChoiceLog(
     applied,
   );
   if (description) categoryMessageLog('Travel', mapName, description);
+  happeningChoiceLogEffects(applied, mapName);
 
   const rewards = compact(applied.drops.map(resolvedDropLogPart));
   if (rewards.length === 0) return;
@@ -76,6 +79,24 @@ function happeningChoiceLog(
     }),
     compact(rewards.map((reward) => reward.icon)),
   );
+}
+
+function happeningChoiceLogEffects(
+  applied: HappeningChoiceApplied,
+  mapName: string,
+): void {
+  applied.result?.globalEffects.forEach(({ globalEffectId, duration }) => {
+    const effect = getEntry<GlobalEffectContent>(globalEffectId);
+    if (!effect) return;
+    categoryMessageLog(
+      'Travel',
+      mapName,
+      t('happening.choiceEffect', {
+        name: contentName(effect),
+        duration: durationText(duration),
+      }),
+    );
+  });
 }
 
 function happeningChoiceRecordDrops(drops: ResolvedDrop[]): void {

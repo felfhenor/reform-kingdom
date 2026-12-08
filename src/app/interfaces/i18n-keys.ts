@@ -604,6 +604,7 @@ export type I18nKey =
   | 'globalEffects.thePartyHasFinished'
   | 'happening.announcement'
   | 'happening.appeared'
+  | 'happening.choiceEffect'
   | 'happening.choiceError.full'
   | 'happening.choiceError.invalid'
   | 'happening.choiceError.unaffordable'

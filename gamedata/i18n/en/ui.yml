@@ -1746,6 +1746,7 @@ happening:
   appeared: '{{ name }} has appeared.'
   announcement: '{{ announcement }} ({{ region }})'
   choiceReceived: 'Received {{ html }}.'
+  choiceEffect: The party is affected by **{{ name }}** for {{ duration }}.
   choiceError:
     invalid: That choice is no longer available.
     unaffordable: You cannot afford that choice.
