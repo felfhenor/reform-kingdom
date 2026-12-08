@@ -1,0 +1,18 @@
+- id: 2c0cea41-c055-43ac-a917-ccd80ebe407c
+  name: Culcula's Traveling Hat
+  description: The fancy hat Culcula wore while mapping the kingdom and its pathways.
+  levelRequirement: 61
+  rarity: Mystical
+  type: Hat
+  sprite: '0364'
+  slots: 2
+  baseStats:
+    Vitality: 36.5
+    Health: 79
+    Energy: 44
+
+  elementalResistances:
+    Air: 15
+
+  combatStats:
+    repeatActionChance: 5

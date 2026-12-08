@@ -61,3 +61,11 @@
   keyItem: true
 
   sprite: '0140'
+
+- id: ad81ba99-6827-4b44-863e-12cf3d01fdc0
+  name: Culcula's Memory
+  description: The memory Fel took from the amnesiac explorer. It feels like it belongs to someone special.
+  rarity: Uncommon
+  keyItem: true
+
+  sprite: '0141'

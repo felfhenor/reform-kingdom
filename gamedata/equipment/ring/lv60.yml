@@ -17,3 +17,22 @@
 
   combatStats:
     damageReflectPercent: 5
+
+- id: 708a19b2-8ae8-4e3e-93c5-4c3b8958da18
+  name: Champion's Echo
+  description: A ring left behind when Fel's memory of the old champions faded.
+  levelRequirement: 62
+  rarity: Mystical
+  type: Ring
+  sprite: '0363'
+  slots: 2
+  baseStats:
+    Health: 108
+    Energy: 31
+    Vitality: 9.1
+
+  elementalResistances:
+    Earth: 15
+
+  combatStats:
+    reviveChance: 5

@@ -129,3 +129,43 @@
 
     - equipmentId: Forgetter's Amulet
       chance: 100
+
+- id: 4077e94a-c4fa-491b-a57c-a00eae86a9cc
+  name: Echoes of Champions
+  description: Old champions from across the kingdom, rebuilt from Fel's memory.
+  background: sky-temple
+  levelRange:
+    min: 62
+    max: 64
+
+  fights:
+    - monsters:
+        - monsterId: Spider Queen
+        - monsterId: Bridge Troll
+        - monsterId: Akroki Swashbuckler
+        - monsterId: Ancient Mummy
+    - monsters:
+        - monsterId: Conflict
+        - monsterId: Harmony
+        - monsterId: Elf Captain
+        - monsterId: Cimmerian Ascetic
+
+  completionRewards:
+    - itemId: Trislime Core
+      min: 3
+      max: 8
+      chance: 100
+    - itemId: Hexdust
+      min: 2
+      max: 5
+      chance: 40
+    - itemId: Spirit Gear
+      min: 2
+      max: 5
+      chance: 40
+    - itemId: Gold Coin
+      min: 4000
+      max: 5000
+      chance: 100
+    - equipmentId: Champion's Echo
+      chance: 100

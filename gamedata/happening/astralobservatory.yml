@@ -1,0 +1,287 @@
+- id: df7bfa73-050b-4ed4-8e8a-b2b9394b9eb9
+  name: Falling Star
+  kind: Choice
+  description: A star has fallen out of the astral void and still glows where it landed.
+  rarity: Common
+  spritesheet: item
+  sprite: '0055'
+  maps:
+    - AstralObservatory
+  preferredTag: OffRoad
+  unlockConditions:
+    - kind: VisitMap
+      mapName: AstralObservatory
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: The fallen star dims and is forgotten.
+  prompt: The star hums with old light and seems to be listening. What should the party do?
+  options:
+    - name: Gather the Starlight
+      results:
+        - weight: 3
+          description: The party scrapes the star's glowing shell into their inventory.
+          rewards:
+            - itemId: Star Fragment
+              min: 3
+              max: 8
+              chance: 100
+            - itemId: Cimmerian Dust
+              min: 2
+              max: 5
+              chance: 40
+        - weight: 1
+          description: The star burns out before the party reaches it.
+
+    - name: Make a Wish
+      results:
+        - weight: 3
+          description: The party makes a wish and the star flares up in response.
+          globalEffects:
+            - globalEffectId: Starlit Wish
+              duration: 3600
+        - weight: 1
+          description: Nothing happens, and the party feels a little silly.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the star where it fell.
+
+- id: 7567826c-985d-4ea3-936f-692b94b43f74
+  name: Pool of Radiance
+  kind: Choice
+  description: A glowing, still pool that reflects nothing, where memories sink into the void.
+  rarity: Uncommon
+  spritesheet: item
+  sprite: '0042'
+  maps:
+    - AstralObservatory
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Lutum Oblitus
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: The pool drains away and forgets itself.
+  prompt: The pool offers to take whatever the party no longer wants to carry. What should the party do?
+  options:
+    - name: Drink to Forget
+      results:
+        - weight: 3
+          description: The party lightens as they forget their burdens.
+          globalEffects:
+            - globalEffectId: Unburdened
+              duration: 3600
+        - weight: 1
+          description: The party forgets more than they meant to.
+          globalEffects:
+            - globalEffectId: Hollowed
+              duration: 900
+
+    - name: Let Go of the Past
+      costs:
+        - itemId: Copper Ingot
+          required: 20
+        - itemId: Miremetal Ingot
+          required: 20
+        - itemId: Crimson Ingot
+          required: 20
+      results:
+        - weight: 3
+          description: The party drops old materials into the pool and it gives back what it has kept.
+          rewards:
+            - itemId: Steelwood Core
+              min: 2
+              max: 5
+              chance: 100
+            - itemId: Refined Frostcore
+              min: 1
+              max: 3
+              chance: 40
+        - weight: 1
+          description: The pool takes the materials and gives nothing back.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party keeps their memories and walks away.
+
+- id: fdb014c2-8d29-4541-8bd7-889caa279112
+  name: Cimmerian Stargazer
+  kind: Choice
+  description: A faded Cimmerian reads the stars here.
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0208'
+  maps:
+    - AstralObservatory
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Pulvis Oblitus
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: The stargazer fades between starfalls.
+  prompt: The stargazer points at a constellation and gestures towards the party. What should the party do?
+  options:
+    - name: Read the Stars Together
+      results:
+        - weight: 3
+          description: The stargazer shows the party how to read the sky.
+          globalEffects:
+            - globalEffectId: Cimmerian Insight
+              duration: 3600
+        - weight: 1
+          description: The stars won't hold still long enough to read.
+
+    - name: Ask About Their Vision
+      results:
+        - weight: 3
+          description: The stargazer starts to answer and fades mid-word, leaving some belongings behind.
+          rewards:
+            - itemId: Cimmerian Dust
+              min: 7
+              max: 17
+              chance: 100
+            - itemId: Cimmerian Holy Charm
+              min: 1
+              max: 2
+              chance: 50
+            - itemId: Cimmerian Fire Charm
+              min: 1
+              max: 2
+              chance: 50
+            - itemId: Cimmerian Lightning Charm
+              min: 1
+              max: 2
+              chance: 50
+            - itemId: Cimmerian Skull Charm
+              min: 1
+              max: 2
+              chance: 50
+            - itemId: Cimmerian Water Charm
+              min: 1
+              max: 2
+              chance: 50
+        - weight: 1
+          description: The stargazer only smiles and keeps watching the sky.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party leaves the stargazer to the stars.
+
+- id: 3b79e26b-4ef5-4d03-8049-8c091c0b7b03
+  name: Faded Tollway
+  kind: Choice
+  description: An echo of the Carrina goblin tollway, faded and translucent.
+  rarity: Common
+  spritesheet: monster
+  sprite: '0000'
+  maps:
+    - AstralObservatory
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: VisitMap
+      mapName: AstralObservatory
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  leaveMessage: The faded goblins forget what they were doing and drift into oblivion.
+  prompt: Faded goblins demand a toll they remember charging long ago, or maybe not so long ago. How should the party get past?
+  options:
+    - name: Pay the Toll
+      costs:
+        - itemId: Gold Coin
+          required: 20000
+      results:
+        - weight: 3
+          description: The goblins take the gold and remember where they hid their old stash.
+          rewards:
+            - itemId: Demonic Armor Shard
+              min: 3
+              max: 8
+              chance: 100
+            - itemId: Beholder Lens
+              min: 2
+              max: 5
+              chance: 40
+        - weight: 1
+          description: The goblins fade away with the gold, laughing maniacally.
+
+    - name: Walk Through Them
+      results:
+        - weight: 3
+          description: The party walks straight through the faded goblins, who don't notice.
+          globalEffects:
+            - globalEffectId: Unseen
+              duration: 1800
+        - weight: 1
+          description: The goblins notice and scatter.
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party will find another way around.
+
+- id: c32e1638-49f6-40fa-ae78-fd75ab152a26
+  name: Drifting Memory
+  kind: Choice
+  description: A memory of an explorer drawing a map drifts through the void.
+  rarity: Rare
+  spritesheet: item
+  sprite: '0141'
+  maps:
+    - AstralObservatory
+  preferredTag: Remote
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Arbor Oblitus
+  lifetime: 1800
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  leaveMessage: The memory disappears into the void.
+  prompt: The memory holds the explorer's name, the one Fel took from them. What should the party do?
+  options:
+    - name: Catch the Memory
+      results:
+        - weight: 1
+          description: The party catches the memory before it fades and hears the name in it, Culcula.
+          rewards:
+            - itemId: Culcula's Memory
+              min: 1
+              max: 1
+              chance: 100
+
+    - name: Leave
+      results:
+        - weight: 1
+          description: The party lets the memory drift onwards.
+
+- id: e53077ca-aae0-4128-9523-49d4aadc1d5f
+  name: Faded Champions
+  kind: Fight
+  encounterId: Echoes of Champions
+  rarity: Uncommon
+  spritesheet: monster
+  sprite: '0032'
+  maps:
+    - AstralObservatory
+  preferredTag: OnRoad
+  unlockConditions:
+    - kind: ClearNode
+      nodeName: Mons Oblitus
+  lifetime: 900
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 1800
+  announcement: Fel's memories of old champions have taken shape to challenge the party.
+  leaveMessage: The champions fade away once again.

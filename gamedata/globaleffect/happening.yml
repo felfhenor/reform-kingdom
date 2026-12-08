@@ -290,3 +290,45 @@
     - effectType: GainStatPercent
       stat: Vitality
       value: -10
+
+- id: 835de52b-5c48-472c-9d71-e5ece73d2c15
+  name: Starlit Wish
+  sprite: '0050'
+  description: A fallen star granted the party's wish.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: 0.2
+    - effectType: GainStatPercent
+      stat: Luck
+      value: 20
+
+- id: 1be740d0-654a-4a81-8c43-1729d232097c
+  name: Unburdened
+  sprite: '0051'
+  description: The party forgot their aches and doubts.
+  effects:
+    - effectType: GainStatPercent
+      value: 10
+    - effectType: GlobalOnPathTravelSpeedBoost
+      value: 0.1
+
+- id: 33cc907e-72ab-40d0-be07-265396840b4c
+  name: Hollowed
+  sprite: '0052'
+  description: The party forgot more than they meant to and feel hollow for a while.
+  effects:
+    - effectType: GlobalXPGainMultiplier
+      value: -0.2
+    - effectType: GainStatPercent
+      value: -10
+
+- id: 71ca78bd-5ea0-45ab-9ccd-2a4644c6e65d
+  name: Pioneer's Footsteps
+  sprite: '0053'
+  description: The party walks paths only Culcula could find.
+  effects:
+    - effectType: GlobalOffPathTravelSpeedBoost
+      value: 0.2
+    - effectType: GainStatPercent
+      stat: Agility
+      value: 20

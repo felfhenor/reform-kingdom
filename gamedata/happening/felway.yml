@@ -434,3 +434,44 @@
       results:
         - weight: 1
           description: The party marks the pass and moves on, seeking treasure elsewhere.
+
+- id: 2a42a259-9c96-4533-9ab2-ce4958018d49
+  name: Culcula Remembered
+  kind: Choice
+  description: The amnesiac explorer is back on the Felway, still not knowing who or where they are.
+  rarity: Uncommon
+  spritesheet: job
+  sprite: '0000'
+  maps:
+    - Felway
+  preferredTag: NearSettlement
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Culcula's Memory
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  hideRewards: true
+  leaveMessage: The amnesiac wanders off again.
+  prompt: The party carries the memory that feels like it belongs to the explorer. Give it back?
+  options:
+    - name: Return the Memory
+      costs:
+        - itemId: Culcula's Memory
+          required: 1
+      results:
+        - weight: 1
+          description: The explorer remembers they are Culcula, and gives the party the hat they wore while mapping the kingdom as thanks.
+          rewards:
+            - equipmentId: Culcula's Traveling Hat
+              chance: 100
+          globalEffects:
+            - globalEffectId: Pioneer's Footsteps
+              duration: 3600
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The party keeps the memory a while longer.
