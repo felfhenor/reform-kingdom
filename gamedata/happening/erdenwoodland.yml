@@ -15,6 +15,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   hideRewards: true
+  announcement: A grieving elf has been heard crying in {{ region }}.
   leaveMessage: The grieving elf returns to Elfheim.
   prompt: The elf recognizes the keepsake the party carries. Return it?
   options:
@@ -62,6 +63,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: An elf in {{ region }} is being corrupted by demons and calling for help.
   leaveMessage: The elf is lost to the corruption.
   prompt: The elf begs the party to stop the corruption before it is too late. What should the party do?
   options:
@@ -102,6 +104,7 @@
   spritesheet: monster
   sprite: '0132'
   onResolve: Remove
+  announcement: The corruption takes hold of the elf in {{ region }}.
 
 - id: e2d96cd6-21ea-44cd-8d75-345759c48e51
   name: Outlaw Signal
@@ -120,6 +123,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: Outlaw elves are signaling with their flags in {{ region }}.
   leaveMessage: The outlaws take down their flags.
   prompt: Outlaw elves respond to the flag the party carries. What should the party do?
   options:
@@ -178,6 +182,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: An Elfheim patrol is stopping humans on the roads of {{ region }}.
   leaveMessage: The patrol moves on to their next checkpoint.
   prompt: The patrol demands to know what humans are doing in the woods. How should the party respond?
   options:
@@ -225,6 +230,7 @@
   spritesheet: monster
   sprite: '0052'
   onResolve: Remove
+  announcement: The Elfheim patrol in {{ region }} draws their bows.
 
 - id: 4daa89a8-9283-4c14-864b-38be67a31dd0
   name: Demon Raiding Party
@@ -243,7 +249,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: Demons begin to raid the woods!
+  announcement: Demons begin to raid {{ region }}!
   leaveMessage: The demon raiders retreat back towards the Felway!
 
 - id: cf6597be-b646-4a9c-9a1e-1c152a0f3abd
@@ -260,6 +266,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: Corruption from the Pale is seeping into a stream in {{ region }}.
   leaveMessage: The stream clears itself up.
   prompt: Pale blue corruption seeps into the stream. What should the party do?
   options:
@@ -318,7 +325,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: A woodwolf pack is on the hunt!
+  announcement: A woodwolf pack is on the hunt in {{ region }}!
   leaveMessage: The woodwolves slink back into the trees, satisfied with their hunt.
 
 - id: 1a5e0f6d-2c47-4b8e-9d31-7f6a0b2c4e85
@@ -338,6 +345,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: An abandoned explorer's camp has been found in {{ region }}.
   leaveMessage: Wildlife scatters the camp, including any journals that might have been there.
   prompt: The camp's journal ends mid-sentence with 'the path just wasn't there anymore'. What should the party do?
   options:
@@ -381,5 +389,5 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
-  announcement: Lootalikes have been spotted among the trees of Erden Woodland.
+  announcement: Lootalikes have been spotted among the trees of {{ region }}.
   leaveMessage: The Lootalikes hop off into the deep woods.

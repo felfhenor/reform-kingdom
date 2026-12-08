@@ -16,6 +16,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A frost golem has strayed from the refinery and is wandering through {{ region }} with its load.
   leaveMessage: The golem remembers its orders and trudges back toward the refinery.
   prompt: The golem's frostcore is flickering and it hasn't noticed the party. What should the party do?
   options:
@@ -78,7 +79,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: Demons are escorting a group of golems loaded with frostcores away from the refinery.
+  announcement: Demons are escorting golems loaded with frostcores away from the refinery in {{ region }}.
   leaveMessage: The convoy reaches its destination and the road clears.
 
 - id: 83b1c864-aa30-4e82-b7e0-b2c78f18daa2
@@ -98,6 +99,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: A Koralin demon clerk buried in golem paperwork has wandered out into {{ region }}.
   leaveMessage: The clerk gathers their forms and hurries back to Koralin before their deadline.
   prompt: The clerk begs for help finishing a stack of golem requisitions before the deadline. What should the party do?
   options:
@@ -145,6 +147,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   hideRewards: true
+  announcement: A demon requisition booth in {{ region }} is handing out golem parts to anyone with the right paperwork.
   leaveMessage: The requisition window closes for a long demon lunch.
   prompt: The demon at the window holds out a claw for paperwork without looking up. Hand over the requisition form?
   options:
@@ -189,6 +192,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: Spirits are fleeing the Frostsoul Forest across {{ region }}, with demon harvesters close behind.
   leaveMessage: The spirits scatter into the snow and the harvesters lose the trail.
   prompt: The spirits drift toward the party for help while the harvesters approach. What should the party do?
   options:
@@ -236,6 +240,7 @@
   spritesheet: monster
   sprite: '0140'
   onResolve: Remove
+  announcement: The demon harvesters in {{ region }} turn on the party.
 
 - id: b89da0e2-7509-43f6-8083-62d7507d45ae
   name: Frozen Akroki
@@ -254,6 +259,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: An Akroki traveler has been found frozen in the ice in {{ region }}.
   leaveMessage: Fresh snow buries the frozen Akroki again.
   prompt: A small carving is visible in the Akroki's claws under the ice. What should the party do?
   options:
@@ -305,6 +311,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: Something old is poking out of a snowdrift in {{ region }}.
   leaveMessage: The wind piles fresh snow over the forgotten drift.
   prompt: Whatever is buried here has been forgotten for a long time and digging will be cold, hard work. What should the party do?
   options:
@@ -352,6 +359,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A demon tithe collector is stopping travelers on the roads of {{ region }}.
   leaveMessage: The collector closes the ledger and moves along.
   prompt: The collector demands Fel's tithe for using the road and waves a stack of forms at the party. What should the party do?
   options:
@@ -397,6 +405,7 @@
   spritesheet: monster
   sprite: '0156'
   onResolve: Remove
+  announcement: The tithe collector in {{ region }} calls in the enforcers.
 
 - id: f0465a71-280f-481a-a9c0-fe20d0855c18
   name: Frosted Chests
@@ -411,5 +420,5 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
-  announcement: Lootalikes have been spotted sliding across the Fel Summit.
+  announcement: Lootalikes have been spotted sliding across {{ region }}.
   leaveMessage: The Lootalikes vanish under the floes.

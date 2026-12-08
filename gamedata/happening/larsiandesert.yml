@@ -15,7 +15,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: Akroki raiders take to the sandroads!
+  announcement: Akroki raiders take to the sandroads of {{ region }}!
   leaveMessage: The raiders dissipate back into the dunes.
 
 - id: 66a05cce-78fd-423c-9c72-00836b9769b1
@@ -35,6 +35,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: An Akroki duelist is roaming {{ region }} in search of a worthy opponent.
   leaveMessage: The duelist is unable to find an adversary.
   prompt: The Akroki duelist hisses a challenge at the party's strongest fighter. Accept the challenge?
   options:
@@ -70,6 +71,7 @@
   spritesheet: monster
   sprite: '0092'
   onResolve: Remove
+  announcement: The Akroki duel begins in {{ region }}.
 
 - id: 7d72f6c8-dcc3-48dd-912a-817934f3d7e5
   name: Mirage Oasis
@@ -85,6 +87,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: An oasis is shimmering in {{ region }} where there wasn't one before.
   leaveMessage: The oasis shimmer fades.
   prompt: An oasis shimmers in the heat. What should the party do?
   options:
@@ -142,6 +145,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: Shifting sands in {{ region }} have uncovered a Cimmerian altar.
   leaveMessage: The altar returns to the sands.
   prompt: An ornate Cimmerian altar sits half buried, buzzing with ancient magic. What should the party do?
   options:
@@ -202,6 +206,7 @@
   spritesheet: monster
   sprite: '0104'
   onResolve: Remove
+  announcement: The guardian of the Cimmerian altar in {{ region }} awakens.
 
 - id: 235c4a7d-0d92-49a5-9dcb-824874c5df71
   name: Bloodmoth Swarm
@@ -217,7 +222,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: Migratory bloodmoths swarm the desert!
+  announcement: Migratory bloodmoths swarm {{ region }}!
   leaveMessage: The bloodmoths scatter into the desert winds.
 
 - id: 79273d2b-113a-42be-8bc7-03f08eadb255
@@ -234,6 +239,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A Larsian hawker is selling allegedly genuine relics from the Founder's era in {{ region }}.
   leaveMessage: The hawker packs up and moves on.
   prompt: The hawker swears these are genuine relics from the era of the Founder. Buy one?
   options:
@@ -304,6 +310,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 5400
+  announcement: A Larsian caravan has been found half-buried in the dunes of {{ region }}.
   leaveMessage: The dune swallows the caravan and passengers whole.
   prompt: A survivor says the rest of the caravan walked into the dunes and never came back. What should the party do?
   options:
@@ -369,6 +376,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   hideRewards: true
+  announcement: Lost caravaneers are wandering in circles in {{ region }}.
   leaveMessage: The caravaneers wander off into the dunes.
   prompt: The caravaneers swear the dunes keep moving and Larsia is gone. Help them?
   options:
@@ -426,6 +434,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   hideRewards: true
+  announcement: The missing caravan has made it home, and its master is looking for the party in {{ region }}.
   leaveMessage: The caravan master heads back out on the trade roads, hoping to not get lost again.
   prompt: The caravan master wants to repay the party for bringing the caravan home. Accept the reward?
   options:
@@ -487,6 +496,7 @@
   onResolve: ReturnToPool
   poolCooldown: 3600
   hideRewards: true
+  announcement: An Akroki elder in {{ region }} is asking travelers about a kinsman who went north.
   leaveMessage: The elder returns to the clan to keep waiting.
   prompt: The elder recognizes the clan totem the party carries from Fel Summit. Return the totem?
   options:
@@ -522,5 +532,5 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
-  announcement: Lootalikes have been spotted floundering across the Larsian Desert.
+  announcement: Lootalikes have been spotted floundering across {{ region }}.
   leaveMessage: The  Lootalikes burrow into the sand and vanish.

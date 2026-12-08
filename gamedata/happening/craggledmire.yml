@@ -15,7 +15,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: Frog riders unite to patrol the mire!
+  announcement: Frog riders unite to patrol {{ region }}!
   leaveMessage: The frog riders leave back to their marshes.
 
 - id: 6deb0502-fe73-4319-a792-fe58957b7680
@@ -32,7 +32,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: A large spawn of toads have crept out of the swamps of the mire.
+  announcement: A large spawn of toads has crept out of the swamps of {{ region }}.
   leaveMessage: The spawn of toads have retreated back into the swamps.
 
 - id: 1dc25907-a9ea-4c04-9a4f-c2b7519b7a6d
@@ -49,6 +49,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: An Orcwell trader's wagon is sinking into the swamp in {{ region }}.
   leaveMessage: Someone managed to remove the wagon from the swampy mire.
   prompt: A wagon sits here, slowly sinking into the mire. What should the party do?
   options:
@@ -111,6 +112,7 @@
   clearFlags:
     - mire-wagon-helped
   onResolve: ReturnToPool
+  announcement: The Orcwell trader whose wagon the party saved is looking for them in {{ region }}.
   leaveMessage: The Orcwell trader left in search of those who helped him.
   prompt: The Orcwell trader would like to give the party a gift for helping him! Accept the gift?
   options:
@@ -157,6 +159,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: Gravestones in {{ region }} have started to shudder and scream.
   leaveMessage: The restless graves settle.
   prompt: Nearby restless graves scream at those who pass by, including the party. What should the party do?
   options:
@@ -212,6 +215,7 @@
   spritesheet: monster
   sprite: '0068'
   onResolve: Remove
+  announcement: The spirits of the restless graves in {{ region }} rise up.
 
 - id: e8095ad4-23b1-4276-a42b-3abcedfe6541
   name: The Miserable Mist
@@ -227,6 +231,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: An unusually thick mist has rolled over part of {{ region }}.
   leaveMessage: The mire mist thins.
   prompt: The party enters a thick patch of mire mist. How should the party find their way through?
   options:
@@ -281,6 +286,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: Pilgrims bound for the Shrine of Parcilyte are passing through {{ region }}.
   leaveMessage: The pilgrimage has made it to the Shrine of Parcilyte.
   prompt: There is a pack of pilgrims here that greet the party. How should the party respond?
   options:
@@ -321,6 +327,7 @@
   spritesheet: monster
   sprite: '0040'
   onResolve: Remove
+  announcement: The guards of the Parcilyte pilgrims in {{ region }} move to defend them.
 
 - id: dc5fd598-94a8-4b9f-86c8-349ba98a0fd7
   name: Screamchanter Seance
@@ -336,7 +343,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: An extraordinary amount of screaming can be heard in the mire!
+  announcement: An extraordinary amount of screaming can be heard in {{ region }}!
   leaveMessage: The screaming in the mire subsides.
 
 - id: a60f28cb-3648-4cc4-9a76-df029891e26f
@@ -356,7 +363,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
-  announcement: The excessive wailing of banshees resounds throughout the mire!
+  announcement: The excessive wailing of banshees resounds throughout {{ region }}!
   leaveMessage: The banshee wailing subsides.
 
 - id: 5096a266-235c-45c6-9bc0-c07cf58021e4
@@ -376,6 +383,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: A captive has escaped the templars and is hiding in {{ region }}.
   leaveMessage: Scared, the captive flees deeper into the mire.
   prompt: A captive escaped the templars with a spirit half bound to their soul, and begs for help. Help them?
   options:
@@ -420,5 +428,5 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
-  announcement: A Lootalike has been spotted wading through the Craggled Mire.
+  announcement: A Lootalike has been spotted wading through {{ region }}.
   leaveMessage: The Lootalike sinks back into the bog.

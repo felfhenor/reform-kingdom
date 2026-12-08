@@ -137,7 +137,7 @@ export type HappeningContent = IsContentItem &
     // When the fight is cleared or the trade is made.
     onResolve: HappeningExpiry;
 
-    // Notified wherever the party is on spawn; empty spawns quietly.
+    // Logged on spawn, {{ region }} is the spawn slot's region; empty spawns quietly.
     announcement: string;
 
     // Logged when it leaves without being beaten; empty leaves quietly.

@@ -603,8 +603,6 @@ export type I18nKey =
   | 'globalEffects.thePartyHasBeen'
   | 'globalEffects.thePartyHasBeen2'
   | 'globalEffects.thePartyHasFinished'
-  | 'happening.announcement'
-  | 'happening.appeared'
   | 'happening.choiceEffect'
   | 'happening.choiceError.full'
   | 'happening.choiceError.invalid'

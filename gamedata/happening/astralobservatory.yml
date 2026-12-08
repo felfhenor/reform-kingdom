@@ -15,6 +15,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: A star has fallen out of the astral void and still glows somewhere in {{ region }}.
   leaveMessage: The fallen star dims and is forgotten.
   prompt: The star hums with old light and seems to be listening. What should the party do?
   options:
@@ -66,6 +67,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: A still, glowing pool has formed in {{ region }}, and memories are sinking into it.
   leaveMessage: The pool drains away and forgets itself.
   prompt: The pool offers to take whatever the party no longer wants to carry. What should the party do?
   options:
@@ -127,6 +129,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: A faded Cimmerian has been seen reading the stars in {{ region }}.
   leaveMessage: The stargazer fades between starfalls.
   prompt: The stargazer points at a constellation and gestures towards the party. What should the party do?
   options:
@@ -194,6 +197,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: Faded goblins have set up an echo of their old tollway in {{ region }}.
   leaveMessage: The faded goblins forget what they were doing and drift into oblivion.
   prompt: Faded goblins demand a toll they remember charging long ago, or maybe not so long ago. How should the party get past?
   options:
@@ -248,6 +252,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: A lost explorer's memory is drifting through {{ region }}.
   leaveMessage: The memory disappears into the void.
   prompt: The memory holds the explorer's name, the one Fel took from them. What should the party do?
   options:
@@ -283,5 +288,5 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: Fel's memories of old champions have taken shape to challenge the party.
+  announcement: Fel's memories of old champions have taken shape in {{ region }} to challenge the party.
   leaveMessage: The champions fade away once again.

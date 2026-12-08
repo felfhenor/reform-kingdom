@@ -167,8 +167,8 @@ export async function happeningChoose(
   analyticsSendDesignEvent(
     `World:Happening:Choice:${analyticsSafeSegment(happening.name)}:${optionIndex}`,
   );
-  happeningChoiceStartFight(applied, slotName);
   happeningChoiceLogSpawn(applied, slotName);
+  happeningChoiceStartFight(applied, slotName);
   return applied;
 }
 

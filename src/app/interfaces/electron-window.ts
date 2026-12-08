@@ -42,7 +42,7 @@ export type ElectronWindowBridge = {
   windowOnSaveBeforeClose: (callback: () => Promise<boolean>) => () => void;
 };
 
-export type WindowWithElectronWindowBridge = Window & {
+export type WindowWithElectronWindowBridge = typeof globalThis & {
   reformElectron?: Partial<ElectronWindowBridge>;
 };
 

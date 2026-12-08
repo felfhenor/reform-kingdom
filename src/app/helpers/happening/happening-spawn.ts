@@ -1,11 +1,11 @@
 import { ledgerMark } from '@felfhenor/core';
+import { ffFillPlaceholders } from '@felfhenor/ui/core';
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { desktopNotify } from '@helpers/engine/desktop-notify';
-import { notifySuccess } from '@helpers/engine/notify';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import {
   happeningAtSlot,
@@ -13,7 +13,6 @@ import {
   happeningResolveInState,
   happeningStartCooldownInState,
 } from '@helpers/happening/happening-slot';
-import { t } from '@helpers/i18n/i18n';
 import { contentName, contentText } from '@helpers/i18n/i18n-content';
 import { regionNameForMap } from '@helpers/lore/region-intro';
 import { randomEventSlotMapName } from '@helpers/maps';
@@ -21,22 +20,12 @@ import { gamestate, updateGamestate } from '@helpers/state-game';
 import { worldNodeAt } from '@helpers/world-node/world-nodes';
 import type { HappeningContent, WorldNodeEntry } from '@interfaces';
 
-function happeningAnnounce(
+function happeningAnnouncement(
   happening: HappeningContent,
-  slot: WorldNodeEntry,
-): void {
-  const announcement = contentText(happening, 'announcement');
-  if (!announcement) return;
-
-  const text = t('happening.announcement', {
-    announcement,
-    region: regionNameForMap(slot.mapName),
-  });
-  notifySuccess(text);
-  desktopNotify({
-    category: 'Alerts',
-    title: contentName(happening),
-    body: text,
+  mapName: string,
+): string {
+  return ffFillPlaceholders(contentText(happening, 'announcement'), {
+    region: regionNameForMap(mapName),
   });
 }
 
@@ -59,13 +48,15 @@ export function happeningLogSpawn(
   happening: HappeningContent,
   slot: WorldNodeEntry,
 ): void {
-  categoryMessageLog(
-    'Travel',
-    slot.mapName,
-    contentText(happening, 'announcement') ||
-      t('happening.appeared', { name: contentName(happening) }),
-  );
-  happeningAnnounce(happening, slot);
+  const announcement = happeningAnnouncement(happening, slot.mapName);
+  if (announcement) {
+    categoryMessageLog('Travel', slot.mapName, announcement);
+    desktopNotify({
+      category: 'Alerts',
+      title: contentName(happening),
+      body: announcement,
+    });
+  }
   analyticsSendDesignEvent(
     `World:Happening:Spawn:${analyticsSafeSegment(happening.name)}`,
   );

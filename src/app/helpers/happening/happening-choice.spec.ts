@@ -264,7 +264,9 @@ describe('applyHappeningChoice', () => {
   it('hands the slot to its fight, so choosing again does nothing', () => {
     seed();
 
-    expect(choose(2).outcome).toBe('ok');
+    const applied = choose(2);
+    expect(applied.outcome).toBe('ok');
+    expect(applied.spawnedId).toBe(ambush.id);
     expect(happeningsState().active[slotName()]?.happeningId).toBe(ambush.id);
     expect(nodeContentKey(slotName())).toBe(encounter.id);
     expect(happeningsState().resolved[CART]).toBeDefined();

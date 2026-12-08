@@ -14,7 +14,7 @@
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: Remove
-  announcement: An orc warband has been sighted in Carrina.
+  announcement: An orc warband has been sighted roaming the roads of {{ region }}.
   leaveMessage: The orc warband moves on.
 
 - id: 1d013476-2695-42ee-89f2-352d0aa70b90
@@ -33,6 +33,7 @@
   lifetime: 0
   onExpire: Remove
   onResolve: Remove
+  announcement: An orc trophy hunter in {{ region }} is looking for a unique trophy.
 
 - id: fe92d5e8-e232-46e1-a53b-1456d364590d
   name: Wandering Shaman
@@ -50,6 +51,7 @@
   lifetime: 0
   onExpire: Remove
   onResolve: Remove
+  announcement: A wandering shaman in {{ region }} is offering to improve heirloom items.
 
 - id: f2dc21ae-dee4-4ecc-bbb5-f65d30826a7a
   name: Shady Cartographer
@@ -66,7 +68,7 @@
   lifetime: 1800
   onExpire: ReturnToPool
   onResolve: Remove
-  announcement: A shady cartographer has set up shop in Carrina.
+  announcement: A shady cartographer has set up shop in {{ region }}.
   leaveMessage: The shady cartographer vanishes from sight.
 
 - id: 28468381-801e-4129-9afb-9056417794e4
@@ -85,6 +87,7 @@
   lifetime: 0
   onExpire: Remove
   onResolve: Remove
+  announcement: The party's treasure map marks a dig site called Old Wergen in {{ region }}.
 
 - id: 2e79a1c8-7d42-4e7d-a8d4-b7228a1030c6
   name: Suspicious Hole Dig Site
@@ -102,6 +105,7 @@
   lifetime: 0
   onExpire: Remove
   onResolve: Remove
+  announcement: The party's treasure map marks a suspicious hole in {{ region }}.
 
 - id: 7a931303-2fb9-4403-be57-1c818b5aa613
   name: Overturned Cart
@@ -119,6 +123,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: An overturned cart has been found abandoned on a road in {{ region }}.
   leaveMessage: Someone else reaches the cart first.
   prompt: An overturned cart sits here. The owner seems to be missing. What should the party do?
   options:
@@ -168,6 +173,7 @@
   spritesheet: monster
   sprite: '0000'
   onResolve: Remove
+  announcement: The ambushers hiding near the overturned cart in {{ region }} show themselves.
 
 - id: b6a99d17-f9b2-4978-b91d-2a629ec02098
   name: Grateful Cart Owner
@@ -185,6 +191,7 @@
   clearFlags:
     - carrina-cart-helped
   onResolve: ReturnToPool
+  announcement: The owner of the overturned cart is looking for the party in {{ region }} to thank them.
   leaveMessage: The cart owner leaves for home.
   prompt: The cart owner comes across the party, seeking to reward them for their good deeds. Accept the gift?
   options:
@@ -223,6 +230,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: Goblins have blocked a road in {{ region }} with a makeshift tollway and are demanding coin.
   leaveMessage: The goblins pack up their tollway and go find something else to do.
   prompt: Goblins block the pathway and demand a toll. How should the party get past?
   options:
@@ -268,6 +276,7 @@
   spritesheet: monster
   sprite: '0004'
   onResolve: Remove
+  announcement: The goblins at the tollway in {{ region }} grab their weapons.
 
 - id: ef2a7c6b-605b-44e6-b552-8a9229040933
   name: Slime Bloom
@@ -282,7 +291,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: Slimes are blooming everywhere in Carrina.
+  announcement: Slimes are blooming everywhere in {{ region }}.
   leaveMessage: The bloomed slimes drift back to the Jelly Fields.
 
 - id: 54957bb2-96f2-44b2-bee3-f131706cc502
@@ -304,6 +313,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: An elven keepsake has been found in the outpost ruins of {{ region }}.
   leaveMessage: Someone stumbles across the forgotten elven keepsake and takes it.
   prompt: An elven keepsake lies among the outpost ruins. What should the party do with it?
   options:
@@ -351,5 +361,5 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
-  announcement: A Lootalike has been spotted scuttling through Carrina.
+  announcement: A Lootalike has been spotted scuttling through {{ region }}.
   leaveMessage: The Lootalike scuttles out of sight.

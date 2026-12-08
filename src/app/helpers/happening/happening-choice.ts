@@ -166,7 +166,13 @@ function applyChoiceFight(
     happeningId: result.happeningId as HappeningId,
     spawnedAtTick: timerTicksElapsed(),
   };
-  return { outcome: 'ok', result, drops: [], removedSlots: [] };
+  return {
+    outcome: 'ok',
+    result,
+    drops: [],
+    removedSlots: [],
+    spawnedId: result.happeningId as HappeningId,
+  };
 }
 
 export function applyHappeningChoice(

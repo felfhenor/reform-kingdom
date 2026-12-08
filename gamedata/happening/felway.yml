@@ -15,6 +15,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: Demons are driving goblin laborers to dig felrock at a quarry in {{ region }}.
   leaveMessage: The work gang hauls its felrock back to Sharitsa.
   prompt: The overseers haven't spotted the party yet, and the laborers look exhausted. What should the party do?
   options:
@@ -49,6 +50,7 @@
   spritesheet: monster
   sprite: '0140'
   onResolve: Remove
+  announcement: The overseers at the quarry in {{ region }} catch the party in the act.
 
 - id: 7ffe4f59-a9bb-4ff8-a788-f4d0de523308
   name: Temple Procession
@@ -67,6 +69,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A demon procession is carrying an idol through {{ region }} toward the Demonstone Temple.
   leaveMessage: The procession reaches the temple and the road clears.
   prompt: The procession chants as the party nears. It's heavily guarded by demon knights. What should the party do?
   options:
@@ -99,6 +102,7 @@
   spritesheet: monster
   sprite: '0144'
   onResolve: Remove
+  announcement: The demon knights guarding the procession in {{ region }} turn on the party.
 
 - id: 77e94f68-1db7-44bc-99e4-59fa1e40b5d3
   name: Fading Memories
@@ -117,6 +121,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A stretch of road in {{ region }} is making travelers forget the way they came.
   leaveMessage: The fog in the party's minds clears on its own.
   prompt: Nobody remembers the road behind them, and a Fel villager offers to guide them for coin. What should the party do?
   options:
@@ -179,6 +184,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A rift to the Pale has torn open in {{ region }}.
   leaveMessage: The rift seals itself, leaving a pale mark on the nearby ground.
   prompt: Pale blue light spills from a tear in the air, and the area nearby is turning blue. What should the party do?
   options:
@@ -239,6 +245,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
+  announcement: Villagers who still remember the kingdom are hiding in {{ region }}.
   leaveMessage: The villagers move their hiding place before the demons find them.
   prompt: The villagers are hungry and wary, but they still remember the kingdom. What should the party do?
   options:
@@ -293,6 +300,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A Duchy scout has deserted their mission and is hiding in {{ region }}.
   leaveMessage: The deserter slips away toward Carrina.
   prompt: The scout is terrified of the Felway and refuses to go back to their mission. What should the party do?
   options:
@@ -347,7 +355,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
-  announcement: A demon knight patrol from the Diurtar garrison is sweeping the Felway.
+  announcement: A demon knight patrol from the Diurtar garrison is sweeping {{ region }}.
   leaveMessage: The patrol returns to the Diurtar garrison.
 
 - id: 6fd590c7-856f-4d4f-8cef-8fdd27fe648a
@@ -369,6 +377,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   hideRewards: true
+  announcement: The explorer from the Erden camp is wandering {{ region }} with no memory of who they are.
   leaveMessage: The amnesiac wanders off and is lost from sight. Again.
   prompt: The explorer doesn't recognize their own name, but the journal the party carries is theirs. Read them the journal?
   options:
@@ -408,6 +417,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   hideRewards: true
+  announcement: The route the explorer remembered leads to a hidden pass in {{ region }}.
   leaveMessage: The hidden pass fades from the party's memory.
   prompt: The remembered route leads to a pass hidden from the purview of the Fel. Follow the route?
   options:
@@ -454,6 +464,7 @@
   onResolve: ReturnToPool
   poolCooldown: 3600
   hideRewards: true
+  announcement: The amnesiac explorer has wandered back into {{ region }}.
   leaveMessage: The amnesiac wanders off again.
   prompt: The party carries the memory that feels like it belongs to the explorer. Give it back?
   options:
@@ -489,5 +500,5 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 3600
-  announcement: Lootalikes have been spotted skittering along the Felway.
+  announcement: Lootalikes have been spotted skittering through {{ region }}.
   leaveMessage: The Lootalikes skitter off the road and out of sight.

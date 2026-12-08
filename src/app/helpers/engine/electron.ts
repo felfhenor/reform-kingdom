@@ -10,5 +10,5 @@ export function isInElectron() {
 // Partial since a desktop build older than these handlers still exposes the savefile bridge.
 export function electronWindowBridge():
   Partial<ElectronWindowBridge> | undefined {
-  return (window as WindowWithElectronWindowBridge).reformElectron;
+  return (globalThis as WindowWithElectronWindowBridge).reformElectron;
 }

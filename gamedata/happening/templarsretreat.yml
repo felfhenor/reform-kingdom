@@ -14,6 +14,7 @@
       quantity: 1
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: Templars are binding a spirit to a captive in {{ region }}.
   leaveMessage: The ritual ends and the templars disappear.
   prompt: Templars chant around a captive as a spirit is slowly pulled into them. What should the party do?
   options:
@@ -57,6 +58,7 @@
   spritesheet: monster
   sprite: '0232'
   onResolve: Remove
+  announcement: The templars in {{ region }} turn on the party for interrupting their ritual.
 
 - id: 6f9f8d2d-8ba7-4dc6-9926-df1e29fec7f8
   name: Templar Lookout
@@ -72,6 +74,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A hooded templar lookout is blocking a path in {{ region }}.
   leaveMessage: The lookout slips away, unnoticed.
   prompt: A hooded lookout tells the party nobody comes this way and forcefully blocks their advance. How should the party get past?
   options:
@@ -122,6 +125,7 @@
   spritesheet: monster
   sprite: '0084'
   onResolve: Remove
+  announcement: The templar lookout in {{ region }} fights back.
 
 - id: 99e2c765-ac5c-4ef6-b9c1-f814f6fc8dc3
   name: Black Market Crate
@@ -137,6 +141,7 @@
   onExpire: ReturnToPool
   onResolve: ReturnToPool
   poolCooldown: 1800
+  announcement: A Duchy merchant with a suspicious sealed crate is waiting in {{ region }}.
   leaveMessage: The merchant and the suspicious crate are gone.
   prompt: A merchant of the Duchy caravan offers a sealed crate, no questions asked. Buy the crate?
   options:

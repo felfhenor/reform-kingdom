@@ -251,6 +251,9 @@ function happeningProblems(happening: HappeningContent): string[] {
       conditionProblem,
     ),
     happening.sprite === '' ? 'it has no sprite' : undefined,
+    happening.announcement.includes('{{ region }}')
+      ? undefined
+      : 'its announcement needs {{ region }} to say where it spawned',
     happening.kind === 'Choice' && worldNodeByName(happening.name)
       ? `it shares its name with the map node "${happening.name}", so it can't be told apart as a source`
       : undefined,
