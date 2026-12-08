@@ -306,19 +306,46 @@ export class AnimationService extends FFMotionService {
     if (this.isReduced()) return stopGlow;
 
     animate(slot, { scale: [1.25, 1], duration: 500, ease: 'outBack' });
-    for (let i = 0; i < tier.burst; i++) {
-      this.sparkleParticle(layer, slot, color, tier.reach, Math.random() * 180);
-    }
+    const rect = this.visibleRect(slot);
+    if (rect) this.sparkleBurst(layer, rect, rarity);
     const twinkle = createTimer({
       duration: tier.twinkleMs,
       loop: true,
-      onLoop: () =>
-        this.sparkleParticle(layer, slot, color, tier.reach * 0.4, 0),
+      onLoop: () => {
+        const now = this.visibleRect(slot);
+        if (now) this.sparkleParticle(layer, now, color, tier.reach * 0.4, 0);
+      },
     });
     return () => {
       stopGlow();
       twinkle.cancel();
     };
+  }
+
+  // Snapshots the slot now, so the burst still plays after a trade removes it; a closing dialog would hide its particles.
+  captureRewardBurst(
+    slot: HTMLElement,
+    rarity: DropRarity,
+  ): (dialogClosing: boolean) => void {
+    const dialog = slot.closest('dialog');
+    const rect = this.visibleRect(slot);
+    return (dialogClosing) => {
+      if (!rect || this.isReduced()) return;
+      const layer = dialogClosing ? document.body : (dialog ?? document.body);
+      this.sparkleBurst(layer, rect, rarity);
+    };
+  }
+
+  private sparkleBurst(
+    layer: Element,
+    rect: DOMRect,
+    rarity: DropRarity,
+  ): void {
+    const { burst, reach } = REWARD_SPARKLE_TIERS[rarity];
+    const color = `var(--color-${rarity.toLowerCase()})`;
+    for (let i = 0; i < burst; i++) {
+      this.sparkleParticle(layer, rect, color, reach, Math.random() * 180);
+    }
   }
 
   // Follows the slot every frame, so it stays put while the modal body scrolls.
@@ -373,16 +400,19 @@ export class AnimationService extends FFMotionService {
     return !box || (rect.bottom > box.top && rect.top < box.bottom);
   }
 
+  private visibleRect(slot: HTMLElement): DOMRect | undefined {
+    const rect = slot.getBoundingClientRect();
+    return rect.width > 0 && this.isInScrollView(slot, rect) ? rect : undefined;
+  }
+
   // One star that flies out from inside the slot and winks out; a white one now and then reads as glitter.
   private sparkleParticle(
     layer: Element,
-    slot: HTMLElement,
+    rect: DOMRect,
     color: string,
     reach: number,
     delay: number,
   ): void {
-    const rect = slot.getBoundingClientRect();
-    if (rect.width === 0 || !this.isInScrollView(slot, rect)) return;
     const size = 5 + Math.random() * 6;
     const angle = Math.random() * Math.PI * 2;
     const start = Math.random() * 0.6 * (rect.width / 2);

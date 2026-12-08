@@ -42,6 +42,7 @@ import { worldNodeExchange } from '@helpers/world-node/world-nodes';
 import type { ExchangeItemRow, ExchangeRow, ItemContent } from '@interfaces';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { AnimationService } from '@services/animation.service';
 
 @Component({
   selector: 'app-modal-exchange-node',
@@ -67,6 +68,7 @@ import { TPipe } from '@pipes/t.pipe';
 })
 export class ModalExchangeNodeComponent {
   private locale = inject(LOCALE_ID);
+  private anim = inject(AnimationService);
 
   public actionLabel = computed(() => {
     const node = this.node();
@@ -131,13 +133,29 @@ export class ModalExchangeNodeComponent {
     return `${row.inputName} (${owned}/${quantity})`;
   }
 
-  public perform(row: ExchangeRow): void {
+  public perform(row: ExchangeRow, rowEl: HTMLElement): void {
     const entry = activeExchangeNode();
     if (!entry || !this.isAtNode() || !row.canAfford) return;
 
+    const burst = this.captureBurst(row, rowEl);
     void this.performRow(entry.nodeName, row).then((ok) => {
-      if (ok) exchangeNodeCloseIfGone(entry);
+      if (!ok) return;
+      // A merchant leaves after its trade, so its modal closes under the burst.
+      burst?.(!this.node());
+      exchangeNodeCloseIfGone(entry);
     });
+  }
+
+  private captureBurst(
+    row: ExchangeRow,
+    rowEl: HTMLElement,
+  ): ((dialogClosing: boolean) => void) | undefined {
+    const slot = rowEl.querySelector<HTMLElement>('.exchange-output');
+    const rarity =
+      row.kind === 'Equipment' || row.kind === 'Item'
+        ? row.outputContent.rarity
+        : row.display.rarity;
+    return slot ? this.anim.captureRewardBurst(slot, rarity) : undefined;
   }
 
   private performRow(nodeName: string, row: ExchangeRow): Promise<boolean> {

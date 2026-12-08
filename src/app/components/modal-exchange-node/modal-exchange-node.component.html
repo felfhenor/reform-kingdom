@@ -13,6 +13,7 @@
     @if (node(); as nodeContent) {
       @for (row of rows(); track rowTrack(row)) {
         <div
+          #rowEl
           ffFocusRow
           class="flex flex-wrap items-center gap-3 bg-base-200 p-2"
         >
@@ -35,7 +36,7 @@
             </span>
 
             <app-slot-armory-item
-              class="zoom-row"
+              class="zoom-row exchange-output"
               [equipment]="row.outputContent"
               [equipmentItem]="row.outputItem"
             />
@@ -58,7 +59,7 @@
               [tp]="preview.template()"
               [tpPlacement]="'top'"
             >
-              <div class="zoom-row shrink-0">
+              <div class="zoom-row shrink-0 exchange-output">
                 <app-slot-rarity-outline
                   [entry]="row.display"
                   [spritesheet]="row.display.spritesheet"
@@ -102,6 +103,7 @@
             <div class="flex-2 flex gap-2 items-center">
               @let out = itemOutput(row);
               <app-slot-requirement
+                class="exchange-output"
                 [owned]="row.owned"
                 [content]="out.item"
                 [spritesheet]="'item'"
@@ -127,7 +129,7 @@
             type="button"
             class="btn btn-xs btn-primary w-24"
             [disabled]="!isAtNode() || !row.canAfford"
-            (click)="perform(row)"
+            (click)="perform(row, rowEl)"
             ffButton="ui-success"
             ffPadAction="confirm"
             [ffPadLabel]="actionLabel()"
