@@ -34,7 +34,7 @@ import {
   regaliaPageOpen,
   skillTreePageOpen,
 } from '@helpers/engine/ui';
-import { optimizeCharacterEquipment } from '@helpers/hero/character-equipment';
+import { optimizeHeroesEquipment } from '@helpers/hero/character-equipment.ui';
 import { characterBurstSkillOptions } from '@helpers/hero/job';
 import { demoteHero, promoteHero } from '@helpers/hero/position-swapping';
 import {
@@ -136,7 +136,7 @@ export class PanelHeroEquipmentComponent {
   }
 
   optimize() {
-    void optimizeCharacterEquipment(this.character().id);
+    void optimizeHeroesEquipment([this.character()]);
   }
 
   public openBurstPicker(): void {

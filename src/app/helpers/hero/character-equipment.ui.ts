@@ -3,11 +3,14 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { notifySuccess } from '@helpers/engine/notify';
 import {
+  optimizeCharacterEquipment,
   sendEquipAnalytics,
   stateEquipArmoryItems,
 } from '@helpers/hero/character-equipment';
 import { characterRecalculateStats } from '@helpers/hero/party';
+import { i18nList, t, tPlural } from '@helpers/i18n/i18n';
 import {
   canModifyEquipment,
   equippedItems,
@@ -132,6 +135,26 @@ export async function equipArmoryItems(
     analyticsSendDesignEvent('Kingdom:Armory:EquipThese', equipped.length);
   }
   return equipped.length;
+}
+
+export async function optimizeHeroesEquipment(
+  characters: Character[],
+): Promise<void> {
+  const counts = await Promise.all(
+    characters.map((character) => optimizeCharacterEquipment(character.id)),
+  );
+  const changed = characters
+    .map((character, index) => ({ name: character.name, count: counts[index] }))
+    .filter(({ count }) => count > 0)
+    .map(({ name, count }) =>
+      tPlural('heroOptimize.heroItems', count, { name }),
+    );
+
+  notifySuccess(
+    changed.length === 0
+      ? t('heroOptimize.unchanged')
+      : t('heroOptimize.changed', { heroes: i18nList(changed, 'and') }),
+  );
 }
 
 export function ownedEquipmentItem(

@@ -17,7 +17,7 @@ import {
   heroesSelectedCharacterId,
   heroesSubview,
 } from '@helpers/engine/ui';
-import { optimizeCharacterEquipment } from '@helpers/hero/character-equipment';
+import { optimizeHeroesEquipment } from '@helpers/hero/character-equipment.ui';
 import { canModifyEquipment } from '@helpers/item/equipment';
 import { worldPartyState } from '@helpers/state-game';
 import type { CharacterId } from '@interfaces';
@@ -69,8 +69,6 @@ export class GamePlayHeroesComponent {
   }
 
   optimizeAll() {
-    worldPartyState().forEach((p) => {
-      void optimizeCharacterEquipment(p.id);
-    });
+    void optimizeHeroesEquipment(worldPartyState());
   }
 }

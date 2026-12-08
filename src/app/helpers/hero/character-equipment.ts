@@ -125,11 +125,11 @@ export function characterEquipFromArmory(
   return true;
 }
 
-// Plans inside the callback so every winner is applied against the same up-to-date draft.
+// Plans inside the callback so every winner is applied against the same up-to-date draft. Returns how many items were equipped.
 export async function optimizeCharacterEquipment(
   characterId: CharacterId,
-): Promise<void> {
-  if (!canModifyEquipment()) return;
+): Promise<number> {
+  if (!canModifyEquipment()) return 0;
 
   const equipped: EquipmentContent[] = [];
   await updateGamestate((state) => {
@@ -149,6 +149,7 @@ export async function optimizeCharacterEquipment(
   });
 
   equipped.forEach(sendEquipAnalytics);
+  return equipped.length;
 }
 
 // Mutates `state` and `claimed`; a hero is skipped once any of the item's slots was filled earlier in the batch.

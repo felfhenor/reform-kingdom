@@ -1729,6 +1729,12 @@ gamePlay:
   paused: Paused
 heroNames:
   defaults: Jala, Spoorle, Jacks, Pertil, Matango, Chaed, Loen, Feysac, Guy, Artea, Cecil, Talinar, Koss, Regas, Drevigo, Ashur, Klein, Spoodles, Leon, Laeticia, Sophia, Moore, Wendel, Gaur, Jad
+heroOptimize:
+  heroItems:
+    one: '{{ name }} ({{ count }} item)'
+    other: '{{ name }} ({{ count }} items)'
+  changed: New gear for {{ heroes }}.
+  unchanged: No better gear found.
 gameSetupWorld:
   createYourHeroParty: Create Your Hero Party
   randomize: Randomize

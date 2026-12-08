@@ -221,7 +221,7 @@ describe('optimizeCharacterEquipment', () => {
     const offhand = buildEquipmentItem(shield.id);
     seedHero({}, [weaker, offhand, best]);
 
-    await optimize();
+    expect(await optimize()).toBe(2);
 
     expect(jala().equipment.Weapon).toEqual(best);
     expect(jala().equipment.Offhand).toEqual(offhand);
@@ -231,13 +231,13 @@ describe('optimizeCharacterEquipment', () => {
   it('changes nothing mid-combat, or when the heros job is gone', async () => {
     const item = buildEquipmentItem(sword.id);
     seedHero({}, [item], inCombat);
-    await optimize();
+    expect(await optimize()).toBe(0);
     expect(armoryState()).toEqual([item]);
 
     seedHero({}, [item], (state) => {
       state.world.party[0].jobId = 'gone' as JobId;
     });
-    await optimize();
+    expect(await optimize()).toBe(0);
     expect(armoryState()).toEqual([item]);
   });
 });
