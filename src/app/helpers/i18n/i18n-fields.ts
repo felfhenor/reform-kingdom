@@ -17,6 +17,7 @@ export const I18N_CONTENT_FIELDS: string[] = [
   'legendName',
   'postFightWhisper',
   'prompt',
+  'proseName',
   'rescueText',
   'whisper',
 ];

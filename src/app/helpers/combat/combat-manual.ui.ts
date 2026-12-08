@@ -36,7 +36,7 @@ import {
   nodeNameText,
 } from '@helpers/i18n/i18n-content';
 import { isMonsterAnalyzed } from '@helpers/kingdom/bestiary';
-import { regionForMap } from '@helpers/lore/region-intro';
+import { regionForMap, regionProseName } from '@helpers/lore/region-intro';
 import { updateGamestate, worldCombatState } from '@helpers/state-game';
 import type {
   Combat,
@@ -75,7 +75,7 @@ export function combatAutomationLockedReason(
   const region = regionForMap(mapName);
   const boss = getEntry<EncounterContent>(region?.seal.sealEncounterId ?? '');
   return t('combat.sealFirst', {
-    region: region ? contentName(region) : '',
+    region: region ? regionProseName(region) : '',
     boss: boss ? contentName(boss) : '',
   });
 }

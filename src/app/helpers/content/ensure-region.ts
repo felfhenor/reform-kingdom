@@ -11,6 +11,7 @@ export function ensureRegion(
     __type: 'region',
     description: region.description ?? '',
     mapName: region.mapName ?? 'UNKNOWN',
+    proseName: region.proseName ?? '',
     seal: region.seal ?? {
       sealEncounterId: 'UNKNOWN' as EncounterId,
       parTicks: 1,

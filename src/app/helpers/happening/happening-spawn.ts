@@ -14,7 +14,7 @@ import {
   happeningStartCooldownInState,
 } from '@helpers/happening/happening-slot';
 import { contentName, contentText } from '@helpers/i18n/i18n-content';
-import { regionNameForMap } from '@helpers/lore/region-intro';
+import { regionProseNameForMap } from '@helpers/lore/region-intro';
 import { randomEventSlotMapName } from '@helpers/maps';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import { worldNodeAt } from '@helpers/world-node/world-nodes';
@@ -25,7 +25,7 @@ function happeningAnnouncement(
   mapName: string,
 ): string {
   return ffFillPlaceholders(contentText(happening, 'announcement'), {
-    region: regionNameForMap(mapName),
+    region: regionProseNameForMap(mapName),
   });
 }
 

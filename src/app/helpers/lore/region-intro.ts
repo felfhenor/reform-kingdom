@@ -1,6 +1,6 @@
 import { ledgerHas } from '@felfhenor/core';
 import { getEntriesByType } from '@helpers/content/content';
-import { contentName } from '@helpers/i18n/i18n-content';
+import { contentName, contentText } from '@helpers/i18n/i18n-content';
 import { globalEffectSumsState, regionIntrosState } from '@helpers/state-game';
 import type { EncounterId, RegionContent } from '@interfaces';
 
@@ -22,6 +22,15 @@ export function regionSealedBy(
 export function regionNameForMap(mapName: string): string {
   const region = regionForMap(mapName);
   return region ? contentName(region) : mapName;
+}
+
+export function regionProseName(region: RegionContent): string {
+  return contentText(region, 'proseName') || contentName(region);
+}
+
+export function regionProseNameForMap(mapName: string): string {
+  const region = regionForMap(mapName);
+  return region ? regionProseName(region) : mapName;
 }
 
 export function isRegionIntroSeen(mapName: string): boolean {

@@ -18,6 +18,9 @@ export type RegionContent = IsContentItem &
 
     mapName: string;
 
+    // The name as it reads mid-sentence ("the Felway"); empty uses `name`.
+    proseName: string;
+
     // The first clear of this encounter seals the region; sealing within parTicks of the run's start scores speed points.
     seal: RegionSeal;
 

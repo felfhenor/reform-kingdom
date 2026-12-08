@@ -27,6 +27,7 @@
 
 - id: 8c8691c8-28d4-4fde-97c9-dd81ab18fe2b
   name: Craggled Mire
+  proseName: the Craggled Mire
   mapName: CraggledMire
   seal:
     sealEncounterId: Spirit Nexus
@@ -69,6 +70,7 @@
 
 - id: 01e4b746-cbc1-4997-9514-abad030f2439
   name: Larsian Desert
+  proseName: the Larsian Desert
   mapName: LarsianDesert
   seal:
     sealEncounterId: Ghostmirage Wreck
@@ -90,6 +92,7 @@
 
 - id: 6996ff96-7bda-4584-9c3a-96cc769a5132
   name: Erden Woodland
+  proseName: the Erden Woodland
   mapName: ErdenWoodland
   seal:
     sealEncounterId: "Demon's Den"
@@ -111,6 +114,7 @@
 
 - id: 5b8ae87a-5612-4ac0-ae1a-56d8ac12686d
   name: Felway
+  proseName: the Felway
   mapName: Felway
   seal:
     sealEncounterId: Diurtar
@@ -132,6 +136,7 @@
 
 - id: ebe78b04-20f9-4152-b40d-3121c83bc6f4
   name: Fel Summit
+  proseName: the Fel Summit
   mapName: FelSummit
   seal:
     sealEncounterId: Frigid Graveyard
@@ -153,6 +158,7 @@
 
 - id: ccad90f2-9897-4c45-854f-d5cffff19bce
   name: Astral Observatory
+  proseName: the Astral Observatory
   mapName: AstralObservatory
   seal:
     sealEncounterId: "Forgetter's Fane"
