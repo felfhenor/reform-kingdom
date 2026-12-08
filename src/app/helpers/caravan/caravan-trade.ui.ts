@@ -12,7 +12,10 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
-import { newCurseFreeEquipmentItem } from '@helpers/item/equipment';
+import {
+  newCurseFreeEquipmentItem,
+  newEquipmentItem,
+} from '@helpers/item/equipment';
 import {
   applyMaterialDelta,
   gainGold,
@@ -71,8 +74,7 @@ function caravanTradeName(
 }
 
 // Grants whichever reward type `trade` sells, `quantity` times - always 1 for a collectible, recipe, or token trade.
-// `previewedEquipment` (the caravan's pre-rolled instance, if any) is granted as the first equipment unit so a
-// purchase matches what the trade preview showed; any additional units are freshly rolled.
+// Every equipment unit copies the previewed affixes, so the stock matches its preview until the caravan regenerates.
 function grantCaravanReward(
   state: GameState,
   trade: CaravanTrade | CaravanTokenTrade,
@@ -85,12 +87,11 @@ function grantCaravanReward(
   }
 
   if (trade.equipmentId) {
-    const items: EquipmentItem[] = [
-      previewedEquipment ?? newCurseFreeEquipmentItem(trade.equipmentId),
-      ...Array.from({ length: quantity - 1 }, () =>
-        newCurseFreeEquipmentItem(trade.equipmentId!),
-      ),
-    ];
+    const { affixIds } =
+      previewedEquipment ?? newCurseFreeEquipmentItem(trade.equipmentId);
+    const items = Array.from({ length: quantity }, () =>
+      newEquipmentItem(trade.equipmentId!, [...affixIds]),
+    );
     addArmoryItems(state, trade.equipmentId, items);
     return;
   }
@@ -186,12 +187,6 @@ function caravanTradeApply(
     const previewed = nodeState.rolledEquipment?.[tradeIndex];
     receipt.goods = caravanTradeGoodsLogPart(trade, quantity, previewed);
     grantCaravanReward(state, trade, quantity, previewed);
-    if (trade.equipmentId) {
-      nodeState.rolledEquipment ??= {};
-      nodeState.rolledEquipment[tradeIndex] = newCurseFreeEquipmentItem(
-        trade.equipmentId,
-      );
-    }
     spendGold(state, totalPrice);
     if (trade.tokenCost) {
       applyMaterialDelta(state, traderTokenId(), -trade.tokenCost * quantity);
