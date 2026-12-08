@@ -610,7 +610,7 @@ cardVictory:
   theKingdomRemembers: The Kingdom Remembers
   youHaveReachedThe: You have reached the end of the story.
   felIsDefeatedAnd: Fel is defeated, and the kingdom is re-formed!
-  yourWorkIsnT: Your work isn't over yet. There's still unfinished business to take care of, and there may be a few surprises waiting beyond the story's end. You can aim for a true 100% - check your kingdom for a new feature.
+  yourWorkIsnT: Your work isn't over yet. There's still unfinished business to take care of, and there may be a few surprises waiting beyond the story's end. You can aim for a true 100%. Check your kingdom for a new feature!
   felIsnTDone: Fel isn't done with you, either. Return to Forgetter's Fane whenever you'd like to defeat him again. You won't see this popup anymore, though!
   whenYouReReady: When you're ready, finish this run to add it to your Legacy.
   thankYouForPlaying: Thank you for playing!
@@ -683,7 +683,7 @@ gamePlayDecree:
   low: Low
   medium: Medium
   high: High
-  highRiskDescription: Attempt encounters up to {{ levels }} levels above the party's weakest hero - the riskiest fights Auto Mode will ever pick on its own.
+  highRiskDescription: Attempt encounters up to {{ levels }} levels above the party's weakest hero. These are the riskiest fights Auto Mode will ever pick on its own.
   editClause: Edit Clause
   addClause: Add Clause
   save: Save
@@ -1066,7 +1066,7 @@ panelKingdomWorkshopInfuse:
   thisItemHasNo: This item has no infusion slots.
   infuseThisSlot: Infuse This Slot?
   yesInfuseIt: Yes, Infuse It
-  thisSlotIsAlready: '{{ base }} This slot is already infused - doing this will replace it, and the existing items will not be refunded.'
+  thisSlotIsAlready: '{{ base }} This slot is already infused. Doing this will replace it, and the existing items will not be refunded.'
   equippedGearCannotBe: Equipped gear cannot be infused in combat.
   selectASlotTo: Select a slot to choose what to infuse into it.
   infuseForCost: Infuse {{ material }} for {{ cost }}g?
@@ -1856,7 +1856,7 @@ combatEnd:
   yourHeroesLoseAll: Your heroes lose all their coins!
   crowsPickThroughYour: Crows pick through your items!
   heroesHaveLostThe: Heroes have lost the combat!
-  theRaidersStillThreaten: The raiders still threaten {{ locationName }} - regroup and defend it before time runs out!
+  theRaidersStillThreaten: The raiders still threaten {{ locationName }} . Regroup and defend it before time runs out!
   combatIsOver: Combat is over.
   theMemoryOfIs: The memory of {{ name }} is set in stone.
   regionSealed: Region Sealed
@@ -1990,11 +1990,11 @@ modNewgame:
   yourEnabledModsCould: Your enabled mods could not be applied. This run will start without them. {{ errors }}
 savefileLoad:
   demoOnlyImportsDemo: The demo can only import savefiles made in the demo.
-  itHasNotBeen: '{{ reason }} It has not been overwritten - open Settings > Savefile to recover a backup.'
+  itHasNotBeen: '{{ reason }} It has not been overwritten. Open Settings > Savefile to recover a backup.'
   couldNotBackUp: Could not back up your savefile before loading it. If this keeps happening, reset unreadable backups in Settings > Savefile.
   couldNotRestoreThe: 'Could not restore the backup from {{ backup }}: {{ failures }}'
   restoredTheBackupFrom: Restored the backup from {{ backup }}.
-  yourSavefileCanBe: Your savefile can be read again - reload the game to load it instead of recovering a backup.
+  yourSavefileCanBe: Your savefile can be read again. Reload the game to load it instead of recovering a backup.
   recoveredYourSavefileFrom: Recovered your savefile from {{ backup }}.
   unreadableBackupsCouldNot: Unreadable backups could not be cleared.
   clearedUnreadableBackupsNew: Cleared unreadable backups. New backups can be made again.
@@ -2359,13 +2359,13 @@ tutorial:
   mainUi:
     name: Getting Started
     world: World
-    yourPartyExploresThe: Your party explores the map here - travel between locations, gather materials, and fight encounters.
+    yourPartyExploresThe: Your party explores the map here. They travel between locations, gather materials, and fight encounters.
     kingdom: Kingdom
     manageYourStorageCrafting: Manage your storage, crafting buildings, armory, and other kingdom facilities from here.
     heroes: Heroes
     reviewYourPartyEquipment: Review your party equipment/skills, equip gear, give your heroes orders.
     adventureLog: Adventure Log
-    aRecordOfEverything: A record of everything your party and kingdom has done - combat, travel, gathering, and crafting.
+    aRecordOfEverything: 'A record of everything your party and kingdom have done: combat, travel, gathering, and crafting.'
   losingStreak:
     name: Struggling?
     youMightBeUnderpowered: You might be underpowered, underleveled, or both, for the creatures you're trying to face in combat. You should seek out crafting materials, craft items using the Kingdom tradeskills, and boost your overall power first! If you want to understand what the monsters are doing in these fights, head to the Colosseum and try a manual or simulated fight against them!
@@ -2380,7 +2380,7 @@ tutorial:
     hereYouCanReforge: Here you can reforge your gear by spending gold and Duskhall Flux to reroll the affixes on a piece of equipment!
   decree:
     name: Decree
-    theDecreeAllowsYou: The Decree allows you to tell your hero party how to explore the world, what items to gather, and what dungeons to farm for loot. There are other orders you can specify too - be sure to check them out! For the decree to be active, you must turn auto mode ON!
+    theDecreeAllowsYou: The Decree allows you to tell your hero party how to explore the world, what items to gather, and what dungeons to farm for loot. There are other orders you can specify too, so be sure to check them out! For the decree to be active, you must turn auto mode ON!
   combatOrders:
     name: Combat Orders
     eachHeroHasA: Each hero has a set of combat orders that you can use to loosely guide their actions in combat.
@@ -2395,7 +2395,7 @@ tutorial:
     trainersAroundTheWorld: Trainers around the world teach permanent upgrades to your heroes. Each teaching is learned per hero, per job, and applies to every job the hero has unlocked.
   burstSkills:
     name: Burst Skills
-    thisHeroHasLearned: This hero has learned a burst skill - a powerful special attack. Each hero can slot one burst skill per job here, and it will be used in combat alongside their normal skills.
+    thisHeroHasLearned: This hero has learned a burst skill, a powerful special attack. Each hero can slot one burst skill per job here, and it will be used in combat alongside their normal skills.
   skillTrees:
     name: Skill Trees
     thisHeroHasSkill: This hero has skill points to spend. Heroes earn skill points when they level up. They can be spent in the skill tree on new skills, abilities and a specialization.

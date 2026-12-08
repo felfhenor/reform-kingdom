@@ -1,6 +1,6 @@
 - id: 584911eb-7c95-4b0f-8285-25200e95662f
   name: Clear Copperorc Retreat
-  description: Defeat every fight in Copperorc Retreat, nestled in the mountain range in the northeast of the Duchy of Carrina.
+  description: Defeat every fight in Copperorc Retreat, in the mountain range in the northeast of the Duchy of Carrina.
   order: 240
   requireMapVisit: Carrina
   requirement:

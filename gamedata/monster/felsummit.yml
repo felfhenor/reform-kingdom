@@ -271,7 +271,7 @@
 
 - id: a3b7baa7-0558-495d-a8db-7485bd4e010b
   name: Deathchill Akroki Bastion
-  description: One of the original Akroki tribe, recalled as one who survives the deathchill. They support and protect those who can't do so themselves, making them a valuable member of the tribe.
+  description: One of the original Akroki tribe, recalled as one who survives the deathchill. They support and protect those who can't protect themselves.
 
   types: [Humanoid]
   elementalResistances:

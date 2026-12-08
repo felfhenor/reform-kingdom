@@ -11,7 +11,7 @@
 - id: 9b4d466a-6041-4bb5-9ceb-f61d004113ee
   name: Blank Playing Card
   rarity: Rare
-  description: A tricksters best friend - a blank playing card to manipulate those you play games with.
+  description: A trickster's best friend - a blank playing card to manipulate those you play games with.
   sprite: '0025'
 
   effects:
