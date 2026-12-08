@@ -92,9 +92,9 @@ function commissionRecordTaskEvents(drops: ResolvedDrop[]): void {
 
 export async function commissionFulfill(
   caravanId: CaravanId,
-): Promise<boolean> {
+): Promise<ResolvedDrop[] | undefined> {
   if (!commissionCanFulfill(caravanId) || !isPartyAtCaravan(caravanId)) {
-    return false;
+    return undefined;
   }
 
   let fulfilled = false;
@@ -129,6 +129,7 @@ export async function commissionFulfill(
       `Kingdom:Commission:Fulfill:${analyticsSafeSegment(offerName)}`,
     );
   }
-  if (fulfilled) commissionRecordTaskEvents(grantedDrops);
-  return fulfilled;
+  if (!fulfilled) return undefined;
+  commissionRecordTaskEvents(grantedDrops);
+  return grantedDrops;
 }

@@ -190,7 +190,7 @@ describe('commissionFulfill', () => {
     seedCommission([sticks], ownSticks(100));
     const events = captureAnalyticsEvents();
 
-    expect(await commissionFulfill(caravan.id)).toBe(true);
+    expect(await commissionFulfill(caravan.id)).toHaveLength(3);
 
     expect(getMaterialQuantity(stick.id)).toBe(0);
     expect(getMaterialQuantity(token.id)).toBe(2);
@@ -218,10 +218,10 @@ describe('commissionFulfill', () => {
 
   it('refuses away from the caravan, or with requirements short, changing nothing', async () => {
     seedCommission([sticks], ownSticks(100), false);
-    expect(await commissionFulfill(caravan.id)).toBe(false);
+    expect(await commissionFulfill(caravan.id)).toBeUndefined();
 
     seedCommission([sticks], ownSticks(99));
-    expect(await commissionFulfill(caravan.id)).toBe(false);
+    expect(await commissionFulfill(caravan.id)).toBeUndefined();
 
     expect(getMaterialQuantity(stick.id)).toBe(99);
     expect(commission().completed).toBe(false);
@@ -236,7 +236,7 @@ describe('commissionFulfill', () => {
       commissionFulfill(caravan.id),
     ]);
 
-    expect(results).toEqual([true, false]);
+    expect(results).toEqual([expect.any(Array), undefined]);
     expect(getMaterialQuantity(stick.id)).toBe(100);
     expect(getMaterialQuantity(token.id)).toBe(2);
   });

@@ -10,7 +10,11 @@ import {
   townCommissionFulfill,
   townCommissionRowViewModels,
 } from '@helpers/town/town-commission-fulfill.ui';
-import type { TownCommissionRowViewModel, WorldNodeEntry } from '@interfaces';
+import type {
+  ResolvedDrop,
+  TownCommissionRowViewModel,
+  WorldNodeEntry,
+} from '@interfaces';
 import { TPipe } from '@pipes/t.pipe';
 
 @Component({
@@ -32,7 +36,9 @@ export class PanelTownQuestsComponent {
     townCommissionRowViewModels(this.entry()),
   );
 
-  public fulfillCommission(row: TownCommissionRowViewModel): Promise<boolean> {
+  public fulfillCommission(
+    row: TownCommissionRowViewModel,
+  ): Promise<ResolvedDrop[] | undefined> {
     return townCommissionFulfill(row.townId, row.slotId);
   }
 }

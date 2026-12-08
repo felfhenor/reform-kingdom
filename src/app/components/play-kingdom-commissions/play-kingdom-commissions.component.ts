@@ -19,6 +19,7 @@ import {
 import { worldNodesOfType } from '@helpers/world-node/world-nodes';
 import type {
   CommissionRowViewModel,
+  ResolvedDrop,
   TownCommissionRowViewModel,
 } from '@interfaces';
 import { TPipe } from '@pipes/t.pipe';
@@ -56,7 +57,9 @@ export class PlayKingdomCommissionsComponent {
     ),
   );
 
-  public fulfillCaravan(row: CommissionRowViewModel): Promise<boolean> {
+  public fulfillCaravan(
+    row: CommissionRowViewModel,
+  ): Promise<ResolvedDrop[] | undefined> {
     return commissionFulfill(row.caravanId);
   }
 
@@ -64,7 +67,9 @@ export class PlayKingdomCommissionsComponent {
     return commissionReroll(row.caravanId);
   }
 
-  public fulfillTown(row: TownCommissionRowViewModel): Promise<boolean> {
+  public fulfillTown(
+    row: TownCommissionRowViewModel,
+  ): Promise<ResolvedDrop[] | undefined> {
     return townCommissionFulfill(row.townId, row.slotId);
   }
 }

@@ -3,6 +3,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
+  inject,
   input,
 } from '@angular/core';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
@@ -35,6 +37,7 @@ import type {
 } from '@interfaces';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { AnimationService } from '@services/animation.service';
 
 type RewardContent = {
   name: string;
@@ -60,6 +63,9 @@ type RewardContent = {
   styleUrl: './slot-completion-reward.component.scss',
 })
 export class SlotCompletionRewardComponent {
+  private anim = inject(AnimationService);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+
   public reward = input.required<DroppedReward>();
   public rewardText = input<string>();
   public rewardTextSmall = input<string>();
@@ -164,4 +170,11 @@ export class SlotCompletionRewardComponent {
       }
     }
   });
+
+  public captureBurst(): (dialogClosing: boolean) => void {
+    return this.anim.captureRewardBurst(
+      this.host,
+      this.content()?.rarity ?? 'Common',
+    );
+  }
 }

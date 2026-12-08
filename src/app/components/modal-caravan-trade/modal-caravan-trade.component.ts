@@ -47,6 +47,7 @@ import type {
   CaravanTokenTradeRow,
   CaravanTraderContent,
   CaravanTradeRow,
+  ResolvedDrop,
 } from '@interfaces';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
@@ -153,9 +154,9 @@ export class ModalCaravanTradeComponent {
     caravanTimerUrgency(this.ticksUntilReset()),
   );
 
-  public fulfillCommission(): Promise<boolean> {
+  public fulfillCommission(): Promise<ResolvedDrop[] | undefined> {
     const row = this.commission();
-    return row ? commissionFulfill(row.caravanId) : Promise.resolve(false);
+    return row ? commissionFulfill(row.caravanId) : Promise.resolve(undefined);
   }
 
   public rerollCommission(): Promise<boolean> {

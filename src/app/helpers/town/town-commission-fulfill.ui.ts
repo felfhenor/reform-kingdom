@@ -24,6 +24,7 @@ import { isPartyAtTown } from '@helpers/town/town-visit';
 import { worldNodeTown } from '@helpers/world-node/world-nodes';
 import type {
   CommissionOfferContent,
+  ResolvedDrop,
   TownCommissionRowViewModel,
   TownCommissionSlotId,
   TownCommissionSlotState,
@@ -81,13 +82,13 @@ export function townCommissionRowViewModels(
 export async function townCommissionFulfill(
   townId: TownId,
   slotId: TownCommissionSlotId,
-): Promise<boolean> {
+): Promise<ResolvedDrop[] | undefined> {
   if (!townCommissionCanFulfill(townId, slotId) || !isPartyAtTown(townId)) {
-    return false;
+    return undefined;
   }
 
   const townData = getEntry<TownContent>(townId);
-  if (!townData) return false;
+  if (!townData) return undefined;
 
   let fulfilled = false;
   let offerName: string | undefined;
@@ -145,5 +146,6 @@ export async function townCommissionFulfill(
       );
     }
   }
-  return fulfilled;
+  // Towns pay reputation only, so there are no drops to hand back.
+  return fulfilled ? [] : undefined;
 }

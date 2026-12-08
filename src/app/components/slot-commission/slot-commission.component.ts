@@ -7,6 +7,7 @@ import {
   input,
   LOCALE_ID,
   output,
+  viewChildren,
 } from '@angular/core';
 import { ButtonTravelHereComponent } from '@components/button-travel-here/button-travel-here.component';
 import { CurrencyCostComponent } from '@components/currency-cost/currency-cost';
@@ -22,6 +23,7 @@ import { playSFX } from '@helpers/engine/sfx';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { goldCoinId } from '@helpers/item/materials';
 import { bestiaryDropQuantityLabel } from '@helpers/kingdom/bestiary.ui';
+import { rewardKey } from '@helpers/world-node/world-node-rewards';
 import type {
   CommissionRequirementEntry,
   CommissionSlotDisplay,
@@ -29,6 +31,7 @@ import type {
   EquipmentId,
   ItemId,
   KingdomSubview,
+  ResolvedDrop,
   TradeskillContent,
   TradeskillId,
 } from '@interfaces';
@@ -62,12 +65,14 @@ export class SlotCommissionComponent {
   public isInLocationModal = input(false);
 
   // Which system to call (caravan vs. town) - supplied by the caller so this component stays generic.
-  public fulfill = input.required<() => Promise<boolean>>();
+  public fulfill = input.required<() => Promise<ResolvedDrop[] | undefined>>();
 
   // Caravan rows only - omitted where a commission can't be rerolled (towns).
   public reroll = input<() => Promise<boolean>>();
 
   public turnIn = output<void>();
+
+  private rewardSlots = viewChildren(SlotCompletionRewardComponent);
 
   public goldCoinItemId = goldCoinId();
 
@@ -91,9 +96,19 @@ export class SlotCommissionComponent {
     return bestiaryDropQuantityLabel(reward, 1);
   }
 
+  // Snapshotted first, since a fulfilled row hides its rewards.
   public async doTurnIn(): Promise<void> {
-    if (!(await this.fulfill()())) return;
+    const bursts = this.rewardSlots().map((slot) => ({
+      key: rewardKey(slot.reward()),
+      play: slot.captureBurst(),
+    }));
+    const granted = await this.fulfill()();
+    if (!granted) return;
     playSFX('item-get-minor', 0);
+    const grantedKeys = new Set(granted.map(rewardKey));
+    bursts.forEach(({ key, play }) => {
+      if (grantedKeys.has(key)) play(false);
+    });
     this.turnIn.emit();
   }
 
