@@ -9,6 +9,7 @@ import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { gamestate, updateGamestate, workersState } from '@helpers/state-game';
 import {
   workerCraftAssignmentIsValid,
+  workerCraftMissingMaterials,
   workerCraftTicksPerUnit,
   workerStartCrafting,
 } from '@helpers/worker/worker-crafting';
@@ -16,6 +17,7 @@ import { workerOrderCount } from '@helpers/worker/worker-order';
 import { kingdomWorkerStatsForLevel } from '@helpers/worker/worker-progression';
 import { workerTurnHome } from '@helpers/worker/worker-travel';
 import type {
+  CostItem,
   IsContentItem,
   ItemContent,
   RecipeContent,
@@ -97,6 +99,14 @@ export function workerCraftRemainingTicks(
   );
 }
 
+export function workerMissingMaterials(workerId: WorkerId): CostItem[] {
+  const status = workersState()[workerId]?.status;
+  if (status?.kind !== 'Crafting' || status.materialsHeld) return [];
+
+  const recipe = getEntry<RecipeContent>(status.recipeId);
+  return recipe ? workerCraftMissingMaterials(recipe) : [];
+}
+
 function workerCraftSlot(
   workerId: WorkerId,
   recipeId: RecipeId,
@@ -123,7 +133,13 @@ function workerCraftSlot(
       : waiting
         ? 'workerCrafting.isWaitingForMaterialsLeft'
         : 'workerCrafting.isCraftingLeft';
-  return { workerId, sprite: item.sprite, waiting, tooltip: t(key, params) };
+  return {
+    workerId,
+    sprite: item.sprite,
+    waiting,
+    tooltip: t(key, params),
+    missing: workerMissingMaterials(workerId),
+  };
 }
 
 export function workerCraftSlots(

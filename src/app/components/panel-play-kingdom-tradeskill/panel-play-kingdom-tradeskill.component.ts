@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconItemPreviewComponent } from '@components/icon-item-preview/icon-item-preview.component';
+import { RowCostSlotsComponent } from '@components/row-cost-slots/row-cost-slots.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
 import { TooltipRecipePreviewComponent } from '@components/tooltip-recipe-preview/tooltip-recipe-preview.component';
@@ -102,6 +103,7 @@ import { chunk, clamp } from 'es-toolkit/compat';
     TippyDirective,
     TooltipRecipePreviewComponent,
     SlotRarityOutlineComponent,
+    RowCostSlotsComponent,
   ],
   templateUrl: './panel-play-kingdom-tradeskill.component.html',
 })

@@ -2,6 +2,7 @@ import type { Ledger } from '@felfhenor/core';
 import type { ItemId } from '@interfaces/content-item';
 import type { RecipeId } from '@interfaces/content-recipe';
 import type { WorkerId } from '@interfaces/content-worker';
+import type { CostItem } from '@interfaces/cost';
 import type { DifficultyTier } from '@interfaces/difficulty-tier';
 import type { CurrentLocation } from '@interfaces/state-game';
 import type { TravelStep } from '@interfaces/travel';
@@ -132,6 +133,7 @@ export type WorkerCraftSlot = {
   sprite: string;
   waiting: boolean;
   tooltip: string;
+  missing: CostItem[];
 };
 
 export type WorkerAssignmentMode = Exclude<WorkerAssignmentKind, 'Craft'>;

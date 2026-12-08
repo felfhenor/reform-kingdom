@@ -31,6 +31,7 @@ import {
   workerLevelInRange,
 } from '@helpers/worker/worker-progression';
 import type {
+  CostItem,
   GameState,
   GameStateWorkers,
   ItemContent,
@@ -112,10 +113,16 @@ export function workerCraftingStatusStart(
   };
 }
 
+export function workerCraftMissingMaterials(recipe: RecipeContent): CostItem[] {
+  return recipeItemRequirements(recipe)
+    .filter(
+      (requirement) => requirementAvailable(requirement) < requirement.quantity,
+    )
+    .map(({ itemId, quantity }) => ({ itemId, required: quantity }));
+}
+
 export function workerCraftUnitAvailable(recipe: RecipeContent): boolean {
-  return recipeItemRequirements(recipe).every(
-    (requirement) => requirementAvailable(requirement) >= requirement.quantity,
-  );
+  return workerCraftMissingMaterials(recipe).length === 0;
 }
 
 // All-or-nothing: a partial take would be over-refunded later, since material deltas clamp at 0.

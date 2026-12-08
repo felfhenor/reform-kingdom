@@ -118,13 +118,20 @@
             <div
               class="w-7 h-7 m-1 bg-base-300 overflow-hidden flex justify-center items-center"
               [class.opacity-40]="slot.waiting"
-              [tp]="slot.tooltip"
+              [tp]="slotTooltip"
               [tpPlacement]="'top'"
             >
               <ff-slot-icon-blank class="zoom-row">
                 <ff-atlas-image spritesheet="item" [assetName]="slot.sprite" />
               </ff-slot-icon-blank>
             </div>
+
+            <ng-template #slotTooltip>
+              <div>{{ slot.tooltip }}</div>
+              @if (slot.missing.length) {
+                <app-row-cost-slots class="mt-2" [costs]="slot.missing" />
+              }
+            </ng-template>
           }
         </div>
       }

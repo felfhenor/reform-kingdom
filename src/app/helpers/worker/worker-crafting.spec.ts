@@ -38,6 +38,7 @@ import {
   workerStartCrafting,
   workerStopCrafting,
 } from '@helpers/worker/worker-crafting';
+import { workerMissingMaterials } from '@helpers/worker/worker-crafting.ui';
 import { defaultWorkerState } from '@helpers/worker/worker-progression';
 import type {
   CollectibleId,
@@ -181,6 +182,31 @@ beforeEach(() => {
   vi.clearAllMocks();
   seed();
   seedState();
+});
+
+describe('workerMissingMaterials', () => {
+  it('lists only the per-unit inputs storage is short on', () => {
+    seed({
+      requirements: [
+        { itemId: oreId, quantity: 2 },
+        { itemId: tinId, quantity: 1 },
+      ],
+    });
+    seedState({}, (state) => {
+      applyMaterialDelta(state, oreId, 1);
+      applyMaterialDelta(state, tinId, 1);
+    });
+
+    expect(workerMissingMaterials(workerId)).toEqual([
+      { itemId: oreId, required: 2 },
+    ]);
+  });
+
+  it('is empty once the worker holds its materials', () => {
+    seedState({ status: crafting({ materialsHeld: true }) });
+
+    expect(workerMissingMaterials(workerId)).toEqual([]);
+  });
 });
 
 describe('isRecipeWorkerCraftable', () => {

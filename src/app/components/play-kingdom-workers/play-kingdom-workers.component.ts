@@ -8,6 +8,7 @@ import {
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { PanelKingdomWorkersAssignmentCraftComponent } from '@components/panel-kingdom-workers-assignment-craft/panel-kingdom-workers-assignment-craft.component';
 import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-kingdom-workers-assignment-node/panel-kingdom-workers-assignment-node.component';
+import { RowCostSlotsComponent } from '@components/row-cost-slots/row-cost-slots.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
 import {
@@ -33,7 +34,10 @@ import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { goldCoinId } from '@helpers/item/materials';
 import { discoveredWorkersState, workersState } from '@helpers/state-game';
 import { isWorkerCombatNode } from '@helpers/worker/worker-combat';
-import { workerCraftRemainingTicks } from '@helpers/worker/worker-crafting.ui';
+import {
+  workerCraftRemainingTicks,
+  workerMissingMaterials,
+} from '@helpers/worker/worker-crafting.ui';
 import {
   kingdomWorkerStatsForLevel,
   workerIsReadyToLevelUp,
@@ -96,6 +100,7 @@ type EntryStatusDisplay = {
     FFButtonComponent,
     FFSpotlightTargetDirective,
     RowCurrencyCostComponent,
+    RowCostSlotsComponent,
     PanelKingdomWorkersAssignmentNodeComponent,
     PanelKingdomWorkersAssignmentCraftComponent,
   ],
@@ -208,6 +213,11 @@ export class PlayKingdomWorkersComponent {
   public canLevelUp = computed(() => {
     const entry = this.selectedEntry();
     return !!entry && workerIsReadyToLevelUp(entry.state);
+  });
+
+  public missingMaterials = computed(() => {
+    const entry = this.selectedEntry();
+    return entry ? workerMissingMaterials(entry.id) : [];
   });
 
   public levelUpCostDisplay = computed<CostItem[]>(() => [

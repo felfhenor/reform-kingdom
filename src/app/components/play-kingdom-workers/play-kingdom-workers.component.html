@@ -133,6 +133,10 @@
                 }
                 <div class="text-sm">{{ statusLabel() }}</div>
               </div>
+
+              @if (missingMaterials().length) {
+                <app-row-cost-slots [costs]="missingMaterials()" />
+              }
             </div>
 
             <button
