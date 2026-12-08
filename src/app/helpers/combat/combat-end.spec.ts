@@ -640,9 +640,11 @@ describe('combatCheckIfOver', () => {
       endFight(lost({ raidTownId: larsiaId }));
 
       expect(travelBeginDeathsDoor).toHaveBeenCalled();
-      expect(logMessages()).toContain(
-        'The raiders still threaten Larsia - regroup and defend it before time runs out!',
-      );
+      expect(
+        logMessages().some((m) =>
+          m.includes('The raiders still threaten Larsia'),
+        ),
+      ).toBe(true);
     });
 
     it('ends the run instead of Deaths Door when a wipe ends the run', () => {

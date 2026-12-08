@@ -1859,7 +1859,7 @@ combatEnd:
   yourHeroesLoseAll: Your heroes lose all their coins!
   crowsPickThroughYour: Crows pick through your items!
   heroesHaveLostThe: Heroes have lost the combat!
-  theRaidersStillThreaten: The raiders still threaten {{ locationName }} . Regroup and defend it before time runs out!
+  theRaidersStillThreaten: The raiders still threaten {{ locationName }}. Regroup and defend it before time runs out!
   combatIsOver: Combat is over.
   theMemoryOfIs: The memory of {{ name }} is set in stone.
   regionSealed: Region Sealed
