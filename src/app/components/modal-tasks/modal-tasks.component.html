@@ -11,6 +11,7 @@
   <div body class="flex flex-col gap-2 min-h-0 overflow-y-auto" ffListReflow>
     @for (row of rows(); track row.taskId) {
       <div
+        #rowEl
         ffFocusRow
         class="flex items-center gap-4 p-3 bg-base-200"
         [class.opacity-50]="row.isClaimed"
@@ -36,11 +37,14 @@
           }
         </div>
 
-        <div class="flex flex-col gap-2 shrink-0 min-w-[100px]">
+        <div class="flex gap-1 shrink-0 justify-end min-w-[132px]">
           @for (reward of row.rewards; track reward.itemId) {
-            <app-currency-cost
-              [type]="reward.itemId"
-              [amount]="reward.quantity"
+            <app-slot-requirement
+              [content]="reward.content"
+              spritesheet="item"
+              [quantity]="reward.quantity"
+              [tooltip]="''"
+              [detailed]="true"
             />
           }
         </div>

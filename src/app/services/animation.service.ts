@@ -297,8 +297,7 @@ export class AnimationService extends FFMotionService {
   rewardSparkle(slot: HTMLElement, rarity: DropRarity): () => void {
     const tier = REWARD_SPARKLE_TIERS[rarity];
     const color = `var(--color-${rarity.toLowerCase()})`;
-    // Effects sit in the dialog's top layer, since the modal body clips anything past its scroll box.
-    const layer = slot.closest('dialog') ?? document.body;
+    const layer = this.rewardLayer(slot);
     const stopGlow =
       tier.glowPx > 0
         ? this.rewardGlow(layer, slot, color, tier.glowPx)
@@ -327,12 +326,11 @@ export class AnimationService extends FFMotionService {
     slot: HTMLElement,
     rarity: DropRarity,
   ): (dialogClosing: boolean) => void {
-    const dialog = slot.closest('dialog');
+    const layer = this.rewardLayer(slot);
     const rect = this.visibleRect(slot);
     return (dialogClosing) => {
       if (!rect || this.isReduced()) return;
-      const layer = dialogClosing ? document.body : (dialog ?? document.body);
-      this.sparkleBurst(layer, rect, rarity);
+      this.sparkleBurst(dialogClosing ? document.body : layer, rect, rarity);
     };
   }
 
@@ -398,6 +396,11 @@ export class AnimationService extends FFMotionService {
   private isInScrollView(slot: HTMLElement, rect: DOMRect): boolean {
     const box = slot.closest('.overflow-y-auto')?.getBoundingClientRect();
     return !box || (rect.bottom > box.top && rect.top < box.bottom);
+  }
+
+  // Effects sit in the dialog's top layer, since the modal body clips anything past its scroll box.
+  private rewardLayer(slot: HTMLElement): Element {
+    return slot.closest('dialog') ?? document.body;
   }
 
   private visibleRect(slot: HTMLElement): DOMRect | undefined {

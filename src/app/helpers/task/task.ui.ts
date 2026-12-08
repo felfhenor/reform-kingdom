@@ -1,13 +1,10 @@
 import { ffModalClose } from '@felfhenor/ui/core';
 import { combatOrdersMostEnabled } from '@helpers/combat/combat-order';
 import { TASK_WIDGET_ENTRY_COUNT } from '@helpers/config';
+import { getEntry } from '@helpers/content/content';
 import { setGamePlayView, worldCameraFocus } from '@helpers/engine/ui';
 import { t } from '@helpers/i18n/i18n';
-import {
-  contentDescription,
-  contentName,
-  contentNameById,
-} from '@helpers/i18n/i18n-content';
+import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { isTaskUnavailableThisRun } from '@helpers/item/obtainable-this-run';
 import { bestiaryAnalyzedCount } from '@helpers/kingdom/bestiary';
 import { regionNameForMap } from '@helpers/lore/region-intro';
@@ -26,6 +23,7 @@ import { isWorldMapVisited } from '@helpers/world-node/world-map-discovery';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
 import type {
   GameStateTasks,
+  ItemContent,
   TaskContent,
   TaskId,
   TaskRowViewModel,
@@ -94,10 +92,10 @@ function taskRowViewModel(
     isClaimed: !!entry?.claimedAt,
     progress: isComplete ? undefined : taskProgress(task, tasks),
     locate: isComplete ? undefined : taskLocate(task),
-    rewards: task.rewards.map((reward) => ({
-      ...reward,
-      name: contentNameById(reward.itemId) ?? '',
-    })),
+    rewards: task.rewards.flatMap((reward) => {
+      const content = getEntry<ItemContent>(reward.itemId);
+      return content ? [{ ...reward, content }] : [];
+    }),
   };
 }
 

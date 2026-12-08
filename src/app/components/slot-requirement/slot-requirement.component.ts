@@ -38,7 +38,8 @@ import { TPipe } from '@pipes/t.pipe';
 export class SlotRequirementComponent {
   public content = input<HasRarity & HasSprite & Identifiable>();
   public spritesheet = input.required<AtlasedImage>();
-  public owned = input.required<number>();
+  // Left unset for a reward, which has nothing to compare against.
+  public owned = input<number>();
   public quantity = input.required<number>();
   public tooltip = input.required<string>();
   public detailed = input(false);
