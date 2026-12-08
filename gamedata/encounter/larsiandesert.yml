@@ -11,6 +11,8 @@
     - monsters:
         - monsterId: Akroki Swashbuckler
         - monsterId: Bloodmoth
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Akroki Swashbuckler
@@ -58,6 +60,8 @@
     - monsters:
         - monsterId: Akroki Vanguard
         - monsterId: Akroki Mage
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Akroki Vanguard
@@ -100,6 +104,8 @@
         - monsterId: Akroki Mage
         - monsterId: Brightwisp
         - monsterId: Brightwisp
+        - monsterId: Gilded Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Mystical Mirror
@@ -128,6 +134,8 @@
         - monsterId: Angry Spirit
         - monsterId: Bloodmoth
         - monsterId: Akroki Vanguard
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Akroki Swashbuckler
@@ -178,6 +186,8 @@
     - monsters:
         - monsterId: Red Slime
         - monsterId: Red Slime
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Red Slime
@@ -211,6 +221,8 @@
         - monsterId: Cimmerian Ascetic
         - monsterId: Cimmerian Ascetic
         - monsterId: Cimmerian Ascetic
+        - monsterId: Gilded Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Memory of the Cimmerians

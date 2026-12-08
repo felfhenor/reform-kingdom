@@ -203,6 +203,21 @@ describe('Monster Helper Functions', () => {
       expect(monstersFromFights(fights)).toEqual([goblin]);
     });
 
+    it('leaves out monsters that only join on a chance roll', () => {
+      seedContent([goblin, wolf]);
+
+      const fights = [
+        {
+          monsters: [
+            { monsterId: goblin.id, chance: 100 },
+            { monsterId: wolf.id, chance: 5 },
+          ],
+        },
+      ];
+
+      expect(monstersFromFights(fights)).toEqual([goblin]);
+    });
+
     it('skips monster ids with no matching content', () => {
       expect(
         monstersFromFights([{ monsters: [{ monsterId: goblin.id }] }]),

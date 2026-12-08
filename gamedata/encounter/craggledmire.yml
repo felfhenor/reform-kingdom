@@ -16,6 +16,8 @@
         - monsterId: Goblin Warrior
         - monsterId: Goblin Magician
         - monsterId: Goblin Magician
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Goblin Asura
@@ -56,6 +58,8 @@
         - monsterId: Orc Smasher
         - monsterId: Orc Smasher
         - monsterId: Orc Screamchanter
+        - monsterId: Gilded Lootalike
+          chance: 5
     - monsters:
         - monsterId: Orc Screamchanter
         - monsterId: Orc Screamchanter
@@ -100,6 +104,8 @@
         - monsterId: Toxic Toad
         - monsterId: Poison Dartfrog
         - monsterId: Poison Dartfrog
+        - monsterId: Gilded Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Mirefrog Tongue
@@ -131,6 +137,8 @@
         - monsterId: Orc Screamchanter
         - monsterId: Angry Spirit
         - monsterId: Angry Spirit
+        - monsterId: Gilded Lootalike
+          chance: 5
     - monsters:
         - monsterId: Orc Screamchanter
         - monsterId: Orc Screamchanter
@@ -176,6 +184,8 @@
         - monsterId: Angry Spirit
         - monsterId: Angry Spirit
         - monsterId: Orc Smasher
+        - monsterId: Gilded Lootalike
+          chance: 5
     - monsters:
         - monsterId: Orc Smasher
         - monsterId: Orc Screamchanter
@@ -212,6 +222,8 @@
         - monsterId: Ancient Mummy
         - monsterId: Ancient Mummy
         - monsterId: Ancient Mummy
+        - monsterId: Gilded Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Memory of the Lost Rulers

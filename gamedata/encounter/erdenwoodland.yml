@@ -10,6 +10,8 @@
     - monsters:
         - monsterId: Fel Demon
         - monsterId: Fel Demon
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Fel Demon
@@ -47,6 +49,8 @@
         - monsterId: Woodspider
         - monsterId: Woodspider
         - monsterId: Woodwolf
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Woodspider
@@ -90,6 +94,8 @@
         - monsterId: Elf Archer
         - monsterId: Darkbat
         - monsterId: Hawk
+        - monsterId: Gilded Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Weapon Claim Tag
@@ -119,6 +125,8 @@
         - monsterId: Fel Demon
         - monsterId: Elf Druid
         - monsterId: Darkbat
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Fel Demon
@@ -165,6 +173,8 @@
         - monsterId: Elf Ritualist
         - monsterId: Darkbat
         - monsterId: Fel Demon
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Elf Ritualist
@@ -204,6 +214,8 @@
     - monsters:
         - monsterId: Conflict
         - monsterId: Harmony
+        - monsterId: Gilded Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Memory of the Guardians

@@ -10,6 +10,8 @@
   fights:
     - monsters:
         - monsterId: Goblin
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Goblin
         - monsterId: Goblin
@@ -53,6 +55,8 @@
         - monsterId: Goblin Warrior
         - monsterId: Goblin Warrior
         - monsterId: Goblin Warrior
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Goblin Warrior
         - monsterId: Goblin Magician
@@ -97,6 +101,8 @@
     - monsters:
         - monsterId: Green Slime
         - monsterId: Purple Slime
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Purple Slime
         - monsterId: Red Slime
@@ -141,6 +147,8 @@
         - monsterId: Spiderling
         - monsterId: Spider
         - monsterId: Spider
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Spiderling
         - monsterId: Spider
@@ -183,6 +191,8 @@
         - monsterId: Green Slime
         - monsterId: Green Slime
         - monsterId: Green Slime
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Purple Slime
         - monsterId: Purple Slime
@@ -244,6 +254,8 @@
         - monsterId: Goblin
         - monsterId: Goblin Warrior
         - monsterId: Goblin Warrior
+        - monsterId: Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Copper Catcher
@@ -284,6 +296,8 @@
         - monsterId: Goblin
         - monsterId: Goblin
         - monsterId: Goblin Asura
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Goblin
         - monsterId: Goblin Magician
@@ -348,6 +362,8 @@
         - monsterId: Spider
         - monsterId: Spider
         - monsterId: Spider
+        - monsterId: Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Gobweb
@@ -389,6 +405,8 @@
         - monsterId: Goblin
         - monsterId: Orc Screamchanter
         - monsterId: Orc Screamchanter
+        - monsterId: Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Copper Pickaxe
@@ -420,6 +438,8 @@
     - monsters:
         - monsterId: Elf Archer
         - monsterId: Hawk
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Elf Druid
         - monsterId: Elf Archer
@@ -462,6 +482,8 @@
         - monsterId: Elf Scout
         - monsterId: Elf Archer
         - monsterId: Hawk
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Elf Scout
         - monsterId: Elf Archer
@@ -504,6 +526,8 @@
         - monsterId: Hawk
         - monsterId: Hawk
         - monsterId: Elf Captain
+        - monsterId: Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Trained Hawk Feathers
@@ -535,6 +559,8 @@
         - monsterId: Green Slime
         - monsterId: Purple Slime
         - monsterId: Red Slime
+        - monsterId: Lootalike
+          chance: 5
     - monsters:
         - monsterId: Fel Demon
         - monsterId: Fel Demon
@@ -565,6 +591,8 @@
   fights:
     - monsters:
         - monsterId: Bridge Troll
+        - monsterId: Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Memory of the Makers

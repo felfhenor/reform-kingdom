@@ -73,6 +73,7 @@ import {
   combatOrderClausesSetEnabled,
   combatOrderClausesUpdate,
 } from '@helpers/combat/combat-order';
+import { encounterFightMonsterIsGuaranteed } from '@helpers/combat/monster';
 import { getEntry } from '@helpers/content/content';
 import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import { characterJobLevel, getUnlockedJobs } from '@helpers/hero/job';
@@ -281,6 +282,7 @@ export class PlayKingdomColosseumComponent {
   public fights = computed(() =>
     (this.encounter()?.fights ?? []).map((fight) =>
       fight.monsters
+        .filter(encounterFightMonsterIsGuaranteed)
         .map((entry) => getEntry<MonsterContent>(entry.monsterId))
         .filter((monster): monster is MonsterContent => !!monster),
     ),

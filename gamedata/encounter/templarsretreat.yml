@@ -13,6 +13,8 @@
         - monsterId: Angry Spirit
         - monsterId: Templar
         - monsterId: Templar
+        - monsterId: Gilded Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Angry Spirit

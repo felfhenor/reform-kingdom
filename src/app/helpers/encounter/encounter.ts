@@ -1,6 +1,7 @@
 import { combatRollAmbush } from '@helpers/combat/combat-ambush';
 import { combatCreateForEncounter } from '@helpers/combat/combat-create';
 import { combatMessageLog } from '@helpers/combat/combat-log';
+import { encounterFightMonsterIsGuaranteed } from '@helpers/combat/monster';
 import { getEntry } from '@helpers/content/content';
 import { t } from '@helpers/i18n/i18n';
 import { rngNumberRange, rngSucceedsChance } from '@helpers/rng';
@@ -29,7 +30,11 @@ export function encounterCreateFightCombat(
 
   const monsters = fight.monsters
     // Guaranteed monsters skip the roll, so fixed fights draw no extra random numbers.
-    .filter(({ chance = 100 }) => chance >= 100 || rngSucceedsChance(chance))
+    .filter(
+      (entry) =>
+        encounterFightMonsterIsGuaranteed(entry) ||
+        rngSucceedsChance(entry.chance ?? 100),
+    )
     .map((entry) => getEntry<MonsterContent>(entry.monsterId))
     .filter((monster): monster is MonsterContent => !!monster);
 

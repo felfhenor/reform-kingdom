@@ -1,4 +1,7 @@
-import { monstersFromFights } from '@helpers/combat/monster';
+import {
+  encounterFightMonsterIsGuaranteed,
+  monstersFromFights,
+} from '@helpers/combat/monster';
 import { encounterRandomState } from '@helpers/encounter/encounter-random';
 import { worldCombatState } from '@helpers/state-game';
 import {
@@ -21,7 +24,11 @@ export function worldNodeMonsterCount(
 ): number | undefined {
   const encounter = worldNodeEncounter(entry);
   if (encounter)
-    return sumBy(encounter.fights, (fight) => fight.monsters.length);
+    return sumBy(
+      encounter.fights,
+      (fight) =>
+        fight.monsters.filter(encounterFightMonsterIsGuaranteed).length,
+    );
 
   const fights = worldNodeExploreRandomFights(entry);
   return fights ? sumBy(fights, (fight) => fight.monsters.length) : undefined;

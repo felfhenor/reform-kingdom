@@ -11,6 +11,8 @@
         - monsterId: Demon Knight
         - monsterId: Forgetter of the Peaks
         - monsterId: Fel Demon
+        - monsterId: Gleaming Lootalike
+          chance: 5
       postFightWhisper: Maybe now the valley will remember...
 
   completionRewards:
@@ -31,6 +33,8 @@
         - monsterId: Frost Golem
         - monsterId: Forgetter of the Frost
         - monsterId: Vengeful Spirit
+        - monsterId: Gleaming Lootalike
+          chance: 5
       postFightWhisper: No one can truly forget the harsh winds. Not even Fel.
 
   completionRewards:
@@ -52,6 +56,8 @@
         - monsterId: Akroki Vanguard
         - monsterId: Forgetter of the Sands
         - monsterId: Akroki Mage
+        - monsterId: Gleaming Lootalike
+          chance: 5
       postFightWhisper: I'm sure the sands will now remember how to be soil, and soon Medina's flowers will return.
 
   completionRewards:
@@ -72,6 +78,8 @@
         - monsterId: Banshee
         - monsterId: Forgetter of the Mire
         - monsterId: Toxic Toad
+        - monsterId: Gleaming Lootalike
+          chance: 5
       postFightWhisper: Maybe now the bog will be lush again. Or maybe the orcs want it how it is.
 
   completionRewards:
@@ -93,6 +101,8 @@
         - monsterId: Woodwolf
         - monsterId: Forgetter of the Forest
         - monsterId: Woodspider
+        - monsterId: Gleaming Lootalike
+          chance: 5
       postFightWhisper: Now, the forest will grow again. The elves will be thrilled.
 
   completionRewards:
@@ -120,6 +130,8 @@
 
     - monsters:
         - monsterId: Fel Fhenor
+        - monsterId: Gleaming Lootalike
+          chance: 5
       postFightWhisper: It's done. The demons will disappear without him. The Stone is still cracked, but we can work around that. Back to work.
       postFightDelay: 5
 

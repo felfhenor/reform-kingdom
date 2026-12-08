@@ -79,6 +79,12 @@ export function isXpTrivialAtOverLevel(
   return partyLevel - nodeMaxLevel >= OVERLEVEL_XP_HARD_CAP_LEVELS;
 }
 
+export function encounterFightMonsterIsGuaranteed({
+  chance = 100,
+}: EncounterFightMonster): boolean {
+  return chance >= 100;
+}
+
 // Shared by authored Encounters and generated ExploreRandom fights; sorted alphabetically for the map node panel's monster tooltip.
 export function monstersFromFights(
   fights: Array<{ monsters: EncounterFightMonster[] }>,
@@ -87,8 +93,10 @@ export function monstersFromFights(
   const monsters: MonsterContent[] = [];
 
   fights.forEach((fight) => {
-    fight.monsters.forEach(({ monsterId }) => {
-      if (seen.has(monsterId)) return;
+    fight.monsters.forEach((entry) => {
+      const { monsterId } = entry;
+      if (seen.has(monsterId) || !encounterFightMonsterIsGuaranteed(entry))
+        return;
 
       const monster = getEntry<MonsterContent>(monsterId);
       if (!monster) return;

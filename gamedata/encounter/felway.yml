@@ -10,6 +10,8 @@
     - monsters:
         - monsterId: Fel Villager
         - monsterId: Fel Villager
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Fel Demon
@@ -48,6 +50,8 @@
     - monsters:
         - monsterId: Fel Demon
         - monsterId: Fel Villager
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Fel Demon
@@ -88,6 +92,8 @@
         - monsterId: Fel Demon
         - monsterId: Pixie
         - monsterId: Beholder
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Fel Ancient Magic Helm
@@ -113,6 +119,8 @@
     - monsters:
         - monsterId: Fel Villager
         - monsterId: Pixie
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Demon Knight
@@ -155,6 +163,8 @@
         - monsterId: Fel Villager
         - monsterId: Beholder
         - monsterId: Demon Knight
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Fel Demon
@@ -193,6 +203,8 @@
         - monsterId: Demon Berserker
         - monsterId: Demon Berserker
         - monsterId: Demon Berserker
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Memory of the Fel

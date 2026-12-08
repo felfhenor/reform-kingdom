@@ -10,6 +10,8 @@
     - monsters:
         - monsterId: Fel Demon
         - monsterId: Frost Golem
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Fel Demon
@@ -59,6 +61,8 @@
         - monsterId: Fel Demon
         - monsterId: Vengeful Spirit
         - monsterId: Frost Golem
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Vengeful Spirit
@@ -102,6 +106,8 @@
         - monsterId: Frost Toad
         - monsterId: Frost Toad
         - monsterId: Frost Golem
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Chillspikes
@@ -130,6 +136,8 @@
     - monsters:
         - monsterId: Fel Demon
         - monsterId: Frost Golem
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Fel Demon
@@ -173,6 +181,8 @@
         - monsterId: Fel Demon
         - monsterId: Vengeful Spirit
         - monsterId: Vengeful Spirit
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
     - monsters:
         - monsterId: Vengeful Spirit
@@ -219,6 +229,8 @@
         - monsterId: Deathchill Akroki Shaman
         - monsterId: Deathchill Akroki Bastion
         - monsterId: Deathchill Akroki Shaman
+        - monsterId: Gleaming Lootalike
+          chance: 5
 
   completionRewards:
     - collectibleId: Memory of the Akroki
