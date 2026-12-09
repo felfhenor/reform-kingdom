@@ -50,6 +50,7 @@
     Air: 10
     Earth: 10
     Water: 10
+    Physical: 15
 
   combatStats:
     damageReflectPercent: 8

@@ -66,6 +66,9 @@
   grantedSkillIds:
     - Shadowburn II
 
+  elementalResistances:
+    Physical: -10
+
 - id: 8ca3b158-4ad1-4aee-a361-dc69938521c9
   name: Star-etched Circlet
   description: A Cimmerian-style chain worn by magicians.
@@ -90,6 +93,9 @@
 
   grantedSkillIds:
     - Thunderbolt II
+
+  elementalResistances:
+    Physical: -5
 
 - id: b5994f23-086b-40fb-a024-d13a5b8cddec
   name: Warden's Shroud

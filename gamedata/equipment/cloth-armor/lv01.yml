@@ -54,6 +54,9 @@
     Health: 20
     Energy: 12
 
+  elementalResistances:
+    Physical: -5
+
 - id: 41805abc-dc1c-439d-a6ea-b264d3bb3b24
   name: Silkslime Shirt
   description: A shirt made of silkslime, clingy in a way that somehow works in your favor.

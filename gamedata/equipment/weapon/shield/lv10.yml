@@ -46,6 +46,7 @@
 
   elementalResistances:
     Earth: 5
+    Physical: 5
 
 - id: a4097535-fbe0-43c2-89b0-91f86f4e903a
   name: Miremirror Shield

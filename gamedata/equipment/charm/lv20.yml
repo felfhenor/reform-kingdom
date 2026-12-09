@@ -16,6 +16,9 @@
     StatDown: 15
     Accuracy: 15
 
+  elementalResistances:
+    Physical: 5
+
 - id: 6c56c2b5-7e87-4d43-a25f-870a6adba420
   name: Desert Bangle
   description: A bangle made by the Larsians to help keep the wearer cool and resist the scorching desert heat.

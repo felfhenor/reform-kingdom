@@ -17,6 +17,7 @@
 
   elementalResistances:
     Earth: 5
+    Physical: -10
 
 - id: 1eb09329-3016-43d7-a6cc-8380a4a8c489
   name: Templar's Ghostbane
@@ -138,3 +139,6 @@
 
   grantedSkillIds:
     - Hex I
+
+  elementalResistances:
+    Physical: 10

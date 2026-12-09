@@ -38,3 +38,6 @@
     Health: 20
     Vitality: 4.9
     Resistance: 3.3
+
+  elementalResistances:
+    Physical: 5
