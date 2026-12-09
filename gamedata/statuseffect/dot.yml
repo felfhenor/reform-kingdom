@@ -70,7 +70,7 @@
   sprite: '0000'
 
   effectType: Debuff
-  elements: [Earth]
+  elements: []
   tags: [DamageOverTime, Bleed]
 
   trigger: TurnEnd
