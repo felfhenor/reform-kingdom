@@ -520,6 +520,19 @@
       stat: damageReflectPercent
       value: 15
 
+- id: 514688a1-6167-4c71-8f4d-c2db4a5de3bb
+  name: 'Warrior: Ironward'
+  jobId: Warrior
+  sprite: '0047'
+  level: 45
+  row: Bastion
+  track: 2
+  requiredSkillTreeNodeIds: ['Warrior: Bastion']
+  effects:
+    - kind: ElementalResistance
+      element: Physical
+      value: 15
+
 - id: e96067f7-5e2f-4082-8efb-0687159916d9
   name: 'Warrior: Light Slashes'
   jobId: Warrior

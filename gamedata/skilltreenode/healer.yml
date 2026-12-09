@@ -588,6 +588,19 @@
       monsterType: Demon
       value: 20
 
+- id: 4e923387-4205-4aa5-b73e-501745d293f3
+  name: 'Healer: Ironward'
+  jobId: Healer
+  sprite: '0047'
+  level: 45
+  row: Templar
+  track: 2
+  requiredSkillTreeNodeIds: ['Healer: Templar']
+  effects:
+    - kind: ElementalResistance
+      element: Physical
+      value: 15
+
 # --- Pre-spec passives ---
 
 - id: 07c4e12a-a269-442b-9d00-ee9c28368545
