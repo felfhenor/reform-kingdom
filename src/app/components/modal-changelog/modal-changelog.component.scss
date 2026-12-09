@@ -1,0 +1,18 @@
+@reference 'tailwindcss';
+
+// The modal is teleported out of :host, and innerHTML content skips encapsulation.
+.changelog ::ng-deep {
+  section + section {
+    @apply mt-6 pt-4;
+    border-top: 1px solid var(--color-base-300);
+  }
+
+  h1,
+  h2 {
+    @apply text-xl font-bold mb-2;
+  }
+
+  h3 {
+    @apply font-semibold mt-3 mb-1;
+  }
+}

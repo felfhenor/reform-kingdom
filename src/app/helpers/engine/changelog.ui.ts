@@ -1,7 +1,7 @@
-// Each version is an <h1> followed by its section headings and lists, so a split before every <h1> yields one chunk per version.
+// Minor versions are <h1> and patch versions <h2>, so a split before either yields one chunk per version.
 export function changelogSplitSections(html: string): string[] {
   return html
-    .split(/(?=<h1[\s>])/)
+    .split(/(?=<h[12][\s>])/)
     .map((section) => section.trim())
     .filter((section) => section.length > 0);
 }
