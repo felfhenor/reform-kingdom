@@ -464,6 +464,21 @@ describe('migrateGameState', () => {
         new Set(['Field Ruins', larsia.name, shrine.name]),
       );
     });
+
+    it('are backfilled from visited towns on a save from before happenings', () => {
+      const larsia = ensureTown({ id: 'larsia' as TownId, name: 'Larsia' });
+      seedContent([larsia]);
+      seedWorldNodes([{ name: larsia.name, type: 'NonPlayerKingdom' }]);
+
+      const migrated = migrate((save) => {
+        delete (save as Partial<GameState>).happenings;
+        save.world.towns = {
+          [larsia.id]: buildTownNodeState({ firstVisitedAtTick: 1 }),
+        };
+      });
+
+      expect(Object.keys(migrated.visitedWorldNodes)).toContain(larsia.name);
+    });
   });
 
   it('drops GatherMaterial clauses no gather node can satisfy anymore', () => {

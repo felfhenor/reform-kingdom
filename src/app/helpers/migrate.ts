@@ -175,8 +175,13 @@ export function migrateGameState() {
 
   // Validators below read the live state, whose sums may predate fields they need (e.g. removedWorldNodeTypes).
   // Must be the remapped state: worker validation reads `visitedWorldNodes`, absent on pre-rename saves.
+  // Node content lookups read live happenings, absent on pre-happening saves.
   setGameState(
-    { ...remappedState, globalEffectSums: globalEffectSumsFor(newState) },
+    {
+      ...remappedState,
+      happenings: newState.happenings,
+      globalEffectSums: globalEffectSumsFor(newState),
+    },
     false,
   );
 
