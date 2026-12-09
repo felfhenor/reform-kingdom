@@ -24,6 +24,7 @@ import type { EquipmentSkill } from '@interfaces/content-skill';
 import type {
   StatusEffect,
   StatusEffectAddCombatStatNumber,
+  StatusEffectAddResistance,
   StatusEffectBehavior,
   StatusEffectBehaviorAddStat,
   StatusEffectBehaviorDataChange,
@@ -32,8 +33,10 @@ import type {
   StatusEffectContent,
   StatusEffectTag,
   StatusEffectTakeCombatStatNumber,
+  StatusEffectTakeResistance,
   StatusEffectTrigger,
 } from '@interfaces/content-statuseffect';
+import type { ResistanceElement } from '@interfaces/element';
 import type { GameStat, StatBlock } from '@interfaces/stat';
 import { isNumber, sumBy } from 'es-toolkit/compat';
 
@@ -208,6 +211,14 @@ export function combatApplyCombatStatNumberDeltaToCombatant(
   combatant.combatStats[stat] += value;
 }
 
+export function combatApplyResistanceDeltaToCombatant(
+  combatant: Combatant,
+  element: ResistanceElement,
+  value: number,
+): void {
+  combatant.resistance[element] += value;
+}
+
 function combatHandleStatusEffectBehaviors(
   combat: Combat,
   combatant: Combatant,
@@ -301,6 +312,22 @@ function combatHandleStatusEffectBehaviors(
       combatApplyCombatStatNumberDeltaToCombatant(
         combatant,
         behaviorData.combatStat,
+        -behaviorData.value,
+      );
+    },
+    AddResistance: () => {
+      const behaviorData = behavior as StatusEffectAddResistance;
+      combatApplyResistanceDeltaToCombatant(
+        combatant,
+        behaviorData.element,
+        behaviorData.value,
+      );
+    },
+    TakeResistance: () => {
+      const behaviorData = behavior as StatusEffectTakeResistance;
+      combatApplyResistanceDeltaToCombatant(
+        combatant,
+        behaviorData.element,
         -behaviorData.value,
       );
     },

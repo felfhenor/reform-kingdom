@@ -1,6 +1,7 @@
 import {
   ELEMENT_RESISTANCE_MAX,
   ELEMENT_RESISTANCE_MIN,
+  PHYSICAL_RESISTANCE_HERO_MAX,
 } from '@helpers/config';
 import { enumLabel, t } from '@helpers/i18n/i18n';
 import type {
@@ -9,6 +10,7 @@ import type {
   ElementResistanceBlock,
   EquipmentSkillContentTechnique,
   GameElement,
+  ResistanceElement,
 } from '@interfaces';
 import {
   GameElementCombinationNames,
@@ -59,33 +61,49 @@ export function elementalBoonMultiplier(
   return mean(elements.map((el) => (100 + attacker.affinity[el]) / 100));
 }
 
-function physicalResistMultiplier(
-  target: Pick<Combatant, 'resistance'>,
+// Status effects shift resistance mid-combat, so the clamp and hero Physical cap apply on read.
+export function combatantResistance(
+  target: Pick<Combatant, 'resistance' | 'jobId'>,
+  element: ResistanceElement,
 ): number {
-  return (100 - target.resistance.Physical) / 100;
+  const max =
+    element === 'Physical' && target.jobId
+      ? PHYSICAL_RESISTANCE_HERO_MAX
+      : ELEMENT_RESISTANCE_MAX;
+  return clamp(target.resistance[element], ELEMENT_RESISTANCE_MIN, max);
+}
+
+function physicalResistMultiplier(
+  target: Pick<Combatant, 'resistance' | 'jobId'>,
+): number {
+  return (100 - combatantResistance(target, 'Physical')) / 100;
 }
 
 // An element-less hit is non-elemental, so it takes the target's Physical resist.
 export function elementalResistMultiplier(
-  target: Pick<Combatant, 'resistance'>,
+  target: Pick<Combatant, 'resistance' | 'jobId'>,
   elements: GameElement[],
 ): number {
   if (elements.length === 0) return physicalResistMultiplier(target);
-  return mean(elements.map((el) => (100 - target.resistance[el]) / 100));
+  return mean(
+    elements.map((el) => (100 - combatantResistance(target, el)) / 100),
+  );
 }
 
 // Averaged per element, so a Fire/Water hit on a Fire-resistant target still lands its Water half.
 // Integer percent math keeps e.g. 1.2 * 1.5 from flooring to 179 instead of 180.
 export function elementalDamageMultiplier(
   attacker: Pick<Combatant, 'affinity'>,
-  target: Pick<Combatant, 'resistance'>,
+  target: Pick<Combatant, 'resistance' | 'jobId'>,
   elements: GameElement[],
 ): number {
   if (elements.length === 0) return physicalResistMultiplier(target);
   return mean(
     elements.map(
       (el) =>
-        ((100 + attacker.affinity[el]) * (100 - target.resistance[el])) / 10000,
+        ((100 + attacker.affinity[el]) *
+          (100 - combatantResistance(target, el))) /
+        10000,
     ),
   );
 }

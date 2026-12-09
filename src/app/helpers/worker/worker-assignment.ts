@@ -16,6 +16,7 @@ import { workerGatherNodeHasItem } from '@helpers/worker/worker-shared';
 import { isWorldNodeVisited } from '@helpers/world-node/world-node-visit';
 import { kingdomNodeGet } from '@helpers/world-node/world-nodes';
 import type {
+  ItemId,
   PathNodeRule,
   RecipeContent,
   WorkerAssignment,
@@ -23,8 +24,13 @@ import type {
   WorkerGatherAssignment,
   WorkerId,
   WorkerIdleReason,
+  WorkerMaterialSource,
+  WorkerMaterialSourceNode,
+  WorkerNodeBlockInput,
+  WorkerNodeBlockReason,
   WorkerState,
 } from '@interfaces';
+import { sortBy, uniq } from 'es-toolkit/compat';
 
 // One-way only - the return trip is never stamina-gated (deliberate design
 // decision: stamina is a one-way "how far can this worker be sent" budget).
@@ -46,6 +52,61 @@ export function workerStaminaCostToNode(
   if (!path) return undefined;
 
   return travelPathBaseTotalTicks(path, kingdom);
+}
+
+function workerNodeSkillBlock(
+  input: WorkerNodeBlockInput,
+): WorkerNodeBlockReason | undefined {
+  const { mode, level, minLevel, requiredPower, power, combatSpeed } = input;
+  if (mode === 'Gather') {
+    return (minLevel ?? 0) > level
+      ? { kind: 'Level', need: minLevel ?? 0 }
+      : undefined;
+  }
+
+  if (requiredPower === undefined || (combatSpeed ?? 0) <= 0) {
+    return { kind: 'CannotFight' };
+  }
+  return (power ?? 0) < requiredPower
+    ? { kind: 'Power', need: requiredPower, have: power ?? 0 }
+    : undefined;
+}
+
+// First failing check, skill before route, so the reason names what to train.
+export function workerNodeBlockReason(
+  input: WorkerNodeBlockInput,
+): WorkerNodeBlockReason | undefined {
+  const skill = workerNodeSkillBlock(input);
+  if (skill) return skill;
+
+  const { routeCost, stamina } = input;
+  if (routeCost === undefined) return { kind: 'NoRoute' };
+  return routeCost > stamina
+    ? { kind: 'Stamina', need: routeCost, have: stamina }
+    : undefined;
+}
+
+export function workerMaterialOptionsFrom(
+  nodes: WorkerMaterialSourceNode[],
+  itemIdsByNode: Record<string, ItemId[]>,
+): WorkerMaterialSource[] {
+  const byCost = sortBy(nodes, (node) => node.staminaCost ?? Infinity);
+  const itemIds = uniq(
+    byCost.flatMap((node) => itemIdsByNode[node.nodeName] ?? []),
+  );
+
+  return itemIds.map((itemId) => {
+    const sources = byCost.filter((node) =>
+      itemIdsByNode[node.nodeName]?.includes(itemId),
+    );
+    const disabled = sources.every((node) => node.disabled);
+    return {
+      itemId,
+      nodeNames: sources.map((node) => node.nodeName),
+      disabled,
+      blockReason: disabled ? sources[0]?.blockReason : undefined,
+    };
+  });
 }
 
 export function canWorkerReachNode(

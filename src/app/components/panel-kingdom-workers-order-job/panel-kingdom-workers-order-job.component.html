@@ -1,0 +1,103 @@
+@let modeStats = stats();
+
+<div
+  class="grid gap-2"
+  [class.grid-cols-3]="kinds().length === 3"
+  [class.grid-cols-2]="kinds().length === 2"
+>
+  @for (kind of kinds(); track kind) {
+    <button
+      class="btn btn-neutral h-auto w-full items-start justify-start normal-case font-normal text-start"
+      [class.btn-outline]="kind !== selected()"
+      (click)="kindSelected.emit(kind)"
+      ffButton="ui-click"
+      [ffSoundOffset]="$index"
+    >
+      <div class="flex flex-col gap-2 w-full min-w-0 py-2">
+        <div class="flex items-center justify-between gap-4 min-h-6">
+          <span class="type-label">
+            @switch (kind) {
+              @case ('Gather') {
+                {{ 'panelKingdomWorkersOrderJob.gathering' | t }}
+              }
+              @case ('Combat') {
+                {{ 'panelKingdomWorkersOrderJob.combat' | t }}
+              }
+              @case ('Craft') {
+                {{ 'panelKingdomWorkersOrderJob.crafting' | t }}
+              }
+            }
+          </span>
+
+          @if (kind === active()) {
+            @if (pending()) {
+              <span
+                class="badge badge-sm badge-attention shrink-0"
+                (animate.enter)="onBadgeEnter($event)"
+                (animate.leave)="onBadgeLeave($event)"
+              >
+                {{ 'panelKingdomWorkersOrderJob.onReturn' | t }}
+              </span>
+            } @else {
+              <span
+                class="badge badge-sm badge-success shrink-0"
+                (animate.enter)="onBadgeEnter($event)"
+                (animate.leave)="onBadgeLeave($event)"
+              >
+                {{ 'panelKingdomWorkersOrderJob.active' | t }}
+              </span>
+            }
+          }
+        </div>
+
+        @if (modeStats) {
+          <span class="flex flex-wrap items-center gap-x-4 type-meta">
+            <span class="flex items-center gap-2">
+              <ff-icon name="gameClockwork" size="row" />
+              @switch (kind) {
+                @case ('Gather') {
+                  {{
+                    'panelKingdomWorkersOrderJob.speed'
+                      | t: { speed: (modeStats.gatherSpeed | number: '1.0-1') }
+                  }}
+                }
+                @case ('Combat') {
+                  {{
+                    'panelKingdomWorkersOrderJob.speed'
+                      | t: { speed: (modeStats.combatSpeed | number: '1.0-2') }
+                  }}
+                }
+                @case ('Craft') {
+                  {{
+                    'panelKingdomWorkersOrderJob.speed'
+                      | t: { speed: (modeStats.craftSpeed | number: '1.0-2') }
+                  }}
+                }
+              }
+            </span>
+
+            @if (kind !== 'Craft') {
+              <span class="flex items-center gap-2">
+                <ff-icon name="gameSwapBag" size="row" />
+                {{
+                  'panelKingdomWorkersOrderJob.capacity'
+                    | t: { capacity: (modeStats.capacity | number: '1.0-0') }
+                }}
+              </span>
+            }
+
+            @if (kind === 'Combat') {
+              <span class="flex items-center gap-2">
+                <ff-icon name="gameCrossedSwords" size="row" />
+                {{
+                  'panelKingdomWorkersOrderJob.power'
+                    | t: { combatPower: (combatPower() | number) }
+                }}
+              </span>
+            }
+          </span>
+        }
+      </div>
+    </button>
+  }
+</div>

@@ -1,20 +1,30 @@
 import { categoryMessageLog } from '@helpers/combat/combat-log';
-import { getEntry } from '@helpers/content/content';
+import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { recipeResultOwnedQuantity } from '@helpers/crafting/recipes';
 import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
+import { rangeLabel } from '@helpers/engine/leveled-range';
 import { i18nLocale, t } from '@helpers/i18n/i18n';
 import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { gamestate, updateGamestate, workersState } from '@helpers/state-game';
+import { workerNodeBlockReasonText } from '@helpers/worker/worker-assignment.ui';
 import {
+  isRecipeWorkerCraftable,
+  recipeWorkerLevelRange,
+  recipeWorkerStaminaCost,
   workerCraftAssignmentIsValid,
   workerCraftMissingMaterials,
   workerCraftTicksPerUnit,
   workerStartCrafting,
 } from '@helpers/worker/worker-crafting';
 import { workerOrderCount } from '@helpers/worker/worker-order';
-import { kingdomWorkerStatsForLevel } from '@helpers/worker/worker-progression';
+import {
+  kingdomWorkerStatsForLevel,
+  workerStatsForLevel,
+} from '@helpers/worker/worker-progression';
 import { workerTurnHome } from '@helpers/worker/worker-travel';
 import type {
   CostItem,
@@ -27,7 +37,9 @@ import type {
   WorkerCraftAssignment,
   WorkerCraftSlot,
   WorkerId,
+  WorkerRecipeOption,
 } from '@interfaces';
+import { sortBy } from 'es-toolkit/compat';
 
 // A worker that's out gathering turns home with its haul and starts the craft there.
 export async function workerAssignCraft(
@@ -164,4 +176,51 @@ export function workerCraftSlots(
       );
     })
     .filter((slot): slot is WorkerCraftSlot => !!slot);
+}
+
+function workerRecipeOption(
+  recipe: RecipeContent,
+  level: number,
+  stamina: number,
+): WorkerRecipeOption | undefined {
+  if (!('itemId' in recipe.result)) return undefined;
+  const item = getEntry<ItemContent>(recipe.result.itemId);
+  if (!item) return undefined;
+
+  const range = recipeWorkerLevelRange(recipe);
+  const staminaCost = recipeWorkerStaminaCost(recipe);
+  const disabled = stamina < staminaCost;
+
+  return {
+    recipeId: recipe.id,
+    name: contentName(recipe),
+    tradeskillName: contentNameById(recipe.tradeskillId) ?? '?',
+    sprite: item.sprite,
+    staminaCost,
+    levelRangeLabel: rangeLabel(range),
+    difficulty: gatherDifficultyTier(range, level),
+    noXp: level > range.max,
+    owned: recipeResultOwnedQuantity(recipe),
+    disabled,
+    disabledReason: disabled
+      ? workerNodeBlockReasonText({
+          kind: 'Stamina',
+          need: staminaCost,
+          have: stamina,
+        })
+      : undefined,
+  };
+}
+
+export function workerRecipeOptions(
+  worker: WorkerContent,
+  level: number,
+): WorkerRecipeOption[] {
+  const stamina = workerStatsForLevel(worker, level).stamina;
+  const options = getEntriesByType<RecipeContent>('recipe')
+    .filter(isRecipeWorkerCraftable)
+    .map((recipe) => workerRecipeOption(recipe, level, stamina))
+    .filter((option): option is WorkerRecipeOption => !!option);
+
+  return sortBy(options, [(o) => o.tradeskillName, (o) => o.name]);
 }

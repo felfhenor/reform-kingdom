@@ -1,4 +1,5 @@
 import {
+  combatantResistance,
   combatTechniqueElements,
   elementalBoonMultiplier,
   elementalDamageMultiplier,
@@ -11,10 +12,11 @@ import {
 import {
   ELEMENT_RESISTANCE_MAX,
   ELEMENT_RESISTANCE_MIN,
+  PHYSICAL_RESISTANCE_HERO_MAX,
 } from '@helpers/config';
 import { defaultResistances } from '@helpers/defaults';
 import { i18nLayersApply } from '@helpers/i18n/i18n';
-import type { ElementResistanceBlock } from '@interfaces';
+import type { ElementResistanceBlock, JobId } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
@@ -46,6 +48,25 @@ describe('elementalResistanceClamp', () => {
         Physical: ELEMENT_RESISTANCE_MAX,
       }),
     );
+  });
+});
+
+describe('combatantResistance', () => {
+  const hero = 'Warrior' as JobId;
+  it.each([
+    ['caps a hero', 'Physical', 120, hero, PHYSICAL_RESISTANCE_HERO_MAX],
+    [
+      'clamps a monster only to the max',
+      'Physical',
+      120,
+      undefined,
+      ELEMENT_RESISTANCE_MAX,
+    ],
+    ['skips the hero cap for elements', 'Fire', 90, hero, 90],
+    ['clamps to the min', 'Physical', -200, hero, ELEMENT_RESISTANCE_MIN],
+  ] as const)('%s', (_, element, value, jobId, expected) => {
+    const target = { resistance: block({ [element]: value }), jobId };
+    expect(combatantResistance(target, element)).toBe(expected);
   });
 });
 

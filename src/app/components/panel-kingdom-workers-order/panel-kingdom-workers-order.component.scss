@@ -1,5 +1,9 @@
 @reference 'tailwindcss';
 
+:host {
+  @apply block;
+}
+
 ng-select ::ng-deep .ng-value {
   @apply w-full pr-2;
 }

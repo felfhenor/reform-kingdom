@@ -1,0 +1,180 @@
+@let shownOrder = shown();
+
+<div class="flex flex-col gap-2">
+  <ff-card-section>
+    <span title>{{ 'panelKingdomWorkersOrder.stepJobType' | t }}</span>
+
+    <app-panel-kingdom-workers-order-job
+      [content]="content()"
+      [level]="level()"
+      [kinds]="kinds()"
+      [selected]="shownKind()"
+      [active]="activeKind()"
+      [pending]="isPendingCraft()"
+      (kindSelected)="selectKind($event)"
+    />
+  </ff-card-section>
+
+  <ff-card-section>
+    <span title>
+      {{
+        (shownKind() === 'Craft'
+          ? 'panelKingdomWorkersOrder.stepRecipe'
+          : 'panelKingdomWorkersOrder.stepMaterialAndLocation'
+        ) | t
+      }}
+    </span>
+
+    @if (shownKind() === 'Craft') {
+      <ng-select
+        ffSelect
+        class="w-full"
+        (animate.enter)="onFadeEnter($event)"
+        [items]="recipeOptions()"
+        bindLabel="name"
+        bindValue="recipeId"
+        groupBy="tradeskillName"
+        [placeholder]="'panelKingdomWorkersOrder.selectARecipe' | t"
+        [ngModel]="shownOrder.recipeId"
+        (change)="setRecipe($event?.recipeId)"
+      >
+        <ng-template ng-option-tmp let-item="item">
+          <app-option-worker-recipe [option]="item" />
+        </ng-template>
+        <ng-template ng-label-tmp let-item="item">
+          <app-option-worker-recipe [option]="item" [label]="true" />
+        </ng-template>
+      </ng-select>
+    } @else {
+      <div class="flex flex-row gap-2" (animate.enter)="onFadeEnter($event)">
+        <ng-select
+          ffSelect
+          class="w-full min-w-0"
+          [items]="materialOptions()"
+          bindLabel="name"
+          bindValue="id"
+          [placeholder]="'panelKingdomWorkersOrder.selectAMaterial' | t"
+          [ngModel]="shownOrder.itemId"
+          (change)="setMaterial($event?.id)"
+        >
+          <ng-template ng-option-tmp let-item="item">
+            <app-option-worker-material [option]="item" />
+          </ng-template>
+          <ng-template ng-label-tmp let-item="item">
+            <app-option-worker-material [option]="item" />
+          </ng-template>
+        </ng-select>
+
+        <ng-select
+          ffSelect
+          class="w-full min-w-0"
+          [items]="locationOptions()"
+          bindLabel="nodeName"
+          bindValue="nodeName"
+          [placeholder]="'panelKingdomWorkersOrder.selectALocation' | t"
+          [ngModel]="shownOrder.nodeName"
+          (change)="setLocation($event?.nodeName)"
+        >
+          <ng-template ng-option-tmp let-item="item">
+            <app-option-worker-node [option]="item" />
+          </ng-template>
+          <ng-template ng-label-tmp let-item="item">
+            <app-option-worker-node [option]="item" [label]="true" />
+          </ng-template>
+        </ng-select>
+      </div>
+    }
+  </ff-card-section>
+
+  <ff-card-section>
+    <span title>{{ 'panelKingdomWorkersOrder.stepOrderDetails' | t }}</span>
+
+    <div class="flex flex-row items-center gap-4 py-2">
+      <div class="flex-1 flex items-center gap-4 min-w-0">
+        @if (shownKind() === 'Craft') {
+          @if (selectedRecipe(); as recipe) {
+            <span class="flex items-center gap-2 min-w-0">
+              <ff-slot-icon-blank class="zoom-row shrink-0">
+                <ff-atlas-image
+                  spritesheet="item"
+                  [assetName]="recipe.sprite"
+                />
+              </ff-slot-icon-blank>
+              <span class="truncate">{{ recipe.name }}</span>
+            </span>
+          } @else {
+            <span class="text-lighter">
+              {{ 'panelKingdomWorkersOrder.nothingSelected' | t }}
+            </span>
+          }
+        } @else if (selectedMaterial() || selectedNode()) {
+          @if (selectedMaterial(); as material) {
+            <app-option-reward [reward]="material" />
+          }
+          @if (selectedNode(); as node) {
+            <span class="text-lighter shrink-0">
+              {{ 'panelKingdomWorkersOrder.at' | t }}
+            </span>
+            <span class="flex items-center gap-2 min-w-0">
+              <app-sprite-node class="zoom-row shrink-0" [entry]="node.entry" />
+              <span class="truncate">{{ node.nodeName | nodeName }}</span>
+            </span>
+          }
+        } @else {
+          <span class="text-lighter">
+            {{ 'panelKingdomWorkersOrder.nothingSelected' | t }}
+          </span>
+        }
+      </div>
+
+      <input
+        type="number"
+        [ffStepper]="'panelKingdomWorkersOrder.howMany' | t"
+        min="0"
+        placeholder="∞"
+        class="input input-sm w-20 shrink-0"
+        [tp]="countTooltip()"
+        [value]="shownCount()"
+        (input)="setCount($any($event.target).value)"
+      />
+
+      @if (draft()) {
+        <button
+          class="btn btn-sm btn-neutral btn-outline w-fit"
+          [ffTooltip]="'panelKingdomWorkersOrder.resetTooltip' | t"
+          (click)="reset()"
+          (animate.enter)="onFadeEnter($event)"
+          (animate.leave)="onFadeLeave($event)"
+          ffButton="ui-click"
+          [ffSoundOffset]="0"
+        >
+          {{ 'panelKingdomWorkersOrder.reset' | t }}
+        </button>
+      }
+
+      @if (canCancel()) {
+        <button
+          class="btn btn-sm btn-error btn-outline w-fit"
+          [ffTooltip]="'panelKingdomWorkersOrder.cancelTooltip' | t"
+          (click)="cancel()"
+          (animate.enter)="onFadeEnter($event)"
+          (animate.leave)="onFadeLeave($event)"
+          ffButton="ui-error"
+          [ffSoundOffset]="1"
+        >
+          {{ 'panelKingdomWorkersOrder.cancelOrder' | t }}
+        </button>
+      }
+
+      <button
+        class="btn btn-sm btn-primary w-fit"
+        [disabled]="!canConfirm()"
+        (click)="confirm()"
+        ffButton="ui-click"
+        [ffSoundOffset]="2"
+      >
+        {{ 'panelKingdomWorkersOrder.confirm' | t }}
+      </button>
+    </div>
+  </ff-card-section>
+</div>

@@ -2,6 +2,7 @@ import {
   VALID_COMBAT_STATS,
   VALID_GAME_ELEMENTS,
   VALID_GAME_STATS,
+  VALID_RESISTANCE_ELEMENTS,
   VALID_STATUS_EFFECT_TAGS,
 } from '@helpers/content/ensure-helpers-constants';
 import {
@@ -46,6 +47,19 @@ function ensureStatusEffectBehavior(
           behavior['combatStat'],
           VALID_COMBAT_STATS,
           'repeatActionChance',
+        ),
+        value: (behavior['value'] as number) ?? 0,
+      };
+
+    case 'AddResistance':
+    case 'TakeResistance':
+      return {
+        type,
+        combatMessage,
+        element: ensureEnumValue(
+          behavior['element'],
+          VALID_RESISTANCE_ELEMENTS,
+          'Physical',
         ),
         value: (behavior['value'] as number) ?? 0,
       };

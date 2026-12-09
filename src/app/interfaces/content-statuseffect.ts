@@ -4,7 +4,7 @@ import type {
   CombatantStatusEffectData,
   CombatStatBlock,
 } from '@interfaces/combat';
-import type { GameElement } from '@interfaces/element';
+import type { GameElement, ResistanceElement } from '@interfaces/element';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { GameStat, StatBlock } from '@interfaces/stat';
 
@@ -29,6 +29,8 @@ export type StatusEffectBehaviorType =
   | 'TakeDamageFromStat'
   | 'AddCombatStatNumber'
   | 'TakeCombatStatNumber'
+  | 'AddResistance'
+  | 'TakeResistance'
   | 'HealDamage'
   | 'TakeDamage'
   | 'Flee'
@@ -57,6 +59,20 @@ export type StatusEffectTakeCombatStatNumber = {
   type: 'TakeCombatStatNumber';
   combatMessage?: string;
   combatStat: keyof CombatStatBlock;
+  value: number;
+};
+
+export type StatusEffectAddResistance = {
+  type: 'AddResistance';
+  combatMessage?: string;
+  element: ResistanceElement;
+  value: number;
+};
+
+export type StatusEffectTakeResistance = {
+  type: 'TakeResistance';
+  combatMessage?: string;
+  element: ResistanceElement;
   value: number;
 };
 
@@ -96,7 +112,9 @@ export type StatusEffectBehavior =
   | StatusEffectBehaviorAddStat
   | StatusEffectBehaviorTakeStat
   | StatusEffectAddCombatStatNumber
-  | StatusEffectTakeCombatStatNumber;
+  | StatusEffectTakeCombatStatNumber
+  | StatusEffectAddResistance
+  | StatusEffectTakeResistance;
 
 export type StatusEffectContent = IsContentItem &
   HasSprite & {

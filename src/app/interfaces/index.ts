@@ -130,6 +130,7 @@ export type * from './travel';
 export type * from './tutorial';
 export type * from './ui';
 export type * from './worker-state';
+export type * from './worker-state.ui';
 export type * from './worker-travel.ui';
 export type * from './worker-trip';
 export type * from './workshop.ui';

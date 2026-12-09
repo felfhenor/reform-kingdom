@@ -14,7 +14,7 @@ import { AnimationService } from '@services/animation.service';
 @Component({
   selector: 'app-option-reward',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'flex items-center gap-2' },
+  host: { class: 'flex items-center gap-2 min-w-0' },
   imports: [FFAtlasImageComponent, FFSlotIconBlankComponent],
   template: `
     <span #slot class="inline-flex">
@@ -25,7 +25,7 @@ import { AnimationService } from '@services/animation.service';
         />
       </ff-slot-icon-blank>
     </span>
-    <span>{{ reward().name }}</span>
+    <span class="truncate">{{ reward().name }}</span>
   `,
 })
 export class OptionRewardComponent {

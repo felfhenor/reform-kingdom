@@ -866,6 +866,18 @@ navbar:
   switchView: Switch View
   resumeGameSpace: Resume Game [SPACE]
   pauseGameSpace: Pause Game [SPACE]
+optionWorkerMaterial:
+  owned: 'Owned: {{ owned }}'
+optionWorkerNode:
+  powerLv: Power Lv. {{ requiredPower }}
+  lv: Lv. {{ levelRangeLabel }}
+  stamina: '· {{ staminaCost }} stamina'
+  noXp: No XP
+optionWorkerRecipe:
+  lv: Lv. {{ levelRangeLabel }}
+  stamina: '· {{ staminaCost }} stamina'
+  owned: 'Owned: {{ owned }}'
+  noXp: No XP
 optionWorldNode:
   lv: Lv. {{ levelLabel }}
 overlayCombatOrders:
@@ -1026,40 +1038,34 @@ panelKingdomNav:
   lvItemsCraftingRemaining: '{{ label }} Lv. {{ level }} ({{ units }} items crafting, {{ remaining }} remaining)'
   idleWorkers: '{{ label }} ({{ idle }} idle)'
   lvIdle: '{{ label }} Lv. {{ level }} (idle)'
-panelKingdomWorkersAssignmentCraft:
-  crafting: Crafting
-  onReturn: On Return
-  active: Active
-  speed: '{{ craftSpeed }} speed'
-  selectARecipe: Select a recipe...
-  lv: Lv. {{ levelRangeLabel }}
-  stamina: · {{ staminaCost }} stamina
-  owned: 'Owned: {{ owned }}'
-  noXp: No XP
-  howMany: How Many
-  howManyTimesTo: How many times to craft. Leave blank or 0 to repeat forever.
-  confirm: Confirm
-panelKingdomWorkersAssignmentNode:
-  active: Active
-  speed: '{{ combatSpeed }} speed'
-  capacity: '{{ capacity }} capacity'
-  power: '{{ combatPower }} power'
-  speed2: '{{ gatherSpeed }} speed'
-  powerLv: Power Lv. {{ requiredPower }}
-  lv: Lv. {{ levelRangeLabel }}
-  stamina: '{{ staminaCost }} stamina'
-  unreachable: unreachable
-  noXp: No XP
+panelKingdomWorkersOrder:
+  stepJobType: Job Type
+  stepMaterialAndLocation: Material and Location
+  stepRecipe: Recipe
+  stepOrderDetails: Order Details
   selectAMaterial: Select a material...
-  owned: 'Owned: {{ owned }}'
+  selectALocation: Select a location...
+  selectARecipe: Select a recipe...
+  at: at
+  nothingSelected: Nothing Selected
   howMany: How Many
-  confirm: Confirm
   howManyToGather: How many to gather. Leave blank or 0 to repeat forever.
   howManyToFight: How many to fight for. Leave blank or 0 to repeat forever.
+  howManyTimesToCraft: How many times to craft. Leave blank or 0 to repeat forever.
+  reset: Reset
+  resetTooltip: Shows the current order again.
+  cancelOrder: Cancel Order
+  cancelTooltip: Cancels this worker's current order. A worker gathering or fighting returns to the Duchy. A worker crafting stops right away.
+  confirm: Confirm
+panelKingdomWorkersOrderJob:
   gathering: Gathering
   combat: Combat
-  selectAGatherLocation: Select a gather location...
-  selectACombatLocation: Select a combat location...
+  crafting: Crafting
+  active: Active
+  onReturn: On Return
+  speed: '{{ speed }} speed'
+  capacity: '{{ capacity }} capacity'
+  power: '{{ combatPower }} power'
 panelKingdomWorkshopInfuse:
   infuse: Infuse
   infuseSlot: Infuse Slot {{ slotIndex }}
@@ -1574,8 +1580,6 @@ playKingdomWorkers:
   xp: /{{ maximum }} XP
   stamina: '{{ stamina }} stamina'
   levelUp: Level Up
-  cancelThisWorkersCurrent: Cancel this workers current order. If they are currently gathering or fighting, they will return to the Duchy. If they are currently crafting, they will cease immediately.
-  cancelOrder: Cancel Order
   noWorkerSelected: No worker selected.
   atTheDuchy: At the Duchy
   travelingToRemaining: Traveling to {{ nodeName }} ({{ remaining }} remaining)
@@ -2061,6 +2065,12 @@ townVisit:
 trainer:
   learned: '{{ characterName }} learned {{ teaching }}!'
   learnedFrom: '**{{ characterName }}** learned **{{ teaching }}** from **{{ trainer }}**.'
+workerAssignment:
+  cannotFight: Can't Fight Here
+  needsPower: 'Needs {{ need }} power (has {{ have }})'
+  needsLevel: Needs Lv. {{ need }}
+  noRoute: No Route
+  needsStamina: 'Needs {{ need }} stamina (has {{ have }})'
 workerCrafting:
   failedToCraft: '{{ name }} failed to craft {{ name2 }}.'
   crafted: '{{ name }} crafted {{ icon }}{{ delivered }}!'

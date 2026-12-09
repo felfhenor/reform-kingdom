@@ -1,6 +1,7 @@
 import { statusEffectDamage } from '@helpers/combat/combat-statuseffects';
 import {
   CombatStatDimension,
+  ElementResistanceDimension,
   StatDimension,
   statDisplayValue,
 } from '@helpers/hero/stat-dimension';
@@ -12,6 +13,7 @@ import type {
   GameStat,
   StatusEffect,
   StatusEffectAddCombatStatNumber,
+  StatusEffectAddResistance,
   StatusEffectBehavior,
   StatusEffectBehaviorAddStat,
   StatusEffectBehaviorTakeStat,
@@ -21,6 +23,7 @@ import type {
   StatusEffectPreviewModifier,
   StatusEffectPreviewTiming,
   StatusEffectTakeCombatStatNumber,
+  StatusEffectTakeResistance,
 } from '@interfaces';
 
 const CombatantStatusEffectDataLabel: Record<
@@ -74,6 +77,20 @@ function combatStatModifier(
   };
 }
 
+function resistanceModifier(
+  behavior: StatusEffectAddResistance | StatusEffectTakeResistance,
+  timing: StatusEffectPreviewTiming,
+): StatusEffectPreviewModifier {
+  const sign = behavior.type === 'AddResistance' ? 1 : -1;
+  return {
+    label: ElementResistanceDimension.label[behavior.element],
+    icon: ElementResistanceDimension.icon[behavior.element],
+    amount: sign * behavior.value,
+    isPercent: true,
+    timing,
+  };
+}
+
 // A known amount means HP damage/healing is summarized separately; a one-off message has nothing to show.
 function behaviorModifier(
   behavior: StatusEffectBehavior,
@@ -98,6 +115,9 @@ function behaviorModifier(
     case 'AddCombatStatNumber':
     case 'TakeCombatStatNumber':
       return combatStatModifier(behavior, timing);
+    case 'AddResistance':
+    case 'TakeResistance':
+      return resistanceModifier(behavior, timing);
     case 'Flee':
       return {
         label: t('statusEffect.flees'),

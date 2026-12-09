@@ -1,11 +1,16 @@
 import { WORKER_MAX_LEVEL } from '@helpers/config';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
 import { rangeLabel } from '@helpers/engine/leveled-range';
+import { i18nLocale, t } from '@helpers/i18n/i18n';
 import {
   getMaterialQuantity,
   isMaterialDiscovered,
 } from '@helpers/item/materials';
-import { workerStaminaCostToNode } from '@helpers/worker/worker-assignment';
+import {
+  workerMaterialOptionsFrom,
+  workerNodeBlockReason,
+  workerStaminaCostToNode,
+} from '@helpers/worker/worker-assignment';
 import {
   isWorkerCombatNodeUnlocked,
   workerCombatGrantsXp,
@@ -25,14 +30,16 @@ import {
 import type {
   ItemId,
   WorkerAssignment,
-  WorkerAssignmentItemOption,
   WorkerAssignmentKind,
+  WorkerAssignmentMaterialOption,
   WorkerAssignmentMode,
   WorkerAssignmentNodeOption,
   WorkerContent,
+  WorkerNodeBlockInput,
+  WorkerNodeBlockReason,
   WorldNodeEntry,
 } from '@interfaces';
-import { sortBy, uniq } from 'es-toolkit/compat';
+import { minBy, sortBy, uniq } from 'es-toolkit/compat';
 
 export function workerAssignmentKind(
   assignment: WorkerAssignment,
@@ -45,16 +52,29 @@ export function workerAssignmentKind(
   return undefined;
 }
 
-function nodeOptionStamina(
-  nodeName: string,
-  worker: WorkerContent,
-  stamina: number,
-): Pick<WorkerAssignmentNodeOption, 'staminaCost' | 'reachable'> {
-  const cost = workerStaminaCostToNode(nodeName, worker.canUseTeleports);
+function nodeOptionRoute(nodeName: string, worker: WorkerContent) {
+  const routeCost = workerStaminaCostToNode(nodeName, worker.canUseTeleports);
   return {
+    routeCost,
     // With no worker route, show what the hero's looser route would cost.
-    staminaCost: cost ?? workerStaminaCostToNode(nodeName, true, 'PassThrough'),
-    reachable: cost !== undefined && cost <= stamina,
+    staminaCost:
+      routeCost ?? workerStaminaCostToNode(nodeName, true, 'PassThrough'),
+  };
+}
+
+function nodeOptionBlock(
+  input: WorkerNodeBlockInput,
+): Pick<
+  WorkerAssignmentNodeOption,
+  'disabled' | 'blockReason' | 'disabledReason'
+> {
+  const blockReason = workerNodeBlockReason(input);
+  return {
+    disabled: !!blockReason,
+    blockReason,
+    disabledReason: blockReason
+      ? workerNodeBlockReasonText(blockReason)
+      : undefined,
   };
 }
 
@@ -63,19 +83,24 @@ function gatherNodeOption(
   worker: WorkerContent,
   level: number,
 ): WorkerAssignmentNodeOption {
-  const gathering = worldNodeGathering(node);
+  const range = worldNodeGathering(node)?.workerLevelRange;
+  const { routeCost, staminaCost } = nodeOptionRoute(node.nodeName, worker);
   const stamina = workerStatsForLevel(worker, level).stamina;
-  const range = gathering?.workerLevelRange;
-  const staminaInfo = nodeOptionStamina(node.nodeName, worker, stamina);
 
   return {
     nodeName: node.nodeName,
     entry: node,
-    ...staminaInfo,
+    staminaCost,
     levelRangeLabel: range ? rangeLabel(range) : '?',
     difficulty: range ? gatherDifficultyTier(range, level) : undefined,
     noXp: level > (range?.max ?? WORKER_MAX_LEVEL),
-    disabled: !staminaInfo.reachable || (range?.min ?? 0) > level,
+    ...nodeOptionBlock({
+      mode: 'Gather',
+      routeCost,
+      stamina,
+      level,
+      minLevel: range?.min,
+    }),
   };
 }
 
@@ -85,20 +110,28 @@ function combatNodeOption(
   level: number,
 ): WorkerAssignmentNodeOption {
   const stats = workerStatsForLevel(worker, level);
-  const nodeLevel = workerCombatNodeLevel(node.nodeName);
-  const tooWeak =
-    nodeLevel === undefined || workerCombatPower(worker, level) < nodeLevel;
+  const requiredPower = workerCombatNodeLevel(node.nodeName);
+  const power = workerCombatPower(worker, level);
   const noXp = !workerCombatGrantsXp(worker, level, node.nodeName);
-  const staminaInfo = nodeOptionStamina(node.nodeName, worker, stats.stamina);
+  const { routeCost, staminaCost } = nodeOptionRoute(node.nodeName, worker);
+  const tooWeak = requiredPower === undefined || power < requiredPower;
 
   return {
     nodeName: node.nodeName,
     entry: node,
-    ...staminaInfo,
-    requiredPower: nodeLevel,
+    staminaCost,
+    requiredPower,
     difficulty: tooWeak ? 'TooHigh' : noXp ? 'Trivial' : 'Easy',
     noXp,
-    disabled: tooWeak || stats.combatSpeed <= 0 || !staminaInfo.reachable,
+    ...nodeOptionBlock({
+      mode: 'Combat',
+      routeCost,
+      stamina: stats.stamina,
+      level,
+      requiredPower,
+      power,
+      combatSpeed: stats.combatSpeed,
+    }),
   };
 }
 
@@ -134,16 +167,75 @@ function workerAssignmentItemIds(
   return node ? worldNodeGatherMaterialIds(node) : [];
 }
 
-export function workerAssignmentItemOptions(
+function localeNumber(value?: number): string | undefined {
+  return value?.toLocaleString(i18nLocale());
+}
+
+export function workerNodeBlockReasonText(
+  reason: WorkerNodeBlockReason,
+): string {
+  switch (reason.kind) {
+    case 'CannotFight':
+      return t('workerAssignment.cannotFight');
+    case 'Power':
+      return t('workerAssignment.needsPower', {
+        need: localeNumber(reason.need),
+        have: localeNumber(reason.have),
+      });
+    case 'Level':
+      return t('workerAssignment.needsLevel', {
+        need: localeNumber(reason.need),
+      });
+    case 'NoRoute':
+      return t('workerAssignment.noRoute');
+    case 'Stamina':
+      return t('workerAssignment.needsStamina', {
+        need: localeNumber(reason.need),
+        have: localeNumber(reason.have),
+      });
+  }
+}
+
+// Takes computed node options so route searches don't rerun on material count changes.
+export function workerAssignmentMaterialOptions(
   mode: WorkerAssignmentMode,
-  nodeName: string,
-): WorkerAssignmentItemOption[] {
-  return workerAssignmentItemIds(mode, nodeName)
-    .map((itemId) => {
-      const info = rewardContentInfo({ itemId });
-      return info
-        ? { id: itemId, owned: getMaterialQuantity(itemId), ...info }
-        : undefined;
+  nodeOptions: WorkerAssignmentNodeOption[],
+): WorkerAssignmentMaterialOption[] {
+  const itemIdsByNode = Object.fromEntries(
+    nodeOptions.map((node) => [
+      node.nodeName,
+      workerAssignmentItemIds(mode, node.nodeName),
+    ]),
+  );
+
+  const options = workerMaterialOptionsFrom(nodeOptions, itemIdsByNode)
+    .map((source): WorkerAssignmentMaterialOption | undefined => {
+      const info = rewardContentInfo({ itemId: source.itemId });
+      if (!info) return undefined;
+      return {
+        ...info,
+        id: source.itemId,
+        owned: getMaterialQuantity(source.itemId),
+        nodeNames: source.nodeNames,
+        disabled: source.disabled,
+        disabledReason: source.blockReason
+          ? workerNodeBlockReasonText(source.blockReason)
+          : undefined,
+      };
     })
-    .filter((option): option is WorkerAssignmentItemOption => !!option);
+    .filter((option): option is WorkerAssignmentMaterialOption => !!option);
+
+  return sortBy(options, (option) => option.name);
+}
+
+export function workerAssignmentCheapestNode(
+  nodeOptions: WorkerAssignmentNodeOption[],
+  nodeNames: string[],
+): string | undefined {
+  return minBy(
+    nodeOptions.filter(
+      (option) => !option.disabled && nodeNames.includes(option.nodeName),
+    ),
+    (option) => option.staminaCost ?? Infinity,
+  )?.nodeName;
 }

@@ -6,8 +6,7 @@ import {
   inject,
 } from '@angular/core';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
-import { PanelKingdomWorkersAssignmentCraftComponent } from '@components/panel-kingdom-workers-assignment-craft/panel-kingdom-workers-assignment-craft.component';
-import { PanelKingdomWorkersAssignmentNodeComponent } from '@components/panel-kingdom-workers-assignment-node/panel-kingdom-workers-assignment-node.component';
+import { PanelKingdomWorkersOrderComponent } from '@components/panel-kingdom-workers-order/panel-kingdom-workers-order.component';
 import { RowCostSlotsComponent } from '@components/row-cost-slots/row-cost-slots.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
 import { SpriteNodeComponent } from '@components/sprite-node/sprite-node.component';
@@ -45,9 +44,7 @@ import {
   workerStatsForLevel,
 } from '@helpers/worker/worker-progression';
 import { workerLevelUp } from '@helpers/worker/worker-progression.ui';
-import { workerRecall } from '@helpers/worker/worker-travel';
 import {
-  isWorldNodeTypeRemoved,
   kingdomNodeGet,
   worldNodeByName,
 } from '@helpers/world-node/world-nodes';
@@ -101,8 +98,7 @@ type EntryStatusDisplay = {
     FFSpotlightTargetDirective,
     RowCurrencyCostComponent,
     RowCostSlotsComponent,
-    PanelKingdomWorkersAssignmentNodeComponent,
-    PanelKingdomWorkersAssignmentCraftComponent,
+    PanelKingdomWorkersOrderComponent,
   ],
   templateUrl: './play-kingdom-workers.component.html',
   styleUrl: './play-kingdom-workers.component.scss',
@@ -122,8 +118,6 @@ export class PlayKingdomWorkersComponent {
       })
       .filter((entry): entry is WorkerEntry => !!entry);
   });
-
-  public canGather = computed(() => !isWorldNodeTypeRemoved('GatherNode'));
 
   public busyCount = computed(
     () =>
@@ -191,18 +185,6 @@ export class PlayKingdomWorkersComponent {
         });
       }
     }
-  });
-
-  public canRecall = computed(() => {
-    const state = this.selectedEntry()?.state;
-    const status = state?.status.kind;
-    if (status === 'TravelingTo' || status === 'Gathering') return true;
-    if (status === 'Crafting') return true;
-    return (
-      status === 'TravelingBack' &&
-      !!state?.assignment &&
-      'recipeId' in state.assignment
-    );
   });
 
   public levelUpCost = computed(() => {
@@ -299,12 +281,6 @@ export class PlayKingdomWorkersComponent {
       name,
       remaining: remaining !== undefined ? formatDuration(remaining) : '?',
     });
-  }
-
-  public recall(): void {
-    const entry = this.selectedEntry();
-    if (!entry) return;
-    workerRecall(entry.id);
   }
 
   public levelUp(event: MouseEvent): void {

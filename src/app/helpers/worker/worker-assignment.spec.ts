@@ -16,6 +16,8 @@ import {
   canWorkerReachNode,
   workerGatherAssignmentIsValid,
   workerIdleReason,
+  workerMaterialOptionsFrom,
+  workerNodeBlockReason,
   workerStaminaCostToNode,
 } from '@helpers/worker/worker-assignment';
 import { defaultWorkerState } from '@helpers/worker/worker-progression';
@@ -27,6 +29,8 @@ import type {
   TravelStep,
   WorkerContent,
   WorkerId,
+  WorkerMaterialSourceNode,
+  WorkerNodeBlockInput,
   WorkerState,
   WorkerStatusCrafting,
   WorldNodeEntry,
@@ -234,5 +238,123 @@ describe('workerIdleReason', () => {
     expect(
       workerIdleReason(worker({ status: crafting(true) })),
     ).toBeUndefined();
+  });
+});
+
+describe('workerNodeBlockReason', () => {
+  const gather: WorkerNodeBlockInput = {
+    mode: 'Gather',
+    routeCost: 10,
+    stamina: 10,
+    level: 5,
+    minLevel: 5,
+  };
+  const combat: WorkerNodeBlockInput = {
+    mode: 'Combat',
+    routeCost: 10,
+    stamina: 10,
+    level: 5,
+    requiredPower: 50,
+    power: 50,
+    combatSpeed: 1,
+  };
+
+  it.each([
+    ['allows a gather node in level and stamina range', gather, undefined],
+    ['allows a combat node with enough power', combat, undefined],
+    [
+      'blocks a gather node above the worker level',
+      { ...gather, minLevel: 6 },
+      { kind: 'Level', need: 6 },
+    ],
+    [
+      'blocks a combat node with no combat level',
+      { ...combat, requiredPower: undefined },
+      { kind: 'CannotFight' },
+    ],
+    [
+      'blocks combat for a worker with no combat speed',
+      { ...combat, combatSpeed: 0 },
+      { kind: 'CannotFight' },
+    ],
+    [
+      'blocks a combat node above the worker power',
+      { ...combat, power: 49 },
+      { kind: 'Power', need: 50, have: 49 },
+    ],
+    [
+      'blocks a node with no worker route',
+      { ...gather, routeCost: undefined },
+      { kind: 'NoRoute' },
+    ],
+    [
+      'blocks a node past the worker stamina',
+      { ...gather, routeCost: 11 },
+      { kind: 'Stamina', need: 11, have: 10 },
+    ],
+    [
+      'names the skill gap before the route',
+      { ...combat, power: 1, routeCost: undefined },
+      { kind: 'Power', need: 50, have: 1 },
+    ],
+  ])('%s', (_title, input, expected) => {
+    expect(workerNodeBlockReason(input)).toEqual(expected);
+  });
+});
+
+describe('workerMaterialOptionsFrom', () => {
+  const ironId = 'iron-ore' as ItemId;
+  const noRoute = { kind: 'NoRoute' } as const;
+  const tooFar = { kind: 'Stamina', need: 30, have: 10 } as const;
+
+  function node(
+    nodeName: string,
+    staminaCost?: number,
+    blockReason?: WorkerMaterialSourceNode['blockReason'],
+  ): WorkerMaterialSourceNode {
+    return { nodeName, staminaCost, disabled: !!blockReason, blockReason };
+  }
+
+  it('lists each material once with every node that has it, cheapest first', () => {
+    const options = workerMaterialOptionsFrom(
+      [node('Far', 20), node('Near', 5)],
+      { Far: [copperId, ironId], Near: [copperId] },
+    );
+
+    expect(options).toEqual([
+      {
+        itemId: copperId,
+        nodeNames: ['Near', 'Far'],
+        disabled: false,
+        blockReason: undefined,
+      },
+      {
+        itemId: ironId,
+        nodeNames: ['Far'],
+        disabled: false,
+        blockReason: undefined,
+      },
+    ]);
+  });
+
+  it('stays enabled while any source is enabled', () => {
+    const [option] = workerMaterialOptionsFrom(
+      [node('Near', 5, tooFar), node('Far', 20)],
+      { Near: [copperId], Far: [copperId] },
+    );
+
+    expect(option.disabled).toBe(false);
+    expect(option.blockReason).toBeUndefined();
+  });
+
+  it('takes the cheapest source reason when every source is blocked, unrouted last', () => {
+    const [option] = workerMaterialOptionsFrom(
+      [node('Lost', undefined, noRoute), node('Far', 30, tooFar)],
+      { Lost: [copperId], Far: [copperId] },
+    );
+
+    expect(option.disabled).toBe(true);
+    expect(option.nodeNames).toEqual(['Far', 'Lost']);
+    expect(option.blockReason).toEqual(tooFar);
   });
 });

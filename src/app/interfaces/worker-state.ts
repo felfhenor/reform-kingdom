@@ -23,9 +23,6 @@ export type WorkerCraftAssignment = WorkerOrderCount & {
   recipeId: RecipeId;
 };
 
-// Display-only source for an assignment panel's count draft.
-export type WorkerOrderDraftSource = { job: unknown; remaining?: number };
-
 export type WorkerAssignmentKind = 'Gather' | 'Combat' | 'Craft';
 
 // Told apart structurally ('recipeId' in a) so pre-crafting saves load unchanged.
@@ -142,15 +139,47 @@ export type WorkerAssignmentNodeOption = {
   nodeName: string;
   entry: WorldNodeEntry;
   staminaCost?: number;
-  reachable: boolean;
   levelRangeLabel?: string;
   requiredPower?: number;
   difficulty?: DifficultyTier;
   noXp: boolean;
   disabled: boolean;
+  blockReason?: WorkerNodeBlockReason;
+  disabledReason?: string;
 };
 
 export type WorkerAssignmentItemOption = RewardContentInfo & {
   id: ItemId;
   owned: number;
+};
+
+export type WorkerNodeBlockReason =
+  | { kind: 'CannotFight' }
+  | { kind: 'Power'; need: number; have: number }
+  | { kind: 'Level'; need: number }
+  | { kind: 'NoRoute' }
+  | { kind: 'Stamina'; need: number; have: number };
+
+// An undefined route cost means the worker has no route at all.
+export type WorkerNodeBlockInput = {
+  mode: WorkerAssignmentMode;
+  routeCost?: number;
+  stamina: number;
+  level: number;
+  minLevel?: number;
+  requiredPower?: number;
+  power?: number;
+  combatSpeed?: number;
+};
+
+export type WorkerMaterialSourceNode = Pick<
+  WorkerAssignmentNodeOption,
+  'nodeName' | 'staminaCost' | 'disabled' | 'blockReason'
+>;
+
+export type WorkerMaterialSource = {
+  itemId: ItemId;
+  nodeNames: string[];
+  disabled: boolean;
+  blockReason?: WorkerNodeBlockReason;
 };

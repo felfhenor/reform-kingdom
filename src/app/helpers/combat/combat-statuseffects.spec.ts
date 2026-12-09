@@ -92,6 +92,28 @@ describe('statusEffectDamage', () => {
     combatUnapplyAllStatusEffects(combat, combatant);
     expect(combatant.totalStats.Vitality).toBe(before);
   });
+
+  it('round-trips resistance changes on unapply', () => {
+    const combatant = buildCombatant({ resistance: defaultResistances() });
+    const effect: StatusEffect = {
+      ...weakEffect('Buff'),
+      onApply: [
+        { type: 'AddResistance', element: 'Physical', value: 40 },
+        { type: 'TakeResistance', element: 'Fire', value: 15 },
+      ],
+      onUnapply: [
+        { type: 'TakeResistance', element: 'Physical', value: 40 },
+        { type: 'AddResistance', element: 'Fire', value: 15 },
+      ],
+    };
+    const combat = buildCombat({ heroes: [combatant] });
+
+    combatApplyStatusEffectToTarget(combat, combatant, effect);
+    expect(combatant.resistance).toMatchObject({ Physical: 40, Fire: -15 });
+
+    combatUnapplyAllStatusEffects(combat, combatant);
+    expect(combatant.resistance).toEqual(defaultResistances());
+  });
 });
 
 describe('combatApplyStatusEffectToTarget combat message rendering', () => {

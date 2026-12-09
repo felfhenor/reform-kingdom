@@ -1,0 +1,49 @@
+@let item = option();
+
+<div class="flex items-center gap-2 min-w-0">
+  <app-sprite-node class="zoom-row shrink-0" [entry]="item.entry" />
+  <div
+    class="flex min-w-0"
+    [class.flex-col]="!label()"
+    [class.items-center]="label()"
+    [class.gap-2]="label()"
+  >
+    <span class="truncate" [class.type-label]="!label()">
+      {{ item.nodeName | nodeName }}
+    </span>
+    <span class="type-meta">
+      <span class="text-difficulty-{{ item.difficulty }}">
+        @if (item.requiredPower !== undefined) {
+          {{
+            'optionWorkerNode.powerLv'
+              | t: { requiredPower: (item.requiredPower | number) }
+          }}
+        } @else {
+          {{
+            'optionWorkerNode.lv' | t: { levelRangeLabel: item.levelRangeLabel }
+          }}
+        }
+      </span>
+      @if (!label()) {
+        {{
+          'optionWorkerNode.stamina'
+            | t
+              : {
+                  staminaCost:
+                    item.staminaCost === undefined
+                      ? '?'
+                      : (item.staminaCost | number),
+                }
+        }}
+      }
+    </span>
+  </div>
+</div>
+
+@if (item.disabledReason) {
+  <span class="text-error text-sm shrink-0">{{ item.disabledReason }}</span>
+} @else if (item.noXp) {
+  <span class="badge badge-warning text-sm shrink-0">
+    {{ 'optionWorkerNode.noXp' | t }}
+  </span>
+}
