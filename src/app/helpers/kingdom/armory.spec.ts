@@ -305,15 +305,29 @@ describe('equipmentSellValue', () => {
     );
   });
 
-  it('values a healing bonus above a healing penalty', () => {
-    const withHealing = (healingIgnorePercent: number) =>
+  it.each([
+    ['healingIgnorePercent' as const],
+    ['epCostIncreasePercent' as const],
+    ['missChance' as const],
+    ['stunChance' as const],
+    ['redirectionChance' as const],
+  ])('values a %s penalty below no penalty', (stat) => {
+    const withStat = (value: number) =>
       sellValue({
         ...strongSword,
-        combatStats: { ...defaultCombatStats(), healingIgnorePercent },
+        combatStats: { ...defaultCombatStats(), [stat]: value },
       });
 
-    expect(withHealing(-15)).toBeGreaterThan(sellValue(strongSword));
-    expect(withHealing(1)).toBeLessThan(sellValue(strongSword));
+    expect(withStat(1)).toBeLessThan(sellValue(strongSword));
+  });
+
+  it('values a healing bonus above no bonus', () => {
+    expect(
+      sellValue({
+        ...strongSword,
+        combatStats: { ...defaultCombatStats(), healingIgnorePercent: -15 },
+      }),
+    ).toBeGreaterThan(sellValue(strongSword));
   });
 
   it('never returns less than 1 gold', () => {

@@ -300,15 +300,15 @@ export const DEBUFF_POTENCY_PER_RANK: DebuffPotency = {
 export const VALUE_MULTIPLIER_PER_COMBAT_STAT: Record<CombatStat, number> = {
   repeatActionChance: 5,
   skillStrikeAgainChance: 6,
-  redirectionChance: 1,
-  missChance: 1,
+  // Penalty stats are negative, so a positive value lowers price.
+  redirectionChance: -1,
+  missChance: -1,
   debuffIgnoreChance: 7,
   damageReflectPercent: 3,
-  // Negative: a positive value is a healing penalty, so it lowers value.
   healingIgnorePercent: -1,
   reviveChance: 10,
-  stunChance: 1,
-  epCostIncreasePercent: 1,
+  stunChance: -1,
+  epCostIncreasePercent: -1,
   agroValue: 2,
   coverThreshold: 6,
 };

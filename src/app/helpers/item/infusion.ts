@@ -127,7 +127,7 @@ export function infusionMaterialCost(itemId: ItemId): number {
       (bonus) => bonus.value * VALUE_MULTIPLIER_PER_STAT[bonus.stat],
     );
 
-  // A healing-penalty infusion values below zero, and a cost never pays the player.
+  // A penalty-stat infusion values below zero, and a cost never pays the player.
   return Math.max(
     0,
     Math.round(
