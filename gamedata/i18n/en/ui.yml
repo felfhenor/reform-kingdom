@@ -1103,6 +1103,7 @@ panelMapNode:
   noTradersAreAvailable: No traders are available for this timeframe. Check back later.
   travel: Travel
   travelS: Travel ({{ travelSeconds }}s)
+  viewMap: View Map
   visit: Visit
   youPrayAtThe: You pray at the shrine!
   isNowYourHome: '{{ nodeName }} is now your home.'
@@ -2342,8 +2343,6 @@ savefileValidate:
 taskClaim:
   claimedTheRewardFor: Claimed the reward for {{ name }}!
   claimedTheRewardsFor: Claimed the rewards for {{ count }} tasks!
-task:
-  youMustBeIn: You must be in {{ mapName }} to locate this location.
 townRaidBuyoff:
   youPaidTributeTo: You paid tribute to {{ townName }}, allowing them to quickly bolster their defenses.
   youFortifiedLeadingTo: You fortified {{ townName }}, leading to an overwhelmingly successful defense.

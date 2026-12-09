@@ -1,24 +1,18 @@
 import { categoryMessageLog } from '@helpers/combat/combat-log';
 import { notifyWarning } from '@helpers/engine/notify';
-import {
-  setGamePlayView,
-  worldCameraFocus,
-  worldNodeBlockedPulse,
-} from '@helpers/engine/ui';
+import { worldNodeBlockedPulse, worldNodeLocate } from '@helpers/engine/ui';
 import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { t } from '@helpers/i18n/i18n';
 import { nodeNameText } from '@helpers/i18n/i18n-content';
 import { worldCurrentLocationState } from '@helpers/state-game';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
 
-// Camera targets are tiles on the loaded map; a stale toast for a cleared slot would pan to nothing.
+// A stale toast for a cleared slot would pan to nothing.
 export function travelBlockedLocate(blockedBy: string): void {
   const entry = worldNodeByName(blockedBy);
-  const isOnPartyMap = entry?.mapName === worldCurrentLocationState().mapName;
-  if (!entry || !isOnPartyMap || !happeningAtSlot(blockedBy)) return;
+  if (!entry || !happeningAtSlot(blockedBy)) return;
 
-  setGamePlayView('world');
-  worldCameraFocus(entry);
+  worldNodeLocate(entry);
   worldNodeBlockedPulse(blockedBy);
 }
 

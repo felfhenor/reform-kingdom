@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -57,6 +58,7 @@ import {
   setGamePlayView,
   townOpen,
   trainerVisitOpen,
+  worldMapView,
 } from '@helpers/engine/ui';
 import { canPartyTravel, travelStart } from '@helpers/hero/travel';
 import { travelCanStartTo } from '@helpers/hero/travel.ui';
@@ -93,6 +95,7 @@ import {
   worldNodeLevelRange,
 } from '@helpers/world-node/world-node-status';
 import { worldNodeDifficultyTier } from '@helpers/world-node/world-node-status.ui';
+import { worldNodeViewableArrival } from '@helpers/world-node/world-node-view';
 import {
   isWorldNodeCollectibleGateMet,
   worldNodeCaravan,
@@ -106,6 +109,8 @@ import {
   worldNodeTown,
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
+import { NgIconComponent, provideIcons } from '@ng-icons/core';
+import { gameTreasureMap } from '@ng-icons/game-icons';
 import { TPipe } from '@pipes/t.pipe';
 import { sortBy } from 'es-toolkit/compat';
 
@@ -114,6 +119,8 @@ import { sortBy } from 'es-toolkit/compat';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
+    NgIconComponent,
+    NgTemplateOutlet,
     FFButtonComponent,
     FFPadActionDirective,
     BackdropNodeComponent,
@@ -141,10 +148,13 @@ import { sortBy } from 'es-toolkit/compat';
     PanelMapNodeStatusGatherComponent,
     SpriteNodeComponent,
   ],
+  providers: [provideIcons({ gameTreasureMap })],
   templateUrl: './panel-map-node.component.html',
   styleUrl: './panel-map-node.component.scss',
 })
 export class PanelMapNodeComponent {
+  public readonly worldMapView = worldMapView;
+
   // A happening slot empties under the party once it's resolved.
   public node = computed(() => {
     const entry = selectedMapNode();
@@ -367,6 +377,11 @@ export class PanelMapNodeComponent {
   public canTravelHere = computed(() => {
     const entry = this.node();
     return entry ? travelCanStartTo(entry) : false;
+  });
+
+  public viewArrival = computed(() => {
+    const entry = this.node();
+    return entry ? worldNodeViewableArrival(entry) : undefined;
   });
 
   constructor() {

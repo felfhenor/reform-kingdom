@@ -2,16 +2,13 @@ import { ffModalClose } from '@felfhenor/ui/core';
 import { combatOrdersMostEnabled } from '@helpers/combat/combat-order';
 import { TASK_WIDGET_ENTRY_COUNT } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
-import { setGamePlayView, worldCameraFocus } from '@helpers/engine/ui';
-import { t } from '@helpers/i18n/i18n';
+import { worldNodeLocate } from '@helpers/engine/ui';
 import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { isTaskUnavailableThisRun } from '@helpers/item/obtainable-this-run';
 import { bestiaryAnalyzedCount } from '@helpers/kingdom/bestiary';
-import { regionNameForMap } from '@helpers/lore/region-intro';
 import {
   bestiaryState,
   tasksState,
-  worldCurrentLocationState,
   worldPartyState,
 } from '@helpers/state-game';
 import {
@@ -64,17 +61,10 @@ function cappedProgress(
   return { current: Math.min(current, target), target };
 }
 
-function taskLocate(task: TaskContent): TaskRowViewModel['locate'] {
+function taskLocateNode(task: TaskContent): WorldNodeEntry | undefined {
   const nodeName = taskRequirementNodeName(task.requirement);
   const node = nodeName ? worldNodeByName(nodeName) : undefined;
-  if (!node) return undefined;
-
-  const mapName = regionNameForMap(node.mapName);
-  const disabledReason =
-    node.mapName === worldCurrentLocationState().mapName
-      ? ''
-      : t('task.youMustBeIn', { mapName });
-  return { node, disabledReason };
+  return node && isWorldMapVisited(node.mapName) ? node : undefined;
 }
 
 function taskRowViewModel(
@@ -91,7 +81,7 @@ function taskRowViewModel(
     isComplete,
     isClaimed: !!entry?.claimedAt,
     progress: isComplete ? undefined : taskProgress(task, tasks),
-    locate: isComplete ? undefined : taskLocate(task),
+    locateNode: isComplete ? undefined : taskLocateNode(task),
     rewards: task.rewards.flatMap((reward) => {
       const content = getEntry<ItemContent>(reward.itemId);
       return content ? [{ ...reward, content }] : [];
@@ -136,6 +126,5 @@ export function tasksClaimableIds(): TaskId[] {
 
 export function taskNodeLocate(node: WorldNodeEntry): void {
   ffModalClose('tasks');
-  setGamePlayView('world');
-  worldCameraFocus(node);
+  worldNodeLocate(node);
 }

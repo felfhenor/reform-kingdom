@@ -143,20 +143,24 @@
               </div>
             }
 
-            <button
-              type="button"
-              class="btn btn-sm btn-primary"
-              [disabled]="!canTravelHere()"
-              (click)="travel()"
-              ffButton="ui-click"
-              ffPadAction="confirm"
-              [ffPadLabel]="'panelMapNode.travel' | t"
-            >
-              {{
-                'panelMapNode.travelS'
-                  | t: { travelSeconds: travelSeconds() ?? '-' }
-              }}
-            </button>
+            <div class="flex gap-2">
+              <button
+                type="button"
+                class="btn btn-sm btn-primary flex-1"
+                [disabled]="!canTravelHere()"
+                (click)="travel()"
+                ffButton="ui-click"
+                ffPadAction="confirm"
+                [ffPadLabel]="'panelMapNode.travel' | t"
+              >
+                {{
+                  'panelMapNode.travelS'
+                    | t: { travelSeconds: travelSeconds() ?? '-' }
+                }}
+              </button>
+
+              <ng-container *ngTemplateOutlet="viewMapButton" />
+            </div>
           } @else if (isExploreNode()) {
             <app-panel-map-node-actions-explore
               [entry]="entry"
@@ -209,7 +213,24 @@
               [node]="exchange"
               (open)="openExchange()"
             />
+          } @else if (viewArrival()) {
+            <ng-container *ngTemplateOutlet="viewMapButton" />
           }
+
+          <ng-template #viewMapButton>
+            @if (viewArrival(); as arrival) {
+              <button
+                type="button"
+                class="btn btn-sm btn-square"
+                [ffTooltip]="'panelMapNode.viewMap' | t"
+                [attr.aria-label]="'panelMapNode.viewMap' | t"
+                (click)="worldMapView(arrival)"
+                ffButton="ui-click"
+              >
+                <ng-icon name="gameTreasureMap" size="1.25em" />
+              </button>
+            }
+          </ng-template>
         </div>
       </div>
     </div>

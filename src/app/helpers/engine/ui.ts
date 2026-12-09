@@ -1,4 +1,4 @@
-import { signal } from '@angular/core';
+import { computed, signal } from '@angular/core';
 import {
   ffModalClose,
   ffModalCloseAll,
@@ -11,9 +11,11 @@ import {
   happeningAtSlot,
   happeningForcedAtSlot,
 } from '@helpers/happening/happening-slot';
+import { worldCurrentLocationState } from '@helpers/state-game';
 import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';
 import { worldNodeAtCurrentLocation } from '@helpers/world';
+import { isWorldMapVisited } from '@helpers/world-node/world-map-discovery';
 import {
   worldNodeCaravan,
   worldNodeExchange,
@@ -177,6 +179,30 @@ export const worldNodeBlockedPulseRequest = signal<
 
 export function worldNodeBlockedPulse(nodeName: string): void {
   worldNodeBlockedPulseRequest.set({ nodeName });
+}
+
+// Anchors the world camera on a node, loading its map when that isn't the party's map.
+export const worldViewedNode = signal<WorldNodeEntry | undefined>(undefined);
+
+export const worldDisplayedMapName = computed(
+  () => worldViewedNode()?.mapName ?? worldCurrentLocationState().mapName,
+);
+
+export function worldMapView(entry: WorldNodeEntry): void {
+  worldViewedNode.set(entry);
+}
+
+export function worldMapViewClear(): void {
+  worldViewedNode.set(undefined);
+}
+
+// Camera targets are tiles on the displayed map, so a node on another map views that map instead.
+export function worldNodeLocate(entry: WorldNodeEntry): void {
+  if (!isWorldMapVisited(entry.mapName)) return;
+
+  setGamePlayView('world');
+  if (entry.mapName === worldDisplayedMapName()) worldCameraFocus(entry);
+  else worldMapView(entry);
 }
 
 export const selectedMapNode = signal<WorldNodeEntry | undefined>(undefined);

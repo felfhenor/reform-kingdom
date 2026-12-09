@@ -56,8 +56,11 @@ import {
   selectedMapNode,
   setGamePlayView,
   worldCameraRequest,
+  worldDisplayedMapName,
   worldMapReady,
+  worldMapViewClear,
   worldNodeBlockedPulseRequest,
+  worldViewedNode,
 } from '@helpers/engine/ui';
 import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
@@ -442,7 +445,10 @@ export class GamePlayWorldComponent implements OnDestroy {
   private partyTokenJobKey?: string;
   private isReloadingPartyTextures = false;
   private isTransitioningMap = false;
+  // Holds the camera in place until the screen is black.
+  private isFadingOut = false;
   private wasPartyDead = false;
+  private lastPartyMapName = worldCurrentLocationState().mapName;
 
   private hudMode = computed(() => !!this.hudZone());
 
@@ -462,8 +468,12 @@ export class GamePlayWorldComponent implements OnDestroy {
   constructor() {
     // Bootstraps the first map load; later map changes are re-checked via the Pixi ticker instead (zoneless CD isn't guaranteed to wake for background ticks).
     effect(() => {
-      const mapName = worldCurrentLocationState().mapName;
+      const mapName = worldDisplayedMapName();
       this.checkForMapChange(mapName);
+    });
+
+    effect(() => {
+      if (gamePlayView() !== 'world') untracked(() => worldMapViewClear());
     });
 
     effect(() => {
@@ -487,7 +497,7 @@ export class GamePlayWorldComponent implements OnDestroy {
     });
 
     effect(() => {
-      isWorldCameraPanned.set(this.isPanned());
+      isWorldCameraPanned.set(this.isPanned() || !!worldViewedNode());
     });
 
     // Skips the initial run so a request left over from before mounting isn't replayed.
@@ -584,6 +594,7 @@ export class GamePlayWorldComponent implements OnDestroy {
     const isDead = isGlobalEffectActive('Deaths Door' as GlobalEffectId);
     const justRecalled = this.wasPartyDead && !isDead;
     this.wasPartyDead = isDead;
+    if (justRecalled) worldMapViewClear();
     if (!justRecalled || this.isTransitioningMap) return;
 
     const target = worldCurrentLocationState();
@@ -598,12 +609,56 @@ export class GamePlayWorldComponent implements OnDestroy {
   private async snapVisualPositionTo(target: CurrentLocation): Promise<void> {
     await this.fadeOut();
     this.partyGlide = defaultTravelGlideState(target);
-    // Cleared so followers don't walk back from their pre-teleport trail positions.
+    this.resetPartyTrail();
+    this.recenterCamera();
+    await this.fadeIn();
+  }
+
+  // Cleared so followers don't walk back from their pre-teleport trail positions.
+  private resetPartyTrail(): void {
     this.partyPositionHistory = [];
     this.followerCatchUp = [];
     this.followerRenderedPosition = [];
-    this.positionCamera();
-    await this.fadeIn();
+  }
+
+  // A party arriving on the viewed map skips the map transition, so its glide, trail and camera reset here.
+  private syncViewedMap(): void {
+    const partyMapName = worldCurrentLocationState().mapName;
+    if (partyMapName !== this.lastPartyMapName) {
+      this.lastPartyMapName = partyMapName;
+      if (this.loadedMapName === partyMapName && !this.isTransitioningMap) {
+        this.isTransitioningMap = true;
+        void this.snapVisualPositionTo(worldCurrentLocationState()).finally(
+          () => {
+            this.isTransitioningMap = false;
+          },
+        );
+      }
+      worldMapViewClear();
+    }
+
+    this.focusViewOnPartyMap(partyMapName);
+  }
+
+  // A view landing on the party's map becomes a plain focus, so recenter and party-follow behave as usual.
+  private focusViewOnPartyMap(partyMapName: string): void {
+    const viewed = worldViewedNode();
+    const isOnLoadedPartyMap =
+      viewed?.mapName === partyMapName && this.loadedMapName === partyMapName;
+    if (!viewed || !isOnLoadedPartyMap) return;
+
+    worldMapViewClear();
+    this.focusCamera(viewed);
+    mapNodeSelect(viewed);
+  }
+
+  private loadedViewedNode(): WorldNodeEntry | undefined {
+    const viewed = worldViewedNode();
+    return viewed?.mapName === this.loadedMapName ? viewed : undefined;
+  }
+
+  private cameraAnchor(): CameraPosition {
+    return this.loadedViewedNode() ?? this.partyGlide.visual;
   }
 
   private async transitionToMap(map: TiledMap, mapName: string): Promise<void> {
@@ -630,12 +685,18 @@ export class GamePlayWorldComponent implements OnDestroy {
     if (this.isDestroyed) return;
 
     worldMapReady.set(true);
-    this.introMapName.set(mapName);
+    if (!this.loadedViewedNode()) this.introMapName.set(mapName);
   }
 
   private fadeOut(): Promise<void> {
     this.fadeVisible.set(true);
-    return new Promise((resolve) => setTimeout(resolve, FADE_DURATION_MS));
+    this.isFadingOut = true;
+    return new Promise((resolve) =>
+      setTimeout(() => {
+        this.isFadingOut = false;
+        resolve();
+      }, FADE_DURATION_MS),
+    );
   }
 
   private fadeIn(): Promise<void> {
@@ -735,7 +796,9 @@ export class GamePlayWorldComponent implements OnDestroy {
 
     this.map = map;
     this.partyGlide = defaultTravelGlideState(worldCurrentLocationState());
-    mapNodeDeselect();
+    const viewed = this.loadedViewedNode();
+    if (viewed) mapNodeSelect(viewed);
+    else mapNodeDeselect();
 
     this.app = await pixiAppInitialize(element, {
       width: element.clientWidth,
@@ -844,7 +907,8 @@ export class GamePlayWorldComponent implements OnDestroy {
     this.setupPlayerIndicator();
 
     this.visualPositionTicker = () => {
-      this.checkForMapChange(worldCurrentLocationState().mapName);
+      this.syncViewedMap();
+      this.checkForMapChange(worldDisplayedMapName());
       this.checkForDeathsDoorRecall();
       this.checkForPartyJobChange();
       this.updateVisualPosition();
@@ -1131,7 +1195,7 @@ export class GamePlayWorldComponent implements OnDestroy {
     const zoom = getOption('mapZoom');
 
     // Anchor only on the first off-center move of this gesture; later deltas accumulate against the same frozen anchor.
-    this.frozenCameraBase ??= this.cameraPositionFor(this.partyGlide.visual);
+    this.frozenCameraBase ??= this.cameraPositionFor(this.cameraAnchor());
 
     // Tile size must include zoom, since drag deltas are screen pixels but offset is unscaled tile units.
     this.cameraOffset.set(
@@ -1151,6 +1215,11 @@ export class GamePlayWorldComponent implements OnDestroy {
 
   // Homes on the party, not the view center: the camera clamps at map edges, so they can differ.
   private recenterOnParty(): void {
+    if (worldViewedNode()) {
+      worldMapViewClear();
+      return;
+    }
+
     const { x, y } = this.partyGlide.visual;
     this.mapCursor = { x, y };
     this.recenterCamera();
@@ -1168,7 +1237,7 @@ export class GamePlayWorldComponent implements OnDestroy {
   private focusCamera(target: CameraPosition): void {
     if (!this.map) return;
 
-    const base = this.cameraPositionFor(this.partyGlide.visual);
+    const base = this.cameraPositionFor(this.cameraAnchor());
     const focus = this.cameraPositionFor(target);
     // A zero offset reads as unpanned, so a frozen base would pin the camera with no recenter button.
     if (focus.x === base.x && focus.y === base.y) {
@@ -1431,9 +1500,11 @@ export class GamePlayWorldComponent implements OnDestroy {
     }
   }
 
-  // Map changes are handled separately (with a fade), so a mismatched map name here just snaps.
+  // Frozen through map changes and snaps, so nothing moves until the fade-out is black.
   private updateVisualPosition(): void {
-    if (!this.map) return;
+    const isOffLoadedMap =
+      worldCurrentLocationState().mapName !== this.loadedMapName;
+    if (!this.map || this.isTransitioningMap || isOffLoadedMap) return;
 
     const travel = worldTravelState();
     this.partyGlide = travelGlideAdvance(
@@ -1463,13 +1534,16 @@ export class GamePlayWorldComponent implements OnDestroy {
     const offset = this.cameraOffset();
 
     // Stay anchored while panned, so party movement doesn't drag the view.
-    const base = this.frozenCameraBase ?? this.cameraPositionFor(location);
+    const base =
+      this.frozenCameraBase ?? this.cameraPositionFor(this.cameraAnchor());
 
     // Reclamped to cover a resize while panned shifting the bounds.
-    const camera = {
-      x: clamp(base.x + offset.x, bounds.minX, bounds.maxX),
-      y: clamp(base.y + offset.y, bounds.minY, bounds.maxY),
-    };
+    const camera = this.isFadingOut
+      ? this.lastCamera
+      : {
+          x: clamp(base.x + offset.x, bounds.minX, bounds.maxX),
+          y: clamp(base.y + offset.y, bounds.minY, bounds.maxY),
+        };
 
     // Offsets by half a tile so the tile center, not its top-left corner, lands at screen center.
     this.mapContainer.position.set(
@@ -1496,6 +1570,14 @@ export class GamePlayWorldComponent implements OnDestroy {
       tokenScreenPosition.x,
       tokenScreenPosition.y,
     );
+
+    const isPartyOnMap = location.mapName === this.loadedMapName;
+    this.playerIndicatorContainer.visible = isPartyOnMap;
+    this.gatherProgressContainer.visible = isPartyOnMap;
+    this.encounterProgressContainer.visible = isPartyOnMap;
+    if (this.partyFollowerContainer) {
+      this.partyFollowerContainer.visible = isPartyOnMap;
+    }
 
     this.positionNodeSelectionIndicator(camera);
     this.positionMapCursorIndicator(camera);
@@ -1763,8 +1845,9 @@ export class GamePlayWorldComponent implements OnDestroy {
     if (!this.nodeSelectionIndicator || !this.map) return;
 
     const selected = selectedMapNode();
-    this.nodeSelectionIndicator.visible = !!selected;
-    if (!selected) return;
+    const isOnMap = selected?.mapName === this.loadedMapName;
+    this.nodeSelectionIndicator.visible = isOnMap;
+    if (!selected || !isOnMap) return;
 
     const screenPosition = tileToScreenPosition(
       selected.x,

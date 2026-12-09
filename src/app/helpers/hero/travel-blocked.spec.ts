@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
+import { ledgerMark } from '@felfhenor/core';
 import { ensureHappening } from '@helpers/content/ensure-happening';
 import {
   worldCameraRequest,
   worldNodeBlockedPulseRequest,
+  worldViewedNode,
 } from '@helpers/engine/ui';
 import {
   travelBlockedLocate,
@@ -18,7 +20,11 @@ import { locationOf, seedWorldNodes } from '@/testing/world';
 
 const mist = ensureHappening({ id: 'mist' as HappeningId, name: 'Mist' });
 
-function seedBlocker(blockerMap: string, isActive = true): string {
+function seedBlocker(
+  blockerMap: string,
+  isActive = true,
+  isMapVisited = true,
+): string {
   const { Camp: camp, Slot: slot } = seedWorldNodes([
     { name: 'Camp', type: 'Kingdom', x: 1 },
     { name: 'Slot', type: 'RandomEvent', mapName: blockerMap, x: 4 },
@@ -26,6 +32,8 @@ function seedBlocker(blockerMap: string, isActive = true): string {
   seedContent([mist]);
   seedGamestate((state) => {
     state.world.currentLocation = locationOf(camp);
+    ledgerMark(state.discoveredMaps, camp.mapName);
+    if (isMapVisited) ledgerMark(state.discoveredMaps, blockerMap);
     if (isActive) {
       state.happenings.active[slot.nodeName] = {
         happeningId: mist.id,
@@ -35,6 +43,7 @@ function seedBlocker(blockerMap: string, isActive = true): string {
   });
   worldCameraRequest.set(undefined);
   worldNodeBlockedPulseRequest.set(undefined);
+  worldViewedNode.set(undefined);
   return slot.nodeName;
 }
 
@@ -62,11 +71,24 @@ describe('travelBlockedLocate', () => {
     expect(worldNodeBlockedPulseRequest()).toEqual({ nodeName: blocker });
   });
 
-  it.each([
-    ['stays put for a blocker on another map', 'OtherMap', true],
-    ['stays put once the blocker is cleared', 'TestMap', false],
-  ])('%s', (_, blockerMap, isActive) => {
-    travelBlockedLocate(seedBlocker(blockerMap, isActive));
+  it('views the map of a blocker on another map', () => {
+    const blocker = seedBlocker('OtherMap');
+
+    travelBlockedLocate(blocker);
+
+    expect(worldViewedNode()?.nodeName).toBe(blocker);
+    expect(worldCameraRequest()).toBeUndefined();
+  });
+
+  it('stays put for a blocker on a map the party has not visited', () => {
+    travelBlockedLocate(seedBlocker('OtherMap', true, false));
+
+    expect(worldViewedNode()).toBeUndefined();
+    expect(worldCameraRequest()).toBeUndefined();
+  });
+
+  it('stays put once the blocker is cleared', () => {
+    travelBlockedLocate(seedBlocker('TestMap', false));
 
     expect(worldCameraRequest()).toBeUndefined();
     expect(worldNodeBlockedPulseRequest()).toBeUndefined();

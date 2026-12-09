@@ -64,18 +64,16 @@
             >
               {{ 'modalTasks.claim' | t }}
             </button>
-          } @else if (row.locate; as locate) {
+          } @else if (row.locateNode; as node) {
             <button
               type="button"
               class="btn btn-sm btn-neutral"
               [ffTooltip]="'modalTasks.locateOnMap' | t"
               [attr.aria-label]="'modalTasks.locateOnMap' | t"
-              [disabled]="!!locate.disabledReason"
-              [ffTooltipDisabled]="locate.disabledReason"
-              (click)="locateNode(locate.node)"
+              (click)="locateNode(node)"
               ffButton="ui-click"
               [ffSoundOffset]="$index"
-              [ffPadAction]="locate.disabledReason ? undefined : 'confirm'"
+              ffPadAction="confirm"
               [ffPadLabel]="'modalTasks.locate' | t"
             >
               <ff-icon name="tablerFocus" />

@@ -13,5 +13,5 @@ export type TaskRowViewModel = {
   progress?: { current: number; target: number };
   rewards: (ItemQuantity & { content: ItemContent })[];
   // Only set for incomplete tasks tied to a placed world node; the reason is empty when locatable.
-  locate?: { node: WorldNodeEntry; disabledReason: string };
+  locateNode?: WorldNodeEntry;
 };
