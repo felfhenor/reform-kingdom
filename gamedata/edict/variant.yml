@@ -231,7 +231,7 @@
 - id: 10bdbfba-7d47-4cbd-a7ee-faa3b0ca7af7
   name: Edict of Serene Lands
   sprite: '0036'
-  description: Random events are permanently forgotten. Travel is 25% faster on and off paths.
+  description: Happenings are permanently forgotten. Travel is 25% faster on and off paths.
   kind: Variant
   fragments: 0
   effects:
