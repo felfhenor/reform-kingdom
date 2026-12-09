@@ -712,6 +712,10 @@
   skills:
     - skillId: Attack
       weight: 1
+
+    - skillId: Shattering Blow I
+      weight: 2
+
     - skillId: Double Strike I
       weight: 3
     - skillId: Earthshake I
@@ -1216,6 +1220,10 @@
   skills:
     - skillId: Attack
       weight: 2
+
+    - skillId: Shattering Blow I
+      weight: 2
+
     - skillId: Stunning Blow
       weight: 3
     - skillId: Sweep II

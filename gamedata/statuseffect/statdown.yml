@@ -468,3 +468,29 @@
     - type: TakeCombatStatNumber
       combatStat: redirectionChance
       value: 20
+
+- id: 22d52d89-ec01-467c-a6a3-830cf3967cc9
+  name: Shatter
+  sprite: '0032'
+
+  effectType: Debuff
+  elements: []
+  tags: [StatDown]
+
+  trigger: TurnEnd
+
+  onApply:
+    - type: SendMessage
+      combatMessage: '**{{ combatant.name }}** has their guard shattered!'
+
+    - type: TakeResistance
+      element: Physical
+      value: 25
+
+  onUnapply:
+    - type: SendMessage
+      combatMessage: '**{{ combatant.name }}** has recovered their guard.'
+
+    - type: AddResistance
+      element: Physical
+      value: 25

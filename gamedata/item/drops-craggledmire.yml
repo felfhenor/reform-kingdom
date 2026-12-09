@@ -19,6 +19,16 @@
   infusionDebuffResistances:
     StatDown: 2
 
+- id: 0e6f5017-886a-4dc2-be7d-946257132a24
+  name: Spirit Feather
+  description: A pale feather left behind by a spirit.
+  rarity: Uncommon
+
+  sprite: '0142'
+
+  infusionElementalResistances:
+    Physical: 5
+
 - id: bf3afa26-347f-4573-879a-36c9b2ba6135
   name: Spirit Gear
   description: A mystical gear that increases the spiritual flow of the space around it.

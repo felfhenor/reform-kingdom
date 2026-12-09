@@ -389,7 +389,7 @@
   row: Weapon Arts
   track: 2
   requiredSkillTreeNodeIds: ['Warrior: Charged Strike II']
-  optionSkillTreeNodeIds: ['Warrior: Steady Charge', 'Warrior: Sunder']
+  optionSkillTreeNodeIds: ['Warrior: Steady Charge', 'Warrior: Shatter']
 
 - id: d01886c6-b04c-4194-a38f-b45dbc3d7190
   name: 'Warrior: Steady Charge'
@@ -401,13 +401,13 @@
       value: 15
 
 - id: 13a243b6-5990-4f55-9a46-d6df30770923
-  name: 'Warrior: Sunder'
+  name: 'Warrior: Shatter'
   jobId: Warrior
   effects:
     - kind: SkillModifier
       family: 'Charged Strike'
       modifier: Inflict
-      statusEffectId: Weakspot
+      statusEffectId: Shatter
       chance: 60
       duration: 3
 
@@ -526,8 +526,8 @@
   sprite: '0047'
   level: 45
   row: Bastion
-  track: 2
-  requiredSkillTreeNodeIds: ['Warrior: Bastion']
+  track: 1
+  requiredSkillTreeNodeIds: ['Warrior: Cover II']
   effects:
     - kind: ElementalResistance
       element: Physical

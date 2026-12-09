@@ -422,3 +422,60 @@
   onUnapply:
     - type: Flee
       combatMessage: '**{{ combatant.name }}** runs away!'
+
+- id: f5648604-9207-4ec6-85a4-8b905327e5df
+  name: Ethereal
+  sprite: '0031'
+
+  effectType: Buff
+  elements: []
+
+  trigger: TurnStart
+
+  onApply:
+    - type: SendMessage
+      combatMessage: '**{{ combatant.name }}** fades into an ethereal haze!'
+
+    - type: AddResistance
+      element: Physical
+      value: 40
+
+    - type: TakeResistance
+      element: Fire
+      value: 15
+
+    - type: TakeResistance
+      element: Water
+      value: 15
+
+    - type: TakeResistance
+      element: Earth
+      value: 15
+
+    - type: TakeResistance
+      element: Air
+      value: 15
+
+  onUnapply:
+    - type: SendMessage
+      combatMessage: '**{{ combatant.name }}** takes solid form again.'
+
+    - type: TakeResistance
+      element: Physical
+      value: 40
+
+    - type: AddResistance
+      element: Fire
+      value: 15
+
+    - type: AddResistance
+      element: Water
+      value: 15
+
+    - type: AddResistance
+      element: Earth
+      value: 15
+
+    - type: AddResistance
+      element: Air
+      value: 15

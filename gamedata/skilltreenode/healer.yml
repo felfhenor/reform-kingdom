@@ -594,8 +594,8 @@
   sprite: '0047'
   level: 45
   row: Templar
-  track: 2
-  requiredSkillTreeNodeIds: ['Healer: Templar']
+  track: 1
+  requiredSkillTreeNodeIds: ['Healer: Town Favor II']
   effects:
     - kind: ElementalResistance
       element: Physical

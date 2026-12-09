@@ -1,0 +1,29 @@
+- id: 6ecedfa4-e0cf-48dd-996b-03c4037baa1c
+  name: Phase Out
+  family: Phase Out
+  description: Slip partly out of the world, resisting non-elemental damage but taking more elemental damage.
+
+  sprite: '0089'
+
+  rarity: Rare
+
+  epCost: 15
+  usesPerCombat: -1
+  cooldown: 4
+
+  techniques:
+    - elements: []
+      attributes: [Buff, NeverMisses]
+      targets: 1
+      targetType: Self
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNotStatusEffect
+          statusEffectId: Ethereal
+
+      statusEffects:
+        - statusEffectId: Ethereal
+          chance: 100
+          duration: 2
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}**.'

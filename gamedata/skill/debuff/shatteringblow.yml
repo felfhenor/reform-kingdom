@@ -1,0 +1,63 @@
+- id: a3de41b2-e93b-4741-bc0d-d640c648b19b
+  name: Shattering Blow I
+  family: Shattering Blow
+  description: Crack an enemy's guard for {{ value }} damage, with a 60% chance of inflicting Shatter.
+
+  sprite: '0090'
+
+  rarity: Uncommon
+
+  epCost: 20
+  usesPerCombat: -1
+  cooldown: 3
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, Debuff, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNotStatusEffect
+          statusEffectId: Shatter
+      damageScaling:
+        Strength: 1.5
+
+      statusEffects:
+        - statusEffectId: Shatter
+          chance: 60
+          duration: 3
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+- id: 20f3f9d6-d0f0-47ea-8bf7-56d812ad907d
+  name: Shattering Blow II
+  family: Shattering Blow
+  description: Crack an enemy's guard for {{ value }} damage, with a 60% chance of inflicting Shatter.
+
+  sprite: '0090'
+
+  rarity: Rare
+
+  epCost: 30
+  usesPerCombat: -1
+  cooldown: 3
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, Debuff, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNotStatusEffect
+          statusEffectId: Shatter
+      damageScaling:
+        Strength: 2
+
+      statusEffects:
+        - statusEffectId: Shatter
+          chance: 60
+          duration: 3
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
