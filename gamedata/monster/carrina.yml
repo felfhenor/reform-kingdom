@@ -153,6 +153,7 @@
   elementalResistances:
     Fire: 25
     Water: -15
+    Physical: -15
 
   sprite: '0008'
   frames: 4
@@ -292,6 +293,7 @@
   elementalResistances:
     Air: 25
     Earth: -15
+    Physical: 15
 
   debuffResistances:
     Bleed: 100
@@ -356,6 +358,7 @@
   elementalResistances:
     Water: 25
     Air: -15
+    Physical: 15
 
   debuffResistances:
     Bleed: 100
@@ -422,6 +425,7 @@
   elementalResistances:
     Fire: 25
     Water: -15
+    Physical: 15
 
   debuffResistances:
     Bleed: 100
@@ -742,6 +746,8 @@
     Bleed: 25
 
   types: [Humanoid]
+  elementalResistances:
+    Physical: -15
 
   sprite: '0044'
   frames: 4
@@ -968,6 +974,7 @@
   types: [Humanoid]
   elementalResistances:
     Air: 15
+    Physical: -15
 
   debuffResistances:
     StatDown: 75
@@ -1056,6 +1063,7 @@
   elementalResistances:
     Air: 25
     Earth: -15
+    Physical: -15
 
   sprite: '0056'
   frames: 4

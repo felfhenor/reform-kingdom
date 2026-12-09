@@ -15,6 +15,7 @@ import { elementsLabel } from '@helpers/combat/combat-element';
 import {
   type CombatStatBlock,
   type ElementBlock,
+  type ElementResistanceBlock,
   type GameElement,
   type ItemPreviewDisplay,
   type MonsterType,
@@ -58,7 +59,7 @@ export class DetailItemPreviewComponent {
   public comparisonResistances = input<StatusEffectBlock>();
   public comparisonCombatStats = input<CombatStatBlock>();
   public comparisonMonsterTypeDamage = input<Record<MonsterType, number>>();
-  public comparisonElementalResistances = input<ElementBlock>();
+  public comparisonElementalResistances = input<ElementResistanceBlock>();
   public comparisonElementalBoons = input<ElementBlock>();
 
   public readonly elementsLabel = elementsLabel;

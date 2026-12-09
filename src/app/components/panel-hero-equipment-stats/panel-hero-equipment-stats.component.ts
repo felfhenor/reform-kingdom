@@ -40,6 +40,7 @@ import {
   type CombatStat,
   type GameElement,
   type MonsterType,
+  type ResistanceElement,
   type StatDisplayDimension,
   StatOrder,
   type StatusEffectTag,
@@ -103,7 +104,7 @@ export class PanelHeroEquipmentStatsComponent {
       element,
       ffInjectTweenedNumber(() => this.elementalResistances()[element]),
     ]),
-  ) as Record<GameElement, Signal<number>>;
+  ) as Record<ResistanceElement, Signal<number>>;
 
   private tweenedElementalBoons = Object.fromEntries(
     ElementBoonDimension.order.map((element) => [
@@ -201,7 +202,7 @@ export class PanelHeroEquipmentStatsComponent {
     return this.tweenedResistances[stat]();
   }
 
-  public tweenedElementalResistanceValue(element: GameElement): number {
+  public tweenedElementalResistanceValue(element: ResistanceElement): number {
     return this.tweenedElementalResistances[element]();
   }
 

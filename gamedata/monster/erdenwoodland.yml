@@ -67,6 +67,7 @@
   elementalResistances:
     Air: 25
     Earth: -15
+    Physical: -15
 
   sprite: '0120'
   frames: 4
@@ -260,6 +261,7 @@
   elementalResistances:
     Air: 25
     Earth: -15
+    Physical: 15
 
   combatStats:
     repeatActionChance: 20
@@ -321,6 +323,7 @@
   elementalResistances:
     Air: 25
     Earth: -15
+    Physical: 15
 
   combatStats:
     debuffIgnoreChance: 50

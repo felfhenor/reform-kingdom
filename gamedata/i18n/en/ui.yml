@@ -233,6 +233,7 @@ element:
     Water: Water Resist
     Earth: Earth Resist
     Air: Air Resist
+    Physical: Non-Elemental Resist
   boonLabel:
     Fire: Fire Boon
     Water: Water Boon

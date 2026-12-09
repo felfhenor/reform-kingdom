@@ -96,6 +96,30 @@
       element: Air
       value: 20
 
+- id: 2ab8687c-fb54-48e5-ab91-d9f732c57b2d
+  name: Ironwrought
+  description: Grants 5% resistance to non-elemental damage.
+  rarity: Common
+  family: PhysicalResist
+  position: Prefix
+  levelRequirement: 15
+  effects:
+    - kind: ElementalResistance
+      element: Physical
+      value: 5
+
+- id: 1f9bea5a-6dd6-45ce-8f18-d870565b89ea
+  name: Steelwrought
+  description: Grants 10% resistance to non-elemental damage.
+  rarity: Rare
+  family: PhysicalResist
+  position: Prefix
+  levelRequirement: 20
+  effects:
+    - kind: ElementalResistance
+      element: Physical
+      value: 10
+
 # Elemental weaknesses share the Curse family, so an item carries at most one curse.
 
 - id: 38481073-244a-44d8-87db-a9db3e164cbd

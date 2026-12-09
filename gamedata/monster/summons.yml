@@ -6,6 +6,7 @@
   elementalResistances:
     Fire: 25
     Water: -15
+    Physical: 25
 
   debuffResistances:
     Bleed: 100

@@ -6,6 +6,7 @@
   elementalResistances:
     Fire: 25
     Water: -15
+    Physical: -15
 
   debuffResistances:
     Burn: 75
@@ -77,6 +78,7 @@
   elementalResistances:
     Earth: 75
     Air: -15
+    Physical: 20
 
   debuffResistances:
     Burn: 75
@@ -239,6 +241,7 @@
   elementalResistances:
     Air: 50
     Earth: -25
+    Physical: 50
 
   debuffResistances:
     Bleed: 100
@@ -307,6 +310,7 @@
   types: [Insect]
   elementalResistances:
     Fire: -25
+    Physical: -25
 
   debuffResistances:
     StatDown: 100
@@ -372,6 +376,7 @@
     Water: 75
     Earth: 75
     Air: 75
+    Physical: -25
 
   combatStats:
     skillStrikeAgainChance: 20

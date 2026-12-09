@@ -7,6 +7,7 @@
     Water: 50
     Earth: 25
     Fire: -25
+    Physical: 35
 
   debuffResistances:
     Bleed: 100
@@ -80,6 +81,7 @@
   elementalResistances:
     Water: 25
     Fire: -25
+    Physical: 35
 
   debuffResistances:
     Bleed: 100
@@ -216,6 +218,7 @@
     Water: 100
     Earth: 100
     Air: 100
+    Physical: -25
 
   combatStats:
     debuffIgnoreChance: 100
@@ -277,6 +280,7 @@
   elementalResistances:
     Water: 50
     Fire: -25
+    Physical: 25
 
   combatStats:
     coverThreshold: 100

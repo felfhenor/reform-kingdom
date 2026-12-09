@@ -242,6 +242,7 @@
   types: [Demon, Beast]
   elementalResistances:
     Air: 25
+    Physical: -25
 
   sprite: '0148'
   frames: 4
@@ -314,7 +315,8 @@
   description: A demon equipped with extremely protective armor. They lead the charge.
 
   types: [Demon]
-  elementalResistances: {}
+  elementalResistances:
+    Physical: 35
 
   combatStats:
     coverThreshold: 30

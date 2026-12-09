@@ -6,6 +6,7 @@
   elementalResistances:
     Water: 15
     Air: 15
+    Physical: -15
 
   combatStats:
     coverThreshold: 30
@@ -80,6 +81,7 @@
   elementalResistances:
     Water: 25
     Fire: -15
+    Physical: 25
 
   debuffResistances:
     Bleed: 100

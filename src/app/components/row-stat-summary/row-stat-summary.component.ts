@@ -16,6 +16,7 @@ import {
 import {
   type CombatStatBlock,
   type ElementBlock,
+  type ElementResistanceBlock,
   type MonsterType,
   type StatBlock,
   type StatusEffectBlock,
@@ -55,9 +56,9 @@ export class RowStatSummaryComponent {
   public bonusMonsterTypeDamage = input<Record<MonsterType, number>>();
   public comparisonMonsterTypeDamage = input<Record<MonsterType, number>>();
 
-  public elementalResistances = input<ElementBlock>();
-  public bonusElementalResistances = input<ElementBlock>();
-  public comparisonElementalResistances = input<ElementBlock>();
+  public elementalResistances = input<ElementResistanceBlock>();
+  public bonusElementalResistances = input<ElementResistanceBlock>();
+  public comparisonElementalResistances = input<ElementResistanceBlock>();
 
   public elementalBoons = input<ElementBlock>();
   public bonusElementalBoons = input<ElementBlock>();
