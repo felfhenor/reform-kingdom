@@ -40,7 +40,9 @@ import { TPipe } from '@pipes/t.pipe';
         <div class="flex flex-col gap-2">
           <div class="flex justify-between items-center gap-4">
             <span class="type-entity-name">{{ e | contentName }}</span>
-            <span class="badge badge-sm badge-data tabular-nums min-w-[24px]">
+            <span
+              class="badge badge-sm badge-data tabular-nums min-w-[24px] shrink-0 whitespace-nowrap"
+            >
               {{ e.fragments > 0 ? '+' : '' }}{{ e.fragments | number }}
             </span>
           </div>
