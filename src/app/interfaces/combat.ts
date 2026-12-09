@@ -15,7 +15,11 @@ import type {
   StatusEffect,
   StatusEffectBlock,
 } from '@interfaces/content-statuseffect';
-import type { ElementBlock, GameElement } from '@interfaces/element';
+import type {
+  ElementBlock,
+  ElementResistanceBlock,
+  GameElement,
+} from '@interfaces/element';
 import type { Branded } from '@interfaces/identifiable';
 import type { SkillStatBonus, StatBlock } from '@interfaces/stat';
 
@@ -121,7 +125,7 @@ export type Combatant = HasAnimation & {
 
   combatStats: CombatStatBlock;
 
-  resistance: ElementBlock;
+  resistance: ElementResistanceBlock;
   // Elemental boon.
   affinity: ElementBlock;
   // Elements given to non-elemental damaging techniques by gear. Optional so mid-combat saves still load.

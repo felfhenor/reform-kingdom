@@ -3,9 +3,12 @@
   --element-water: #2563eb;
   --element-earth: #92400e;
   --element-air: #4ade80;
+  --element-physical: #9ca3af;
 }
 
-@each $element, $var in (Fire: fire, Water: water, Earth: earth, Air: air) {
+@each $element,
+  $var in (Fire: fire, Water: water, Earth: earth, Air: air, Physical: physical)
+{
   .text-element-#{$element} {
     color: var(--element-#{$var});
   }

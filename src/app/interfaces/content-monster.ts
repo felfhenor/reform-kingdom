@@ -11,7 +11,7 @@ import type {
   HasRarity,
   LeveledRange,
 } from '@interfaces/droppable';
-import type { ElementBlock } from '@interfaces/element';
+import type { ElementResistanceBlock } from '@interfaces/element';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { StatBlock } from '@interfaces/stat';
 import type { HasDescription } from '@interfaces/traits';
@@ -49,7 +49,7 @@ export type MonsterContent = IsContentItem &
     types: MonsterType[];
 
     // Negative = weakness.
-    elementalResistances?: ElementBlock;
+    elementalResistances?: ElementResistanceBlock;
 
     debuffResistances?: Partial<StatusEffectBlock>;
 

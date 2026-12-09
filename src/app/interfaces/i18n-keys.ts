@@ -303,6 +303,7 @@ export type I18nKey =
   | 'element.resistLabel.Air'
   | 'element.resistLabel.Earth'
   | 'element.resistLabel.Fire'
+  | 'element.resistLabel.Physical'
   | 'element.resistLabel.Water'
   | 'encounter.encounteringMonsterGroup'
   | 'encounterAutoWin.intimidatedTheEnemiesAt'

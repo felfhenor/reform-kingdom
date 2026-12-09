@@ -35,6 +35,7 @@ import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import {
   defaultAffinities,
   defaultCombatStats,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -909,7 +910,7 @@ describe('combatApplySkillToTarget elemental damage', () => {
   it("reduces a Fire hit by the target's Fire resistance and names the element", () => {
     const target = hit(
       {},
-      { resistance: { ...defaultAffinities(), Fire: 50 } },
+      { resistance: { ...defaultResistances(), Fire: 50 } },
       { elements: ['Fire'] },
     );
 
@@ -932,7 +933,7 @@ describe('combatApplySkillToTarget elemental damage', () => {
       'amplifies a hit against a weakness and applies the attacker boon',
       {
         attacker: { affinity: { ...defaultAffinities(), Water: 20 } },
-        target: { resistance: { ...defaultAffinities(), Water: -50 } },
+        target: { resistance: { ...defaultResistances(), Water: -50 } },
         technique: { elements: ['Water'] },
         // 100 * 1.2 boon * 1.5 weakness.
         hp: 1000 - 180,
@@ -942,7 +943,7 @@ describe('combatApplySkillToTarget elemental damage', () => {
       'still plinks 1 damage through heavy resistance',
       {
         attacker: { totalStats: { ...zeroStats, Strength: 1 } },
-        target: { resistance: { ...defaultAffinities(), Fire: 75 } },
+        target: { resistance: { ...defaultResistances(), Fire: 75 } },
         technique: {
           elements: ['Fire'],
           attributes: ['DamagesTarget', 'BypassDefense', 'AllowPlink'],
@@ -954,9 +955,33 @@ describe('combatApplySkillToTarget elemental damage', () => {
       'leaves heals untouched by elemental boon/resistance',
       {
         attacker: { affinity: { ...defaultAffinities(), Water: 100 } },
-        target: { hp: 500, resistance: { ...defaultAffinities(), Water: 75 } },
+        target: { hp: 500, resistance: { ...defaultResistances(), Water: 75 } },
         technique: {
           elements: ['Water'],
+          attributes: ['HealsTarget', 'BypassDefense'],
+        },
+        hp: 600,
+      },
+    ],
+    [
+      'reduces a non-elemental hit by Physical resistance',
+      {
+        attacker: {},
+        target: { resistance: { ...defaultResistances(), Physical: 50 } },
+        technique: { elements: [] },
+        hp: 1000 - 50,
+      },
+    ],
+    [
+      'leaves a non-elemental heal untouched by Physical resistance',
+      {
+        attacker: {},
+        target: {
+          hp: 500,
+          resistance: { ...defaultResistances(), Physical: 75 },
+        },
+        technique: {
+          elements: [],
           attributes: ['HealsTarget', 'BypassDefense'],
         },
         hp: 600,

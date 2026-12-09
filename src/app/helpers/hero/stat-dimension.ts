@@ -4,6 +4,7 @@ import type {
   CombatStat,
   GameElement,
   MonsterType,
+  ResistanceElement,
   StatDisplayDimension,
   StatusEffectTag,
 } from '@interfaces';
@@ -11,6 +12,9 @@ import {
   GameElementIcon,
   GameElementOrder,
   GameElementTextColor,
+  ResistanceElementIcon,
+  ResistanceElementOrder,
+  ResistanceElementTextColor,
   StatOrder,
 } from '@interfaces';
 
@@ -190,12 +194,19 @@ export const StatusEffectTagDimension: StatDisplayDimension<StatusEffectTag> = {
   },
 };
 
-export const ElementResistanceDimension: StatDisplayDimension<GameElement> = {
-  order: GameElementOrder,
-  label: i18nLabels('element.resistLabel', ['Fire', 'Water', 'Earth', 'Air']),
-  icon: GameElementIcon,
-  color: GameElementTextColor,
-};
+export const ElementResistanceDimension: StatDisplayDimension<ResistanceElement> =
+  {
+    order: ResistanceElementOrder,
+    label: i18nLabels('element.resistLabel', [
+      'Fire',
+      'Water',
+      'Earth',
+      'Air',
+      'Physical',
+    ]),
+    icon: ResistanceElementIcon,
+    color: ResistanceElementTextColor,
+  };
 
 export const ElementBoonDimension: StatDisplayDimension<GameElement> = {
   order: GameElementOrder,

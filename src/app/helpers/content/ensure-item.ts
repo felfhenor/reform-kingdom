@@ -8,6 +8,7 @@ import {
   ensureCombatStats,
   ensureElementBlock,
   ensureMonsterTypeDamage,
+  ensureResistanceBlock,
   ensureSkillStatBonus,
   ensureStats,
   ensureTagResistances,
@@ -62,7 +63,7 @@ export function ensureEquipment(
     debuffResistances: ensureTagResistances(equipment.debuffResistances),
     combatStats: ensureCombatStats(equipment.combatStats),
     monsterTypeDamage: ensureMonsterTypeDamage(equipment.monsterTypeDamage),
-    elementalResistances: ensureElementBlock(equipment.elementalResistances),
+    elementalResistances: ensureResistanceBlock(equipment.elementalResistances),
     elementalBoons: ensureElementBlock(equipment.elementalBoons),
     elements: ensureEnumArray(equipment.elements, VALID_GAME_ELEMENTS),
     gatherYieldBonuses: ensureArray(
@@ -100,7 +101,7 @@ export function ensureItem(item: Partial<ItemContent>): Required<ItemContent> {
     infusionMonsterTypeDamage: ensureMonsterTypeDamage(
       item.infusionMonsterTypeDamage,
     ),
-    infusionElementalResistances: ensureElementBlock(
+    infusionElementalResistances: ensureResistanceBlock(
       item.infusionElementalResistances,
     ),
     infusionElementalBoons: ensureElementBlock(item.infusionElementalBoons),

@@ -1,8 +1,8 @@
 import { skillElementVerdict } from '@helpers/combat/combat-element-verdict';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
-import { defaultAffinities } from '@helpers/defaults';
+import { defaultResistances } from '@helpers/defaults';
 import type {
-  ElementBlock,
+  ElementResistanceBlock,
   EquipmentSkillAttribute,
   GameElement,
 } from '@interfaces';
@@ -10,8 +10,10 @@ import { describe, expect, it } from 'vitest';
 
 import { buildEquipmentSkill, buildTestCombatant } from '@/testing/builders';
 
-function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
-  return { ...defaultAffinities(), ...overrides };
+function block(
+  overrides: Partial<ElementResistanceBlock> = {},
+): ElementResistanceBlock {
+  return { ...defaultResistances(), ...overrides };
 }
 
 function skill(
@@ -52,6 +54,17 @@ describe('skillElementVerdict', () => {
 
     expect(skillElementVerdict(armed, target, skill([]))).toBe('Resist');
     expect(skillElementVerdict(hero, target, skill([]))).toBeUndefined();
+  });
+
+  it('reads Physical resistance for a non-elemental attack', () => {
+    const ghost = buildTestCombatant({ resistance: block({ Physical: 25 }) });
+    const brittle = buildTestCombatant({
+      resistance: block({ Physical: -25 }),
+    });
+
+    expect(skillElementVerdict(hero, ghost, skill([]))).toBe('Resist');
+    expect(skillElementVerdict(hero, brittle, skill([]))).toBe('Weak');
+    expect(skillElementVerdict(hero, ghost, skill(['Fire']))).toBeUndefined();
   });
 
   it('ignores techniques that do not deal damage', () => {

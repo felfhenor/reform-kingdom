@@ -28,6 +28,16 @@ export function techniqueHasAttribute(
   return technique.attributes?.includes(attribute);
 }
 
+export function techniqueDealsDamage(
+  technique: EquipmentSkillContentTechnique,
+): boolean {
+  return (
+    techniqueHasAttribute(technique, 'DamagesTarget') &&
+    !techniqueHasAttribute(technique, 'HealsTarget') &&
+    !techniqueHasAttribute(technique, 'RestoresTargetEnergy')
+  );
+}
+
 function targetDefenseValue(
   target: Combatant,
   technique: EquipmentSkillContentTechnique,
@@ -116,7 +126,9 @@ function combatMitigateDamage(
     mitigated = Math.max(0, mitigated - rolledDefense);
   }
 
-  mitigated *= elementalDamageMultiplier(combatant, target, elements);
+  if (techniqueDealsDamage(technique)) {
+    mitigated *= elementalDamageMultiplier(combatant, target, elements);
+  }
 
   return techniqueHasAttribute(technique, 'AllowPlink')
     ? Math.max(1, mitigated)

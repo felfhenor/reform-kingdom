@@ -9,7 +9,11 @@ import type { EquipmentSkillContent } from '@interfaces/content-skill';
 import type { StatusEffectBlock } from '@interfaces/content-statuseffect';
 import type { WorkerContent } from '@interfaces/content-worker';
 import type { DropRarity } from '@interfaces/droppable';
-import type { ElementBlock, GameElement } from '@interfaces/element';
+import type {
+  ElementBlock,
+  ElementResistanceBlock,
+  GameElement,
+} from '@interfaces/element';
 import type { EquipmentItemType } from '@interfaces/equipment';
 import type { EffectStatSummary } from '@interfaces/equipment-bonus';
 import type { GameStat, StatBlock } from '@interfaces/stat';
@@ -43,14 +47,14 @@ export type ItemPreviewDisplay = {
   resistances?: StatusEffectBlock;
   combatStats?: CombatStatBlock;
   monsterTypeDamage?: Record<MonsterType, number>;
-  elementalResistances?: ElementBlock;
+  elementalResistances?: ElementResistanceBlock;
   elementalBoons?: ElementBlock;
   // Affix + infusion bonus on top of `stats`/`resistances`/`combatStats` - set only when previewing a specific rolled instance.
   bonusStats?: StatBlock;
   bonusResistances?: StatusEffectBlock;
   bonusCombatStats?: CombatStatBlock;
   bonusMonsterTypeDamage?: Record<MonsterType, number>;
-  bonusElementalResistances?: ElementBlock;
+  bonusElementalResistances?: ElementResistanceBlock;
   bonusElementalBoons?: ElementBlock;
   // Equipment only - base content `elements`.
   elements?: GameElement[];

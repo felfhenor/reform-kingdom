@@ -16,7 +16,7 @@ import {
 } from '@helpers/combat/combat-statuseffects';
 import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import {
-  defaultAffinities,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -139,7 +139,7 @@ describe('elemental damage-over-time', () => {
 
   it("reduces an elemental tick by the target's resistance, floored, and names the element", () => {
     const combatant = buildCombatant({
-      resistance: { ...defaultAffinities(), Fire: 25 },
+      resistance: { ...defaultResistances(), Fire: 25 },
     });
     const statusEffect: StatusEffect = {
       ...ensureStatusEffect({
@@ -164,6 +164,33 @@ describe('elemental damage-over-time', () => {
     // 9 * 0.75 = 6.75 -> 6.
     expect(combatant.hp).toBe(94);
     expect(combatLog()[0].message).toBe('6 Fire damage');
+  });
+
+  it("reduces a non-elemental tick by the target's Physical resistance", () => {
+    const combatant = buildCombatant({
+      resistance: { ...defaultResistances(), Fire: 50, Physical: 50 },
+    });
+    const statusEffect: StatusEffect = {
+      ...ensureStatusEffect({
+        id: 'wound' as StatusEffectId,
+        name: 'Wound',
+        effectType: 'Debuff',
+        elements: [],
+        onApply: [{ type: 'TakeDamage', combatMessage: '{{ damageText }}' }],
+        statScaling: { ...defaultStats(), Strength: 1 },
+      }),
+      duration: 1,
+      creatorStats: { ...defaultStats(), Strength: 10 },
+      targetStats: defaultStats(),
+    };
+
+    combatApplyStatusEffectToTarget(
+      buildCombat({ heroes: [combatant] }),
+      combatant,
+      statusEffect,
+    );
+
+    expect(combatant.hp).toBe(95);
   });
 });
 

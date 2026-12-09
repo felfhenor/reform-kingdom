@@ -4,7 +4,7 @@ import type { EquipmentSkillId } from '@interfaces/content-skill';
 import type { StatusEffectTag } from '@interfaces/content-statuseffect';
 import type { TradeskillId } from '@interfaces/content-tradeskill';
 import type { DropRarity, HasRarity } from '@interfaces/droppable';
-import type { GameElement } from '@interfaces/element';
+import type { GameElement, ResistanceElement } from '@interfaces/element';
 import type { EquipmentItemType, EquipmentSlot } from '@interfaces/equipment';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { BaseStat, SkillStatBonus } from '@interfaces/stat';
@@ -71,7 +71,7 @@ export type AffixEffectMonsterTypeDamage = {
 
 export type AffixEffectElementalResistance = {
   kind: 'ElementalResistance';
-  element: GameElement;
+  element: ResistanceElement;
   value: number; // negative = weakness
 };
 

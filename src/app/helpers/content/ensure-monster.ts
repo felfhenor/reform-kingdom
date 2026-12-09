@@ -7,7 +7,7 @@ import {
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
   ensureCombatStats,
-  ensureElementBlock,
+  ensureResistanceBlock,
   ensureStats,
   ensureTagResistances,
 } from '@helpers/content/ensure-helpers-stats';
@@ -78,7 +78,7 @@ export function ensureMonster(
       ensureMonsterStartingStatusEffect,
     ),
     types: ensureEnumArray(monster.types, VALID_MONSTER_TYPES),
-    elementalResistances: ensureElementBlock(monster.elementalResistances),
+    elementalResistances: ensureResistanceBlock(monster.elementalResistances),
     debuffResistances: ensureTagResistances(monster.debuffResistances),
   };
 }

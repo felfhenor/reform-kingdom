@@ -3,6 +3,7 @@ import {
   defaultAffinities,
   defaultCombatStats,
   defaultMonsterTypeDamageBonus,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -23,6 +24,7 @@ import type {
   ItemContent,
   ItemId,
   MonsterType,
+  ResistanceElement,
   SkillStatBonus,
   StatBlock,
   StatusEffectTag,
@@ -72,17 +74,18 @@ export const MONSTER_TYPE_DAMAGE_BONUS: EquipmentBonusDimension<MonsterType> = {
     ),
 };
 
-export const ELEMENT_RESISTANCE_BONUS: EquipmentBonusDimension<GameElement> = {
-  defaultBlock: defaultAffinities,
-  equipmentBlock: (content) => content.elementalResistances,
-  infusionBlock: (content) => content.infusionElementalResistances,
-  affixBonusFor: (affixEffects, key) =>
-    affixEffectSum(
-      affixEffects,
-      'ElementalResistance',
-      (effect) => effect.element === key,
-    ),
-};
+export const ELEMENT_RESISTANCE_BONUS: EquipmentBonusDimension<ResistanceElement> =
+  {
+    defaultBlock: defaultResistances,
+    equipmentBlock: (content) => content.elementalResistances,
+    infusionBlock: (content) => content.infusionElementalResistances,
+    affixBonusFor: (affixEffects, key) =>
+      affixEffectSum(
+        affixEffects,
+        'ElementalResistance',
+        (effect) => effect.element === key,
+      ),
+  };
 
 export const ELEMENT_BOON_BONUS: EquipmentBonusDimension<GameElement> = {
   defaultBlock: defaultAffinities,

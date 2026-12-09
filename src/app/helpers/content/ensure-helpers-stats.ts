@@ -4,12 +4,14 @@ import {
   defaultAffinities,
   defaultCombatStats,
   defaultMonsterTypeDamageBonus,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
 import type {
   CombatStatBlock,
   ElementBlock,
+  ElementResistanceBlock,
   MonsterType,
   SkillStatBonus,
   StatBlock,
@@ -44,6 +46,12 @@ export function ensureElementBlock(
   block: Partial<ElementBlock> = {},
 ): ElementBlock {
   return Object.assign({}, defaultAffinities(), block);
+}
+
+export function ensureResistanceBlock(
+  block: Partial<ElementResistanceBlock> = {},
+): ElementResistanceBlock {
+  return Object.assign({}, defaultResistances(), block);
 }
 
 export function ensureSkillStatBonus(

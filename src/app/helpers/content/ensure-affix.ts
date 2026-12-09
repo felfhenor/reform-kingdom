@@ -6,6 +6,7 @@ import {
   VALID_GAME_ELEMENTS,
   VALID_GAME_STATS,
   VALID_MONSTER_TYPES,
+  VALID_RESISTANCE_ELEMENTS,
   VALID_STATUS_EFFECT_TAGS,
 } from '@helpers/content/ensure-helpers-constants';
 import {
@@ -84,6 +85,15 @@ export function ensureAffixEffect(
         value,
       };
     case 'ElementalResistance':
+      return {
+        kind,
+        element: ensureEnumValue(
+          effect['element'],
+          VALID_RESISTANCE_ELEMENTS,
+          'Fire',
+        ),
+        value,
+      };
     case 'ElementalBoon':
       return {
         kind,

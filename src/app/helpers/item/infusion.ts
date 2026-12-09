@@ -11,6 +11,7 @@ import {
   VALUE_MULTIPLIER_PER_ELEMENT,
   VALUE_MULTIPLIER_PER_MONSTER_TYPE,
   VALUE_MULTIPLIER_PER_RESISTANCE,
+  VALUE_MULTIPLIER_PER_RESISTANCE_ELEMENT,
   VALUE_MULTIPLIER_PER_STAT,
 } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
@@ -107,7 +108,7 @@ export function infusionMaterialCost(itemId: ItemId): number {
     GOLD_PER_ELEMENT_RESIST_POINT *
     weightedBlockTotal(
       ELEMENT_RESISTANCE_BONUS.infusionBlock(content),
-      VALUE_MULTIPLIER_PER_ELEMENT,
+      VALUE_MULTIPLIER_PER_RESISTANCE_ELEMENT,
     );
   const elementBoonCost =
     GOLD_PER_ELEMENT_BOON_POINT *

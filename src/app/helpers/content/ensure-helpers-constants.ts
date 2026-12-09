@@ -2,6 +2,7 @@ import {
   defaultAffinities,
   defaultCombatStats,
   defaultEquipment,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -18,6 +19,7 @@ import type {
   GameStat,
   JobAbilityType,
   MonsterType,
+  ResistanceElement,
   SkillTreeRow,
   StatusEffectTag,
 } from '@interfaces';
@@ -26,6 +28,9 @@ import { EquipmentTypeToSlot } from '@interfaces';
 export const VALID_GAME_ELEMENTS = Object.keys(
   defaultAffinities(),
 ) as GameElement[];
+export const VALID_RESISTANCE_ELEMENTS = Object.keys(
+  defaultResistances(),
+) as ResistanceElement[];
 export const VALID_STATUS_EFFECT_TAGS = Object.keys(
   defaultTagResistances(),
 ) as StatusEffectTag[];

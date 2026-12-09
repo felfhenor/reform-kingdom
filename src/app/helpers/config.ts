@@ -11,6 +11,7 @@ import type {
   DebuffPotency,
   GameElement,
   MonsterType,
+  ResistanceElement,
   StatusEffectTag,
 } from '@interfaces';
 
@@ -57,6 +58,8 @@ export const MONSTER_INITIATIVE_MAX_PERCENT = 50;
 // A weakness can at most double incoming damage.
 export const ELEMENT_RESISTANCE_MAX = 100;
 export const ELEMENT_RESISTANCE_MIN = -100;
+// Heroes take mostly non-elemental hits, so Physical resist stops short of immunity.
+export const PHYSICAL_RESISTANCE_HERO_MAX = 75;
 
 // XP degrades once the party out-levels a node's max, then drops to 0 at the hard cap - keeps overleveled parties from farming trivial nodes.
 export const OVERLEVEL_XP_DEGRADE_PER_LEVEL = 0.5;
@@ -329,6 +332,11 @@ export const VALUE_MULTIPLIER_PER_ELEMENT: Record<GameElement, number> = {
   Earth: 5,
   Air: 5,
 };
+// Physical is priced higher since most incoming hits are non-elemental.
+export const VALUE_MULTIPLIER_PER_RESISTANCE_ELEMENT: Record<
+  ResistanceElement,
+  number
+> = { ...VALUE_MULTIPLIER_PER_ELEMENT, Physical: 10 };
 
 export const GOLD_PER_GATHER_YIELD_POINT = 200;
 

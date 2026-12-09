@@ -3,7 +3,7 @@ import type { EquipmentContent } from '@interfaces/content-equipment';
 import type { ItemContent } from '@interfaces/content-item';
 import type { MonsterType } from '@interfaces/content-monster';
 import type { StatusEffectBlock } from '@interfaces/content-statuseffect';
-import type { ElementBlock } from '@interfaces/element';
+import type { ElementBlock, ElementResistanceBlock } from '@interfaces/element';
 import type { HeroEffect } from '@interfaces/hero-effect';
 import type { StatBlock } from '@interfaces/stat';
 
@@ -25,6 +25,6 @@ export type EffectStatSummary = {
   resistances: StatusEffectBlock;
   combatStats: CombatStatBlock;
   monsterTypeDamage: Record<MonsterType, number>;
-  elementalResistances: ElementBlock;
+  elementalResistances: ElementResistanceBlock;
   elementalBoons: ElementBlock;
 };

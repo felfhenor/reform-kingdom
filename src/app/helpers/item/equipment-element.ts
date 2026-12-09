@@ -2,6 +2,7 @@ import {
   elementalBoonFloor,
   elementalResistanceClamp,
 } from '@helpers/combat/combat-element';
+import { PHYSICAL_RESISTANCE_HERO_MAX } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import { characterNonGearEffects } from '@helpers/hero/hero-effect';
 import {
@@ -20,18 +21,20 @@ import {
 import type {
   Character,
   ElementBlock,
+  ElementResistanceBlock,
   EquipmentBlock,
   EquipmentBonusDimension,
   EquipmentContent,
   EquipmentItem,
   GameElement,
+  ResistanceElement,
 } from '@interfaces';
 import { GameElementOrder } from '@interfaces';
 
-function characterElementBlock(
+function characterElementBlock<K extends ResistanceElement>(
   character: Character,
-  dimension: EquipmentBonusDimension<GameElement>,
-): ElementBlock {
+  dimension: EquipmentBonusDimension<K>,
+): Record<K, number> {
   return affixEffectsAddToBlock(
     equipmentDimensionTotals(character.equipment, dimension),
     characterNonGearEffects(character),
@@ -42,10 +45,14 @@ function characterElementBlock(
 // Clamped here so the stat panel shows exactly what combat uses.
 export function characterElementalResistances(
   character: Character,
-): ElementBlock {
-  return elementalResistanceClamp(
+): ElementResistanceBlock {
+  const clamped = elementalResistanceClamp(
     characterElementBlock(character, ELEMENT_RESISTANCE_BONUS),
   );
+  return {
+    ...clamped,
+    Physical: Math.min(clamped.Physical, PHYSICAL_RESISTANCE_HERO_MAX),
+  };
 }
 
 export function characterElementalBoons(character: Character): ElementBlock {

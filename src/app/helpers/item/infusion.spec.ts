@@ -11,6 +11,7 @@ import {
   defaultAffinities,
   defaultCombatStats,
   defaultMonsterTypeDamageBonus,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -223,7 +224,7 @@ describe('Infusion Helper Functions', () => {
       expect(
         isInfusionMaterial({
           ...plainMaterial,
-          infusionElementalResistances: { ...defaultAffinities(), Fire: 5 },
+          infusionElementalResistances: { ...defaultResistances(), Fire: 5 },
         }),
       ).toBe(true);
       expect(
@@ -336,7 +337,7 @@ describe('Infusion Helper Functions', () => {
         'costs elemental resistance per point, weighted by element',
         {
           overrides: {
-            infusionElementalResistances: { ...defaultAffinities(), Fire: 5 },
+            infusionElementalResistances: { ...defaultResistances(), Fire: 5 },
           },
           expected:
             GOLD_PER_ELEMENT_RESIST_POINT *

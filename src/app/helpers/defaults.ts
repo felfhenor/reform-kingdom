@@ -8,6 +8,7 @@ import type {
   AutoModeState,
   CombatStatBlock,
   ElementBlock,
+  ElementResistanceBlock,
   EquipmentBlock,
   EquipmentItemType,
   GameId,
@@ -234,6 +235,10 @@ export function defaultAffinities(): ElementBlock {
     Earth: 0,
     Air: 0,
   };
+}
+
+export function defaultResistances(): ElementResistanceBlock {
+  return { ...defaultAffinities(), Physical: 0 };
 }
 
 export function defaultCombatStats(): CombatStatBlock {

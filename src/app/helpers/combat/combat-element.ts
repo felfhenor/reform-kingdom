@@ -6,16 +6,25 @@ import { enumLabel, t } from '@helpers/i18n/i18n';
 import type {
   Combatant,
   ElementBlock,
+  ElementResistanceBlock,
   EquipmentSkillContentTechnique,
   GameElement,
 } from '@interfaces';
-import { GameElementCombinationNames } from '@interfaces';
+import {
+  GameElementCombinationNames,
+  ResistanceElementOrder,
+} from '@interfaces';
 import { clamp, mean, sortBy, uniq } from 'es-toolkit/compat';
 
-export function elementalResistanceClamp(block: ElementBlock): ElementBlock {
-  return mapElementBlock(block, (value) =>
-    clamp(value, ELEMENT_RESISTANCE_MIN, ELEMENT_RESISTANCE_MAX),
-  );
+export function elementalResistanceClamp(
+  block: ElementResistanceBlock,
+): ElementResistanceBlock {
+  return Object.fromEntries(
+    ResistanceElementOrder.map((element) => [
+      element,
+      clamp(block[element], ELEMENT_RESISTANCE_MIN, ELEMENT_RESISTANCE_MAX),
+    ]),
+  ) as ElementResistanceBlock;
 }
 
 export function elementalBoonFloor(block: ElementBlock): ElementBlock {
@@ -50,11 +59,18 @@ export function elementalBoonMultiplier(
   return mean(elements.map((el) => (100 + attacker.affinity[el]) / 100));
 }
 
+function physicalResistMultiplier(
+  target: Pick<Combatant, 'resistance'>,
+): number {
+  return (100 - target.resistance.Physical) / 100;
+}
+
+// An element-less hit is non-elemental, so it takes the target's Physical resist.
 export function elementalResistMultiplier(
   target: Pick<Combatant, 'resistance'>,
   elements: GameElement[],
 ): number {
-  if (elements.length === 0) return 1;
+  if (elements.length === 0) return physicalResistMultiplier(target);
   return mean(elements.map((el) => (100 - target.resistance[el]) / 100));
 }
 
@@ -65,7 +81,7 @@ export function elementalDamageMultiplier(
   target: Pick<Combatant, 'resistance'>,
   elements: GameElement[],
 ): number {
-  if (elements.length === 0) return 1;
+  if (elements.length === 0) return physicalResistMultiplier(target);
   return mean(
     elements.map(
       (el) =>

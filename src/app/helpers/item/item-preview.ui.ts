@@ -3,6 +3,7 @@ import {
   defaultAffinities,
   defaultCombatStats,
   defaultMonsterTypeDamageBonus,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -10,6 +11,7 @@ import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import type {
   CombatStatBlock,
   ElementBlock,
+  ElementResistanceBlock,
   EquipmentContent,
   EquipmentItem,
   ItemPreviewDisplay,
@@ -61,9 +63,9 @@ export function itemPreviewTotalMonsterTypeDamage(
 
 export function itemPreviewTotalElementalResistances(
   display: ItemPreviewDisplay,
-): ElementBlock {
+): ElementResistanceBlock {
   return mergeBlock(
-    display.elementalResistances ?? defaultAffinities(),
+    display.elementalResistances ?? defaultResistances(),
     display.bonusElementalResistances,
   );
 }

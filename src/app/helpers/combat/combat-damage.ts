@@ -5,6 +5,7 @@ import {
 import {
   combatDealTechniqueDamage,
   combatReflectedDamage,
+  techniqueDealsDamage,
   techniqueHasAttribute,
 } from '@helpers/combat/combat-damage-amount';
 import { combatantDamageEventEmit } from '@helpers/combat/combat-damage-events';
@@ -47,11 +48,9 @@ export function combatDamageElements(
   attacker: Combatant,
   technique: EquipmentSkillContentTechnique,
 ): GameElement[] {
-  const dealsDamage =
-    techniqueHasAttribute(technique, 'DamagesTarget') &&
-    !techniqueHasAttribute(technique, 'HealsTarget') &&
-    !techniqueHasAttribute(technique, 'RestoresTargetEnergy');
-  return dealsDamage ? combatTechniqueElements(attacker, technique) : [];
+  return techniqueDealsDamage(technique)
+    ? combatTechniqueElements(attacker, technique)
+    : [];
 }
 
 export function getCombatantBaseStatDamageForTechnique(

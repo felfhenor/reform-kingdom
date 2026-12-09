@@ -12,15 +12,17 @@ import {
   ELEMENT_RESISTANCE_MAX,
   ELEMENT_RESISTANCE_MIN,
 } from '@helpers/config';
-import { defaultAffinities } from '@helpers/defaults';
+import { defaultResistances } from '@helpers/defaults';
 import { i18nLayersApply } from '@helpers/i18n/i18n';
-import type { ElementBlock } from '@interfaces';
+import type { ElementResistanceBlock } from '@interfaces';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
 
-function block(overrides: Partial<ElementBlock> = {}): ElementBlock {
-  return { ...defaultAffinities(), ...overrides };
+function block(
+  overrides: Partial<ElementResistanceBlock> = {},
+): ElementResistanceBlock {
+  return { ...defaultResistances(), ...overrides };
 }
 
 describe('elementalResistanceClamp', () => {
@@ -33,6 +35,7 @@ describe('elementalResistanceClamp', () => {
           Fire: ELEMENT_RESISTANCE_MAX + 20,
           Water: ELEMENT_RESISTANCE_MIN - 50,
           Earth: inRange,
+          Physical: ELEMENT_RESISTANCE_MAX + 20,
         }),
       ),
     ).toEqual(
@@ -40,6 +43,7 @@ describe('elementalResistanceClamp', () => {
         Fire: ELEMENT_RESISTANCE_MAX,
         Water: ELEMENT_RESISTANCE_MIN,
         Earth: inRange,
+        Physical: ELEMENT_RESISTANCE_MAX,
       }),
     );
   });
@@ -67,12 +71,16 @@ describe('combatTechniqueElements', () => {
 
 describe('elemental multipliers', () => {
   const attacker = { affinity: block({ Fire: 20 }) };
-  const target = { resistance: block({ Fire: 50, Water: -50 }) };
+  const target = { resistance: block({ Fire: 50, Water: -50, Physical: 25 }) };
 
-  it('is a no-op for non-elemental hits', () => {
-    expect(elementalDamageMultiplier(attacker, target, [])).toBe(1);
-    expect(elementalResistMultiplier(target, [])).toBe(1);
+  it('applies only Physical resistance to non-elemental hits, with no boon', () => {
+    expect(elementalDamageMultiplier(attacker, target, [])).toBe(0.75);
+    expect(elementalResistMultiplier(target, [])).toBe(0.75);
     expect(elementalBoonMultiplier(attacker, [])).toBe(1);
+  });
+
+  it('ignores Physical resistance on an elemental hit', () => {
+    expect(elementalResistMultiplier(target, ['Air'])).toBe(1);
   });
 
   it('combines boon and resistance multiplicatively per element', () => {

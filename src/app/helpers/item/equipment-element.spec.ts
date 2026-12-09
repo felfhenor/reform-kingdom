@@ -1,7 +1,8 @@
+import { PHYSICAL_RESISTANCE_HERO_MAX } from '@helpers/config';
 import { ensureAffix } from '@helpers/content/ensure-affix';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureTrainerTeaching } from '@helpers/content/ensure-trainer';
-import { defaultAffinities } from '@helpers/defaults';
+import { defaultAffinities, defaultResistances } from '@helpers/defaults';
 import {
   characterElementalBoons,
   characterElementalResistances,
@@ -38,14 +39,18 @@ beforeEach(() =>
     ensureEquipment({
       id: felArmorId,
       type: 'Metal Armor',
-      elementalResistances: { ...defaultAffinities(), Fire: 10 },
+      elementalResistances: { ...defaultResistances(), Fire: 10, Physical: 60 },
       slots: 1,
     }),
     ensureEquipment({ id: waterSwordId, type: 'Sword', elements: ['Water'] }),
     ensureEquipment({ id: plainRingId, type: 'Ring' }),
     ensureItem({
       id: emberId,
-      infusionElementalResistances: { ...defaultAffinities(), Fire: 5 },
+      infusionElementalResistances: {
+        ...defaultResistances(),
+        Fire: 5,
+        Physical: 30,
+      },
     }),
     ensureAffix({
       id: flamewardId,
@@ -98,9 +103,10 @@ describe('characterElementalResistances', () => {
 
     // Fire 10 + 5 + 90 = 105, capped at 100.
     expect(characterElementalResistances(character)).toEqual({
-      ...defaultAffinities(),
+      ...defaultResistances(),
       Fire: 100,
       Water: -10,
+      Physical: PHYSICAL_RESISTANCE_HERO_MAX,
     });
   });
 });

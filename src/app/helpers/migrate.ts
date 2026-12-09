@@ -1,5 +1,6 @@
 import { ledgerBackfill, ledgerMark, recordPrune } from '@felfhenor/core';
 import { backfillDiscoveredTraders } from '@helpers/caravan/caravan';
+import { backfillCombatResistances } from '@helpers/combat/combat-create';
 import { combatOrdersWithJobDefaults } from '@helpers/combat/combat-order';
 import { pruneInvalidCommissions } from '@helpers/commission/commission-tick';
 import { contentExists } from '@helpers/content/content';
@@ -204,6 +205,7 @@ export function migrateGameState() {
     return { ...character, equipment };
   });
   stateRegaliaMigrate(newState);
+  if (newState.world.combat) backfillCombatResistances(newState.world.combat);
 
   newState.edicts = pruneInvalidEdicts(newState.edicts);
   newState.legacyClearedEdicts = pruneInvalidEdicts(

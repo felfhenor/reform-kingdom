@@ -14,6 +14,7 @@ import {
 import type {
   CombatStatBlock,
   ElementBlock,
+  ElementResistanceBlock,
   EquipmentContent,
   EquipmentItem,
   EquipmentSkillId,
@@ -48,7 +49,7 @@ export function equipmentItemBonusMonsterTypeDamage(
 
 export function equipmentItemBonusElementalResistances(
   item: EquipmentItem,
-): ElementBlock {
+): ElementResistanceBlock {
   return equipmentItemBonusTotals(item, ELEMENT_RESISTANCE_BONUS);
 }
 

@@ -1,4 +1,5 @@
 import {
+  backfillCombatResistances,
   combatantDisplayName,
   combatantFromCharacter,
   combatantFromMonster,
@@ -21,9 +22,9 @@ import { ensureSkill } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
 import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import {
-  defaultAffinities,
   defaultCombatStats,
   defaultEquipment,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -33,6 +34,7 @@ import type {
   Character,
   Combatant,
   EdictId,
+  ElementResistanceBlock,
   EquipmentContent,
   EquipmentId,
   EquipmentSkillId,
@@ -46,7 +48,12 @@ import type {
 import { sortBy } from 'es-toolkit/compat';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
+import {
+  buildCharacter,
+  buildCombat,
+  buildEquipmentItem,
+  buildTestCombatant,
+} from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
@@ -260,13 +267,19 @@ describe('combatantFromMonster', () => {
   it('carries its elemental resistances, clamped to the cap', () => {
     const monster = ensureMonster({
       id: 'demon' as MonsterId,
-      elementalResistances: { ...defaultAffinities(), Fire: 120, Water: -25 },
+      elementalResistances: {
+        ...defaultResistances(),
+        Fire: 120,
+        Water: -25,
+        Physical: 30,
+      },
     });
 
     expect(combatantFromMonster(monster, 1, 0).resistance).toEqual({
-      ...defaultAffinities(),
+      ...defaultResistances(),
       Fire: 100,
       Water: -25,
+      Physical: 30,
     });
   });
 
@@ -444,5 +457,21 @@ describe('combatantDisplayName', () => {
     expect(combatantDisplayName({ name: 'Ana', level: 1 } as Combatant)).toBe(
       'Ana',
     );
+  });
+});
+
+describe('backfillCombatResistances', () => {
+  it('adds a neutral Physical resistance to combatants saved mid-fight', () => {
+    const legacy = buildTestCombatant({
+      resistance: { Fire: 20 } as ElementResistanceBlock,
+    });
+    const combat = buildCombat({ heroes: [legacy], guardians: [legacy] });
+
+    backfillCombatResistances(combat);
+
+    expect(combat.heroes[0].resistance).toEqual({
+      ...defaultResistances(),
+      Fire: 20,
+    });
   });
 });

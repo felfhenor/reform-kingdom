@@ -14,6 +14,7 @@ import { DEBUFF_POTENCY_PER_RANK } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
   defaultAffinities,
+  defaultResistances,
   defaultStats,
   defaultTagResistances,
 } from '@helpers/defaults';
@@ -252,7 +253,7 @@ export function combatantFromMonster(
 
     affinity: defaultAffinities(),
     resistance: elementalResistanceClamp({
-      ...defaultAffinities(),
+      ...defaultResistances(),
       ...monster.elementalResistances,
     }),
     tagResistance: {
@@ -330,4 +331,16 @@ export function combatCreateForEncounter(
     combatApplyStartingStatusEffects(combat, guardian, monsters[i]),
   );
   return combat;
+}
+
+// Combatants saved mid-fight predate the Physical resistance key.
+export function backfillCombatResistances(combat: Combat): void {
+  [...combat.heroes, ...combat.helpers, ...combat.guardians].forEach(
+    (combatant) => {
+      combatant.resistance = {
+        ...defaultResistances(),
+        ...combatant.resistance,
+      };
+    },
+  );
 }

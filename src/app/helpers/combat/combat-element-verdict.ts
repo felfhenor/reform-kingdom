@@ -1,4 +1,5 @@
 import { combatDamageElements } from '@helpers/combat/combat-damage';
+import { techniqueDealsDamage } from '@helpers/combat/combat-damage-amount';
 import { elementalDamageMultiplier } from '@helpers/combat/combat-element';
 import type { Combatant, ElementVerdict, EquipmentSkill } from '@interfaces';
 import { mean } from 'es-toolkit/compat';
@@ -10,9 +11,14 @@ export function skillElementVerdict(
   skill: EquipmentSkill,
 ): ElementVerdict | undefined {
   const multipliers = skill.techniques
-    .map((technique) => combatDamageElements(attacker, technique))
-    .filter((elements) => elements.length > 0)
-    .map((elements) => elementalDamageMultiplier(attacker, target, elements));
+    .filter((technique) => techniqueDealsDamage(technique))
+    .map((technique) =>
+      elementalDamageMultiplier(
+        attacker,
+        target,
+        combatDamageElements(attacker, technique),
+      ),
+    );
   if (multipliers.length === 0) return undefined;
 
   // Whole percents, so float drift on an even mix doesn't read as a lean.
