@@ -53,17 +53,17 @@
   }
 
   @let segments = statusSegments();
-  @for (effect of t.statusEffects; track effect.name; let i = $index) {
+  @for (effect of t.statusEffects; track $index; let i = $index) {
     <div class="flex flex-wrap items-center gap-x-2 text-xs">
       <span [textContent]="statusVerb()"></span>
+      @let segment = segments[i];
       <span class="inline-flex items-center gap-2">
-        <app-icon-skill-modifier-segment [segment]="segments[i]" />
+        @if (segment.art) {
+          <app-icon-skill-modifier-segment [segment]="segment" />
+        }
         <span [textContent]="effect.name"></span>
       </span>
-      {{
-        'skill.statusForTurns'
-          | tPlural: effect.duration : { count: (effect.duration | number) }
-      }}
+      {{ 'skill.statusForTurns' | tPlural: effect.duration }}
       @if (effect.chance < 100) {
         <span class="text-lighter">
           {{
