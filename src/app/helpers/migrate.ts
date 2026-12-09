@@ -160,6 +160,13 @@ function visitedNodeMapNames(state: GameState): string[] {
   });
 }
 
+function setMigratingLiveState(newState: GameState): void {
+  setGameState(
+    { ...newState, globalEffectSums: globalEffectSumsFor(newState) },
+    false,
+  );
+}
+
 export function migrateGameState() {
   // Pre-rename saves recorded only GatherNode visits, under `discoveredGatherNodes`.
   const { discoveredGatherNodes, ...state } = gamestate() as GameState & {
@@ -173,17 +180,8 @@ export function migrateGameState() {
   };
   const newState = merge(defaultGameState(), remappedState);
 
-  // Validators below read the live state, whose sums may predate fields they need (e.g. removedWorldNodeTypes).
-  // Must be the remapped state: worker validation reads `visitedWorldNodes`, absent on pre-rename saves.
-  // Node content lookups read live happenings, absent on pre-happening saves.
-  setGameState(
-    {
-      ...remappedState,
-      happenings: newState.happenings,
-      globalEffectSums: globalEffectSumsFor(newState),
-    },
-    false,
-  );
+  // Validators below read live slices an older save may lack, and sums that may predate fields they need.
+  setMigratingLiveState(newState);
 
   // Pre-per-clause-risk saves stored this on `world.autoMode` directly; the field no longer exists on `AutoModeState`.
   const legacyAutoMode = newState.world.autoMode as AutoModeState & {
@@ -321,14 +319,6 @@ export function migrateGameState() {
   newState.tutorials = recordPrune(newState.tutorials, (id) =>
     TUTORIAL_CATALOG.some((t) => t.id === id),
   );
-  const prunedWorkers = pruneInvalidWorkerStates(
-    newState.workers,
-    workerAssignmentIsValid,
-  );
-  workerCraftOrphanedMaterials(newState.workers, prunedWorkers).forEach(
-    ({ itemId, quantity }) => applyMaterialDelta(newState, itemId, quantity),
-  );
-  newState.workers = prunedWorkers;
   newState.armory = [
     ...newState.armory,
     ...craftQueueOrphanedEquipment(newState.tradeskills),
@@ -353,6 +343,17 @@ export function migrateGameState() {
     newState.regionIntros,
     (mapName) => !!getMap(mapName),
   );
+
+  // Worker validation reads the ledgers backfilled above from the live state.
+  setMigratingLiveState(newState);
+  const prunedWorkers = pruneInvalidWorkerStates(
+    newState.workers,
+    workerAssignmentIsValid,
+  );
+  workerCraftOrphanedMaterials(newState.workers, prunedWorkers).forEach(
+    ({ itemId, quantity }) => applyMaterialDelta(newState, itemId, quantity),
+  );
+  newState.workers = prunedWorkers;
 
   newState.world.party = retrofitPartyXp(newState.world.party);
   newState.tradeskills = retrofitTradeskillXp(newState.tradeskills);

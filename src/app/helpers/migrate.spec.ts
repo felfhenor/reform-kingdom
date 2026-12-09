@@ -1,11 +1,14 @@
 // @vitest-environment jsdom
+import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
 import { ensureCaravan } from '@helpers/content/ensure-caravan';
 import { ensureEdict } from '@helpers/content/ensure-edict';
+import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import {
   ensureGathering,
   ensureGatherResult,
 } from '@helpers/content/ensure-gathernode';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
+import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import {
   ensureCollectible,
   ensureEquipment,
@@ -13,6 +16,7 @@ import {
 } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureMonster } from '@helpers/content/ensure-monster';
+import { ensureOutpost } from '@helpers/content/ensure-outpost';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import {
   ensureShrine,
@@ -32,6 +36,7 @@ import {
   defaultGameState,
   defaultStats,
   defaultTradeskillBuilding,
+  defaultWorkerStats,
   GAMESTATE_VERSION,
 } from '@helpers/defaults';
 import { characterXpForLevel } from '@helpers/hero/party';
@@ -47,6 +52,7 @@ import type {
   DecreeClause,
   DecreeClauseId,
   EdictId,
+  EncounterId,
   EquipmentId,
   EquipmentSkillId,
   GameOptions,
@@ -58,6 +64,7 @@ import type {
   ItemId,
   JobId,
   MonsterId,
+  OutpostId,
   RecipeId,
   ShrineId,
   TaskId,
@@ -68,7 +75,7 @@ import type {
   WorkerId,
 } from '@interfaces';
 import { omit } from 'es-toolkit';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished, vi } from 'vitest';
 
 import {
   buildCharacter,
@@ -479,6 +486,134 @@ describe('migrateGameState', () => {
 
       expect(Object.keys(migrated.visitedWorldNodes)).toContain(larsia.name);
     });
+  });
+
+  // Worker validation runs pathing, outpost and reward checks against the live state.
+  it.each([
+    [
+      'migrates a save from before collectibles like one with none',
+      'collectibles',
+    ],
+    [
+      'migrates a save from before discoveredMaps like one with none',
+      'discoveredMaps',
+    ],
+    [
+      'migrates a save from before discoveredEquipment like one with none',
+      'discoveredEquipment',
+    ],
+    [
+      'migrates a save from before discoveredRecipes like one with none',
+      'discoveredRecipes',
+    ],
+    ['migrates a save from before bestiary like one with none', 'bestiary'],
+  ] as const)('%s', (_title, slice) => {
+    // Backfilled ledgers stamp the current time.
+    const now = vi.spyOn(Date, 'now').mockReturnValue(1);
+    onTestFinished(() => now.mockRestore());
+    const den = 'Goblin Den';
+    const woods = 'Wergen Woods';
+    const outpost = ensureOutpost({ id: 'camp' as OutpostId, name: 'Camp' });
+    seedContent([
+      ...content,
+      outpost,
+      ensureWorker({ id: 'nell' as WorkerId, name: 'Nell' }),
+      ensureWorker({ id: 'bram' as WorkerId, name: 'Bram' }),
+      ensureGathering({
+        id: 'woods' as GatheringId,
+        name: woods,
+        gatherResults: [
+          ensureGatherResult({
+            chance: 10,
+            items: [{ itemId: ore.id, quantity: 1 }],
+          }),
+        ],
+      }),
+      ensureEncounter({
+        id: 'den' as EncounterId,
+        name: den,
+        completionRewards: [
+          ensureDroppedReward({ itemId: ore.id, chance: 100 }),
+          ensureDroppedReward({ equipmentId: sword.id, chance: 100 }),
+          ensureDroppedReward({ recipeId: cloak.id, chance: 100 }),
+          ensureDroppedReward({ collectibleId: ruby.id, chance: 100 }),
+        ],
+      }),
+    ]);
+    seedWorldNodes([
+      { name: 'The Duchy', type: 'Kingdom' },
+      { name: woods, type: 'GatherNode' },
+      { name: den, type: 'ExploreNode' },
+      { name: outpost.name, type: 'Outpost' },
+    ]);
+
+    const migrateWithWorkers = (dropSlice: (save: GameState) => void) =>
+      migrate((save) => {
+        save.visitedWorldNodes[woods] = { foundAt: 1 };
+        save.discoveredMaterials[ore.id] = { foundAt: 1 };
+        save.discoveredEquipment[sword.id] = { foundAt: 1 };
+        save.discoveredRecipes[cloak.id] = { foundAt: 1 };
+        save.collectibles[ruby.id] = { quantity: 1, foundAt: 1 };
+        save.outposts[outpost.name] = { level: OUTPOST_TELEPORT_LEVEL };
+        save.workers['nell' as WorkerId] = {
+          ...defaultWorkerState(),
+          assignment: { nodeName: woods, itemId: ore.id },
+        };
+        save.workers['bram' as WorkerId] = {
+          ...defaultWorkerState(),
+          assignment: { nodeName: den, itemId: ore.id },
+        };
+        dropSlice(save);
+      });
+
+    const empty = migrateWithWorkers((save) =>
+      Object.assign(save, { [slice]: defaultGameState()[slice] }),
+    );
+    const missing = migrateWithWorkers(
+      (save) => delete (save as Partial<GameState>)[slice],
+    );
+
+    expect(missing[slice]).toEqual(empty[slice]);
+    expect(missing.workers).toEqual(empty.workers);
+  });
+
+  it('keeps a gather assignment that only the legacy visit and discovery backfills make valid', () => {
+    const woods = 'Wergen Woods';
+    const nellId = 'nell' as WorkerId;
+    seedContent([
+      ...content,
+      ensureWorker({
+        id: nellId,
+        name: 'Nell',
+        baseStats: { ...defaultWorkerStats(), stamina: 10 },
+      }),
+      ensureGathering({
+        id: 'woods' as GatheringId,
+        name: woods,
+        gatherResults: [
+          ensureGatherResult({
+            chance: 10,
+            items: [{ itemId: ore.id, quantity: 1 }],
+          }),
+        ],
+      }),
+    ]);
+    seedWorldNodes(
+      [
+        { name: 'The Duchy', type: 'Kingdom', x: 0 },
+        { name: woods, type: 'GatherNode', x: 2 },
+      ],
+      [0, 1, 2].map((x) => ({ x, y: 0 })),
+    );
+    const assignment = { nodeName: woods, itemId: ore.id };
+
+    const migrated = migrate((save) => {
+      save.meta.version = 1;
+      save.materials[ore.id] = { quantity: 5, foundAt: 1 };
+      save.workers[nellId] = { ...defaultWorkerState(), assignment };
+    });
+
+    expect(migrated.workers[nellId].assignment).toEqual(assignment);
   });
 
   it('drops GatherMaterial clauses no gather node can satisfy anymore', () => {
