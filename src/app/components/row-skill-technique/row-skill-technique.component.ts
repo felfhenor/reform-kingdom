@@ -1,13 +1,17 @@
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, formatNumber } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  inject,
   input,
+  LOCALE_ID,
 } from '@angular/core';
 import { IconElementChargeComponent } from '@components/icon-element-charge/icon-element-charge.component';
+import { IconSkillModifierSegmentComponent } from '@components/icon-skill-modifier-segment/icon-skill-modifier-segment.component';
 import { TippyDirective } from '@felfhenor/ui';
 import { elementalKindLabel } from '@helpers/combat/combat-element';
+import { statusEffectSegment } from '@helpers/hero/skill-modifier.ui';
 import { StatShorthand } from '@helpers/hero/stat-dimension';
 import { t } from '@helpers/i18n/i18n';
 import type { SkillTechniqueKind, SkillTechniquePreview } from '@interfaces';
@@ -38,11 +42,14 @@ const energyKinds: SkillTechniqueKind[] = ['Restore', 'Drain'];
     TPluralPipe,
     DecimalPipe,
     IconElementChargeComponent,
+    IconSkillModifierSegmentComponent,
     TippyDirective,
   ],
   templateUrl: './row-skill-technique.component.html',
 })
 export class RowSkillTechniqueComponent {
+  private locale = inject(LOCALE_ID);
+
   public technique = input.required<SkillTechniquePreview>();
 
   public statShorthand = StatShorthand;
@@ -61,5 +68,10 @@ export class RowSkillTechniqueComponent {
     this.technique().kind === 'Buff'
       ? t('rowSkillTechnique.grants')
       : t('rowSkillTechnique.inflicts'),
+  );
+  public statusSegments = computed(() =>
+    this.technique().statusEffects.map((effect) =>
+      statusEffectSegment(effect, (value) => formatNumber(value, this.locale)),
+    ),
   );
 }

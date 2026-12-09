@@ -46,7 +46,7 @@ function namedSegment(
   return { text: name, art };
 }
 
-function statusSegment(
+export function statusEffectSegment(
   modifier: { statusEffectId: string },
   format: (value: number) => string,
 ): SkillModifierLineSegment {
@@ -81,7 +81,7 @@ function inflictSegments(
         { chance: format(modifier.chance) },
       ),
     },
-    statusSegment(modifier, format),
+    statusEffectSegment(modifier, format),
     {
       text: modifier.onElement
         ? t('skillModifier.forTurnsOnHits', {
@@ -102,7 +102,7 @@ function potencySegments(
   if (!modifier.chance) {
     return [
       { text: t('skillModifier.turnsOf', { turns }) },
-      statusSegment(modifier, format),
+      statusEffectSegment(modifier, format),
     ];
   }
 
@@ -117,10 +117,10 @@ function potencySegments(
   return modifier.duration
     ? [
         chance,
-        statusSegment(modifier, format),
+        statusEffectSegment(modifier, format),
         { text: t('skillModifier.forTurns', { turns }) },
       ]
-    : [chance, statusSegment(modifier, format)];
+    : [chance, statusEffectSegment(modifier, format)];
 }
 
 // An echo rides along on the parent's cast, so it pays no costs and has no timing of its own.

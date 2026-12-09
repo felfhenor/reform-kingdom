@@ -273,13 +273,53 @@
       jobAbilityId: Intimidation
       value: -12
 
+- id: 71f17023-1180-409c-aedb-72374b254c8a
+  name: 'Warrior: Flourish I'
+  jobId: Warrior
+  level: 30
+  row: Swashbuckler
+  track: 2
+  requiredSkillTreeNodeIds: ['Warrior: Swashbuckler']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Flourish I'
+
+- id: 35dee4b2-3d0c-4a76-a21b-03b3fc1af617
+  name: 'Warrior: Oath of the Flourish'
+  jobId: Warrior
+  level: 40
+  row: Swashbuckler
+  track: 2
+  requiredSkillTreeNodeIds: ['Warrior: Flourish I']
+  optionSkillTreeNodeIds: ['Warrior: Bleeding Edge', 'Warrior: Encore']
+
+- id: 25db8260-cbff-4321-82ac-bb384724918d
+  name: 'Warrior: Bleeding Edge'
+  jobId: Warrior
+  effects:
+    - kind: SkillModifier
+      family: 'Flourish'
+      modifier: Inflict
+      statusEffectId: Bleeding
+      chance: 35
+      duration: 3
+
+- id: d5d24992-2910-4e60-9cde-4b7e6c85a647
+  name: 'Warrior: Encore'
+  jobId: Warrior
+  effects:
+    - kind: SkillModifier
+      family: 'Flourish'
+      modifier: Targets
+      value: 1
+
 - id: a4cbb75b-be38-461a-b034-387bc04d5271
   name: 'Warrior: Blade Dance'
   jobId: Warrior
   level: 50
   row: Swashbuckler
   track: 2
-  requiredSkillTreeNodeIds: ['Warrior: Swashbuckler']
+  requiredSkillTreeNodeIds: ['Warrior: Oath of the Flourish']
   effects:
     - kind: GrantSkill
       skillId: 'Blade Dance'
@@ -310,13 +350,52 @@
       jobAbilityId: Cover
       value: 25
 
+- id: 07af3560-3008-4a17-a6bf-0b955b949050
+  name: 'Warrior: Shield Wall I'
+  jobId: Warrior
+  level: 30
+  row: Bastion
+  track: 2
+  requiredSkillTreeNodeIds: ['Warrior: Bastion']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Shield Wall I'
+
+- id: 2d634b59-2fcd-441e-98aa-8c0443b5a213
+  name: 'Warrior: Oath of the Wall'
+  jobId: Warrior
+  level: 40
+  row: Bastion
+  track: 2
+  requiredSkillTreeNodeIds: ['Warrior: Shield Wall I']
+  optionSkillTreeNodeIds: ['Warrior: Phalanx', 'Warrior: Thick Wall']
+
+- id: b1b12e6a-3cc9-4a36-adba-3f6d065c934d
+  name: 'Warrior: Phalanx'
+  jobId: Warrior
+  effects:
+    - kind: SkillModifier
+      family: 'Shield Wall'
+      modifier: Targets
+      value: 1
+
+- id: bdc1eba0-770e-4908-9708-5138181435a2
+  name: 'Warrior: Thick Wall'
+  jobId: Warrior
+  effects:
+    - kind: SkillModifier
+      family: 'Shield Wall'
+      modifier: Scaling
+      stat: Health
+      value: 0.1
+
 - id: 526c1e98-563b-4724-9911-1864bcfa9cae
   name: 'Warrior: Aegis'
   jobId: Warrior
   level: 50
   row: Bastion
   track: 2
-  requiredSkillTreeNodeIds: ['Warrior: Bastion']
+  requiredSkillTreeNodeIds: ['Warrior: Oath of the Wall']
   effects:
     - kind: GrantSkill
       skillId: 'Aegis'

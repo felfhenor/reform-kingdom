@@ -273,13 +273,53 @@
       jobAbilityId: Mystical Insight
       value: 0.4
 
+- id: 4394a02f-7662-486d-983d-ddc6fbe851be
+  name: 'Magician: Arcane Bolt I'
+  jobId: Magician
+  level: 30
+  row: Arcanist
+  track: 2
+  requiredSkillTreeNodeIds: ['Magician: Arcanist']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Arcane Bolt I'
+
+- id: ca3d85e2-8b7a-40dc-84a6-2201202d4d63
+  name: 'Magician: Oath of the Arcane Bolt'
+  jobId: Magician
+  level: 40
+  row: Arcanist
+  track: 2
+  requiredSkillTreeNodeIds: ['Magician: Arcane Bolt I']
+  optionSkillTreeNodeIds: ['Magician: Hexing Bolt', 'Magician: Split Bolt']
+
+- id: 149dcd7c-9885-4e9b-abf2-69d0f4f7bfe1
+  name: 'Magician: Hexing Bolt'
+  jobId: Magician
+  effects:
+    - kind: SkillModifier
+      family: 'Arcane Bolt'
+      modifier: Inflict
+      statusEffectId: Hexed I
+      chance: 20
+      duration: 3
+
+- id: 299c2f2c-64b3-42a4-8ebe-bb9c7ee39c30
+  name: 'Magician: Split Bolt'
+  jobId: Magician
+  effects:
+    - kind: SkillModifier
+      family: 'Arcane Bolt'
+      modifier: Targets
+      value: 1
+
 - id: 9950855a-04a7-4bab-a79d-25f477a51005
   name: 'Magician: Arcane Drain'
   jobId: Magician
   level: 50
   row: Arcanist
   track: 2
-  requiredSkillTreeNodeIds: ['Magician: Arcanist']
+  requiredSkillTreeNodeIds: ['Magician: Oath of the Arcane Bolt']
   effects:
     - kind: GrantSkill
       skillId: 'Arcane Drain'
@@ -310,13 +350,53 @@
       jobAbilityId: Astral Resonance
       value: 0.5
 
+- id: 116c0587-75e2-4afc-a1ea-5d14226edd6b
+  name: 'Magician: Frost Halo I'
+  jobId: Magician
+  level: 30
+  row: Celestar
+  track: 2
+  requiredSkillTreeNodeIds: ['Magician: Celestar']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Frost Halo I'
+
+- id: 6654e759-1bfb-4dd9-ad2a-e643a4c01468
+  name: 'Magician: Oath of the Halo'
+  jobId: Magician
+  level: 40
+  row: Celestar
+  track: 2
+  requiredSkillTreeNodeIds: ['Magician: Frost Halo I']
+  optionSkillTreeNodeIds: ['Magician: Twin Halo', 'Magician: Mending Frost']
+
+- id: 125d27a5-72c2-4e5c-ac60-fd05248c8148
+  name: 'Magician: Twin Halo'
+  jobId: Magician
+  effects:
+    - kind: SkillModifier
+      family: 'Frost Halo'
+      modifier: Targets
+      value: 1
+
+- id: eb303717-5e33-4c30-bdc6-8ddd4f2c3272
+  name: 'Magician: Mending Frost'
+  jobId: Magician
+  effects:
+    - kind: SkillModifier
+      family: 'Frost Halo'
+      modifier: Inflict
+      statusEffectId: Regeneration
+      chance: 50
+      duration: 3
+
 - id: 388eb2a2-62eb-4b58-8f91-21a6f33cf256
   name: 'Magician: Frozen Angel'
   jobId: Magician
   level: 50
   row: Celestar
   track: 2
-  requiredSkillTreeNodeIds: ['Magician: Celestar']
+  requiredSkillTreeNodeIds: ['Magician: Oath of the Halo']
   effects:
     - kind: GrantSkill
       skillId: 'Frozen Angel'

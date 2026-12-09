@@ -118,6 +118,7 @@ function skillTechniqueStatusPreviews(
   technique: EquipmentSkillContentTechnique,
 ): SkillTechniqueStatusPreview[] {
   return technique.statusEffects.map((application) => ({
+    statusEffectId: application.statusEffectId,
     name:
       contentNameById(application.statusEffectId) ??
       t('skillPreview.unknownEffect'),

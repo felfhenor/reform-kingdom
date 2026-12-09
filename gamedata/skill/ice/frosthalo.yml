@@ -1,0 +1,30 @@
+- id: b34f1fc3-efd4-4518-9e2e-d8509dfcf7a3
+  name: Frost Halo I
+  family: Frost Halo
+  description: Surround an ally in frost, giving them Crystalline.
+
+  sprite: '0096'
+
+  rarity: Rare
+
+  epCost: 18
+  usesPerCombat: -1
+
+
+  techniques:
+    - elements: [Water]
+      attributes: [Buff, NeverMisses]
+      targets: 1
+      targetType: Allies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNotStatusEffect
+          statusEffectId: Crystalline
+        - behavior: PreferHeroes
+
+      statusEffects:
+        - statusEffectId: Crystalline
+          chance: 100
+          duration: 3
+
+      combatMessage: '**{{ combatant.name }}** cast **{{ skill.name }}** on **{{ target.name }}**.'

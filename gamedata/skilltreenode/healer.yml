@@ -295,13 +295,53 @@
       jobAbilityId: Sanctified Incantations
       value: 0.5
 
+- id: 75d17fb5-abc7-4655-862a-9756ec1024b1
+  name: 'Healer: Kindle I'
+  jobId: Healer
+  level: 30
+  row: Lifegiver
+  track: 2
+  requiredSkillTreeNodeIds: ['Healer: Lifegiver']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Kindle I'
+
+- id: 6bc0da1b-2d9a-4c7f-be71-a12fa3e9cc3a
+  name: 'Healer: Oath of the Kindling'
+  jobId: Healer
+  level: 40
+  row: Lifegiver
+  track: 2
+  requiredSkillTreeNodeIds: ['Healer: Kindle I']
+  optionSkillTreeNodeIds: ['Healer: Lingering Warmth', 'Healer: Spreading Flame']
+
+- id: 815661af-a777-4cb4-8a16-9f2601e75edf
+  name: 'Healer: Lingering Warmth'
+  jobId: Healer
+  effects:
+    - kind: SkillModifier
+      family: 'Kindle'
+      modifier: Inflict
+      statusEffectId: Regeneration
+      chance: 50
+      duration: 3
+
+- id: e6ae444c-01e6-4cd3-90cf-61822b770804
+  name: 'Healer: Spreading Flame'
+  jobId: Healer
+  effects:
+    - kind: SkillModifier
+      family: 'Kindle'
+      modifier: Targets
+      value: 1
+
 - id: 181c3476-5e24-4a59-9c98-5c536ade6515
   name: 'Healer: Phoenix Soul'
   jobId: Healer
   level: 50
   row: Lifegiver
   track: 2
-  requiredSkillTreeNodeIds: ['Healer: Lifegiver']
+  requiredSkillTreeNodeIds: ['Healer: Oath of the Kindling']
   effects:
     - kind: GrantSkill
       skillId: 'Phoenix Soul'
@@ -332,13 +372,52 @@
       jobAbilityId: Town Favor
       value: 0.2
 
+- id: a17a4016-34ac-4848-a884-90566d2a4ba1
+  name: 'Healer: Verdict I'
+  jobId: Healer
+  level: 30
+  row: Templar
+  track: 2
+  requiredSkillTreeNodeIds: ['Healer: Templar']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Verdict I'
+
+- id: ad58ac80-44bf-4b6e-9923-cd4dec62473f
+  name: 'Healer: Oath of the Verdict'
+  jobId: Healer
+  level: 40
+  row: Templar
+  track: 2
+  requiredSkillTreeNodeIds: ['Healer: Verdict I']
+  optionSkillTreeNodeIds: ['Healer: Wide Verdict', 'Healer: Heavy Verdict']
+
+- id: e9434cca-6301-40d6-a1fa-d180a2cc708c
+  name: 'Healer: Wide Verdict'
+  jobId: Healer
+  effects:
+    - kind: SkillModifier
+      family: 'Verdict'
+      modifier: Targets
+      value: 1
+
+- id: 5657accd-3f9e-41ee-84ce-85abb912566d
+  name: 'Healer: Heavy Verdict'
+  jobId: Healer
+  effects:
+    - kind: SkillModifier
+      family: 'Verdict'
+      modifier: Scaling
+      stat: Strength
+      value: 0.75
+
 - id: c9653531-4861-41ad-9ef3-47e32bd56ac5
   name: 'Healer: Judgment'
   jobId: Healer
   level: 50
   row: Templar
   track: 2
-  requiredSkillTreeNodeIds: ['Healer: Templar']
+  requiredSkillTreeNodeIds: ['Healer: Oath of the Verdict']
   effects:
     - kind: GrantSkill
       skillId: 'Judgment'

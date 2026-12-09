@@ -2058,7 +2058,7 @@ export type I18nPluralKey =
   | 'skill.extraTargets'
   | 'skill.firesIn'
   | 'skill.skillPointsGained'
-  | 'skill.statusFor'
+  | 'skill.statusForTurns'
   | 'skill.takesEffectAfter'
   | 'skill.target.allies'
   | 'skill.target.enemies'

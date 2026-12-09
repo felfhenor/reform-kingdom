@@ -1,0 +1,29 @@
+- id: 4c841ce8-5ced-4fb4-bef6-fc339e7666aa
+  name: Rockfall I
+  family: Rockfall
+  description: Drop loose stalactites on an enemy for {{ value }} earth damage, with a 30% chance of inflicting Dazed.
+
+  sprite: '0100'
+
+  rarity: Rare
+
+  epCost: 18
+  usesPerCombat: -1
+
+
+  techniques:
+    - elements: [Earth]
+      attributes: [DamagesTarget, AllowPlink, Debuff, CanBeReflected]
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Intelligence: 2.5
+        Resistance: 2
+      statusEffects:
+        - statusEffectId: Dazed I
+          chance: 30
+          duration: 2
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'

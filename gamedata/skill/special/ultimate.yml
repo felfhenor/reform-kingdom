@@ -127,7 +127,7 @@
 - id: e2619b6c-6c34-4bd1-8d9a-be929c69c6e2
   name: Judgment
   family: Judgment
-  description: Pass judgment on every enemy for {{ value }} holy damage, then heal every ally.
+  description: Pass judgment on every enemy for {{ value }} damage, then heal every ally.
 
   sprite: '0066'
 

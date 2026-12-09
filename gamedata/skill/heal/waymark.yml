@@ -1,0 +1,30 @@
+- id: c926e77e-0e5f-4472-96fc-353e19635ebb
+  name: Waymark I
+  family: Waymark
+  description: Mark a safe path forward, giving 2 allies Regeneration.
+
+  sprite: '0094'
+
+  rarity: Rare
+
+  epCost: 18
+  usesPerCombat: -1
+
+
+  techniques:
+    - elements: [Earth]
+      attributes: [Buff, NeverMisses]
+      targets: 2
+      targetType: Allies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNotStatusEffect
+          statusEffectId: Regeneration
+        - behavior: PreferHeroes
+
+      statusEffects:
+        - statusEffectId: Regeneration
+          chance: 100
+          duration: 4
+
+      combatMessage: '**{{ combatant.name }}** cast **{{ skill.name }}** on **{{ target.name }}**.'

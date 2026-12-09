@@ -265,7 +265,9 @@ describe('skillTechniquePreviews', () => {
 
     expect(
       skillTechniquePreviews(buildCombatant(), skill)[0].statusEffects,
-    ).toEqual([{ name: 'Burning', chance: 40, duration: 3 }]);
+    ).toEqual([
+      { statusEffectId: 'burning', name: 'Burning', chance: 40, duration: 3 },
+    ]);
   });
 
   it('describes target-status conditions by status effect name', () => {

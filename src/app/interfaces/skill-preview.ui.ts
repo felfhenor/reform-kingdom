@@ -1,4 +1,5 @@
 import type { Combatant } from '@interfaces/combat';
+import type { StatusEffectId } from '@interfaces/content-statuseffect';
 import type { GameElement } from '@interfaces/element';
 import type { EquipmentItemType } from '@interfaces/equipment';
 import type { SkillStatScaling } from '@interfaces/stat';
@@ -16,6 +17,7 @@ export type SkillTechniqueKind =
 
 // `count` is omitted when the noun already says it all (e.g. "Self", "All allies").
 export type SkillTechniqueStatusPreview = {
+  statusEffectId: StatusEffectId;
   name: string;
   chance: number;
   duration: number;

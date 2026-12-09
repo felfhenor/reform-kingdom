@@ -109,9 +109,9 @@ skill:
   cooldown:
     one: 'Cooldown: {{ count }} turn'
     other: 'Cooldown: {{ count }} turns'
-  statusFor:
-    one: '{{ verb }} {{ effect }} for {{ count }} turn'
-    other: '{{ verb }} {{ effect }} for {{ count }} turns'
+  statusForTurns:
+    one: for {{ count }} turn
+    other: for {{ count }} turns
   turns:
     one: '{{ count }} turn'
     other: '{{ count }} turns'

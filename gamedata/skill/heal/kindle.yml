@@ -1,0 +1,27 @@
+- id: b0f520cd-4c77-48f1-87d1-392b3cdef263
+  name: Kindle I
+  family: Kindle
+  description: Revitalize the inner flame of an ally, healing them for {{ value }} HP.
+
+  sprite: '0097'
+
+  rarity: Rare
+
+  epCost: 12
+  usesPerCombat: -1
+
+
+  techniques:
+    - elements: [Fire]
+      attributes: [BypassDefense, NeverMisses, HealsTarget]
+      targets: 1
+      targetType: Allies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: NotMaxHealth
+      damageScaling:
+        Intelligence: 2.5
+        Spirit: 2
+      statusEffects: []
+
+      combatMessage: '**{{ combatant.name }}** cast **{{ skill.name }}** on **{{ target.name }}** for {{ absdamage }} healing {{ targetStatus }}.'

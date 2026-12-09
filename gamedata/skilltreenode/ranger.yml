@@ -274,13 +274,55 @@
       jobAbilityId: Ambush
       value: 20
 
+- id: b7106bc2-8619-463d-9437-b9a36e2e9c95
+  name: 'Ranger: Shadowstrike I'
+  jobId: Ranger
+  level: 30
+  row: Stalker
+  track: 2
+  requiredSkillTreeNodeIds: ['Ranger: Stalker']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Shadowstrike I'
+
+- id: 048abdce-6e73-4db1-bc8a-070c0915dd55
+  name: 'Ranger: Oath of the Shadow'
+  jobId: Ranger
+  level: 40
+  row: Stalker
+  track: 2
+  requiredSkillTreeNodeIds: ['Ranger: Shadowstrike I']
+  optionSkillTreeNodeIds: ['Ranger: Crippling Strike', 'Ranger: Splintering Strike']
+
+- id: 7bd24ed3-8341-4c84-8eab-e168766ca2c7
+  name: 'Ranger: Crippling Strike'
+  jobId: Ranger
+  effects:
+    - kind: SkillModifier
+      family: 'Shadowstrike'
+      modifier: Inflict
+      statusEffectId: Slowed
+      chance: 40
+      duration: 3
+
+- id: d9da03fb-c08f-45d4-a599-12a78ef7f8d9
+  name: 'Ranger: Splintering Strike'
+  jobId: Ranger
+  effects:
+    - kind: SkillModifier
+      family: 'Shadowstrike'
+      modifier: Inflict
+      statusEffectId: Shatter
+      chance: 50
+      duration: 3
+
 - id: 29d44cdb-e5df-430c-a547-24bfc89bc338
   name: 'Ranger: Vanish'
   jobId: Ranger
   level: 50
   row: Stalker
   track: 2
-  requiredSkillTreeNodeIds: ['Ranger: Stalker']
+  requiredSkillTreeNodeIds: ['Ranger: Oath of the Shadow']
   effects:
     - kind: GrantSkill
       skillId: 'Vanish'
@@ -311,13 +353,53 @@
       jobAbilityId: Pathfinder
       value: 0.2
 
+- id: 3cc3c8cf-3f46-4c12-a2a9-7bf751b0eefd
+  name: 'Ranger: Waymark I'
+  jobId: Ranger
+  level: 30
+  row: Wayfinder
+  track: 2
+  requiredSkillTreeNodeIds: ['Ranger: Wayfinder']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Waymark I'
+
+- id: 6f30f774-e24c-47c8-ba67-580432ff4453
+  name: 'Ranger: Oath of the Waymark'
+  jobId: Ranger
+  level: 40
+  row: Wayfinder
+  track: 2
+  requiredSkillTreeNodeIds: ['Ranger: Waymark I']
+  optionSkillTreeNodeIds: ['Ranger: Guided Path', 'Ranger: Tailwind Path']
+
+- id: e5cb74cc-65be-4184-873e-e88570b97629
+  name: 'Ranger: Guided Path'
+  jobId: Ranger
+  effects:
+    - kind: SkillModifier
+      family: 'Waymark'
+      modifier: Targets
+      value: 1
+
+- id: ca06440f-b5a2-4826-8f34-7301cbd8c66d
+  name: 'Ranger: Tailwind Path'
+  jobId: Ranger
+  effects:
+    - kind: SkillModifier
+      family: 'Waymark'
+      modifier: Inflict
+      statusEffectId: Zephyr Boost I
+      chance: 50
+      duration: 3
+
 - id: 658ff722-2d8d-4f41-821d-52fd71e152ac
   name: 'Ranger: Safe Passage'
   jobId: Ranger
   level: 50
   row: Wayfinder
   track: 2
-  requiredSkillTreeNodeIds: ['Ranger: Wayfinder']
+  requiredSkillTreeNodeIds: ['Ranger: Oath of the Waymark']
   effects:
     - kind: GrantSkill
       skillId: 'Safe Passage'

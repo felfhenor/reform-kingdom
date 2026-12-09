@@ -1,0 +1,40 @@
+- id: ae931df8-4ad5-4b3e-a04b-7e6c84b6c382
+  name: Verdict I
+  family: Verdict
+  description: Pass judgment on an enemy for {{ value }} damage, then heal yourself.
+
+  sprite: '0098'
+
+  rarity: Rare
+
+  epCost: 18
+  usesPerCombat: -1
+
+
+  techniques:
+    - elements: []
+      attributes: [DamagesTarget, AllowPlink, CanBeReflected]
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Strength: 2
+        Intelligence: 2
+      statusEffects: []
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+    - elements: [Water]
+      attributes: [BypassDefense, NeverMisses, HealsTarget]
+      targets: 1
+      targetType: Self
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: NotMaxHealth
+      damageScaling:
+        Intelligence: 1.5
+        Vitality: 1
+      statusEffects: []
+
+      combatMessage: '**{{ combatant.name }}** heals themself for {{ absdamage }} {{ targetStatus }}.'

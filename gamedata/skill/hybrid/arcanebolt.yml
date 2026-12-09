@@ -1,0 +1,38 @@
+- id: 9ea492c9-020a-49fe-a942-8d095acb35fb
+  name: Arcane Bolt I
+  family: Arcane Bolt
+  description: Hit an enemy with raw, physical energy for {{ value }} damage and drain some of their EP.
+
+  sprite: '0095'
+
+  rarity: Rare
+
+  epCost: 16
+  usesPerCombat: -1
+
+
+  techniques:
+    - elements: []
+      attributes: [DamagesTarget, AllowPlink, CanBeReflected]
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Intelligence: 3
+      statusEffects: []
+
+      combatMessage: '**{{ combatant.name }}** uses **{{ skill.name }}** on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+    - elements: []
+      attributes: [DrainsTargetEnergy, BypassDefense, NeverMisses]
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: NotZeroEnergy
+      damageScaling:
+        Spirit: 2
+      statusEffects: []
+
+      combatMessage: '**{{ combatant.name }}** drains {{ absdamage }} EP from **{{ target.name }}** {{ targetStatus }}.'

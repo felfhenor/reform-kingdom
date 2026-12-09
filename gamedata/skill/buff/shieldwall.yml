@@ -1,0 +1,28 @@
+- id: 558cac21-5854-42e0-8f93-d4bd5255777a
+  name: Shield Wall I
+  family: Shield Wall
+  description: Raise a wall of earth over 2 allies, shielding each for 25% of their max HP.
+
+  sprite: '0092'
+
+  rarity: Rare
+
+  epCost: 22
+  usesPerCombat: -1
+  cooldown: 3
+
+
+  techniques:
+    - elements: [Earth]
+      attributes: [ShieldsTarget, NeverMisses]
+      targets: 2
+      targetType: Allies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNoShield
+        - behavior: PreferHeroes
+      damageScaling:
+        Health: 0.25
+      statusEffects: []
+
+      combatMessage: '**{{ combatant.name }}** shields **{{ target.name }}** for {{ absdamage }} {{ targetStatus }}.'

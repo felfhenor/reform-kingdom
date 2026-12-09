@@ -1,0 +1,36 @@
+- id: 701f5a2e-831e-4a01-9005-3ace4778433e
+  name: Flourish I
+  family: Flourish
+  description: Slash an enemy twice for {{ value }} damage total.
+
+  rarity: Rare
+  sprite: '0091'
+
+  epCost: 24
+  usesPerCombat: -1
+
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Strength: 2
+        Agility: 1.5
+      statusEffects: []
+      combatMessage: '**{{ combatant.name }}** slashes **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Strength: 2
+        Agility: 1.5
+      statusEffects: []
+      combatMessage: '**{{ combatant.name }}** slashes **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'

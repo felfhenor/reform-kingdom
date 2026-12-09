@@ -1,0 +1,39 @@
+- id: 1675f49d-c407-4732-83fa-54687a6091e2
+  name: Gambit I
+  family: Gambit
+  description: Take a risky swing at an enemy for {{ value }} air damage, then gain Lucky.
+
+  rarity: Rare
+  sprite: '0099'
+
+  epCost: 20
+  usesPerCombat: -1
+
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, CanBeReflected]
+      elements: [Air]
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Strength: 1.5
+        Luck: 4
+      statusEffects: []
+      accuracy: 75
+      combatMessage: '**{{ combatant.name }}** gambles on **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+    - attributes: [Buff, NeverMisses]
+      elements: []
+      targets: 1
+      targetType: Self
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNotStatusEffect
+          statusEffectId: Lucky II
+      statusEffects:
+        - statusEffectId: Lucky II
+          chance: 100
+          duration: 3
+      combatMessage: '**{{ combatant.name }}** is feeling lucky.'

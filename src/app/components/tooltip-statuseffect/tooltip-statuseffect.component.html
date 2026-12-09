@@ -67,7 +67,7 @@
     @if (e.modifiers.length > 0) {
       <div class="flex flex-col gap-2">
         @for (mod of e.modifiers; track $index) {
-          <div class="flex flex-col">
+          <div class="flex flex-col gap-2">
             <div class="flex items-center gap-2 text-xs">
               @if (mod.stat) {
                 <app-icon-dimension

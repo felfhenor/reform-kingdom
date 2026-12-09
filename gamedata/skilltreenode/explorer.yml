@@ -273,13 +273,54 @@
       jobAbilityId: Loot Goblin
       value: 10
 
+- id: 9f9f4fb4-fb43-4183-b9dd-1960525b4021
+  name: 'Explorer: Gambit I'
+  jobId: Explorer
+  level: 30
+  row: Treasure Hunter
+  track: 2
+  requiredSkillTreeNodeIds: ['Explorer: Treasure Hunter']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Gambit I'
+
+- id: 9394a373-af3c-47d3-ada2-34e8fd03978e
+  name: 'Explorer: Oath of the Gambit'
+  jobId: Explorer
+  level: 40
+  row: Treasure Hunter
+  track: 2
+  requiredSkillTreeNodeIds: ['Explorer: Gambit I']
+  optionSkillTreeNodeIds: ['Explorer: Cheap Shot', 'Explorer: Double Down']
+
+- id: 15aa650b-f0eb-42d3-b128-b685b1b40cd9
+  name: 'Explorer: Cheap Shot'
+  jobId: Explorer
+  effects:
+    - kind: SkillModifier
+      family: 'Gambit'
+      modifier: Inflict
+      statusEffectId: Blind I
+      chance: 35
+      duration: 3
+      onElement: Air
+
+- id: 33415d5f-0306-40f5-a9c0-e887430b4f37
+  name: 'Explorer: Double Down'
+  jobId: Explorer
+  effects:
+    - kind: SkillModifier
+      family: 'Gambit'
+      modifier: Targets
+      value: 1
+
 - id: 5fe5b34f-07a9-42ba-be85-217166458961
   name: 'Explorer: Lady Luck'
   jobId: Explorer
   level: 50
   row: Treasure Hunter
   track: 2
-  requiredSkillTreeNodeIds: ['Explorer: Treasure Hunter']
+  requiredSkillTreeNodeIds: ['Explorer: Oath of the Gambit']
   effects:
     - kind: GrantSkill
       skillId: 'Lady Luck'
@@ -310,13 +351,54 @@
       jobAbilityId: Monster Research
       value: 2
 
+- id: a8c212b4-4312-4449-b822-d62c4a7e2f80
+  name: 'Explorer: Rockfall I'
+  jobId: Explorer
+  level: 30
+  row: Dungeon Delver
+  track: 2
+  requiredSkillTreeNodeIds: ['Explorer: Dungeon Delver']
+  effects:
+    - kind: GrantSkill
+      skillId: 'Rockfall I'
+
+- id: d8ab2be2-c853-49f2-a573-8ec636227415
+  name: 'Explorer: Oath of the Rockfall'
+  jobId: Explorer
+  level: 40
+  row: Dungeon Delver
+  track: 2
+  requiredSkillTreeNodeIds: ['Explorer: Rockfall I']
+  optionSkillTreeNodeIds: ['Explorer: Shattering Rocks', 'Explorer: Avalanche']
+
+- id: 185b4903-8a10-4ff0-a0d2-d003f83b88c0
+  name: 'Explorer: Shattering Rocks'
+  jobId: Explorer
+  effects:
+    - kind: SkillModifier
+      family: 'Rockfall'
+      modifier: Inflict
+      statusEffectId: Shatter
+      chance: 50
+      duration: 3
+      onElement: Earth
+
+- id: 4fb7f67f-23f2-4407-8ccc-3e8c376b262f
+  name: 'Explorer: Avalanche'
+  jobId: Explorer
+  effects:
+    - kind: SkillModifier
+      family: 'Rockfall'
+      modifier: Targets
+      value: 1
+
 - id: 415fe1f1-3079-4f03-93bc-b90485152477
   name: 'Explorer: Cave-In'
   jobId: Explorer
   level: 50
   row: Dungeon Delver
   track: 2
-  requiredSkillTreeNodeIds: ['Explorer: Dungeon Delver']
+  requiredSkillTreeNodeIds: ['Explorer: Oath of the Rockfall']
   effects:
     - kind: GrantSkill
       skillId: 'Cave-In'

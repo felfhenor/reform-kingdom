@@ -1,0 +1,24 @@
+- id: 213fd883-723b-4b9e-b166-67b716451020
+  name: Shadowstrike I
+  family: Shadowstrike
+  description: Strike an enemy from the shadows for {{ value }} damage.
+
+  rarity: Rare
+  sprite: '0093'
+
+  epCost: 26
+  usesPerCombat: -1
+
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Strength: 2.5
+        Agility: 2.5
+      statusEffects: []
+      combatMessage: '**{{ combatant.name }}** strikes **{{ target.name }}** from the shadows for {{ damageText }} {{ targetStatus }}.'
