@@ -2,7 +2,7 @@ import { minBy } from 'es-toolkit/compat';
 
 // 4-directional neighbor offsets - diagonal movement isn't supported, matching
 // this game's tile-based movement.
-const NEIGHBOR_OFFSETS: Array<[number, number]> = [
+export const NEIGHBOR_OFFSETS: Array<[number, number]> = [
   [1, 0],
   [-1, 0],
   [0, 1],

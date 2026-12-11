@@ -6,7 +6,6 @@ import {
   backfillDiscoveredTraders,
   caravanBrandName,
   caravanBusyTraderIds,
-  caravanEligibleTraders,
   caravanMarkVisited,
   caravanTicksUntilReset,
   caravanTimerLabel,
@@ -15,6 +14,7 @@ import {
   isCaravanDiscovered,
   isTraderDiscovered,
 } from '@helpers/caravan/caravan';
+import { caravanEligibleTraders } from '@helpers/caravan/caravan-trader-goods';
 import { commissionGenerateIfMissing } from '@helpers/commission/commission-tick';
 import {
   URGENCY_SAFE_MIN_TICKS,

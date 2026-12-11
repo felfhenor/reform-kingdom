@@ -1,3 +1,4 @@
+import { chaosCollectibleOrigin } from '@helpers/chaos/chaos-ids';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { isRecipeDropGated } from '@helpers/crafting/recipe-drop-gated';
 import { isRecipeDiscovered } from '@helpers/crafting/recipes';
@@ -105,7 +106,8 @@ function museumCollectibleSource(
   collectibleId: CollectibleId,
   known: boolean,
 ): CollectibleSource | undefined {
-  const source = getCollectibleSource(collectibleId);
+  // Hints where this run hands it out, not where content puts it.
+  const source = getCollectibleSource(chaosCollectibleOrigin(collectibleId));
   if (!source) return undefined;
   if (source.type === 'node') {
     return { type: 'node', name: worldNodeLocationHint(source.name) };

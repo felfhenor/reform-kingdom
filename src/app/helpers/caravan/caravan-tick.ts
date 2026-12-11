@@ -1,8 +1,6 @@
-import {
-  caravanBusyTraderIds,
-  caravanEligibleTraders,
-} from '@helpers/caravan/caravan';
+import { caravanBusyTraderIds } from '@helpers/caravan/caravan';
 import { caravanTradeUnlockOwned } from '@helpers/caravan/caravan-trade-quantity';
+import { caravanEligibleTraders } from '@helpers/caravan/caravan-trader-goods';
 import { caravanTradesForRun } from '@helpers/chaos/chaos-rows';
 import { ACTIVE_TRADE_COUNT } from '@helpers/config';
 import { timerTicksElapsed } from '@helpers/engine/timer';

@@ -1,10 +1,11 @@
 import { ledgerHas, ledgerMark } from '@felfhenor/core';
+import { caravanEligibleTraders } from '@helpers/caravan/caravan-trader-goods';
 import { commissionGenerateIfMissing } from '@helpers/commission/commission-tick';
 import {
   URGENCY_SAFE_MIN_TICKS,
   URGENCY_WARNING_MIN_TICKS,
 } from '@helpers/config';
-import { getEntriesByType, getEntry } from '@helpers/content/content';
+import { getEntry } from '@helpers/content/content';
 import { contentShortNameEnglish } from '@helpers/content/content-short-name';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
 import { contentShortName } from '@helpers/i18n/i18n-content';
@@ -24,7 +25,6 @@ import type {
   CaravanId,
   CaravanNodeState,
   CaravanTimerUrgency,
-  CaravanTraderContent,
   CaravanTraderId,
   GameStateCaravans,
   GameStateDiscoveredTraders,
@@ -43,18 +43,6 @@ export function caravanBrandName(nodeName: string): string {
   return caravan
     ? contentShortName(caravan)
     : (contentShortNameEnglish('caravan', nodeName) ?? nodeName);
-}
-
-// Traders matching content's traderCategories and level range; zero eligible traders leaves the caravan unstaffed (see caravanProcessTick).
-export function caravanEligibleTraders(
-  content: CaravanContent,
-): CaravanTraderContent[] {
-  return getEntriesByType<CaravanTraderContent>('caravantrader').filter(
-    (trader) =>
-      content.traderCategories.includes(trader.category) &&
-      trader.level >= content.level.min &&
-      trader.level <= content.level.max,
-  );
 }
 
 // Every map with a caravan this trader could be stationed at.

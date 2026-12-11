@@ -262,7 +262,7 @@ export function isWorldNodeNameRemoved(nodeName: string): boolean {
 }
 
 // An exchange selling only edict rewards stays off the map until this run's Legacy stocks one of them.
-function isWorldNodeEdictGateMet(entry: WorldNodeEntry): boolean {
+export function isWorldNodeEdictGateMet(entry: WorldNodeEntry): boolean {
   const exchange = worldNodeExchange(entry);
   if (!exchange) return true;
 

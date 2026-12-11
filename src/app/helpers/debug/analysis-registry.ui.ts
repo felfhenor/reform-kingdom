@@ -1,5 +1,6 @@
 import { runAchievementsAnalysis } from '@helpers/debug/analysis-achievements';
 import { runAffixesAnalysis } from '@helpers/debug/analysis-affixes';
+import { runChaosAnalysis } from '@helpers/debug/analysis-chaos';
 import { runCollectibleGatesAnalysis } from '@helpers/debug/analysis-collectiblegates';
 import { runCommissionRewardsAnalysis } from '@helpers/debug/analysis-commissionrewards';
 import { runCommissionUsageAnalysis } from '@helpers/debug/analysis-commissionusage';
@@ -332,6 +333,16 @@ export const ANALYSIS_SCRIPTS: AnalysisScriptDefinition[] = [
     strict: true,
     inputKeys: [],
     run: runCollectibleGatesAnalysis,
+  },
+  {
+    id: 'chaos',
+    title: 'Chaos Key Placement',
+    description:
+      'Every route the chaos key solver walks exists in the travel code, and the unshuffled game and a spread of Edict of Forgotten Chaos seeds can all be finished from the Kingdom.',
+    category: 'World & Maps',
+    strict: true,
+    inputKeys: [],
+    run: runChaosAnalysis,
   },
   {
     id: 'outposts',

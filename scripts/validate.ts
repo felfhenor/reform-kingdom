@@ -7,6 +7,7 @@
 
 import { runAchievementsAnalysis } from '@helpers/debug/analysis-achievements';
 import { runAffixesAnalysis } from '@helpers/debug/analysis-affixes';
+import { runChaosAnalysis } from '@helpers/debug/analysis-chaos';
 import { runCollectibleGatesAnalysis } from '@helpers/debug/analysis-collectiblegates';
 import { runCommissionRewardsAnalysis } from '@helpers/debug/analysis-commissionrewards';
 import { runCommissionUsageAnalysis } from '@helpers/debug/analysis-commissionusage';
@@ -92,6 +93,7 @@ const ANALYSIS_CHECKS: Array<{ title: string; run: () => AnalysisRunResult }> =
     },
     { title: 'validate:exchangenodes', run: runExchangeNodesAnalysis },
     { title: 'validate:collectiblegates', run: runCollectibleGatesAnalysis },
+    { title: 'validate:chaos', run: runChaosAnalysis },
     { title: 'validate:trainers', run: runTrainersAnalysis },
     { title: 'validate:tasks', run: runTasksAnalysis },
     { title: 'validate:skills', run: runSkillsAnalysis },

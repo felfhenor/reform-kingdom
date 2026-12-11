@@ -1,0 +1,58 @@
+import {
+  chaosCollectiblesCompletable,
+  chaosCollectibleTable,
+} from '@helpers/chaos/chaos-keys';
+import { chaosRouteChecks } from '@helpers/debug/analysis-chaos-routes';
+import { rngSeeded } from '@helpers/rng';
+import type { AnalysisCheck, AnalysisRunResult } from '@interfaces';
+
+const SEED_COUNT = 25;
+
+function seedCheck(seed: string): AnalysisCheck {
+  const table = chaosCollectibleTable(rngSeeded(seed));
+  const moved = Object.keys(table).length;
+  const completable = chaosCollectiblesCompletable(table);
+
+  return {
+    id: `seed:${seed}`,
+    label: seed,
+    status: !completable ? 'fail' : moved === 0 ? 'warning' : 'pass',
+    message: !completable
+      ? `Seed "${seed}" places a collectible where the run can't finish.`
+      : moved === 0
+        ? `Seed "${seed}" found no placement and fell back to the unshuffled game.`
+        : `Seed "${seed}" moves ${moved} collectible(s) and stays completable.`,
+  };
+}
+
+// The unshuffled game must solve, or the solver's view of gates and routes is wrong.
+function baseCheck(): AnalysisCheck {
+  const completable = chaosCollectiblesCompletable({});
+  return {
+    id: 'base',
+    label: 'Unshuffled',
+    status: completable ? 'pass' : 'fail',
+    message: completable
+      ? 'The unshuffled game is completable as the key solver sees it.'
+      : 'The key solver thinks the unshuffled game cannot be finished.',
+  };
+}
+
+export function runChaosAnalysis(): AnalysisRunResult {
+  const checks = [
+    ...chaosRouteChecks(),
+    baseCheck(),
+    ...Array.from({ length: SEED_COUNT }, (_, index) =>
+      seedCheck(`validate-${index}`),
+    ),
+  ];
+  const problems = checks.filter((check) => check.status !== 'pass').length;
+
+  return {
+    checks,
+    summary:
+      problems === 0
+        ? `Every solver route matches the travel code, and the unshuffled game and ${SEED_COUNT} chaos seeds are all completable.`
+        : `${problems} chaos check(s) need a look.`,
+  };
+}

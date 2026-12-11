@@ -97,6 +97,9 @@ export const EDICT_SCORE_MULTIPLIER_FLOOR = 0.1;
 // Chaos only swaps monsters, items and gear whose levels fall in the same band of this width.
 export const CHAOS_LEVEL_BAND = 10;
 
+// Tries per key placement pass, first keeping each key at or below what it opens, then without that preference.
+export const CHAOS_KEY_ATTEMPTS = 20;
+
 // Regional gear drops from monsters this many levels under to this many over the gear's level requirement.
 export const REGION_GEAR_DROP_LEVELS_BELOW = 2;
 export const REGION_GEAR_DROP_LEVELS_ABOVE = 5;

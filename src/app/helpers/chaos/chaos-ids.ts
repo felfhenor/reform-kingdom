@@ -45,3 +45,7 @@ export function chaosEquipment(id: EquipmentId): EquipmentId {
 export function chaosMonsterOrigin(id: MonsterId): MonsterId {
   return inverseOf(chaosState().monsters)[id] ?? id;
 }
+
+export function chaosCollectibleOrigin(id: CollectibleId): CollectibleId {
+  return inverseOf(chaosState().collectibles)[id] ?? id;
+}
