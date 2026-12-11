@@ -161,7 +161,7 @@ export function loseCurrency(state: GameState, percent: number): number {
   );
 }
 
-function wipeProtectedMaterialIds(): Set<ItemId | undefined> {
+export function currencyMaterialIds(): Set<ItemId | undefined> {
   return new Set([
     goldCoinId(),
     crimsonLucreId(),
@@ -177,7 +177,7 @@ export function loseRandomMaterials(
   materialSelectionPercent: number,
   rng: PRNG = rngDefault(),
 ): number {
-  const protectedIds = wipeProtectedMaterialIds();
+  const protectedIds = currencyMaterialIds();
   const candidates = (Object.keys(state.materials) as ItemId[]).filter(
     (id) => !protectedIds.has(id),
   );

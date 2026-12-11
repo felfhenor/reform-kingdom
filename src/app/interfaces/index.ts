@@ -7,6 +7,7 @@ export type * from './bestiary';
 export type * from './caravan-state';
 export type * from './caravan-state.ui';
 export type * from './difficulty-tier';
+export type * from './chaos';
 export type * from './character';
 export * from './collectible-source';
 export type * from './colosseum';
