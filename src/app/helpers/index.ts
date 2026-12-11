@@ -22,6 +22,7 @@ export * from './happening';
 export * from './hero';
 export * from './i18n';
 export * from './item';
+export * from './keybinds';
 export * from './kingdom';
 export * from './legacy';
 export * from './lore';

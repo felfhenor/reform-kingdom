@@ -534,7 +534,7 @@ buttonHeroTeachings:
 buttonIcons:
   gameIconLibrary: Game Icon Library
 buttonKingdomBack:
-  goBackBackspace: Go Back [BACKSPACE]
+  goBack: Go Back
 buttonQuit:
   quit: Quit
   quitReFormKingdom: Quit re:Form Kingdom?
@@ -847,28 +847,23 @@ modalTrainerVisit:
   hero: hero
   trainer: Trainer
 navbar:
-  world1: World [1]
   world: World
-  kingdom2: Kingdom [2]
   kingdom: Kingdom
-  heroes3: Heroes [3]
   heroes: Heroes
-  adventureLog4: Adventure Log [4]
   adventureLog: Adventure Log
   decree: Decree
-  decree5: Decree [5]
   rightClickToToggle: Right click to toggle auto-mode
   noActiveClauses: No active clauses.
   demo: Demo
   enterTown: Enter Town
-  tradeWithTheCaravan: Trade with the Caravan [T]
+  tradeWithTheCaravan: Trade with the Caravan
   trade: Trade
-  visitTheTrainerT: Visit the Trainer [T]
+  visitTheTrainer: Visit the Trainer
   visitTrainer: Visit Trainer
-  recenterOnHeroR: Recenter on Hero [R]
+  recenterOnHero: Recenter on Hero
   recenter: Recenter
-  goBackQ: Go Back [Q]
-  openMenuEsc: Open Menu [ESC]
+  goBack: Go Back
+  openMenu: Open Menu
   goBackToMain: Go Back to Main Menu?
   yesGoBack: Yes, Go Back
   noStayHere: No, Stay Here
@@ -876,8 +871,8 @@ navbar:
   resume: Resume
   quitToMainMenu: Quit to Main Menu
   switchView: Switch View
-  resumeGameSpace: Resume Game [SPACE]
-  pauseGameSpace: Pause Game [SPACE]
+  resumeGame: Resume Game
+  pauseGame: Pause Game
 optionWorkerMaterial:
   owned: 'Owned: {{ owned }}'
 optionWorkerNode:
@@ -1206,6 +1201,7 @@ panelOptions:
   ui: UI
   accessibility: Accessibility
   savefile: Savefile
+  controls: Controls
   misc: Misc
 panelOptionsAccessibility:
   visuals: Visuals
@@ -1741,11 +1737,11 @@ tooltipStatuseffect:
 tutorialOverlay:
   stepOf: Step {{ stepIndex }} of {{ totalSteps }}
   ignore: Ignore
-  clear: Clear
   ignoreThis: Ignore This
   skip: Skip
 numberPopup:
   done: Done
+  clear: Clear
 gamePlay:
   paused: Paused
 heroNames:
@@ -2222,6 +2218,10 @@ worldNodeType:
     Trainer: Trainers
     ExchangeNode: Exchanges
     TeleportNode: Teleports
+    CollectibleGate: Gates
+    RandomEvent: Random Events
+remembrance:
+  overall: Overall
 keybinds:
   unbound: Unbound
   pressKey: Press a key...
@@ -2252,10 +2252,6 @@ keybinds:
     alt: Alt
     shift: Shift
     meta: Meta
-    CollectibleGate: Gates
-    RandomEvent: Random Events
-remembrance:
-  overall: Overall
 kingdomNav:
   storage: Storage
   armory: Armory

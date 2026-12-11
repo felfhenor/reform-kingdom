@@ -33,7 +33,8 @@ export type MotionPreference = 'system' | 'reduced' | 'full';
 
 export type NotificationCategory = 'Error' | 'Success' | 'Warning';
 
-export type OptionsTab = 'UI' | 'Accessibility' | 'Savefile' | 'Misc' | 'Debug';
+export type OptionsTab =
+  'UI' | 'Accessibility' | 'Controls' | 'Savefile' | 'Misc' | 'Debug';
 
 export type GameOptions = Record<GameOption, boolean> & {
   masterVolume: number;

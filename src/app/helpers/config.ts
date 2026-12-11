@@ -392,6 +392,11 @@ export const DECREE_CLAUSE_CAP = 7;
 
 export const DECREE_REVEAL_LEVEL = 5;
 
+// Heroes
+
+export const HERO_COMBAT_ORDERS_REVEAL_LEVEL = 3;
+export const HERO_REGALIA_REVEAL_LEVEL = 15;
+
 // How often an in-progress clause checks whether a higher-priority one has become actionable.
 export const DECREE_PRIORITY_RECHECK_INTERVAL_TICKS = 5;
 

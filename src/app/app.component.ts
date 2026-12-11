@@ -28,6 +28,7 @@ import {
   FFTeleportOutletDirective,
 } from '@felfhenor/ui';
 import { isDemoBuild } from '@helpers/demo/demo';
+import { keybindsInit } from '@helpers/keybinds/keybind-catalog.ui';
 import { AnimationService } from '@services/animation.service';
 import { LoadingService } from '@services/loading.service';
 
@@ -64,6 +65,7 @@ export class AppComponent {
     if (isDemoBuild()) inject(Title).setTitle('re:Form Kingdom Demo');
 
     inject(FFFocusService);
+    keybindsInit();
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event: Event) => {
       if (!(event instanceof NavigationEnd)) return;
       this.isHomeRoute.set(event.urlAfterRedirects === '/');

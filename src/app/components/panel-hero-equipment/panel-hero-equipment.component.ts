@@ -28,6 +28,10 @@ import {
   FFTextNumberTweenComponent,
   TippyDirective,
 } from '@felfhenor/ui';
+import {
+  HERO_COMBAT_ORDERS_REVEAL_LEVEL,
+  HERO_REGALIA_REVEAL_LEVEL,
+} from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
   heroBurstSkillsModalOpen,
@@ -88,6 +92,9 @@ export class PanelHeroEquipmentComponent {
   public character = input.required<Character>();
 
   private regaliaUpdateSwal = viewChild<SwalComponent>('regaliaUpdateSwal');
+
+  protected readonly combatOrdersRevealLevel = HERO_COMBAT_ORDERS_REVEAL_LEVEL;
+  protected readonly regaliaRevealLevel = HERO_REGALIA_REVEAL_LEVEL;
 
   public isAtKingdomCurrently = computed(() => isPlayerAtKingdom());
   public teachingsUnlocked = computed(() => isAnyTrainerDiscovered());

@@ -30,6 +30,8 @@ import {
   FFIconComponent,
   FFInputPromptComponent,
   FFInputService,
+  ffKeybindOn,
+  FFKeybindSuffixPipe,
   ffModalClose,
   ffModalCloseTop,
   FFModalComponent,
@@ -65,6 +67,10 @@ import {
   worldCameraRecenter,
 } from '@helpers/engine/ui';
 import { t } from '@helpers/i18n/i18n';
+import {
+  KEYBIND_MENUS,
+  keybindMenuEnabled,
+} from '@helpers/keybinds/keybind-menus.ui';
 import { isFelDefeated } from '@helpers/lore/outro';
 import { isSetup } from '@helpers/setup';
 import { saveGameState } from '@helpers/state-game';
@@ -76,7 +82,7 @@ import {
   worldNodeTown,
   worldNodeTrainer,
 } from '@helpers/world-node/world-nodes';
-import type { GamePlayView, Icon } from '@interfaces';
+import type { GamePlayView } from '@interfaces';
 import { TPipe } from '@pipes/t.pipe';
 import { MetaService } from '@services/meta.service';
 import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
@@ -113,6 +119,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
     PanelDebugButtonsComponent,
     HideUntilLevelDirective,
     FFSpotlightTargetDirective,
+    FFKeybindSuffixPipe,
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
@@ -142,13 +149,6 @@ export class NavbarComponent {
   };
 
   protected clauseSummary = decreeClauseSummary;
-
-  public readonly panelConfigs: Array<{
-    name: string;
-    icon: Icon;
-    hotkey: string;
-    clickCb: () => void;
-  }> = [];
 
   public showPauseMenu = computed(() => ffModalIsOpen('pause-menu'));
   protected anyModalOpen = computed(() => ffModalHasAnyOpen());
@@ -195,6 +195,12 @@ export class NavbarComponent {
   });
 
   constructor() {
+    KEYBIND_MENUS.forEach((menu) =>
+      ffKeybindOn(menu.id, menu.open, {
+        enabled: () => keybindMenuEnabled(menu),
+      }),
+    );
+
     const viewCycle = {
       enabled: () => isSetup() && !ffModalHasAnyOpen(),
       label: () => t('navbar.switchView'),
@@ -212,6 +218,9 @@ export class NavbarComponent {
     ffGamepadOn('pause', () => this.togglePause(), {
       enabled: () => isSetup() && !ffModalHasAnyOpen(),
       label: () => (this.isPaused() ? t('gamepad.resume') : t('gamepad.pause')),
+    });
+    ffKeybindOn('leaveSetup', () => void this.leaveSwal()?.fire(), {
+      enabled: () => !isSetup(),
     });
     ffGamepadOn('back', () => void this.leaveSwal()?.fire(), {
       priority: FF_GAMEPAD_PRIORITY.page,

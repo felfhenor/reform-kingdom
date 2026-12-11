@@ -12,6 +12,7 @@ import {
   FFButtonComponent,
   FFCardPageComponent,
   FFModalCloseDirective,
+  FFPanelKeybindsComponent,
   FFTabDirective,
   FFTabsDirective,
   FFTriggerTabsDirective,
@@ -39,6 +40,7 @@ import { TPipe } from '@pipes/t.pipe';
     PanelOptionsUIComponent,
     FFButtonCloseComponent,
     FFModalCloseDirective,
+    FFPanelKeybindsComponent,
   ],
   templateUrl: './panel-options.component.html',
   styleUrl: './panel-options.component.scss',
@@ -53,6 +55,11 @@ export class PanelOptionsComponent extends OptionsBaseComponent {
     {
       name: t('panelOptions.accessibility'),
       link: 'Accessibility',
+      showIf: computed(() => true),
+    },
+    {
+      name: t('panelOptions.controls'),
+      link: 'Controls',
       showIf: computed(() => true),
     },
     {

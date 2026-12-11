@@ -12,6 +12,7 @@ import {
   ffGamepadOn,
   FFIconComponent,
   FFInputService,
+  FFKeybindSuffixPipe,
 } from '@felfhenor/ui';
 import { kingdomSubviewClear } from '@helpers/engine/ui';
 import { t } from '@helpers/i18n/i18n';
@@ -20,16 +21,18 @@ import { TPipe } from '@pipes/t.pipe';
 @Component({
   selector: 'app-button-kingdom-back',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TPipe, FFButtonComponent, FFIconComponent],
+  imports: [TPipe, FFButtonComponent, FFIconComponent, FFKeybindSuffixPipe],
   template: `
     <button
       class="btn btn-sm btn-neutral btn-outline text-neutral-content"
       [class.hidden]="isGamepadMode()"
-      [ffTooltip]="'buttonKingdomBack.goBackBackspace' | t"
-      [attr.aria-label]="'buttonKingdomBack.goBackBackspace' | t"
+      [ffTooltip]="
+        ('buttonKingdomBack.goBack' | t) + ('subpageBack' | ffKeybindSuffix)
+      "
+      [attr.aria-label]="'buttonKingdomBack.goBack' | t"
       (click)="back()"
       ffButton="ui-error"
-      ffHotkey="BACKSPACE"
+      ffKeybind="subpageBack"
     >
       <ff-icon name="tablerArrowLeft" class="text-lg" />
     </button>

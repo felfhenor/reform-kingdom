@@ -11,7 +11,10 @@ import {
   happeningAtSlot,
   happeningForcedAtSlot,
 } from '@helpers/happening/happening-slot';
-import { worldCurrentLocationState } from '@helpers/state-game';
+import {
+  worldCurrentLocationState,
+  worldPartyState,
+} from '@helpers/state-game';
 import { townMarkVisited } from '@helpers/town/town-visit';
 import { trainerMarkDiscovered } from '@helpers/trainer/trainer';
 import { worldNodeAtCurrentLocation } from '@helpers/world';
@@ -24,6 +27,7 @@ import {
 } from '@helpers/world-node/world-nodes';
 import type {
   CameraPosition,
+  Character,
   CharacterId,
   GamePlayView,
   HappeningContent,
@@ -106,6 +110,15 @@ export const heroesSelectedCharacterId = signal<CharacterId | undefined>(
 
 export function heroesSelectCharacter(characterId: CharacterId): void {
   heroesSelectedCharacterId.set(characterId);
+}
+
+// Falls back to the party leader when nothing (or a departed hero) is selected.
+export function heroesSelectedCharacter(): Character | undefined {
+  const party = worldPartyState();
+  return (
+    party.find((character) => character.id === heroesSelectedCharacterId()) ??
+    party[0]
+  );
 }
 
 export const heroesSubview = signal<HeroesSubview>('');

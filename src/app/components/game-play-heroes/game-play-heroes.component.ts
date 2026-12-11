@@ -14,7 +14,7 @@ import {
 import { gamepadBindHeroCycle } from '@helpers/engine/gamepad.ui';
 import {
   heroesSelectCharacter,
-  heroesSelectedCharacterId,
+  heroesSelectedCharacter,
   heroesSubview,
 } from '@helpers/engine/ui';
 import { optimizeHeroesEquipment } from '@helpers/hero/character-equipment.ui';
@@ -46,12 +46,7 @@ export class GamePlayHeroesComponent {
 
   public party = computed(() => worldPartyState());
 
-  public selectedCharacter = computed(
-    () =>
-      this.party().find(
-        (character) => character.id === heroesSelectedCharacterId(),
-      ) ?? this.party()[0],
-  );
+  public selectedCharacter = computed(() => heroesSelectedCharacter());
 
   public selectedCharacterId = computed(() => this.selectedCharacter()?.id);
 

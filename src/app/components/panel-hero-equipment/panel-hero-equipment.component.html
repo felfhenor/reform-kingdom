@@ -138,7 +138,7 @@
 
         <app-button-hero-combat-orders
           [characterId]="char.id"
-          [appHideUntilLevel]="3"
+          [appHideUntilLevel]="combatOrdersRevealLevel"
         />
 
         @if (teachingsUnlocked()) {
@@ -161,7 +161,7 @@
         <button
           type="button"
           class="btn btn-sm btn-neutral"
-          [appHideUntilLevel]="15"
+          [appHideUntilLevel]="regaliaRevealLevel"
           (click)="openRegalias()"
           ffButton="ui-click"
           [ffTooltip]="'panelHeroEquipment.viewStoredConfigurationsFor' | t"
