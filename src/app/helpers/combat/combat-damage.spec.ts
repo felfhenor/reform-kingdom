@@ -671,7 +671,11 @@ describe('combatApplySkillToTarget status effect resistance', () => {
     );
 
     expect(ally.statusEffects).toHaveLength(1);
-    expect(rngSucceedsChance).toHaveBeenNthCalledWith(1, 100);
+    expect(rngSucceedsChance).toHaveBeenNthCalledWith(
+      1,
+      100,
+      expect.anything(),
+    );
   });
 });
 
@@ -717,7 +721,7 @@ describe('combatApplySkillToTarget debuff potency', () => {
 
   it('leaves buffs untouched', () => {
     expect(castOn(haste).statusEffects).toHaveLength(0);
-    expect(rngSucceedsChance).toHaveBeenCalledWith(60);
+    expect(rngSucceedsChance).toHaveBeenCalledWith(60, expect.anything());
   });
 });
 

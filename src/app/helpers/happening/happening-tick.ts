@@ -28,6 +28,7 @@ import {
   happeningSpawn,
 } from '@helpers/happening/happening-spawn';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import { isPartyAtNode } from '@helpers/world';
 import type { HappeningContent, HappeningId } from '@interfaces';
@@ -114,7 +115,11 @@ function happeningsSpawnFirstVisitOn(
 
   let placed = 0;
   while (placed < HAPPENING_FIRST_VISIT_PICKS) {
-    const happening = rngChoiceWeighted(candidates, happeningRarityWeight);
+    const happening = rngChoiceWeighted(
+      candidates,
+      happeningRarityWeight,
+      rngRun('happening'),
+    );
     if (!happening) return;
 
     candidates = candidates.filter((other) => other !== happening);

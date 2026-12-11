@@ -4,6 +4,7 @@ import {
 } from '@helpers/combat/monster';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngShuffle } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   globalEffectSumsState,
   worldCurrentLocationState,
@@ -64,5 +65,5 @@ export function monsterSkillsForRun(
       skill.maxLevel >= level &&
       !known.includes(skill.skillId),
   );
-  return [...skills, ...rngShuffle(pool).slice(0, extra)];
+  return [...skills, ...rngShuffle(pool, rngRun('edict')).slice(0, extra)];
 }

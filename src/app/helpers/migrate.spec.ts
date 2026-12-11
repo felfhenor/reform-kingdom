@@ -278,7 +278,7 @@ describe('migrateGameState', () => {
     const defaults = defaultGameState();
     expect(migrated.discoveredTrainers).toEqual(defaults.discoveredTrainers);
     expect(migrated.chaos).toEqual(defaults.chaos);
-    expect(migrated.meta.seed).toBe('');
+    expect(migrated.meta.seed).toMatch(/^[A-Z2-9]{8}$/);
     expect(migrated.workers).toEqual(defaults.workers);
     expect(migrated.world.autoMode).toEqual(defaults.world.autoMode);
   });

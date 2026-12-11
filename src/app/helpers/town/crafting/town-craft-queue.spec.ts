@@ -330,7 +330,7 @@ describe('townCraftProcessTick - queueing new crafts', () => {
     pickReturns(swordRecipe);
 
     processTick();
-    expect(rngSucceedsChance).toHaveBeenCalledWith(42);
+    expect(rngSucceedsChance).toHaveBeenCalledWith(42, expect.anything());
     expect(town().craftQueue).toHaveLength(2);
 
     vi.mocked(rngSucceedsChance).mockReturnValue(false);

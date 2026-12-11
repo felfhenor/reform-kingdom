@@ -1,6 +1,7 @@
 import { SPECIALTY_RECIPE_WEIGHT } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { isRecipeCraftableByTown } from '@helpers/town/crafting/town-craft-eligibility';
 import { townSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
@@ -58,8 +59,10 @@ export function townPickRecipeToQueue(
   );
   if (eligible.length === 0) return undefined;
 
-  const recipe = rngChoiceWeighted(eligible, (r) =>
-    recipeWeight(r, town, priorityMap),
+  const recipe = rngChoiceWeighted(
+    eligible,
+    (r) => recipeWeight(r, town, priorityMap),
+    rngRun('town'),
   );
   if (!recipe) return undefined;
 

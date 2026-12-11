@@ -22,6 +22,7 @@ import {
 } from '@helpers/item/loot';
 import { armoryOverflowCapForState } from '@helpers/kingdom/armory-global-effects';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { isPartyAtNode } from '@helpers/world';
 import {
   stateCanAffordCost,
@@ -190,7 +191,11 @@ export function applyHappeningChoice(
 
   const result =
     forcedResultIndex === undefined
-      ? rngChoiceWeighted(option.results, (r) => r.weight)
+      ? rngChoiceWeighted(
+          option.results,
+          (r) => r.weight,
+          rngRun('happeningChoice'),
+        )
       : option.results[forcedResultIndex];
   if (!result) return { outcome: 'invalid', drops: [], removedSlots: [] };
 

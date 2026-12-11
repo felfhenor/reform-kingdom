@@ -3,6 +3,7 @@ import { characterJobAbilityValue } from '@helpers/hero/job-ability';
 import { skillEpCost } from '@helpers/hero/skill';
 import { characterCombatStatBonusTotals } from '@helpers/item/equipment';
 import { rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type { Character } from '@interfaces/character';
 import type {
   Combatant,
@@ -46,7 +47,7 @@ export function combatCombatantCombatStatSucceedsChance(
   combatant: Combatant,
   stat: keyof CombatStatBlock,
 ) {
-  return rngSucceedsChance(combatant.combatStats[stat]);
+  return rngSucceedsChance(combatant.combatStats[stat], rngRun('combat'));
 }
 
 // Combats saved before this stat existed have no value for it.

@@ -19,6 +19,7 @@ import { t } from '@helpers/i18n/i18n';
 import { contentNameById } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   globalEffectSumsState,
   tradeskillsState,
@@ -252,7 +253,7 @@ export function tradeskillRollCraftXp(
 ): void {
   if (recipe.tradeskillXP <= 0) return;
   const chance = craftXpChance(recipe, tradeskillBuilding(tradeskill).level);
-  if (rngSucceedsChance(chance))
+  if (rngSucceedsChance(chance, rngRun('crafting')))
     tradeskillGainXp(tradeskill, recipe.tradeskillXP);
 }
 

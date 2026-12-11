@@ -9,6 +9,7 @@ import {
 } from '@helpers/item/equipment-home-map';
 import { materialCostDemand } from '@helpers/item/material-cost-demand';
 import { rngChoice, rngChoiceWeighted, rngNumberRange } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { globalEffectSumsState } from '@helpers/state-game';
 import type {
   CraftedMaterialHome,
@@ -23,7 +24,9 @@ import { clamp, mean } from 'es-toolkit/compat';
 // One roll per kill, not one row per piece, so the chance and any drop bonus apply once.
 function rollsRegionDrop(baseChance: number, bonus: number): boolean {
   if (baseChance <= 0) return false;
-  return rngNumberRange(0, 99) < clamp(baseChance + bonus, 0, 100);
+  return (
+    rngNumberRange(0, 99, rngRun('loot')) < clamp(baseChance + bonus, 0, 100)
+  );
 }
 
 export function regionGearCandidates(
@@ -48,7 +51,12 @@ export function rollRegionGearDrop(
   const candidates = regionGearCandidates(mapName, level);
   if (candidates.length === 0) return [];
 
-  return [{ kind: 'Equipment', equipmentId: rngChoice(candidates).id }];
+  return [
+    {
+      kind: 'Equipment',
+      equipmentId: rngChoice(candidates, rngRun('loot')).id,
+    },
+  ];
 }
 
 // No upper bound, so an overleveled party can still finish a late upgrade.
@@ -94,6 +102,7 @@ export function rollRegionMaterialDrop(
   const picked = rngChoiceWeighted(
     candidates,
     (home) => weights.get(home.item.id) ?? 1,
+    rngRun('loot'),
   );
   if (!picked) return [];
 

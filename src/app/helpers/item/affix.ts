@@ -2,6 +2,7 @@ import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type {
   AffixContent,
   AffixEffect,
@@ -84,6 +85,7 @@ function rollCurseAffix(content: EquipmentContent): AffixContent | undefined {
       (affix) => affix.family === CURSE_AFFIX_FAMILY,
     ),
     (affix) => affixRollWeight(affix, false),
+    rngRun('loot'),
   );
 }
 
@@ -141,8 +143,10 @@ function rollAffixIdsOnto(
         !rolledFamilies.has(affix.family) &&
         !(hasRolledSuffix && affix.position === 'Suffix'),
     );
-    const picked = rngChoiceWeighted(eligible, (affix) =>
-      affixRollWeight(affix, isReforge),
+    const picked = rngChoiceWeighted(
+      eligible,
+      (affix) => affixRollWeight(affix, isReforge),
+      rngRun('loot'),
     );
     if (!picked) break;
 

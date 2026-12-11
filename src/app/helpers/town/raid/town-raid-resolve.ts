@@ -25,6 +25,7 @@ import { resolveRewardDisplay } from '@helpers/item/item-preview';
 import { combatDropChanceBonus, rollDroppedRewards } from '@helpers/item/loot';
 import { percentOf } from '@helpers/math';
 import { rngNumberRange, rngShuffle } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   updateGamestate,
   worldCurrentLocationState,
@@ -108,8 +109,11 @@ function stealTownStock(
     1,
     percentOf(townShopItemCap(townId), RAID_LOSS_STOCK_MAX_STEAL_PERCENT),
   );
-  const stolenCount = Math.min(stock.length, rngNumberRange(1, maxSlots));
-  const stolenEntries = rngShuffle(stock).slice(0, stolenCount);
+  const stolenCount = Math.min(
+    stock.length,
+    rngNumberRange(1, maxSlots, rngRun('raid')),
+  );
+  const stolenEntries = rngShuffle(stock, rngRun('raid')).slice(0, stolenCount);
 
   town.stock = town.stock.filter((entry) => !stolenEntries.includes(entry));
 

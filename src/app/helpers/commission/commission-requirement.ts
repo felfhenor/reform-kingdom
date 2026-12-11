@@ -5,6 +5,7 @@ import { isRecipeCraftable, recipesProducing } from '@helpers/crafting/recipes';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { armoryGet } from '@helpers/kingdom/armory';
 import { rngNumberRange } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { townReputationTierValueResolve } from '@helpers/town/reputation/town-reputation-tier-value';
 import { allGatherableMaterialIds } from '@helpers/world-node/world-node-gathering';
 import type {
@@ -100,8 +101,11 @@ export function rollCommissionRequirements(
 
   return offer.requirements.map((requirement) => {
     const quantity = Math.round(
-      rngNumberRange(requirement.quantityMin, requirement.quantityMax) *
-        multiplier,
+      rngNumberRange(
+        requirement.quantityMin,
+        requirement.quantityMax,
+        rngRun('commission'),
+      ) * multiplier,
     );
 
     if ('equipmentId' in requirement) {

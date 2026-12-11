@@ -1,6 +1,8 @@
 import { chaosMonster } from '@helpers/chaos/chaos-ids';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import { rngChoice } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { worldTownsState } from '@helpers/state-game';
 import { townGuardiansForCurrentReputation } from '@helpers/town/town-guardian';
 import type {
@@ -13,7 +15,6 @@ import type {
   TownRaidCombatantRow,
   TownRaidTelegraph,
 } from '@interfaces';
-import { sample } from 'es-toolkit/compat';
 
 // Undefined = no raid currently pending for this town.
 export function townRaidTelegraph(
@@ -55,7 +56,7 @@ export function raidAssaulterMonsterIds(
   if (assaulter.monsterIds.length === 0) return [];
 
   return Array.from({ length: assaulter.numMonsters }, () =>
-    chaosMonster(sample(assaulter.monsterIds) as MonsterId),
+    chaosMonster(rngChoice(assaulter.monsterIds, rngRun('raid'))),
   );
 }
 

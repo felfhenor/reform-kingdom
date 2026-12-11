@@ -207,6 +207,7 @@ describe('rollAffixIds', () => {
       2,
       [agilityPrefixAffix],
       expect.any(Function),
+      expect.anything(),
     );
   });
 
@@ -231,6 +232,7 @@ describe('rollAffixIds', () => {
       2,
       [agilityPrefixAffix],
       expect.any(Function),
+      expect.anything(),
     );
   });
 });

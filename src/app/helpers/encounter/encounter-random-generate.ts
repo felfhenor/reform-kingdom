@@ -1,5 +1,6 @@
 import { creaturePoolForRun } from '@helpers/chaos/chaos-rows';
 import { rngChoiceWeighted, rngNumberRange } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type {
   EncounterFightMonster,
   EncounterRandomContent,
@@ -23,6 +24,7 @@ function rollFightMonster(
   const picked = rngChoiceWeighted(
     creaturePoolForRun(content.creaturePool),
     (m) => m.weight,
+    rngRun('encounter'),
   );
   return { monsterId: picked?.monsterId ?? ('UNKNOWN' as MonsterId) };
 }
@@ -52,6 +54,7 @@ export function generateEncounterRandomFights(
   const fightCount = rngNumberRange(
     content.encounterRange.min,
     content.encounterRange.max,
+    rngRun('encounter'),
   );
 
   return Array.from({ length: fightCount }, (_, i) =>

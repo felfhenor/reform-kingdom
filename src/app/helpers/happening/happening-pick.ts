@@ -7,6 +7,7 @@ import {
 import { happeningSlotTags } from '@helpers/happening/happening-slot';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   worldNodeByName,
   worldNodesOfType,
@@ -150,8 +151,10 @@ export function happeningSpreadSlotPick(
   free: WorldNodeEntry[],
   occupied: WorldNodeEntry[],
 ): WorldNodeEntry | undefined {
-  return rngChoiceWeighted(free, (slot) =>
-    occupied.length === 0 ? 1 : nearestDistance(slot, occupied),
+  return rngChoiceWeighted(
+    free,
+    (slot) => (occupied.length === 0 ? 1 : nearestDistance(slot, occupied)),
+    rngRun('happening'),
   );
 }
 
@@ -200,7 +203,7 @@ export function happeningSlotPick(
   blocked: Set<string>,
 ): WorldNodeEntry | undefined {
   const maps = happeningPlaceableMaps(state, happening, blocked);
-  const mapName = rngChoiceWeighted(maps, () => 1);
+  const mapName = rngChoiceWeighted(maps, () => 1, rngRun('happening'));
   return mapName
     ? happeningSlotPickOnMap(state, happening, mapName, blocked)
     : undefined;
@@ -218,9 +221,11 @@ export function happeningTimedPick(
   const tier = rngChoiceWeighted(
     tiers,
     (rarity) => HAPPENING_RARITY_WEIGHTS[rarity],
+    rngRun('happening'),
   );
   return rngChoiceWeighted(
     candidates.filter((happening) => happening.rarity === tier),
     () => 1,
+    rngRun('happening'),
   );
 }

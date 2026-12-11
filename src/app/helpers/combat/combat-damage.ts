@@ -29,6 +29,7 @@ import {
 } from '@helpers/hero/skill';
 import { t } from '@helpers/i18n/i18n';
 import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
+import { rngRun } from '@helpers/rng-run';
 import { runStatsRecordHit } from '@helpers/run-stats/run-stats-combat';
 import type {
   Combat,
@@ -116,7 +117,7 @@ function combatTargetDodges(
 ): boolean {
   if (
     !techniqueHasAttribute(technique, 'AllowLuckDodge') ||
-    !luckRollSucceeds(target.totalStats.Luck)
+    !luckRollSucceeds(target.totalStats.Luck, rngRun('combat'))
   ) {
     return false;
   }
@@ -150,7 +151,7 @@ function combatTechniqueHit(
   const isCriticalHit =
     baseDamage > 0 &&
     techniqueHasAttribute(technique, 'DamagesTarget') &&
-    luckRollSucceeds(combatant.totalStats.Luck);
+    luckRollSucceeds(combatant.totalStats.Luck, rngRun('combat'));
 
   let damage = 0;
   let retaliationDamage = 0;

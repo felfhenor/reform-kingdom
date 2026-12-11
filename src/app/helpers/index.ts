@@ -34,6 +34,7 @@ export * from './pathfinding';
 export * from './pixi';
 export * from './remembrance';
 export * from './rng';
+export * from './rng-run';
 export * from './rumor';
 export * from './run-stats';
 export * from './savefile';

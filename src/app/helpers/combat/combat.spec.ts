@@ -623,7 +623,7 @@ describe('combatantTakeTurn targeting', () => {
 
     combatantTakeTurn(buildCombat(), caster());
     expect(combatApplySkillToTarget).not.toHaveBeenCalled();
-    expect(rngSucceedsChance).toHaveBeenCalledWith(70);
+    expect(rngSucceedsChance).toHaveBeenCalledWith(70, expect.anything());
 
     vi.mocked(rngSucceedsChance).mockReturnValue(true);
     combatantTakeTurn(buildCombat(), caster());

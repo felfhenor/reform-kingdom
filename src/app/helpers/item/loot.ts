@@ -8,6 +8,7 @@ import { newEquipmentItem } from '@helpers/item/equipment';
 import { applyMaterialIncome } from '@helpers/item/materials';
 import { addArmoryItems } from '@helpers/kingdom/armory';
 import { rngNumberRange } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { globalEffectSumsState } from '@helpers/state-game';
 import { defaultWorkerState } from '@helpers/worker/worker-progression';
 import type {
@@ -67,7 +68,7 @@ function resolveDrop(
   bonus: DropChanceBonus,
 ): ResolvedDrop | undefined {
   const chance = clamp(drop.chance + (bonus[drop.kind] ?? 0), 0, 100);
-  const shouldDrop = rngNumberRange(0, 99) < chance;
+  const shouldDrop = rngNumberRange(0, 99, rngRun('loot')) < chance;
   if (!shouldDrop) return undefined;
 
   switch (drop.kind) {
@@ -81,7 +82,7 @@ function resolveDrop(
       return { workerId: drop.workerId, kind: 'Worker' };
     case 'Item': {
       const range = rangeAtLevel(drop, level);
-      const quantity = rngNumberRange(range.min, range.max);
+      const quantity = rngNumberRange(range.min, range.max, rngRun('loot'));
       if (quantity <= 0) return undefined;
       return { itemId: drop.itemId, quantity, kind: 'Item' };
     }

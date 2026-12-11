@@ -6,6 +6,7 @@ import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { recipeResultQuantity } from '@helpers/crafting/recipe-result';
 import { newEquipmentItem } from '@helpers/item/equipment';
 import { rngSucceedsChance, rngUuid } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { updateGamestate } from '@helpers/state-game';
 import { townPickRecipeToQueue } from '@helpers/town/crafting/town-craft-pick';
 import { resetTownSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
@@ -134,7 +135,7 @@ function processExistingQueue(state: GameState, town: TownContent): void {
 function shouldAttemptQueue(town: TownContent, queueLength: number): boolean {
   if (queueLength === 0) return true;
   if (queueLength < town.crafting.craftingChanceItemThreshold) return true;
-  return rngSucceedsChance(town.crafting.craftingChanceOnTick);
+  return rngSucceedsChance(town.crafting.craftingChanceOnTick, rngRun('town'));
 }
 
 function consumeRecipeRequirements(

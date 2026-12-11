@@ -25,6 +25,7 @@ import { skillTechniqueNumTargets } from '@helpers/hero/skill';
 import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type {
   Combat,
   Combatant,
@@ -42,7 +43,9 @@ function combatTechniqueMisses(
     return true;
   }
 
-  return tech.accuracy < 100 && !rngSucceedsChance(tech.accuracy);
+  return (
+    tech.accuracy < 100 && !rngSucceedsChance(tech.accuracy, rngRun('combat'))
+  );
 }
 
 export function combatantUseSkill(

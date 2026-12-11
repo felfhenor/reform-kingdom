@@ -13,6 +13,7 @@ import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngShuffle } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   globalEffectSumsState,
   runStatsState,
@@ -162,7 +163,10 @@ export function combatManualPick(
 
   const everyone = [...combat.heroes, ...combat.helpers, ...combat.guardians];
   const target = everyone.find((c) => c.id === action.targetId);
-  const others = rngShuffle(everyone.filter((c) => c !== target));
+  const others = rngShuffle(
+    everyone.filter((c) => c !== target),
+    rngRun('combat'),
+  );
   return {
     skill,
     targetMode: 'MatchingEnemies',

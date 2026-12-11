@@ -14,6 +14,7 @@ import {
 } from '@helpers/hero/skill';
 import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 import { rngChoice } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type {
   Combat,
   Combatant,
@@ -176,7 +177,7 @@ export function pickSkillFromCombatOrders(
 
     if (clause.action.type === 'RandomSkill') {
       if (availableSkills.length === 0) return undefined;
-      return { skill: rngChoice(availableSkills) };
+      return { skill: rngChoice(availableSkills, rngRun('combat')) };
     }
 
     const skill = resolveFamilyToSkill(clause.action.family, availableSkills);

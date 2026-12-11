@@ -47,6 +47,8 @@ import {
 import { pruneInvalidLootFilters } from '@helpers/kingdom/loot-filter';
 import { getMap } from '@helpers/maps';
 import { repairUnwalkableCurrentLocation } from '@helpers/pathfinding/pathfinding';
+import { rngSeedCode } from '@helpers/rng';
+import { rngRunReset } from '@helpers/rng-run';
 import { runStatsBackfillTracking } from '@helpers/run-stats/run-stats';
 import {
   gamestate,
@@ -182,6 +184,7 @@ export function migrateGameState() {
   const newState = merge(defaultGameState(), remappedState);
   // Repaired before going live: pity pruning reads completion rewards through it.
   newState.chaos = pruneInvalidChaos(newState.chaos);
+  newState.meta.seed ||= rngSeedCode();
 
   // Validators below read live slices an older save may lack, and sums that may predate fields they need.
   setMigratingLiveState(newState);
@@ -378,6 +381,7 @@ export function migrateGameState() {
   recomputeGlobalEffectSums(newState);
 
   setGameState(newState);
+  rngRunReset();
   gamestateTickStart();
   gamestateTickEnd();
   saveGameState();

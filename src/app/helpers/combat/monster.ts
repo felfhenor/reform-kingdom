@@ -9,6 +9,7 @@ import { getEntry } from '@helpers/content/content';
 import { rangeAtLevel } from '@helpers/engine/leveled-range';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { rngNumberRange } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type {
   EncounterFightMonster,
   MonsterContent,
@@ -55,7 +56,7 @@ export function monsterXpReward(
   level: number,
 ): number {
   const range = rangeAtLevel(monster.xp, level);
-  return rngNumberRange(range.min, range.max);
+  return rngNumberRange(range.min, range.max, rngRun('loot'));
 }
 
 export function xpForOverLevel(

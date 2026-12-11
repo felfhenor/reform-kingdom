@@ -5,6 +5,7 @@ import {
 import { mostRecentCommissionResetAt } from '@helpers/commission/commission-reset';
 import { getEntry } from '@helpers/content/content';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { updateGamestate, worldCommissionsState } from '@helpers/state-game';
 import {
   worldNodeCaravan,
@@ -39,6 +40,7 @@ function rollCommissionOffer(
   return rngChoiceWeighted(
     others.length > 0 ? others : eligible,
     (s) => s.weight,
+    rngRun('commission'),
   )?.offer;
 }
 

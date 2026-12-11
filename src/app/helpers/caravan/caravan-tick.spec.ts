@@ -98,7 +98,6 @@ function rerolled(): CaravanNodeState {
 afterEach(() => vi.restoreAllMocks());
 
 beforeEach(() => {
-  vi.spyOn(Math, 'random').mockReturnValue(0);
   seedWorldNodes([
     { name: caravan.name, type: 'CaravanNode', x: 1 },
     { name: 'Nowhere Caravan', type: 'CaravanNode', x: 2 },
@@ -107,7 +106,6 @@ beforeEach(() => {
 
 describe('caravanWeightedSample', () => {
   it('picks up to `count` distinct items, stopping when nothing has weight', () => {
-    vi.mocked(Math.random).mockRestore();
     const items = [1, 2, 3, 4].map((id) => ({ id, weight: 1 }));
 
     const picked = caravanWeightedSample(items, 2);

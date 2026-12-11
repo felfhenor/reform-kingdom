@@ -4,6 +4,7 @@ import { contentName } from '@helpers/i18n/i18n-content';
 import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoice } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { worldPartyState } from '@helpers/state-game';
 import { characterAllTeachingIds } from '@helpers/trainer/trainer-teaching';
 import { isWorldMapVisited } from '@helpers/world-node/world-map-discovery';
@@ -61,7 +62,7 @@ export function rumorsHearable(): RumorContent[] {
 
 export function rumorPickHearable(): RumorContent | undefined {
   const rumors = rumorsHearable();
-  return rumors.length === 0 ? undefined : rngChoice(rumors);
+  return rumors.length === 0 ? undefined : rngChoice(rumors, rngRun('rumor'));
 }
 
 export function rumorNodeName(rumor: RumorContent): string | undefined {

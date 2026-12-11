@@ -5,6 +5,8 @@ import { caravanTradesForRun } from '@helpers/chaos/chaos-rows';
 import { ACTIVE_TRADE_COUNT } from '@helpers/config';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { newCurseFreeEquipmentItem } from '@helpers/item/equipment';
+import { rngChoice, rngUniform } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   globalEffectSumsState,
   updateGamestate,
@@ -33,7 +35,6 @@ function isDueForRegeneration(
 }
 
 // Picks a weighted-random sample of up to `count` items without replacement.
-// Exported for unit testing - pure aside from `Math.random()`.
 export function caravanWeightedSample<T extends { weight: number }>(
   items: T[],
   count: number,
@@ -45,7 +46,7 @@ export function caravanWeightedSample<T extends { weight: number }>(
     const totalWeight = sumBy(pool, (item) => item.weight);
     if (totalWeight <= 0) break;
 
-    let roll = Math.random() * totalWeight;
+    let roll = rngUniform(rngRun('caravan')) * totalWeight;
     const index = pool.findIndex((item) => (roll -= item.weight) <= 0);
 
     picked.push(...pool.splice(index === -1 ? pool.length - 1 : index, 1));
@@ -71,7 +72,7 @@ function pickTrader(
     (trader) => trader.id !== previousTraderId,
   );
   const pool = candidates.length > 0 ? candidates : eligible;
-  return pool[Math.floor(Math.random() * pool.length)];
+  return rngChoice(pool, rngRun('caravan'));
 }
 
 // A one-time sell is retired from the rotation once owned.

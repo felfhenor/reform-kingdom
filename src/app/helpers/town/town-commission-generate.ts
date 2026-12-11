@@ -6,6 +6,7 @@ import { TOWN_COMMISSION_TICK_INTERVAL } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { rngChoiceWeighted, rngUuid } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { globalEffectSumsState, updateGamestate } from '@helpers/state-game';
 import { townSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
@@ -167,6 +168,7 @@ function addOneRolledCommission(
         o.offer,
         o.weight,
       ),
+    rngRun('commission'),
   );
   if (!picked) return;
 

@@ -766,7 +766,7 @@ describe('Fortunate Finds on monster gather drops', () => {
 
     winFight();
 
-    expect(luckRollSucceeds).toHaveBeenCalledWith(30);
+    expect(luckRollSucceeds).toHaveBeenCalledWith(30, expect.anything());
     expect(gamestate().materials[stoneId]?.quantity).toBe(4);
     expect(gamestate().materials[oreId]?.quantity).toBe(3);
     expect(logMessages().join()).toContain('Ada');

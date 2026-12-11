@@ -48,6 +48,7 @@ import {
 import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   runStatsCombatBegin,
   runStatsCombatFlush,
@@ -173,7 +174,9 @@ export function combatantStartTurn(
   combatant: Combatant,
 ): CombatTurnStart {
   if (combatantIsDead(combatant)) {
-    if (rngSucceedsChance(combatant.combatStats.reviveChance)) {
+    if (
+      rngSucceedsChance(combatant.combatStats.reviveChance, rngRun('combat'))
+    ) {
       combatMessageLog(
         combat,
         t('combat.hasSprungToLife', {

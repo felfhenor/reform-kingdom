@@ -57,6 +57,7 @@ import {
 } from '@helpers/item/region-gear-drop';
 import { monsterRecordKill } from '@helpers/kingdom/bestiary';
 import { founderWhisperLog } from '@helpers/lore/founder-whisper';
+import { rngRun } from '@helpers/rng-run';
 import {
   runStatsFightHeroIds,
   runStatsRecordFightEnd,
@@ -457,6 +458,7 @@ function combatApplyWipeLosses(combat: Combat): void {
         state,
         sums.wipeMaterialPercent,
         sums.wipeMaterialSelectionPercent,
+        rngRun('loot'),
       );
     }
     return state;

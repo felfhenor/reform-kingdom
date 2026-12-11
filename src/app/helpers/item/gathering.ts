@@ -14,6 +14,7 @@ import { t } from '@helpers/i18n/i18n';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
 import { addMaterial } from '@helpers/item/materials';
 import { rngChoiceWeighted, rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   globalEffectSumsState,
   updateGamestate,
@@ -94,6 +95,7 @@ export function gatheringRollResult(
   return rngChoiceWeighted(
     gatheringResultsAtLevel(gathering, level),
     (result) => result.chance,
+    rngRun('gathering'),
   );
 }
 
@@ -156,13 +158,17 @@ function partyGatherYieldBonus(tradeskillIds: TradeskillId[]): number {
 // Shrine buff strength can scale the counts into fractions, so the remainder is rolled as a chance of one more.
 export function gatheringBonusItems(): number {
   const sums = globalEffectSumsState();
-  const rolled = rngSucceedsChance(sums.gatheringItemDropRateBoost)
+  const rolled = rngSucceedsChance(
+    sums.gatheringItemDropRateBoost,
+    rngRun('gathering'),
+  )
     ? sums.gatheringItemDropAmountBoost
     : 0;
   const total = sums.gatheringItemFlatBoost + rolled;
   const whole = Math.floor(total);
   const remainder = total - whole;
-  return remainder > 0 && rngSucceedsChance(remainder * 100)
+  return remainder > 0 &&
+    rngSucceedsChance(remainder * 100, rngRun('gathering'))
     ? whole + 1
     : whole;
 }
@@ -217,7 +223,9 @@ function grantGatherItems(
 // Only GatherYieldLuck can double a haul - one roll, at the best Luck x value in the party.
 export function gatherLuckyHauler(): Character | undefined {
   const lucky = jobAbilityHighest('GatherYieldLuck');
-  return lucky && luckRollSucceeds(lucky.amount) ? lucky.character : undefined;
+  return lucky && luckRollSucceeds(lucky.amount, rngRun('gathering'))
+    ? lucky.character
+    : undefined;
 }
 
 export function gatherLuckyHaulMessage(character: Character): string {

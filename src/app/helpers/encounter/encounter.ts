@@ -6,6 +6,7 @@ import { encounterFightMonsterIsGuaranteed } from '@helpers/combat/monster';
 import { getEntry } from '@helpers/content/content';
 import { t } from '@helpers/i18n/i18n';
 import { rngNumberRange, rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { updateGamestate, worldPartyState } from '@helpers/state-game';
 import type {
   Character,
@@ -34,13 +35,18 @@ export function encounterCreateFightCombat(
     .filter(
       (entry) =>
         encounterFightMonsterIsGuaranteed(entry) ||
-        rngSucceedsChance(entry.chance ?? 100),
+        rngSucceedsChance(entry.chance ?? 100, rngRun('encounter')),
     )
     .map((entry) => getEntry<MonsterContent>(entry.monsterId))
     .filter((monster): monster is MonsterContent => !!monster);
 
   const encounterLevel =
-    level ?? rngNumberRange(encounter.levelRange.min, encounter.levelRange.max);
+    level ??
+    rngNumberRange(
+      encounter.levelRange.min,
+      encounter.levelRange.max,
+      rngRun('encounter'),
+    );
 
   return {
     ...combatCreateForEncounter(party, monsters, encounterLevel, locationName),

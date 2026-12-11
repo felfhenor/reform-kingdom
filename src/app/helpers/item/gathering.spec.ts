@@ -336,7 +336,7 @@ describe('gatheringProcessTick', () => {
       inTick(gatheringProcessTick);
 
       expect(luckRollSucceeds).toHaveBeenCalledTimes(1);
-      expect(luckRollSucceeds).toHaveBeenCalledWith(40);
+      expect(luckRollSucceeds).toHaveBeenCalledWith(40, expect.anything());
       expect(material(woodId)).toBe(4);
       expect(combatLog()[0].message).toBe(
         t('gathering.sLuckDoubledThe', { name: 'Bram' }),
@@ -437,7 +437,7 @@ describe('gatheringProcessTick', () => {
 
     inTick(gatheringProcessTick);
 
-    expect(rngSucceedsChance).toHaveBeenCalledWith(20);
+    expect(rngSucceedsChance).toHaveBeenCalledWith(20, expect.anything());
     expect(material(woodId)).toBe(5);
     expect(material(stickId)).toBe(1);
   });
@@ -464,7 +464,7 @@ describe('gatheringBonusItems', () => {
     vi.mocked(rngSucceedsChance).mockReturnValueOnce(false);
 
     expect(gatheringBonusItems()).toBe(4);
-    expect(rngSucceedsChance).toHaveBeenLastCalledWith(50);
+    expect(rngSucceedsChance).toHaveBeenLastCalledWith(50, expect.anything());
 
     vi.mocked(rngSucceedsChance).mockReturnValue(true);
     expect(gatheringBonusItems()).toBe(5);

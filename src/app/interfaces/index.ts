@@ -138,3 +138,4 @@ export type * from './workshop.ui';
 export type * from './world-node-improvement.ui';
 export type * from './world-nodes';
 export type * from './world-nodes.ui';
+export type * from './rng';

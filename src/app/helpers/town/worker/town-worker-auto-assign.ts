@@ -1,5 +1,6 @@
 import { getEntry } from '@helpers/content/content';
 import { rngChoiceWeighted } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import { townSpecialtyPriority } from '@helpers/town/crafting/town-craft-priority-state';
 import {
   townItemPriorityMap,
@@ -149,7 +150,11 @@ export function townPickGatherAssignment(
   level: number,
 ): TownWorkerAssignment | undefined {
   const candidates = candidateAssignments(town, workerId, level);
-  const picked = rngChoiceWeighted(candidates, (candidate) => candidate.weight);
+  const picked = rngChoiceWeighted(
+    candidates,
+    (candidate) => candidate.weight,
+    rngRun('worker'),
+  );
   return picked
     ? { nodeName: picked.nodeName, itemId: picked.itemId }
     : undefined;

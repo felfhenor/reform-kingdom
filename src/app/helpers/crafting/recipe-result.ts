@@ -1,4 +1,5 @@
 import { rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type { RecipeContent } from '@interfaces';
 
 export function recipeResultQuantity(recipe: RecipeContent): number {
@@ -8,5 +9,5 @@ export function recipeResultQuantity(recipe: RecipeContent): number {
 // A result with a `chance` can whiff entirely, producing nothing.
 export function recipeResultRollSucceeds(recipe: RecipeContent): boolean {
   const { chance } = recipe.result;
-  return chance === undefined || rngSucceedsChance(chance);
+  return chance === undefined || rngSucceedsChance(chance, rngRun('crafting'));
 }

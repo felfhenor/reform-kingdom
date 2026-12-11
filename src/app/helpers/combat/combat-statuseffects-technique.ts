@@ -16,6 +16,7 @@ import {
 import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { rngSucceedsChance } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import {
   runStatsCreditHeroId,
   runStatsRecordStatusApplied,
@@ -59,7 +60,8 @@ function combatTargetResistsStatusEffect(
   if (effect.effectType === 'Buff') return false;
 
   const tagResistance = statusEffectTagResistance(target, effect.tags);
-  if (tagResistance <= 0 || !rngSucceedsChance(tagResistance)) return false;
+  if (tagResistance <= 0 || !rngSucceedsChance(tagResistance, rngRun('combat')))
+    return false;
 
   combatMessageLog(
     combat,
@@ -86,7 +88,12 @@ export function combatTryApplyTechniqueStatusEffect(
   const potency = combatantDebuffPotency(caster, effect);
   const chance =
     skillTechniqueStatusEffectChance(skill, application) + potency.chance;
-  if (!rngSucceedsChance(statusEffectLandChance(chance, effect, target))) {
+  if (
+    !rngSucceedsChance(
+      statusEffectLandChance(chance, effect, target),
+      rngRun('combat'),
+    )
+  ) {
     return;
   }
   if (combatTargetResistsStatusEffect(combat, target, effect)) return;

@@ -200,7 +200,7 @@ export type GameStateMeta = {
   isSetup: boolean;
   isPaused: boolean;
   createdAt: number;
-  // Set at setup only, so runs from before seeds show none; for now only the chaos edict reads it.
+  // Picked at setup; saves from before seeds get a random one on load.
   seed: string;
   // Set only by the new-game screen, so saves from before the crawl existed never play it.
   titleCrawlPending: boolean;
