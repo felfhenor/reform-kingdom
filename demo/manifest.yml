@@ -35,7 +35,7 @@ keep:
   - Hawk Feather
   - Star Fragment
   # Dies Irae stays (sealed) in the demo and still links its portrait
-  - 'Portrait: Brother Aldous'
+  - 'Portrait: Iris'
 
 # Kept because the Pond of Memories and Stori Kesan name them, but nothing in the demo produces them.
 # Cascade content that needs them is stripped and prune lists drop them, like stripped content.
