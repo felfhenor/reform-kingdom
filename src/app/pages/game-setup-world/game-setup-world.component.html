@@ -189,6 +189,26 @@
         </span>
       </span>
 
+      <div class="flex items-center gap-2">
+        <label class="flex items-center gap-2">
+          <span class="type-label">{{ 'gameSetupWorld.seed' | t }}</span>
+          <input
+            type="text"
+            class="input input-bordered input-sm w-40 font-mono"
+            [value]="seed()"
+            [maxLength]="seedMaxLength"
+            (input)="seed.set($any($event.target).value)"
+          />
+        </label>
+        <button
+          class="btn btn-sm btn-outline"
+          (click)="rerollSeed()"
+          ffButton="ui-click"
+        >
+          {{ 'gameSetupWorld.rerollSeed' | t }}
+        </button>
+      </div>
+
       <button
         class="btn btn-primary"
         [disabled]="partyForm().invalid() || partyBreaksSharedClass()"

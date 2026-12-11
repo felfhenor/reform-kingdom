@@ -94,6 +94,12 @@ export const LEVEL_UP_NODE_FAILURE_LIMIT = 5;
 export const EDICT_FRAGMENT_MULTIPLIER_STEP = 0.1;
 export const EDICT_SCORE_MULTIPLIER_FLOOR = 0.1;
 
+// Characters in a generated run seed.
+export const RUN_SEED_LENGTH = 8;
+
+// Longest seed the setup page takes as typed.
+export const RUN_SEED_MAX_LENGTH = 32;
+
 // Chaos only swaps monsters, items and gear whose levels fall in the same band of this width.
 export const CHAOS_LEVEL_BAND = 10;
 

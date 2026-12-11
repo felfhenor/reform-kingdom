@@ -24,7 +24,7 @@ import {
   FFListReflowDirective,
   FFSelectDirective,
 } from '@felfhenor/ui';
-import { PARTY_SIZE_MAX } from '@helpers/config';
+import { PARTY_SIZE_MAX, RUN_SEED_MAX_LENGTH } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
   edictIsBlocked,
@@ -52,8 +52,9 @@ import {
   legacyHasCompletedRun,
 } from '@helpers/legacy/legacy.ui';
 import { titleCrawlQueue } from '@helpers/lore/title-crawl.ui';
-import { rngChoiceIdentifiable } from '@helpers/rng';
+import { rngChoiceIdentifiable, rngSeedCode } from '@helpers/rng';
 import { isSetup } from '@helpers/setup';
+import { setupRunSeedSet } from '@helpers/setup.ui';
 import { setOption } from '@helpers/state-options';
 import type { EdictContent, EdictId, JobContent, JobId } from '@interfaces';
 import {
@@ -122,6 +123,8 @@ export class GameSetupWorldComponent implements OnInit {
   );
 
   public pickedEdictIds = signal<EdictId[]>([]);
+  public seed = signal(rngSeedCode());
+  public readonly seedMaxLength = RUN_SEED_MAX_LENGTH;
 
   public partyForm = form(this.heroesModel, (heroes) => {
     applyEach(heroes, (hero) => {
@@ -261,6 +264,10 @@ export class GameSetupWorldComponent implements OnInit {
     );
   }
 
+  public rerollSeed(): void {
+    this.seed.set(rngSeedCode());
+  }
+
   public async createWorld() {
     if (this.partyForm().invalid() || this.partyBreaksSharedClass()) return;
 
@@ -269,6 +276,7 @@ export class GameSetupWorldComponent implements OnInit {
 
     // Reset first: hero stats read the run's edicts, which must not be the previous run's.
     gameReset();
+    await setupRunSeedSet(this.seed());
     await edictsSet(this.pickedEdictIds());
     await legacyClearedEdictsCopyToRun();
     const party = this.seatedHeroes().map((hero) =>

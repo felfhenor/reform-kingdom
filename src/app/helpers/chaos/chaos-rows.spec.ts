@@ -25,10 +25,9 @@ const sword = 'sword' as EquipmentId;
 const goblin = 'goblin' as MonsterId;
 const wolf = 'wolf' as MonsterId;
 
-function seedChaos(seed = 'seed'): void {
+function seedChaos(): void {
   seedGamestate((state) => {
     state.chaos = {
-      seed,
       collectibles: { [ruby]: pebble, [pebble]: ruby },
       monsters: { [goblin]: wolf, [wolf]: goblin },
       items: { [ore]: wood, [wood]: ore },
@@ -45,8 +44,8 @@ const rewards = [
 ];
 
 describe('dropsForRun', () => {
-  it('returns the content rows themselves when the run has no chaos seed', () => {
-    seedChaos('');
+  it('returns the content rows themselves when nothing is shuffled', () => {
+    seedGamestate();
 
     expect(dropsForRun(rewards)).toBe(rewards);
   });

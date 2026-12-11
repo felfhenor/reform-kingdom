@@ -1,4 +1,5 @@
 import { ledgerMark } from '@felfhenor/core';
+import { chaosGenerate } from '@helpers/chaos/chaos-generate';
 import { resetCombatLog } from '@helpers/combat/combat-log';
 import { applyEdictStartingItems } from '@helpers/edict/edict';
 import {
@@ -12,6 +13,7 @@ import { migrateGameState } from '@helpers/migrate';
 import { savefileMarkFresh } from '@helpers/savefile/savefile-load';
 import { setupFinish } from '@helpers/setup';
 import {
+  gamestate,
   globalEffectSumsState,
   resetGameState,
   updateGamestate,
@@ -30,7 +32,10 @@ export async function gameStart(): Promise<void> {
   delete world.didFinish;
 
   setWorld(world);
+  // Solved before the write so the solver never runs on a draft.
+  const chaos = chaosGenerate(gamestate().meta.seed);
   await updateGamestate((state) => {
+    state.chaos = chaos;
     const kingdom = kingdomNodeGet();
     if (kingdom) {
       state.world.currentLocation = {

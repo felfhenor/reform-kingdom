@@ -36,7 +36,6 @@ export function chaosTableRepair<T extends string>(
 
 export function pruneInvalidChaos(chaos: GameStateChaos): GameStateChaos {
   return {
-    ...chaos,
     collectibles: chaosTableRepair(chaos.collectibles, contentExists),
     monsters: chaosTableRepair(chaos.monsters, contentExists),
     items: chaosTableRepair(chaos.items, contentExists),

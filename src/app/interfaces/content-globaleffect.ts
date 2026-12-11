@@ -276,17 +276,17 @@ export type GlobalEffectEffectSkipStoryCrawls = {
   effectType: 'GlobalSkipStoryCrawls';
 };
 
-// Collectible rewards are shuffled between their sources for the run, by the run's chaos seed.
+// Collectible rewards are shuffled between their sources for the run, by the run seed.
 export type GlobalEffectEffectChaosKeys = {
   effectType: 'GlobalChaosKeys';
 };
 
-// Monsters are shuffled within their level band for the run, by the run's chaos seed.
+// Monsters are shuffled within their level band for the run, by the run seed.
 export type GlobalEffectEffectChaosMonsters = {
   effectType: 'GlobalChaosMonsters';
 };
 
-// Item and equipment drops are shuffled within their level band for the run, by the run's chaos seed.
+// Item and equipment drops are shuffled within their level band for the run, by the run seed.
 export type GlobalEffectEffectChaosDrops = {
   effectType: 'GlobalChaosDrops';
 };

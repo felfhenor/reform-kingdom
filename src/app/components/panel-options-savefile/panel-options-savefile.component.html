@@ -73,6 +73,11 @@
             'panelOptionsSavefile.aTotalOfHave'
               | t: { elapsedDurationText: elapsedDurationText() }
           }}
+          @if (runSeed()) {
+            <div class="mt-2">
+              {{ 'panelOptionsSavefile.thisRunSSeed' | t: { seed: runSeed() } }}
+            </div>
+          }
         </p>
       </ff-card-section>
     </div>

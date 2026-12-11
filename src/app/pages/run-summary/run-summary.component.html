@@ -22,6 +22,11 @@
           </div>
 
           <div class="flex flex-col items-end gap-2">
+            @if (summary.seed) {
+              <span class="badge badge-data font-mono">
+                {{ 'runSummary.seed' | t: { seed: summary.seed } }}
+              </span>
+            }
             @if (modsLabel(); as mods) {
               <span class="badge badge-data ff-focus-tip" [tp]="mods">
                 {{ 'runSummary.modded' | t }}

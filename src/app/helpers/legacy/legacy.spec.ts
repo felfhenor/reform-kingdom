@@ -45,6 +45,7 @@ describe('legacyRunFromGame', () => {
     seedContent([might]);
     const state = seedGamestate((draft) => {
       draft.meta.createdAt = 100;
+      draft.meta.seed = 'K7QX2MRA';
       draft.clock.numTicks = 42;
       draft.edicts = [might.id];
       draft.world.party = [
@@ -72,6 +73,7 @@ describe('legacyRunFromGame', () => {
       ticks: 42,
       party: [{ name: 'Ada', jobId: 'mage', level: 7 }],
       edicts: [might.id],
+      seed: 'K7QX2MRA',
       fragments: 2,
       multiplier: 1.2,
       stats: { kills: 5, monstersKilled: 2, mapsReached: 1, townsVisited: 1 },
@@ -83,6 +85,11 @@ describe('legacyRunFromGame', () => {
       draft.globalEffectSums.showRunTimer = true;
     });
     expect(legacyRunFromGame('Completed').timed).toBe(true);
+
+    seedGamestate((draft) => {
+      draft.meta.seed = '';
+    });
+    expect(legacyRunFromGame('Completed')).not.toHaveProperty('seed');
   });
 });
 
@@ -131,6 +138,16 @@ describe('legacyIsValid', () => {
     expect(legacyIsValid(withSeals({ carrina: 500 }))).toBe(true);
     expect(legacyIsValid(withSeals(['carrina']))).toBe(false);
     expect(legacyIsValid(withSeals({ carrina: 'soon' }))).toBe(false);
+  });
+
+  it.each([
+    ['accepts a run from before run seeds', undefined, true],
+    ['accepts a run with a seed', 'K7QX2MRA', true],
+    ['rejects a run whose seed is not text', 42, false],
+  ])('%s', (_title, seed, expected) => {
+    expect(
+      legacyIsValid({ version: 1, runs: [{ ...run('a', 'Completed'), seed }] }),
+    ).toBe(expected);
   });
 
   it('rejects runs with a malformed Remembrance entry', () => {

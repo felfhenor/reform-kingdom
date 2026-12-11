@@ -167,7 +167,6 @@ export type GameStateDropPity = Record<string, number>;
 export type ChaosTable<T extends string> = Partial<Record<T, T>>;
 
 export type GameStateChaos = {
-  seed: string;
   collectibles: ChaosTable<CollectibleId>;
   monsters: ChaosTable<MonsterId>;
   items: ChaosTable<ItemId>;
@@ -184,6 +183,8 @@ export type GameStateMeta = {
   isSetup: boolean;
   isPaused: boolean;
   createdAt: number;
+  // Set at setup only, so runs from before seeds show none; for now only the chaos edict reads it.
+  seed: string;
   // Set only by the new-game screen, so saves from before the crawl existed never play it.
   titleCrawlPending: boolean;
   outroCrawlSeen: boolean;
@@ -207,7 +208,7 @@ export type GameState = {
   edicts: EdictId[];
   // The Legacy's cleared edicts as of world setup; they stock the edict reward exchange.
   legacyClearedEdicts: EdictId[];
-  // Generated at world setup when a chaos edict is picked, and fixed for the run.
+  // Generated from the run seed at world setup when a chaos edict is picked, and fixed for the run.
   chaos: GameStateChaos;
   runStats: GameStateRunStats;
   materials: GameStateMaterials;

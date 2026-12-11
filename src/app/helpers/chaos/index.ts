@@ -1,4 +1,5 @@
 export * from './chaos-drops';
+export * from './chaos-generate';
 export * from './chaos-graph';
 export * from './chaos-ids';
 export * from './chaos-keys';

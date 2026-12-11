@@ -124,7 +124,6 @@ describe('raidAssaulterMonsterIds', () => {
 
   it('draws the monsters a chaos shuffle put in place of the configured ones', () => {
     seedGamestate((state) => {
-      state.chaos.seed = 'seed';
       state.chaos.monsters = { [citizenId]: guardId, [guardId]: citizenId };
     });
 

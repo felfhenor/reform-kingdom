@@ -22,8 +22,11 @@ function inverseOf<T extends string>(table: ChaosTable<T>): ChaosTable<T> {
   return inverse;
 }
 
+// Off for runs without the chaos edict, whose tables are all empty.
 export function chaosIsActive(): boolean {
-  return chaosState().seed !== '';
+  return Object.values(chaosState()).some(
+    (table) => Object.keys(table).length > 0,
+  );
 }
 
 export function chaosCollectible(id: CollectibleId): CollectibleId {

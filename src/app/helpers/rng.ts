@@ -1,3 +1,4 @@
+import { RUN_SEED_LENGTH } from '@helpers/config';
 import type { Identifiable } from '@interfaces';
 import { pull, sumBy } from 'es-toolkit/compat';
 import seedrandom, { type PRNG } from 'seedrandom';
@@ -5,6 +6,16 @@ import { v4 as uuid4 } from 'uuid';
 
 export function rngUuid(): string {
   return uuid4();
+}
+
+// No 0/O or 1/I, so a seed read aloud or copied by hand comes back the same.
+const SEED_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+export function rngSeedCode(length = RUN_SEED_LENGTH): string {
+  const rng = rngRandom();
+  return Array.from({ length }, () =>
+    rngChoice([...SEED_CODE_ALPHABET], rng),
+  ).join('');
 }
 
 export function rngRandom(): PRNG {

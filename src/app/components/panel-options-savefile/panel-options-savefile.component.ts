@@ -134,6 +134,7 @@ export class PanelOptionsSavefileComponent
 
   public isSetup = computed(() => isSetup());
   public startedAt = computed(() => gamestate().meta.createdAt);
+  public runSeed = computed(() => gamestate().meta.seed);
   public elapsedDurationText = computed(() =>
     this.durationText(timerTicksElapsed()),
   );

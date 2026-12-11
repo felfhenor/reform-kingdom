@@ -201,7 +201,6 @@ describe('monsterSourceNodeNames', () => {
       }),
     ]);
     seedGamestate((state) => {
-      state.chaos.seed = 'seed';
       state.chaos.monsters = {
         [goblinId]: staleId,
         [staleId]: guardOnlyId,

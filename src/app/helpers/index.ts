@@ -38,6 +38,7 @@ export * from './rumor';
 export * from './run-stats';
 export * from './savefile';
 export * from './setup';
+export * from './setup.ui';
 export * from './state-game';
 export * from './state-options';
 export * from './state-options.ui';

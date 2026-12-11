@@ -250,7 +250,7 @@ describe('migrateGameState', () => {
     seedContent([ruby, foundingStone]);
     const removed = gone<CollectibleId>('scroll');
     const migrated = migrate((save) => {
-      save.chaos.seed = 'seed';
+      Object.assign(save.chaos, { seed: 'phase-one leftover' });
       save.chaos.collectibles = {
         [ruby.id]: removed,
         [removed]: foundingStone.id,
@@ -258,6 +258,7 @@ describe('migrateGameState', () => {
       };
     });
 
+    expect(migrated.chaos).not.toHaveProperty('seed');
     expect(migrated.chaos.collectibles).toEqual({
       [foundingStone.id]: ruby.id,
       [ruby.id]: foundingStone.id,
@@ -270,12 +271,14 @@ describe('migrateGameState', () => {
       delete legacy.discoveredTrainers;
       delete legacy.workers;
       delete legacy.chaos;
+      delete (save.meta as Partial<GameState['meta']>).seed;
       delete (save.world as Partial<GameState['world']>).autoMode;
     });
 
     const defaults = defaultGameState();
     expect(migrated.discoveredTrainers).toEqual(defaults.discoveredTrainers);
     expect(migrated.chaos).toEqual(defaults.chaos);
+    expect(migrated.meta.seed).toBe('');
     expect(migrated.workers).toEqual(defaults.workers);
     expect(migrated.world.autoMode).toEqual(defaults.world.autoMode);
   });

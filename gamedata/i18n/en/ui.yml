@@ -1232,6 +1232,7 @@ panelOptionsSavefile:
   savefileMetadata: Savefile Metadata
   youStartedPlayingThis: You started playing this savefile {{ startedAt }}.
   aTotalOfHave: A total of {{ elapsedDurationText }} have elapsed since you started playing.
+  thisRunSSeed: This run's seed is {{ seed }}.
   savefileManagement: Savefile Management
   exportAndImportYour: Export and import your savefile to create backups, or share to help establish bug reports.
   endThisRun: End This Run
@@ -1760,6 +1761,8 @@ gameSetupWorld:
   fragments: '{{ fragmentTotal }} Fragments'
   scoreX: Score x{{ scoreMultiplier }}
   startGame: Start Game
+  seed: Seed
+  rerollSeed: Reroll Seed
 happening:
   choiceReceived: 'Received {{ html }}.'
   choiceEffect: The party is affected by **{{ name }}** for {{ duration }}.
@@ -1801,6 +1804,7 @@ icons:
   elements: Elements
 runSummary:
   modded: Modded
+  seed: Seed {{ seed }}
   finalTime: Final Time
   personalBest: Personal Best
   vsPreviousBest: '{{ delta }} vs previous best'

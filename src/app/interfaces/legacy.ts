@@ -53,6 +53,8 @@ export type RunRecord = {
   // Whether the run showed a timer, so only those runs compete for a personal best.
   timed?: boolean;
   mods?: ModRef[];
+  // Optional so runs from before run seeds stay valid.
+  seed?: string;
 };
 
 // `achievements` is optional so Legacies from builds before achievements stay version 1.

@@ -2,6 +2,7 @@ import {
   rngChoiceOther,
   rngChoiceWeighted,
   rngNumberRange,
+  rngSeedCode,
   rngSeeded,
   rngShuffle,
   rngSucceedsChance,
@@ -107,5 +108,14 @@ describe('RNG Helper Functions', () => {
       rngShuffle(choices, rngSeeded('test-seed'));
       expect(choices).toEqual(original);
     });
+  });
+});
+
+describe('rngSeedCode', () => {
+  it('makes a code of the asked length from characters that are hard to misread', () => {
+    const codes = Array.from({ length: 50 }, () => rngSeedCode(12));
+
+    codes.forEach((code) => expect(code).toMatch(/^[A-HJ-NP-Z2-9]{12}$/));
+    expect(new Set(codes).size).toBeGreaterThan(1);
   });
 });

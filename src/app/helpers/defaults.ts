@@ -39,6 +39,7 @@ export function defaultGameState(): GameState {
       isSetup: false,
       isPaused: false,
       createdAt: Date.now(),
+      seed: '',
       titleCrawlPending: false,
       outroCrawlSeen: false,
       victoryPopupSeen: false,
@@ -146,7 +147,7 @@ export function defaultTradeskillBuilding(): TradeskillBuildingState {
 }
 
 export function defaultChaosState(): GameStateChaos {
-  return { seed: '', collectibles: {}, monsters: {}, items: {}, equipment: {} };
+  return { collectibles: {}, monsters: {}, items: {}, equipment: {} };
 }
 
 export function defaultHappenings(): GameStateHappenings {

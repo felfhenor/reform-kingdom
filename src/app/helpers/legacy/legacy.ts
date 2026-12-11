@@ -95,7 +95,8 @@ function legacyRunIsValid(run: RunRecord | null): boolean {
     ) &&
     legacySealsAreValid(run.stats.run?.seals) &&
     legacyFelPartyIsValid(run.stats.run?.felParty) &&
-    (run.mods === undefined || Array.isArray(run.mods))
+    (run.mods === undefined || Array.isArray(run.mods)) &&
+    (run.seed === undefined || typeof run.seed === 'string')
   );
 }
 
@@ -245,6 +246,7 @@ export function legacyRunFromGame(
     ...legacyRunEdicts(),
     stats: legacyRunStats(),
     timed: globalEffectSumsState().showRunTimer,
+    ...(metaState().seed ? { seed: metaState().seed } : {}),
     ...(modsAffectGameplay(metaState().mods)
       ? { mods: [...metaState().mods] }
       : {}),
