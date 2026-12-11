@@ -12,4 +12,5 @@ export * from './chaos-reach';
 export * from './chaos-rows';
 export * from './chaos-shuffle';
 export * from './chaos-slots';
+export * from './chaos-sources';
 export * from './chaos-table';

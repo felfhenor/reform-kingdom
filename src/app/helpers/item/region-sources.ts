@@ -1,10 +1,10 @@
+import { contentSourcesForRun } from '@helpers/chaos/chaos-sources';
 import {
   REGION_GEAR_DROP_LEVELS_ABOVE,
   REGION_GEAR_DROP_LEVELS_BELOW,
 } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
-  baseContentSources,
   nodeSource,
   sourceMatchesTarget,
   sourceUniqueKey,
@@ -88,14 +88,14 @@ export function regionMaterialSources(
   });
 }
 
-// Static sources plus the monster drops this run's effects add.
+// This run's sources plus the monster drops this run's effects add.
 export function regionContentSources(
   target: SourceTarget,
 ): CollectibleSource[] {
   const sums = globalEffectSumsState();
   return uniqBy(
     [
-      ...baseContentSources(target),
+      ...contentSourcesForRun(target),
       ...regionGatheringSources(target),
       ...(sums.regionGearDropChance > 0 ? regionGearSources(target) : []),
       ...(sums.regionMaterialDropChance > 0
