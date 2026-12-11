@@ -2222,6 +2222,36 @@ worldNodeType:
     Trainer: Trainers
     ExchangeNode: Exchanges
     TeleportNode: Teleports
+keybinds:
+  unbound: Unbound
+  pressKey: Press a key...
+  clear: Clear
+  reset: Reset
+  resetAll: Reset All
+  swap: Swap
+  conflict: '{{ key }} is already bound to {{ action }}.'
+  visitLocation: Visit Location
+  pause: Pause or Resume
+  leaveSetup: Leave Setup
+  subpageBack: Close Subpage
+  category:
+    navigation: Navigation
+    kingdom: Kingdom
+    heroes: Heroes
+    menus: Menus
+  key:
+    space: Space
+    escape: Esc
+    backspace: Backspace
+    delete: Delete
+    arrowup: Up
+    arrowdown: Down
+    arrowleft: Left
+    arrowright: Right
+    control: Ctrl
+    alt: Alt
+    shift: Shift
+    meta: Meta
     CollectibleGate: Gates
     RandomEvent: Random Events
 remembrance:
