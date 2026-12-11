@@ -6,3 +6,5 @@ mods/
 CHANGELOG*.md
 # A GitHub form, not real YAML
 .github/PULL_REQUEST_TEMPLATE.yml
+# JSON is not formatted by prettier
+*.json

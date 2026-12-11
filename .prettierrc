@@ -9,12 +9,6 @@
       "options": {
         "parser": "angular"
       }
-    },
-    {
-      "files": ".vscode/*.json",
-      "options": {
-        "parser": "json"
-      }
     }
   ]
 }
