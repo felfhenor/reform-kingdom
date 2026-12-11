@@ -6,6 +6,7 @@ import { newEquipmentItem } from '@helpers/item/equipment';
 import { gainGold } from '@helpers/item/materials';
 import { addArmoryItems, equipmentSellValue } from '@helpers/kingdom/armory';
 import {
+  armoryState,
   globalEffectSumsState,
   lootFiltersState,
   updateGamestate,
@@ -13,6 +14,7 @@ import {
 import type {
   EquipmentContent,
   EquipmentId,
+  EquipmentItem,
   LootDropOutcome,
   LootFilterSettings,
   LootSource,
@@ -22,13 +24,24 @@ export function equipmentPassesLootFilter(
   content: EquipmentContent,
   filters: LootFilterSettings,
   source: LootSource,
+  armory: EquipmentItem[],
 ): boolean {
   if (!filters.sellFromSources[source]) return true;
   if (filters.exceptEquipment.includes(content.id)) return true;
   if (!filters.keepRarities[content.rarity]) return false;
   if (content.levelRequirement < filters.minimumItemLevel) return false;
   if (!filters.keepEquipmentTypes[content.type]) return false;
-  return true;
+  return !equipmentAtArmoryLimit(content.id, armory, filters.maxInArmory);
+}
+
+function equipmentAtArmoryLimit(
+  equipmentId: EquipmentId,
+  armory: EquipmentItem[],
+  maxInArmory?: number,
+): boolean {
+  if (maxInArmory === undefined) return false;
+  const copies = armory.filter((item) => item.equipmentId === equipmentId);
+  return copies.length >= maxInArmory;
 }
 
 export function equipmentAutoSells(
@@ -37,7 +50,13 @@ export function equipmentAutoSells(
 ): boolean {
   const content = getEntry<EquipmentContent>(equipmentId);
   return (
-    !!content && !equipmentPassesLootFilter(content, lootFiltersState(), source)
+    !!content &&
+    !equipmentPassesLootFilter(
+      content,
+      lootFiltersState(),
+      source,
+      armoryState(),
+    )
   );
 }
 
@@ -70,7 +89,14 @@ export function armoryAddLootDrop(
         : rollDropAffixIds(content, false, sums.craftedExtraAffixes),
     );
 
-    if (!equipmentPassesLootFilter(content, state.lootFilters, source)) {
+    if (
+      !equipmentPassesLootFilter(
+        content,
+        state.lootFilters,
+        source,
+        state.armory,
+      )
+    ) {
       ledgerMark(state.discoveredEquipment, equipmentId);
 
       const goldEarned = Math.round(

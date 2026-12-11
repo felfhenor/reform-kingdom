@@ -61,18 +61,36 @@
       </div>
     </div>
 
-    <div>
-      <div class="type-label mb-2">
-        {{ 'modalLootFilters.minimumItemLevelTo' | t }}
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <div class="type-label mb-2">
+          {{ 'modalLootFilters.minimumItemLevelTo' | t }}
+        </div>
+        <input
+          type="number"
+          ffStepper
+          min="1"
+          class="input input-bordered input-sm w-24"
+          [value]="filters().minimumItemLevel"
+          (change)="setMinimumItemLevel($any($event.target).valueAsNumber)"
+        />
       </div>
-      <input
-        type="number"
-        ffStepper
-        min="1"
-        class="input input-bordered input-sm w-24"
-        [value]="filters().minimumItemLevel"
-        (change)="setMinimumItemLevel($any($event.target).valueAsNumber)"
-      />
+
+      <div>
+        <div class="type-label mb-2">
+          {{ 'modalLootFilters.maxInArmory' | t }}
+        </div>
+        <input
+          type="number"
+          ffStepper
+          ffStepperClearable
+          min="0"
+          placeholder="∞"
+          class="input input-bordered input-sm w-24"
+          [value]="filters().maxInArmory ?? ''"
+          (change)="setMaxInArmory($any($event.target).valueAsNumber)"
+        />
+      </div>
     </div>
 
     <div>

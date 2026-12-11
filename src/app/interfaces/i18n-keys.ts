@@ -783,6 +783,7 @@ export type I18nKey =
   | 'modalRaidDefense.noTownsCurrentlyNeed'
   | 'modalRaidDefense.requestedDefenses'
   | 'modalRaidDefense.youAreHere'
+  | 'modalLootFilters.maxInArmory'
   | 'modalRemembrance.allThatTheKingdom'
   | 'modalRemembrance.overall'
   | 'modalRemembrance.remembrance'
@@ -927,6 +928,7 @@ export type I18nKey =
   | 'outroCrawl.paragraph5'
   | 'outroCrawl.paragraph6'
   | 'outroCrawl.paragraph7'
+  | 'numberPopup.clear'
   | 'overlayCombatOrders.cantFlee'
   | 'overlayCombatOrders.close'
   | 'overlayCombatOrders.flee'
@@ -2078,3 +2080,4 @@ export type I18nPluralKey =
   | 'skillTree.unconfirmedChanges'
   | 'statusEffect.turnsRemaining'
   | 'workshop.affixes';
+  | 'lootFilter.ruleOverArmoryLimit'

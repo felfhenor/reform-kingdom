@@ -11,6 +11,7 @@ export type LootFilterSettings = {
   sellFromSources: Record<LootSource, boolean>;
   keepRarities: Record<DropRarity, boolean>;
   minimumItemLevel: number;
+  maxInArmory?: number;
   keepEquipmentTypes: Record<EquipmentItemType, boolean>;
   exceptEquipment: EquipmentId[];
 };

@@ -563,12 +563,24 @@ describe('craftProcessTick', () => {
     expect(blacksmithing().queue[0].ticksIntoCraft).toBe(5);
   });
 
-  it('does not hold an equipment craft the loot filter would sell when the armory is full', () => {
+  it.each([
+    [
+      'does not hold an equipment craft below the minimum level when the armory is full',
+      (state: GameState) => (state.lootFilters.minimumItemLevel = 99),
+    ],
+    [
+      'does not hold an equipment craft past the armory limit when the armory is full',
+      (state: GameState) => {
+        state.lootFilters.maxInArmory = 1;
+        state.armory[0] = buildEquipmentItem(copperDaggerId);
+      },
+    ],
+  ])('%s', (_title, rejectResult) => {
     seedRecipe({ result: { equipmentId: copperDaggerId } });
     const armory = fullArmory();
     seedBlacksmithing({ queue: [entry({ ticksIntoCraft: 4 })] }, (state) => {
       state.armory = armory;
-      state.lootFilters.minimumItemLevel = 99;
+      rejectResult(state);
     });
 
     processTick();

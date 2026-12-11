@@ -72,13 +72,19 @@ beforeEach(() => {
 describe('equipmentPassesLootFilter', () => {
   it('keeps only drops of a kept rarity and type at or above the minimum level', () => {
     expect(
-      equipmentPassesLootFilter(sword, defaultLootFilterSettings(), 'Combat'),
+      equipmentPassesLootFilter(
+        sword,
+        defaultLootFilterSettings(),
+        'Combat',
+        [],
+      ),
     ).toBe(true);
     expect(
       equipmentPassesLootFilter(
         sword,
         filtersWith((f) => (f.minimumItemLevel = sword.levelRequirement)),
         'Combat',
+        [],
       ),
     ).toBe(true);
 
@@ -87,7 +93,9 @@ describe('equipmentPassesLootFilter', () => {
       filtersWith((f) => (f.minimumItemLevel = sword.levelRequirement + 1)),
       filtersWith((f) => (f.keepEquipmentTypes.Sword = false)),
     ].forEach((filters) => {
-      expect(equipmentPassesLootFilter(sword, filters, 'Combat')).toBe(false);
+      expect(equipmentPassesLootFilter(sword, filters, 'Combat', [])).toBe(
+        false,
+      );
     });
   });
 
@@ -97,8 +105,10 @@ describe('equipmentPassesLootFilter', () => {
       f.sellFromSources.Crafting = false;
     });
 
-    expect(equipmentPassesLootFilter(sword, filters, 'Crafting')).toBe(true);
-    expect(equipmentPassesLootFilter(sword, filters, 'Combat')).toBe(false);
+    expect(equipmentPassesLootFilter(sword, filters, 'Crafting', [])).toBe(
+      true,
+    );
+    expect(equipmentPassesLootFilter(sword, filters, 'Combat', [])).toBe(false);
   });
 
   it('always keeps an excepted item, whatever the other rules say', () => {
@@ -109,8 +119,50 @@ describe('equipmentPassesLootFilter', () => {
       f.exceptEquipment = [sword.id];
     });
 
-    expect(equipmentPassesLootFilter(sword, filters, 'Combat')).toBe(true);
-    expect(equipmentPassesLootFilter(sword, filters, 'Crafting')).toBe(true);
+    expect(equipmentPassesLootFilter(sword, filters, 'Combat', [])).toBe(true);
+    expect(equipmentPassesLootFilter(sword, filters, 'Crafting', [])).toBe(
+      true,
+    );
+  });
+
+  it.each([
+    [
+      'keeps a drop under the armory limit',
+      { max: 3, except: [], held: 'sword', expected: true },
+    ],
+    [
+      'sells a drop at the armory limit',
+      { max: 2, except: [], held: 'sword', expected: false },
+    ],
+    [
+      'keeps every copy when no limit is set',
+      { max: undefined, except: [], held: 'sword', expected: true },
+    ],
+    [
+      'sells every copy when the limit is 0',
+      { max: 0, except: [], held: 'axe', expected: false },
+    ],
+    [
+      'keeps an excepted item past the limit',
+      { max: 2, except: ['sword'], held: 'sword', expected: true },
+    ],
+    [
+      'counts only copies of the same item',
+      { max: 2, except: [], held: 'axe', expected: true },
+    ],
+  ])('%s', (_title, { max, except, held, expected }) => {
+    const filters = filtersWith((f) => {
+      f.maxInArmory = max;
+      f.exceptEquipment = except as EquipmentId[];
+    });
+    const armory = [
+      buildEquipmentItem(held as EquipmentId),
+      buildEquipmentItem(held as EquipmentId),
+    ];
+
+    expect(equipmentPassesLootFilter(sword, filters, 'Combat', armory)).toBe(
+      expected,
+    );
   });
 });
 
@@ -194,6 +246,16 @@ describe('armoryAddLootDrop', () => {
     expect(getGoldQuantity()).toBe(goldEarned);
     expect(armoryState()).toHaveLength(armoryOverflowCapForState(gamestate()));
     expect(isEquipmentDiscovered(sword.id)).toBe(true);
+  });
+
+  it('sells a drop once the armory holds the limit of that item', () => {
+    const atLimit = (state: GameState) => {
+      state.lootFilters.maxInArmory = 1;
+      state.armory = [buildEquipmentItem(sword.id)];
+    };
+
+    expect(drop(atLimit).kind).toBe('AutoSold');
+    expect(armoryState()).toHaveLength(1);
   });
 
   it('lets drops overflow the normal armory cap', () => {

@@ -27,7 +27,8 @@ export function isLootFilterActive(filters: LootFilterSettings): boolean {
     anySourceSells &&
     (!allRaritiesKept ||
       !allTypesKept ||
-      filters.minimumItemLevel > LOOT_FILTER_DEFAULT_MIN_ITEM_LEVEL)
+      filters.minimumItemLevel > LOOT_FILTER_DEFAULT_MIN_ITEM_LEVEL ||
+      filters.maxInArmory !== undefined)
   );
 }
 
@@ -44,6 +45,7 @@ function lootFilterSoldRules(filters: LootFilterSettings): string[] {
     enumLabel('rarity', rarity),
   );
   const level = filters.minimumItemLevel;
+  const max = filters.maxInArmory;
 
   return [
     ...(types.length > 0
@@ -54,6 +56,9 @@ function lootFilterSoldRules(filters: LootFilterSettings): string[] {
       : []),
     ...(rarities.length > 0
       ? [t('lootFilter.ruleRarities', { rarities: i18nList(rarities, 'or') })]
+      : []),
+    ...(max !== undefined
+      ? [tPlural('lootFilter.ruleOverArmoryLimit', max)]
       : []),
   ];
 }
@@ -148,6 +153,14 @@ export function lootFilterSetMinimumItemLevel(level: number): void {
       ...state.lootFilters,
       minimumItemLevel: Math.floor(Math.max(1, level)),
     };
+    return state;
+  });
+}
+
+export function lootFilterSetMaxInArmory(max?: number): void {
+  updateGamestate((state) => {
+    if (max === undefined) delete state.lootFilters.maxInArmory;
+    else state.lootFilters.maxInArmory = Math.floor(Math.max(0, max));
     return state;
   });
 }

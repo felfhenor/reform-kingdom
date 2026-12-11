@@ -26,6 +26,7 @@ import {
   lootFilterExceptions,
   lootFilterRemoveException,
   lootFilterSetEquipmentTypeKept,
+  lootFilterSetMaxInArmory,
   lootFilterSetMinimumItemLevel,
   lootFilterSetRarityKept,
   lootFilterSetSourceSells,
@@ -131,6 +132,10 @@ export class ModalLootFiltersComponent {
   public setMinimumItemLevel(value: number): void {
     if (Number.isNaN(value)) return;
     lootFilterSetMinimumItemLevel(value);
+  }
+
+  public setMaxInArmory(value: number): void {
+    lootFilterSetMaxInArmory(Number.isNaN(value) ? undefined : value);
   }
 
   public addException(): void {

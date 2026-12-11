@@ -304,6 +304,9 @@ lootFilter:
   ruleTypes: '{{ types }} items'
   ruleBelowLevel: anything below level {{ level }}
   ruleRarities: anything {{ rarities }}
+  ruleOverArmoryLimit:
+    one: anything past {{ count }} copy in the armory
+    other: anything past {{ count }} copies in the armory
 globalEffect:
   GainStats: 'Hero {{ stat }}: {{ signed }}'
   GainStatPercent: 'Hero {{ stat }}: {{ percent }}'
@@ -771,6 +774,7 @@ modalLootFilters:
   raritiesToSell: Rarities to Sell
   minimumItemLevelTo: Minimum Item Level to Keep
   itemTypesToAuto: Item Types to Auto-Sell
+  maxInArmory: Max Copies of an Item in Armory
   neverAutoSell: Never Auto-Sell
   selectDiscoveredEquipment: Select discovered equipment...
   add: Add
@@ -1737,6 +1741,7 @@ tooltipStatuseffect:
 tutorialOverlay:
   stepOf: Step {{ stepIndex }} of {{ totalSteps }}
   ignore: Ignore
+  clear: Clear
   ignoreThis: Ignore This
   skip: Skip
 numberPopup:
