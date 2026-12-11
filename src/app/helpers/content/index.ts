@@ -24,6 +24,7 @@ export * from './ensure-job';
 export * from './ensure-jobability';
 export * from './ensure-monster';
 export * from './ensure-nodeoverride';
+export * from './ensure-npcportrait';
 export * from './ensure-outpost';
 export * from './ensure-recipe';
 export * from './ensure-region';

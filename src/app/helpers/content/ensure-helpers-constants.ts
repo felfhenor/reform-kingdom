@@ -19,6 +19,7 @@ import type {
   GameStat,
   JobAbilityType,
   MonsterType,
+  NpcPortraitFaction,
   ResistanceElement,
   SkillTreeRow,
   StatusEffectTag,
@@ -111,6 +112,18 @@ export const VALID_JOB_ABILITY_TYPES: JobAbilityType[] = [
 ];
 
 export const VALID_CARAVAN_TRADE_TYPES: CaravanTradeType[] = ['sell', 'buy'];
+
+export const VALID_NPC_PORTRAIT_FACTIONS: NpcPortraitFaction[] = [
+  'Duchy',
+  'Elfheim',
+  'Fel',
+  'Founder',
+  'Goblem',
+  'Akroki',
+  'Orcwell',
+  'Larsia',
+  'Neutral',
+];
 
 export const VALID_SKILL_TREE_ROWS: SkillTreeRow[] = [
   'Abilities',

@@ -5,6 +5,7 @@ import {
   ensureNodeAnimatable,
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
+import { ensureNpcPortraitLink } from '@helpers/content/ensure-npcportrait';
 import type {
   CollectibleId,
   EdictId,
@@ -90,6 +91,7 @@ export function ensureExchangeNode(
     name: node.name ?? 'UNKNOWN',
     __type: 'exchangenode',
     description: node.description ?? 'UNKNOWN',
+    ...ensureNpcPortraitLink(node),
     hidden: node.hidden ?? false,
     ...ensureNodeBackground(node),
     ...ensureNodeAnimatable(node),

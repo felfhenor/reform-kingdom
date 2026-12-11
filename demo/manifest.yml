@@ -34,6 +34,8 @@ keep:
   # Pond of Memories costs that the demo does produce
   - Hawk Feather
   - Star Fragment
+  # Dies Irae stays (sealed) in the demo and still links its portrait
+  - 'Portrait: Brother Aldous'
 
 # Kept because the Pond of Memories and Stori Kesan name them, but nothing in the demo produces them.
 # Cascade content that needs them is stripped and prune lists drop them, like stripped content.
@@ -86,6 +88,7 @@ orphans:
   - equipment
   - collectible
   - item
+  - npcportrait
 
 # Looked up by name in code, so the demo build fails if any of these get stripped.
 pinned:

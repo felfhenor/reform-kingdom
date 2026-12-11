@@ -1,0 +1,28 @@
+@if (portrait(); as npc) {
+  <div class="flex items-center gap-4 bg-base-200 p-2">
+    <div class="relative shrink-0 border-2 border-faction-{{ npc.faction }}">
+      @if (scene(); as backdrop) {
+        <app-backdrop-node
+          class="absolute inset-0"
+          [background]="backdrop.background"
+          [filter]="backdrop.backgroundFilter ?? 'None'"
+          align="top"
+        />
+        <div class="absolute inset-0 bg-base-300/40"></div>
+      }
+
+      <ff-atlas-image
+        class="zoom-header relative block"
+        spritesheet="npcportrait"
+        [assetName]="npc.sprite"
+      />
+    </div>
+
+    <div
+      class="bubble relative flex min-w-0 flex-1 flex-col gap-2 border-2 bg-base-300 p-3"
+    >
+      <span class="type-entity-name" [textContent]="shortName()"></span>
+      <p class="quote type-flavor">{{ npc | contentDescription }}</p>
+    </div>
+  </div>
+}

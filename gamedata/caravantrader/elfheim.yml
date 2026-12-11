@@ -1,6 +1,6 @@
 - id: 383dbb28-cc21-47ca-afee-bd088dc127e4
   name: Pondias Albel
-  description: Humans. I have crafting materials that you might find useful. If you want to look, anyway.
+  npcPortraitId: 'Portrait: Pondias Albel'
   category: Elfheim
   level: 5
 
@@ -54,7 +54,7 @@
 
 - id: 5cd7a8a6-1030-49cc-891e-c67e2f4ac74c
   name: Renaud Hall
-  description: I deal in elvish equipment. You might find some good items here.
+  npcPortraitId: 'Portrait: Renaud Hall'
   category: Elfheim
   level: 7
 
@@ -107,7 +107,7 @@
 
 - id: d35a7b17-177f-47dd-bf7a-7a957187827c
   name: Audrey Hall
-  description: Hello, humans. I have some wonderful things for sale that my father found for me. Please buy them so I can support my father's mercantile activites!
+  npcPortraitId: 'Portrait: Audrey Hall'
   category: Elfheim
   level: 25
 
@@ -190,7 +190,7 @@
 
 - id: 350a54ab-6087-49d1-ab35-0ae3abbdebae
   name: Alger Hall
-  description: Hello, humans. I have some wonderful things for sale that I found on the side of the road. Please buy them so I can support my father's mercantile activites!
+  npcPortraitId: 'Portrait: Alger Hall'
   category: Elfheim
   level: 30
 

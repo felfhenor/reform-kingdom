@@ -25,6 +25,7 @@ import { ensureJob } from '@helpers/content/ensure-job';
 import { ensureJobAbility } from '@helpers/content/ensure-jobability';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureNodeOverride } from '@helpers/content/ensure-nodeoverride';
+import { ensureNpcPortrait } from '@helpers/content/ensure-npcportrait';
 import { ensureOutpost } from '@helpers/content/ensure-outpost';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { ensureRegion } from '@helpers/content/ensure-region';
@@ -72,6 +73,7 @@ const initializers: Record<ContentType, (entry: any) => any> = {
   jobability: ensureJobAbility,
   monster: ensureMonster,
   nodeoverride: ensureNodeOverride,
+  npcportrait: ensureNpcPortrait,
   outpost: ensureOutpost,
   recipe: ensureRecipe,
   region: ensureRegion,

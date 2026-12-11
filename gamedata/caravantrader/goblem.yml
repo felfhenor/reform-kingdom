@@ -1,6 +1,6 @@
 - id: 787b86ba-c0b8-49bb-8c39-4dc0918f4fd8
   name: Graagnus
-  description: Humans! Buy stuff!
+  npcPortraitId: 'Portrait: Graagnus'
   category: Goblem
   level: 3
 
@@ -42,7 +42,7 @@
 
 - id: 1503d413-a38b-4759-856c-a9b234cec813
   name: Bart
-  description: Humans! Buy stuff!
+  npcPortraitId: 'Portrait: Bart'
   category: Goblem
   level: 5
 
@@ -78,7 +78,7 @@
 
 - id: ecd19499-69dd-4603-8cb2-b05803c4cf60
   name: Galt
-  description: Humans! Sell slime cores! Need!
+  npcPortraitId: 'Portrait: Galt'
   category: Goblem
   level: 10
 

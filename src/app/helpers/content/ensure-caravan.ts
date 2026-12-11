@@ -6,6 +6,7 @@ import {
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
 import { ensureCommissionOfferSlot } from '@helpers/content/ensure-helpers-quests';
+import { ensureNpcPortraitLink } from '@helpers/content/ensure-npcportrait';
 import type {
   CaravanContent,
   CaravanId,
@@ -80,7 +81,7 @@ export function ensureCaravanTrader(
     id: trader.id ?? ('UNKNOWN' as CaravanTraderId),
     name: trader.name ?? 'UNKNOWN',
     __type: 'caravantrader',
-    description: trader.description ?? 'UNKNOWN',
+    ...ensureNpcPortraitLink(trader),
     category: trader.category ?? 'UNKNOWN',
     level: trader.level ?? 1,
     trades: ensureArray(trader.trades, ensureCaravanTrade),

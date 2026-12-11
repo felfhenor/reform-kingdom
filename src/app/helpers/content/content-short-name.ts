@@ -5,6 +5,7 @@ const CONTENT_SHORT_NAME_RULES: Record<string, (name: string) => string> = {
   edict: (name) => name.replace(/^Edict of (the )?/, ''),
   commissionoffer: (name) => name.replace(/^Commission - /, ''),
   caravan: (name) => name.split(' - ')[0],
+  npcportrait: (name) => name.replace(/^Portrait: /, ''),
 };
 
 export function contentShortNameEnglish(

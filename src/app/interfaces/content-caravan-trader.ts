@@ -1,10 +1,10 @@
 import type { CollectibleId } from '@interfaces/content-collectible';
 import type { EquipmentId } from '@interfaces/content-equipment';
 import type { ItemId } from '@interfaces/content-item';
+import type { HasNpcPortrait } from '@interfaces/content-npcportrait';
 import type { RecipeId } from '@interfaces/content-recipe';
 import type { RumorId } from '@interfaces/content-rumor';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
-import type { HasDescription } from '@interfaces/traits';
 
 export type CaravanTraderId = Branded<string, 'CaravanTraderId'>;
 
@@ -49,7 +49,7 @@ export type CaravanTokenTrade = {
 };
 
 export type CaravanTraderContent = IsContentItem &
-  HasDescription & {
+  HasNpcPortrait & {
     id: CaravanTraderId;
     __type: 'caravantrader';
 

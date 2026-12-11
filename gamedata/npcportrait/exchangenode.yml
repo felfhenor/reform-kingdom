@@ -1,0 +1,17 @@
+- id: f3541bdf-903b-47ef-b61a-e7c683cd1c14
+  name: 'Portrait: Lufia Igli'
+  faction: Duchy
+  description: Welcome to the Alerian Exchange! Here, we take what the Duchy of Carrina has no trouble finding. We have some slightly rarer things to trade for those foundational materials.
+  sprite: '0025'
+
+- id: 98490d2b-afc7-4bc7-bec9-e11889b40e74
+  name: 'Portrait: Iris'
+  faction: Founder
+  description: The Founder asked that we never forget the Lost. Bring their memories here and take up the arms and armor they made legendary all on their own.
+  sprite: '0026'
+
+- id: af5d3872-bf97-4532-bf10-69bbbd60c4e4
+  name: 'Portrait: Spoodles'
+  faction: Neutral
+  description: They call me Spoodles. I sold fish from this pond before it started keeping promises. It remembers every vow you've made, but it never remembered mine. It doesn't even remember Jeff, my koi fish.
+  sprite: '0027'

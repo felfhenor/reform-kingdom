@@ -1,6 +1,6 @@
 - id: 96948e3f-bc18-4732-8e7d-ebd684670cfd
   name: Boozle Potos
-  description: Greetingsssss heroesssss.
+  npcPortraitId: 'Portrait: Boozle Potos'
   category: Lizard
   level: 20
 

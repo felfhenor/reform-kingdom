@@ -1,0 +1,53 @@
+- id: f16ca0d2-9fd9-403e-a546-a0bb35c97753
+  name: 'Portrait: Reyn Astra'
+  faction: Duchy
+  description: I finished at the Academy last season. I don't know everything yet, but I can teach what I know. I was an honor student, so I hope I can teach you the best techniques!
+  sprite: '0016'
+
+- id: 47666ee9-2983-4654-a3b3-0ead0d689c6b
+  name: 'Portrait: Stona Lowe'
+  faction: Duchy
+  description: I know a little of everything. Stay a while and I'll show you some of it. Just some, though, I can't go giving you all my secrets.
+  sprite: '0017'
+
+- id: 901586f2-6661-43ec-b685-1adeb88ef1bf
+  name: 'Portrait: Gaius Reinhardt'
+  faction: Duchy
+  description: The mountain teaches patience. I teach you how to deal with big rocks.
+  sprite: '0018'
+
+- id: cb07d7ed-2c86-43df-bbae-f0fb6eecb024
+  name: 'Portrait: Maxim Tasnica'
+  faction: Neutral
+  description: Bring me something old and strange. I like collecting things that are old. And strange. Mostly strange.
+  sprite: '0019'
+
+- id: a3db0b59-19d9-46fe-94d8-75c9e65d657c
+  name: 'Portrait: Elfen Ledi'
+  faction: Elfheim
+  description: Humans. You want my training? Stand up straight and keep pace. Follow me around the forest on my patrol. I won't ask again.
+  sprite: '0020'
+
+- id: 133c528e-2a74-4eac-a825-92790e86cd2c
+  name: 'Portrait: Gorm'
+  faction: Fel
+  description: They used to call me Gorm the Lesser. Nobody calls me that, anymore.
+  sprite: '0021'
+
+- id: ad73c4ff-2f51-4ceb-98ee-1c84b7bc83bd
+  name: 'Portrait: Bairan Faust'
+  faction: Larsia
+  description: The oasis keeps the heat off while we work. Go grab me some firmwater, will ya?
+  sprite: '0022'
+
+- id: 11a2aa18-8390-4529-88c1-94d46b488e47
+  name: 'Portrait: Lucky Leaper'
+  faction: Larsia
+  description: Yahaha! I can't believe you found me!
+  sprite: '0023'
+
+- id: 6588b863-6be6-406e-afff-f20e6a5cc56f
+  name: 'Portrait: Fio Kaipo'
+  faction: Neutral
+  description: This week I got stuck in two caves and one very angry bush. I can teach you how to do the same, if'n you'd like.
+  sprite: '0024'

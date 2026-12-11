@@ -1,0 +1,31 @@
+:root {
+  --faction-duchy: #d4a72c;
+  --faction-elfheim: #3f9e5a;
+  // Demons read as from the Pale, so Fel keeps its pale light blue.
+  --faction-fel: #a5d8ff;
+  --faction-founder: #cbd5e1;
+  --faction-goblem: #c2622d;
+  --faction-akroki: #d6b370;
+  --faction-orcwell: #b4443c;
+  --faction-larsia: #2bb3a3;
+  --faction-neutral: #6b7280;
+}
+
+@each $faction,
+  $var
+    in (
+      Duchy: duchy,
+      Elfheim: elfheim,
+      Fel: fel,
+      Founder: founder,
+      Goblem: goblem,
+      Akroki: akroki,
+      Orcwell: orcwell,
+      Larsia: larsia,
+      Neutral: neutral
+    )
+{
+  .border-faction-#{$faction} {
+    border-color: var(--faction-#{$var});
+  }
+}

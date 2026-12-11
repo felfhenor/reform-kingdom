@@ -7,6 +7,7 @@ import {
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
 import { LabelJobComponent } from '@components/label-job/label-job.component';
 import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-currency-cost.component';
+import { RowNpcPortraitComponent } from '@components/row-npc-portrait/row-npc-portrait.component';
 import { RowTrainerTeachingComponent } from '@components/row-trainer-teaching/row-trainer-teaching.component';
 import {
   FF_GAMEPAD_PRIORITY,
@@ -41,6 +42,7 @@ import { TPipe } from '@pipes/t.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
+    RowNpcPortraitComponent,
     ContentNamePipe,
     FFFocusOnChangeDirective,
     FFFocusRowDirective,
@@ -64,6 +66,8 @@ export class ModalTrainerVisitComponent {
 
   // Counts picks, not changes, so A on the hero already shown still moves focus into the teachings.
   protected heroPicks = signal(0);
+
+  public entry = activeTrainerNode;
 
   public trainer = computed(() => {
     const entry = activeTrainerNode();

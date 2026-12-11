@@ -25,6 +25,7 @@ export type AtlasedImage =
   | 'job'
   | 'jobability'
   | 'monster'
+  | 'npcportrait'
   | 'skill'
   | 'skilltreenode'
   | 'statuseffect'

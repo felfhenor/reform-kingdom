@@ -1,6 +1,7 @@
 import type { CollectibleId } from '@interfaces/content-collectible';
 import type { EdictId } from '@interfaces/content-edict';
 import type { EquipmentId } from '@interfaces/content-equipment';
+import type { HasNpcPortrait } from '@interfaces/content-npcportrait';
 import type { CostItem, ItemQuantity } from '@interfaces/cost';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { HasNodeBackground } from '@interfaces/node-background';
@@ -58,6 +59,7 @@ export type ExchangeNodeExchange =
 
 export type ExchangeNodeContent = IsContentItem &
   HasDescription &
+  HasNpcPortrait &
   WorldNodeHideable &
   HasNodeBackground &
   WorldNodeAnimatable & {

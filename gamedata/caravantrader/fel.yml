@@ -1,6 +1,6 @@
 - id: b86f057a-7f23-45de-9b9a-8f41b0d7cf7c
   name: Gary Forcena
-  description: Elves, Fel, humans - coin spends the same. Don't tell the elves I said that - their money doesn't do us any good outside Elfheim.
+  npcPortraitId: 'Portrait: Gary Forcena'
   category: Fel
   level: 35
 
@@ -59,7 +59,7 @@
 
 - id: 233c05d3-d8c0-441d-8372-67a8a2c284fe
   name: Valg Brvyot
-  description: You found it, I move it. Nobody needs to know the rest.
+  npcPortraitId: 'Portrait: Valg Brvyot'
   category: Fel
   level: 45
 

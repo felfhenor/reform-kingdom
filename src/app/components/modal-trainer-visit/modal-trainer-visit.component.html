@@ -10,6 +10,11 @@
   </span>
 
   <div body class="flex flex-col gap-4 min-h-0">
+    <app-row-npc-portrait
+      [npcPortraitId]="trainer()?.npcPortraitId"
+      [entry]="entry()"
+    />
+
     <div
       class="grid grid-cols-[220px_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-4 min-h-0"
     >

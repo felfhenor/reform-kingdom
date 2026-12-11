@@ -10,6 +10,11 @@
   </span>
 
   <div body class="flex flex-col gap-2">
+    <app-row-npc-portrait
+      [npcPortraitId]="node()?.npcPortraitId"
+      [entry]="entry()"
+    />
+
     @if (node(); as nodeContent) {
       @for (row of rows(); track rowTrack(row)) {
         <div

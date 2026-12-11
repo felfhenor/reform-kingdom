@@ -5,6 +5,7 @@ import {
   ensureNodeAnimatable,
   ensureNodeBackground,
 } from '@helpers/content/ensure-helpers-core';
+import { ensureNpcPortraitLink } from '@helpers/content/ensure-npcportrait';
 import {
   type TrainerContent,
   type TrainerId,
@@ -30,6 +31,7 @@ export function ensureTrainer(
     name: trainer.name ?? 'UNKNOWN',
     __type: 'trainer',
     description: trainer.description ?? 'UNKNOWN',
+    ...ensureNpcPortraitLink(trainer),
     hidden: trainer.hidden ?? false,
     ...ensureNodeBackground(trainer),
     ...ensureNodeAnimatable(trainer),

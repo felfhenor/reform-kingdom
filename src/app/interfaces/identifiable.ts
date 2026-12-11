@@ -20,6 +20,7 @@ export type ContentType =
   | 'jobability'
   | 'monster'
   | 'nodeoverride'
+  | 'npcportrait'
   | 'outpost'
   | 'recipe'
   | 'region'

@@ -35,6 +35,7 @@
     "./schemas/jobability.schema.json": "gamedata/jobability/**/*.yml",
     "./schemas/monster.schema.json": "gamedata/monster/**/*.yml",
     "./schemas/nodeoverride.schema.json": "gamedata/nodeoverride/**/*.yml",
+    "./schemas/npcportrait.schema.json": "gamedata/npcportrait/**/*.yml",
     "./schemas/outpost.schema.json": "gamedata/outpost/**/*.yml",
     "./schemas/recipe.schema.json": "gamedata/recipe/**/*.yml",
     "./schemas/region.schema.json": "gamedata/region/**/*.yml",

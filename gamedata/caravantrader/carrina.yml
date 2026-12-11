@@ -1,6 +1,6 @@
 - id: 3eee6873-1747-4811-a27c-92448d741f9f
   name: Juke Itos
-  description: Greetings, heroes! I deal in the Duchy's finest armor & defensive materials!
+  npcPortraitId: 'Portrait: Juke Itos'
   category: Carrina
   level: 3
 
@@ -78,7 +78,7 @@
 
 - id: a35c9aa4-bd74-4c71-90b9-78d9c4d872c5
   name: Sedgwick D. Kenny
-  description: Greetings, heroes! I deal in the Duchy's finest weaponry & offensive materials!
+  npcPortraitId: 'Portrait: Sedgwick D. Kenny'
   category: Carrina
   level: 5
 
@@ -156,7 +156,7 @@
 
 - id: 55b17ce9-1178-4e33-a50c-fdd226613610
   name: Alekia Figaro
-  description: Greetings, Duchy heroes. I deal in mystical recipes.
+  npcPortraitId: 'Portrait: Alekia Figaro'
   category: Carrina
   level: 15
 
@@ -206,7 +206,7 @@
 
 - id: a64d21fc-e83a-442e-803d-53df239d701d
   name: Stori Kesan
-  description: Hello, sweet friends of the Duchy! I'm collecting rare charms!
+  npcPortraitId: 'Portrait: Stori Kesan'
   category: Carrina
   level: 23
 

@@ -42,6 +42,7 @@ export type * from './content-happening';
 export type * from './happening';
 export type * from './happening.ui';
 export type * from './content-region';
+export type * from './content-npcportrait';
 export type * from './content-rumor';
 export type * from './content-seatboon';
 export type * from './content-outpost';

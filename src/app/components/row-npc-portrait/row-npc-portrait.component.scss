@@ -1,0 +1,52 @@
+@reference 'tailwindcss';
+
+// Opaque, so the tail and the border don't darken where they overlap.
+.bubble {
+  --bubble-edge: color-mix(
+    in oklab,
+    var(--color-base-content) 25%,
+    var(--color-base-300)
+  );
+
+  border-color: var(--bubble-edge);
+}
+
+// The tail is an outline triangle with a fill triangle on top, so the bubble's border runs around it.
+.bubble::before,
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.bubble::before {
+  right: 100%;
+  border-width: 10px;
+  border-right-color: var(--bubble-edge);
+}
+
+.bubble::after {
+  right: calc(100% - 3px);
+  border-width: 8px;
+  border-right-color: var(--color-base-300);
+}
+
+.quote::before,
+.quote::after {
+  @apply text-3xl leading-[0] not-italic;
+}
+
+.quote::before {
+  content: '\201C';
+  vertical-align: -0.4em;
+  margin-right: 0.1em;
+}
+
+.quote::after {
+  content: '\201D';
+  vertical-align: -0.55em;
+  margin-left: 0.2em;
+}

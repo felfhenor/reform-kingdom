@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ModalTradeQuantityComponent } from '@components/modal-trade-quantity/modal-trade-quantity.component';
+import { RowNpcPortraitComponent } from '@components/row-npc-portrait/row-npc-portrait.component';
 import { SlotCaravanTokenTradeComponent } from '@components/slot-caravan-token-trade/slot-caravan-token-trade.component';
 import { SlotCaravanTradeComponent } from '@components/slot-caravan-trade/slot-caravan-trade.component';
 import { SlotCommissionComponent } from '@components/slot-commission/slot-commission.component';
@@ -53,7 +54,6 @@ import type {
   CaravanTradeRow,
   ResolvedDrop,
 } from '@interfaces';
-import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 
@@ -62,7 +62,7 @@ import { TPipe } from '@pipes/t.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
-    ContentDescriptionPipe,
+    RowNpcPortraitComponent,
     ContentNamePipe,
     FFBlankSlateComponent,
     SlotCaravanTradeComponent,

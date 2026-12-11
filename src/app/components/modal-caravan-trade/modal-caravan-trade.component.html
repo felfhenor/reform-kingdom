@@ -8,11 +8,12 @@
     {{ (trader() | contentName) || ('modalCaravanTrade.trader' | t) }}
   </span>
 
-  @if (trader(); as traderContent) {
-    <p subtitle>{{ traderContent | contentDescription }}</p>
-  }
-
   <div body class="flex flex-col gap-2">
+    <app-row-npc-portrait
+      [npcPortraitId]="trader()?.npcPortraitId"
+      [entry]="entry()"
+    />
+
     @if (commission(); as activeCommission) {
       <app-slot-commission
         [row]="activeCommission"

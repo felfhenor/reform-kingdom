@@ -1,0 +1,95 @@
+- id: eade97e7-27b6-48a1-b260-3a621cf8045d
+  name: 'Portrait: Juke Itos'
+  faction: Duchy
+  description: Greetings, heroes! I deal in the Duchy's finest armor & defensive materials! My armor will stop even the biggest orc smash!
+  sprite: '0000'
+
+- id: 30c63be0-7aa4-4295-8544-7d11910a4dda
+  name: 'Portrait: Sedgwick D. Kenny'
+  faction: Duchy
+  description: Greetings, heroes! I deal in the Duchy's finest weaponry & offensive materials! I'll make sure you never run into trouble with goblins!
+  sprite: '0001'
+
+- id: 00d83915-a939-42db-88ae-350206fa6061
+  name: 'Portrait: Alekia Figaro'
+  faction: Duchy
+  description: Greetings, Duchy heroes. I deal in mystical recipes. You'll find something of value amongst my wares.
+  sprite: '0002'
+
+- id: e2dabddf-da01-4982-868d-74b63587ffe2
+  name: 'Portrait: Stori Kesan'
+  faction: Duchy
+  description: Hello, sweet friends of the Duchy! I'm collecting rare charms!
+  sprite: '0003'
+
+- id: 2edbf7c0-fe0d-4868-8b0b-2c441d8cd499
+  name: 'Portrait: Pondias Albel'
+  faction: Elfheim
+  description: Humans. I have crafting materials that you might find useful. If you want to look, anyway. If not, ...whatever.
+  sprite: '0004'
+
+- id: fa51866b-a163-46d1-a8ff-4127f6663e51
+  name: 'Portrait: Renaud Hall'
+  faction: Elfheim
+  description: I deal in elvish equipment. You might find some good items here. They are elvish, after all. But even we make duds, sometimes. They never want to acknowledge it, though.
+  sprite: '0005'
+
+- id: d2365a22-26df-465f-8e3d-cc67382d2ad0
+  name: 'Portrait: Audrey Hall'
+  faction: Elfheim
+  description: Hello, humans. I have some wonderful things for sale that my father found for me. Please buy them so I can support my father's mercantile activites!
+  sprite: '0006'
+
+- id: 3a1f3cc1-3dfe-4569-8565-441c9ccbede0
+  name: 'Portrait: Alger Hall'
+  faction: Elfheim
+  description: Hello, humans. I have some wonderful things for sale that I found on the side of the road. Please buy them so I can support my father's mercantile activites!
+  sprite: '0007'
+
+- id: b656c3a7-9e79-4c61-b894-36d888fadb2e
+  name: 'Portrait: Gary Forcena'
+  faction: Fel
+  description: Elves, Fel, humans - coin spends the same. Don't tell the elves I said that - their money doesn't do us any good outside Elfheim.
+  sprite: '0008'
+
+- id: 52ce2d43-5b7e-4f68-adf5-404b13f66f77
+  name: 'Portrait: Valg Brvyot'
+  faction: Fel
+  description: You found it, I move it. Nobody needs to know the rest.
+  sprite: '0009'
+
+- id: 7d83cdc9-3e9b-4ced-a78d-0f375622228e
+  name: 'Portrait: Rae Aewenditi'
+  faction: Founder
+  description: The Founder sends their regards and their flux. I'm afraid neither comes cheap.
+  sprite: '0010'
+
+- id: b6cbc4f6-8342-4774-99e5-bafb4c73f2e6
+  name: 'Portrait: Graagnus'
+  faction: Goblem
+  description: Humans! Buy stuff!
+  sprite: '0011'
+
+- id: 2cacfd82-5526-4702-adab-3feb6553e017
+  name: 'Portrait: Bart'
+  faction: Goblem
+  description: Humans! Buy stuff!
+  sprite: '0012'
+
+- id: 49574dba-ddc2-4cde-b386-eec979b139b8
+  name: 'Portrait: Galt'
+  faction: Goblem
+  description: Humans! Sell slime cores! Need!
+  sprite: '0013'
+
+- id: a794aa68-2118-4cbc-b242-3d29d6ea62c7
+  name: 'Portrait: Boozle Potos'
+  faction: Akroki
+  description: Greetingsssss heroesssss.
+  sprite: '0014'
+
+- id: 0a944722-6f7d-4634-8582-1bdb013196be
+  name: 'Portrait: Aguro'
+  faction: Orcwell
+  description: Heroes! Buy orc goods!
+  sprite: '0015'

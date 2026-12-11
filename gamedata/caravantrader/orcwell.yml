@@ -1,6 +1,6 @@
 - id: 0a72a5ee-8c33-49be-abdf-52888c3dec44
   name: Aguro
-  description: Heroes! Buy orc goods!
+  npcPortraitId: 'Portrait: Aguro'
   category: Orcwell
   level: 13
 

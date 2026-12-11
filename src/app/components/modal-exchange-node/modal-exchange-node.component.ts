@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
 import { RowCostSlotsComponent } from '@components/row-cost-slots/row-cost-slots.component';
+import { RowNpcPortraitComponent } from '@components/row-npc-portrait/row-npc-portrait.component';
 import { SlotArmoryItemComponent } from '@components/slot-armory-item/slot-armory-item.component';
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { SlotRequirementComponent } from '@components/slot-requirement/slot-requirement.component';
@@ -49,6 +50,7 @@ import { AnimationService } from '@services/animation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
+    RowNpcPortraitComponent,
     ContentNamePipe,
     FFFocusRowDirective,
     FFButtonComponent,
@@ -69,6 +71,8 @@ import { AnimationService } from '@services/animation.service';
 export class ModalExchangeNodeComponent {
   private locale = inject(LOCALE_ID);
   private anim = inject(AnimationService);
+
+  public entry = activeExchangeNode;
 
   public actionLabel = computed(() => {
     const node = this.node();

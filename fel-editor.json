@@ -90,6 +90,10 @@
       "schema": "schemas/nodeoverride.schema.json"
     },
     {
+      "type": "npcportrait",
+      "schema": "schemas/npcportrait.schema.json"
+    },
+    {
       "type": "outpost",
       "schema": "schemas/outpost.schema.json"
     },
@@ -216,6 +220,11 @@
         "image": "public/art/spritesheets/monster.webp",
         "frame": "gameassets/monster/{name}.png"
       },
+      "npcportrait": {
+        "atlas": "public/art/spritesheets/npcportrait.json",
+        "image": "public/art/spritesheets/npcportrait.webp",
+        "frame": "gameassets/npcportrait/{name}.png"
+      },
       "skill": {
         "atlas": "public/art/spritesheets/skill.json",
         "image": "public/art/spritesheets/skill.webp",
@@ -296,6 +305,11 @@
         "type": "monster",
         "field": "sprite",
         "sheet": "monster"
+      },
+      {
+        "type": "npcportrait",
+        "field": "sprite",
+        "sheet": "npcportrait"
       },
       {
         "type": "skill",
