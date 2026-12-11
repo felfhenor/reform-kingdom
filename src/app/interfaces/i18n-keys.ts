@@ -795,6 +795,7 @@ export type I18nKey =
   | 'modalTasks.claim'
   | 'modalTasks.claimAll'
   | 'modalTasks.claimed'
+  | 'modalTasks.comesFromThisRun'
   | 'modalTasks.completeTasksToEarn'
   | 'modalTasks.locate'
   | 'modalTasks.locateOnMap'

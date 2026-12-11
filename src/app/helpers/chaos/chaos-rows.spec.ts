@@ -32,6 +32,7 @@ function seedChaos(): void {
       monsters: { [goblin]: wolf, [wolf]: goblin },
       items: { [ore]: wood, [wood]: ore },
       equipment: {},
+      gathering: {},
     };
   });
 }

@@ -9,6 +9,7 @@ import type { CaravanTraderId } from '@interfaces/content-caravan-trader';
 import type { CollectibleId } from '@interfaces/content-collectible';
 import type { EdictId } from '@interfaces/content-edict';
 import type { EquipmentId } from '@interfaces/content-equipment';
+import type { GatheringId } from '@interfaces/content-gathering';
 import type { GlobalEffect } from '@interfaces/content-globaleffect';
 import type { ItemId } from '@interfaces/content-item';
 import type { MonsterId } from '@interfaces/content-monster';
@@ -166,11 +167,27 @@ export type GameStateDropPity = Record<string, number>;
 // Each table maps a content id to the id the run gives in its place; ids it omits map to themselves.
 export type ChaosTable<T extends string> = Partial<Record<T, T>>;
 
+// A gather result by where content puts it.
+export type ChaosGatherRow = { gatheringId: GatheringId; index: number };
+
+// One node's rows that share a material, dealt together so the material keeps every level it had.
+export type ChaosGatherUnit = {
+  rows: ChaosGatherRow[];
+  items: ItemId[];
+  tiers: number[];
+  // Yields at every level from its first through its home node's top, so it never runs out there.
+  permanent: boolean;
+};
+
+// Each listed gather node yields exactly these rows; unlisted nodes yield their own.
+export type ChaosGatherTable = Partial<Record<GatheringId, ChaosGatherRow[]>>;
+
 export type GameStateChaos = {
   collectibles: ChaosTable<CollectibleId>;
   monsters: ChaosTable<MonsterId>;
   items: ChaosTable<ItemId>;
   equipment: ChaosTable<EquipmentId>;
+  gathering: ChaosGatherTable;
 };
 
 export type GameStateClock = {

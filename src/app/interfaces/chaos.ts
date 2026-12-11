@@ -3,6 +3,8 @@ import type {
   CaravanTrade,
 } from '@interfaces/content-caravan-trader';
 import type { CollectibleId } from '@interfaces/content-collectible';
+import type { ItemId } from '@interfaces/content-item';
+import type { RecipeContent } from '@interfaces/content-recipe';
 import type { DroppedReward } from '@interfaces/droppable';
 
 // A shuffled drop or trade row with the level it's obtained at.
@@ -24,4 +26,13 @@ export type ChaosKeyContext = {
   slots: ChaosSlots;
   ids: CollectibleId[];
   unshuffled: CollectibleId[];
+};
+
+// What the gather deal check needs to judge whether a cost can be paid.
+export type ChaosGatherSupply = {
+  gathered: Set<ItemId>;
+  gatherNames: Set<string>;
+  // Where this run's drop shuffle hands each item out, by the content item it replaced.
+  origins: Partial<Record<ItemId, ItemId>>;
+  recipes: Map<ItemId, RecipeContent[]>;
 };

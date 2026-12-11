@@ -1,12 +1,13 @@
+import { gatherResultsForRun } from '@helpers/chaos/chaos-gather-run';
 import {
   worldNodeGathering,
   worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
 import type { GatheringContent, GatherResult, MaterialId } from '@interfaces';
 
-// Keyed by (content, level) - level only ever increases, so a level-up is just a miss, never stale.
+// Keyed by (this run's results, level) - level only ever increases, so a level-up is just a miss, never stale.
 const resultsAtLevelCache = new WeakMap<
-  GatheringContent,
+  GatherResult[],
   Map<number, GatherResult[]>
 >();
 
@@ -15,19 +16,20 @@ export function gatheringResultsAtLevel(
   gathering: GatheringContent,
   level: number,
 ): GatherResult[] {
+  const all = gatherResultsForRun(gathering);
   const byLevel =
-    resultsAtLevelCache.get(gathering) ?? new Map<number, GatherResult[]>();
+    resultsAtLevelCache.get(all) ?? new Map<number, GatherResult[]>();
   const cached = byLevel.get(level);
   if (cached) return cached;
 
-  const results = gathering.gatherResults.filter(
+  const results = all.filter(
     (result) =>
       result.levelRequirement === undefined ||
       result.levelRequirement === level,
   );
 
   byLevel.set(level, results);
-  resultsAtLevelCache.set(gathering, byLevel);
+  resultsAtLevelCache.set(all, byLevel);
   return results;
 }
 

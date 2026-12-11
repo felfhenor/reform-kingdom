@@ -4,7 +4,10 @@ import { getEntry } from '@helpers/content/content';
 import { tradeskillBuildingIn } from '@helpers/crafting/tradeskill';
 import { isClearProofReward } from '@helpers/item/loot';
 import { traderTokenId } from '@helpers/item/materials';
-import { isTaskRequirementCounter } from '@helpers/task/task';
+import {
+  isTaskRequirementCounter,
+  taskRequirementNodeName,
+} from '@helpers/task/task';
 import { taskStateRequirementSatisfied } from '@helpers/task/task-requirement-state';
 import type {
   EncounterContent,
@@ -62,8 +65,10 @@ export function taskCounterRequirementHasEvidence(
   switch (requirement.kind) {
     case 'GatherItem':
       return (
-        ledgerHas(state.visitedWorldNodes, requirement.nodeName) &&
-        ledgerHas(state.discoveredMaterials, requirement.itemId)
+        ledgerHas(
+          state.visitedWorldNodes,
+          taskRequirementNodeName(requirement) ?? requirement.nodeName,
+        ) && ledgerHas(state.discoveredMaterials, requirement.itemId)
       );
     case 'CraftRecipe': {
       const recipe = getEntry<RecipeContent>(requirement.recipeId);

@@ -2,6 +2,7 @@ import {
   chaosCollectiblesCompletable,
   chaosCollectibleTable,
 } from '@helpers/chaos/chaos-keys';
+import { chaosGatherChecks } from '@helpers/debug/analysis-chaos-gather';
 import { chaosRouteChecks } from '@helpers/debug/analysis-chaos-routes';
 import { rngSeeded } from '@helpers/rng';
 import type { AnalysisCheck, AnalysisRunResult } from '@interfaces';
@@ -39,12 +40,15 @@ function baseCheck(): AnalysisCheck {
 }
 
 export function runChaosAnalysis(): AnalysisRunResult {
+  const seeds = Array.from(
+    { length: SEED_COUNT },
+    (_, index) => `validate-${index}`,
+  );
   const checks = [
     ...chaosRouteChecks(),
     baseCheck(),
-    ...Array.from({ length: SEED_COUNT }, (_, index) =>
-      seedCheck(`validate-${index}`),
-    ),
+    ...seeds.map(seedCheck),
+    ...chaosGatherChecks(seeds),
   ];
   const problems = checks.filter((check) => check.status !== 'pass').length;
 
@@ -52,7 +56,7 @@ export function runChaosAnalysis(): AnalysisRunResult {
     checks,
     summary:
       problems === 0
-        ? `Every solver route matches the travel code, and the unshuffled game and ${SEED_COUNT} chaos seeds are all completable.`
+        ? `Every solver route matches the travel code, the unshuffled game and ${SEED_COUNT} chaos seeds are all completable, and every gather deal can develop.`
         : `${problems} chaos check(s) need a look.`,
   };
 }

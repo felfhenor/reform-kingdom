@@ -14,4 +14,6 @@ export type TaskRowViewModel = {
   rewards: (ItemQuantity & { content: ItemContent })[];
   // Only set for incomplete tasks tied to a placed world node; the reason is empty when locatable.
   locateNode?: WorldNodeEntry;
+  // Set when the chaos edict moved a gather task's material, since the description names the content node.
+  movedNodeName?: string;
 };

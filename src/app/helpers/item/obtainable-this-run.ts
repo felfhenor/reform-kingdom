@@ -1,9 +1,13 @@
+import { gatherResultsForRun } from '@helpers/chaos/chaos-gather-run';
 import { allContentById, getEntry } from '@helpers/content/content';
 import { isHappeningSourceRemoved } from '@helpers/happening/happening-content';
 import { sourceTargetKey } from '@helpers/item/content-sources';
 import { regionContentSources } from '@helpers/item/region-sources';
 import { globalEffectSumsState } from '@helpers/state-game';
-import { isTaskImpossibleThisRun } from '@helpers/task/task';
+import {
+  isTaskImpossibleThisRun,
+  taskRequirementNodeName,
+} from '@helpers/task/task';
 import {
   isWorldNodeNameRemoved,
   worldNodeByName,
@@ -140,7 +144,9 @@ function isTaskPastDevelopmentCap(task: TaskContent): boolean {
     return false;
   }
 
-  const entry = worldNodeByName(requirement.nodeName);
+  const entry = worldNodeByName(
+    taskRequirementNodeName(requirement) ?? requirement.nodeName,
+  );
   if (!entry) return false;
   if (requirement.kind === 'ShrineLevel') {
     const shrine = worldNodeShrine(entry);
@@ -153,7 +159,7 @@ function isTaskPastDevelopmentCap(task: TaskContent): boolean {
   const gathering = worldNodeGathering(entry);
   if (!gathering) return false;
   const cap = worldNodeDevelopmentObtainableMaxLevel(gathering);
-  const results = gathering.gatherResults.filter((result) =>
+  const results = gatherResultsForRun(gathering).filter((result) =>
     result.items.some((item) => item.itemId === requirement.itemId),
   );
   return (

@@ -1,6 +1,7 @@
 export * from './analysis-achievements';
 export * from './analysis-affixes';
 export * from './analysis-chaos';
+export * from './analysis-chaos-gather';
 export * from './analysis-chaos-routes';
 export * from './analysis-collectiblegates';
 export * from './analysis-commissionrewards';

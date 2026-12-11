@@ -106,6 +106,9 @@ export const CHAOS_LEVEL_BAND = 10;
 // Tries per key placement pass, first keeping each key at or below what it opens, then without that preference.
 export const CHAOS_KEY_ATTEMPTS = 20;
 
+// Tries at dealing gather results before a seed leaves gathering unshuffled.
+export const CHAOS_GATHER_ATTEMPTS = 20;
+
 // Regional gear drops from monsters this many levels under to this many over the gear's level requirement.
 export const REGION_GEAR_DROP_LEVELS_BELOW = 2;
 export const REGION_GEAR_DROP_LEVELS_ABOVE = 5;

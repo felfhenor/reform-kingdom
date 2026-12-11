@@ -1,3 +1,4 @@
+import { chaosGatherNodeName } from '@helpers/chaos/chaos-gather-run';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { globalEffectSumsState } from '@helpers/state-game';
 import { isWorldNodeNameRemoved } from '@helpers/world-node/world-nodes';
@@ -29,6 +30,7 @@ export function taskRequirementNodeName(
 ): string | undefined {
   switch (requirement.kind) {
     case 'GatherItem':
+      return chaosGatherNodeName(requirement.nodeName, requirement.itemId);
     case 'ClearEncounter':
     case 'ShrineLevel':
       return requirement.nodeName;

@@ -147,7 +147,13 @@ export function defaultTradeskillBuilding(): TradeskillBuildingState {
 }
 
 export function defaultChaosState(): GameStateChaos {
-  return { collectibles: {}, monsters: {}, items: {}, equipment: {} };
+  return {
+    collectibles: {},
+    monsters: {},
+    items: {},
+    equipment: {},
+    gathering: {},
+  };
 }
 
 export function defaultHappenings(): GameStateHappenings {

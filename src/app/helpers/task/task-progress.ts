@@ -1,3 +1,4 @@
+import { taskRequirementNodeName } from '@helpers/task/task';
 import { tasksRecord } from '@helpers/task/task-record';
 import type { AstralProjectorId, ItemId, RecipeId } from '@interfaces';
 
@@ -9,7 +10,7 @@ export function taskRecordGather(
   void tasksRecord(
     (requirement) =>
       requirement.kind === 'GatherItem' &&
-      requirement.nodeName === nodeName &&
+      taskRequirementNodeName(requirement) === nodeName &&
       requirement.itemId === itemId,
     quantity,
   );

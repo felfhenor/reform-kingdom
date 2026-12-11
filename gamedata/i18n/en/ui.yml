@@ -814,6 +814,7 @@ modalTasks:
   locateOnMap: Locate on Map
   locate: Locate
   claimAll: Claim All
+  comesFromThisRun: This run, find it at {{ node }}.
 modalTownMaterialSale:
   materialSales: '{{ town }} Material Sales'
   thisTownHasNothing: This town has nothing to sell right now.

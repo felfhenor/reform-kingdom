@@ -1,4 +1,5 @@
 import { chaosDropTables } from '@helpers/chaos/chaos-drops';
+import { chaosGatherTable } from '@helpers/chaos/chaos-gather';
 import { chaosCollectibleTable } from '@helpers/chaos/chaos-keys';
 import { chaosMonsterTable } from '@helpers/chaos/chaos-monsters';
 import { rngSeeded } from '@helpers/rng';
@@ -18,5 +19,9 @@ export function chaosGenerate(seed: string): GameStateChaos {
     ? chaosCollectibleTable(rngSeeded(`${seed}:keys`))
     : {};
 
-  return { collectibles, monsters, ...drops };
+  const gathering = sums.chaosDrops
+    ? chaosGatherTable(rngSeeded(`${seed}:gather`), drops.items)
+    : {};
+
+  return { collectibles, monsters, ...drops, gathering };
 }

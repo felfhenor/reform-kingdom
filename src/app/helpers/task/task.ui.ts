@@ -67,6 +67,13 @@ function taskLocateNode(task: TaskContent): WorldNodeEntry | undefined {
   return node && isWorldMapVisited(node.mapName) ? node : undefined;
 }
 
+function taskMovedNodeName(task: TaskContent): string | undefined {
+  const { requirement } = task;
+  if (requirement.kind !== 'GatherItem') return undefined;
+  const nodeName = taskRequirementNodeName(requirement);
+  return nodeName === requirement.nodeName ? undefined : nodeName;
+}
+
 function taskRowViewModel(
   task: TaskContent,
   tasks: GameStateTasks,
@@ -82,6 +89,7 @@ function taskRowViewModel(
     isClaimed: !!entry?.claimedAt,
     progress: isComplete ? undefined : taskProgress(task, tasks),
     locateNode: isComplete ? undefined : taskLocateNode(task),
+    movedNodeName: isComplete ? undefined : taskMovedNodeName(task),
     rewards: task.rewards.flatMap((reward) => {
       const content = getEntry<ItemContent>(reward.itemId);
       return content ? [{ ...reward, content }] : [];
