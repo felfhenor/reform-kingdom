@@ -245,7 +245,7 @@
 - id: c352696b-6f52-48cc-bb49-a36222d28240
   name: Edict of Forgotten Chaos
   sprite: '0037'
-  description: The run's seed shuffles monsters within their level, drops within their rarity and level, and where each collectible is found.
+  description: The run's seed shuffles monsters, gather resources, and location drops.
   kind: Variant
   fragments: 0
   effects:
