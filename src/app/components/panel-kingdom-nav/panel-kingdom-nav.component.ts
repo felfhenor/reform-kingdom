@@ -53,12 +53,12 @@ export class PanelKingdomNavComponent {
   public kingdomSubview = kingdomSubview;
 
   // Literal class names so Tailwind's scanner picks them up.
-  public dividerClass: Record<KingdomNavGroup, string> = {
-    reserves: 'divider-section-reserves',
-    collections: 'divider-section-collections',
-    workforce: 'divider-section-workforce',
-    crafting: 'divider-section-crafting',
-    actions: '',
+  public sectionClass: Record<KingdomNavGroup, string> = {
+    reserves: 'bg-section-reserves',
+    collections: 'bg-section-collections',
+    workforce: 'bg-section-workforce',
+    crafting: 'bg-section-crafting',
+    actions: 'bg-section-actions',
   };
 
   // Ticks once a second so tradeskill queue tooltips never look frozen.

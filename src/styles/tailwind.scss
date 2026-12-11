@@ -13,9 +13,10 @@
   --color-debug: oklch(80% 0.13 200);
   --color-oath: oklch(72% 0.12 190);
   --color-section-reserves: oklch(25% 0.035 70);
-  --color-section-collections: oklch(25% 0.035 195);
-  --color-section-workforce: oklch(25% 0.035 30);
-  --color-section-crafting: oklch(25% 0.035 235);
+  --color-section-collections: oklch(25% 0.035 190);
+  --color-section-workforce: oklch(25% 0.035 130);
+  --color-section-crafting: oklch(25% 0.035 255);
+  --color-section-actions: oklch(25% 0.035 300);
 }
 
 .navbar {
@@ -55,33 +56,13 @@
   --badge-fg: #fff;
 }
 
-// Rail dividers repeat the kingdom page's section tints, brightened so a thin rule still reads.
-@utility divider-section-reserves {
-  &::before,
-  &::after {
-    background-color: oklch(60% 0.07 70);
-  }
-}
+// Same layering as a textured card, with the button texture.
+@utility bg-texture-button {
+  --bg-color: var(--color-base-100);
 
-@utility divider-section-collections {
-  &::before,
-  &::after {
-    background-color: oklch(60% 0.07 195);
-  }
-}
-
-@utility divider-section-workforce {
-  &::before,
-  &::after {
-    background-color: oklch(60% 0.07 30);
-  }
-}
-
-@utility divider-section-crafting {
-  &::before,
-  &::after {
-    background-color: oklch(60% 0.07 235);
-  }
+  background:
+    var(--ff-texture-button),
+    linear-gradient(to bottom, var(--bg-color), var(--bg-color));
 }
 
 // Card textures paint from --bg-color, so section tints set that rather than background-color.
@@ -99,4 +80,8 @@
 
 @utility bg-section-crafting {
   --bg-color: var(--color-section-crafting) !important;
+}
+
+@utility bg-section-actions {
+  --bg-color: var(--color-section-actions) !important;
 }
