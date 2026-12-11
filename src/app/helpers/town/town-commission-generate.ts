@@ -34,7 +34,7 @@ import type {
 } from '@interfaces';
 
 // A shared game-balance curve, not authored per-town.
-const TOWN_COMMISSION_SLOT_COUNTS: Record<number, number> = {
+export const TOWN_COMMISSION_SLOT_COUNTS: Record<number, number> = {
   0: 1,
   1: 2,
   2: 3,

@@ -374,6 +374,11 @@ globalEffect:
   GlobalTradeskillQueueSizeBoost: '{{ tradeskill }} Queue Size: +{{ value }}'
   anyStat: stats
   unknownTradeskill: Unknown Tradeskill
+townReputationPerk:
+  commissionSlots: 'Commission Slots: {{ signed }}'
+  craftQueue: 'Craft Queue: {{ signed }}'
+  shopItems: 'Shop Items: {{ signed }}'
+  canSetHome: Can Be Set as Home
 enum:
   rarity:
     Common: Common

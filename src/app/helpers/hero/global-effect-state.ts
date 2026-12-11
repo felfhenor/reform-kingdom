@@ -49,7 +49,7 @@ const WORLD_NODE_TYPE_LABELS: Record<WorldNodeType, string> = i18nLabels(
 );
 
 // Rounded so scaled fractions (0.15 * 100) don't print float noise.
-function signedNumber(value: number): string {
+export function signedNumber(value: number): string {
   return `${value >= 0 ? '+' : ''}${round(value, 2)}`;
 }
 
