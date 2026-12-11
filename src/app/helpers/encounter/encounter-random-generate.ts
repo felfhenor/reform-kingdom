@@ -1,3 +1,4 @@
+import { creaturePoolForRun } from '@helpers/chaos/chaos-rows';
 import { rngChoiceWeighted, rngNumberRange } from '@helpers/rng';
 import type {
   EncounterFightMonster,
@@ -19,7 +20,10 @@ function lerpRange(range: { min: number; max: number }, t: number): number {
 function rollFightMonster(
   content: EncounterRandomContent,
 ): EncounterFightMonster {
-  const picked = rngChoiceWeighted(content.creaturePool, (m) => m.weight);
+  const picked = rngChoiceWeighted(
+    creaturePoolForRun(content.creaturePool),
+    (m) => m.weight,
+  );
   return { monsterId: picked?.monsterId ?? ('UNKNOWN' as MonsterId) };
 }
 

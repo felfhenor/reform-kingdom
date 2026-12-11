@@ -50,6 +50,9 @@ export type GlobalEffectSums = {
   skipRegionIntros: boolean;
   skipTutorials: boolean;
   skipStoryCrawls: boolean;
+  chaosKeys: boolean;
+  chaosMonsters: boolean;
+  chaosDrops: boolean;
   // Sparse - only removed node types have an entry.
   removedWorldNodeTypes: Partial<Record<WorldNodeType, boolean>>;
   // Sparse - only node types with a starting level have an entry.

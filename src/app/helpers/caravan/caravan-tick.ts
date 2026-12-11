@@ -3,6 +3,7 @@ import {
   caravanEligibleTraders,
 } from '@helpers/caravan/caravan';
 import { caravanTradeUnlockOwned } from '@helpers/caravan/caravan-trade-quantity';
+import { caravanTradesForRun } from '@helpers/chaos/chaos-rows';
 import { ACTIVE_TRADE_COUNT } from '@helpers/config';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { newCurseFreeEquipmentItem } from '@helpers/item/equipment';
@@ -77,7 +78,7 @@ function pickTrader(
 
 // A one-time sell is retired from the rotation once owned.
 function pickActiveTradeIndices(trader: CaravanTraderContent): number[] {
-  const eligible = trader.trades
+  const eligible = caravanTradesForRun(trader.trades)
     .map((trade, index) => ({ index, weight: trade.weight, trade }))
     .filter(({ trade }) => !caravanTradeUnlockOwned(trade))
     .filter(
@@ -99,7 +100,7 @@ function rollEquipmentForActiveTrades(
   const rolled: Partial<Record<number, EquipmentItem>> = {};
 
   activeTradeIndices.forEach((index) => {
-    const trade = trader.trades[index];
+    const trade = caravanTradesForRun(trader.trades)[index];
     if (trade?.type === 'sell' && trade.equipmentId) {
       rolled[index] = newCurseFreeEquipmentItem(trade.equipmentId);
     }

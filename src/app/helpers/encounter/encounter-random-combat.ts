@@ -1,3 +1,4 @@
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import { combatRollAmbush } from '@helpers/combat/combat-ambush';
 import { combatCreateForEncounter } from '@helpers/combat/combat-create';
 import { combatMessageLog } from '@helpers/combat/combat-log';
@@ -103,7 +104,7 @@ function grantEncounterRandomCompletionRewards(
   const level = combat.guardians[0]?.level ?? 1;
   const drops = dropPityRollCompletionRewards(
     combat.locationName,
-    content.completionRewards,
+    dropsForRun(content.completionRewards),
     level,
   );
   grantResolvedDrops(combat, [...monsterDrops, ...drops]);

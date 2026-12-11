@@ -276,6 +276,15 @@ function accumulateGlobalEffectEffect(
     case 'GlobalSkipStoryCrawls':
       sums.skipStoryCrawls = true;
       return;
+    case 'GlobalChaosKeys':
+      sums.chaosKeys = true;
+      return;
+    case 'GlobalChaosMonsters':
+      sums.chaosMonsters = true;
+      return;
+    case 'GlobalChaosDrops':
+      sums.chaosDrops = true;
+      return;
     case 'GlobalWorldNodeTypeRemoved':
       sums.removedWorldNodeTypes[effect.nodeType] = true;
       return;

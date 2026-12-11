@@ -41,6 +41,7 @@ import {
   FFTabsDirective,
   TippyDirective,
 } from '@felfhenor/ui';
+import { fightsForRun } from '@helpers/chaos/chaos-rows';
 import {
   colosseumEncounterOptions,
   colosseumGearPool,
@@ -280,7 +281,7 @@ export class PlayKingdomColosseumComponent {
   });
   public fightIndex = computed(() => this.setup().fightIndex);
   public fights = computed(() =>
-    (this.encounter()?.fights ?? []).map((fight) =>
+    fightsForRun(this.encounter()?.fights ?? []).map((fight) =>
       fight.monsters
         .filter(encounterFightMonsterIsGuaranteed)
         .map((entry) => getEntry<MonsterContent>(entry.monsterId))

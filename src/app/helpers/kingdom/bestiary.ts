@@ -1,4 +1,5 @@
 import { ledgerHas } from '@felfhenor/core';
+import { chaosMonsterOrigin } from '@helpers/chaos/chaos-ids';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
@@ -237,7 +238,9 @@ export function monsterEncounters(
 }
 
 export function monsterSourceNodeNames(monsterId: MonsterId): string[] {
-  return monsterEncounters(monsterId).map((encounter) => encounter.name);
+  return monsterEncounters(chaosMonsterOrigin(monsterId)).map(
+    (encounter) => encounter.name,
+  );
 }
 
 // Guardians that also spawn as enemies can be killed, so only guardian-only monsters are left out.

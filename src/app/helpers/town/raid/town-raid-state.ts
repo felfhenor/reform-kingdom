@@ -1,3 +1,4 @@
+import { chaosMonster } from '@helpers/chaos/chaos-ids';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { worldTownsState } from '@helpers/state-game';
@@ -53,9 +54,8 @@ export function raidAssaulterMonsterIds(
 ): MonsterId[] {
   if (assaulter.monsterIds.length === 0) return [];
 
-  return Array.from(
-    { length: assaulter.numMonsters },
-    () => sample(assaulter.monsterIds) as MonsterId,
+  return Array.from({ length: assaulter.numMonsters }, () =>
+    chaosMonster(sample(assaulter.monsterIds) as MonsterId),
   );
 }
 

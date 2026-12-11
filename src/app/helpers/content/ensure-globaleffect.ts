@@ -167,7 +167,10 @@ export function ensureGlobalEffectEffect(
     effect.effectType === 'GlobalShowRunTimer' ||
     effect.effectType === 'GlobalSkipRegionIntros' ||
     effect.effectType === 'GlobalSkipTutorials' ||
-    effect.effectType === 'GlobalSkipStoryCrawls'
+    effect.effectType === 'GlobalSkipStoryCrawls' ||
+    effect.effectType === 'GlobalChaosKeys' ||
+    effect.effectType === 'GlobalChaosMonsters' ||
+    effect.effectType === 'GlobalChaosDrops'
   ) {
     return { effectType: effect.effectType };
   }

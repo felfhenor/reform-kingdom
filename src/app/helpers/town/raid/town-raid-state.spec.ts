@@ -122,6 +122,21 @@ describe('raidAssaulterMonsterIds', () => {
     expect(new Set(result)).toEqual(new Set([citizenId, guardId]));
   });
 
+  it('draws the monsters a chaos shuffle put in place of the configured ones', () => {
+    seedGamestate((state) => {
+      state.chaos.seed = 'seed';
+      state.chaos.monsters = { [citizenId]: guardId, [guardId]: citizenId };
+    });
+
+    const result = raidAssaulterMonsterIds({
+      numMonsters: 3,
+      monsterIds: [citizenId],
+      level: { min: 1, max: 1 },
+    });
+
+    expect(result).toEqual([guardId, guardId, guardId]);
+  });
+
   it('returns nothing when no monster ids are configured', () => {
     expect(
       raidAssaulterMonsterIds({

@@ -13,6 +13,7 @@ import type {
   EquipmentItemType,
   GameId,
   GameState,
+  GameStateChaos,
   GameStateHappenings,
   GameStateRunStats,
   GameStateTradeskills,
@@ -65,6 +66,7 @@ export function defaultGameState(): GameState {
     },
     edicts: [],
     legacyClearedEdicts: [],
+    chaos: defaultChaosState(),
     materials: {},
     discoveredMaterials: {},
     collectibles: {},
@@ -141,6 +143,10 @@ export function defaultTradeskillBuilding(): TradeskillBuildingState {
     xp: { current: 0, maximum: TRADESKILL_XP_START },
     queue: [],
   };
+}
+
+export function defaultChaosState(): GameStateChaos {
+  return { seed: '', collectibles: {}, monsters: {}, items: {}, equipment: {} };
 }
 
 export function defaultHappenings(): GameStateHappenings {
@@ -315,6 +321,9 @@ export function defaultGlobalEffectSums(): GlobalEffectSums {
     skipRegionIntros: false,
     skipTutorials: false,
     skipStoryCrawls: false,
+    chaosKeys: false,
+    chaosMonsters: false,
+    chaosDrops: false,
     removedWorldNodeTypes: {},
     worldNodeStartingLevels: {},
     commissionReputationBonus: 0,

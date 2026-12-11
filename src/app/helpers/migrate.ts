@@ -1,5 +1,6 @@
 import { ledgerBackfill, ledgerMark, recordPrune } from '@felfhenor/core';
 import { backfillDiscoveredTraders } from '@helpers/caravan/caravan';
+import { pruneInvalidChaos } from '@helpers/chaos/chaos-table';
 import { backfillCombatResistances } from '@helpers/combat/combat-create';
 import { combatOrdersWithJobDefaults } from '@helpers/combat/combat-order';
 import { pruneInvalidCommissions } from '@helpers/commission/commission-tick';
@@ -179,6 +180,8 @@ export function migrateGameState() {
     visitedWorldNodes: { ...discoveredGatherNodes, ...state.visitedWorldNodes },
   };
   const newState = merge(defaultGameState(), remappedState);
+  // Repaired before going live: pity pruning reads completion rewards through it.
+  newState.chaos = pruneInvalidChaos(newState.chaos);
 
   // Validators below read live slices an older save may lack, and sums that may predate fields they need.
   setMigratingLiveState(newState);

@@ -163,6 +163,17 @@ export type GameStateBestiary = {
 // Keyed by node name + reward key; clears since that completion reward last dropped there.
 export type GameStateDropPity = Record<string, number>;
 
+// Each table maps a content id to the id the run gives in its place; ids it omits map to themselves.
+export type ChaosTable<T extends string> = Partial<Record<T, T>>;
+
+export type GameStateChaos = {
+  seed: string;
+  collectibles: ChaosTable<CollectibleId>;
+  monsters: ChaosTable<MonsterId>;
+  items: ChaosTable<ItemId>;
+  equipment: ChaosTable<EquipmentId>;
+};
+
 export type GameStateClock = {
   numTicks: number;
   lastSaveTick: number;
@@ -196,6 +207,8 @@ export type GameState = {
   edicts: EdictId[];
   // The Legacy's cleared edicts as of world setup; they stock the edict reward exchange.
   legacyClearedEdicts: EdictId[];
+  // Generated at world setup when a chaos edict is picked, and fixed for the run.
+  chaos: GameStateChaos;
   runStats: GameStateRunStats;
   materials: GameStateMaterials;
   discoveredMaterials: GameStateDiscoveredMaterials;

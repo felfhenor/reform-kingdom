@@ -10,6 +10,7 @@ import { RowCurrencyCostComponent } from '@components/row-currency-cost/row-curr
 import { RowRaidCombatantsComponent } from '@components/row-raid-combatants/row-raid-combatants.component';
 import { SlotCompletionRewardComponent } from '@components/slot-completion-reward/slot-completion-reward.component';
 import { FFBlankSlateComponent, FFButtonComponent } from '@felfhenor/ui';
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import { notifyError } from '@helpers/engine/notify';
 import { formatDuration, timerTicksElapsed } from '@helpers/engine/timer';
 import { setGamePlayView } from '@helpers/engine/ui';
@@ -82,7 +83,9 @@ export class PanelTownRaidComponent {
 
   public raidThreat = computed(() => raidThreat(this.town()));
 
-  public raidRewards = computed(() => this.town().defense.rewards ?? []);
+  public raidRewards = computed(() =>
+    dropsForRun(this.town().defense.rewards ?? []),
+  );
 
   public raidAssaulters = computed<TownRaidCombatantRow[]>(() =>
     raidAssaulterPreview(this.town()),

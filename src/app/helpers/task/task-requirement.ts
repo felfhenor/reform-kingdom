@@ -1,4 +1,5 @@
 import { ledgerHas } from '@felfhenor/core';
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import { getEntry } from '@helpers/content/content';
 import { tradeskillBuildingIn } from '@helpers/crafting/tradeskill';
 import { isClearProofReward } from '@helpers/item/loot';
@@ -43,7 +44,7 @@ function encounterGuaranteedRewardFound(
   const encounter = getEntry<EncounterContent | EncounterRandomContent>(
     nodeName,
   );
-  return (encounter?.completionRewards ?? []).some((reward) => {
+  return dropsForRun(encounter?.completionRewards ?? []).some((reward) => {
     if (!isClearProofReward(reward)) return false;
     if ('collectibleId' in reward)
       return !!state.collectibles[reward.collectibleId];

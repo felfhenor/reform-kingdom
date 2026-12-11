@@ -19,6 +19,7 @@ import {
   FFInputService,
   FFSelectDirective,
 } from '@felfhenor/ui';
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import { combatantFromMonster } from '@helpers/combat/combat-create';
 import { t } from '@helpers/i18n/i18n';
 import {
@@ -86,8 +87,8 @@ export class DetailBestiaryMonsterComponent {
   );
 
   public filteredDrops = computed(() =>
-    this.entry()
-      .monster.drops.filter(
+    dropsForRun(this.entry().monster.drops)
+      .filter(
         (d) =>
           d.minLevel <= this.selectedLevel() &&
           d.maxLevel >= this.selectedLevel(),

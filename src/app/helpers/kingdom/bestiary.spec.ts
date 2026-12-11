@@ -191,6 +191,27 @@ describe('monsterSourceNodeNames', () => {
       'The Wilds',
     ]);
   });
+
+  it('lists where a chaos-shuffled monster now spawns, not where it was placed', () => {
+    seedContent([
+      ensureEncounter({
+        id: 'field-ruins' as EncounterId,
+        name: 'Field Ruins',
+        fights: [{ monsters: [{ monsterId: goblinId }] }],
+      }),
+    ]);
+    seedGamestate((state) => {
+      state.chaos.seed = 'seed';
+      state.chaos.monsters = {
+        [goblinId]: staleId,
+        [staleId]: guardOnlyId,
+        [guardOnlyId]: goblinId,
+      };
+    });
+
+    expect(monsterSourceNodeNames(staleId)).toEqual(['Field Ruins']);
+    expect(monsterSourceNodeNames(goblinId)).toEqual([]);
+  });
 });
 
 describe('bestiaryMonsters', () => {

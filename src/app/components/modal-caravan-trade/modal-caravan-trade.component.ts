@@ -34,6 +34,10 @@ import {
   caravanTradeRemaining,
   caravanTradeUnlockOwned,
 } from '@helpers/caravan/caravan-trade-quantity';
+import {
+  caravanTokenTradesForRun,
+  caravanTradesForRun,
+} from '@helpers/chaos/chaos-rows';
 import { commissionFulfill } from '@helpers/commission/commission-fulfill';
 import { commissionRowViewModel } from '@helpers/commission/commission-fulfill.ui';
 import { commissionReroll } from '@helpers/commission/commission-reroll.ui';
@@ -95,7 +99,7 @@ export class ModalCaravanTradeComponent {
     const trader = this.trader();
     if (!trader) return [];
 
-    return trader.tokenTrades
+    return caravanTokenTradesForRun(trader.tokenTrades)
       .map((trade, index) => ({ index, trade }))
       .filter(({ trade }) => !caravanTradeUnlockOwned(trade));
   });
@@ -111,11 +115,10 @@ export class ModalCaravanTradeComponent {
     const state = this.nodeState();
     if (!caravan || !trader || !state) return [];
 
+    const traderTrades = caravanTradesForRun(trader.trades);
     return state.activeTradeIndices
       .map((index) =>
-        trader.trades[index]
-          ? { index, trade: trader.trades[index] }
-          : undefined,
+        traderTrades[index] ? { index, trade: traderTrades[index] } : undefined,
       )
       .filter(
         (

@@ -6,6 +6,10 @@ import {
   caravanTradePrice,
   caravanTradeUnlockOwned,
 } from '@helpers/caravan/caravan-trade-quantity';
+import {
+  caravanTokenTradesForRun,
+  caravanTradesForRun,
+} from '@helpers/chaos/chaos-rows';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
@@ -241,7 +245,7 @@ export async function caravanExecuteTrade(
     return false;
   }
 
-  const trade = trader.trades[tradeIndex];
+  const trade = caravanTradesForRun(trader.trades)[tradeIndex];
   if (!trade) return false;
 
   const maxQuantity = caravanTradeMaxQuantity(
@@ -310,7 +314,7 @@ export async function caravanExecuteTokenTrade(
     : undefined;
   if (!trader) return false;
 
-  const trade = trader.tokenTrades[tokenTradeIndex];
+  const trade = caravanTokenTradesForRun(trader.tokenTrades)[tokenTradeIndex];
   if (!trade) return false;
 
   if (caravanTradeUnlockOwned(trade)) return false;

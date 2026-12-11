@@ -1,3 +1,4 @@
+import { fightsForRun } from '@helpers/chaos/chaos-rows';
 import {
   encounterFightMonsterIsGuaranteed,
   monstersFromFights,
@@ -65,7 +66,7 @@ export function worldNodeExploreRandomIsCompleted(
 export function worldNodeMonsters(entry: WorldNodeEntry): MonsterContent[] {
   const encounter = worldNodeEncounter(entry);
   const fights = encounter
-    ? encounter.fights
+    ? fightsForRun(encounter.fights)
     : worldNodeExploreRandomFights(entry);
 
   return fights ? monstersFromFights(fights) : [];

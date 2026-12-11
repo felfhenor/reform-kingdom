@@ -1,3 +1,8 @@
+import {
+  creaturePoolForRun,
+  dropsForRun,
+  fightsForRun,
+} from '@helpers/chaos/chaos-rows';
 import { CHARACTER_MAX_LEVEL } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import { globalEffectSumsState } from '@helpers/state-game';
@@ -22,13 +27,15 @@ import { sumBy } from 'es-toolkit/compat';
 export function worldNodeMonsterIds(entry: WorldNodeEntry): MonsterId[] {
   const encounter = worldNodeEncounter(entry);
   if (encounter) {
-    return encounter.fights.flatMap((fight) =>
+    return fightsForRun(encounter.fights).flatMap((fight) =>
       fight.monsters.map((monster) => monster.monsterId),
     );
   }
 
   const encounterRandom = worldNodeEncounterRandom(entry);
-  return encounterRandom?.creaturePool.map((pool) => pool.monsterId) ?? [];
+  return creaturePoolForRun(encounterRandom?.creaturePool ?? []).map(
+    (pool) => pool.monsterId,
+  );
 }
 
 // The map's gather tables at max development, as drop rows whose chances split the effect's percent by weight.
@@ -82,7 +89,7 @@ export function worldNodeMonsterDropTable(
     const monster = getEntry<MonsterContent>(monsterId);
     if (!monster) return [];
 
-    return [...monster.drops, ...regionDrops].filter(
+    return [...dropsForRun(monster.drops), ...regionDrops].filter(
       (reward) =>
         levelRange.max >= reward.minLevel && levelRange.min <= reward.maxLevel,
     );

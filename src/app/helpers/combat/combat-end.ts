@@ -1,5 +1,6 @@
 import { ledgerMark } from '@felfhenor/core';
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import {
   combatantMessageToken,
@@ -217,7 +218,7 @@ function rollMonsterDrops(combat: Combat): ResolvedDrop[] {
   const mapName = worldNodeByName(combat.locationName)?.mapName ?? '';
   return [
     ...rewardingMonsters(combat).flatMap(({ monster, level }) => [
-      ...rollDroppedRewards(monster.drops, level, bonus),
+      ...rollDroppedRewards(dropsForRun(monster.drops), level, bonus),
       ...rollRegionGearDrop(mapName, level, bonus),
       ...rollRegionMaterialDrop(mapName, level, bonus),
     ]),
@@ -261,7 +262,7 @@ function rollEncounterCompletionRewards(combat: Combat): ResolvedDrop[] {
   const level = combat.guardians[0]?.level ?? 1;
   if (happeningAtSlot(combat.locationName)) {
     return rollDroppedRewards(
-      encounter.completionRewards,
+      dropsForRun(encounter.completionRewards),
       level,
       combatDropChanceBonus(),
     );
@@ -269,7 +270,7 @@ function rollEncounterCompletionRewards(combat: Combat): ResolvedDrop[] {
 
   return dropPityRollCompletionRewards(
     combat.locationName,
-    encounter.completionRewards,
+    dropsForRun(encounter.completionRewards),
     level,
   );
 }

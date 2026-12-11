@@ -1,3 +1,4 @@
+import { fightMonstersForRun } from '@helpers/chaos/chaos-rows';
 import { combatRollAmbush } from '@helpers/combat/combat-ambush';
 import { combatCreateForEncounter } from '@helpers/combat/combat-create';
 import { combatMessageLog } from '@helpers/combat/combat-log';
@@ -28,7 +29,7 @@ export function encounterCreateFightCombat(
   const fight = encounter.fights[fightIndex];
   if (!fight) return undefined;
 
-  const monsters = fight.monsters
+  const monsters = fightMonstersForRun(fight.monsters)
     // Guaranteed monsters skip the roll, so fixed fights draw no extra random numbers.
     .filter(
       (entry) =>

@@ -1,3 +1,4 @@
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import { monsterSkillsAtLevel } from '@helpers/combat/monster';
 import { getEntry } from '@helpers/content/content';
 import { rangeLabelAtLevel } from '@helpers/engine/leveled-range';
@@ -63,10 +64,12 @@ export function bestiaryEntry(monster: MonsterContent): BestiaryEntry {
     levelRange: getMonsterLevelRangeFound(monster.id),
     foundAtNodes: getMonsterFoundAtNodes(monster.id).map(worldNodeDisplayName),
     sourceNodeNames: monsterSourceNodeNames(monster.id),
-    drops: sortBy(monster.drops, [rewardDisplayOrder]).map((reward) => ({
-      reward,
-      discovered: isRewardDiscovered(reward),
-    })),
+    drops: sortBy(dropsForRun(monster.drops), [rewardDisplayOrder]).map(
+      (reward) => ({
+        reward,
+        discovered: isRewardDiscovered(reward),
+      }),
+    ),
   };
 }
 

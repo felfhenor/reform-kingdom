@@ -341,6 +341,9 @@ globalEffect:
   GlobalSkipRegionIntros: Region introductions are skipped
   GlobalSkipTutorials: Tutorials are skipped
   GlobalSkipStoryCrawls: Story crawls are skipped
+  GlobalChaosKeys: Collectibles are found in shuffled places
+  GlobalChaosMonsters: Monsters are shuffled
+  GlobalChaosDrops: Drops are shuffled
   GlobalWorldNodeTypeRemoved: '{{ nodeType }} are gone'
   GlobalWorldNodeStartingLevel: '{{ nodeType }} start at +{{ value }}'
   GlobalCommissionReputationBoost: 'Commission Reputation: {{ percent100 }}'

@@ -246,16 +246,36 @@ describe('migrateGameState', () => {
     expect(migrated.world.party[0].stats.Health).toBe(125);
   });
 
+  it('re-pairs a chaos shuffle around a removed collectible so both survivors stay obtainable', () => {
+    seedContent([ruby, foundingStone]);
+    const removed = gone<CollectibleId>('scroll');
+    const migrated = migrate((save) => {
+      save.chaos.seed = 'seed';
+      save.chaos.collectibles = {
+        [ruby.id]: removed,
+        [removed]: foundingStone.id,
+        [foundingStone.id]: ruby.id,
+      };
+    });
+
+    expect(migrated.chaos.collectibles).toEqual({
+      [foundingStone.id]: ruby.id,
+      [ruby.id]: foundingStone.id,
+    });
+  });
+
   it('fills in whatever an older save is missing from the current defaults', () => {
     const migrated = migrate((save) => {
       const legacy = save as Partial<GameState>;
       delete legacy.discoveredTrainers;
       delete legacy.workers;
+      delete legacy.chaos;
       delete (save.world as Partial<GameState['world']>).autoMode;
     });
 
     const defaults = defaultGameState();
     expect(migrated.discoveredTrainers).toEqual(defaults.discoveredTrainers);
+    expect(migrated.chaos).toEqual(defaults.chaos);
     expect(migrated.workers).toEqual(defaults.workers);
     expect(migrated.world.autoMode).toEqual(defaults.world.autoMode);
   });

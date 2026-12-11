@@ -1,3 +1,4 @@
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import {
   categoryMessageLog,
   ITEM_ICON_TOKEN,
@@ -67,7 +68,7 @@ export function raidResolveVictory(
   analyticsSendDesignEvent(`Town:Raid:Win:${analyticsSafeSegment(town.name)}`);
 
   const drops = rollDroppedRewards(
-    town.defense.rewards,
+    dropsForRun(town.defense.rewards),
     town.level,
     combatDropChanceBonus(),
   );

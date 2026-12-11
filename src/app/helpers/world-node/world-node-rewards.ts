@@ -1,3 +1,4 @@
+import { dropsForRun } from '@helpers/chaos/chaos-rows';
 import { GOLD_COIN_NAME } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
@@ -105,10 +106,10 @@ export function isGoldCoinReward(reward: DroppedReward): boolean {
 export function worldNodeAllCompletionRewards(
   entry: WorldNodeEntry,
 ): DroppedReward[] {
-  return (
+  return dropsForRun(
     worldNodeEncounter(entry)?.completionRewards ??
-    worldNodeEncounterRandom(entry)?.completionRewards ??
-    []
+      worldNodeEncounterRandom(entry)?.completionRewards ??
+      [],
   );
 }
 

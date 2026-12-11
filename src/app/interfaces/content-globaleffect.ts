@@ -276,6 +276,21 @@ export type GlobalEffectEffectSkipStoryCrawls = {
   effectType: 'GlobalSkipStoryCrawls';
 };
 
+// Collectible rewards are shuffled between their sources for the run, by the run's chaos seed.
+export type GlobalEffectEffectChaosKeys = {
+  effectType: 'GlobalChaosKeys';
+};
+
+// Monsters are shuffled within their level band for the run, by the run's chaos seed.
+export type GlobalEffectEffectChaosMonsters = {
+  effectType: 'GlobalChaosMonsters';
+};
+
+// Item and equipment drops are shuffled within their level band for the run, by the run's chaos seed.
+export type GlobalEffectEffectChaosDrops = {
+  effectType: 'GlobalChaosDrops';
+};
+
 // Every node of `nodeType` is removed from the map for the run, and remembrance stops counting what only it gives.
 export type GlobalEffectEffectWorldNodeTypeRemoved = {
   effectType: 'GlobalWorldNodeTypeRemoved';
@@ -408,6 +423,9 @@ export type GlobalEffectEffect =
   | GlobalEffectEffectSkipRegionIntros
   | GlobalEffectEffectSkipTutorials
   | GlobalEffectEffectSkipStoryCrawls
+  | GlobalEffectEffectChaosKeys
+  | GlobalEffectEffectChaosMonsters
+  | GlobalEffectEffectChaosDrops
   | GlobalEffectEffectWorldNodeTypeRemoved
   | GlobalEffectEffectWorldNodeStartingLevel
   | GlobalEffectEffectCommissionReputationBoost
