@@ -8,6 +8,7 @@ import {
 import { Router } from '@angular/router';
 import { ButtonKingdomBackComponent } from '@components/button-kingdom-back/button-kingdom-back.component';
 import { IconJobComponent } from '@components/icon-job/icon-job.component';
+import { SlotEdictComponent } from '@components/slot-edict/slot-edict.component';
 import {
   FFBlankSlateComponent,
   FFButtonComponent,
@@ -25,7 +26,7 @@ import { legacyRunOutcomeTitle } from '@helpers/legacy/legacy.ui';
 import { legacyRunScore } from '@helpers/legacy/legacy-score.ui';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { modsListLabel } from '@helpers/mod/mod-registry.ui';
-import type { GameId, JobContent } from '@interfaces';
+import type { EdictContent, GameId, JobContent } from '@interfaces';
 import { TPipe } from '@pipes/t.pipe';
 import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { sortBy } from 'es-toolkit/compat';
@@ -45,6 +46,7 @@ import { sortBy } from 'es-toolkit/compat';
     FFListRowDirective,
     NgTemplateOutlet,
     TippyDirective,
+    SlotEdictComponent,
   ],
   hostDirectives: [FFFadeInDirective],
   host: { class: 'block' },
@@ -62,6 +64,9 @@ export class LegacyComponent {
       endedAt: run.endedAt,
       playTime: ticksToDurationParts(run.ticks),
       edictCount: run.edicts.length,
+      edicts: run.edicts
+        .map((e) => getEntry<EdictContent>(e))
+        .filter((e): e is EdictContent => !!e),
       score: legacyRunScore(run).total,
       modsLabel: modsAffectGameplay(run.mods)
         ? modsListLabel(run.mods ?? [])

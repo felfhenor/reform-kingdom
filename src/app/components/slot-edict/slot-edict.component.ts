@@ -47,9 +47,12 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
       >
         <ff-atlas-image spritesheet="edict" [assetName]="e.sprite" />
       </span>
-      <span class="text-xs leading-tight text-center w-full">
-        {{ shortName() }}
-      </span>
+
+      @if (showName()) {
+        <span class="text-xs leading-tight text-center w-full">
+          {{ shortName() }}
+        </span>
+      }
     </ng-template>
 
     @if (interactive()) {
@@ -68,17 +71,18 @@ import { ContentNamePipe } from '@pipes/content-name.pipe';
         <ng-container [ngTemplateOutlet]="tile" />
       </button>
     } @else {
-      <div
+      <span
         class="flex flex-col items-center gap-2 w-[72px]"
         [tp]="tooltip.template()"
       >
         <ng-container [ngTemplateOutlet]="tile" />
-      </div>
+      </span>
     }
   `,
 })
 export class SlotEdictComponent {
   public edict = input.required<EdictContent>();
+  public showName = input<boolean>(true);
   public picked = input(false);
   public blocked = input(false);
   public cleared = input(false);

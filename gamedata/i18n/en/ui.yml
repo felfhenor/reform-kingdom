@@ -174,7 +174,6 @@ legacy:
     one: '{{ count }} edict'
     other: '{{ count }} edicts'
   legacy: Legacy
-  noEdicts: No Edicts
   modded: Modded
   noRunsInYour: No runs in your Legacy yet.
   couldNotSaveThis: Could not save this run to your Legacy, so it was not ended.

@@ -695,7 +695,6 @@ export type I18nKey =
   | 'legacy.heroStat.statusEffectsApplied'
   | 'legacy.legacy'
   | 'legacy.modded'
-  | 'legacy.noEdicts'
   | 'legacy.noRunsInYour'
   | 'legacy.runAbandoned'
   | 'legacy.runComplete'

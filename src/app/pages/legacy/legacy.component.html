@@ -17,45 +17,55 @@
             (click)="openRun(run.id)"
             ffButton="ui-click"
           >
-            <span class="flex shrink-0">
-              @for (job of run.jobs; track $index) {
-                <app-icon-job class="zoom-row" [job]="job" />
+            <span class="flex flex-col gap-2 w-full">
+              <span class="flex flex-row gap-2">
+                <span class="flex shrink-0 min-w-[128px]">
+                  @for (job of run.jobs; track $index) {
+                    <app-icon-job class="zoom-row" [job]="job" />
+                  }
+                </span>
+
+                <span class="flex flex-col min-w-0 gap-2">
+                  <span class="type-entity-name truncate">
+                    {{ run.title }}
+                  </span>
+
+                  <span class="type-meta">
+                    {{ run.endedAt | date: 'medium' }} &middot;
+                    <ng-container
+                      [ngTemplateOutlet]="duration"
+                      [ngTemplateOutletContext]="{ $implicit: run.playTime }"
+                    />
+                    &middot;
+                    {{ 'legacy.edicts' | tPlural: run.edictCount }}
+                  </span>
+                </span>
+
+                <span class="flex gap-2 ml-auto mt-2 mr-2 shrink-0">
+                  @if (run.modsLabel) {
+                    <span class="badge badge-data" [tp]="run.modsLabel">
+                      {{ 'legacy.modded' | t }}
+                    </span>
+                  }
+
+                  <span class="badge badge-data tabular-nums">
+                    {{ run.score | number }}
+                  </span>
+                </span>
+              </span>
+
+              @if (run.edicts.length > 0) {
+                <span class="flex flex-row gap-2 pl-[136px]">
+                  @for (edict of run.edicts; track edict.id) {
+                    <app-slot-edict
+                      [edict]="edict"
+                      [interactive]="false"
+                      [showName]="false"
+                      class="zoom-row"
+                    />
+                  }
+                </span>
               }
-            </span>
-
-            <span class="flex flex-col min-w-0">
-              <span class="type-entity-name truncate">
-                {{ run.title }}
-              </span>
-              <span class="type-meta">
-                {{ run.endedAt | date: 'medium' }} &middot;
-                <ng-container
-                  [ngTemplateOutlet]="duration"
-                  [ngTemplateOutletContext]="{ $implicit: run.playTime }"
-                />
-                &middot;
-                @if (run.edictCount > 0) {
-                  {{ 'legacy.edicts' | tPlural: run.edictCount }}
-                } @else {
-                  {{ 'legacy.noEdicts' | t }}
-                }
-              </span>
-            </span>
-
-            @if (run.modsLabel) {
-              <span
-                class="badge badge-data ml-auto shrink-0"
-                [tp]="run.modsLabel"
-              >
-                {{ 'legacy.modded' | t }}
-              </span>
-            }
-
-            <span
-              class="badge badge-data tabular-nums mr-2 shrink-0"
-              [class.ml-auto]="!run.modsLabel"
-            >
-              {{ run.score | number }}
             </span>
           </button>
         } @empty {
