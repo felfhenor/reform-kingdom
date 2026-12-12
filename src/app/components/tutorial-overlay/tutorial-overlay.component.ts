@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   effect,
   inject,
   signal,
@@ -38,8 +39,11 @@ function stepKey(tutorialId: TutorialId, stepIndex: number): string {
   return `${tutorialId}:${stepIndex}`;
 }
 
-// Every step (not just the first) waits this long before rendering - a target's position can be measured before its page/layout has fully settled, and nothing else re-measures it later.
+// Every step (not just the first) waits this long before rendering - a target's position can be measured before its page/layout has fully settled.
 const STEP_SETTLE_DELAY_MS = 250;
+
+// A target can re-register mid-layout (e.g. under a subview that's still leaving) and then shift with no resize or scroll to re-measure it.
+const TARGET_REMEASURE_MS = 200;
 
 const BLOCKED_ACTIONS: FFGamepadAction[] = [
   'tabPrev',
@@ -147,6 +151,30 @@ export class TutorialOverlayComponent {
       );
       onCleanup(() => clearTimeout(timeoutId));
     });
+
+    effect((onCleanup) => {
+      if (!this.stepView()?.step.targetKey) return;
+      const intervalId = setInterval(
+        () => this.bumpResizeTick(),
+        TARGET_REMEASURE_MS,
+      );
+      onCleanup(() => clearInterval(intervalId));
+    });
+
+    // Captured ahead of the keybinds, so Esc closes only the tutorial and never also opens the menu.
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape' || !this.isReadyToRender()) return;
+      // A dropdown or dialog opened through the spotlight's hole takes Esc first.
+      const target = event.target as Element | null;
+      if (target?.closest?.('.swal2-container, .ng-select-opened')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      this.skip();
+    };
+    window.addEventListener('keydown', onEscape, { capture: true });
+    inject(DestroyRef).onDestroy(() =>
+      window.removeEventListener('keydown', onEscape, { capture: true }),
+    );
 
     this.bindGamepad();
   }
