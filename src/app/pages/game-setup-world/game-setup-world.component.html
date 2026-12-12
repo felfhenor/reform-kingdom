@@ -115,37 +115,52 @@
     </div>
 
     <div class="card bg-base-100 lg:flex-[2] lg:min-h-0">
-      <div class="card-body flex flex-col gap-4 lg:min-h-0">
+      <div class="card-body flex flex-col gap-4 lg:min-h-0 @container">
         <div class="type-page-title">
           {{ 'gameSetupWorld.chooseYourEdicts' | t }}
         </div>
 
-        <div
-          class="flex flex-col gap-4 lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-hidden"
-        >
-          @for (group of edictGroups(); track group.kind) {
-            <div class="flex flex-col gap-2">
-              <h2 class="type-section-title">{{ group.label }}</h2>
+        @let activeGroup = activeEdictGroup();
+        @if (activeGroup) {
+          <div
+            ffTabs
+            ffTriggerTabs
+            class="inline-grid grid-cols-2 @min-[44rem]:grid-cols-4 self-center shrink-0"
+            [ffTabsActive]="activeGroup.kind"
+            (ffTabsActiveChange)="edictTab.set($event); edictGrid.scrollTop = 0"
+          >
+            @for (group of edictGroups(); track group.kind) {
+              <button class="gap-2" [ffTab]="group.kind" ffButton="ui-click">
+                {{ group.label }}
+                <ff-badge-count
+                  [current]="group.pickedCount"
+                  [max]="group.edicts.length"
+                />
+              </button>
+            }
+          </div>
 
-              <div class="flex flex-wrap gap-4 py-2">
-                @for (edict of group.edicts; track edict.id) {
-                  <app-slot-edict
-                    [edict]="edict"
-                    [interactive]="true"
-                    [picked]="isEdictPicked(edict)"
-                    [blocked]="isEdictBlocked(edict)"
-                    [cleared]="isEdictCleared(edict)"
-                    (toggled)="toggleEdict(edict)"
-                  />
-                }
-              </div>
-            </div>
-          } @empty {
-            <ff-blank-slate>
-              {{ 'gameSetupWorld.noEdictsAreAvailable' | t }}
-            </ff-blank-slate>
-          }
-        </div>
+          <div
+            #edictGrid
+            ffScrollFade
+            class="flex flex-wrap content-start gap-4 lg:flex-1 lg:min-h-0 overflow-y-auto overflow-x-hidden ff-scroll-gutter"
+          >
+            @for (edict of activeGroup.edicts; track edict.id) {
+              <app-slot-edict
+                [edict]="edict"
+                [interactive]="true"
+                [picked]="isEdictPicked(edict)"
+                [blocked]="isEdictBlocked(edict)"
+                [cleared]="isEdictCleared(edict)"
+                (toggled)="toggleEdict(edict)"
+              />
+            }
+          </div>
+        } @else {
+          <ff-blank-slate>
+            {{ 'gameSetupWorld.noEdictsAreAvailable' | t }}
+          </ff-blank-slate>
+        }
 
         <h2 class="type-section-title">
           {{ 'gameSetupWorld.yourEdicts' | t }}
@@ -153,6 +168,7 @@
 
         <div
           class="flex flex-col shrink-0 max-h-48 overflow-y-auto"
+          ffScrollFade
           ffListReflow
         >
           @for (edict of pickedEdicts(); track edict.id) {

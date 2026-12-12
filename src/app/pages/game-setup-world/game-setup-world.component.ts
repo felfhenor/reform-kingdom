@@ -18,11 +18,16 @@ import { RowEdictComponent } from '@components/row-edict/row-edict.component';
 import { SlotEdictComponent } from '@components/slot-edict/slot-edict.component';
 import {
   FFAlertComponent,
+  FFBadgeCountComponent,
   FFBlankSlateComponent,
   FFButtonComponent,
   FFFocusRowDirective,
   FFListReflowDirective,
+  FFScrollFadeDirective,
   FFSelectDirective,
+  FFTabDirective,
+  FFTabsDirective,
+  FFTriggerTabsDirective,
 } from '@felfhenor/ui';
 import { PARTY_SIZE_MAX, RUN_SEED_MAX_LENGTH } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
@@ -56,7 +61,13 @@ import { rngChoiceIdentifiable, rngSeedCode } from '@helpers/rng';
 import { isSetup } from '@helpers/setup';
 import { setupRunSeedSet } from '@helpers/setup.ui';
 import { setOption } from '@helpers/state-options';
-import type { EdictContent, EdictId, JobContent, JobId } from '@interfaces';
+import type {
+  EdictContent,
+  EdictId,
+  EdictKind,
+  JobContent,
+  JobId,
+} from '@interfaces';
 import {
   NgLabelTemplateDirective,
   NgOptionTemplateDirective,
@@ -104,9 +115,12 @@ const heroPickSchema = schema<HeroPick>((hero) => {
     DecimalPipe,
     FFListReflowDirective,
     FFFocusRowDirective,
-    DecimalPipe,
-    FFListReflowDirective,
     FFAlertComponent,
+    FFBadgeCountComponent,
+    FFScrollFadeDirective,
+    FFTabDirective,
+    FFTabsDirective,
+    FFTriggerTabsDirective,
   ],
   templateUrl: './game-setup-world.component.html',
   styleUrl: './game-setup-world.component.scss',
@@ -123,6 +137,7 @@ export class GameSetupWorldComponent implements OnInit {
   );
 
   public pickedEdictIds = signal<EdictId[]>([]);
+  public edictTab = signal<EdictKind | undefined>(undefined);
   public seed = signal(rngSeedCode());
   public readonly seedMaxLength = RUN_SEED_MAX_LENGTH;
 
@@ -154,10 +169,16 @@ export class GameSetupWorldComponent implements OnInit {
         kind,
         label: edictKindGroupLabel(kind),
         edicts: this.pickableEdicts().filter((edict) => edict.kind === kind),
+        pickedCount: this.pickedEdicts().filter((edict) => edict.kind === kind)
+          .length,
       })),
       (g) => g.label,
     ),
   );
+  public activeEdictGroup = computed(() => {
+    const groups = this.edictGroups();
+    return groups.find((g) => g.kind === this.edictTab()) ?? groups.at(0);
+  });
   public fragmentTotal = computed(() =>
     edictsFragmentTotal(this.pickedEdicts()),
   );
