@@ -1548,7 +1548,7 @@ playKingdomHome:
   workersBusy: '{{ workerBusyCount }}/{{ workerTotalCount }} workers busy'
   crafting: Crafting
   lv: '{{ label }} Lv. {{ level }}'
-  notCurrentlyCrafting: Not Currently Crafting
+  notCurrentlyCrafting: Not currently crafting
   kingdomActions: Kingdom Actions
   requestedDefenses: Requested Defenses
   tasks: Tasks
