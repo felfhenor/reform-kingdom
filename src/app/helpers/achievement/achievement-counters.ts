@@ -71,10 +71,12 @@ function partyLevel(): AchievementProgress {
   };
 }
 
+// Achievement totals stay fixed when Fel falls, like Remembrance.
 function mysticalFound(): AchievementProgress {
   return countOf(
     getEntriesByType<EquipmentContent>('equipment').filter(
       (equipment) =>
+        !equipment.postFel &&
         RARITY_PRIORITY[equipment.rarity] >= RARITY_PRIORITY.Mystical,
     ),
     (equipment) => isEquipmentDiscovered(equipment.id),
@@ -124,10 +126,11 @@ const ACHIEVEMENT_COUNTERS: Record<
   WorkersRescued: remembranceWorkers,
   TownsHonored: () => townsAtTier(2),
   TownsRenowned: () => townsAtTier(4),
-  MonstersAnalyzed: () => ({
-    current: bestiaryAnalyzedCount(bestiaryState()),
-    max: bestiaryMonsters().length,
-  }),
+  MonstersAnalyzed: () =>
+    countOf(
+      bestiaryMonsters().filter((monster) => !monster.postFel),
+      (monster) => !!bestiaryState()[monster.id]?.analyzed,
+    ),
   MysticalFound: mysticalFound,
   ShrinesMaxed: () =>
     countOf(getEntriesByType<ShrineContent>('shrine'), (shrine) =>

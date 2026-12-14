@@ -21,6 +21,7 @@ import { ensureTask } from '@helpers/content/ensure-task';
 import { ensureTown } from '@helpers/content/ensure-town';
 import { ensureWorker } from '@helpers/content/ensure-worker';
 import {
+  remembranceBestiary,
   remembranceCategories,
   remembranceCollectibles,
   remembranceDevelopment,
@@ -210,6 +211,44 @@ describe('remembranceDevelopment', () => {
       current: 0,
       max: 1,
     });
+  });
+});
+
+describe('post-Fel content', () => {
+  const forgetterId = 'forgetter' as CollectibleId;
+
+  it('never counts toward Remembrance, even once Fel falls', () => {
+    seedContent([
+      ensureCollectible({ id: forgetterId, name: 'Memory of the Forgetter' }),
+      ensureCollectible({ id: relicId, name: 'Relic', postFel: true }),
+      ensureEquipment({ id: swordId, name: 'Sword', postFel: true }),
+      ensureItem({ id: oreId, name: 'Ore', postFel: true }),
+      ensureMonster({ id: goblinId, name: 'Goblin', postFel: true }),
+      ensureWorker({ id: rescuedId, name: 'Rescued', postFel: true }),
+      ensureTask({ id: taskId, name: 'Task', postFel: true }),
+      ensureGathering({
+        id: 'grove' as GatheringId,
+        name: 'Grove',
+        levels: [developmentLevel],
+        invisibleUntilCollectibleIdsFound: [forgetterId],
+      }),
+    ]);
+    seedGamestate((state) => {
+      state.collectibles[forgetterId] = { quantity: 1, foundAt: 1 };
+      state.collectibles[relicId] = { quantity: 1, foundAt: 1 };
+    });
+
+    expect(remembranceCollectibles().max).toBe(1);
+    expect(
+      [
+        remembranceEquipment(),
+        remembranceMaterials(),
+        remembranceBestiary(),
+        remembranceWorkers(),
+        remembranceTasks(),
+        remembranceDevelopment('gathering'),
+      ].map((category) => category.max),
+    ).toEqual([0, 0, 0, 0, 0, 0]);
   });
 });
 

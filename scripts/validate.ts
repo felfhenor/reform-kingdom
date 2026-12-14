@@ -37,6 +37,7 @@ import { runSkillsAnalysis } from '@helpers/debug/analysis-skills';
 import { runSkillTreesAnalysis } from '@helpers/debug/analysis-skilltrees';
 import { runSpritesAnalysis } from '@helpers/debug/analysis-sprites';
 import { runTasksAnalysis } from '@helpers/debug/analysis-tasks';
+import { runPostFelAnalysis } from '@helpers/debug/analysis-post-fel';
 import { runTeleportNodesAnalysis } from '@helpers/debug/analysis-teleportnodes';
 import { runTownMaterialThresholdsAnalysis } from '@helpers/debug/analysis-townmaterialthresholds';
 import { runTradeskillXpGapsAnalysis } from '@helpers/debug/analysis-tradeskillxpgaps';
@@ -104,6 +105,7 @@ const ANALYSIS_CHECKS: Array<{ title: string; run: () => AnalysisRunResult }> =
     { title: 'validate:affixes', run: runAffixesAnalysis },
     { title: 'validate:monsterdrops', run: runMonsterDropsAnalysis },
     { title: 'validate:achievements', run: runAchievementsAnalysis },
+    { title: 'validate:felstage', run: runPostFelAnalysis },
   ];
 
 const isDemo = process.argv.includes('--demo');

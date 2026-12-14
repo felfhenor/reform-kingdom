@@ -20,6 +20,7 @@ export function ensureWorker(
     id: worker.id ?? ('UNKNOWN' as WorkerId),
     name: worker.name ?? 'UNKNOWN',
     __type: 'worker',
+    postFel: worker.postFel ?? false,
     description: worker.description ?? 'UNKNOWN',
     sprite: worker.sprite ?? 'UNKNOWN',
     frames: worker.frames ?? 4,

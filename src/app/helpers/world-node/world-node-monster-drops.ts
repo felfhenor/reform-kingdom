@@ -5,9 +5,11 @@ import {
 } from '@helpers/chaos/chaos-rows';
 import { CHARACTER_MAX_LEVEL } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
+import { revealedCreaturePool } from '@helpers/lore/post-fel';
 import { globalEffectSumsState } from '@helpers/state-game';
 import { worldNodeDevelopmentMaxLevel } from '@helpers/world-node/world-node-development';
 import { gatheringResultsAtLevel } from '@helpers/world-node/world-node-gathering';
+import { isWorldNodeNameRevealed } from '@helpers/world-node/world-node-post-fel';
 import { worldNodeLevelRange } from '@helpers/world-node/world-node-status';
 import {
   worldNodeEncounter,
@@ -33,7 +35,8 @@ export function worldNodeMonsterIds(entry: WorldNodeEntry): MonsterId[] {
   }
 
   const encounterRandom = worldNodeEncounterRandom(entry);
-  return creaturePoolForRun(encounterRandom?.creaturePool ?? []).map(
+  if (!encounterRandom) return [];
+  return creaturePoolForRun(revealedCreaturePool(encounterRandom)).map(
     (pool) => pool.monsterId,
   );
 }
@@ -44,7 +47,10 @@ export function regionGatheringDrops(mapName: string): DroppedItemReward[] {
   if (dropChance <= 0) return [];
 
   const results = worldNodesOfType('GatherNode')
-    .filter((entry) => entry.mapName === mapName)
+    .filter(
+      (entry) =>
+        entry.mapName === mapName && isWorldNodeNameRevealed(entry.nodeName),
+    )
     .flatMap((entry) => {
       const gathering = worldNodeGathering(entry);
       return gathering

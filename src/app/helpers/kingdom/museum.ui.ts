@@ -26,6 +26,7 @@ import {
   itemSources,
   recipeSources,
 } from '@helpers/kingdom/museum';
+import { isContentRevealed } from '@helpers/lore/post-fel';
 import {
   globalEffectSumsState,
   legacyClearedEdictsState,
@@ -88,8 +89,9 @@ export function getMuseumCollectibleEntries(): MuseumCollectibleEntry[] {
   const entries = getEntriesByType<CollectibleContent>('collectible')
     .filter(
       (collectible) =>
-        isCollectibleDiscovered(collectible.id) ||
-        exchangeIsCollectibleAvailableThisRun(cleared, collectible.id),
+        isContentRevealed(collectible) &&
+        (isCollectibleDiscovered(collectible.id) ||
+          exchangeIsCollectibleAvailableThisRun(cleared, collectible.id)),
     )
     .map(museumCollectibleEntry);
 
@@ -220,8 +222,8 @@ export function recipeKnownSourceNames(recipe: RecipeContent): string[] {
 
 // Only drop-gated recipes are shown - level-learned recipes have no discovery to track.
 export function getMuseumRecipeEntries(): MuseumRecipeEntry[] {
-  const recipes = getEntriesByType<RecipeContent>('recipe').filter((recipe) =>
-    isRecipeDropGated(recipe.id),
+  const recipes = getEntriesByType<RecipeContent>('recipe').filter(
+    (recipe) => isContentRevealed(recipe) && isRecipeDropGated(recipe.id),
   );
 
   const entries = recipes.map((recipe) => {
@@ -244,7 +246,7 @@ export function getMuseumRecipeEntries(): MuseumRecipeEntry[] {
 
 export function getMuseumItemEntries(): MuseumItemEntry[] {
   const items = getEntriesByType<ItemContent>('item').filter(
-    (i) => !i.unobtainable && !i.keyItem,
+    (i) => !i.unobtainable && !i.keyItem && isContentRevealed(i),
   );
 
   const entries = items.map((item) => {
@@ -265,7 +267,9 @@ export function getMuseumItemEntries(): MuseumItemEntry[] {
 }
 
 export function getMuseumEquipmentEntries(): MuseumEquipmentEntry[] {
-  const equipment = getEntriesByType<EquipmentContent>('equipment');
+  const equipment = getEntriesByType<EquipmentContent>('equipment').filter(
+    (item) => isContentRevealed(item),
+  );
 
   const entries = equipment.map((item) => {
     const discovered = isEquipmentDiscovered(item.id);

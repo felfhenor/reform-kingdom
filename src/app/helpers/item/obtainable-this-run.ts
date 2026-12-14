@@ -3,6 +3,7 @@ import { allContentById, getEntry } from '@helpers/content/content';
 import { isHappeningSourceRemoved } from '@helpers/happening/happening-content';
 import { sourceTargetKey } from '@helpers/item/content-sources';
 import { regionContentSources } from '@helpers/item/region-sources';
+import { isFelDefeated } from '@helpers/lore/outro';
 import { globalEffectSumsState } from '@helpers/state-game';
 import {
   isTaskImpossibleThisRun,
@@ -35,15 +36,18 @@ function runCacheGet(): ObtainableRunCache {
   const content = allContentById();
   const lookup = worldNodeLookup();
   const sums = globalEffectSumsState();
+  const felDefeated = isFelDefeated();
   if (
     runCache?.content !== content ||
     runCache.lookup !== lookup ||
-    runCache.sums !== sums
+    runCache.sums !== sums ||
+    runCache.felDefeated !== felDefeated
   ) {
     runCache = {
       content,
       lookup,
       sums,
+      felDefeated,
       withTasks: contextNew(true),
       withoutTasks: contextNew(false),
       developmentCaps: new Map(),
@@ -67,6 +71,7 @@ function sourceAvailable(
   context: ObtainableContext,
 ): boolean {
   const sums = globalEffectSumsState();
+  if (source.postFel && !isFelDefeated()) return false;
   switch (source.type) {
     case 'node':
       return (

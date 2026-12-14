@@ -57,6 +57,7 @@ export function ensureMonster(
     id: monster.id ?? ('UNKNOWN' as MonsterId),
     name: monster.name ?? 'UNKNOWN',
     __type: 'monster',
+    postFel: monster.postFel ?? false,
     description: monster.description ?? 'UNKNOWN',
     sprite: monster.sprite ?? 'UNKNOWN',
     frames: monster.frames ?? 4,

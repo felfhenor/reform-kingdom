@@ -1,6 +1,8 @@
 import { caravanEligibleTraders } from '@helpers/caravan/caravan-trader-goods';
 import { chaosMinLevels } from '@helpers/chaos/chaos-shuffle';
+import { getEntry } from '@helpers/content/content';
 import { finalCollectibleId } from '@helpers/item/collectibles';
+import { isPostFelNode } from '@helpers/world-node/world-node-post-fel';
 import {
   worldNodeCaravan,
   worldNodeEncounter,
@@ -11,6 +13,7 @@ import {
 import type {
   CaravanTokenTrade,
   ChaosSlots,
+  CollectibleContent,
   CollectibleId,
   DroppedReward,
   WorldNodeEntry,
@@ -69,11 +72,16 @@ function nodeSlotRows(entry: WorldNodeEntry): [CollectibleId, number][] {
 // Every collectible the key shuffle may move, with the nodes that hand it out. Fel's prize stays put.
 export function chaosCollectibleSlots(): ChaosSlots {
   const finalId = finalCollectibleId();
-  const rows = Object.values(worldNodeLookup().byName).flatMap((entry) =>
-    nodeSlotRows(entry)
-      .filter(([id]) => id !== finalId)
-      .map(([id, level]) => ({ id, level, nodeName: entry.nodeName })),
-  );
+  const rows = Object.values(worldNodeLookup().byName)
+    .filter((entry) => !isPostFelNode(entry))
+    .flatMap((entry) =>
+      nodeSlotRows(entry)
+        .filter(
+          ([id]) =>
+            id !== finalId && !getEntry<CollectibleContent>(id)?.postFel,
+        )
+        .map(([id, level]) => ({ id, level, nodeName: entry.nodeName })),
+    );
   const levels = chaosMinLevels(rows.map(({ id, level }) => [id, level]));
 
   return Object.fromEntries(

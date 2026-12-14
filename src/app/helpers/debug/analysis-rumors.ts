@@ -1,5 +1,6 @@
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { allMaps } from '@helpers/maps';
+import { isPostFelNode } from '@helpers/world-node/world-node-post-fel';
 import {
   isWorldNodeHidden,
   worldNodeByName,
@@ -17,7 +18,9 @@ import type {
   WorldNodeEntry,
 } from '@interfaces';
 
+// Post-Fel nodes stay unhinted on purpose.
 function isSecretNode(entry: WorldNodeEntry): boolean {
+  if (isPostFelNode(entry)) return false;
   return (
     isWorldNodeHidden(entry) || worldNodeCollectibleGateIds(entry).length > 0
   );
@@ -29,14 +32,20 @@ function rumorSubjectProblem(rumor: RumorContent): string | undefined {
     case 'Node': {
       const entry = worldNodeByName(subject.nodeName);
       if (!entry) return `node "${subject.nodeName}" is not on any map`;
+      if (isPostFelNode(entry))
+        return `node "${subject.nodeName}" is post-Fel and must stay unhinted`;
       return isSecretNode(entry)
         ? undefined
         : `node "${subject.nodeName}" is neither hidden nor collectible-gated`;
     }
-    case 'Collectible':
-      return getEntry<CollectibleContent>(subject.collectibleId)
-        ? undefined
-        : `collectible "${subject.collectibleId}" does not exist`;
+    case 'Collectible': {
+      const collectible = getEntry<CollectibleContent>(subject.collectibleId);
+      if (!collectible)
+        return `collectible "${subject.collectibleId}" does not exist`;
+      return collectible.postFel
+        ? `collectible "${collectible.name}" is post-Fel and must stay unhinted`
+        : undefined;
+    }
     case 'TrainerTeaching':
       return getEntry<TrainerTeachingContent>(subject.trainerTeachingId)
         ? undefined

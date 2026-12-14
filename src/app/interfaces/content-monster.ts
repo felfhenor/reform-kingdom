@@ -14,7 +14,7 @@ import type {
 import type { ElementResistanceBlock } from '@interfaces/element';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { StatBlock } from '@interfaces/stat';
-import type { HasDescription } from '@interfaces/traits';
+import type { HasDescription, HasPostFel } from '@interfaces/traits';
 
 export type MonsterId = Branded<string, 'MonsterId'>;
 
@@ -38,6 +38,7 @@ export type MonsterStartingStatusEffect = {
 };
 
 export type MonsterContent = IsContentItem &
+  HasPostFel &
   HasDescription &
   HasAnimation &
   HasRarity & {

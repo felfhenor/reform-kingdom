@@ -34,6 +34,7 @@ export * from './analysis-nodetypes';
 export * from './analysis-obtainability';
 export * from './analysis-obtainability-sources';
 export * from './analysis-outposts';
+export * from './analysis-post-fel';
 export * from './analysis-recipeingredientorder';
 export * from './analysis-recipenames';
 export * from './analysis-reciperewards';

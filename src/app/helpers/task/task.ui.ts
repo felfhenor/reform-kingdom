@@ -6,6 +6,7 @@ import { worldNodeLocate } from '@helpers/engine/ui';
 import { contentDescription, contentName } from '@helpers/i18n/i18n-content';
 import { isTaskUnavailableThisRun } from '@helpers/item/obtainable-this-run';
 import { bestiaryAnalyzedCount } from '@helpers/kingdom/bestiary';
+import { isContentRevealed } from '@helpers/lore/post-fel';
 import {
   bestiaryState,
   tasksState,
@@ -99,6 +100,7 @@ function taskRowViewModel(
 
 // Completed tasks stay listed so a reward earned off-map can still be claimed.
 function isTaskVisible(task: TaskContent, tasks: GameStateTasks): boolean {
+  if (!isContentRevealed(task)) return false;
   if (tasks[task.id]?.completedAt) return true;
   if (isTaskUnavailableThisRun(task)) return false;
 

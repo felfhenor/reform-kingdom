@@ -4,7 +4,11 @@ import { ensureExchangeNode } from '@helpers/content/ensure-exchangenode';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureHappening } from '@helpers/content/ensure-happening';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
-import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import {
+  ensureCollectible,
+  ensureEquipment,
+  ensureItem,
+} from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import {
@@ -25,6 +29,7 @@ import {
 } from '@helpers/item/obtainable-this-run';
 import type {
   CaravanTraderId,
+  CollectibleId,
   EncounterId,
   EquipmentId,
   ExchangeNodeId,
@@ -187,6 +192,31 @@ describe('isUnobtainableThisRun', () => {
       state.globalEffectSums.townShopNoEquipment = true;
     });
     expect(isUnobtainableThisRun({ equipmentId: staff })).toBe(true);
+  });
+});
+
+describe('post-Fel sources', () => {
+  const forgetterId = 'forgetter' as CollectibleId;
+  const relic = 'relic' as ItemId;
+
+  it.each([
+    ['are closed before Fel falls', false, true],
+    ['open once Fel falls', true, false],
+  ])('%s', (_title, defeated, unobtainable) => {
+    seed([
+      ensureCollectible({ id: forgetterId, name: 'Memory of the Forgetter' }),
+      ensureMonster({
+        id: 'wraith' as MonsterId,
+        name: 'Wraith',
+        postFel: true,
+        drops: [ensureDroppedReward({ itemId: relic })],
+      }),
+    ]);
+    seedGamestate((state) => {
+      if (defeated)
+        state.collectibles[forgetterId] = { quantity: 1, foundAt: 1 };
+    });
+    expect(isUnobtainableThisRun({ itemId: relic })).toBe(unobtainable);
   });
 });
 

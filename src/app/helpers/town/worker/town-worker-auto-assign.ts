@@ -25,6 +25,7 @@ import { workerStatsForLevel } from '@helpers/worker/worker-progression';
 import { workerTripBeginOutbound } from '@helpers/worker/worker-trip';
 import { gatheringResultsAtLevel } from '@helpers/world-node/world-node-gathering';
 import { worldNodeLevel } from '@helpers/world-node/world-node-level';
+import { isWorldNodeNameRevealed } from '@helpers/world-node/world-node-post-fel';
 import {
   worldNodeGathering,
   worldNodesOfType,
@@ -99,6 +100,7 @@ function townWorkerCombatNodeNames(
     .map((node) => node.nodeName)
     .filter(
       (nodeName) =>
+        isWorldNodeNameRevealed(nodeName) &&
         (workerCombatNodeLevel(nodeName) ?? Infinity) <= power &&
         townWorkerCanReach(town, content, level, nodeName),
     );

@@ -55,6 +55,7 @@ export type ObtainableRunCache = {
   content: object;
   lookup: object;
   sums: object;
+  felDefeated: boolean;
   withTasks: ObtainableContext;
   withoutTasks: ObtainableContext;
   developmentCaps: Map<string, number>;

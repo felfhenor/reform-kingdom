@@ -7,6 +7,7 @@ import {
 } from '@helpers/worker/worker-combat';
 import { workerStatsForLevel } from '@helpers/worker/worker-progression';
 import { workerGatherNodeHasItem } from '@helpers/worker/worker-shared';
+import { isWorldNodeNameRevealed } from '@helpers/world-node/world-node-post-fel';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
 import type {
   CurrentLocation,
@@ -61,7 +62,7 @@ export function townWorkerCanReach(
   return cost !== undefined && cost <= stamina;
 }
 
-// No discovery or cleared check - town workers are NPC-run, not player exploration.
+// No discovery or cleared check - town workers are NPC-run, not player exploration. Post-Fel nodes still wait for Fel.
 export function townWorkerAssignmentIsValid(
   town: TownContent,
   workerId: WorkerId,
@@ -72,6 +73,8 @@ export function townWorkerAssignmentIsValid(
   if (!content) return false;
 
   const { nodeName, itemId } = assignment;
+  if (!isWorldNodeNameRevealed(nodeName)) return false;
+
   const canDoJob = isWorkerCombatNode(nodeName)
     ? workerCanFightFor(content, level, nodeName, itemId, false)
     : workerGatherNodeHasItem(nodeName, itemId);

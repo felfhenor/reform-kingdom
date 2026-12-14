@@ -9,18 +9,21 @@ import type {
   DropItem,
   DropRecipe,
 } from '@interfaces/droppable';
+import type { HasPostFel } from '@interfaces/traits';
 
 // Derived from static content, not tracked per-player. Expected exactly one per collectible.
-export type CollectibleSource =
+export type CollectibleSource = HasPostFel &
   // `requires`: what an exchange consumes to make it.
-  | { type: 'node'; name: string; requires?: SourceTarget[] }
-  | { type: 'monster'; name: string; monsterId: MonsterId }
-  | { type: 'crafting'; tradeskillId: TradeskillId; tradeskillLevel: number }
-  | { type: 'trader'; traderId: CaravanTraderId; name: string }
-  | { type: 'raid'; townId: TownId; name: string }
-  | { type: 'town'; townId: TownId; name: string }
-  | { type: 'townCraft'; townId: TownId; name: string; isEquipment: boolean }
-  | { type: 'task'; taskId: TaskId; name: string };
+  (
+    | { type: 'node'; name: string; requires?: SourceTarget[] }
+    | { type: 'monster'; name: string; monsterId: MonsterId }
+    | { type: 'crafting'; tradeskillId: TradeskillId; tradeskillLevel: number }
+    | { type: 'trader'; traderId: CaravanTraderId; name: string }
+    | { type: 'raid'; townId: TownId; name: string }
+    | { type: 'town'; townId: TownId; name: string }
+    | { type: 'townCraft'; townId: TownId; name: string; isEquipment: boolean }
+    | { type: 'task'; taskId: TaskId; name: string }
+  );
 
 // The content a source lookup searches for.
 export type SourceTarget =

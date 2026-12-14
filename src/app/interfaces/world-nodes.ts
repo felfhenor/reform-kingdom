@@ -6,8 +6,10 @@ import type { ShrineContent } from '@interfaces/content-shrine';
 import type { CostItem } from '@interfaces/cost';
 import type { DifficultyTier } from '@interfaces/difficulty-tier';
 import type { RewardIdentity } from '@interfaces/droppable';
+import type { IsContentItem } from '@interfaces/identifiable';
 import type { HasNodeBackground } from '@interfaces/node-background';
 import type { TiledObject } from '@interfaces/tiled-map';
+import type { HasPostFel } from '@interfaces/traits';
 
 export type WorldNodeHideable = {
   // When true, name/level label and map cursor stay hidden until discovered.
@@ -16,6 +18,10 @@ export type WorldNodeHideable = {
   // Node is fully unrendered/unclickable/unnavigable until every listed collectible has been found.
   invisibleUntilCollectibleIdsFound?: CollectibleId[];
 };
+
+export type PostFelContentEntry = IsContentItem &
+  HasPostFel &
+  WorldNodeHideable;
 
 export type WorldNodeAnimatable = {
   // Consecutive tileset tiles the world map cycles through from the placed one; omit for a static node.

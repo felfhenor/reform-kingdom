@@ -1,5 +1,6 @@
 import { getEntry } from '@helpers/content/content';
 import { chaosState } from '@helpers/state-game';
+import { isPostFelNode } from '@helpers/world-node/world-node-post-fel';
 import {
   worldNodeByName,
   worldNodeGathering,
@@ -68,7 +69,7 @@ export function chaosGatherNodeName(nodeName: string, itemId: ItemId): string {
 
   const candidates = sortBy(
     worldNodesOfType('GatherNode').filter(
-      (node) => node.mapName === entry.mapName,
+      (node) => node.mapName === entry.mapName && !isPostFelNode(node),
     ),
     [(node) => (node.nodeName === nodeName ? 0 : 1), 'nodeName'],
   ).map((node) => {

@@ -9,6 +9,7 @@ import type { CostItem } from '@interfaces/cost';
 import type { DroppedReward, HasRarity } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { HappeningSlotTag } from '@interfaces/tiled-map';
+import type { HasPostFel } from '@interfaces/traits';
 
 export type HappeningId = Branded<string, 'HappeningId'>;
 
@@ -84,6 +85,7 @@ export type HappeningCondition =
 
 // Placed into a free RandomEvent slot on one of `maps` until resolved.
 export type HappeningContent = IsContentItem &
+  HasPostFel &
   HasRarity &
   HasSprite & {
     id: HappeningId;

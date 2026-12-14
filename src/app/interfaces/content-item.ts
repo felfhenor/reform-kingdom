@@ -7,11 +7,12 @@ import type { HasRarity } from '@interfaces/droppable';
 import type { ElementBlock, ElementResistanceBlock } from '@interfaces/element';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { SkillStatBonus, StatBlock } from '@interfaces/stat';
-import type { HasDescription } from '@interfaces/traits';
+import type { HasDescription, HasPostFel } from '@interfaces/traits';
 
 export type ItemId = Branded<string, 'ItemId'>;
 
 export type ItemContent = IsContentItem &
+  HasPostFel &
   HasDescription &
   HasSprite &
   HasRarity & {

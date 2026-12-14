@@ -7,6 +7,7 @@ import {
   isWorldNodeDiscovered,
   worldNodeDiscover,
 } from '@helpers/world-node/world-node-discovery';
+import { isPostFelNode } from '@helpers/world-node/world-node-post-fel';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import {
   isWorldNodeCollectibleGateMet,
@@ -27,6 +28,9 @@ export function worldNodeDiscoverIfCollectibleGateMet(
   if (!isWorldNodeCollectibleGateMet(entry)) return false;
 
   worldNodeDiscover(entry.nodeName);
+  // Post-Fel nodes appear unannounced.
+  if (isPostFelNode(entry)) return true;
+
   miscellaneousMessageLog(
     t('worldNodeCollectibleGate.isNowAccessible', {
       nodeName: nodeNameText(entry.nodeName),

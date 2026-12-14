@@ -36,6 +36,7 @@ export function ensureRecipe(
     id: recipe.id ?? ('UNKNOWN' as RecipeId),
     name: recipe.name ?? 'UNKNOWN',
     __type: 'recipe',
+    postFel: recipe.postFel ?? false,
     result: recipe.result ?? { itemId: 'UNKNOWN' as ItemId, quantity: 1 },
     requirements: ensureArray(recipe.requirements, ensureRecipeRequirement),
     tradeskillId: recipe.tradeskillId ?? ('UNKNOWN' as TradeskillId),

@@ -191,7 +191,8 @@ export function equipmentHomeMapsBuild(): Map<EquipmentId, string> {
   const homes = new Map<EquipmentId, string>();
   getEntriesByType<EquipmentContent>('equipment').forEach((equipment) => {
     const home = craftedHomeSource({ equipmentId: equipment.id }, context);
-    if (home && !equipment.unobtainable) homes.set(equipment.id, home.mapName);
+    if (home && !equipment.unobtainable && !equipment.postFel)
+      homes.set(equipment.id, home.mapName);
   });
   return homes;
 }
@@ -199,7 +200,12 @@ export function equipmentHomeMapsBuild(): Map<EquipmentId, string> {
 export function craftedMaterialHomesBuild(): CraftedMaterialHome[] {
   const context = homeContextBuild();
   return getEntriesByType<ItemContent>('item').flatMap((item) => {
-    if (item.unobtainable || !isCraftedOnly({ itemId: item.id })) return [];
+    if (
+      item.unobtainable ||
+      item.postFel ||
+      !isCraftedOnly({ itemId: item.id })
+    )
+      return [];
     const home = craftedHomeSource({ itemId: item.id }, context);
     return home ? [{ item, ...home }] : [];
   });

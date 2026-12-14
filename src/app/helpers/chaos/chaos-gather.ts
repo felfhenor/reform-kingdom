@@ -9,6 +9,7 @@ import {
 } from '@helpers/chaos/chaos-gather-units';
 import { CHAOS_GATHER_ATTEMPTS } from '@helpers/config';
 import { rngChoice, rngShuffle } from '@helpers/rng';
+import { isPostFelNode } from '@helpers/world-node/world-node-post-fel';
 import {
   worldNodeGathering,
   worldNodesOfType,
@@ -25,10 +26,10 @@ import { compact, groupBy, sortBy, uniqBy } from 'es-toolkit/compat';
 import type { PRNG } from 'seedrandom';
 
 export function chaosGatherMaps(): GatheringContent[][] {
-  const entries = sortBy(worldNodesOfType('GatherNode'), [
-    'mapName',
-    'nodeName',
-  ]);
+  const entries = sortBy(
+    worldNodesOfType('GatherNode').filter((node) => !isPostFelNode(node)),
+    ['mapName', 'nodeName'],
+  );
   const byMap = groupBy(entries, 'mapName');
   return Object.values(byMap).map((mapEntries) =>
     uniqBy(compact(mapEntries.map(worldNodeGathering)), 'id'),

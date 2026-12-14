@@ -10,6 +10,7 @@ import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import { equipmentItemSlotCount } from '@helpers/item/infusion';
 import { applyResolvedDropToState } from '@helpers/item/loot';
 import { applyMaterialDelta } from '@helpers/item/materials';
+import { isContentRevealed } from '@helpers/lore/post-fel';
 import {
   stateCanAffordCost,
   worldNodeSpendCost,
@@ -28,6 +29,8 @@ import type {
   ExchangeNodeItemExchange,
   ExchangeResult,
   GameState,
+  HasPostFel,
+  IsContentItem,
   ItemId,
 } from '@interfaces';
 
@@ -102,10 +105,26 @@ export function exchangeIsCollectibleStocked(
   );
 }
 
+// A post-Fel output stays off an older exchange's list until Fel falls.
+export function exchangeOutputIsRevealed(
+  state: GameState,
+  exchange: ExchangeNodeExchange,
+): boolean {
+  const output = getEntry<HasPostFel & IsContentItem>(
+    exchange.kind === 'Collectible'
+      ? exchange.output.collectibleId
+      : exchange.kind === 'Item'
+        ? exchange.output.itemId
+        : exchange.output.equipmentId,
+  );
+  return !output || isContentRevealed(output, state);
+}
+
 export function exchangeIsOffered(
   state: GameState,
   exchange: ExchangeNodeExchange,
 ): boolean {
+  if (!exchangeOutputIsRevealed(state, exchange)) return false;
   if (exchange.kind === 'Collectible') {
     return exchangeIsCollectibleStocked(state, exchange);
   }
@@ -120,7 +139,10 @@ export function exchangeIsListed(
 ): boolean {
   const merchantStock =
     isHappeningMerchantNode(node.id) && exchangeIsGoldPriced(exchange);
-  return merchantStock || exchangeIsOffered(state, exchange);
+  return (
+    (merchantStock && exchangeOutputIsRevealed(state, exchange)) ||
+    exchangeIsOffered(state, exchange)
+  );
 }
 
 // Each edict reward collectible mapped to the edicts that can stock it (any one is enough).

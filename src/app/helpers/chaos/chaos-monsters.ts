@@ -47,13 +47,15 @@ function raidAppearances(): [MonsterId, number][] {
   );
 }
 
-// Every monster the party can fight, at the lowest level it's met.
+// Every monster the party can fight, at the lowest level it's met. Post-Fel monsters never shuffle into pre-Fel slots.
 export function chaosMonsterHomeLevels(): Partial<Record<MonsterId, number>> {
-  return chaosMinLevels([
-    ...encounterAppearances(),
-    ...randomEncounterAppearances(),
-    ...raidAppearances(),
-  ]);
+  return chaosMinLevels(
+    [
+      ...encounterAppearances(),
+      ...randomEncounterAppearances(),
+      ...raidAppearances(),
+    ].filter(([monsterId]) => !getEntry<MonsterContent>(monsterId)?.postFel),
+  );
 }
 
 function sealEncounterIds(): Set<string> {

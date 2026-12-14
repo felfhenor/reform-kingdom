@@ -8,6 +8,7 @@ import { chaosTableInverse } from '@helpers/chaos/chaos-table';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { isInfusionMaterial } from '@helpers/item/equipment-bonus';
 import { currencyMaterialIds } from '@helpers/item/materials';
+import { isPostFelNodeContent } from '@helpers/lore/post-fel';
 import type {
   CaravanTraderContent,
   ChaosLeveledRow,
@@ -40,9 +41,11 @@ function encounterRows(): ChaosLeveledRow[] {
   return [
     ...getEntriesByType<EncounterContent>('encounter'),
     ...getEntriesByType<EncounterRandomContent>('encounterrandom'),
-  ].flatMap((encounter) =>
-    leveledRows(encounter.completionRewards, encounter.levelRange.min),
-  );
+  ]
+    .filter((encounter) => !isPostFelNodeContent(encounter))
+    .flatMap((encounter) =>
+      leveledRows(encounter.completionRewards, encounter.levelRange.min),
+    );
 }
 
 // A shuffled monster carries its drops to where it now fights, so its rows take that place's level.
@@ -95,7 +98,13 @@ function chaosItemTable(
   );
   const ids = (Object.keys(levels) as ItemId[]).filter((id) => {
     const item = getEntry<ItemContent>(id);
-    return !!item && !item.keyItem && !item.unobtainable && !currencies.has(id);
+    return (
+      !!item &&
+      !item.keyItem &&
+      !item.unobtainable &&
+      !item.postFel &&
+      !currencies.has(id)
+    );
   });
 
   return chaosShuffleBuckets(
@@ -115,7 +124,7 @@ function chaosEquipmentTable(
     rows.map(([row]) => ('equipmentId' in row ? row.equipmentId : undefined)),
   ).filter((id) => {
     const equipment = getEntry<EquipmentContent>(id);
-    return !!equipment && !equipment.unobtainable;
+    return !!equipment && !equipment.unobtainable && !equipment.postFel;
   });
 
   return chaosShuffleBuckets(

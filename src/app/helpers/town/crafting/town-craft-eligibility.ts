@@ -1,4 +1,5 @@
 import { TOWN_RECIPE_OUTPUT_DUPLICATE_CAP } from '@helpers/config';
+import { isContentRevealed } from '@helpers/lore/post-fel';
 import { globalEffectSumsState, worldTownsState } from '@helpers/state-game';
 import { townMaterialQuantity } from '@helpers/town/town-materials';
 import { townMaterialAtOrAboveThreshold } from '@helpers/town/town-resource-thresholds';
@@ -63,6 +64,7 @@ export function isRecipeCraftableByTown(
   town: TownContent,
 ): boolean {
   if (town.crafting.bannedRecipeIds.includes(recipe.id)) return false;
+  if (!isContentRevealed(recipe)) return false;
 
   // TownStockEntry has no collectible variant to sell one as.
   if ('collectibleId' in recipe.result) return false;

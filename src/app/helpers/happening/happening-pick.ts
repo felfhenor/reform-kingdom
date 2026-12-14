@@ -5,6 +5,7 @@ import {
   isHappeningTriggered,
 } from '@helpers/happening/happening-content';
 import { happeningSlotTags } from '@helpers/happening/happening-slot';
+import { isContentRevealed } from '@helpers/lore/post-fel';
 import { regionForMap } from '@helpers/lore/region-intro';
 import { rngChoiceWeighted } from '@helpers/rng';
 import { rngRun } from '@helpers/rng-run';
@@ -48,6 +49,7 @@ export function isHappeningAvailable(
   happening: HappeningContent,
 ): boolean {
   return (
+    isContentRevealed(happening, state) &&
     !ledgerHas(state.happenings.removed, happening.id) &&
     !isHappeningRemovedBy(
       state.globalEffectSums.removedWorldNodeTypes,

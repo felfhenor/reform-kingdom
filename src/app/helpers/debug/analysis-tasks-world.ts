@@ -1,5 +1,6 @@
 import { getEntry } from '@helpers/content/content';
 import { analysisFail } from '@helpers/debug/analysis-utils';
+import { finalCollectibleId } from '@helpers/item/collectibles';
 import { allMaps } from '@helpers/maps';
 import { teleportNodeProperty } from '@helpers/pathfinding/pathfinding';
 import { taskRequirementNodeName } from '@helpers/task/task';
@@ -267,7 +268,11 @@ export function taskNodeIssues(
   task: TaskContent,
   earlierTasks: TaskContent[],
 ): AnalysisIssue[] {
-  const guaranteed = guaranteedCollectibleIds(earlierTasks);
+  const finalId = finalCollectibleId();
+  const guaranteed = [
+    ...guaranteedCollectibleIds(earlierTasks),
+    ...(task.postFel && finalId ? [finalId] : []),
+  ];
   return [
     ...requirementNodeIssues(task.requirement, guaranteed),
     ...requirementGateIssues(task.requirement, guaranteed),

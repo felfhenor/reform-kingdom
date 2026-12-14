@@ -5,6 +5,7 @@ import {
   analyticsSafeSegment,
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
+import { isContentRevealed } from '@helpers/lore/post-fel';
 import { bestiaryState, updateGamestate } from '@helpers/state-game';
 import {
   taskEventMonsterKilled,
@@ -252,6 +253,7 @@ export function bestiaryMonsters(): MonsterContent[] {
   );
 
   return getEntriesByType<MonsterContent>('monster').filter(
-    (monster) => !guardianOnlyMonsterIds.has(monster.id),
+    (monster) =>
+      !guardianOnlyMonsterIds.has(monster.id) && isContentRevealed(monster),
   );
 }

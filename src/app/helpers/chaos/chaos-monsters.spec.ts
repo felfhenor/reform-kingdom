@@ -132,4 +132,15 @@ describe('chaosMonsterTable', () => {
   ])('%s', (_title, monsterId) => {
     expect(shuffledIds().has(monsterId)).toBe(false);
   });
+
+  it('never shuffles a post-Fel monster into a pre-Fel slot', () => {
+    const shade = 'shade' as MonsterId;
+    seedContent([
+      ...[slime, rat].map((id) => ensureMonster({ id, name: id })),
+      ensureMonster({ id: shade, name: shade, postFel: true }),
+      encounter('field', 2, [[slime], [rat], [shade]]),
+    ]);
+
+    expect(shuffledIds()).toEqual(new Set([slime, rat]));
+  });
 });

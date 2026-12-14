@@ -16,6 +16,7 @@ import {
   bestiaryMonsters,
   isMonsterDiscovered,
 } from '@helpers/kingdom/bestiary';
+import { isPostFelNodeContent } from '@helpers/lore/post-fel';
 import { globalEffectSumsState, tasksState } from '@helpers/state-game';
 import { isWorkerRescued } from '@helpers/worker/worker-discovery';
 import {
@@ -28,6 +29,7 @@ import type {
   CollectibleId,
   EquipmentContent,
   EquipmentId,
+  HasPostFel,
   ItemContent,
   ItemId,
   RemembranceCategory,
@@ -49,10 +51,9 @@ const REMEMBRANCE_DEVELOPMENT_NAMES: Record<WorldNodeDevelopableType, string> =
     gathering: 'Gather Location Development',
   };
 
-function findable<T extends { id: string; unobtainable?: boolean }>(
-  entries: T[],
-  target: (id: string) => SourceTarget,
-): T[] {
+function findable<
+  T extends HasPostFel & { id: string; unobtainable?: boolean },
+>(entries: T[], target: (id: string) => SourceTarget): T[] {
   return obtainable(entries).filter(
     (entry) => !isUnobtainableThisRun(target(entry.id)),
   );
@@ -66,8 +67,10 @@ function remembranceCount<T>(
   return { name, current: entries.filter(isDone).length, max: entries.length };
 }
 
-function obtainable<T extends { unobtainable?: boolean }>(entries: T[]): T[] {
-  return entries.filter((entry) => !entry.unobtainable);
+function obtainable<T extends HasPostFel & { unobtainable?: boolean }>(
+  entries: T[],
+): T[] {
+  return entries.filter((entry) => !entry.unobtainable && !entry.postFel);
 }
 
 export function remembranceCollectibles(): RemembranceCategory {
@@ -106,8 +109,10 @@ export function remembranceEquipment(): RemembranceCategory {
 }
 
 export function remembranceBestiary(): RemembranceCategory {
-  return remembranceCount('Bestiary', bestiaryMonsters(), (monster) =>
-    isMonsterDiscovered(monster.id),
+  return remembranceCount(
+    'Bestiary',
+    bestiaryMonsters().filter((monster) => !monster.postFel),
+    (monster) => isMonsterDiscovered(monster.id),
   );
 }
 
@@ -119,7 +124,7 @@ export function remembranceWorkers(): RemembranceCategory {
     ),
   );
   const rescuable = getEntriesByType<WorkerContent>('worker').filter(
-    (worker) => !townWorkerIds.has(worker.id),
+    (worker) => !townWorkerIds.has(worker.id) && !worker.postFel,
   );
 
   return remembranceCount('Workers Rescued', rescuable, (worker) =>
@@ -131,7 +136,9 @@ export function remembranceDevelopment(
   type: WorldNodeDevelopableType,
 ): RemembranceCategory {
   const levels = WORLD_NODE_DEVELOPMENT_SELECTORS[type]() ?? {};
-  const contents = getEntriesByType<WorldNodeDevelopableContent>(type);
+  const contents = getEntriesByType<WorldNodeDevelopableContent>(type).filter(
+    (content) => !isPostFelNodeContent(content),
+  );
 
   return {
     name: REMEMBRANCE_DEVELOPMENT_NAMES[type],
@@ -150,7 +157,7 @@ export function remembranceTasks(): RemembranceCategory {
   return remembranceCount(
     'Tasks',
     getEntriesByType<TaskContent>('task').filter(
-      (task) => !isTaskUnavailableThisRun(task),
+      (task) => !task.postFel && !isTaskUnavailableThisRun(task),
     ),
     (task) => !!tasks[task.id]?.completedAt,
   );

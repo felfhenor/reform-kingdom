@@ -1,7 +1,7 @@
 import type { HasAnimation } from '@interfaces/artable';
 import type { HasRarity } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
-import type { HasDescription } from '@interfaces/traits';
+import type { HasDescription, HasPostFel } from '@interfaces/traits';
 
 export type WorkerId = Branded<string, 'WorkerId'>;
 
@@ -16,6 +16,7 @@ export type WorkerStatBlock = Record<
 >;
 
 export type WorkerContent = IsContentItem &
+  HasPostFel &
   HasRarity &
   HasDescription &
   HasAnimation & {

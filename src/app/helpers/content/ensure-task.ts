@@ -101,6 +101,7 @@ export function ensureTask(task: Partial<TaskContent>): Required<TaskContent> {
     id: task.id ?? ('UNKNOWN' as TaskId),
     name: task.name ?? 'UNKNOWN',
     __type: 'task',
+    postFel: task.postFel ?? false,
     description: task.description ?? '',
     order: task.order ?? 0,
     requirement: ensureTaskRequirement(task.requirement),

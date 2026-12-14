@@ -315,6 +315,24 @@ describe('exchange', () => {
     });
   });
 
+  it('keeps a post-Fel output off the list until Fel falls', () => {
+    const forgetter = ensureCollectible({
+      id: 'forgetter' as CollectibleId,
+      name: 'Memory of the Forgetter',
+    });
+    seedContent([
+      ...content,
+      forgetter,
+      ensureItem({ ...purifiedHorn, postFel: true }),
+    ]);
+    const state = stateWith([], { [horn.id]: 5 });
+
+    expect(exchangeIsOffered(state, hornExchange)).toBe(false);
+
+    state.collectibles[forgetter.id] = { quantity: 1, foundAt: 1 };
+    expect(exchangeIsOffered(state, hornExchange)).toBe(true);
+  });
+
   it('lists only collectibles sold by collectible exchanges as edict rewards', () => {
     expect([...exchangeEdictRewardCollectibleIds()]).toEqual([vow.id]);
   });

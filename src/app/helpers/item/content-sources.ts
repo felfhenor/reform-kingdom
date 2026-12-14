@@ -1,6 +1,7 @@
 import { allContentById, getEntriesByType } from '@helpers/content/content';
 import { happeningsAll } from '@helpers/happening/happening-content';
 import { contentName } from '@helpers/i18n/i18n-content';
+import { isPostFelNodeContent } from '@helpers/lore/post-fel';
 import type {
   CaravanTraderContent,
   CollectibleSource,
@@ -99,12 +100,19 @@ function sourcesFrom<T>(
   entries: T[],
   outputsOf: (entry: T) => object[],
   toSource: (entry: T) => CollectibleSource | CollectibleSource[],
+  isPostFel: (entry: T) => boolean | undefined = () => false,
 ): CollectibleSource[] {
   return entries
     .filter((entry) =>
       outputsOf(entry).some((output) => sourceMatchesTarget(output, target)),
     )
-    .flatMap((entry) => toSource(entry));
+    .flatMap((entry) =>
+      [toSource(entry)]
+        .flat()
+        .map((source) =>
+          isPostFel(entry) ? { ...source, postFel: true } : source,
+        ),
+    );
 }
 
 export function nodeSource(entry: { name: string }): CollectibleSource {
@@ -128,6 +136,7 @@ function exchangeSources(target: SourceTarget): CollectibleSource[] {
         type: 'node' as const,
         name: node.name,
         requires: exchangeRequires(exchange),
+        postFel: isPostFelNodeContent(node),
       })),
   );
 }
@@ -145,6 +154,7 @@ function choiceSources(target: SourceTarget): CollectibleSource[] {
         type: 'node' as const,
         name: happening.name,
         requires: option.costs.map(({ itemId }) => ({ itemId })),
+        postFel: happening.postFel,
       })),
   );
 }
@@ -160,12 +170,14 @@ function worldSources(target: SourceTarget): CollectibleSource[] {
       getEntriesByType<GatheringContent>('gathering'),
       (gather) => gather.gatherResults.flatMap((result) => result.items),
       nodeSource,
+      isPostFelNodeContent,
     ),
     ...sourcesFrom(
       target,
       encounters,
       (encounter) => encounter.completionRewards,
       nodeSource,
+      isPostFelNodeContent,
     ),
     ...exchangeSources(target),
     ...choiceSources(target),
@@ -178,6 +190,7 @@ function worldSources(target: SourceTarget): CollectibleSource[] {
         name: contentName(monster),
         monsterId: monster.id,
       }),
+      (monster) => monster.postFel,
     ),
   ];
 }
@@ -204,6 +217,7 @@ function tradeSources(target: SourceTarget): CollectibleSource[] {
       getEntriesByType<RecipeContent>('recipe'),
       (recipe) => [recipe.result],
       (recipe) => recipeCraftSource(recipe, towns),
+      (recipe) => recipe.postFel,
     ),
     ...sourcesFrom(
       target,
@@ -222,6 +236,7 @@ function tradeSources(target: SourceTarget): CollectibleSource[] {
       getEntriesByType<TaskContent>('task'),
       (task) => task.rewards,
       (task) => ({ type: 'task', taskId: task.id, name: contentName(task) }),
+      (task) => task.postFel,
     ),
   ];
 }

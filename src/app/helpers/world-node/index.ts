@@ -25,6 +25,7 @@ export * from './world-node-outpost';
 export * from './world-node-outpost-buff';
 export * from './world-node-outpost-teleport';
 export * from './world-node-outpost.ui';
+export * from './world-node-post-fel';
 export * from './world-node-rewards';
 export * from './world-node-shrine';
 export * from './world-node-shrine.ui';

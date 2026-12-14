@@ -9,7 +9,7 @@ import type { TrainerId } from '@interfaces/content-trainer';
 import type { WorkerId } from '@interfaces/content-worker';
 import type { ItemQuantity } from '@interfaces/cost';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
-import type { HasDescription } from '@interfaces/traits';
+import type { HasDescription, HasPostFel } from '@interfaces/traits';
 
 export type TaskId = Branded<string, 'TaskId'>;
 
@@ -152,6 +152,7 @@ export const TaskRequirementCounterKinds: TaskRequirementCounter['kind'][] = [
 ];
 
 export type TaskContent = IsContentItem &
+  HasPostFel &
   HasDescription & {
     id: TaskId;
     __type: 'task';

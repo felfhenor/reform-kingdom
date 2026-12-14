@@ -4,6 +4,7 @@ import type { ItemId } from '@interfaces/content-item';
 import type { TradeskillId } from '@interfaces/content-tradeskill';
 import type { ItemQuantity } from '@interfaces/cost';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
+import type { HasPostFel } from '@interfaces/traits';
 
 export type RecipeId = Branded<string, 'RecipeId'>;
 
@@ -45,21 +46,22 @@ export type RecipeRequirement =
   | RecipeRequirementEquipment
   | RecipeRequirementCollectible;
 
-export type RecipeContent = IsContentItem & {
-  id: RecipeId;
-  __type: 'recipe';
+export type RecipeContent = IsContentItem &
+  HasPostFel & {
+    id: RecipeId;
+    __type: 'recipe';
 
-  result: RecipeResult;
-  requirements: RecipeRequirement[];
+    result: RecipeResult;
+    requirements: RecipeRequirement[];
 
-  tradeskillId: TradeskillId;
-  minTradeskillLevel: number;
-  maxTradeskillLevel: number;
-  tradeskillXP: number;
-  craftTime: number;
+    tradeskillId: TradeskillId;
+    minTradeskillLevel: number;
+    maxTradeskillLevel: number;
+    tradeskillXP: number;
+    craftTime: number;
 
-  // Trader Scrips to unlock this recipe via the Museum, bypassing its
-  // world-drop gate. Meaningless (unused by the UI) for recipes that aren't
-  // drop-gated in the first place.
-  tokenUnlockCost: number;
-};
+    // Trader Scrips to unlock this recipe via the Museum, bypassing its
+    // world-drop gate. Meaningless (unused by the UI) for recipes that aren't
+    // drop-gated in the first place.
+    tokenUnlockCost: number;
+  };

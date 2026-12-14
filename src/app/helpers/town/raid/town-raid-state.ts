@@ -1,6 +1,7 @@
 import { chaosMonster } from '@helpers/chaos/chaos-ids';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { timerTicksElapsed } from '@helpers/engine/timer';
+import { isMonsterRevealed } from '@helpers/lore/post-fel';
 import { rngChoice } from '@helpers/rng';
 import { rngRun } from '@helpers/rng-run';
 import { worldTownsState } from '@helpers/state-game';
@@ -53,10 +54,11 @@ export function telegraphedRaidTownIds(): TownId[] {
 export function raidAssaulterMonsterIds(
   assaulter: TownDefenseAssaulterConfig,
 ): MonsterId[] {
-  if (assaulter.monsterIds.length === 0) return [];
+  const monsterIds = assaulter.monsterIds.filter(isMonsterRevealed);
+  if (monsterIds.length === 0) return [];
 
   return Array.from({ length: assaulter.numMonsters }, () =>
-    chaosMonster(rngChoice(assaulter.monsterIds, rngRun('raid'))),
+    chaosMonster(rngChoice(monsterIds, rngRun('raid'))),
   );
 }
 

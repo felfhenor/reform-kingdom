@@ -1,4 +1,5 @@
 import { creaturePoolForRun } from '@helpers/chaos/chaos-rows';
+import { revealedCreaturePool } from '@helpers/lore/post-fel';
 import { rngChoiceWeighted, rngNumberRange } from '@helpers/rng';
 import { rngRun } from '@helpers/rng-run';
 import type {
@@ -22,7 +23,7 @@ function rollFightMonster(
   content: EncounterRandomContent,
 ): EncounterFightMonster {
   const picked = rngChoiceWeighted(
-    creaturePoolForRun(content.creaturePool),
+    creaturePoolForRun(revealedCreaturePool(content)),
     (m) => m.weight,
     rngRun('encounter'),
   );

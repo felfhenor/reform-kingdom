@@ -1,13 +1,18 @@
-import {
-  finalCollectibleId,
-  isCollectibleDiscovered,
-} from '@helpers/item/collectibles';
+import { ledgerHas } from '@felfhenor/core';
+import { finalCollectibleId } from '@helpers/item/collectibles';
 import { isTitleCrawlPending } from '@helpers/lore/title-crawl';
-import { globalEffectSumsState, metaState } from '@helpers/state-game';
+import {
+  collectiblesState,
+  globalEffectSumsState,
+  metaState,
+} from '@helpers/state-game';
+import type { GameState } from '@interfaces';
 
-export function isFelDefeated(): boolean {
+export function isFelDefeated(
+  collectibles: GameState['collectibles'] = collectiblesState(),
+): boolean {
   const finalId = finalCollectibleId();
-  return !!finalId && isCollectibleDiscovered(finalId);
+  return !!finalId && ledgerHas(collectibles, finalId);
 }
 
 export function isOutroCrawlPending(): boolean {

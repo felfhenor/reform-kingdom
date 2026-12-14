@@ -12,6 +12,7 @@ import { getCollectibleQuantity } from '@helpers/item/collectibles';
 import { equippedItems } from '@helpers/item/equipment';
 import { getMaterialQuantity, traderTokenId } from '@helpers/item/materials';
 import { getArmoryEntries } from '@helpers/kingdom/armory';
+import { isContentRevealed } from '@helpers/lore/post-fel';
 import {
   discoveredRecipesState,
   globalEffectSumsState,
@@ -49,6 +50,8 @@ export function isRecipeDiscovered(
 export function isRecipeCraftable(recipeId: RecipeId): boolean {
   if (globalEffectSumsState().tradeskillsDisabled) return false;
   if (isRecipeTownUnique(recipeId)) return false;
+  const recipe = getEntry<RecipeContent>(recipeId);
+  if (recipe && !isContentRevealed(recipe)) return false;
   if (isRecipeDiscovered(recipeId)) return true;
   return !isRecipeDropGated(recipeId);
 }

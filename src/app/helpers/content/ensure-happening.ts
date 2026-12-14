@@ -93,6 +93,7 @@ export function ensureHappening(
     id: happening.id ?? ('UNKNOWN' as HappeningId),
     name: happening.name ?? 'UNKNOWN',
     __type: 'happening',
+    postFel: happening.postFel ?? false,
     rarity: happening.rarity ?? 'Common',
     sprite: happening.sprite ?? '',
     kind: happening.kind ?? 'Fight',
