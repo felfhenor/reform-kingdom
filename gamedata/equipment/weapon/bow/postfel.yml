@@ -1,0 +1,24 @@
+- id: e975bb70-d156-4d97-9487-cd5cfd29c0d3
+  name: Founder's Aim
+  description: Aim once, strike twice.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Bow
+  sprite: '0373'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Strength: 55.4
+    Agility: 38.5
+
+  combatStats:
+    repeatActionChance: 15
+
+  grantedSkillIds:
+    - Snipe IV
+
+  skillStatBonuses:
+    - skillFamily: Rapidfire
+      stat: Agility
+      value: 1

@@ -1,0 +1,63 @@
+- id: 4404683a-e49a-407e-828b-ba0798fe4f40
+  name: Founder's Cut
+  family: Founder's Cut
+  description: Cut an enemy, dealing {{ value }} damage and inflicting Bleeding.
+
+  sprite: '0101'
+
+  rarity: Legendary
+
+  epCost: 25
+  usesPerCombat: -1
+
+  requiredWeaponTypes: [Dagger]
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, Debuff, CanBeReflected]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Agility: 3
+        Strength: 2
+
+      statusEffects:
+        - statusEffectId: Bleeding
+          chance: 100
+          duration: 4
+
+      combatMessage: '**{{ combatant.name }}** cuts **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'
+
+- id: e07aecb9-6a72-443f-b820-76768175ba71
+  name: Founder's Lash
+  family: Founder's Lash
+  description: Lash 3 enemies, dealing {{ value }} damage and having a chance to inflict Slowed on them.
+
+  sprite: '0102'
+
+  rarity: Legendary
+
+  epCost: 35
+  usesPerCombat: -1
+
+  requiredWeaponTypes: [Whip]
+
+  techniques:
+    - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, Debuff, CanBeReflected]
+      elements: []
+      targets: 3
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling:
+        Intelligence: 2
+        Strength: 1.5
+
+      statusEffects:
+        - statusEffectId: Slowed
+          chance: 75
+          duration: 3
+
+      combatMessage: '**{{ combatant.name }}** lashes **{{ target.name }}** for {{ damageText }} {{ targetStatus }}.'

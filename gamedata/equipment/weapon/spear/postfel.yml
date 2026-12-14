@@ -1,0 +1,18 @@
+- id: b374bb2e-e794-44c7-9a13-cf451e8fd026
+  name: Founder's Reach
+  description: When things aren't quite in reach, sometimes all it takes is a long stick to get the rest of the way there.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Spear
+  sprite: '0370'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Strength: 87.2
+
+  grantedSkillIds:
+    - Charged Strike III
+
+  fixedAffixIds:
+    - of the Gale

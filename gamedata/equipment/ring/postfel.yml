@@ -1,0 +1,17 @@
+- id: b11f21c8-b45e-4bba-b3e0-c3fd86d7d149
+  name: Fel's Affliction
+  description: I knew it would hit hard, but I didn't know it would hit like this. This is terrible.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Ring
+  sprite: '0378'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Health: 219
+    Energy: 63
+    Vitality: 18.4
+
+  fixedAffixIds:
+    - of Haunting

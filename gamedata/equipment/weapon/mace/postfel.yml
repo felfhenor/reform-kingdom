@@ -1,0 +1,24 @@
+- id: 848e0deb-8656-471a-a19d-4961b848c38f
+  name: Founder's Strength
+  description: Sometimes, the best source of strength is the ability to keep getting back up. Other times, it's a smack to the head.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Mace
+  sprite: '0368'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Strength: 50.4
+    Intelligence: 43.5
+
+  combatStats:
+    stunChance: 10
+
+  grantedSkillIds:
+    - Spiked Smash II
+
+  skillStatBonuses:
+    - skillFamily: Spiked Smash
+      stat: Strength
+      value: 1

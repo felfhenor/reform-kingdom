@@ -1,0 +1,17 @@
+- id: d59d987e-1270-4631-9fa6-a517728d4ea0
+  name: Fel's Burden
+  description: Heavy is the head that wears the crown. Doubly so when they've taken on such a duty.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Hat
+  sprite: '0377'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Vitality: 75.1
+    Health: 163
+    Energy: 91
+
+  fixedAffixIds:
+    - of Heavy Burdens

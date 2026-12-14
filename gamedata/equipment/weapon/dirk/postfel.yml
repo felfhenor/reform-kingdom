@@ -1,0 +1,21 @@
+- id: 5d4b8962-8619-47ea-af56-7a4e5fc60fd5
+  name: Founder's Guile
+  description: The best approach is the one they can't see coming.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Dirk
+  sprite: '0367'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Strength: 59.1
+    Agility: 35.1
+    Intelligence: 21.8
+
+  combatStats:
+    damageReflectPercent: 15
+    redirectionChance: 10
+
+  grantedSkillIds:
+    - Shadowstrike I

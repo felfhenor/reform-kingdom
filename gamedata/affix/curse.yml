@@ -85,3 +85,63 @@
     - kind: Stat
       stat: Luck
       value: -2
+
+- id: abc00fb3-ff1f-420b-a64e-d017ecc80b48
+  name: of the Bulwark
+  description: Takes 25% of each hit aimed at an ally.
+  rarity: Legendary
+  family: Curse
+  position: Suffix
+  fixedOnly: true
+  effects:
+    - kind: Curse
+      curse: Bulwark
+      value: 25
+
+- id: c803893f-0dde-4f7e-a724-7b03d19d776a
+  name: of Backlash
+  description: Takes damage equal to 30% of the party's healing at the end of each turn.
+  rarity: Legendary
+  family: Curse
+  position: Suffix
+  fixedOnly: true
+  effects:
+    - kind: Curse
+      curse: Backlash
+      value: 30
+
+- id: a87a4b92-b806-40ff-bf0f-1be3a5da2c57
+  name: of Forgetting
+  description: Forgets one random skill at the start of each fight.
+  rarity: Legendary
+  family: Curse
+  position: Suffix
+  fixedOnly: true
+  effects:
+    - kind: Curse
+      curse: Forgetful
+      value: 1
+
+- id: f60d0231-6474-4140-ab17-616583a938c1
+  name: of Heavy Burdens
+  description: Gains no XP, and the rest of the party gains 20% more.
+  rarity: Legendary
+  family: Curse
+  position: Suffix
+  fixedOnly: true
+  effects:
+    - kind: Curse
+      curse: Burdened
+      value: 20
+
+- id: 02f80b25-3d5c-4a9d-9452-269e4972ceec
+  name: of Haunting
+  description: Starts each fight with a random debuff for 3 turns.
+  rarity: Legendary
+  family: Curse
+  position: Suffix
+  fixedOnly: true
+  effects:
+    - kind: Curse
+      curse: Haunted
+      value: 3

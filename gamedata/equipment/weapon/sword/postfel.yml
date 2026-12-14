@@ -1,0 +1,23 @@
+- id: 37fcb7d4-7b4c-4be0-8aaa-99fb44ff7c67
+  name: Founder's Valor
+  description: Even we got scared. We just didn't show it.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Sword
+  sprite: '0365'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Strength: 54.1
+    Vitality: 54.1
+    Agility: 12.4
+
+  combatStats:
+    skillStrikeAgainChance: 15
+
+  monsterTypeDamage:
+    Demon: 30
+
+  grantedSkillIds:
+    - Holy Smite IV

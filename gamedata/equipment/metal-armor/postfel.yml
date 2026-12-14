@@ -1,0 +1,16 @@
+- id: 65ad19bd-bfbb-4edf-ba5f-afaf1eeb8672
+  name: Fel's Unwavering Support
+  description: His support never waned - not even for a minute. He was always looking out for us.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Metal Armor
+  sprite: '0374'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Vitality: 90.9
+    Resistance: 70.6
+
+  fixedAffixIds:
+    - of the Bulwark

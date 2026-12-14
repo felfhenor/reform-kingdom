@@ -1,0 +1,17 @@
+- id: 6ed636c5-6680-4079-b73c-478870d368ed
+  name: Fel's Mantle
+  description: This is... this is the mantle he wore. He always looked so regal, so powerful. Now I remember why.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Cloth Armor
+  sprite: '0375'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Vitality: 105.7
+    Resistance: 82.9
+    Energy: 43
+
+  fixedAffixIds:
+    - of Backlash

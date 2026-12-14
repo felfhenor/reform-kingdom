@@ -1,0 +1,18 @@
+- id: ddfab944-2926-44c0-ae18-827b87341b76
+  name: Founder's Edge
+  description: Sharp as the wind, silent as the darkness. We do what we must to protect what we have.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Dagger
+  sprite: '0366'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Agility: 54.6
+    Strength: 43.9
+    Intelligence: 25.7
+    Luck: 15.5
+
+  grantedSkillIds:
+    - Founder's Cut

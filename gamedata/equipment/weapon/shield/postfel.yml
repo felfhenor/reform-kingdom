@@ -1,0 +1,24 @@
+- id: 0d6a08fe-c627-410b-86e2-dbba338475e9
+  name: Founder's Ward
+  description: The best defense is a good offense.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Shield
+  sprite: '0369'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Vitality: 45.7
+    Resistance: 32.5
+
+  combatStats:
+    coverThreshold: 40
+
+  grantedSkillIds:
+    - Smashing Board III
+
+  skillStatBonuses:
+    - skillFamily: Smashing Board
+      stat: Vitality
+      value: 1

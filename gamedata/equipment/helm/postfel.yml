@@ -1,0 +1,17 @@
+- id: 7be89c49-86b5-443c-8fa2-e0a45fc9bbaf
+  name: Fel's Forgotten Horn
+  description: He took on so much, he even started to forget himself.
+  levelRequirement: 78
+  rarity: Legendary
+  type: Helm
+  sprite: '0376'
+  slots: 3
+  postFel: true
+  unobtainable: true
+  baseStats:
+    Vitality: 95.5
+    Health: 167
+    Resistance: 21.7
+
+  fixedAffixIds:
+    - of Forgetting
