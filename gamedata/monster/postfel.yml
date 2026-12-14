@@ -1,0 +1,1383 @@
+- id: 7957f53e-6b49-4b28-bcfc-944dd5de3035
+  name: Giant Fire Beetle
+  description: A beetle that leaves ash wherever it steps. It sets the world ablaze while it moves through it.
+
+  types: [Insect]
+  postFel: true
+  elementalResistances:
+    Fire: 50
+    Water: -25
+
+  sprite: '0252'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Broil II
+      weight: 2
+
+    - skillId: Shattering Blow II
+      weight: 2
+
+    - skillId: Defensive Stance II
+      weight: 2
+
+  baseStats:
+    Health: 700
+    Energy: 90
+    Luck: 6
+    Intelligence: 15
+    Strength: 35
+    Vitality: 85
+    Resistance: 60
+    Agility: 4
+
+  statsPerLevel:
+    Health: 18
+    Energy: 3
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 1.5
+    Resistance: 1.3
+    Agility: 0.2
+
+- id: 2aff06b0-a395-42f4-b4b6-a427991f1823
+  name: Adjuticator
+  description: It only has one eye, but it uses it to see all the things its enemies do wrong.
+
+  types: [Amalgamation]
+  postFel: true
+  elementalResistances:
+    Physical: 25
+
+  combatStats:
+    debuffIgnoreChance: 50
+
+  sprite: '0256'
+  frames: 4
+
+  targetting: []
+
+  rarity: Mystical
+
+  xp:
+    min: 2200
+    max: 2280
+    bonusPerLevel: 3
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Frostfire Bolt III
+      weight: 2
+
+    - skillId: Thunderbolt IV
+      weight: 2
+
+    - skillId: Hex I
+      weight: 2
+
+    - skillId: Piercing Scream II
+      weight: 2
+
+    - skillId: Spellshield II
+      weight: 2
+
+  baseStats:
+    Health: 748
+    Energy: 330
+    Luck: 15.4
+    Intelligence: 127.6
+    Strength: 26.4
+    Vitality: 66
+    Resistance: 136.4
+    Agility: 26.4
+
+  statsPerLevel:
+    Health: 23.4
+    Energy: 9
+    Luck: 0.54
+    Intelligence: 1.8
+    Strength: 0.36
+    Vitality: 0.9
+    Resistance: 1.98
+    Agility: 1.08
+
+- id: 21167fe6-97b8-4723-bf96-2670c31fd816
+  name: Sulphros Cultist
+  description: A twisted travesty of a human being. All it knows anymore is to worship the dust.
+
+  types: [Humanoid]
+  postFel: true
+
+  sprite: '0260'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Fireball IV
+      weight: 2
+
+    - skillId: Shadowburn II
+      weight: 2
+
+    - skillId: Hex I
+      weight: 2
+
+    - skillId: Leech II
+      weight: 2
+
+  baseStats:
+    Health: 340
+    Energy: 150
+    Luck: 7
+    Intelligence: 58
+    Strength: 12
+    Vitality: 30
+    Resistance: 62
+    Agility: 12
+
+  statsPerLevel:
+    Health: 13
+    Energy: 5
+    Luck: 0.3
+    Intelligence: 1
+    Strength: 0.2
+    Vitality: 0.5
+    Resistance: 1.1
+    Agility: 0.6
+
+- id: 49704269-ac51-4282-999c-b0b1320cd9ff
+  name: Green Dragon
+  description: An inspiration for Fel. Its venom knows no bounds. The toxicity that it exudes while it lords over a town is enough to decimate a populace.
+
+  types: [Beast]
+  postFel: true
+  elementalResistances:
+    Earth: 40
+    Air: -20
+
+  debuffResistances:
+    Poison: 100
+
+  sprite: '0264'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Toxic Breath
+      weight: 2
+
+    - skillId: Venom Bite II
+      weight: 2
+
+    - skillId: Sweep IV
+      weight: 2
+
+  baseStats:
+    Health: 600
+    Energy: 70
+    Luck: 7
+    Intelligence: 15
+    Strength: 52
+    Vitality: 70
+    Resistance: 40
+    Agility: 8
+
+  statsPerLevel:
+    Health: 16
+    Energy: 3.5
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.9
+    Vitality: 1.2
+    Resistance: 1
+    Agility: 0.5
+
+- id: 2c3b082f-06a1-4e43-8c77-4cdc890e33ee
+  name: Red Dragon
+  description: An inspiration for Fel. It's so hot, the air around it condenses and then evaporates in an instant.
+
+  types: [Beast]
+  postFel: true
+  elementalResistances:
+    Fire: 50
+    Water: -25
+
+  debuffResistances:
+    Burn: 100
+
+  sprite: '0268'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Inferno
+      weight: 2
+
+    - skillId: Broil II
+      weight: 2
+
+    - skillId: Sweep IV
+      weight: 2
+
+  baseStats:
+    Health: 600
+    Energy: 70
+    Luck: 7
+    Intelligence: 15
+    Strength: 52
+    Vitality: 70
+    Resistance: 40
+    Agility: 8
+
+  statsPerLevel:
+    Health: 16
+    Energy: 3.5
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.9
+    Vitality: 1.2
+    Resistance: 1
+    Agility: 0.5
+
+- id: cc45a9e2-b148-4f89-8faa-2c894f7dd435
+  name: Shadow Dragon
+  description: An inspiration for Fel. The shadow in the darkness, it creeps up on unsuspecting foes. By the time they realize, it's already too late.
+
+  types: [Beast, Spirit]
+  postFel: true
+  elementalResistances:
+    Physical: 30
+
+  combatStats:
+    repeatActionChance: 15
+
+  sprite: '0272'
+  frames: 4
+
+  targetting: []
+
+  rarity: Mystical
+
+  xp:
+    min: 2200
+    max: 2280
+    bonusPerLevel: 3
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Shadowburn II
+      weight: 2
+
+    - skillId: Sweep IV
+      weight: 2
+
+    - skillId: Piercing Scream II
+      weight: 2
+
+    - skillId: Double Strike IV
+      weight: 2
+
+    - skillId: Empower II
+      weight: 2
+
+  baseStats:
+    Health: 1320
+    Energy: 154
+    Luck: 15.4
+    Intelligence: 33
+    Strength: 114.4
+    Vitality: 154
+    Resistance: 88
+    Agility: 17.6
+
+  statsPerLevel:
+    Health: 28.8
+    Energy: 6.3
+    Luck: 0.54
+    Intelligence: 0.54
+    Strength: 1.62
+    Vitality: 2.16
+    Resistance: 1.8
+    Agility: 0.9
+
+- id: bb496ac7-2461-417d-bf40-0ad5106e358d
+  name: Air Elemental
+  description: A mass of swirling air, held together by a magical core. Being in the vicinity of one makes it hard to breathe.
+
+  types: [Spirit]
+  postFel: true
+  elementalResistances:
+    Air: 75
+    Earth: -25
+
+  sprite: '0276'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Tempest
+      weight: 2
+
+    - skillId: Static Gust I
+      weight: 2
+
+    - skillId: Zephyr II
+      weight: 2
+
+  baseStats:
+    Health: 450
+    Energy: 90
+    Luck: 10
+    Intelligence: 20
+    Strength: 45
+    Vitality: 50
+    Resistance: 35
+    Agility: 18
+
+  statsPerLevel:
+    Health: 14
+    Energy: 4
+    Luck: 0.5
+    Intelligence: 0.4
+    Strength: 0.9
+    Vitality: 0.9
+    Resistance: 0.9
+    Agility: 0.9
+
+- id: 4e8bcc05-b933-4758-b39d-e655dbded0a3
+  name: Fire Elemental
+  description: A pulsating entity loosely made of fire, coal, and other combustibles. Being near it is enough to sear skin.
+
+  types: [Spirit]
+  postFel: true
+  elementalResistances:
+    Fire: 75
+    Water: -25
+
+  debuffResistances:
+    Burn: 100
+
+  sprite: '0280'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Fireball IV
+      weight: 2
+
+    - skillId: Kindle I
+      weight: 2
+
+    - skillId: Inferno
+      weight: 2
+
+  baseStats:
+    Health: 340
+    Energy: 150
+    Luck: 7
+    Intelligence: 58
+    Strength: 12
+    Vitality: 30
+    Resistance: 62
+    Agility: 12
+
+  statsPerLevel:
+    Health: 13
+    Energy: 5
+    Luck: 0.3
+    Intelligence: 1
+    Strength: 0.2
+    Vitality: 0.5
+    Resistance: 1.1
+    Agility: 0.6
+
+- id: 07833263-963b-40df-b845-8d3fbe5dd3b8
+  name: Vorpal Elemental
+  description: A conjured entity, created by combining the elements with magic. It emanates a feeling of arcane power.
+
+  types: [Spirit]
+  postFel: true
+  elementalResistances:
+    Physical: 50
+
+  sprite: '0284'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Arcane Bolt I
+      weight: 2
+
+    - skillId: Arcane Drain
+      weight: 2
+
+    - skillId: Hex I
+      weight: 2
+
+    - skillId: Phase Out
+      weight: 2
+
+  baseStats:
+    Health: 340
+    Energy: 150
+    Luck: 7
+    Intelligence: 58
+    Strength: 12
+    Vitality: 30
+    Resistance: 62
+    Agility: 12
+
+  statsPerLevel:
+    Health: 13
+    Energy: 5
+    Luck: 0.3
+    Intelligence: 1
+    Strength: 0.2
+    Vitality: 0.5
+    Resistance: 1.1
+    Agility: 0.6
+
+- id: 1c24dbc5-10b5-4e37-9429-fe8988f60963
+  name: Water Elemental
+  description: Rain taken form. This creature is constantly shifting appearances due to the water around it not being able to form a coherent form.
+
+  types: [Spirit]
+  postFel: true
+  elementalResistances:
+    Water: 75
+    Fire: -25
+
+  sprite: '0288'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Frostfire Bolt III
+      weight: 2
+
+    - skillId: Chilling Touch III
+      weight: 2
+
+    - skillId: Tidal Grace
+      weight: 2
+
+  baseStats:
+    Health: 340
+    Energy: 150
+    Luck: 7
+    Intelligence: 58
+    Strength: 12
+    Vitality: 30
+    Resistance: 62
+    Agility: 12
+
+  statsPerLevel:
+    Health: 13
+    Energy: 5
+    Luck: 0.3
+    Intelligence: 1
+    Strength: 0.2
+    Vitality: 0.5
+    Resistance: 1.1
+    Agility: 0.6
+
+- id: c073d50d-f24e-4f0d-9480-8915fa5c5725
+  name: Fire Golem
+  description: A mass of rock and fire given life. They're formed in the depths of the world.
+
+  types: [Amalgamation]
+  postFel: true
+  elementalResistances:
+    Fire: 50
+    Physical: 35
+
+  debuffResistances:
+    Bleed: 100
+
+  sprite: '0292'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Broil II
+      weight: 2
+
+    - skillId: Earthshake IV
+      weight: 2
+
+    - skillId: Defensive Stance II
+      weight: 2
+
+  baseStats:
+    Health: 700
+    Energy: 90
+    Luck: 6
+    Intelligence: 15
+    Strength: 35
+    Vitality: 85
+    Resistance: 60
+    Agility: 4
+
+  statsPerLevel:
+    Health: 18
+    Energy: 3
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 1.5
+    Resistance: 1.3
+    Agility: 0.2
+
+- id: 51349133-472c-4002-b504-97a754dd1b2f
+  name: Metal Golem
+  description: Sometimes found in caves, these creatures are often seen as guardians of rare minerals and materials.
+
+  types: [Amalgamation]
+  postFel: true
+  elementalResistances:
+    Physical: 50
+    Air: -25
+
+  debuffResistances:
+    Bleed: 100
+
+  sprite: '0296'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Shattering Blow II
+      weight: 2
+
+    - skillId: Charged Strike III
+      weight: 2
+
+    - skillId: Taunt I
+      weight: 2
+
+  baseStats:
+    Health: 700
+    Energy: 90
+    Luck: 6
+    Intelligence: 15
+    Strength: 35
+    Vitality: 85
+    Resistance: 60
+    Agility: 4
+
+  statsPerLevel:
+    Health: 18
+    Energy: 3
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 1.5
+    Resistance: 1.3
+    Agility: 0.2
+
+- id: 585e997e-f48d-4bb3-9e93-4b445949d9fa
+  name: Mud Golem
+  description: After a heavy rain, these creatures form when a water elemental comes across dirt and impart magical power into it.
+
+  types: [Amalgamation]
+  postFel: true
+  elementalResistances:
+    Earth: 50
+    Physical: 25
+
+  debuffResistances:
+    Bleed: 100
+
+  sprite: '0300'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Enslime
+      weight: 2
+
+    - skillId: Slime Toss
+      weight: 2
+
+    - skillId: Earthshake IV
+      weight: 2
+
+  baseStats:
+    Health: 700
+    Energy: 90
+    Luck: 6
+    Intelligence: 15
+    Strength: 35
+    Vitality: 85
+    Resistance: 60
+    Agility: 4
+
+  statsPerLevel:
+    Health: 18
+    Energy: 3
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 1.5
+    Resistance: 1.3
+    Agility: 0.2
+
+- id: 171bde9a-f41f-402b-9b19-cf90bcd6a2d8
+  name: Stone Golem
+  description: Often found by accident in quarries and mountain ranges. These creatures are mindless, but protective.
+
+  types: [Amalgamation]
+  postFel: true
+  elementalResistances:
+    Earth: 40
+    Physical: 40
+
+  debuffResistances:
+    Bleed: 100
+
+  sprite: '0304'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Rockfall I
+      weight: 2
+
+    - skillId: Landslide
+      weight: 2
+
+    - skillId: Cave-In
+      weight: 2
+
+    - skillId: Defensive Stance II
+      weight: 2
+
+  baseStats:
+    Health: 700
+    Energy: 90
+    Luck: 6
+    Intelligence: 15
+    Strength: 35
+    Vitality: 85
+    Resistance: 60
+    Agility: 4
+
+  statsPerLevel:
+    Health: 18
+    Energy: 3
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 1.5
+    Resistance: 1.3
+    Agility: 0.2
+
+- id: 62ca65ce-823f-423d-a9b9-fcb97472c627
+  name: Minotaur
+  description: A giant half-human that wanders the lands with a big axe in search of it's quarry. Some say they'll search until the end of time.
+
+  types: [Beast]
+  postFel: true
+  elementalResistances:
+    Physical: 20
+
+  combatStats:
+    repeatActionChance: 10
+    debuffIgnoreChance: 25
+
+  sprite: '0308'
+  frames: 4
+
+  targetting: []
+
+  rarity: Mystical
+
+  xp:
+    min: 2200
+    max: 2280
+    bonusPerLevel: 3
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Charged Strike III
+      weight: 2
+
+    - skillId: Sweep IV
+      weight: 2
+
+    - skillId: Stunning Blow
+      weight: 2
+
+    - skillId: Empower II
+      weight: 2
+
+    - skillId: Red Slash I
+      weight: 2
+
+  baseStats:
+    Health: 1320
+    Energy: 154
+    Luck: 15.4
+    Intelligence: 33
+    Strength: 114.4
+    Vitality: 154
+    Resistance: 88
+    Agility: 17.6
+
+  statsPerLevel:
+    Health: 28.8
+    Energy: 6.3
+    Luck: 0.54
+    Intelligence: 0.54
+    Strength: 1.62
+    Vitality: 2.16
+    Resistance: 1.8
+    Agility: 0.9
+
+- id: 972b5db8-42cc-4bf5-876e-efd825bfea00
+  name: Mummy
+  description: The living dead, awoken from their slumber. They're covered in ceremonial wrapping, and were seen as a present in the next life.
+
+  types: [Humanoid, Spirit]
+  postFel: true
+  elementalResistances:
+    Fire: -30
+    Physical: 20
+
+  debuffResistances:
+    Poison: 100
+
+  sprite: '0312'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Leech II
+      weight: 2
+
+    - skillId: Hex I
+      weight: 2
+
+    - skillId: Silk Snare
+      weight: 2
+
+  baseStats:
+    Health: 700
+    Energy: 90
+    Luck: 6
+    Intelligence: 15
+    Strength: 35
+    Vitality: 85
+    Resistance: 60
+    Agility: 4
+
+  statsPerLevel:
+    Health: 18
+    Energy: 3
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 1.5
+    Resistance: 1.3
+    Agility: 0.2
+
+- id: 599f4591-816a-4660-afbe-344cf52fec80
+  name: Paladin
+  description: An idealistic warrior that possess immensely powerful supportive capabilities.
+
+  types: [Humanoid]
+  postFel: true
+  elementalResistances:
+    Physical: 25
+
+  combatStats:
+    coverThreshold: 40
+
+  sprite: '0316'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Holy Smite IV
+      weight: 2
+
+    - skillId: Cure IV
+      weight: 2
+
+    - skillId: Shield Wall I
+      weight: 2
+
+    - skillId: Taunt I
+      weight: 2
+
+  baseStats:
+    Health: 700
+    Energy: 90
+    Luck: 6
+    Intelligence: 15
+    Strength: 35
+    Vitality: 85
+    Resistance: 60
+    Agility: 4
+
+  statsPerLevel:
+    Health: 18
+    Energy: 3
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.7
+    Vitality: 1.5
+    Resistance: 1.3
+    Agility: 0.2
+
+- id: 551fcc73-f6ae-4bc4-8056-d8841c2a461f
+  name: Skeleton Mage
+  description: A bag of bones held together by magic. Using that magic expends their own life force.
+
+  types: [Spirit]
+  postFel: true
+  elementalResistances:
+    Physical: 25
+
+  debuffResistances:
+    Bleed: 100
+
+  sprite: '0320'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Frostfire Bolt III
+      weight: 2
+
+    - skillId: Shadowburn II
+      weight: 2
+
+    - skillId: Arcane Bolt I
+      weight: 2
+
+  baseStats:
+    Health: 340
+    Energy: 150
+    Luck: 7
+    Intelligence: 58
+    Strength: 12
+    Vitality: 30
+    Resistance: 62
+    Agility: 12
+
+  statsPerLevel:
+    Health: 13
+    Energy: 5
+    Luck: 0.3
+    Intelligence: 1
+    Strength: 0.2
+    Vitality: 0.5
+    Resistance: 1.1
+    Agility: 0.6
+
+- id: 46664572-05eb-4a6e-9dfb-1e9dd6f46682
+  name: Skeleton Warrior
+  description: A pile of bones held together by forgotten memories and the unending desire to wield a sword.
+
+  types: [Spirit]
+  postFel: true
+  elementalResistances:
+    Physical: 25
+
+  debuffResistances:
+    Bleed: 100
+
+  sprite: '0324'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Double Strike IV
+      weight: 2
+
+    - skillId: Shattering Blow II
+      weight: 2
+
+    - skillId: Defensive Stance II
+      weight: 2
+
+  baseStats:
+    Health: 450
+    Energy: 90
+    Luck: 10
+    Intelligence: 20
+    Strength: 45
+    Vitality: 50
+    Resistance: 35
+    Agility: 18
+
+  statsPerLevel:
+    Health: 14
+    Energy: 4
+    Luck: 0.5
+    Intelligence: 0.4
+    Strength: 0.9
+    Vitality: 0.9
+    Resistance: 0.9
+    Agility: 0.9
+
+- id: 9830b07b-dc98-4898-baa9-54db206c6e10
+  name: Valkyrie
+  description: A winged half-human that excels at feats of maneuverability, especially if it involves fancy spearwork.
+
+  types: [Humanoid]
+  postFel: true
+  elementalResistances:
+    Air: 30
+
+  sprite: '0328'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Charged Strike III
+      weight: 2
+
+    - skillId: Thunderbolt IV
+      weight: 2
+
+    - skillId: Lifesurge II
+      weight: 2
+
+  baseStats:
+    Health: 450
+    Energy: 90
+    Luck: 10
+    Intelligence: 20
+    Strength: 45
+    Vitality: 50
+    Resistance: 35
+    Agility: 18
+
+  statsPerLevel:
+    Health: 14
+    Energy: 4
+    Luck: 0.5
+    Intelligence: 0.4
+    Strength: 0.9
+    Vitality: 0.9
+    Resistance: 0.9
+    Agility: 0.9
+
+- id: 01803153-2d54-492b-830c-8e48ca3f615d
+  name: Vampire Lord
+  description: A half-human with exceptional intelligence. Its power comes from the dark of the night, and the ability to drain the essence of its foes.
+
+  types: [Humanoid, Spirit]
+  postFel: true
+  elementalResistances:
+    Physical: 20
+    Fire: -20
+
+  combatStats:
+    damageReflectPercent: 15
+
+  sprite: '0332'
+  frames: 4
+
+  targetting: []
+
+  rarity: Mystical
+
+  xp:
+    min: 2200
+    max: 2280
+    bonusPerLevel: 3
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Leech II
+      weight: 2
+
+    - skillId: Arcane Drain
+      weight: 2
+
+    - skillId: Shadowburn II
+      weight: 2
+
+    - skillId: Hex I
+      weight: 2
+
+    - skillId: Phase Out
+      weight: 2
+
+  baseStats:
+    Health: 748
+    Energy: 330
+    Luck: 15.4
+    Intelligence: 127.6
+    Strength: 26.4
+    Vitality: 66
+    Resistance: 136.4
+    Agility: 26.4
+
+  statsPerLevel:
+    Health: 23.4
+    Energy: 9
+    Luck: 0.54
+    Intelligence: 1.8
+    Strength: 0.36
+    Vitality: 0.9
+    Resistance: 1.98
+    Agility: 1.08
+
+- id: d9881a76-87f4-4b93-aabd-ceeca66ab83a
+  name: Giant Worm
+  description: A huge worm that burrows underground. It seeks food based on the vibrations on the ground above it.
+
+  types: [Beast]
+  postFel: true
+  elementalResistances:
+    Earth: 30
+
+  sprite: '0336'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Burrowing Fang
+      weight: 2
+
+    - skillId: Gnash I
+      weight: 2
+
+    - skillId: Earthshake IV
+      weight: 2
+
+  baseStats:
+    Health: 600
+    Energy: 70
+    Luck: 7
+    Intelligence: 15
+    Strength: 52
+    Vitality: 70
+    Resistance: 40
+    Agility: 8
+
+  statsPerLevel:
+    Health: 16
+    Energy: 3.5
+    Luck: 0.3
+    Intelligence: 0.3
+    Strength: 0.9
+    Vitality: 1.2
+    Resistance: 1
+    Agility: 0.5
+
+- id: 217f2b2a-24b7-4e7d-adf9-64196e6d8e66
+  name: Wraith
+  description: A vengeful spirit that fused with a fire elemental, causing it to gain a fiery vengeance towards the living.
+
+  types: [Spirit]
+  postFel: true
+  elementalResistances:
+    Physical: 50
+    Fire: -25
+
+  sprite: '0340'
+  frames: 4
+
+  targetting: []
+
+  rarity: Uncommon
+
+  xp:
+    min: 40
+    max: 42
+    bonusPerLevel: 1
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Phase Out
+      weight: 2
+
+    - skillId: Piercing Scream II
+      weight: 2
+
+    - skillId: Shadowburn II
+      weight: 2
+
+    - skillId: Hex I
+      weight: 2
+
+  baseStats:
+    Health: 340
+    Energy: 150
+    Luck: 7
+    Intelligence: 58
+    Strength: 12
+    Vitality: 30
+    Resistance: 62
+    Agility: 12
+
+  statsPerLevel:
+    Health: 13
+    Energy: 5
+    Luck: 0.3
+    Intelligence: 1
+    Strength: 0.2
+    Vitality: 0.5
+    Resistance: 1.1
+    Agility: 0.6
