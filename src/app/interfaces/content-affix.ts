@@ -91,6 +91,17 @@ export type AffixEffectSkillStatBonus = SkillStatBonus & {
   kind: 'SkillStatBonus';
 };
 
+// Bulwark: % of ally damage shifts to the wearer. Backlash: wearer loses % of party healing each turn.
+// Forgetful: wearer loses one random skill per fight. Burdened: wearer gains no XP, the rest gain % more. Haunted: a random debuff for `value` turns each fight.
+export type CurseKind =
+  'Bulwark' | 'Backlash' | 'Forgetful' | 'Burdened' | 'Haunted';
+
+export type AffixEffectCurse = {
+  kind: 'Curse';
+  curse: CurseKind;
+  value: number;
+};
+
 export type AffixEffect =
   | AffixEffectStat
   | AffixEffectCombatStat
@@ -105,7 +116,8 @@ export type AffixEffect =
   | AffixEffectSkillStatBonus
   | AffixEffectElementalResistance
   | AffixEffectElementalBoon
-  | AffixEffectElementConversion;
+  | AffixEffectElementConversion
+  | AffixEffectCurse;
 
 // Where this affix's name sits relative to the base item name when composing a display name, e.g. "Weakening" (Prefix) Copper Ring vs Copper Ring "of Strength" (Suffix).
 export type AffixPosition = 'Prefix' | 'Suffix';

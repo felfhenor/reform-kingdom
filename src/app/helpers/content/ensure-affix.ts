@@ -1,6 +1,7 @@
 import {
   VALID_AFFIX_POSITIONS,
   VALID_COMBAT_STATS,
+  VALID_CURSE_KINDS,
   VALID_EQUIPMENT_ITEM_TYPES,
   VALID_EQUIPMENT_SLOTS,
   VALID_GAME_ELEMENTS,
@@ -112,6 +113,12 @@ export function ensureAffixEffect(
           VALID_GAME_ELEMENTS,
           'Fire',
         ),
+      };
+    case 'Curse':
+      return {
+        kind: 'Curse',
+        curse: ensureEnumValue(effect['curse'], VALID_CURSE_KINDS, 'Haunted'),
+        value,
       };
     case 'SkillStatBonus':
       return { kind: 'SkillStatBonus', ...ensureSkillStatBonus(effect) };

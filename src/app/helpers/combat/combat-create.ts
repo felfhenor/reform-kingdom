@@ -1,3 +1,7 @@
+import {
+  combatantForgetSkills,
+  combatApplyHaunted,
+} from '@helpers/combat/combat-curse';
 import { elementalResistanceClamp } from '@helpers/combat/combat-element';
 import { combatStatsForCharacter } from '@helpers/combat/combat-stats';
 import {
@@ -28,6 +32,7 @@ import { characterJobAbilityValue } from '@helpers/hero/job-ability';
 import { skillIsUsableWithEquippedWeapons } from '@helpers/hero/skill';
 import { t } from '@helpers/i18n/i18n';
 import { contentNameById } from '@helpers/i18n/i18n-content';
+import { equipmentCurseTotals } from '@helpers/item/curse';
 import {
   characterMonsterTypeDamageTotals,
   characterTagResistances,
@@ -173,6 +178,7 @@ export function combatantFromCharacter(character: Character): Combatant {
     skillUses: {},
     statusEffects: [],
     statusEffectData: {},
+    curses: equipmentCurseTotals(character.equipment),
   };
 
   applyActiveGainStatsEffects(combatant);
@@ -309,6 +315,7 @@ export function combatCreateForEncounter(
   const heroes: Combatant[] = party.map((character) =>
     combatantFromCharacter(character),
   );
+  heroes.forEach(combatantForgetSkills);
 
   const guardians: Combatant[] = monsters.map((monster, i) =>
     combatantFromMonster(monster, encounterLevel, i),
@@ -330,6 +337,7 @@ export function combatCreateForEncounter(
   guardians.forEach((guardian, i) =>
     combatApplyStartingStatusEffects(combat, guardian, monsters[i]),
   );
+  heroes.forEach((hero) => combatApplyHaunted(combat, hero));
   return combat;
 }
 

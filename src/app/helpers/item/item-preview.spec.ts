@@ -184,6 +184,31 @@ describe('itemPreviewDisplay', () => {
   });
 });
 
+describe('itemPreviewDisplay fixed affixes', () => {
+  const haunt = ensureAffix({
+    id: 'haunt' as AffixId,
+    name: 'Haunting',
+    description: 'Starts every fight with a random debuff.',
+    fixedOnly: true,
+    effects: [{ kind: 'Curse', curse: 'Haunted', value: 2 }],
+  });
+  const ring = ensureEquipment({
+    id: 'fel-ring' as EquipmentId,
+    name: 'Fel Ring',
+    type: 'Ring',
+    fixedAffixIds: [haunt.id],
+  });
+
+  it('shows a fixed curse on a content-only preview, apart from the misc lines', () => {
+    seedContent([haunt, ring]);
+
+    expect(itemPreviewDisplay('equipment', ring)).toMatchObject({
+      curseDescriptions: [haunt.description],
+      miscAffixDescriptions: [],
+    });
+  });
+});
+
 describe('resolveRewardDisplay', () => {
   it('previews an item, equipment, collectible or worker reward', () => {
     const worker = ensureWorker({ id: 'nell' as WorkerId, name: 'Nell' });

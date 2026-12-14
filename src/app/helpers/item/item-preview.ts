@@ -13,6 +13,8 @@ import {
   contentShorthand,
 } from '@helpers/i18n/i18n-content';
 import {
+  equipmentFixedAffixItem,
+  equipmentItemCurseDescriptions,
   equipmentItemDisplayName,
   equipmentItemMiscAffixDescriptions,
 } from '@helpers/item/affix';
@@ -111,8 +113,11 @@ function skillStatBonusDisplay(
 export function itemPreviewDisplay(
   spritesheet: ItemPreviewSpritesheet,
   content: ItemPreviewContent,
-  instance?: EquipmentItem,
+  ownedInstance?: EquipmentItem,
 ): ItemPreviewDisplay {
+  const instance =
+    ownedInstance ??
+    ('fixedAffixIds' in content ? equipmentFixedAffixItem(content) : undefined);
   const base: Partial<ItemPreviewDisplay> = {
     name: contentName(content),
     description: contentDescription(content),
@@ -161,6 +166,7 @@ export function itemPreviewDisplay(
               equipmentItemBonusElementalResistances(instance),
             bonusElementalBoons: equipmentItemBonusElementalBoons(instance),
             miscAffixDescriptions: equipmentItemMiscAffixDescriptions(instance),
+            curseDescriptions: equipmentItemCurseDescriptions(instance),
           }
         : {}),
     } as ItemPreviewDisplay;

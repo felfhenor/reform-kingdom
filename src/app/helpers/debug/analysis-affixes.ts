@@ -51,6 +51,16 @@ function checkFixedAffix(
   };
 }
 
+// A rolled Curse effect would land on random gear, so only fixed-only affixes carry one.
+function checkCurseEffect(affix: AffixContent): AnalysisCheck {
+  return {
+    id: `affixes:curse:${affix.id}`,
+    label: affix.name,
+    status: 'fail',
+    message: `${affix.name}: has a Curse effect but isn't fixedOnly.`,
+  };
+}
+
 export function runAffixesAnalysis(): AnalysisRunResult {
   const equipment = getEntriesByType<EquipmentContent>('equipment');
   const allAffixes = getEntriesByType<AffixContent>('affix');
@@ -62,6 +72,13 @@ export function runAffixesAnalysis(): AnalysisRunResult {
     ...allAffixes
       .filter((affix) => affix.fixedOnly)
       .map((affix) => checkFixedAffix(affix, equipment)),
+    ...allAffixes
+      .filter(
+        (affix) =>
+          !affix.fixedOnly &&
+          affix.effects.some((effect) => effect.kind === 'Curse'),
+      )
+      .map(checkCurseEffect),
   ];
   const failures = checks.filter((c) => c.status === 'fail').length;
 

@@ -118,6 +118,10 @@
       <div class="text-xs my-2 text-value-positive">{{ desc }}</div>
     }
 
+    @for (desc of item.curseDescriptions; track $index) {
+      <div class="text-xs my-2 text-value-negative">{{ desc }}</div>
+    }
+
     <ng-content></ng-content>
   </div>
 </div>

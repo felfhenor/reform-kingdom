@@ -12,6 +12,7 @@ import { playGameSFX } from '@helpers/engine/sfx';
 import { characterStats, characterXpForLevel } from '@helpers/hero/party';
 import { skillTreeEarnedSp } from '@helpers/hero/skill-tree';
 import { t, tPlural } from '@helpers/i18n/i18n';
+import { burdenedXpMultiplier } from '@helpers/item/curse';
 import { globalEffectSumsState, updateGamestate } from '@helpers/state-game';
 import { taskEventLevelReached } from '@helpers/task/task-events';
 import type { Character, CharacterXpGain, Combatant } from '@interfaces';
@@ -167,7 +168,10 @@ export function partyGainXp(
 
   updateGamestate((state) => {
     state.world.party.forEach((character, index) => {
-      const gained = partyXpGainAmount(xpAtLevel(character.level));
+      const gained = Math.floor(
+        partyXpGainAmount(xpAtLevel(character.level)) *
+          burdenedXpMultiplier(state.world.party, character),
+      );
       if (gained <= 0) return;
 
       const updated = characterLeveledUp(character, gained);

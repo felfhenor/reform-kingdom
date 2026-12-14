@@ -10,6 +10,7 @@ import type {
   DropRarity,
   EquipmentContent,
   EquipmentItem,
+  EquipmentItemId,
   HeroEffect,
 } from '@interfaces';
 import { AffixCountByRarity, EquipmentTypeToSlot } from '@interfaces';
@@ -213,6 +214,7 @@ const AFFIX_KINDS_WITH_OWN_DISPLAY = new Set<AffixEffect['kind']>([
   'ElementalBoon',
   'GatherYield',
   'SkillStatBonus',
+  'Curse',
 ]);
 
 // Affix descriptions for effects with no dedicated display elsewhere (caravan discounts) - shown as plain text in the item tooltip.
@@ -226,6 +228,25 @@ export function equipmentItemMiscAffixDescriptions(
       ),
     )
     .map((affix) => affix.description);
+}
+
+export function equipmentItemCurseDescriptions(item: EquipmentItem): string[] {
+  return equipmentItemAffixes(item)
+    .filter((affix) => affix.effects.some((effect) => effect.kind === 'Curse'))
+    .map((affix) => affix.description);
+}
+
+// Every copy carries the same fixed affixes, so content-only previews can show them too.
+export function equipmentFixedAffixItem(
+  content: EquipmentContent,
+): EquipmentItem | undefined {
+  if (content.fixedAffixIds.length === 0) return undefined;
+  return {
+    id: '' as EquipmentItemId,
+    equipmentId: content.id,
+    infusedItemIds: [],
+    affixIds: [...content.fixedAffixIds],
+  };
 }
 
 // The "narrow to one effect kind" primitive every stat/resistance/slot/sell/yield/caravan/skill resolver was reimplementing inline.

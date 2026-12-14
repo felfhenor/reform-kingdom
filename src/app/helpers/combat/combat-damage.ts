@@ -3,6 +3,11 @@ import {
   combatCombatantTakeDamage,
 } from '@helpers/combat/combat-combatant-hp';
 import {
+  combatBulwarkBearer,
+  combatBulwarkShare,
+  combatRecordBacklashHealing,
+} from '@helpers/combat/combat-curse';
+import {
   combatDealTechniqueDamage,
   combatReflectedDamage,
   techniqueDealsDamage,
@@ -135,6 +140,50 @@ function combatTargetDodges(
   return true;
 }
 
+// The bearer's own defenses apply to their share, and it's logged as its own hit.
+function combatApplyBulwark(
+  combat: Combat,
+  attacker: Combatant,
+  bearer: Combatant,
+  target: Combatant,
+  technique: EquipmentSkillContentTechnique,
+  share: number,
+): void {
+  const applied = combatDealTechniqueDamage(
+    combat,
+    attacker,
+    bearer,
+    technique,
+    share,
+    combatDamageElements(attacker, technique),
+    false,
+  );
+  if (applied.hpChange) {
+    runStatsRecordHit(combat, attacker, bearer, {
+      change: applied.hpChange,
+      prevented: applied.prevented,
+    });
+  }
+  combatMessageLog(
+    combat,
+    t('combatCurse.bulwark', {
+      combatant: combatantMessageToken(bearer),
+      target: combatantMessageToken(target),
+      damage: applied.dealt.toLocaleString(),
+      combatant2: combatantStatusText(bearer),
+    }),
+    bearer,
+  );
+  if (combatantIsDead(bearer)) {
+    combatMessageLog(
+      combat,
+      t('combatDamage.hasBeenDefeated', {
+        target: combatantMessageToken(bearer),
+      }),
+    );
+  }
+}
+
 function combatTechniqueHit(
   combat: Combat,
   combatant: Combatant,
@@ -156,20 +205,26 @@ function combatTechniqueHit(
   let damage = 0;
   let retaliationDamage = 0;
   let applied: CombatTechniqueDamage | undefined;
+  let bulwark: CombatTechniqueOutcome['bulwark'];
   if (techniqueHasAttribute(technique, 'ShieldsTarget')) {
     damage = combatShieldTarget(target, skill, technique);
   } else if (baseDamage > 0) {
+    const bearer = techniqueHasAttribute(technique, 'DamagesTarget')
+      ? combatBulwarkBearer(combat, combatant, target)
+      : undefined;
+    const share = bearer ? combatBulwarkShare(bearer, baseDamage) : 0;
     applied = combatDealTechniqueDamage(
       combat,
       combatant,
       target,
       technique,
-      baseDamage,
+      baseDamage - share,
       elements,
       isCriticalHit,
     );
     damage = applied.dealt;
     retaliationDamage = combatReflectedDamage(target, technique, damage);
+    if (bearer && share > 0) bulwark = { bearer, share };
   }
 
   const summon = technique.summonMonsterId
@@ -184,6 +239,7 @@ function combatTechniqueHit(
     summon,
     hpChange: applied?.hpChange,
     prevented: applied?.prevented ?? 0,
+    bulwark,
   };
 }
 
@@ -288,6 +344,11 @@ export function combatApplySkillToTarget(
       skillFamily: skill.family,
       isCriticalHit: outcome.isCriticalHit && outcome.hpChange.hpDelta > 0,
     });
+    combatRecordBacklashHealing(combat, target, outcome.hpChange);
+  }
+  if (outcome.bulwark) {
+    const { bearer, share } = outcome.bulwark;
+    combatApplyBulwark(combat, combatant, bearer, target, technique, share);
   }
   combatApplyRetaliation(combat, combatant, target, outcome.retaliationDamage);
 

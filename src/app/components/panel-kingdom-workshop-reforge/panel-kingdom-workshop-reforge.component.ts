@@ -74,6 +74,7 @@ export class PanelKingdomWorkshopReforgeComponent {
   public previewDisplay = computed(() => ({
     ...this.display(),
     miscAffixDescriptions: undefined,
+    curseDescriptions: undefined,
   }));
 
   public affixDisplays = computed(() =>

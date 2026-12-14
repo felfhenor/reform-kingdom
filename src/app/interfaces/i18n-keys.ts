@@ -134,6 +134,8 @@ export type I18nKey =
   | 'combat.thePartyTriesTo'
   | 'combat.wasBlessedByThe'
   | 'combatAnalyze.learnedTheStrengthsAnd'
+  | 'combatCurse.backlash'
+  | 'combatCurse.bulwark'
   | 'combatDamage.criticalHit'
   | 'combatDamage.dodgesS'
   | 'combatDamage.hasBeenDefeated'

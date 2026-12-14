@@ -2,6 +2,7 @@ import {
   combatantIsDead,
   combatCombatantTakeDamage,
 } from '@helpers/combat/combat-combatant-hp';
+import { combatApplyBacklash } from '@helpers/combat/combat-curse';
 import { combatCheckIfOver } from '@helpers/combat/combat-end';
 import {
   beginCombatLogCommits,
@@ -214,6 +215,7 @@ export function combatantFinishTurn(
 
   combatTickCombatantStatusEffects(combat, combatant, 'TurnEnd');
   combatExpireCombatantStatusEffects(combat, combatant);
+  combatApplyBacklash(combat, combatant);
 
   if (combatantLogIfDefeated(combat, combatant)) return {};
 

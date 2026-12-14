@@ -105,6 +105,36 @@ describe('combatApplySkillToTarget healing', () => {
   });
 });
 
+describe('combatApplySkillToTarget bulwark', () => {
+  it('moves the curse share of a hit onto the bearer', () => {
+    const attacker = buildCombatant({
+      isEnemy: true,
+      totalStats: { ...defaultStats(), Health: 100, Strength: 40 },
+    });
+    const health = { ...defaultStats(), Health: 100 };
+    const target = buildCombatant({ id: 't', hp: 100, totalStats: health });
+    const bearer = buildCombatant({
+      id: 'b',
+      hp: 100,
+      totalStats: health,
+      curses: { Bulwark: 25 },
+    });
+
+    combatApplySkillToTarget(
+      buildCombat({ heroes: [target, bearer], guardians: [attacker] }),
+      attacker,
+      target,
+      buildSkill(),
+      buildTechnique({
+        damageScaling: { ...defaultStats(), Strength: 1 },
+        attributes: ['DamagesTarget', 'NeverMisses', 'BypassDefense'],
+      }),
+    );
+
+    expect([target.hp, bearer.hp]).toEqual([70, 90]);
+  });
+});
+
 describe('combatApplySkillToTarget energy restore', () => {
   function restore(ep: number): Combatant {
     combatantDamageEvents.set([]);

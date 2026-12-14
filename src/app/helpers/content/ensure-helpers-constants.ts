@@ -10,6 +10,7 @@ import type {
   AffixPosition,
   CaravanTradeType,
   CombatStatBlock,
+  CurseKind,
   EquipmentItemType,
   EquipmentSkillAttribute,
   EquipmentSkillTargetBehavior,
@@ -35,6 +36,13 @@ export const VALID_RESISTANCE_ELEMENTS = Object.keys(
 export const VALID_STATUS_EFFECT_TAGS = Object.keys(
   defaultTagResistances(),
 ) as StatusEffectTag[];
+export const VALID_CURSE_KINDS: CurseKind[] = [
+  'Bulwark',
+  'Backlash',
+  'Forgetful',
+  'Burdened',
+  'Haunted',
+];
 export const VALID_GAME_STATS = Object.keys(defaultStats()) as GameStat[];
 export const VALID_COMBAT_STATS = Object.keys(
   defaultCombatStats(),

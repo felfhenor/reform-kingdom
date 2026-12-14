@@ -51,6 +51,10 @@
     @for (desc of item.miscAffixDescriptions; track $index) {
       <span class="text-xs text-value-positive">{{ desc }}</span>
     }
+
+    @for (desc of item.curseDescriptions; track $index) {
+      <span class="text-xs text-value-negative">{{ desc }}</span>
+    }
   </span>
 </button>
 

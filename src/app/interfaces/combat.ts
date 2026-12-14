@@ -4,6 +4,7 @@ import type {
   CombatOrderClause,
   CombatOrderPick,
 } from '@interfaces/combat-order';
+import type { CurseKind } from '@interfaces/content-affix';
 import type { EncounterId } from '@interfaces/content-encounter';
 import type { EncounterRandomId } from '@interfaces/content-encounter-random';
 import type { JobId } from '@interfaces/content-job';
@@ -148,6 +149,11 @@ export type Combatant = HasAnimation & {
   // Left the fight alive: counts as gone, but gives no XP, kill or drops.
   fled?: boolean;
 
+  // Summed curse values from worn gear; optional so mid-combat saves still load.
+  curses?: Partial<Record<CurseKind, number>>;
+  // Party healing since this Backlash wearer's last turn ended.
+  backlashHealing?: number;
+
   sprite?: string;
 };
 
@@ -255,6 +261,7 @@ export type CombatTechniqueOutcome = {
   hpChange?: CombatHpChange;
   // Damage that defense or resistance kept off a damaging hit.
   prevented: number;
+  bulwark?: { bearer: Combatant; share: number };
 };
 
 // Pushed when a combatant resolves which skill to use for their turn, to flash the skill's icon/name on their status card.

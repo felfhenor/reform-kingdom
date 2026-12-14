@@ -68,6 +68,7 @@ export type ItemPreviewDisplay = {
   skillStatBonuses?: SkillStatBonusDisplay[];
   // Affix effects with no dedicated display elsewhere (caravan discounts).
   miscAffixDescriptions?: string[];
+  curseDescriptions?: string[];
   // Collectible only - set only when the collectible has at least one effect.
   collectibleEffects?: GlobalEffectEffect[];
   skills?: EquipmentSkillContent[];

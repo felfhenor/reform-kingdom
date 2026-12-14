@@ -1875,6 +1875,9 @@ combatDamage:
   dodgesS: "**{{ target }}** dodges **{{ combatant }}**'s **{{ name }}**!"
   tookDamageInRetaliation: '**{{ combatant }}** took {{ damage }} damage in retaliation {{ combatant2 }}!'
   hasBeenDefeated: '**{{ target }}** has been defeated!'
+combatCurse:
+  backlash: '**{{ combatant }}** took {{ damage }} damage carrying the party''s healing {{ combatant2 }}!'
+  bulwark: '**{{ combatant }}** took {{ damage }} damage in **{{ target }}**''s place {{ combatant2 }}!'
 combatEnd:
   thePartyGainedXp: The party gained {{ xp }} XP!
   gainedXp: '**{{ hero }}** gained {{ xp }} XP!'

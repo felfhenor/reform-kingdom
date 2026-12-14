@@ -2,6 +2,7 @@ import {
   combatantIsDead,
   combatCombatantTakeDamage,
 } from '@helpers/combat/combat-combatant-hp';
+import { combatRecordBacklashHealing } from '@helpers/combat/combat-curse';
 import {
   elementalDamageText,
   elementalResistMultiplier,
@@ -257,6 +258,7 @@ function combatHandleStatusEffectBehaviors(
         change,
         creditHeroId: effect.creditHeroId,
       });
+      combatRecordBacklashHealing(combat, combatant, change);
     },
     TakeDamage: () => {
       const damage = Math.floor(
