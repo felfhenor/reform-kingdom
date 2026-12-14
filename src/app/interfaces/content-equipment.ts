@@ -1,6 +1,6 @@
 import type { HasSprite } from '@interfaces/artable';
 import type { CombatStatBlock } from '@interfaces/combat';
-import type { GatherYieldBonus } from '@interfaces/content-affix';
+import type { AffixId, GatherYieldBonus } from '@interfaces/content-affix';
 import type { MonsterType } from '@interfaces/content-monster';
 import type { EquipmentSkillId } from '@interfaces/content-skill';
 import type { StatusEffectBlock } from '@interfaces/content-statuseffect';
@@ -44,6 +44,9 @@ export type EquipmentContent = IsContentItem &
 
     // Skills a hero learns simply by having this equipped
     grantedSkillIds: EquipmentSkillId[];
+
+    // Replaces rolled affixes on every copy, and the item can't be reforged.
+    fixedAffixIds: AffixId[];
 
     unobtainable?: boolean;
   };

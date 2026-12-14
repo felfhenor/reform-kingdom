@@ -55,6 +55,7 @@ export function affixCanRollOn(
   isReforge: boolean,
 ): boolean {
   return (
+    !affix.fixedOnly &&
     affix.levelRequirement <= content.levelRequirement &&
     (isReforge || !affix.fluxOnly) &&
     affixMatchesEquipment(affix, content)
@@ -95,6 +96,7 @@ export function rollDropAffixIds(
   cursed: boolean,
   extraAffixes: number,
 ): AffixId[] {
+  if (content.fixedAffixIds.length > 0) return [...content.fixedAffixIds];
   const curse = cursed ? rollCurseAffix(content) : undefined;
 
   return rollAffixIdsOnto(
@@ -112,6 +114,7 @@ export function rollAffixIds(
   isReforge = false,
   allowCurses = true,
 ): AffixId[] {
+  if (content.fixedAffixIds.length > 0) return [...content.fixedAffixIds];
   return rollAffixIdsOnto(
     content,
     isReforge,

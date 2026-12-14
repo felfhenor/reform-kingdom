@@ -83,6 +83,7 @@ export function ensureEquipment(
     // malformed/legacy entries, it does not grant free slots.
     slots: equipment.slots ?? 0,
     grantedSkillIds: equipment.grantedSkillIds ?? [],
+    fixedAffixIds: equipment.fixedAffixIds ?? [],
     unobtainable: equipment.unobtainable ?? false,
   };
 }

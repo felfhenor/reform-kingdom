@@ -41,7 +41,9 @@ export function isReforgeUnlocked(): boolean {
 }
 
 export function isReforgeable(content: EquipmentContent): boolean {
-  return AffixCountByRarity[content.rarity] > 0;
+  return (
+    AffixCountByRarity[content.rarity] > 0 && content.fixedAffixIds.length === 0
+  );
 }
 
 export function equipmentItemReforgeCost(item: EquipmentItem): CostItem[] {

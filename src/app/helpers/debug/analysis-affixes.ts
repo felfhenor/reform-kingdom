@@ -36,10 +36,33 @@ function checkAffix(
   };
 }
 
+function checkFixedAffix(
+  affix: AffixContent,
+  equipment: EquipmentContent[],
+): AnalysisCheck {
+  const used = equipment.some((item) => item.fixedAffixIds.includes(affix.id));
+  return {
+    id: `affixes:${affix.id}`,
+    label: affix.name,
+    status: used ? 'pass' : 'fail',
+    message: used
+      ? `${affix.name}: fixed on some equipment.`
+      : `${affix.name}: fixed-only, but no equipment lists it in fixedAffixIds.`,
+  };
+}
+
 export function runAffixesAnalysis(): AnalysisRunResult {
   const equipment = getEntriesByType<EquipmentContent>('equipment');
-  const affixes = getEntriesByType<AffixContent>('affix').filter(isRestricted);
-  const checks = affixes.map((affix) => checkAffix(affix, equipment));
+  const allAffixes = getEntriesByType<AffixContent>('affix');
+  const affixes = allAffixes.filter(
+    (affix) => !affix.fixedOnly && isRestricted(affix),
+  );
+  const checks = [
+    ...affixes.map((affix) => checkAffix(affix, equipment)),
+    ...allAffixes
+      .filter((affix) => affix.fixedOnly)
+      .map((affix) => checkFixedAffix(affix, equipment)),
+  ];
   const failures = checks.filter((c) => c.status === 'fail').length;
 
   return {

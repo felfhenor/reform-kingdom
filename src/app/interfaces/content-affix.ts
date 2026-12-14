@@ -130,6 +130,9 @@ export type AffixContent = IsContentItem &
     // Only rolls on a Duskhall Flux reforge, never on a fresh drop/craft/purchase.
     fluxOnly: boolean;
 
+    // Never rolls; only gear that lists it in fixedAffixIds carries it.
+    fixedOnly: boolean;
+
     // Both empty = any item; otherwise the item must fill one of these slots or be one of these types.
     gearSlots: EquipmentSlot[];
     gearTypes: EquipmentItemType[];

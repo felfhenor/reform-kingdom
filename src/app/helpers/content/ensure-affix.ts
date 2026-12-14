@@ -171,6 +171,7 @@ export function ensureAffix(
     levelRequirement: affix.levelRequirement ?? 1,
     effects: ensureArray(affix.effects, ensureAffixEffect),
     fluxOnly: affix.fluxOnly ?? false,
+    fixedOnly: affix.fixedOnly ?? false,
     gearSlots: ensureArray(affix.gearSlots, (slot) =>
       ensureEnumValue(slot, VALID_EQUIPMENT_SLOTS, 'Weapon'),
     ),

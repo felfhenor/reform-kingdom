@@ -237,6 +237,29 @@ describe('rollAffixIds', () => {
   });
 });
 
+describe('fixed affixes', () => {
+  const fixedGear = ensureEquipment({
+    rarity: 'Legendary',
+    levelRequirement: 1,
+    type: 'Sword',
+    fixedAffixIds: [luckAffix.id, strengthAffix.id],
+  });
+
+  it.each([
+    ['a fresh roll', () => rollAffixIds(fixedGear)],
+    ['a reforge roll', () => rollAffixIds(fixedGear, true)],
+    ['a cursed drop', () => rollDropAffixIds(fixedGear, true, 2)],
+  ])('keeps the listed affixes on %s', (_title, roll) => {
+    seedContent([strengthAffix, luckAffix]);
+    expect(roll()).toEqual([luckAffix.id, strengthAffix.id]);
+  });
+
+  it('never rolls a fixed-only affix onto other gear', () => {
+    const unique = ensureAffix({ ...strengthAffix, fixedOnly: true });
+    expect(affixCanRollOn(unique, gear('Legendary', 50), true)).toBe(false);
+  });
+});
+
 describe('affixCanRollOn', () => {
   it('gates by item level on drops and reforges alike', () => {
     expect(affixCanRollOn(fluxAffix, gear('Rare', 19), true)).toBe(false);

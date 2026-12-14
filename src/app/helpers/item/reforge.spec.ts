@@ -273,5 +273,17 @@ describe('reforge', () => {
         'not-reforgeable',
       );
     });
+
+    it('refuses gear with fixed affixes', () => {
+      seedContent([
+        ...content,
+        ensureEquipment({ ...rareSpear, fixedAffixIds: [strengthAffix.id] }),
+      ]);
+      const item = spearItem();
+      expect(applyEquipmentReforge(stateWith([item]), item.id)).toBe(
+        'not-reforgeable',
+      );
+      seedContent(content);
+    });
   });
 });
