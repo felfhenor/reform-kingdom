@@ -1,0 +1,514 @@
+- id: 27c7f22f-648f-4f70-82ce-aa81d41f93b1
+  name: Forsaken Monastery
+  description: A templar monastery forgotten since the Sundering. Now, the cultists of Sulphros have taken it over.
+  background: ruins-stone
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 75
+    max: 78
+
+  fights:
+    - monsters:
+        - monsterId: Paladin
+        - monsterId: Valkyrie
+
+    - monsters:
+        - monsterId: Sulphros Cultist
+        - monsterId: Paladin
+        - monsterId: Sulphros Cultist
+
+    - monsters:
+        - monsterId: Valkyrie
+        - monsterId: Paladin
+        - monsterId: Valkyrie
+
+  completionRewards:
+    - collectibleId: Relic of the Forsaken Monastery
+      chance: 100
+
+    - equipmentId: Founder's Strength
+      chance: 10
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: c1d17277-c3f1-4ace-b214-8c64877a050c
+  name: Sunken Barrow
+  description: A burial mound swallowed by the mire. The mud preserves the mummies well past their expiration.
+  background: swamp-roots
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 76
+    max: 79
+
+  fights:
+    - monsters:
+        - monsterId: Mud Golem
+        - monsterId: Mummy
+
+    - monsters:
+        - monsterId: Giant Worm
+        - monsterId: Mummy
+
+    - monsters:
+        - monsterId: Mud Golem
+        - monsterId: Giant Worm
+        - monsterId: Mummy
+
+  completionRewards:
+    - collectibleId: Relic of the Sunken Barrow
+      chance: 100
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: f2e7a80e-031a-4680-96d5-a5b20a31e705
+  name: Vampiric Crypt
+  description: A sealed crypt containing a forgotten race. They sleep in the finest elven wood coffins.
+  background: cave-shrine
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 85
+    max: 85
+
+  fights:
+    - monsters:
+        - monsterId: Mummy
+        - monsterId: Wraith
+        - monsterId: Mummy
+
+    - monsters:
+        - monsterId: Wraith
+        - monsterId: Vampire Lord
+        - monsterId: Wraith
+
+  completionRewards:
+    - collectibleId: Relic of the Vampiric Crypt
+      chance: 100
+
+    - equipmentId: Founder's Edge
+      chance: 25
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 30000
+      max: 40000
+
+- id: 08a864bb-b81c-41fa-8da5-2be4b9594133
+  name: Buried Hive
+  description: Shifting ruins under the sand, hollowed out and crystallized by fire beetles.
+  background: desert-ruins
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 78
+    max: 81
+
+  fights:
+    - monsters:
+        - monsterId: Giant Fire Beetle
+        - monsterId: Mummy
+
+    - monsters:
+        - monsterId: Stone Golem
+        - monsterId: Giant Fire Beetle
+
+    - monsters:
+        - monsterId: Giant Fire Beetle
+        - monsterId: Stone Golem
+        - monsterId: Mummy
+
+  completionRewards:
+    - collectibleId: Relic of the Buried Hive
+      chance: 100
+
+    - itemId: Founder's Fletching
+      chance: 10
+
+    - itemId: Golden Tooth
+      chance: 25
+      min: 1
+      max: 2
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: d3286ef8-a3cf-4283-bbf4-93e0f9235d1e
+  name: Minotaur's Forest
+  description: A walled maze of stone golems, ruled by a sizable minotaur that wanders endlessly in search of something unknown.
+  background: ruins-brick
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 86
+    max: 86
+
+  fights:
+    - monsters:
+        - monsterId: Stone Golem
+        - monsterId: Giant Fire Beetle
+        - monsterId: Stone Golem
+
+    - monsters:
+        - monsterId: Stone Golem
+        - monsterId: Minotaur
+
+  completionRewards:
+    - collectibleId: Relic of the Minotaur's Forest
+      chance: 100
+
+    - equipmentId: Founder's Reach
+      chance: 25
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 30000
+      max: 40000
+
+- id: ee1ab9f4-52ab-406e-81c2-36a7298b3e7c
+  name: Restless Ossuary
+  description: A bone pit where the dead forgot to stay dead. They move like humans, just a little more fragile.
+  background: arena-graveyard
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 79
+    max: 82
+
+  fights:
+    - monsters:
+        - monsterId: Skeleton Warrior
+        - monsterId: Skeleton Mage
+
+    - monsters:
+        - monsterId: Wraith
+        - monsterId: Skeleton Warrior
+
+    - monsters:
+        - monsterId: Skeleton Warrior
+        - monsterId: Skeleton Mage
+        - monsterId: Wraith
+
+  completionRewards:
+    - collectibleId: Relic of the Restless Ossuary
+      chance: 100
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: ab1b5af3-b08d-496b-8e91-77b09ee9c919
+  name: Wyrmwood Hollow
+  description: A hollow cave where wind and water meet, and green dragons make their stay.
+  background: forest-magic
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 81
+    max: 84
+
+  fights:
+    - monsters:
+        - monsterId: Air Elemental
+        - monsterId: Water Elemental
+
+    - monsters:
+        - monsterId: Green Dragon
+        - monsterId: Air Elemental
+
+    - monsters:
+        - monsterId: Water Elemental
+        - monsterId: Green Dragon
+        - monsterId: Air Elemental
+
+  completionRewards:
+    - collectibleId: Relic of Wyrmwood Hollow
+      chance: 100
+
+    - itemId: Founder's Silk
+      chance: 10
+
+    - itemId: Adamant Ore
+      chance: 25
+      min: 1
+      max: 2
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: 1f34efb7-4fc3-480a-a67d-e720a69f189b
+  name: Adjudicator's Eye
+  description: A ring of runestones under the watch of an adjudicator.
+  background: forest-runestones
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 87
+    max: 87
+
+  fights:
+    - monsters:
+        - monsterId: Vorpal Elemental
+        - monsterId: Air Elemental
+        - monsterId: Water Elemental
+
+    - monsters:
+        - monsterId: Vorpal Elemental
+        - monsterId: Adjudicator
+
+  completionRewards:
+    - collectibleId: Relic of the Adjudicator's Eye
+      chance: 100
+
+    - itemId: Founder's Essence
+      chance: 10
+
+    - itemId: Essentia Obscura
+      chance: 25
+      min: 1
+      max: 2
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 30000
+      max: 40000
+
+- id: 991d9267-6df3-4d5a-99c1-12859c820016
+  name: Cinder Town
+  description: A town that burned and never stopped burning. The dangers within were forgotten, but the blazes never were.
+  background: lava-falls
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 83
+    max: 86
+
+  fights:
+    - monsters:
+        - monsterId: Fire Elemental
+        - monsterId: Fire Golem
+
+    - monsters:
+        - monsterId: Red Dragon
+        - monsterId: Fire Elemental
+
+    - monsters:
+        - monsterId: Fire Golem
+        - monsterId: Red Dragon
+        - monsterId: Fire Elemental
+
+  completionRewards:
+    - collectibleId: Relic of Cinder Town
+      chance: 100
+
+    - equipmentId: Founder's Guile
+      chance: 10
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: 9d30cd52-1bd4-429e-a4ac-b432a246189b
+  name: Frozen Foundry
+  description: An iced-over foundry whose metal golems still try to do their duty. No one knows which of the Zelks made them, but everyone has their suspicions.
+  background: arena-snow
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 85
+    max: 88
+
+  fights:
+    - monsters:
+        - monsterId: Metal Golem
+        - monsterId: Vorpal Elemental
+
+    - monsters:
+        - monsterId: Wraith
+        - monsterId: Metal Golem
+
+    - monsters:
+        - monsterId: Metal Golem
+        - monsterId: Vorpal Elemental
+        - monsterId: Wraith
+
+  completionRewards:
+    - collectibleId: Relic of the Frozen Foundry
+      chance: 100
+
+    - equipmentId: Founder's Ward
+      chance: 10
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: 8e634628-752d-4e4f-8dc0-e76f06e5b108
+  name: Shadow Roost
+  description: A temple in the sky swallowed by darkness, where the stealthy predator seeks its prey.
+  background: sky-temple
+  invisibleUntilCollectibleIdsFound:
+    - Sulfur-touched Map
+  levelRange:
+    min: 90
+    max: 90
+
+  fights:
+    - monsters:
+        - monsterId: Wraith
+        - monsterId: Vorpal Elemental
+        - monsterId: Metal Golem
+
+    - monsters:
+        - monsterId: Wraith
+        - monsterId: Shadow Dragon
+
+  completionRewards:
+    - collectibleId: Relic of the Shadow Roost
+      chance: 100
+
+    - itemId: Founder's Ingot
+      chance: 10
+
+    - itemId: Dragon Fang
+      chance: 25
+      min: 1
+      max: 2
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 30000
+      max: 40000
+
+- id: 7279ee73-e19f-4b22-8f02-95711fc7c361
+  name: Remnant of Fel's Vow Encounter
+  demoStrip: true
+  description: The vow Fel made to the Founder, set aside so he could play the villain. It's held together by mud and grave promises, and it won't let itself be taken so easily.
+  background: ruins-portal
+  levelRange:
+    min: 78
+    max: 80
+
+  fights:
+    - monsters:
+        - monsterId: Mud Golem
+        - monsterId: Mummy
+        - monsterId: Mud Golem
+
+  completionRewards:
+    - itemId: Memory of Fel's Vow
+      chance: 100
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: d65f12c6-649a-402b-8cc6-6ac769971a36
+  name: Remnant of Fel's Mantle Encounter
+  demoStrip: true
+  description: The nobility Fel stripped off to lead the demons, buried in sand. It still carries itself like a lord, although it was lost to time.
+  background: ruins-portal
+  levelRange:
+    min: 80
+    max: 82
+
+  fights:
+    - monsters:
+        - monsterId: Stone Golem
+        - monsterId: Giant Fire Beetle
+        - monsterId: Mummy
+
+  completionRewards:
+    - itemId: Memory of Fel's Mantle
+      chance: 100
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: 14a8a5f7-396a-489d-8fe5-3b621c291453
+  name: Remnant of Fel's Horn Encounter
+  demoStrip: true
+  description: The part of Fel that forgot itself, raised from bone. It doesn't know why it's there, but it does know what it must do.
+  background: ruins-portal
+  levelRange:
+    min: 81
+    max: 83
+
+  fights:
+    - monsters:
+        - monsterId: Skeleton Mage
+        - monsterId: Wraith
+        - monsterId: Skeleton Warrior
+
+  completionRewards:
+    - itemId: Memory of Fel's Horn
+      chance: 100
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: 8c2785b5-77ba-480e-8da0-067a650223b7
+  name: Remnant of Fel's Burden Encounter
+  demoStrip: true
+  description: The weight Fel set down so he could keep moving. A dragon made its home atop it.
+  background: ruins-portal
+  levelRange:
+    min: 83
+    max: 85
+
+  fights:
+    - monsters:
+        - monsterId: Green Dragon
+        - monsterId: Water Elemental
+
+  completionRewards:
+    - itemId: Memory of Fel's Burden
+      chance: 100
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000
+
+- id: c29a2631-4eb7-4ddb-8512-8998d171cbee
+  name: Remnant of Fel's Affliction Encounter
+  demoStrip: true
+  description: The sickness Fel carried as a man, burning hot enough to invoke the fire around it.
+  background: ruins-portal
+  levelRange:
+    min: 85
+    max: 87
+
+  fights:
+    - monsters:
+        - monsterId: Red Dragon
+        - monsterId: Fire Elemental
+        - monsterId: Fire Golem
+
+  completionRewards:
+    - itemId: Memory of Fel's Affliction
+      chance: 100
+
+    - itemId: Gold Coin
+      chance: 100
+      min: 15000
+      max: 20000

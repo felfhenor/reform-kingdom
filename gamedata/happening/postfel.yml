@@ -1,0 +1,294 @@
+- id: 5ff21532-88aa-48f8-8a04-f957f87dfbb8
+  name: Remnant of Fel's Vow
+  kind: Fight
+  encounterId: Remnant of Fel's Vow Encounter
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0300'
+  maps:
+    - CraggledMire
+  spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulfur-touched Map
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: A shade of Fel in muddy armor guards a glowing memory in {{ region }}.
+  leaveMessage: The remnant sinks back into the mire, its vow still kept.
+
+- id: 49d5ae10-1081-4a29-95e2-5bea9d84e3e2
+  name: Keeper of Fel's Unwavering Support
+  kind: Choice
+  description: An old soldier who fought beside Fel before he changed still keeps Fel's old, torn armor.
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0304'
+  maps:
+    - LarsianDesert
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Memory of Fel's Vow
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  hideRewards: true
+  announcement: An old soldier who remembers Fel waits in {{ region }}.
+  leaveMessage: The soldier packs up Fel's armor and walks back into the dunes.
+  prompt: The soldier recognizes the memory of Fel's vow and offers Fel's armor for it. Fel never let anyone fall behind, and the armor still won't.
+  options:
+    - name: Hand It Over
+      costs:
+        - itemId: Memory of Fel's Vow
+          required: 1
+      results:
+        - weight: 1
+          description: The memory settles into the armor. It's heavy and unyielding.
+          rewards:
+            - equipmentId: Fel's Unwavering Support
+              chance: 100
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The soldier says that the armor has waited this long and can wait a little longer.
+
+- id: 9e46faeb-8388-42fc-8f20-635648380e88
+  name: Remnant of Fel's Mantle
+  kind: Fight
+  encounterId: Remnant of Fel's Mantle Encounter
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0304'
+  maps:
+    - LarsianDesert
+  spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulfur-touched Map
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: A regal figure leaves no footprints on the paths of {{ region }}.
+  leaveMessage: The regal figure dissolves into sand.
+
+- id: 16fb1129-94e9-48a3-81c4-86c823d8d325
+  name: Keeper of Fel's Mantle
+  kind: Choice
+  description: An aged Duchy tailor who once mended Fel's mantle has kept it folded away ever since. He doesn't know why he had it, but he's glad he kept it.
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0340'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Memory of Fel's Mantle
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  hideRewards: true
+  announcement: A tailor asking after Fel has set up shop in {{ region }}.
+  leaveMessage: The tailor closes up shop and leaves no calling cards.
+  prompt: The tailor sees the memory of Fel's mantle and offers the real one for it. It was once the finest garment in Carrina.
+  options:
+    - name: Hand It Over
+      costs:
+        - itemId: Memory of Fel's Mantle
+          required: 1
+      results:
+        - weight: 1
+          description: The mantle drapes like it was made for them. It responds in kind when struck.
+          rewards:
+            - equipmentId: Fel's Mantle
+              chance: 100
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The tailor goes back to their mending.
+
+- id: c956b5b4-7638-4246-95d9-346f3b15315a
+  name: Remnant of Fel's Horn
+  kind: Fight
+  encounterId: Remnant of Fel's Horn Encounter
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0340'
+  maps:
+    - Carrina
+  spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulfur-touched Map
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: Something wearing Fel's face walks the old roads of {{ region }}, unable to recall it.
+  leaveMessage: The remnant forgets why it came and wanders off.
+
+- id: 70a31e95-e46f-40e5-a2a5-b978c0cb8ff8
+  name: Keeper of Fel's Forgotten Horn
+  kind: Choice
+  description: An elf elder carved a horned helm for Fel long ago and is the only one who still remembers it.
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0264'
+  maps:
+    - ErdenWoodland
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Memory of Fel's Horn
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  hideRewards: true
+  announcement: An elf elder who remembers Fel waits in {{ region }}.
+  leaveMessage: The elder returns to the deep woods.
+  prompt: The elder takes the memory of Fel's horn and offers the helm it came from. They admit they had started to forget who it was for, once upon a time.
+  options:
+    - name: Hand It Over
+      costs:
+        - itemId: Memory of Fel's Horn
+          required: 1
+      results:
+        - weight: 1
+          description: The helm fits, though it's hard to remember putting it on.
+          rewards:
+            - equipmentId: Fel's Forgotten Horn
+              chance: 100
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The elder says they'll try to remember this meeting, sometime, somewhere, somehow.
+
+- id: 7eba0bd9-2ecb-409b-b04e-79ef5ab58b9a
+  name: Remnant of Fel's Burden
+  kind: Fight
+  encounterId: Remnant of Fel's Burden Encounter
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0264'
+  maps:
+    - ErdenWoodland
+  spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulfur-touched Map
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: A draped shade drags something heavy through the trees of {{ region }}.
+  leaveMessage: The remnant carries its weight and vanishes into the woods.
+
+- id: c8c9395a-0d03-44b4-a4b7-0d241a9e36d3
+  name: Keeper of Fel's Burden
+  kind: Choice
+  description: A demon still loyal to who Fel used to be guards the crown he wore.
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0268'
+  maps:
+    - Felway
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Memory of Fel's Burden
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  hideRewards: true
+  announcement: An unflinching demon waits in {{ region }}.
+  leaveMessage: The demon slinks back toward the Felway.
+  prompt: The demon recognizes the memory of Fel's burden and offers Fel's crown for it. Fel took on the weight so no one else had to.
+  options:
+    - name: Hand It Over
+      costs:
+        - itemId: Memory of Fel's Burden
+          required: 1
+      results:
+        - weight: 1
+          description: The crown is heavier than it looks, and it only gets heavier.
+          rewards:
+            - equipmentId: Fel's Burden
+              chance: 100
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The demon goes back to its watch.
+
+- id: 5136688e-6969-4e24-b1c9-5d9c0be93c97
+  name: Remnant of Fel's Affliction
+  kind: Fight
+  encounterId: Remnant of Fel's Affliction Encounter
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0268'
+  maps:
+    - Felway
+  spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulfur-touched Map
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  announcement: A feverish shade of Fel stumbles along {{ region }}, burning everything it touches.
+  leaveMessage: The remnant's fever breaks, and it fades into the pale blue light.
+
+- id: f1252746-c494-4f47-b0cb-cf36a7c64c0c
+  name: Keeper of Fel's Affliction
+  kind: Choice
+  description: The healer who tended Fel when he was still a sick man has kept a part of his ring all this time.
+  rarity: Legendary
+  postFel: true
+  spritesheet: monster
+  sprite: '0320'
+  maps:
+    - FelSummit
+  spawnConditions:
+    - kind: OwnItem
+      itemId: Memory of Fel's Affliction
+      quantity: 1
+  lifetime: 3600
+  onExpire: ReturnToPool
+  onResolve: ReturnToPool
+  poolCooldown: 3600
+  hideRewards: true
+  announcement: A healer who remembers Fel waits in {{ region }}.
+  leaveMessage: The healer leaves to tend someone else.
+  prompt: The healer sees the memory of Fel's affliction and offers a part of his ring for it. Becoming a demon was how he outran the sickness, but even that caught up to him.
+  options:
+    - name: Hand It Over
+      costs:
+        - itemId: Memory of Fel's Affliction
+          required: 1
+      results:
+        - weight: 1
+          description: The crystal is cold, and sends a shiver through the party.
+          rewards:
+            - itemId: Founder's Crystal
+              chance: 100
+
+    - name: Not Yet
+      results:
+        - weight: 1
+          description: The healer says the crystal is better off with them anyway. At least, for now.

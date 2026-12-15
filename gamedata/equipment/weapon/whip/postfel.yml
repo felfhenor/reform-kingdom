@@ -7,7 +7,6 @@
   sprite: '0372'
   slots: 3
   postFel: true
-  unobtainable: true
   baseStats:
     Intelligence: 48.3
     Resistance: 43.9

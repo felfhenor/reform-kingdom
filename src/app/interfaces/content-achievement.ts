@@ -17,6 +17,7 @@ export const ACHIEVEMENT_COUNTERS = [
   'TownsRenowned',
   'MonstersAnalyzed',
   'MysticalFound',
+  'LegendaryFound',
   'ShrinesMaxed',
   'OutpostsBuilt',
   'TradeskillLevel',

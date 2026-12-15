@@ -18,6 +18,7 @@ import {
   regionGatheringDrops,
   worldNodeMonsterIds,
 } from '@helpers/world-node/world-node-monster-drops';
+import { isPostFelNode } from '@helpers/world-node/world-node-post-fel';
 import { worldNodeLevelRange } from '@helpers/world-node/world-node-status';
 import { worldNodesOfType } from '@helpers/world-node/world-nodes';
 import type {
@@ -47,7 +48,11 @@ function fightNodeSources(
         range.min <= window.max
       );
     })
-    .map((entry) => nodeSource({ name: entry.nodeName }));
+    .map((entry) =>
+      isPostFelNode(entry)
+        ? { ...nodeSource({ name: entry.nodeName }), postFel: true }
+        : nodeSource({ name: entry.nodeName }),
+    );
 }
 
 const ANY_LEVEL: LevelRange = { min: 0, max: Number.MAX_SAFE_INTEGER };

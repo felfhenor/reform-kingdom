@@ -4,10 +4,15 @@ import {
   achievementProgressIsMet,
 } from '@helpers/achievement/achievement';
 import { ensureEdict } from '@helpers/content/ensure-edict';
+import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import type {
   CollectibleId,
+  DropRarity,
   EdictId,
+  EquipmentContent,
+  EquipmentId,
+  EquipmentItemType,
   GameId,
   JobId,
   MonsterId,
@@ -89,6 +94,31 @@ describe('achievementProgress', () => {
         collectibleIds: ['a' as CollectibleId, 'b' as CollectibleId],
       }),
     ).toEqual({ current: 1, max: 2 });
+  });
+
+  it('counts found legendary gear of any type, not lesser rarities', () => {
+    const gear = (
+      id: string,
+      rarity: DropRarity,
+      type: EquipmentItemType,
+    ): EquipmentContent =>
+      ensureEquipment({ id: id as EquipmentId, name: id, rarity, type });
+    seedContent([
+      gear('sword', 'Legendary', 'Sword'),
+      gear('shield', 'Legendary', 'Shield'),
+      gear('bow', 'Legendary', 'Bow'),
+      gear('armor', 'Legendary', 'Metal Armor'),
+      gear('mystic', 'Mystical', 'Sword'),
+    ]);
+    seedGamestate((state) => {
+      ['sword', 'shield', 'armor', 'mystic'].forEach((id) => {
+        state.discoveredEquipment[id as EquipmentId] = { foundAt: 1 };
+      });
+    });
+
+    expect(
+      achievementProgress({ type: 'Reach', counter: 'LegendaryFound' }),
+    ).toEqual({ current: 3, max: 4 });
   });
 
   it('never treats an empty counter as met', () => {

@@ -7,7 +7,6 @@
   sprite: '0373'
   slots: 3
   postFel: true
-  unobtainable: true
   baseStats:
     Strength: 55.4
     Agility: 38.5

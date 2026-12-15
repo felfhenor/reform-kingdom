@@ -1,0 +1,83 @@
+- id: 8da6e724-6b72-4ec9-9081-7ae557084734
+  name: Relic of the Forsaken Monastery
+  rarity: Legendary
+  description: A game piece, made popular by the Templars of the monastery.
+  postFel: true
+  sprite: '0119'
+
+- id: ff675aa7-97da-4b34-9fa4-a6e099e868ed
+  name: Relic of the Sunken Barrow
+  rarity: Legendary
+  description: A pristine skull of a mummy, taken after combat. Most of them succumb to rot, but not all.
+  postFel: true
+  sprite: '0120'
+
+- id: ff8e2fad-deaf-48b0-9dd5-0e40afa537d6
+  name: Relic of the Vampiric Crypt
+  rarity: Legendary
+  description: A coffin made of the finest elven wood.
+  postFel: true
+  sprite: '0121'
+
+- id: 9a6890cc-196c-4f89-aa69-54549bd55574
+  name: Relic of the Buried Hive
+  rarity: Legendary
+  description: A small, crystallized beetle larva. It looks like it could emerge from stasis at any moment.
+  postFel: true
+  sprite: '0122'
+
+- id: 28ae55c7-e253-459d-9797-c8b249f9e448
+  name: Relic of the Minotaur's Forest
+  rarity: Legendary
+  description: A horn taken from a legendary minotaur. It feels like one of the most stalwart materials in existence.
+  postFel: true
+  sprite: '0123'
+
+- id: d6d12aee-4be5-4f65-a695-1ecdbd0dde12
+  name: Relic of the Restless Ossuary
+  rarity: Legendary
+  description: A broken bone, taken from a restless skeleton.
+  postFel: true
+  sprite: '0124'
+
+- id: ee726b58-b226-4c67-87f0-e12cae9fffb3
+  name: Relic of Wyrmwood Hollow
+  rarity: Legendary
+  description: A scaly, green egg pilfered from the nest of a green dragon.
+  postFel: true
+  sprite: '0125'
+
+- id: 680aa4c1-139e-4850-9a70-36d981981245
+  name: Relic of the Adjudicator's Eye
+  rarity: Legendary
+  description: A crystallized, sinister eye taken from an adjudicator. It floats menacingly in preserving fluid.
+  postFel: true
+  sprite: '0126'
+
+- id: 233d012e-da6e-451a-a709-791f92dacf2a
+  name: Relic of Cinder Town
+  rarity: Legendary
+  description: A slightly warm ball of burning debris. The fire never seems to go away.
+  postFel: true
+  sprite: '0127'
+
+- id: ec0176e8-95b8-4cca-9839-569d962f8140
+  name: Relic of the Frozen Foundry
+  rarity: Legendary
+  description: The core of a metal golem. It pulses with life, but is unable to do anything.
+  postFel: true
+  sprite: '0128'
+
+- id: be75d8cc-e877-47d4-adb1-cd52d8352e0b
+  name: Relic of the Shadow Roost
+  rarity: Legendary
+  description: Scales taken from a shadow dragon. In the dark of night, they're impossible to see.
+  postFel: true
+  sprite: '0129'
+
+- id: 5dfa7b82-b0c9-49d7-a385-ed71b20f5218
+  name: Sulfur-touched Map
+  rarity: Legendary
+  description: A hazy, aged map drawn by the legendary explorer, Culcula. It smells rotten.
+  postFel: true
+  sprite: '0130'

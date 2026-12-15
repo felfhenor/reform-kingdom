@@ -1,5 +1,6 @@
 import { computed } from '@angular/core';
 import { getEntry } from '@helpers/content/content';
+import { exchangeIsEdictCleared } from '@helpers/exchange/exchange-content';
 import {
   isRandomEventSlotEmpty,
   worldNodeContentKey,
@@ -269,7 +270,7 @@ export function isWorldNodeEdictGateMet(entry: WorldNodeEntry): boolean {
   const cleared = legacyClearedEdictsState();
   return exchange.exchanges.some(
     (offer) =>
-      offer.kind !== 'Collectible' || cleared.includes(offer.requiredEdictId),
+      offer.kind !== 'Collectible' || exchangeIsEdictCleared(cleared, offer),
   );
 }
 

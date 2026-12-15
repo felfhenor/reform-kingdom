@@ -8,7 +8,6 @@ import {
 import { ensureNpcPortraitLink } from '@helpers/content/ensure-npcportrait';
 import type {
   CollectibleId,
-  EdictId,
   EquipmentId,
   ExchangeNodeCollectibleExchange,
   ExchangeNodeCollectibleTarget,
@@ -49,7 +48,9 @@ export function ensureExchangeNodeExchange(
   if (exchange.kind === 'Collectible') {
     return {
       kind: 'Collectible',
-      requiredEdictId: exchange.requiredEdictId ?? ('UNKNOWN' as EdictId),
+      ...(exchange.requiredEdictId
+        ? { requiredEdictId: exchange.requiredEdictId }
+        : {}),
       output: {
         collectibleId:
           exchange.output?.collectibleId ?? ('UNKNOWN' as CollectibleId),

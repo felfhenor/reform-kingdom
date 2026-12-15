@@ -1,3 +1,4 @@
+import { isCollectibleDiscovered } from '@helpers/item/collectibles';
 import { isFelDefeated } from '@helpers/lore/outro';
 import { isPostFelNodeContent } from '@helpers/lore/post-fel';
 import {
@@ -12,8 +13,13 @@ export function isPostFelNode(entry: WorldNodeEntry): boolean {
   });
 }
 
-// For systems that ignore node gates by design, such as town workers.
+// Town workers skip ordinary gates, but a post-Fel node waits for Fel and its own gates.
 export function isWorldNodeNameRevealed(nodeName: string): boolean {
   const entry = worldNodeByName(nodeName);
-  return !entry || !isPostFelNode(entry) || isFelDefeated();
+  return (
+    !entry ||
+    !isPostFelNode(entry) ||
+    (isFelDefeated() &&
+      worldNodeCollectibleGateIds(entry).every(isCollectibleDiscovered))
+  );
 }

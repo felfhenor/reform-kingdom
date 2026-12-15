@@ -1,0 +1,33 @@
+- id: 58cbdc8c-9aa7-4cf6-b5e5-ee3e7d2ba165
+  name: "Weapon: Founder's Binding"
+  postFel: true
+  result:
+    equipmentId: Founder's Binding
+
+  requirements:
+    - itemId: Founder's Silk
+      quantity: 1
+
+    - itemId: Guardian Scales
+      quantity: 3
+
+    - itemId: Golden Tooth
+      quantity: 2
+
+    - itemId: Spellthread
+      quantity: 5
+
+    - itemId: Fel Fiber
+      quantity: 5
+
+    - itemId: Fel Essence
+      quantity: 10
+
+    - itemId: Fel Flux
+      quantity: 5
+
+  tradeskillId: Tailoring
+  minTradeskillLevel: 30
+  maxTradeskillLevel: 30
+  tradeskillXP: 300
+  craftTime: 300

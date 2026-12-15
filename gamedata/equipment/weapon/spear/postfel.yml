@@ -7,7 +7,6 @@
   sprite: '0370'
   slots: 3
   postFel: true
-  unobtainable: true
   baseStats:
     Strength: 87.2
 

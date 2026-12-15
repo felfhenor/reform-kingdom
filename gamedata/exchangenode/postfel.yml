@@ -1,0 +1,76 @@
+- id: 464b9b81-7ee3-448a-9161-ffdb59b563d1
+  name: Culcula, Forgotten Explorer
+  demoStrip: true
+  description: Culcula stands before the party, remembered and whole. They have one final map to trade for the last of the party's memories.
+  background: ruins-portal
+  sprite: '0000'
+  spritesheet: job
+  emptyText: You have nothing to trade.
+  actionLabel: Buy
+
+  invisibleUntilCollectibleIdsFound:
+    - Memory of the Forgetter
+    - Culcula's Compass
+
+  exchanges:
+    - kind: Collectible
+      output:
+        collectibleId: Sulfur-touched Map
+      costs:
+        - itemId: Memory Flux
+          required: 10
+
+    - kind: Item
+      input:
+        itemId: Duskhall Flux
+        required: 25
+      output:
+        itemId: Founder's Ingot
+        quantity: 1
+      costs:
+        - itemId: Gold Coin
+          required: 1000000
+
+    - kind: Item
+      input:
+        itemId: Duskhall Flux
+        required: 25
+      output:
+        itemId: Founder's Fletching
+        quantity: 1
+      costs:
+        - itemId: Gold Coin
+          required: 1000000
+
+    - kind: Item
+      input:
+        itemId: Duskhall Flux
+        required: 25
+      output:
+        itemId: Founder's Essence
+        quantity: 1
+      costs:
+        - itemId: Gold Coin
+          required: 1000000
+
+    - kind: Item
+      input:
+        itemId: Duskhall Flux
+        required: 25
+      output:
+        itemId: Founder's Silk
+        quantity: 1
+      costs:
+        - itemId: Gold Coin
+          required: 1000000
+
+    - kind: Item
+      input:
+        itemId: Duskhall Flux
+        required: 25
+      output:
+        itemId: Founder's Crystal
+        quantity: 1
+      costs:
+        - itemId: Gold Coin
+          required: 1000000

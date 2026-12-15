@@ -569,6 +569,19 @@
                  "width":64,
                  "x":1984,
                  "y":2560
+                }, 
+                {
+                 "gid":381,
+                 "height":64,
+                 "id":163,
+                 "name":"Forsaken Monastery",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"ExploreNode",
+                 "visible":true,
+                 "width":64,
+                 "x":2112,
+                 "y":1536
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -577,7 +590,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":163,
+ "nextobjectid":164,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

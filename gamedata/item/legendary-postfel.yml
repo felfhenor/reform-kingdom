@@ -1,0 +1,34 @@
+- id: ad580ac7-6db3-4e9a-a1a7-5f505cfb3a58
+  name: Founder's Ingot
+  description: The finest metal in existence. Manipulable only by the will of the one crafting with it, it's indestructible and reforms as needed.
+  rarity: Legendary
+  postFel: true
+  sprite: '0148'
+
+- id: 10384cdb-d75f-49d3-b592-e2a72d906244
+  name: Founder's Fletching
+  description: A feather saddled with the weight of a deity. Enemies facing an arrow fletched with it feel an immense pressure with each shot.
+  rarity: Legendary
+  postFel: true
+  sprite: '0149'
+
+- id: 81b9666d-78aa-4f74-9fd8-e28299f614c8
+  name: Founder's Essence
+  description: The scattered essence of a revolutionary individual. Its remnant power can be fused with other items to create a powerful weapon.
+  rarity: Legendary
+  postFel: true
+  sprite: '0150'
+
+- id: 83c84c23-59e7-4010-8017-88050a30f85c
+  name: Founder's Silk
+  description: The smoothest material in existence. It keeps the wearer's temperature regulated, and is manipulable by the tailor working with it.
+  rarity: Legendary
+  postFel: true
+  sprite: '0151'
+
+- id: 3784ca70-13d6-4fd0-ab4f-76ba5adf6bf7
+  name: Founder's Crystal
+  description: A gemstone infused with the power of a revolutionary individual. It absorbs the energy from the space around it.
+  rarity: Legendary
+  postFel: true
+  sprite: '0152'

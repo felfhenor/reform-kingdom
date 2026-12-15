@@ -1,0 +1,30 @@
+- id: 8c7fb929-257a-4133-aac1-6235cf225cf0
+  name: "Weapon: Founder's Valor"
+  postFel: true
+  result:
+    equipmentId: Founder's Valor
+
+  requirements:
+    - itemId: Founder's Ingot
+      quantity: 1
+
+    - itemId: Dragon Fang
+      quantity: 3
+
+    - itemId: Golem Fragment
+      quantity: 2
+
+    - itemId: Fel Steel Ingot
+      quantity: 5
+
+    - itemId: Fel Essence
+      quantity: 10
+
+    - itemId: Fel Flux
+      quantity: 5
+
+  tradeskillId: Blacksmithing
+  minTradeskillLevel: 30
+  maxTradeskillLevel: 30
+  tradeskillXP: 300
+  craftTime: 300

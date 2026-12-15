@@ -36,10 +36,10 @@ export type ExchangeNodeItemExchange = {
   costs: CostItem[];
 };
 
-// Stocked only in runs whose Legacy has cleared its edict; sold once per run.
+// Sold once per run; with an edict, stocked only in runs whose Legacy has cleared it.
 export type ExchangeNodeCollectibleExchange = {
   kind: 'Collectible';
-  requiredEdictId: EdictId;
+  requiredEdictId?: EdictId;
   output: ExchangeNodeCollectibleTarget;
   costs: CostItem[];
 };

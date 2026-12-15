@@ -1,0 +1,66 @@
+- id: 485be8a0-8994-4883-8aef-af9476ecab27
+  name: Golem Fragment
+  description: A pulsating fragment of an ancient golem.
+  rarity: Mystical
+  postFel: true
+  sprite: '0153'
+  infusionMonsterTypeDamage:
+    Amalgamation: 8
+
+- id: 4e6fc07d-9293-4bab-9284-9f613b28e06a
+  name: Corporeal Soul
+  description: A palpable, glowing soul. It gives life to inanimate objects it touches.
+  rarity: Mystical
+  postFel: true
+  sprite: '0154'
+  infusionMonsterTypeDamage:
+    Spirit: 8
+
+- id: 91be6a30-18cd-4826-9491-5888f865152e
+  name: Guardian Scales
+  description: Scales taken from the armor of warrior guardians. Their rigidity and flexibility are nearly peerless.
+  rarity: Mystical
+  postFel: true
+  sprite: '0155'
+  infusionCombatStats:
+    coverThreshold: 10
+
+- id: 555f0cee-4954-4b7d-bc76-1de88b00c5d5
+  name: Dragon Fang
+  description: A fang taken from a dragon. They won't be needing it anymore.
+  rarity: Mystical
+  postFel: true
+  sprite: '0156'
+  infusionStats:
+    Strength: 10.1
+    Vitality: 12.7
+
+- id: 1ac1242e-d520-414e-8400-5ab451b5ce11
+  name: Essentia Obscura
+  description: Shadowy essence taken from the darkness of the world.
+  rarity: Mystical
+  postFel: true
+  sprite: '0157'
+  infusionStats:
+    Intelligence: 12.3
+    Spirit: 13.1
+
+- id: a167c00d-a511-457b-b98a-dcc6f303ab20
+  name: Golden Tooth
+  description: A golden tooth. Really, how do these things appear where they do?
+  rarity: Mystical
+  postFel: true
+  sprite: '0158'
+  infusionStats:
+    Agility: 20.8
+    Luck: 6.3
+
+- id: 529b11f8-3470-4749-89c9-67320093feb1
+  name: Adamant Ore
+  description: Ore found only on hardened golems that come from deep underground. The ore possesses a certain strength beyond what most blacksmiths can forge.
+  rarity: Mystical
+  postFel: true
+  sprite: '0159'
+  infusionStats:
+    Constitution: 15.8
+    Resistance: 14.2

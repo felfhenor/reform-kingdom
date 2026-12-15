@@ -122,7 +122,8 @@ function isExpectedInDemo(
     (title === 'validate:teleportnodes' &&
       check.message.includes("does not match any teleport node's")) ||
     (title === 'validate:affixes' &&
-      check.message.includes('no obtainable gear matches')) ||
+      (check.message.includes('no obtainable gear matches') ||
+        check.message.includes('no equipment lists it in fixedAffixIds'))) ||
     ((title === 'validate:obtainability' ||
       title === 'validate:exchangenodes') &&
       demoUnobtainable.has(check.label ?? ''))

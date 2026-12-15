@@ -1,7 +1,10 @@
 import { allContentById, getEntry } from '@helpers/content/content';
 import { contentRefsOf } from '@helpers/content/content-refs';
 import { baseContentSources } from '@helpers/item/content-sources';
-import { isPostFelNodeContent } from '@helpers/lore/post-fel';
+import {
+  isPostFelHappeningEncounter,
+  isPostFelNodeContent,
+} from '@helpers/lore/post-fel';
 import type {
   AnalysisCheck,
   AnalysisRunResult,
@@ -19,7 +22,11 @@ import { omit, uniq } from 'es-toolkit/compat';
 const NEVER_POST_FEL_TYPES = ['shrine', 'outpost', 'town', 'trainer'];
 
 function isPostFelEntry(entry: PostFelContentEntry): boolean {
-  return !!entry.postFel || isPostFelNodeContent(entry);
+  return (
+    !!entry.postFel ||
+    isPostFelNodeContent(entry) ||
+    isPostFelHappeningEncounter(entry)
+  );
 }
 
 function isPostFelId(id: string): boolean {

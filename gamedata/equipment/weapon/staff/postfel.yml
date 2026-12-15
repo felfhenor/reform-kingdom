@@ -1,5 +1,5 @@
 - id: 73bbc107-c2ae-4a3e-a7f2-b8ba1f4c915c
-  name: PLACEHOLDER Founder's Wisdom
+  name: Founder's Wisdom
   description: Sometimes you have to lose to win.
   levelRequirement: 78
   rarity: Legendary
@@ -7,7 +7,6 @@
   sprite: '0371'
   slots: 3
   postFel: true
-  unobtainable: true
   baseStats:
     Intelligence: 66.7
     Vitality: 50.7

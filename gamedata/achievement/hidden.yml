@@ -156,3 +156,14 @@
   condition:
     type: Moment
     moment: CursedRandomClearVictory
+
+- id: 9bed15cd-c21f-45cb-b7a9-85753b9c1ef1
+  name: League of Extraordinary Weapons
+  steamId: LEAGUE_OF_EXTRAORDINARY_WEAPONS
+  sprite: '0053'
+  description: Find your first piece of Legendary equipment.
+  hidden: true
+  condition:
+    type: Reach
+    counter: LegendaryFound
+    target: 1

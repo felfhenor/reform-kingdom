@@ -1,0 +1,30 @@
+- id: 330583d6-fc61-458f-9f15-bac2cb067ec2
+  name: "Weapon: Founder's Aim"
+  postFel: true
+  result:
+    equipmentId: Founder's Aim
+
+  requirements:
+    - itemId: Founder's Fletching
+      quantity: 1
+
+    - itemId: Golden Tooth
+      quantity: 3
+
+    - itemId: Corporeal Soul
+      quantity: 1
+
+    - itemId: Felwood Rod
+      quantity: 5
+
+    - itemId: Fel Essence
+      quantity: 10
+
+    - itemId: Fel Flux
+      quantity: 5
+
+  tradeskillId: Woodworking
+  minTradeskillLevel: 30
+  maxTradeskillLevel: 30
+  tradeskillXP: 300
+  craftTime: 300

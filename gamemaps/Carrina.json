@@ -2617,6 +2617,19 @@
                  "width":64,
                  "x":640,
                  "y":2112
+                }, 
+                {
+                 "gid":381,
+                 "height":64,
+                 "id":361,
+                 "name":"Restless Ossuary",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"ExploreNode",
+                 "visible":true,
+                 "width":64,
+                 "x":3072,
+                 "y":3072
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -2625,7 +2638,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":361,
+ "nextobjectid":362,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

@@ -1,4 +1,5 @@
 import { getEntry } from '@helpers/content/content';
+import { happeningsAll } from '@helpers/happening/happening-content';
 import { finalCollectibleId } from '@helpers/item/collectibles';
 import { isFelDefeated } from '@helpers/lore/outro';
 import type {
@@ -7,6 +8,7 @@ import type {
   EncounterRandomPoolMonster,
   GameState,
   HasPostFel,
+  IsContentItem,
   MonsterContent,
   MonsterId,
   WorldNodeHideable,
@@ -32,6 +34,16 @@ export function isPostFelNodeContent(content: WorldNodeHideable): boolean {
       collectibleId === finalId ||
       !!getEntry<CollectibleContent>(collectibleId)?.postFel,
   );
+}
+
+// Only post-Fel happenings ever start it, so it can't be reached before Fel.
+export function isPostFelHappeningEncounter(content: IsContentItem): boolean {
+  if (content.__type !== 'encounter') return false;
+  const users = happeningsAll().filter(
+    (happening) =>
+      happening.kind === 'Fight' && happening.encounterId === content.id,
+  );
+  return users.length > 0 && users.every((happening) => happening.postFel);
 }
 
 // Post-Fel nodes keep their whole pool, so their fights never roll from an empty one.

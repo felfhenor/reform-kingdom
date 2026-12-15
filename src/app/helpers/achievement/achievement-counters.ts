@@ -83,6 +83,15 @@ function mysticalFound(): AchievementProgress {
   );
 }
 
+function legendaryFound(): AchievementProgress {
+  return countOf(
+    getEntriesByType<EquipmentContent>('equipment').filter(
+      (equipment) => equipment.rarity === 'Legendary',
+    ),
+    (equipment) => isEquipmentDiscovered(equipment.id),
+  );
+}
+
 function tradeskillLevel(): AchievementProgress {
   const levels = Object.values(tradeskillsState()).map((skill) => skill.level);
   return { current: Math.max(0, ...levels), max: TRADESKILL_MAX_LEVEL };
@@ -132,6 +141,7 @@ const ACHIEVEMENT_COUNTERS: Record<
       (monster) => !!bestiaryState()[monster.id]?.analyzed,
     ),
   MysticalFound: mysticalFound,
+  LegendaryFound: legendaryFound,
   ShrinesMaxed: () =>
     countOf(getEntriesByType<ShrineContent>('shrine'), (shrine) =>
       worldNodeDevelopmentIsMaxLevel(
@@ -202,6 +212,7 @@ const ACHIEVEMENT_COUNTER_SOURCES: Record<
   TownsRenowned: [townTiers],
   MonstersAnalyzed: [monstersAnalyzed],
   MysticalFound: [discoveredEquipmentState],
+  LegendaryFound: [discoveredEquipmentState],
   ShrinesMaxed: [shrinesState],
   OutpostsBuilt: [outpostsState],
   TradeskillLevel: [tradeskillTopLevel],

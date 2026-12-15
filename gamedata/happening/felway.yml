@@ -478,6 +478,8 @@
           rewards:
             - equipmentId: Culcula's Traveling Hat
               chance: 100
+            - collectibleId: Culcula's Compass
+              chance: 100
           globalEffects:
             - globalEffectId: Pioneer's Footsteps
               duration: 3600

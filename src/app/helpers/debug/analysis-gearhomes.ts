@@ -39,7 +39,10 @@ function homelessChecks(homes: Map<EquipmentId, string>): AnalysisCheck[] {
     .map((id) => getEntry<EquipmentContent>(id))
     .filter(
       (equipment): equipment is EquipmentContent =>
-        !!equipment && !equipment.unobtainable && !homes.has(equipment.id),
+        !!equipment &&
+        !equipment.unobtainable &&
+        !equipment.postFel &&
+        !homes.has(equipment.id),
     )
     .map((equipment) => ({
       id: `gear-home:${equipment.id}`,

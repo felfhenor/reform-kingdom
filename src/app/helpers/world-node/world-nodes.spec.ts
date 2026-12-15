@@ -263,6 +263,27 @@ describe('encounter-backed node accessors', () => {
       });
       expect(isWorldNodeCollectibleGateMet(pond)).toBe(true);
     });
+
+    it('shows an exchange selling a collectible with no edict', () => {
+      seedContent([
+        ensureExchangeNode({
+          id: 'cartographer' as ExchangeNodeId,
+          name: 'Cartographer',
+          exchanges: [
+            {
+              kind: 'Collectible',
+              output: { collectibleId: 'map' as CollectibleId },
+              costs: [],
+            },
+          ],
+        }),
+      ]);
+      const nodes = seedWorldNodes([
+        { name: 'Cartographer', type: 'ExchangeNode' },
+      ]);
+
+      expect(isWorldNodeCollectibleGateMet(nodes['Cartographer'])).toBe(true);
+    });
   });
 
   describe('worldNodeTown', () => {

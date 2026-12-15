@@ -730,6 +730,19 @@
                  "width":64,
                  "x":768,
                  "y":2496
+                }, 
+                {
+                 "gid":431,
+                 "height":64,
+                 "id":184,
+                 "name":"Culcula, Forgotten Explorer",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"ExchangeNode",
+                 "visible":true,
+                 "width":64,
+                 "x":2368,
+                 "y":1472
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -738,7 +751,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":183,
+ "nextobjectid":185,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

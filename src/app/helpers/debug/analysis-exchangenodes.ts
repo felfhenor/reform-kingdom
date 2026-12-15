@@ -76,7 +76,7 @@ function exchangeProblems(
       );
     }
   } else if (exchange.kind === 'Collectible') {
-    if (!edictEntry(exchange.requiredEdictId)) {
+    if (exchange.requiredEdictId && !edictEntry(exchange.requiredEdictId)) {
       problems.push(
         `${label} needs unknown edict "${exchange.requiredEdictId}"`,
       );

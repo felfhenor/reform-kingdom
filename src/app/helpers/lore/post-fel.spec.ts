@@ -1,12 +1,22 @@
-import { ensureEncounterRandom } from '@helpers/content/ensure-encounternode';
+import {
+  ensureEncounter,
+  ensureEncounterRandom,
+} from '@helpers/content/ensure-encounternode';
+import { ensureHappening } from '@helpers/content/ensure-happening';
 import { ensureCollectible } from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import {
   isContentRevealed,
+  isPostFelHappeningEncounter,
   isPostFelNodeContent,
   revealedCreaturePool,
 } from '@helpers/lore/post-fel';
-import type { CollectibleId, MonsterId } from '@interfaces';
+import type {
+  CollectibleId,
+  EncounterId,
+  HappeningId,
+  MonsterId,
+} from '@interfaces';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { seedContent } from '@/testing/content';
@@ -89,5 +99,39 @@ describe('revealedCreaturePool', () => {
     expect(
       revealedCreaturePool(pool(gate)).map((row) => row.monsterId),
     ).toEqual(expected);
+  });
+});
+
+describe('isPostFelHappeningEncounter', () => {
+  it.each([
+    ['an encounter no happening starts is pre-Fel', [], false],
+    [
+      'an encounter only post-Fel happenings start is post-Fel',
+      [true, true],
+      true,
+    ],
+    [
+      'an encounter any pre-Fel happening starts is pre-Fel',
+      [true, false],
+      false,
+    ],
+  ])('%s', (_title, users: boolean[], expected) => {
+    const encounter = ensureEncounter({
+      id: 'remnant' as EncounterId,
+      name: 'Remnant',
+    });
+    seedContent([
+      encounter,
+      ...users.map((postFel, index) =>
+        ensureHappening({
+          id: `sighting-${index}` as HappeningId,
+          name: `Sighting ${index}`,
+          kind: 'Fight',
+          encounterId: encounter.id,
+          postFel,
+        }),
+      ),
+    ]);
+    expect(isPostFelHappeningEncounter(encounter)).toBe(expected);
   });
 });

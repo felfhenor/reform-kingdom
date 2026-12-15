@@ -20,7 +20,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Crystalfrost Scales
+      min: 1
+      max: 1
+      chance: 10
+
+    - itemId: Golden Tooth
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -56,7 +80,7 @@
     Agility: 0.2
 
 - id: 2aff06b0-a395-42f4-b4b6-a427991f1823
-  name: Adjuticator
+  name: Adjudicator
   description: It only has one eye, but it uses it to see all the things its enemies do wrong.
 
   types: [Amalgamation]
@@ -79,7 +103,31 @@
     max: 2280
     bonusPerLevel: 3
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Beholder Eyeball
+      min: 1
+      max: 2
+      chance: 40
+
+    - itemId: Beholder Lens
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -139,7 +187,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Hexdust
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Essentia Obscura
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -202,7 +274,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demon Horn
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Dragon Fang
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -262,7 +358,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demon Horn
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Dragon Fang
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -321,7 +441,36 @@
     max: 2280
     bonusPerLevel: 3
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demon Horn
+      min: 1
+      max: 2
+      chance: 40
+
+    - itemId: Dragon Fang
+      min: 1
+      max: 1
+      chance: 10
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -384,7 +533,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Fel Energy Core
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -444,7 +617,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Fel Energy Core
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -500,7 +697,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Fel Energy Core
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -540,7 +761,7 @@
 
 - id: 1c24dbc5-10b5-4e37-9429-fe8988f60963
   name: Water Elemental
-  description: Rain taken form. This creature is constantly shifting appearances due to the water around it not being able to form a coherent form.
+  description: Rain taken form. This creature is constantly shifting appearances due to the water around it being unable to hold a coherent shape.
 
   types: [Spirit]
   postFel: true
@@ -560,7 +781,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Frostcore
+      min: 1
+      max: 1
+      chance: 30
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -620,7 +865,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demonic Armor Shard
+      min: 1
+      max: 1
+      chance: 10
+
+    - itemId: Golem Fragment
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -680,7 +949,36 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demonic Armor Shard
+      min: 1
+      max: 1
+      chance: 10
+
+    - itemId: Golem Fragment
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Adamant Ore
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -740,7 +1038,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demonic Armor Shard
+      min: 1
+      max: 1
+      chance: 10
+
+    - itemId: Golem Fragment
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -800,7 +1122,36 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demonic Armor Shard
+      min: 1
+      max: 1
+      chance: 10
+
+    - itemId: Golem Fragment
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Adamant Ore
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -840,7 +1191,7 @@
 
 - id: 62ca65ce-823f-423d-a9b9-fcb97472c627
   name: Minotaur
-  description: A giant half-human that wanders the lands with a big axe in search of it's quarry. Some say they'll search until the end of time.
+  description: A giant half-human that wanders the lands with a big axe in search of its quarry. Some say they'll search until the end of time.
 
   types: [Beast]
   postFel: true
@@ -863,7 +1214,31 @@
     max: 2280
     bonusPerLevel: 3
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Demon Horn
+      min: 1
+      max: 2
+      chance: 40
+
+    - itemId: Dragon Fang
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -906,7 +1281,7 @@
 
 - id: 972b5db8-42cc-4bf5-876e-efd825bfea00
   name: Mummy
-  description: The living dead, awoken from their slumber. They're covered in ceremonial wrapping, and were seen as a present in the next life.
+  description: The living dead, awoken from their slumber. They're covered in ceremonial wrapping, meant as a gift for the next life.
 
   types: [Humanoid, Spirit]
   postFel: true
@@ -929,7 +1304,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Strong Spider Silk
+      min: 1
+      max: 2
+      chance: 30
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -966,7 +1365,7 @@
 
 - id: 599f4591-816a-4660-afbe-344cf52fec80
   name: Paladin
-  description: An idealistic warrior that possess immensely powerful supportive capabilities.
+  description: An idealistic warrior that possesses immensely powerful supportive capabilities.
 
   types: [Humanoid]
   postFel: true
@@ -988,7 +1387,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Knight Belltag
+      min: 1
+      max: 1
+      chance: 30
+
+    - itemId: Guardian Scales
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -1050,7 +1473,36 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Spirit Feather
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Essentia Obscura
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -1109,7 +1561,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Spirit Feather
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -1165,7 +1641,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Knight Belltag
+      min: 1
+      max: 1
+      chance: 30
+
+    - itemId: Guardian Scales
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack
@@ -1225,7 +1725,36 @@
     max: 2280
     bonusPerLevel: 3
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Bat Wing
+      min: 1
+      max: 3
+      chance: 60
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
+
+    - itemId: Golden Tooth
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -1287,7 +1816,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Wolf Pelt
+      min: 1
+      max: 2
+      chance: 40
+
+    - itemId: Golden Tooth
+      min: 1
+      max: 1
+      chance: 10
 
   skills:
     - skillId: Attack
@@ -1344,7 +1897,31 @@
     max: 42
     bonusPerLevel: 1
 
-  drops: []
+  drops:
+    - itemId: Gold Coin
+      min: 40
+      max: 80
+      chance: 50
+
+    - itemId: Fel Essence
+      min: 5
+      max: 10
+      chance: 100
+
+    - itemId: Fel Flux
+      min: 1
+      max: 3
+      chance: 25
+
+    - itemId: Spirit Feather
+      min: 1
+      max: 1
+      chance: 20
+
+    - itemId: Corporeal Soul
+      min: 1
+      max: 1
+      chance: 15
 
   skills:
     - skillId: Attack

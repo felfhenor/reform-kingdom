@@ -881,6 +881,19 @@
                  "width":64,
                  "x":2560,
                  "y":1728
+                }, 
+                {
+                 "gid":456,
+                 "height":64,
+                 "id":182,
+                 "name":"Cinder Town",
+                 "opacity":1,
+                 "rotation":0,
+                 "type":"ExploreNode",
+                 "visible":true,
+                 "width":64,
+                 "x":2112,
+                 "y":1152
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -889,7 +902,7 @@
          "y":0
         }],
  "nextlayerid":11,
- "nextobjectid":182,
+ "nextobjectid":183,
  "orientation":"orthogonal",
  "renderorder":"right-down",
  "tiledversion":"1.12.2",

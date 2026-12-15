@@ -1,6 +1,9 @@
 import { ledgerHas, ledgerMark } from '@felfhenor/core';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import { exchangeIsGoldPriced } from '@helpers/exchange/exchange-content';
+import {
+  exchangeIsEdictCleared,
+  exchangeIsGoldPriced,
+} from '@helpers/exchange/exchange-content';
 import { isHappeningMerchantNode } from '@helpers/happening/happening-content';
 import {
   happeningResolveInState,
@@ -100,7 +103,7 @@ export function exchangeIsCollectibleStocked(
   exchange: ExchangeNodeCollectibleExchange,
 ): boolean {
   return (
-    state.legacyClearedEdicts.includes(exchange.requiredEdictId) &&
+    exchangeIsEdictCleared(state.legacyClearedEdicts, exchange) &&
     !ledgerHas(state.collectibles, exchange.output.collectibleId)
   );
 }
@@ -153,7 +156,7 @@ export function exchangeEdictRewardRequiredEdicts(): Map<
   const required = new Map<CollectibleId, EdictId[]>();
   getEntriesByType<ExchangeNodeContent>('exchangenode').forEach((node) => {
     node.exchanges.forEach((exchange) => {
-      if (exchange.kind !== 'Collectible') return;
+      if (exchange.kind !== 'Collectible' || !exchange.requiredEdictId) return;
 
       const edicts = required.get(exchange.output.collectibleId) ?? [];
       required.set(exchange.output.collectibleId, [

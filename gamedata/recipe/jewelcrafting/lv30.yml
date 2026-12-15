@@ -1,0 +1,33 @@
+- id: 5827944c-30e7-4c5c-ac71-b0de5a6902d0
+  name: "Ring: Fel's Affliction"
+  postFel: true
+  result:
+    equipmentId: Fel's Affliction
+
+  requirements:
+    - itemId: Founder's Crystal
+      quantity: 1
+
+    - itemId: Adamant Ore
+      quantity: 3
+
+    - itemId: Corporeal Soul
+      quantity: 2
+
+    - itemId: Diamond
+      quantity: 5
+
+    - itemId: Steelthread
+      quantity: 3
+
+    - itemId: Fel Essence
+      quantity: 10
+
+    - itemId: Fel Flux
+      quantity: 5
+
+  tradeskillId: Jewelcrafting
+  minTradeskillLevel: 30
+  maxTradeskillLevel: 30
+  tradeskillXP: 300
+  craftTime: 300

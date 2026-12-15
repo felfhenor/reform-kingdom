@@ -7,7 +7,6 @@
   sprite: '0365'
   slots: 3
   postFel: true
-  unobtainable: true
   baseStats:
     Strength: 54.1
     Vitality: 54.1

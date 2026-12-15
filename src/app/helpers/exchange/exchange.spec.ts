@@ -109,6 +109,19 @@ describe('exchange', () => {
     ],
   });
   const [vowExchange] = pond.exchanges;
+  const map = ensureCollectible({ id: 'map' as CollectibleId, name: 'Map' });
+  const cartographer = ensureExchangeNode({
+    id: 'cartographer' as ExchangeNodeId,
+    name: 'Cartographer',
+    exchanges: [
+      {
+        kind: 'Collectible',
+        output: { collectibleId: map.id },
+        costs: [{ itemId: water.id, required: 1 }],
+      },
+    ],
+  });
+  const [mapExchange] = cartographer.exchanges;
 
   const content: IsContentItem[] = [
     water,
@@ -121,6 +134,8 @@ describe('exchange', () => {
     well,
     vow,
     pond,
+    map,
+    cartographer,
   ];
 
   let itemCounter = 0;
@@ -296,6 +311,14 @@ describe('exchange', () => {
       expect(state.materials[water.id]?.quantity).toBe(2);
     });
 
+    it('stocks a collectible with no edict without any cleared edict', () => {
+      const state = pondState(1, []);
+
+      expect(exchangeIsOffered(state, mapExchange)).toBe(true);
+      expect(applyCollectibleExchange(state, cartographer.name, 0)).toBe('ok');
+      expect(state.collectibles[map.id]?.quantity).toBe(1);
+    });
+
     it('sells out once owned', () => {
       const state = pondState(4);
       applyCollectibleExchange(state, pond.name, 0);
@@ -333,7 +356,7 @@ describe('exchange', () => {
     expect(exchangeIsOffered(state, hornExchange)).toBe(true);
   });
 
-  it('lists only collectibles sold by collectible exchanges as edict rewards', () => {
+  it('lists only collectibles sold behind an edict as edict rewards', () => {
     expect([...exchangeEdictRewardCollectibleIds()]).toEqual([vow.id]);
   });
 });

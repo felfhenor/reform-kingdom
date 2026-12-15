@@ -7,7 +7,6 @@
   sprite: '0368'
   slots: 3
   postFel: true
-  unobtainable: true
   baseStats:
     Strength: 50.4
     Intelligence: 43.5

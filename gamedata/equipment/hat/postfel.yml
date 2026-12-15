@@ -7,7 +7,6 @@
   sprite: '0377'
   slots: 3
   postFel: true
-  unobtainable: true
   baseStats:
     Vitality: 75.1
     Health: 163

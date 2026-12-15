@@ -1,7 +1,10 @@
 import { allContentById, getEntriesByType } from '@helpers/content/content';
 import { happeningsAll } from '@helpers/happening/happening-content';
 import { contentName } from '@helpers/i18n/i18n-content';
-import { isPostFelNodeContent } from '@helpers/lore/post-fel';
+import {
+  isPostFelHappeningEncounter,
+  isPostFelNodeContent,
+} from '@helpers/lore/post-fel';
 import type {
   CaravanTraderContent,
   CollectibleSource,
@@ -177,7 +180,9 @@ function worldSources(target: SourceTarget): CollectibleSource[] {
       encounters,
       (encounter) => encounter.completionRewards,
       nodeSource,
-      isPostFelNodeContent,
+      (encounter) =>
+        isPostFelNodeContent(encounter) ||
+        isPostFelHappeningEncounter(encounter),
     ),
     ...exchangeSources(target),
     ...choiceSources(target),

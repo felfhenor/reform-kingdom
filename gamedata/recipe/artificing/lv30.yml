@@ -1,0 +1,33 @@
+- id: 7fd947c7-5340-4987-b34a-17de60fb1e8a
+  name: "Weapon: Founder's Wisdom"
+  postFel: true
+  result:
+    equipmentId: Founder's Wisdom
+
+  requirements:
+    - itemId: Founder's Essence
+      quantity: 1
+
+    - itemId: Essentia Obscura
+      quantity: 3
+
+    - itemId: Corporeal Soul
+      quantity: 2
+
+    - itemId: Frostsoul
+      quantity: 5
+
+    - itemId: Diamond
+      quantity: 3
+
+    - itemId: Fel Essence
+      quantity: 10
+
+    - itemId: Fel Flux
+      quantity: 5
+
+  tradeskillId: Artificing
+  minTradeskillLevel: 30
+  maxTradeskillLevel: 30
+  tradeskillXP: 300
+  craftTime: 300
