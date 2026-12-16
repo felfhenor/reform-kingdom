@@ -6,6 +6,8 @@
 // connection details) rather than authored game balance
 
 import type {
+  BackdropPalette,
+  BackdropTheme,
   BaseStat,
   CombatStat,
   DebuffPotency,
@@ -498,14 +500,77 @@ export const BACKDROP_SHARD_FLOAT_SPEED_Y = 0.0003;
 export const BACKDROP_SHARD_WOBBLE_SPEED = 0.00025;
 // Field padding so shards wrap offscreen instead of popping in at the viewport edge.
 export const BACKDROP_FIELD_MARGIN_PX = 60;
-// Muted plums and browns echoing splash-dark.
-export const BACKDROP_SHARD_COLORS: ReadonlyArray<number> = [
-  0x452c3b, 0x543641, 0x674543, 0x745249, 0x5b4844, 0x815b4d, 0x8f6c53,
-  0x433142, 0x6d4c54, 0x4f3e3c, 0x9b7a5d, 0x5f3a49,
-];
 export const BACKDROP_STAR_COUNT = 260;
 export const BACKDROP_STAR_DEPTH = 0.05;
 export const BACKDROP_STAR_PULSE_SPEED = 0.0005;
+export const BACKDROP_ASH_DEPTH = 0.2;
+export const BACKDROP_SMOKE_DEPTH = 0.3;
+export const BACKDROP_SMOKE_SIZE_SCALE = 70;
+
+export const BACKDROP_PALETTES: Record<BackdropTheme, BackdropPalette> = {
+  // Muted plums and browns echoing splash-dark.
+  Astral: {
+    seedSuffix: '',
+    tempo: 1,
+    flareAlpha: 0.4,
+    glintAlpha: 1,
+    background: [0x34212f, 0x241724, 0x120e19],
+    heatPulseDepth: 0,
+    heatPulsePeriodMs: 1,
+    shardShape: 'Facet',
+    shardCount: BACKDROP_SHARD_COUNT,
+    shardSizeScale: 1,
+    shardColors: [
+      0x452c3b, 0x543641, 0x674543, 0x745249, 0x5b4844, 0x815b4d, 0x8f6c53,
+      0x433142, 0x6d4c54, 0x4f3e3c, 0x9b7a5d, 0x5f3a49,
+    ],
+    edge: 0xd2aeae,
+    highlightEdge: 0xddae9d,
+    flare: 0xf6e2cf,
+    glint: 0xfff4d6,
+    memoryTint: 0xd9c4bc,
+    star: 0xd5b9c5,
+    starCount: BACKDROP_STAR_COUNT,
+    starRisePerMs: 0,
+    ash: 0,
+    ashCount: 0,
+    ashFallPerMs: 0,
+    smoke: 0,
+    smokeCount: 0,
+    smokeDriftPerMs: 0,
+  },
+  // Obsidian splinters over a breathing furnace, with embers rising, ash falling and smoke drifting.
+  Infernal: {
+    seedSuffix: ':infernal',
+    tempo: 0.35,
+    flareAlpha: 0.22,
+    glintAlpha: 0.3,
+    background: [0x4a160a, 0x260b06, 0x0e0504],
+    heatPulseDepth: 0.3,
+    heatPulsePeriodMs: 11000,
+    shardShape: 'Spike',
+    shardCount: 90,
+    shardSizeScale: 0.55,
+    shardColors: [
+      0x1c0d0a, 0x2a1210, 0x3b1a12, 0x14090a, 0x2e1512, 0x4a1f1a, 0x5a2414,
+      0x231010, 0x3f2a22, 0x2a1a18, 0x6b2a1c, 0x180c0c,
+    ],
+    edge: 0x8a2a14,
+    highlightEdge: 0xb0401c,
+    flare: 0x9a1c0c,
+    glint: 0xc0401c,
+    memoryTint: 0xe0a080,
+    star: 0xd8641c,
+    starCount: 400,
+    starRisePerMs: 0.00006,
+    ash: 0x8a7f78,
+    ashCount: 180,
+    ashFallPerMs: 0.00002,
+    smoke: 0x6a3a2a,
+    smokeCount: 14,
+    smokeDriftPerMs: 0.0000003,
+  },
+};
 
 // How far each trailing party member's screen position lags behind the leader's, in party order (position 2 = 1x, position 3 = 2x, ...).
 export const PARTY_FORMATION_FOLLOW_DELAY_MS = 450;

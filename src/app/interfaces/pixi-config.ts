@@ -138,6 +138,51 @@ export type BackdropUpdate = (
   viewHeight: number,
 ) => void;
 
+export type BackdropTheme = 'Astral' | 'Infernal';
+
+export type BackdropShardShape = 'Facet' | 'Spike';
+
+export type BackdropPalette = {
+  // Appended to the map name, so a theme rolls its own layout.
+  seedSuffix: string;
+  // Scales the clock for flares, shimmer, tumbling and twinkle; below 1 slows them.
+  tempo: number;
+  flareAlpha: number;
+  glintAlpha: number;
+  // Radial gradient stops: center, middle, edge.
+  background: [number, number, number];
+  // How far the background dims at the low point of its pulse; 0 holds it steady.
+  heatPulseDepth: number;
+  heatPulsePeriodMs: number;
+  shardShape: BackdropShardShape;
+  shardCount: number;
+  shardSizeScale: number;
+  shardColors: ReadonlyArray<number>;
+  edge: number;
+  highlightEdge: number;
+  flare: number;
+  glint: number;
+  memoryTint: number;
+  star: number;
+  starCount: number;
+  // View heights per ms per px of star radius; 0 keeps stars in place.
+  starRisePerMs: number;
+  ash: number;
+  ashCount: number;
+  ashFallPerMs: number;
+  smoke: number;
+  smokeCount: number;
+  // View widths per ms per px of wisp radius.
+  smokeDriftPerMs: number;
+};
+
+// Drift is in field fractions per ms per px of mote radius.
+export type BackdropMoteMotion = {
+  driftX: number;
+  driftY: number;
+  depth: number;
+};
+
 export type BackdropStar = {
   fieldX: number;
   fieldY: number;

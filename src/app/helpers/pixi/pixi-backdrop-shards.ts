@@ -1,11 +1,10 @@
 import {
   BACKDROP_FIELD_MARGIN_PX,
+  BACKDROP_PALETTES,
   BACKDROP_SHARD_ALPHA_MAX,
   BACKDROP_SHARD_ALPHA_MIN,
   BACKDROP_SHARD_BACKFACE_LIGHT,
   BACKDROP_SHARD_BASE_SIZE_PX,
-  BACKDROP_SHARD_COLORS,
-  BACKDROP_SHARD_COUNT,
   BACKDROP_SHARD_DEPTH_MAX,
   BACKDROP_SHARD_DEPTH_MIN,
   BACKDROP_SHARD_FAST_TUMBLE_CHANCE,
@@ -29,11 +28,11 @@ import {
   BACKDROP_SHARD_TUMBLE_PERIOD_MAX_MS,
   BACKDROP_SHARD_TUMBLE_PERIOD_MIN_MS,
   BACKDROP_SHARD_WOBBLE_SPEED,
-  BACKDROP_STAR_COUNT,
   BACKDROP_STAR_PULSE_SPEED,
 } from '@helpers/config';
 import { rngChoice, rngSeeded } from '@helpers/rng';
 import type {
+  BackdropPalette,
   BackdropShard,
   BackdropShardState,
   BackdropStar,
@@ -64,6 +63,26 @@ function backdropShardVertices(rng: PRNG): number[] {
   });
 }
 
+// Long points between deep notches, stretched along one axis so each reads as a splinter.
+function backdropSpikeVertices(rng: PRNG): number[] {
+  const tips = 5 + Math.floor(rng() * 3);
+  const baseAngle = rng() * TAU;
+  const stretch = backdropRoll(rng, 1.3, 1.9);
+  return range(tips * 2).flatMap((corner) => {
+    const angle = (corner / (tips * 2)) * TAU;
+    const radius =
+      corner % 2 === 0
+        ? backdropRoll(rng, 0.8, 1.6)
+        : backdropRoll(rng, 0.18, 0.4);
+    const x = Math.cos(angle) * radius * stretch;
+    const y = Math.sin(angle) * radius;
+    return [
+      x * Math.cos(baseAngle) - y * Math.sin(baseAngle),
+      x * Math.sin(baseAngle) + y * Math.cos(baseAngle),
+    ];
+  });
+}
+
 function backdropShardTumbleSpeed(rng: PRNG): number {
   const isFast = rng() < BACKDROP_SHARD_FAST_TUMBLE_CHANCE;
   const periodMs = isFast
@@ -80,7 +99,10 @@ function backdropShardTumbleSpeed(rng: PRNG): number {
   return ((rng() < 0.5 ? -1 : 1) * TAU) / periodMs;
 }
 
-function backdropShardCreate(rng: PRNG): BackdropShard {
+function backdropShardCreate(
+  rng: PRNG,
+  palette: BackdropPalette,
+): BackdropShard {
   const periodMs = backdropRoll(
     rng,
     BACKDROP_SHARD_PERIOD_MIN_MS,
@@ -97,9 +119,12 @@ function backdropShardCreate(rng: PRNG): BackdropShard {
     ),
     // Skewed small, so large shards stay rare.
     sizePx: BACKDROP_SHARD_BASE_SIZE_PX * (0.4 + rng() ** 1.45 * 0.95),
-    vertices: backdropShardVertices(rng),
+    vertices:
+      palette.shardShape === 'Spike'
+        ? backdropSpikeVertices(rng)
+        : backdropShardVertices(rng),
     color: backdropColorShade(
-      rngChoice([...BACKDROP_SHARD_COLORS], rng),
+      rngChoice([...palette.shardColors], rng),
       backdropRoll(rng, BACKDROP_SHARD_SHADE_MIN, BACKDROP_SHARD_SHADE_MAX),
     ),
     alpha: backdropRoll(
@@ -154,11 +179,24 @@ function backdropShardGlintRoll(
   };
 }
 
-export function backdropShardsGenerate(seed: string): BackdropShard[] {
+function backdropShardScale(
+  shard: BackdropShard,
+  scale: number,
+): BackdropShard {
+  return { ...shard, sizePx: shard.sizePx * scale };
+}
+
+export function backdropShardsGenerate(
+  seed: string,
+  palette = BACKDROP_PALETTES.Astral,
+): BackdropShard[] {
   const rng = rngSeeded(`${seed}:backdrop-shards`);
-  const shards = range(BACKDROP_SHARD_COUNT).map(() =>
+  const shards = range(palette.shardCount).map(() =>
     backdropShardGlintRoll(
-      backdropShardMemoryRoll(backdropShardCreate(rng), rng),
+      backdropShardScale(
+        backdropShardMemoryRoll(backdropShardCreate(rng, palette), rng),
+        palette.shardSizeScale,
+      ),
       rng,
     ),
   );
@@ -166,9 +204,12 @@ export function backdropShardsGenerate(seed: string): BackdropShard[] {
   return sortBy(shards, (shard) => shard.depth);
 }
 
-export function backdropStarsGenerate(seed: string): BackdropStar[] {
+export function backdropStarsGenerate(
+  seed: string,
+  count = BACKDROP_PALETTES.Astral.starCount,
+): BackdropStar[] {
   const rng = rngSeeded(`${seed}:backdrop-stars`);
-  return range(BACKDROP_STAR_COUNT).map(() => ({
+  return range(count).map(() => ({
     fieldX: rng(),
     fieldY: rng(),
     radiusPx: backdropRoll(rng, 0.3, 1.4),
@@ -261,6 +302,25 @@ export function backdropShardTileUvs(vertices: number[]): number[] {
 
 export function backdropShardFanIndices(cornerCount: number): number[] {
   return range(1, cornerCount - 1).flatMap((corner) => [0, corner, corner + 1]);
+}
+
+// Kept in [0, 1) so a late-session resize never scales up the distance moved; bigger motes move faster.
+export function backdropFieldDrift(
+  field: number,
+  radiusPx: number,
+  nowMs: number,
+  perMs: number,
+): number {
+  const drifted = field + nowMs * perMs * radiusPx;
+  return ((drifted % 1) + 1) % 1;
+}
+
+export function backdropHeatPulse(
+  nowMs: number,
+  periodMs: number,
+  depth: number,
+): number {
+  return 1 - depth * ((1 - Math.cos((nowMs / periodMs) * TAU)) / 2);
 }
 
 export function backdropStarAlpha(star: BackdropStar, nowMs: number): number {

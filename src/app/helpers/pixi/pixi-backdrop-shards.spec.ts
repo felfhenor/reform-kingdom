@@ -1,5 +1,6 @@
 import {
   BACKDROP_FIELD_MARGIN_PX,
+  BACKDROP_PALETTES,
   BACKDROP_SHARD_BACKFACE_LIGHT,
   BACKDROP_SHARD_FAST_TUMBLE_CHANCE,
   BACKDROP_SHARD_FAST_TUMBLE_PERIOD_MAX_MS,
@@ -13,6 +14,8 @@ import {
 } from '@helpers/config';
 import {
   backdropColorShade,
+  backdropFieldDrift,
+  backdropHeatPulse,
   backdropShardFanIndices,
   backdropShardFlare,
   backdropShardLight,
@@ -24,7 +27,7 @@ import {
   backdropStarsGenerate,
 } from '@helpers/pixi/pixi-backdrop-shards';
 import type { BackdropShard } from '@interfaces';
-import { sortBy } from 'es-toolkit/compat';
+import { range, sortBy } from 'es-toolkit/compat';
 import { describe, expect, it } from 'vitest';
 
 const TAU = Math.PI * 2;
@@ -115,6 +118,35 @@ describe('backdropShardsGenerate', () => {
       1,
     );
   });
+
+  it('picks shard colors only from the given palette', () => {
+    const palette = { ...BACKDROP_PALETTES.Astral, shardColors: [0xff0000] };
+    backdropShardsGenerate('a', palette).forEach((shard) => {
+      expect(shard.color & 0x00ffff).toBe(0);
+      expect(shard.color >> 16).toBeGreaterThan(0);
+    });
+  });
+});
+
+describe('backdropShardsGenerate with spikes', () => {
+  it('rolls the palette count of spikes with alternating tips and notches', () => {
+    const shards = backdropShardsGenerate('a', BACKDROP_PALETTES.Infernal);
+    expect(shards).toHaveLength(BACKDROP_PALETTES.Infernal.shardCount);
+    expect(Math.max(...shards.map((shard) => shard.sizePx))).toBeLessThan(
+      Math.max(...backdropShardsGenerate('a').map((shard) => shard.sizePx)),
+    );
+
+    shards.forEach(({ vertices }) => {
+      const radii = range(vertices.length / 2).map((corner) =>
+        Math.hypot(vertices[corner * 2], vertices[corner * 2 + 1]),
+      );
+      expect(radii.length).toBeGreaterThanOrEqual(10);
+      radii.forEach((radius, corner) => {
+        const next = radii[(corner + 1) % radii.length];
+        if (corner % 2 === 0) expect(radius).toBeGreaterThan(next);
+      });
+    });
+  });
 });
 
 describe('backdropColorShade', () => {
@@ -180,6 +212,38 @@ describe('backdropShardFanIndices', () => {
   it('fans triangles out from the first corner', () => {
     expect(backdropShardFanIndices(3)).toEqual([0, 1, 2]);
     expect(backdropShardFanIndices(4)).toEqual([0, 1, 2, 0, 2, 3]);
+  });
+});
+
+describe('backdropFieldDrift', () => {
+  it('moves with time, bigger motes faster', () => {
+    const small = backdropFieldDrift(0.5, 1, 1000, -0.0001);
+    const big = backdropFieldDrift(0.5, 2, 1000, -0.0001);
+
+    expect(small).toBeLessThan(0.5);
+    expect(big).toBeLessThan(small);
+  });
+
+  it('stays put with no drift', () => {
+    expect(backdropFieldDrift(0.5, 1, 1000, 0)).toBe(0.5);
+  });
+
+  it('stays within one view late in a session', () => {
+    const field = backdropFieldDrift(0.5, 1, 3_600_000, -0.0001);
+
+    expect(field).toBeGreaterThanOrEqual(0);
+    expect(field).toBeLessThan(1);
+  });
+});
+
+describe('backdropHeatPulse', () => {
+  it('breathes between full and dimmed by its depth', () => {
+    expect(backdropHeatPulse(0, 1000, 0.3)).toBe(1);
+    expect(backdropHeatPulse(500, 1000, 0.3)).toBeCloseTo(0.7);
+  });
+
+  it('holds steady with no depth', () => {
+    expect(backdropHeatPulse(500, 1000, 0)).toBe(1);
   });
 });
 

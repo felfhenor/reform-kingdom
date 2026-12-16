@@ -177,3 +177,9 @@
     - skillId: Rapidfire III
       weight: 2
   description: A place of no time and no space. A view from the top of the world. Here, there is everything. Here, there is nothing. Nothing except the Demon of Forgetting, Fel. Here, you'll remember everything. I hope.
+
+- id: 3d2a0986-4a62-48f1-82e1-14b60e28d936
+  name: Brightlands
+  mapName: Brightlands
+  backdropTheme: Infernal
+  description: A deep, fiery void kept secret from the world. Fel and the Founder did their best to keep it buried, but it grew too strong to hold. Here sits the Devourer, itching to escape. No one knows where it came from, but it's hungry. It always has been.

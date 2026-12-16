@@ -1,6 +1,7 @@
 import type { EncounterId } from '@interfaces/content-encounter';
 import type { MonsterSkill } from '@interfaces/content-monster';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
+import type { BackdropTheme } from '@interfaces/pixi-config';
 import type { HasDescription } from '@interfaces/traits';
 
 export type RegionId = Branded<string, 'RegionId'>;
@@ -29,4 +30,6 @@ export type RegionContent = IsContentItem &
 
     // Most happenings active on this map at once.
     happeningCap: number;
+
+    backdropTheme: BackdropTheme;
   };

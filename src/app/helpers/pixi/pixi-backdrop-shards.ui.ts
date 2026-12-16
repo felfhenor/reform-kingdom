@@ -1,8 +1,17 @@
-import { BACKDROP_STAR_DEPTH } from '@helpers/config';
+import {
+  BACKDROP_ASH_DEPTH,
+  BACKDROP_PALETTES,
+  BACKDROP_SMOKE_DEPTH,
+  BACKDROP_SMOKE_SIZE_SCALE,
+  BACKDROP_STAR_DEPTH,
+} from '@helpers/config';
 import { isMotionReduced } from '@helpers/engine/motion';
+import { regionForMap } from '@helpers/lore/region-intro';
 import { allMaps } from '@helpers/maps';
 import {
   backdropColorShade,
+  backdropFieldDrift,
+  backdropHeatPulse,
   backdropShardFanIndices,
   backdropShardsGenerate,
   backdropShardState,
@@ -12,7 +21,14 @@ import {
   backdropStarsGenerate,
 } from '@helpers/pixi/pixi-backdrop-shards';
 import { tiledMapHasGaps, tiledMapsNodeTileIds } from '@helpers/pixi/tiled-map';
-import type { BackdropShard, BackdropUpdate, TiledMap } from '@interfaces';
+import type {
+  BackdropMoteMotion,
+  BackdropPalette,
+  BackdropShard,
+  BackdropUpdate,
+  CameraPosition,
+  TiledMap,
+} from '@interfaces';
 import type { Texture } from 'pixi.js';
 import {
   Container,
@@ -25,7 +41,8 @@ import {
 const MEMORY_TILESET_NAME = 'landmarks';
 
 // Unit square, stretched to the viewport every frame.
-function pixiBackdropBackgroundCreate(): Graphics {
+function pixiBackdropBackgroundCreate(palette: BackdropPalette): Graphics {
+  const [center, middle, edge] = palette.background;
   const gradient = new FillGradient({
     type: 'radial',
     center: { x: 0.48, y: 0.48 },
@@ -33,9 +50,9 @@ function pixiBackdropBackgroundCreate(): Graphics {
     outerCenter: { x: 0.48, y: 0.48 },
     outerRadius: 0.85,
     colorStops: [
-      { offset: 0, color: 0x34212f },
-      { offset: 0.5, color: 0x241724 },
-      { offset: 1, color: 0x120e19 },
+      { offset: 0, color: center },
+      { offset: 0.5, color: middle },
+      { offset: 1, color: edge },
     ],
     textureSpace: 'local',
   });
@@ -61,6 +78,7 @@ function pixiBackdropMemoryMeshCreate(
   shard: BackdropShard,
   points: number[],
   texture: Texture,
+  tint: number,
 ): MeshSimple {
   const mesh = new MeshSimple({
     texture,
@@ -69,12 +87,13 @@ function pixiBackdropMemoryMeshCreate(
     indices: new Uint32Array(backdropShardFanIndices(points.length / 2)),
   });
   // Sepia-tinted so the recalled place reads as faded, not as a live node.
-  mesh.tint = 0xd9c4bc;
+  mesh.tint = tint;
   return mesh;
 }
 
 function pixiBackdropShardBodyCreate(
   shard: BackdropShard,
+  palette: BackdropPalette,
   memoryTexture?: Texture,
 ): { body: Container; flare: Graphics; memory?: MeshSimple } {
   const points = shard.vertices.map((value) => value * shard.sizePx);
@@ -82,26 +101,34 @@ function pixiBackdropShardBodyCreate(
   body.addChild(new Graphics().poly(points).fill(shard.color));
 
   const memory = memoryTexture
-    ? pixiBackdropMemoryMeshCreate(shard, points, memoryTexture)
+    ? pixiBackdropMemoryMeshCreate(
+        shard,
+        points,
+        memoryTexture,
+        palette.memoryTint,
+      )
     : undefined;
   if (memory) body.addChild(memory);
 
   const edges = new Graphics()
     .poly(points)
-    .stroke({ color: 0xd2aeae, alpha: 0.1, width: 0.65 });
+    .stroke({ color: palette.edge, alpha: 0.1, width: 0.65 });
   if (shard.hasHighlightEdge) {
     edges
       .moveTo(points[0], points[1])
       .lineTo(points[2], points[3])
-      .stroke({ color: 0xddae9d, alpha: 0.19, width: 0.8 });
+      .stroke({ color: palette.highlightEdge, alpha: 0.19, width: 0.8 });
   }
-  const flare = new Graphics().poly(points).fill(0xf6e2cf);
+  const flare = new Graphics().poly(points).fill(palette.flare);
   flare.blendMode = 'add';
   body.addChild(edges, flare);
   return { body, flare, memory };
 }
 
-function pixiBackdropGlintCreate(shard: BackdropShard): Graphics | undefined {
+function pixiBackdropGlintCreate(
+  shard: BackdropShard,
+  color: number,
+): Graphics | undefined {
   const reach = shard.glintReachPx;
   if (reach <= 0) return undefined;
 
@@ -109,7 +136,7 @@ function pixiBackdropGlintCreate(shard: BackdropShard): Graphics | undefined {
   const glint = new Graphics()
     .poly([0, -reach, waist, 0, 0, reach, -waist, 0])
     .poly([-reach, 0, 0, -waist, reach, 0, 0, waist])
-    .fill(0xfff4d6);
+    .fill(color);
   glint.blendMode = 'add';
   return glint;
 }
@@ -118,8 +145,9 @@ function pixiBackdropShardSpritesCreate(
   container: Container,
   seed: string,
   memories: Texture[],
+  palette: BackdropPalette,
 ) {
-  return backdropShardsGenerate(seed).map((shard) => {
+  return backdropShardsGenerate(seed, palette).map((shard) => {
     const root = new Container();
     const memoryTexture =
       shard.memoryPick === undefined
@@ -127,13 +155,14 @@ function pixiBackdropShardSpritesCreate(
         : memories[Math.floor(shard.memoryPick * memories.length)];
     const { body, flare, memory } = pixiBackdropShardBodyCreate(
       shard,
+      palette,
       memoryTexture,
     );
     // Squashing this frame along its rotated x-axis fakes the shard turning in depth about that axis.
     const tilt = new Container();
     tilt.rotation = shard.tumbleAxis;
     tilt.addChild(body);
-    const glint = pixiBackdropGlintCreate(shard);
+    const glint = pixiBackdropGlintCreate(shard, palette.glint);
     root.addChild(tilt);
     if (glint) root.addChild(glint);
     container.addChild(root);
@@ -141,33 +170,109 @@ function pixiBackdropShardSpritesCreate(
   });
 }
 
-function pixiBackdropStarSpritesCreate(container: Container, seed: string) {
-  return backdropStarsGenerate(seed).map((star) => {
-    const sprite = new Graphics().circle(0, 0, star.radiusPx).fill(0xd5b9c5);
+function pixiBackdropStarSpritesCreate(
+  container: Container,
+  seed: string,
+  count: number,
+  color: number,
+) {
+  return backdropStarsGenerate(seed, count).map((star) => {
+    const sprite = new Graphics().circle(0, 0, star.radiusPx).fill(color);
     container.addChild(sprite);
     return { star, sprite };
+  });
+}
+
+// Stacked faint rings fake a soft edge without a blur filter.
+function pixiBackdropSmokeSpritesCreate(
+  container: Container,
+  seed: string,
+  palette: BackdropPalette,
+) {
+  return backdropStarsGenerate(`${seed}:smoke`, palette.smokeCount).map(
+    (star) => {
+      const radius = star.radiusPx * BACKDROP_SMOKE_SIZE_SCALE;
+      const sprite = new Graphics();
+      [1, 0.75, 0.5].forEach((ring) =>
+        sprite.circle(0, 0, radius * ring).fill({
+          color: palette.smoke,
+          alpha: 0.035,
+        }),
+      );
+      container.addChild(sprite);
+      return { star, sprite };
+    },
+  );
+}
+
+function pixiBackdropMotesPlace(
+  motes: ReturnType<typeof pixiBackdropStarSpritesCreate>,
+  motion: BackdropMoteMotion,
+  nowMs: number,
+  cameraPx: CameraPosition,
+  viewWidth: number,
+  viewHeight: number,
+): void {
+  motes.forEach(({ star, sprite }) => {
+    const fieldX = backdropFieldDrift(
+      star.fieldX,
+      star.radiusPx,
+      nowMs,
+      motion.driftX,
+    );
+    const fieldY = backdropFieldDrift(
+      star.fieldY,
+      star.radiusPx,
+      nowMs,
+      motion.driftY,
+    );
+    sprite.position.set(
+      backdropShardWrap(fieldX, cameraPx.x, motion.depth, viewWidth),
+      backdropShardWrap(fieldY, cameraPx.y, motion.depth, viewHeight),
+    );
   });
 }
 
 // Undefined for maps with no tile gaps, since the backdrop would be fully covered there.
 export function pixiBackdropShardsCreate(
   map: TiledMap,
-  seed: string,
+  mapName: string,
   textures: Record<number, Texture>,
 ): { container: Container; update: BackdropUpdate } | undefined {
   if (!tiledMapHasGaps(map)) return undefined;
 
+  const palette =
+    BACKDROP_PALETTES[regionForMap(mapName)?.backdropTheme ?? 'Astral'];
+  const seed = `${mapName}${palette.seedSuffix}`;
   const container = new Container();
   container.eventMode = 'none';
   // Its own render group, so backdrop changes never force a rebuild of the map's render instructions.
   container.isRenderGroup = true;
-  const background = pixiBackdropBackgroundCreate();
+  const background = pixiBackdropBackgroundCreate(palette);
   container.addChild(background);
-  const stars = pixiBackdropStarSpritesCreate(container, seed);
+  const stars = pixiBackdropStarSpritesCreate(
+    container,
+    seed,
+    palette.starCount,
+    palette.star,
+  );
+  const smoke = pixiBackdropSmokeSpritesCreate(container, seed, palette);
+  const ash = pixiBackdropStarSpritesCreate(
+    container,
+    `${seed}:ash`,
+    palette.ashCount,
+    palette.ash,
+  );
+  // Spike outlines aren't convex, so the fan-triangulated memory etching would tear across them.
+  const memories =
+    palette.shardShape === 'Facet'
+      ? pixiBackdropMemoryTextures(map, textures)
+      : [];
   const shards = pixiBackdropShardSpritesCreate(
     container,
     seed,
-    pixiBackdropMemoryTextures(map, textures),
+    memories,
+    palette,
   );
   // All additive glows draw last as one batch instead of breaking the batch twice per shard.
   const glowLayer = new RenderLayer();
@@ -180,19 +285,51 @@ export function pixiBackdropShardsCreate(
     const isReduced = isMotionReduced();
     // Reduced motion moves every layer rigidly with the map, so nothing slides at its own speed.
     const depthFor = (depth: number) => (isReduced ? 1 : depth);
-    const starDepth = depthFor(BACKDROP_STAR_DEPTH);
+    const motionMs = isReduced ? 0 : nowMs;
+    const themeMs = nowMs * palette.tempo;
     background.scale.set(viewWidth, viewHeight);
+    background.tint = backdropColorShade(
+      0xffffff,
+      backdropHeatPulse(
+        nowMs,
+        palette.heatPulsePeriodMs,
+        palette.heatPulseDepth,
+      ),
+    );
 
-    stars.forEach(({ star, sprite }) => {
-      sprite.position.set(
-        backdropShardWrap(star.fieldX, cameraPx.x, starDepth, viewWidth),
-        backdropShardWrap(star.fieldY, cameraPx.y, starDepth, viewHeight),
+    const place = (
+      motes: ReturnType<typeof pixiBackdropStarSpritesCreate>,
+      motion: BackdropMoteMotion,
+    ) =>
+      pixiBackdropMotesPlace(
+        motes,
+        { ...motion, depth: depthFor(motion.depth) },
+        motionMs,
+        cameraPx,
+        viewWidth,
+        viewHeight,
       );
-      sprite.alpha = backdropStarAlpha(star, nowMs);
+    place(stars, {
+      driftX: 0,
+      driftY: -palette.starRisePerMs,
+      depth: BACKDROP_STAR_DEPTH,
+    });
+    place(ash, {
+      driftX: 0,
+      driftY: palette.ashFallPerMs,
+      depth: BACKDROP_ASH_DEPTH,
+    });
+    place(smoke, {
+      driftX: palette.smokeDriftPerMs,
+      driftY: 0,
+      depth: BACKDROP_SMOKE_DEPTH,
+    });
+    [...stars, ...ash].forEach(({ star, sprite }) => {
+      sprite.alpha = backdropStarAlpha(star, themeMs);
     });
 
     shards.forEach(({ shard, root, tilt, body, flare, memory, glint }) => {
-      const state = backdropShardState(shard, nowMs, isReduced);
+      const state = backdropShardState(shard, themeMs, isReduced);
       const depth = depthFor(shard.depth);
       root.position.set(
         backdropShardWrap(shard.fieldX, cameraPx.x, depth, viewWidth) +
@@ -206,9 +343,9 @@ export function pixiBackdropShardsCreate(
       body.tint = backdropColorShade(0xffffff, state.light);
       // The memory is etched on the front face only; alpha rather than visible avoids a render-group rebuild per flip.
       if (memory) memory.alpha = state.facing > 0 ? 0.85 : 0;
-      flare.alpha = state.shimmer * 0.4;
+      flare.alpha = state.shimmer * palette.flareAlpha;
       if (glint) {
-        glint.alpha = state.glint;
+        glint.alpha = state.glint * palette.glintAlpha;
         glint.scale.set(state.glintScale);
       }
     });
