@@ -2006,7 +2006,7 @@
       weight: 2
 
   baseStats:
-    Health: 300000
+    Health: 200000
     Energy: 600
     Luck: 15
     Intelligence: 60
