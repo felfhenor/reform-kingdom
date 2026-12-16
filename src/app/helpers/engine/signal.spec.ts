@@ -186,6 +186,15 @@ describe('localStorageSignal', () => {
     expect(error).not.toHaveBeenCalled();
   });
 
+  it('keeps the value in memory where there is no localStorage', () => {
+    vi.stubGlobal('localStorage', undefined);
+    const value = localStorageSignal('key', 1);
+    value.set(2);
+    vi.unstubAllGlobals();
+
+    expect(value()).toBe(2);
+  });
+
   it('round-trips a JSON value', () => {
     localStorageSignal('key', { a: 1 }).set({ a: 2 });
 

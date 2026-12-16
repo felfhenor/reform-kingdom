@@ -8,11 +8,16 @@ import {
 } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
-import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
+import {
+  ensureCollectible,
+  ensureEquipment,
+  ensureItem,
+} from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { rngSeeded } from '@helpers/rng';
 import type {
   ChaosTable,
+  CollectibleId,
   EncounterId,
   EquipmentId,
   ItemId,
@@ -73,8 +78,8 @@ function swapsAcrossSeeds(monsters: ChaosTable<MonsterId>) {
   });
 }
 
-beforeEach(() => {
-  seedContent([
+function baseContent() {
+  return [
     ...[ore, fang, crown, scale, core].map((id) =>
       ensureItem({ id, name: id }),
     ),
@@ -135,8 +140,10 @@ beforeEach(() => {
       [wyrm],
       [...itemRewards([crown]), ...gearRewards([blade])],
     ),
-  ]);
-});
+  ];
+}
+
+beforeEach(() => seedContent(baseContent()));
 
 describe('chaosDropTables', () => {
   it('swaps items and gear only within their level band', () => {
@@ -159,6 +166,64 @@ describe('chaosDropTables', () => {
     const shuffled = new Set(swapsAcrossSeeds({}).flat());
 
     expect(shuffled.has(gilded)).toBe(false);
+  });
+
+  it('swaps post-Fel drops only among themselves', () => {
+    const [ash, ember, dust, horn] = [
+      'ash',
+      'ember',
+      'dust',
+      'horn',
+    ] as ItemId[];
+    const [brand, sear] = ['brand', 'sear'] as EquipmentId[];
+    const imp = 'imp' as MonsterId;
+    const map = ensureCollectible({
+      id: 'map' as CollectibleId,
+      name: 'map',
+      postFel: true,
+    });
+    seedContent([
+      ...baseContent(),
+      map,
+      ...[ash, ember].map((id) => ensureItem({ id, name: id, postFel: true })),
+      ...[dust, horn].map((id) => ensureItem({ id, name: id })),
+      ...[brand, sear].map((id) =>
+        ensureEquipment({
+          id,
+          name: id,
+          type: 'Dagger',
+          levelRequirement: 1,
+          postFel: true,
+        }),
+      ),
+      ensureMonster({
+        id: imp,
+        name: imp,
+        postFel: true,
+        drops: itemRewards([horn]),
+      }),
+      {
+        ...encounter(
+          'ruin',
+          2,
+          [imp],
+          [...itemRewards([ash, ember, dust]), ...gearRewards([brand, sear])],
+        ),
+        invisibleUntilCollectibleIdsFound: [map.id],
+      },
+    ]);
+    const swaps = swapsAcrossSeeds({});
+    const postFel: string[] = [ash, ember, brand, sear];
+
+    expect(swaps).toContainEqual([ash, ember]);
+    expect(swaps).toContainEqual([brand, sear]);
+    expect(
+      swaps.some(
+        ([from, to]) => postFel.includes(from) !== postFel.includes(to ?? ''),
+      ),
+    ).toBe(false);
+    expect(new Set(swaps.flat()).has(dust)).toBe(false);
+    expect(new Set(swaps.flat()).has(horn)).toBe(false);
   });
 
   it('leaves currencies and key items where they are', () => {

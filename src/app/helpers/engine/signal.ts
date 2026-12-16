@@ -57,6 +57,9 @@ export function localStorageSignal<T>(
   onLoad?: (value: T) => void,
   options?: { persistDelayMs?: number },
 ): WritableSignal<T> {
+  // Node scripts (validate, analyze) load helpers with no localStorage, so the value stays in memory.
+  if (typeof localStorage === 'undefined') return signal(initialValue);
+
   const storedValueRaw = localStorage.getItem(localStorageKey);
   if (storedValueRaw !== null) {
     try {

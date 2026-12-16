@@ -2,27 +2,42 @@ import {
   chaosCollectiblesCompletable,
   chaosCollectibleTable,
 } from '@helpers/chaos/chaos-keys';
+import { getEntry } from '@helpers/content/content';
 import { chaosGatherChecks } from '@helpers/debug/analysis-chaos-gather';
 import { chaosRouteChecks } from '@helpers/debug/analysis-chaos-routes';
 import { rngSeeded } from '@helpers/rng';
-import type { AnalysisCheck, AnalysisRunResult } from '@interfaces';
+import type {
+  AnalysisCheck,
+  AnalysisRunResult,
+  CollectibleContent,
+} from '@interfaces';
 
 const SEED_COUNT = 25;
 
 function seedCheck(seed: string): AnalysisCheck {
   const table = chaosCollectibleTable(rngSeeded(seed));
   const moved = Object.keys(table).length;
+  const movedPostFel = Object.keys(table).filter(
+    (id) => getEntry<CollectibleContent>(id)?.postFel,
+  ).length;
   const completable = chaosCollectiblesCompletable(table);
+  const status = !completable
+    ? 'fail'
+    : moved === 0 || movedPostFel === 0
+      ? 'warning'
+      : 'pass';
 
   return {
     id: `seed:${seed}`,
     label: seed,
-    status: !completable ? 'fail' : moved === 0 ? 'warning' : 'pass',
+    status,
     message: !completable
       ? `Seed "${seed}" places a collectible where the run can't finish.`
       : moved === 0
         ? `Seed "${seed}" found no placement and fell back to the unshuffled game.`
-        : `Seed "${seed}" moves ${moved} collectible(s) and stays completable.`,
+        : movedPostFel === 0
+          ? `Seed "${seed}" moves no post-Fel collectible.`
+          : `Seed "${seed}" moves ${moved} collectible(s), ${movedPostFel} post-Fel, and stays completable.`,
   };
 }
 

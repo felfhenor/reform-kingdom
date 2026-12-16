@@ -23,8 +23,8 @@ function slotReached(slot: ChaosSlot | undefined, nodes: Set<string>): boolean {
 }
 
 // Collectibles nothing shuffles keep their own sources, so the solver counts them as held.
-function chaosKeyContext(): ChaosKeyContext {
-  const slots = chaosCollectibleSlots();
+function chaosKeyContext(postFel: boolean): ChaosKeyContext {
+  const slots = chaosCollectibleSlots(postFel);
   const ids = sortBy(Object.keys(slots)) as CollectibleId[];
   const unshuffled = getEntriesByType<CollectibleContent>('collectible')
     .map(({ id }) => id)
@@ -140,11 +140,13 @@ function isCompletable(
 export function chaosCollectiblesCompletable(
   table: ChaosTable<CollectibleId>,
 ): boolean {
-  const context = chaosKeyContext();
-  return isCompletable(
-    context,
-    new Map(context.ids.map((id) => [id, table[id] ?? id])),
-  );
+  return [false, true].every((postFel) => {
+    const context = chaosKeyContext(postFel);
+    return isCompletable(
+      context,
+      new Map(context.ids.map((id) => [id, table[id] ?? id])),
+    );
+  });
 }
 
 function tableFrom(
@@ -155,9 +157,19 @@ function tableFrom(
   );
 }
 
-// Strict passes keep every key at or below what it opens; if none succeed, keys go anywhere reachable, and failing that nothing moves.
+// Pre-Fel and post-Fel collectibles shuffle apart, so no pre-Fel key ever waits behind Fel.
 export function chaosCollectibleTable(rng: PRNG): ChaosTable<CollectibleId> {
-  const context = chaosKeyContext();
+  return {
+    ...chaosCollectibleSideTable(chaosKeyContext(false), rng),
+    ...chaosCollectibleSideTable(chaosKeyContext(true), rng),
+  };
+}
+
+// Strict passes keep every key at or below what it opens; if none succeed, keys go anywhere reachable, and failing that nothing moves.
+function chaosCollectibleSideTable(
+  context: ChaosKeyContext,
+  rng: PRNG,
+): ChaosTable<CollectibleId> {
   const openLevels = keyOpenLevels(context);
   const passes = Array.from(
     { length: CHAOS_KEY_ATTEMPTS * 2 },

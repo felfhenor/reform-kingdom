@@ -6,12 +6,13 @@ import { chaosGatherResolve } from '@helpers/chaos/chaos-gather-run';
 import { chaosGatherUnits } from '@helpers/chaos/chaos-gather-units';
 import { ensureGathering } from '@helpers/content/ensure-gathernode';
 import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
-import { ensureItem } from '@helpers/content/ensure-item';
+import { ensureCollectible, ensureItem } from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import { rngSeeded } from '@helpers/rng';
 import type {
   ChaosGatherTable,
+  CollectibleId,
   GatheringContent,
   GatheringId,
   IsContentItem,
@@ -121,6 +122,39 @@ describe('chaosGatherTable', () => {
       );
       expect(sortBy(itemsAt(table, bog).map(String))).toEqual(
         sortBy(itemsAt({}, bog).map(String)),
+      );
+    });
+  });
+
+  it("deals a map's post-Fel nodes apart from the rest of it", () => {
+    const grotto = {
+      ...node('Grotto', [['ember'], ['cinder']], ['ember']),
+      invisibleUntilCollectibleIdsFound: ['map' as CollectibleId],
+    };
+    seedGather(
+      [
+        ...['ember', 'cinder'].map((id) =>
+          ensureItem({ id: id as ItemId, name: id }),
+        ),
+        ensureCollectible({
+          id: 'map' as CollectibleId,
+          name: 'map',
+          postFel: true,
+        }),
+      ],
+      [...all, grotto],
+    );
+    seedWorldNodes([
+      { name: 'Woods', type: 'GatherNode', mapName: 'Vale' },
+      { name: 'Fields', type: 'GatherNode', mapName: 'Vale' },
+      { name: 'Mines', type: 'GatherNode', mapName: 'Vale' },
+      { name: 'Grotto', type: 'GatherNode', mapName: 'Vale' },
+      { name: 'Bog', type: 'GatherNode', mapName: 'Mire' },
+    ]);
+
+    tables().forEach((table) => {
+      expect(sortBy(itemsAt(table, grotto).map(String))).toEqual(
+        sortBy(itemsAt({}, grotto).map(String)),
       );
     });
   });

@@ -47,15 +47,13 @@ function raidAppearances(): [MonsterId, number][] {
   );
 }
 
-// Every monster the party can fight, at the lowest level it's met. Post-Fel monsters never shuffle into pre-Fel slots.
+// Every monster the party can fight, at the lowest level it's met.
 export function chaosMonsterHomeLevels(): Partial<Record<MonsterId, number>> {
-  return chaosMinLevels(
-    [
-      ...encounterAppearances(),
-      ...randomEncounterAppearances(),
-      ...raidAppearances(),
-    ].filter(([monsterId]) => !getEntry<MonsterContent>(monsterId)?.postFel),
-  );
+  return chaosMinLevels([
+    ...encounterAppearances(),
+    ...randomEncounterAppearances(),
+    ...raidAppearances(),
+  ]);
 }
 
 function sealEncounterIds(): Set<string> {
@@ -153,10 +151,13 @@ export function chaosMonsterTable(rng: PRNG): ChaosTable<MonsterId> {
     (id) => !fixed.has(id),
   );
 
+  // Post-Fel monsters only trade places with each other, so none leaks into a pre-Fel fight.
   return chaosShuffleBuckets(
     ids,
-    (id) =>
-      `${crowded.has(id)}:${getEntry<MonsterContent>(id)?.rarity}:${chaosLevelBand(levels[id] ?? 0)}`,
+    (id) => {
+      const monster = getEntry<MonsterContent>(id);
+      return `${!!monster?.postFel}:${crowded.has(id)}:${monster?.rarity}:${chaosLevelBand(levels[id] ?? 0)}`;
+    },
     rng,
   );
 }

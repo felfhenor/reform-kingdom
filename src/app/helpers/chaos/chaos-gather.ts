@@ -25,12 +25,16 @@ import type {
 import { compact, groupBy, sortBy, uniqBy } from 'es-toolkit/compat';
 import type { PRNG } from 'seedrandom';
 
+// Each map's post-Fel nodes deal among themselves, apart from the rest of the map.
 export function chaosGatherMaps(): GatheringContent[][] {
-  const entries = sortBy(
-    worldNodesOfType('GatherNode').filter((node) => !isPostFelNode(node)),
-    ['mapName', 'nodeName'],
+  const entries = sortBy(worldNodesOfType('GatherNode'), [
+    'mapName',
+    'nodeName',
+  ]);
+  const byMap = groupBy(
+    entries,
+    (node) => `${node.mapName}:${isPostFelNode(node)}`,
   );
-  const byMap = groupBy(entries, 'mapName');
   return Object.values(byMap).map((mapEntries) =>
     uniqBy(compact(mapEntries.map(worldNodeGathering)), 'id'),
   );

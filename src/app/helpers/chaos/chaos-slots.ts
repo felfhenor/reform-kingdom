@@ -69,16 +69,17 @@ function nodeSlotRows(entry: WorldNodeEntry): [CollectibleId, number][] {
   ];
 }
 
-// Every collectible the key shuffle may move, with the nodes that hand it out. Fel's prize stays put.
-export function chaosCollectibleSlots(): ChaosSlots {
+// Every collectible the key shuffle may move on one side of Fel, with the nodes that hand it out. Fel's prize stays put.
+export function chaosCollectibleSlots(postFel: boolean): ChaosSlots {
   const finalId = finalCollectibleId();
   const rows = Object.values(worldNodeLookup().byName)
-    .filter((entry) => !isPostFelNode(entry))
+    .filter((entry) => isPostFelNode(entry) === postFel)
     .flatMap((entry) =>
       nodeSlotRows(entry)
         .filter(
           ([id]) =>
-            id !== finalId && !getEntry<CollectibleContent>(id)?.postFel,
+            id !== finalId &&
+            !!getEntry<CollectibleContent>(id)?.postFel === postFel,
         )
         .map(([id, level]) => ({ id, level, nodeName: entry.nodeName })),
     );

@@ -102,6 +102,63 @@ describe('chaosCollectibleTable', () => {
   });
 });
 
+describe('chaosCollectibleTable after Fel', () => {
+  const [relic, idol, ashes] = ['relic', 'idol', 'ashes'] as CollectibleId[];
+  const postFel = [relic, idol, ashes];
+
+  beforeEach(() => {
+    seedContent([
+      ...[lute, ruby, pebble, web, crown, forgetting].map((id) =>
+        ensureCollectible({ id, name: id }),
+      ),
+      ...postFel.map((id) =>
+        ensureCollectible({ id, name: id, postFel: true }),
+      ),
+      explore('Field', 1, ruby),
+      explore('Cave', 2, pebble),
+      explore('Tower', 5, web, [ruby]),
+      explore('Fane', 20, forgetting, [web]),
+      explore('Crypt', 70, relic, [forgetting]),
+      explore('Hive', 70, idol, [forgetting]),
+      explore('Maw', 70, ashes, [forgetting, relic]),
+    ]);
+    seedWorldNodes(
+      ['Kingdom', 'Field', 'Cave', 'Tower', 'Fane', 'Crypt', 'Hive', 'Maw'].map(
+        (name, x) => ({
+          name,
+          type: name === 'Kingdom' ? 'Kingdom' : 'ExploreNode',
+          x,
+        }),
+      ),
+      [],
+      { TestMap: { width: 8, height: 1 } },
+    );
+  });
+
+  it('shuffles post-Fel collectibles only among themselves and stays completable', () => {
+    const tables = seeds.map((seed) => chaosCollectibleTable(rngSeeded(seed)));
+    const swaps = tables.flatMap((table) => Object.entries(table));
+
+    expect(
+      swaps.some(([from]) => postFel.includes(from as CollectibleId)),
+    ).toBe(true);
+    expect(
+      swaps.every(
+        ([from, to]) =>
+          postFel.includes(from as CollectibleId) ===
+          postFel.includes(to as CollectibleId),
+      ),
+    ).toBe(true);
+    expect(tables.every(chaosCollectiblesCompletable)).toBe(true);
+  });
+
+  it('rejects a table that hides a post-Fel key behind its own gate', () => {
+    expect(
+      chaosCollectiblesCompletable({ [relic]: ashes, [ashes]: relic }),
+    ).toBe(false);
+  });
+});
+
 describe('chaosCollectiblesCompletable', () => {
   it('rejects a table that puts a key behind its own gate', () => {
     expect(chaosCollectiblesCompletable({ [web]: ruby, [ruby]: web })).toBe(

@@ -69,7 +69,9 @@ export function chaosGatherNodeName(nodeName: string, itemId: ItemId): string {
 
   const candidates = sortBy(
     worldNodesOfType('GatherNode').filter(
-      (node) => node.mapName === entry.mapName && !isPostFelNode(node),
+      (node) =>
+        node.mapName === entry.mapName &&
+        isPostFelNode(node) === isPostFelNode(entry),
     ),
     [(node) => (node.nodeName === nodeName ? 0 : 1), 'nodeName'],
   ).map((node) => {
