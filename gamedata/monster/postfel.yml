@@ -60,23 +60,23 @@
       weight: 2
 
   baseStats:
-    Health: 700
+    Health: 1874
     Energy: 90
-    Luck: 6
-    Intelligence: 15
-    Strength: 35
-    Vitality: 85
-    Resistance: 60
-    Agility: 4
+    Luck: 5.9
+    Intelligence: 14.7
+    Strength: 34.3
+    Vitality: 83.5
+    Resistance: 58.9
+    Agility: 3.9
 
   statsPerLevel:
-    Health: 18
+    Health: 48.2
     Energy: 3
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.7
-    Vitality: 1.5
-    Resistance: 1.3
+    Luck: 0.29
+    Intelligence: 0.29
+    Strength: 0.68
+    Vitality: 1.47
+    Resistance: 1.28
     Agility: 0.2
 
 - id: 2aff06b0-a395-42f4-b4b6-a427991f1823
@@ -149,24 +149,24 @@
       weight: 2
 
   baseStats:
-    Health: 748
+    Health: 1907
     Energy: 330
-    Luck: 15.4
-    Intelligence: 127.6
-    Strength: 26.4
-    Vitality: 66
-    Resistance: 136.4
-    Agility: 26.4
+    Luck: 14.4
+    Intelligence: 119.3
+    Strength: 24.7
+    Vitality: 61.7
+    Resistance: 127.5
+    Agility: 24.7
 
   statsPerLevel:
-    Health: 23.4
+    Health: 59.67
     Energy: 9
-    Luck: 0.54
-    Intelligence: 1.8
-    Strength: 0.36
-    Vitality: 0.9
-    Resistance: 1.98
-    Agility: 1.08
+    Luck: 0.5
+    Intelligence: 1.68
+    Strength: 0.34
+    Vitality: 0.84
+    Resistance: 1.85
+    Agility: 1.01
 
 - id: 21167fe6-97b8-4723-bf96-2670c31fd816
   name: Sulphros Cultist
@@ -230,24 +230,24 @@
       weight: 2
 
   baseStats:
-    Health: 340
+    Health: 1122
     Energy: 150
-    Luck: 7
-    Intelligence: 58
-    Strength: 12
-    Vitality: 30
-    Resistance: 62
-    Agility: 12
+    Luck: 8.5
+    Intelligence: 70.2
+    Strength: 14.5
+    Vitality: 36.3
+    Resistance: 75
+    Agility: 14.5
 
   statsPerLevel:
-    Health: 13
+    Health: 42.9
     Energy: 5
-    Luck: 0.3
-    Intelligence: 1
-    Strength: 0.2
-    Vitality: 0.5
-    Resistance: 1.1
-    Agility: 0.6
+    Luck: 0.36
+    Intelligence: 1.21
+    Strength: 0.24
+    Vitality: 0.61
+    Resistance: 1.33
+    Agility: 0.73
 
 - id: 49704269-ac51-4282-999c-b0b1320cd9ff
   name: Green Dragon
@@ -314,24 +314,24 @@
       weight: 2
 
   baseStats:
-    Health: 600
+    Health: 3060
     Energy: 70
-    Luck: 7
-    Intelligence: 15
-    Strength: 52
-    Vitality: 70
-    Resistance: 40
-    Agility: 8
+    Luck: 13.1
+    Intelligence: 28.1
+    Strength: 97.2
+    Vitality: 130.9
+    Resistance: 74.8
+    Agility: 15
 
   statsPerLevel:
-    Health: 16
+    Health: 81.6
     Energy: 3.5
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.9
-    Vitality: 1.2
-    Resistance: 1
-    Agility: 0.5
+    Luck: 0.56
+    Intelligence: 0.56
+    Strength: 1.68
+    Vitality: 2.24
+    Resistance: 1.87
+    Agility: 0.94
 
 - id: 2c3b082f-06a1-4e43-8c77-4cdc890e33ee
   name: Red Dragon
@@ -398,24 +398,24 @@
       weight: 2
 
   baseStats:
-    Health: 600
+    Health: 1778
     Energy: 70
-    Luck: 7
-    Intelligence: 15
-    Strength: 52
-    Vitality: 70
-    Resistance: 40
-    Agility: 8
+    Luck: 7.6
+    Intelligence: 16.3
+    Strength: 56.5
+    Vitality: 76
+    Resistance: 43.5
+    Agility: 8.7
 
   statsPerLevel:
-    Health: 16
+    Health: 47.42
     Energy: 3.5
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.9
-    Vitality: 1.2
-    Resistance: 1
-    Agility: 0.5
+    Luck: 0.32
+    Intelligence: 0.32
+    Strength: 0.98
+    Vitality: 1.3
+    Resistance: 1.09
+    Agility: 0.54
 
 - id: cc45a9e2-b148-4f89-8faa-2c894f7dd435
   name: Shadow Dragon
@@ -492,24 +492,24 @@
       weight: 2
 
   baseStats:
-    Health: 1320
+    Health: 2970
     Energy: 154
-    Luck: 15.4
-    Intelligence: 33
-    Strength: 114.4
-    Vitality: 154
-    Resistance: 88
-    Agility: 17.6
+    Luck: 12.7
+    Intelligence: 27.2
+    Strength: 94.4
+    Vitality: 127.1
+    Resistance: 72.6
+    Agility: 14.5
 
   statsPerLevel:
-    Health: 28.8
+    Health: 64.8
     Energy: 6.3
-    Luck: 0.54
-    Intelligence: 0.54
-    Strength: 1.62
-    Vitality: 2.16
-    Resistance: 1.8
-    Agility: 0.9
+    Luck: 0.45
+    Intelligence: 0.45
+    Strength: 1.34
+    Vitality: 1.78
+    Resistance: 1.49
+    Agility: 0.74
 
 - id: bb496ac7-2461-417d-bf40-0ad5106e358d
   name: Air Elemental
@@ -573,24 +573,24 @@
       weight: 2
 
   baseStats:
-    Health: 450
+    Health: 1166
     Energy: 90
-    Luck: 10
-    Intelligence: 20
-    Strength: 45
-    Vitality: 50
-    Resistance: 35
-    Agility: 18
+    Luck: 9.5
+    Intelligence: 19
+    Strength: 42.8
+    Vitality: 47.5
+    Resistance: 33.3
+    Agility: 17.1
 
   statsPerLevel:
-    Health: 14
+    Health: 36.29
     Energy: 4
-    Luck: 0.5
-    Intelligence: 0.4
-    Strength: 0.9
-    Vitality: 0.9
-    Resistance: 0.9
-    Agility: 0.9
+    Luck: 0.48
+    Intelligence: 0.38
+    Strength: 0.85
+    Vitality: 0.85
+    Resistance: 0.85
+    Agility: 0.85
 
 - id: 4e8bcc05-b933-4758-b39d-e655dbded0a3
   name: Fire Elemental
@@ -657,24 +657,24 @@
       weight: 2
 
   baseStats:
-    Health: 340
+    Health: 1008
     Energy: 150
-    Luck: 7
-    Intelligence: 58
-    Strength: 12
-    Vitality: 30
-    Resistance: 62
-    Agility: 12
+    Luck: 7.6
+    Intelligence: 63
+    Strength: 13
+    Vitality: 32.7
+    Resistance: 67.4
+    Agility: 13
 
   statsPerLevel:
-    Health: 13
+    Health: 38.53
     Energy: 5
-    Luck: 0.3
-    Intelligence: 1
-    Strength: 0.2
-    Vitality: 0.5
-    Resistance: 1.1
-    Agility: 0.6
+    Luck: 0.32
+    Intelligence: 1.09
+    Strength: 0.22
+    Vitality: 0.54
+    Resistance: 1.2
+    Agility: 0.66
 
 - id: 07833263-963b-40df-b845-8d3fbe5dd3b8
   name: Vorpal Elemental
@@ -740,24 +740,24 @@
       weight: 2
 
   baseStats:
-    Health: 340
+    Health: 867
     Energy: 150
-    Luck: 7
-    Intelligence: 58
-    Strength: 12
-    Vitality: 30
-    Resistance: 62
-    Agility: 12
+    Luck: 6.5
+    Intelligence: 54.2
+    Strength: 11.2
+    Vitality: 28.1
+    Resistance: 58
+    Agility: 11.2
 
   statsPerLevel:
-    Health: 13
+    Health: 33.15
     Energy: 5
-    Luck: 0.3
-    Intelligence: 1
-    Strength: 0.2
-    Vitality: 0.5
-    Resistance: 1.1
-    Agility: 0.6
+    Luck: 0.28
+    Intelligence: 0.94
+    Strength: 0.19
+    Vitality: 0.47
+    Resistance: 1.03
+    Agility: 0.56
 
 - id: 1c24dbc5-10b5-4e37-9429-fe8988f60963
   name: Water Elemental
@@ -821,24 +821,24 @@
       weight: 2
 
   baseStats:
-    Health: 340
+    Health: 1377
     Energy: 150
-    Luck: 7
-    Intelligence: 58
-    Strength: 12
-    Vitality: 30
-    Resistance: 62
-    Agility: 12
+    Luck: 10.4
+    Intelligence: 86.1
+    Strength: 17.8
+    Vitality: 44.6
+    Resistance: 92.1
+    Agility: 17.8
 
   statsPerLevel:
-    Health: 13
+    Health: 52.65
     Energy: 5
-    Luck: 0.3
-    Intelligence: 1
-    Strength: 0.2
-    Vitality: 0.5
-    Resistance: 1.1
-    Agility: 0.6
+    Luck: 0.45
+    Intelligence: 1.49
+    Strength: 0.3
+    Vitality: 0.74
+    Resistance: 1.63
+    Agility: 0.89
 
 - id: c073d50d-f24e-4f0d-9480-8915fa5c5725
   name: Fire Golem
@@ -905,24 +905,24 @@
       weight: 2
 
   baseStats:
-    Health: 700
+    Health: 2075
     Energy: 90
-    Luck: 6
-    Intelligence: 15
-    Strength: 35
-    Vitality: 85
-    Resistance: 60
-    Agility: 4
+    Luck: 6.6
+    Intelligence: 16.3
+    Strength: 38.1
+    Vitality: 92.4
+    Resistance: 65.2
+    Agility: 4.4
 
   statsPerLevel:
-    Health: 18
+    Health: 53.35
     Energy: 3
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.7
-    Vitality: 1.5
-    Resistance: 1.3
-    Agility: 0.2
+    Luck: 0.32
+    Intelligence: 0.32
+    Strength: 0.76
+    Vitality: 1.63
+    Resistance: 1.41
+    Agility: 0.22
 
 - id: 51349133-472c-4002-b504-97a754dd1b2f
   name: Metal Golem
@@ -994,23 +994,23 @@
       weight: 2
 
   baseStats:
-    Health: 700
+    Health: 1890
     Energy: 90
-    Luck: 6
-    Intelligence: 15
-    Strength: 35
-    Vitality: 85
-    Resistance: 60
+    Luck: 5.9
+    Intelligence: 14.9
+    Strength: 34.7
+    Vitality: 84.2
+    Resistance: 59.4
     Agility: 4
 
   statsPerLevel:
-    Health: 18
+    Health: 48.6
     Energy: 3
     Luck: 0.3
     Intelligence: 0.3
-    Strength: 0.7
-    Vitality: 1.5
-    Resistance: 1.3
+    Strength: 0.69
+    Vitality: 1.49
+    Resistance: 1.29
     Agility: 0.2
 
 - id: 585e997e-f48d-4bb3-9e93-4b445949d9fa
@@ -1078,24 +1078,24 @@
       weight: 2
 
   baseStats:
-    Health: 700
+    Health: 2310
     Energy: 90
-    Luck: 6
-    Intelligence: 15
-    Strength: 35
-    Vitality: 85
-    Resistance: 60
-    Agility: 4
+    Luck: 7.3
+    Intelligence: 18.2
+    Strength: 42.4
+    Vitality: 102.9
+    Resistance: 72.6
+    Agility: 4.8
 
   statsPerLevel:
-    Health: 18
+    Health: 59.4
     Energy: 3
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.7
-    Vitality: 1.5
-    Resistance: 1.3
-    Agility: 0.2
+    Luck: 0.36
+    Intelligence: 0.36
+    Strength: 0.85
+    Vitality: 1.82
+    Resistance: 1.57
+    Agility: 0.24
 
 - id: 171bde9a-f41f-402b-9b19-cf90bcd6a2d8
   name: Stone Golem
@@ -1170,24 +1170,24 @@
       weight: 2
 
   baseStats:
-    Health: 700
+    Health: 1785
     Energy: 90
-    Luck: 6
-    Intelligence: 15
-    Strength: 35
-    Vitality: 85
-    Resistance: 60
-    Agility: 4
+    Luck: 5.6
+    Intelligence: 14
+    Strength: 32.7
+    Vitality: 79.5
+    Resistance: 56.1
+    Agility: 3.7
 
   statsPerLevel:
-    Health: 18
+    Health: 45.9
     Energy: 3
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.7
-    Vitality: 1.5
-    Resistance: 1.3
-    Agility: 0.2
+    Luck: 0.28
+    Intelligence: 0.28
+    Strength: 0.65
+    Vitality: 1.4
+    Resistance: 1.22
+    Agility: 0.19
 
 - id: 62ca65ce-823f-423d-a9b9-fcb97472c627
   name: Minotaur
@@ -1260,24 +1260,24 @@
       weight: 2
 
   baseStats:
-    Health: 1320
+    Health: 1188
     Energy: 154
-    Luck: 15.4
-    Intelligence: 33
-    Strength: 114.4
-    Vitality: 154
-    Resistance: 88
-    Agility: 17.6
+    Luck: 5.1
+    Intelligence: 10.9
+    Strength: 37.8
+    Vitality: 50.8
+    Resistance: 29
+    Agility: 5.8
 
   statsPerLevel:
-    Health: 28.8
+    Health: 25.92
     Energy: 6.3
-    Luck: 0.54
-    Intelligence: 0.54
-    Strength: 1.62
-    Vitality: 2.16
-    Resistance: 1.8
-    Agility: 0.9
+    Luck: 0.18
+    Intelligence: 0.18
+    Strength: 0.53
+    Vitality: 0.71
+    Resistance: 0.59
+    Agility: 0.3
 
 - id: 972b5db8-42cc-4bf5-876e-efd825bfea00
   name: Mummy
@@ -1344,24 +1344,24 @@
       weight: 2
 
   baseStats:
-    Health: 700
+    Health: 2625
     Energy: 90
-    Luck: 6
-    Intelligence: 15
-    Strength: 35
-    Vitality: 85
-    Resistance: 60
-    Agility: 4
+    Luck: 8.3
+    Intelligence: 20.6
+    Strength: 48.1
+    Vitality: 116.9
+    Resistance: 82.5
+    Agility: 5.5
 
   statsPerLevel:
-    Health: 18
+    Health: 67.5
     Energy: 3
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.7
-    Vitality: 1.5
-    Resistance: 1.3
-    Agility: 0.2
+    Luck: 0.41
+    Intelligence: 0.41
+    Strength: 0.96
+    Vitality: 2.06
+    Resistance: 1.79
+    Agility: 0.28
 
 - id: 599f4591-816a-4660-afbe-344cf52fec80
   name: Paladin
@@ -1430,24 +1430,24 @@
       weight: 2
 
   baseStats:
-    Health: 700
+    Health: 2310
     Energy: 90
-    Luck: 6
-    Intelligence: 15
-    Strength: 35
-    Vitality: 85
-    Resistance: 60
-    Agility: 4
+    Luck: 7.3
+    Intelligence: 18.2
+    Strength: 42.4
+    Vitality: 102.9
+    Resistance: 72.6
+    Agility: 4.8
 
   statsPerLevel:
-    Health: 18
+    Health: 59.4
     Energy: 3
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.7
-    Vitality: 1.5
-    Resistance: 1.3
-    Agility: 0.2
+    Luck: 0.36
+    Intelligence: 0.36
+    Strength: 0.85
+    Vitality: 1.82
+    Resistance: 1.57
+    Agility: 0.24
 
 - id: 551fcc73-f6ae-4bc4-8056-d8841c2a461f
   name: Skeleton Mage
@@ -1518,24 +1518,24 @@
       weight: 2
 
   baseStats:
-    Health: 340
+    Health: 1028
     Energy: 150
-    Luck: 7
-    Intelligence: 58
-    Strength: 12
-    Vitality: 30
-    Resistance: 62
-    Agility: 12
+    Luck: 7.8
+    Intelligence: 64.3
+    Strength: 13.3
+    Vitality: 33.3
+    Resistance: 68.7
+    Agility: 13.3
 
   statsPerLevel:
-    Health: 13
+    Health: 39.31
     Energy: 5
-    Luck: 0.3
-    Intelligence: 1
-    Strength: 0.2
-    Vitality: 0.5
-    Resistance: 1.1
-    Agility: 0.6
+    Luck: 0.34
+    Intelligence: 1.11
+    Strength: 0.22
+    Vitality: 0.56
+    Resistance: 1.22
+    Agility: 0.66
 
 - id: 46664572-05eb-4a6e-9dfb-1e9dd6f46682
   name: Skeleton Warrior
@@ -1601,24 +1601,24 @@
       weight: 2
 
   baseStats:
-    Health: 450
+    Health: 1361
     Energy: 90
-    Luck: 10
-    Intelligence: 20
-    Strength: 45
-    Vitality: 50
-    Resistance: 35
-    Agility: 18
+    Luck: 11.1
+    Intelligence: 22.2
+    Strength: 49.9
+    Vitality: 55.5
+    Resistance: 38.8
+    Agility: 20
 
   statsPerLevel:
-    Health: 14
+    Health: 42.34
     Energy: 4
-    Luck: 0.5
-    Intelligence: 0.4
-    Strength: 0.9
-    Vitality: 0.9
-    Resistance: 0.9
-    Agility: 0.9
+    Luck: 0.56
+    Intelligence: 0.44
+    Strength: 1
+    Vitality: 1
+    Resistance: 1
+    Agility: 1
 
 - id: 9830b07b-dc98-4898-baa9-54db206c6e10
   name: Valkyrie
@@ -1681,24 +1681,24 @@
       weight: 2
 
   baseStats:
-    Health: 450
+    Health: 1485
     Energy: 90
-    Luck: 10
-    Intelligence: 20
-    Strength: 45
-    Vitality: 50
-    Resistance: 35
-    Agility: 18
+    Luck: 12.1
+    Intelligence: 24.2
+    Strength: 54.5
+    Vitality: 60.5
+    Resistance: 42.4
+    Agility: 21.8
 
   statsPerLevel:
-    Health: 14
+    Health: 46.2
     Energy: 4
-    Luck: 0.5
-    Intelligence: 0.4
-    Strength: 0.9
-    Vitality: 0.9
-    Resistance: 0.9
-    Agility: 0.9
+    Luck: 0.61
+    Intelligence: 0.48
+    Strength: 1.09
+    Vitality: 1.09
+    Resistance: 1.09
+    Agility: 1.09
 
 - id: 01803153-2d54-492b-830c-8e48ca3f615d
   name: Vampire Lord
@@ -1776,24 +1776,24 @@
       weight: 2
 
   baseStats:
-    Health: 748
+    Health: 2020
     Energy: 330
-    Luck: 15.4
-    Intelligence: 127.6
-    Strength: 26.4
-    Vitality: 66
-    Resistance: 136.4
-    Agility: 26.4
+    Luck: 15.2
+    Intelligence: 126.3
+    Strength: 26.1
+    Vitality: 65.3
+    Resistance: 135
+    Agility: 26.1
 
   statsPerLevel:
-    Health: 23.4
+    Health: 63.18
     Energy: 9
-    Luck: 0.54
-    Intelligence: 1.8
+    Luck: 0.53
+    Intelligence: 1.78
     Strength: 0.36
-    Vitality: 0.9
-    Resistance: 1.98
-    Agility: 1.08
+    Vitality: 0.89
+    Resistance: 1.96
+    Agility: 1.07
 
 - id: d9881a76-87f4-4b93-aabd-ceeca66ab83a
   name: Giant Worm
@@ -1856,24 +1856,24 @@
       weight: 2
 
   baseStats:
-    Health: 600
+    Health: 1980
     Energy: 70
-    Luck: 7
-    Intelligence: 15
-    Strength: 52
-    Vitality: 70
-    Resistance: 40
-    Agility: 8
+    Luck: 8.5
+    Intelligence: 18.2
+    Strength: 62.9
+    Vitality: 84.7
+    Resistance: 48.4
+    Agility: 9.7
 
   statsPerLevel:
-    Health: 16
+    Health: 52.8
     Energy: 3.5
-    Luck: 0.3
-    Intelligence: 0.3
-    Strength: 0.9
-    Vitality: 1.2
-    Resistance: 1
-    Agility: 0.5
+    Luck: 0.36
+    Intelligence: 0.36
+    Strength: 1.09
+    Vitality: 1.45
+    Resistance: 1.21
+    Agility: 0.61
 
 - id: 217f2b2a-24b7-4e7d-adf9-64196e6d8e66
   name: Fel Remnant
@@ -1943,24 +1943,24 @@
       weight: 2
 
   baseStats:
-    Health: 450
+    Health: 1282
     Energy: 150
-    Luck: 7
-    Intelligence: 60
-    Strength: 15
-    Vitality: 35
-    Resistance: 70
-    Agility: 10
+    Luck: 7.3
+    Intelligence: 62.7
+    Strength: 15.7
+    Vitality: 36.6
+    Resistance: 73.1
+    Agility: 10.5
 
   statsPerLevel:
-    Health: 16
+    Health: 45.6
     Energy: 5
-    Luck: 0.3
-    Intelligence: 1.2
-    Strength: 0.3
-    Vitality: 0.9
-    Resistance: 1.3
-    Agility: 0.4
+    Luck: 0.31
+    Intelligence: 1.25
+    Strength: 0.31
+    Vitality: 0.94
+    Resistance: 1.36
+    Agility: 0.42
 
 - id: 978d8caa-9768-4db3-a041-cf6cee619103
   name: Sulphros
