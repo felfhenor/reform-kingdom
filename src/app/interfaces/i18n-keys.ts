@@ -318,6 +318,7 @@ export type I18nKey =
   | 'enum.adventureLogKind.Miscellaneous'
   | 'enum.adventureLogKind.Raid'
   | 'enum.adventureLogKind.Travel'
+  | 'enum.adventureLogKind.Worker'
   | 'enum.affixPosition.Prefix'
   | 'enum.affixPosition.Suffix'
   | 'enum.desktopNotificationKind.Achievements'

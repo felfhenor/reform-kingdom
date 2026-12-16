@@ -257,7 +257,7 @@ function logWorkerCraft(
 
   if (delivered === 0) {
     categoryMessageLog(
-      'Craft',
+      'Worker',
       t('workerCrafting.workerCrafting'),
       t('workerCrafting.failedToCraft', {
         name: contentName(worker),
@@ -268,7 +268,7 @@ function logWorkerCraft(
   }
 
   categoryMessageLog(
-    'Craft',
+    'Worker',
     t('workerCrafting.workerCrafting'),
     t('workerCrafting.crafted', {
       name: contentName(worker),

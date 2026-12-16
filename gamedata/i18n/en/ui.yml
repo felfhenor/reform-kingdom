@@ -489,6 +489,7 @@ enum:
     Travel: Travel
     Gather: Gather
     Craft: Craft
+    Worker: Worker
     Raid: Raid
     Achievement: Achievement
     Miscellaneous: Miscellaneous

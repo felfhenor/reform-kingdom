@@ -80,7 +80,7 @@ export async function workerAssignCraft(
   const recipeName = contentNameById(recipeId);
   if (workerName && recipeName) {
     categoryMessageLog(
-      'Craft',
+      'Worker',
       t('workerCrafting.workerCrafting'),
       t('workerCrafting.wasAssignedToCraft', { workerName, recipeName }),
     );

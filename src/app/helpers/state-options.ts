@@ -63,6 +63,7 @@ export function defaultOptions(): GameOptions {
       Travel: true,
       Gather: true,
       Craft: true,
+      Worker: true,
       Raid: true,
       Achievement: true,
       Miscellaneous: true,

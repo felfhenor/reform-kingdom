@@ -174,6 +174,7 @@ const ADVENTURE_LOG_KINDS: Record<AdventureLogEntryKind, true> = {
   Travel: true,
   Gather: true,
   Craft: true,
+  Worker: true,
   Raid: true,
   Achievement: true,
   Miscellaneous: true,

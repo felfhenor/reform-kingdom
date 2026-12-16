@@ -85,7 +85,7 @@ function kingdomWorkerLogReturn(
   if (!worker || !item) return;
 
   categoryMessageLog(
-    'Gather',
+    'Worker',
     t('workerTripKingdom.workerResources'),
     t('workerTripKingdom.returnedWith', {
       name: contentName(worker),

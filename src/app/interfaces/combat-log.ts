@@ -6,6 +6,7 @@ export type AdventureLogEntryKind =
   | 'Travel'
   | 'Gather'
   | 'Craft'
+  | 'Worker'
   | 'Raid'
   | 'Achievement'
   | 'Miscellaneous';
