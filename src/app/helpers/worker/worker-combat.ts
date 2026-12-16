@@ -15,6 +15,7 @@ import { isWorldNodeFought } from '@helpers/kingdom/bestiary';
 import { workerStatsForLevel } from '@helpers/worker/worker-progression';
 import { worldNodeMonsterDropTable } from '@helpers/world-node/world-node-monster-drops';
 import {
+  isWorldNodeSpent,
   worldNodeByName,
   worldNodeEncounter,
 } from '@helpers/world-node/world-nodes';
@@ -43,7 +44,8 @@ export function isWorkerCombatNode(nodeName: string): boolean {
   const entry = worldNodeByName(nodeName);
   return (
     entry?.nodeData.type === 'ExploreNode' &&
-    !worldNodeEncounter(entry)?.manualCombat
+    !worldNodeEncounter(entry)?.manualCombat &&
+    !isWorldNodeSpent(entry)
   );
 }
 

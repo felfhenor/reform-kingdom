@@ -116,6 +116,8 @@
   levelRange:
     min: 67
     max: 70
+  unfightableOnceCollectibleIdsFound:
+    - Memory of the Forgetter
 
   fights:
     - monsters:

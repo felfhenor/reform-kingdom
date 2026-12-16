@@ -45,6 +45,8 @@ export function ensureEncounter(
     levelRange: encounter.levelRange ?? { min: 1, max: 1 },
     alwaysGivesFullXp: encounter.alwaysGivesFullXp ?? false,
     manualCombat: encounter.manualCombat ?? false,
+    unfightableOnceCollectibleIdsFound:
+      encounter.unfightableOnceCollectibleIdsFound ?? [],
     fights: ensureArray(encounter.fights, ensureEncounterFight),
     completionRewards: ensureArray(
       encounter.completionRewards,

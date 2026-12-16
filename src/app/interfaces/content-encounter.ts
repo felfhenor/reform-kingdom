@@ -1,3 +1,4 @@
+import type { CollectibleId } from '@interfaces/content-collectible';
 import type { MonsterId } from '@interfaces/content-monster';
 import type { DroppedReward } from '@interfaces/droppable';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
@@ -40,6 +41,9 @@ export type EncounterContent = IsContentItem &
 
     // Always fought by hand, for every player, and never by Decree, Colosseum, workers or intimidation.
     manualCombat: boolean;
+
+    // Once every listed collectible is found, the node can't be fought again and shows as forgotten.
+    unfightableOnceCollectibleIdsFound: CollectibleId[];
 
     fights: EncounterFight[];
 

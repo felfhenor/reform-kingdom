@@ -97,7 +97,6 @@ export type I18nKey =
   | 'cardStatusWorkerLevelup.needGold'
   | 'cardStatusWorkerLevelup.readyToLevelUp'
   | 'cardVictory.felIsDefeatedAnd'
-  | 'cardVictory.felIsnTDone'
   | 'cardVictory.keepPlaying'
   | 'cardVictory.thankYouForPlaying'
   | 'cardVictory.theKingdomRemembers'

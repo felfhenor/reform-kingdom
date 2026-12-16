@@ -11,7 +11,7 @@ import { isWorldMapVisited } from '@helpers/world-node/world-map-discovery';
 import { isWorldNodeDiscovered } from '@helpers/world-node/world-node-discovery';
 import {
   isWorldNodeNameRemoved,
-  isWorldNodeTypeRemoved,
+  isWorldNodeRemoved,
   isWorldNodeVisible,
   worldNodeByName,
 } from '@helpers/world-node/world-nodes';
@@ -36,8 +36,7 @@ export function isRumorSubjectFound(subject: RumorSubject): boolean {
       // A node removed this run can't be found, so its rumor is spent like a missing one.
       const entry = worldNodeByName(subject.nodeName);
       return entry
-        ? isWorldNodeVisible(entry) ||
-            isWorldNodeTypeRemoved(entry.nodeData.type)
+        ? isWorldNodeVisible(entry) || isWorldNodeRemoved(entry)
         : false;
     }
     case 'Collectible':

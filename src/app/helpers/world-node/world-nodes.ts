@@ -257,6 +257,17 @@ export function isWorldNodeTypeRemoved(type: string): boolean {
   return !!globalEffectSumsState().removedWorldNodeTypes[type as WorldNodeType];
 }
 
+export function isWorldNodeSpent(entry: WorldNodeEntry): boolean {
+  const ids =
+    worldNodeEncounter(entry)?.unfightableOnceCollectibleIdsFound ?? [];
+  return ids.length > 0 && ids.every(isCollectibleDiscovered);
+}
+
+export function isWorldNodeRemoved(entry: WorldNodeEntry): boolean {
+  return isWorldNodeTypeRemoved(entry.nodeData.type) || isWorldNodeSpent(entry);
+}
+
+// Type-only: a spent node already paid out, so its rewards and tasks still count this run.
 export function isWorldNodeNameRemoved(nodeName: string): boolean {
   const entry = worldNodeByName(nodeName);
   return !!entry && isWorldNodeTypeRemoved(entry.nodeData.type);
@@ -283,20 +294,14 @@ function isWorldNodeContentGateMet(entry: WorldNodeEntry): boolean {
   );
 }
 
-// Nodes with no gate are always met; gated nodes need every listed collectible found. A node type removed for the run never is.
+// Nodes with no gate are always met; gated nodes need every listed collectible found. A removed node never is.
 export function isWorldNodeCollectibleGateMet(entry: WorldNodeEntry): boolean {
-  return (
-    !isWorldNodeTypeRemoved(entry.nodeData.type) &&
-    isWorldNodeContentGateMet(entry)
-  );
+  return !isWorldNodeRemoved(entry) && isWorldNodeContentGateMet(entry);
 }
 
 // Removed this run but otherwise there, so the map still draws it as scenery.
 export function isWorldNodeForgotten(entry: WorldNodeEntry): boolean {
-  return (
-    isWorldNodeTypeRemoved(entry.nodeData.type) &&
-    isWorldNodeContentGateMet(entry)
-  );
+  return isWorldNodeRemoved(entry) && isWorldNodeContentGateMet(entry);
 }
 
 // Gates the map label/cursor and auto-mode targeting; non-hidden nodes are always visible.
@@ -310,13 +315,18 @@ export function worldNodeDisplayName(nodeName: string): string {
   const entry = worldNodeByName(nodeName);
   if (!entry) return nodeNameText(nodeName);
 
-  return isWorldNodeVisible(entry) ? nodeNameText(nodeName) : '???';
+  return isWorldNodeNameKnown(entry) ? nodeNameText(nodeName) : '???';
+}
+
+// A spent node was cleared to spend it, so its name stays known.
+function isWorldNodeNameKnown(entry: WorldNodeEntry): boolean {
+  return isWorldNodeVisible(entry) || isWorldNodeSpent(entry);
 }
 
 // Points at the region instead of '???', so a player knows which map to search.
 export function worldNodeLocationHint(nodeName: string): string {
   const entry = worldNodeByName(nodeName);
-  if (!entry || isWorldNodeVisible(entry)) return nodeNameText(nodeName);
+  if (!entry || isWorldNodeNameKnown(entry)) return nodeNameText(nodeName);
   if (!isWorldMapVisited(entry.mapName)) return t('worldNodes.unvisitedRegion');
 
   return t('worldNodes.somewhereIn', {

@@ -5,8 +5,10 @@ import { ensureRegion } from '@helpers/content/ensure-region';
 import { applyCollectibleGrant } from '@helpers/item/collectibles';
 import {
   isWorldNodeCollectibleGateMet,
+  isWorldNodeForgotten,
   isWorldNodeHidden,
   isWorldNodeMapVisited,
+  isWorldNodeNameRemoved,
   isWorldNodeVisible,
   worldNodeDisplayName,
   worldNodeDisplayNameWithRegion,
@@ -229,6 +231,33 @@ describe('encounter-backed node accessors', () => {
       found({ collectibles });
 
       expect(isWorldNodeCollectibleGateMet(buildEntry())).toBe(met);
+    });
+
+    it.each([
+      [
+        'keeps a one-time encounter open until its collectibles are found',
+        { collectibles: ['Memory'], open: true },
+      ],
+      [
+        'closes a one-time encounter but keeps its name and rewards once they are found',
+        { collectibles: ['Memory', 'Relic'], open: false },
+      ],
+    ])('%s', (_title, { collectibles, open }) => {
+      seedContent([
+        buildEncounter({
+          unfightableOnceCollectibleIdsFound: [
+            'Memory',
+            'Relic',
+          ] as CollectibleId[],
+        }),
+      ]);
+      found({ collectibles });
+      const entry = buildEntry();
+
+      expect(isWorldNodeCollectibleGateMet(entry)).toBe(open);
+      expect(isWorldNodeForgotten(entry)).toBe(!open);
+      expect(isWorldNodeNameRemoved('Forest Ruins')).toBe(false);
+      expect(worldNodeDisplayName('Forest Ruins')).toBe('Forest Ruins');
     });
 
     it('hides an edict reward exchange until the run has cleared one of its edicts', () => {
