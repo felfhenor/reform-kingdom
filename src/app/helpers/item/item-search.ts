@@ -4,6 +4,7 @@ import {
   ElementResistanceDimension,
   MonsterTypeDimension,
   StatDimension,
+  StatShorthand,
   StatusEffectTagDimension,
 } from '@helpers/hero/stat-dimension';
 import { enumLabel } from '@helpers/i18n/i18n';
@@ -25,6 +26,11 @@ function nonZeroLabels<K extends string>(
 function previewBlockLabels(preview: ItemPreviewDisplay): string[] {
   return [
     ...nonZeroLabels(StatDimension, preview.stats, preview.bonusStats),
+    ...nonZeroLabels(
+      { ...StatDimension, label: StatShorthand },
+      preview.stats,
+      preview.bonusStats,
+    ),
     ...nonZeroLabels(
       StatusEffectTagDimension,
       preview.resistances,

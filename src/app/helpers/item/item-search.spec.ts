@@ -1,5 +1,6 @@
 import { ensureItem } from '@helpers/content/ensure-item';
 import { defaultStats } from '@helpers/defaults';
+import { StatShorthand } from '@helpers/hero/stat-dimension';
 import { itemPreviewDisplay } from '@helpers/item/item-preview';
 import {
   filterBySearchWords,
@@ -17,13 +18,20 @@ const ore = ensureItem({
 });
 
 describe('itemPreviewSearchTerms', () => {
-  it('includes name, description, rarity and non-zero stat labels', () => {
+  it('includes name, description, rarity and non-zero stat labels and shorthands', () => {
     const terms = itemPreviewSearchTerms(itemPreviewDisplay('item', ore));
 
     expect(terms).toEqual(
-      expect.arrayContaining(['Copper Ore', 'Shiny.', 'Uncommon', 'Strength']),
+      expect.arrayContaining([
+        'Copper Ore',
+        'Shiny.',
+        'Uncommon',
+        'Strength',
+        StatShorthand.Strength,
+      ]),
     );
     expect(terms).not.toContain('Intelligence');
+    expect(terms).not.toContain(StatShorthand.Intelligence);
   });
 });
 
