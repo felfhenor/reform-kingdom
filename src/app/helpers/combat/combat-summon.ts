@@ -4,6 +4,8 @@ import {
   combatantFromMonster,
 } from '@helpers/combat/combat-create';
 import { getEntry } from '@helpers/content/content';
+import { rngChoice } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type { Combat, Combatant, MonsterContent } from '@interfaces';
 
 export function combatantHasLivingSummon(
@@ -13,6 +15,12 @@ export function combatantHasLivingSummon(
   return [...combat.guardians, ...combat.helpers].some(
     (c) => c.summonerId === combatant.id && !combatantIsDead(c),
   );
+}
+
+export function combatSummonPick(monsterIds: string[]): string | undefined {
+  return monsterIds.length === 0
+    ? undefined
+    : rngChoice(monsterIds, rngRun('combat'));
 }
 
 // Replaces any previous summon of this summoner; hero-side summons join the helpers.

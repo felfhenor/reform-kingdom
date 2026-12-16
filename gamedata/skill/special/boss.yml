@@ -231,5 +231,6 @@
         - behavior: IfNoSummon
       damageScaling: {}
       statusEffects: []
-      summonMonsterId: Hawk
+      summonMonsterIds:
+        - Hawk
       combatMessage: '**{{ combatant.name }}** calls down **{{ summon.name }}**!'

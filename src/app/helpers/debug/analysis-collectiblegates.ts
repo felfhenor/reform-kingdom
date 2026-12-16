@@ -13,6 +13,7 @@ import type {
   CollectibleContent,
   CollectibleGateContent,
   CollectibleId,
+  HappeningContent,
 } from '@interfaces';
 import { uniq } from 'es-toolkit/compat';
 
@@ -24,7 +25,12 @@ function requiredCollectibleProblem(
   if (collectible.unobtainable) return `"${collectible.name}" is unobtainable`;
   const source = getCollectibleSource(collectibleId);
   if (!source) return `"${collectible.name}" has no source`;
-  if (source.type === 'node' && !worldNodeByName(source.name)) {
+  // A happening spawns on its maps' event slots, so it has no node of its own.
+  if (
+    source.type === 'node' &&
+    !worldNodeByName(source.name) &&
+    getEntry<HappeningContent>(source.name)?.__type !== 'happening'
+  ) {
     return `"${collectible.name}" drops from "${source.name}", which is not placed on any map`;
   }
   return undefined;

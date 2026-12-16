@@ -4,7 +4,7 @@ import type { EdictId, EdictKind } from '@interfaces/content-edict';
 import type { JobId } from '@interfaces/content-job';
 import type { MonsterId } from '@interfaces/content-monster';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
-import type { HasDescription } from '@interfaces/traits';
+import type { HasDescription, HasPostFel } from '@interfaces/traits';
 
 export type AchievementId = Branded<string, 'AchievementId'>;
 
@@ -105,6 +105,7 @@ export type AchievementCondition =
 
 export type AchievementContent = IsContentItem &
   HasDescription &
+  HasPostFel &
   HasSprite & {
     id: AchievementId;
     __type: 'achievement';

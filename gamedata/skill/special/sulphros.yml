@@ -1,0 +1,58 @@
+- id: f500a284-cb81-444e-a883-ee3a81efcc70
+  name: Pronounce Doom
+  family: Pronounce Doom
+  description: Mark one enemy with Doom. After 3 turns, that creature will definitely perish.
+
+  rarity: Legendary
+  postFel: true
+  sprite: '0104'
+
+  epCost: 30
+  usesPerCombat: -1
+
+  techniques:
+    - attributes: [NeverMisses, Debuff]
+      elements: []
+      targets: 1
+      targetType: Enemies
+      targetBehaviors:
+        - behavior: NotZeroHealth
+        - behavior: IfNoSideStatusEffect
+          statusEffectId: Doom
+      damageScaling: {}
+      statusEffects:
+        - statusEffectId: Doom
+          chance: 100
+          duration: 3
+      combatMessage: '**{{ combatant.name }}** pronounces doom upon **{{ target.name }}**.'
+
+- id: f49c3ab1-dee3-4b0f-94fa-7cc9e6bb4051
+  name: Call the Faithful
+  family: Call the Faithful
+  description: Call one of the Devourer's faithful to fight alongside.
+
+  rarity: Legendary
+  postFel: true
+  sprite: '0103'
+
+  epCost: 20
+  usesPerCombat: -1
+  cooldown: 4
+
+  techniques:
+    - attributes: [NeverMisses]
+      elements: []
+      targets: 1
+      targetType: Self
+      targetBehaviors:
+        - behavior: NotZeroHealth
+      damageScaling: {}
+      statusEffects: []
+      summonLabel: Ally of Sulphros
+      summonMonsterIds:
+        - Sulphros Cultist
+        - Fire Elemental
+        - Fire Golem
+        - Red Dragon
+        - Shadow Dragon
+      combatMessage: '**{{ combatant.name }}** calls **{{ summon.name }}** out of the brimstone!'

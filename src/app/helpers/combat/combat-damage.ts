@@ -25,7 +25,10 @@ import {
   combatMessageLog,
 } from '@helpers/combat/combat-log';
 import { combatTryApplyTechniqueStatusEffect } from '@helpers/combat/combat-statuseffects-technique';
-import { combatSummonMonster } from '@helpers/combat/combat-summon';
+import {
+  combatSummonMonster,
+  combatSummonPick,
+} from '@helpers/combat/combat-summon';
 import { getEntry } from '@helpers/content/content';
 import { luckRollSucceeds } from '@helpers/hero/luck';
 import {
@@ -227,8 +230,9 @@ function combatTechniqueHit(
     if (bearer && share > 0) bulwark = { bearer, share };
   }
 
-  const summon = technique.summonMonsterId
-    ? combatSummonMonster(combat, combatant, technique.summonMonsterId)
+  const summonId = combatSummonPick(technique.summonMonsterIds ?? []);
+  const summon = summonId
+    ? combatSummonMonster(combat, combatant, summonId)
     : undefined;
 
   return {

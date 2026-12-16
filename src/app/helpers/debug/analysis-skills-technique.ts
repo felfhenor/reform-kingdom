@@ -348,9 +348,12 @@ export function statusEffectDamageTextIssues(
 }
 
 function summonIssues(t: Technique): AnalysisIssue[] {
-  if (!t.summonMonsterId) return [];
-  if (getEntry(t.summonMonsterId)?.__type !== 'monster') {
-    return [analysisFail(`summons unknown monster "${t.summonMonsterId}".`)];
+  const ids = t.summonMonsterIds ?? [];
+  if (ids.length === 0) return [];
+  const unknown = ids.find((id) => getEntry(id)?.__type !== 'monster');
+  if (unknown) return [analysisFail(`summons unknown monster "${unknown}".`)];
+  if (ids.length > 1 && !t.summonLabel) {
+    return [analysisFail('summons from a pool but has no summonLabel.')];
   }
   if (t.targetType !== 'Self') {
     return [analysisWarn('summons but does not target Self.')];

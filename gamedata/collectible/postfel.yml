@@ -76,8 +76,22 @@
   sprite: '0129'
 
 - id: 5dfa7b82-b0c9-49d7-a385-ed71b20f5218
-  name: Sulfur-touched Map
+  name: Sulphur-touched Map
   rarity: Legendary
   description: A hazy, aged map drawn by the legendary explorer, Culcula. It smells rotten.
   postFel: true
   sprite: '0130'
+
+- id: cf262310-60d0-4ae1-877d-06a640ea3d0d
+  name: Fel Stone
+  rarity: Legendary
+  description: A stone containing all that Fel left behind. The Founder has seen it blessed by the world.
+  postFel: true
+  sprite: '0132'
+
+- id: 7b063a08-0393-46a2-bb7f-cacd61ec761c
+  name: Ashes of Sulphros
+  rarity: Legendary
+  description: Ashes that glow with the warmth of the Devourer. This is all that's left of it.
+  postFel: true
+  sprite: '0133'

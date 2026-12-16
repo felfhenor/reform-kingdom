@@ -73,6 +73,7 @@ export function ensureAchievement(
     description: achievement.description ?? 'UNKNOWN',
     sprite: achievement.sprite ?? '0000',
     steamId: achievement.steamId ?? '',
+    postFel: achievement.postFel ?? false,
     hidden: achievement.hidden ?? false,
     hideProgress: achievement.hideProgress ?? false,
     condition: ensureAchievementCondition(achievement.condition),

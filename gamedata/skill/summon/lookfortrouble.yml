@@ -20,7 +20,8 @@
         - behavior: IfNoSummon
       damageScaling: {}
       statusEffects: []
-      summonMonsterId: Goblin
+      summonMonsterIds:
+        - Goblin
       combatMessage: '**{{ combatant.name }}** goes looking for trouble and finds **{{ summon.name }}**!'
 
 - id: d79b1ccb-0420-462d-918b-938a7d8cba16
@@ -45,5 +46,6 @@
         - behavior: IfNoSummon
       damageScaling: {}
       statusEffects: []
-      summonMonsterId: Akroki Vanguard
+      summonMonsterIds:
+        - Akroki Vanguard
       combatMessage: '**{{ combatant.name }}** goes looking for trouble and finds **{{ summon.name }}**!'

@@ -1,3 +1,4 @@
+import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import { ensureStatusEffect } from '@helpers/content/ensure-statuseffect';
 import { defaultAffinities, defaultStats } from '@helpers/defaults';
@@ -12,6 +13,7 @@ import type {
   Combatant,
   EquipmentSkillContent,
   EquipmentSkillContentTechnique,
+  MonsterId,
   StatBlock,
   StatusEffectId,
 } from '@interfaces';
@@ -210,6 +212,32 @@ describe('skillTechniqueTargeting', () => {
 });
 
 describe('skillTechniquePreviews', () => {
+  it.each([
+    [
+      'names the monster of a one-monster summon',
+      { summonMonsterIds: ['wolf'], summonLabel: 'Pack' },
+      'Wolf',
+    ],
+    [
+      'shows the label for a summon pool',
+      { summonMonsterIds: ['wolf', 'bear'], summonLabel: 'Pack' },
+      'Pack',
+    ],
+  ])('%s', (_title, summon, expected) => {
+    seedContent([
+      ensureMonster({ id: 'wolf' as MonsterId, name: 'Wolf' }),
+      ensureMonster({ id: 'bear' as MonsterId, name: 'Bear' }),
+    ]);
+    const skill = buildSkill({
+      techniques: [{ ...buildTechnique({ attributes: [] }), ...summon }],
+    });
+
+    expect(skillTechniquePreviews(buildCombatant(), skill)[0]).toMatchObject({
+      kind: 'Summon',
+      summonName: expected,
+    });
+  });
+
   it('shows technique accuracy, but 100 when NeverMisses overrides it', () => {
     const skill = buildSkill({
       techniques: [

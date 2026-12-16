@@ -20,5 +20,6 @@
         - behavior: IfNoSummon
       damageScaling: {}
       statusEffects: []
-      summonMonsterId: Earth Elemental
+      summonMonsterIds:
+        - Earth Elemental
       combatMessage: '**{{ combatant.name }}** raises **{{ summon.name }}** from the ground!'

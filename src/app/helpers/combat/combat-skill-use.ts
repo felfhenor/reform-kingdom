@@ -144,7 +144,7 @@ export function combatantUseSkill(
       combatAnalyzeTarget(combat, combatant, target, tech);
 
       const shouldApplyAgain =
-        !tech.summonMonsterId &&
+        (tech.summonMonsterIds ?? []).length === 0 &&
         combatCombatantCombatStatSucceedsChance(
           combatant,
           'skillStrikeAgainChance',

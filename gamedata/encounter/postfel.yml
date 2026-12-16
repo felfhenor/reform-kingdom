@@ -3,7 +3,7 @@
   description: A templar monastery forgotten since the Sundering. Now, the cultists of Sulphros have taken it over.
   background: ruins-stone
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 75
     max: 78
@@ -40,7 +40,7 @@
   description: A burial mound swallowed by the mire. The mud preserves the mummies well past their expiration.
   background: swamp-roots
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 76
     max: 79
@@ -73,7 +73,7 @@
   description: A sealed crypt containing a forgotten race. They sleep in the finest elven wood coffins.
   background: cave-shrine
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 85
     max: 85
@@ -81,13 +81,13 @@
   fights:
     - monsters:
         - monsterId: Mummy
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
         - monsterId: Mummy
 
     - monsters:
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
         - monsterId: Vampire Lord
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
 
   completionRewards:
     - collectibleId: Relic of the Vampiric Crypt
@@ -106,7 +106,7 @@
   description: Shifting ruins under the sand, hollowed out and crystallized by fire beetles.
   background: desert-ruins
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 78
     max: 81
@@ -147,7 +147,7 @@
   description: A walled maze of stone golems, ruled by a sizable minotaur that wanders endlessly in search of something unknown.
   background: ruins-brick
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 86
     max: 86
@@ -179,7 +179,7 @@
   description: A bone pit where the dead forgot to stay dead. They move like humans, just a little more fragile.
   background: arena-graveyard
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 79
     max: 82
@@ -190,13 +190,13 @@
         - monsterId: Skeleton Mage
 
     - monsters:
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
         - monsterId: Skeleton Warrior
 
     - monsters:
         - monsterId: Skeleton Warrior
         - monsterId: Skeleton Mage
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
 
   completionRewards:
     - collectibleId: Relic of the Restless Ossuary
@@ -212,7 +212,7 @@
   description: A hollow cave where wind and water meet, and green dragons make their stay.
   background: forest-magic
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 81
     max: 84
@@ -253,7 +253,7 @@
   description: A ring of runestones under the watch of an adjudicator.
   background: forest-runestones
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 87
     max: 87
@@ -290,7 +290,7 @@
   description: A town that burned and never stopped burning. The dangers within were forgotten, but the blazes never were.
   background: lava-falls
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 83
     max: 86
@@ -326,7 +326,7 @@
   description: An iced-over foundry whose metal golems still try to do their duty. No one knows which of the Zelks made them, but everyone has their suspicions.
   background: arena-snow
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 85
     max: 88
@@ -337,13 +337,13 @@
         - monsterId: Vorpal Elemental
 
     - monsters:
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
         - monsterId: Metal Golem
 
     - monsters:
         - monsterId: Metal Golem
         - monsterId: Vorpal Elemental
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
 
   completionRewards:
     - collectibleId: Relic of the Frozen Foundry
@@ -362,19 +362,19 @@
   description: A temple in the sky swallowed by darkness, where the stealthy predator seeks its prey.
   background: sky-temple
   invisibleUntilCollectibleIdsFound:
-    - Sulfur-touched Map
+    - Sulphur-touched Map
   levelRange:
     min: 90
     max: 90
 
   fights:
     - monsters:
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
         - monsterId: Vorpal Elemental
         - monsterId: Metal Golem
 
     - monsters:
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
         - monsterId: Shadow Dragon
 
   completionRewards:
@@ -454,7 +454,7 @@
   fights:
     - monsters:
         - monsterId: Skeleton Mage
-        - monsterId: Wraith
+        - monsterId: Fel Remnant
         - monsterId: Skeleton Warrior
 
   completionRewards:
@@ -512,3 +512,24 @@
       chance: 100
       min: 15000
       max: 20000
+
+- id: cb458d0e-edcd-4f15-8b0a-b31624d8e55f
+  name: Sulphuric Maw
+  description: PLACEHOLDER text
+  background: arena-lava
+  manualCombat: true
+  spritesheet: monster
+  sprite: '0340'
+  invisibleUntilCollectibleIdsFound:
+    - Memory of the Forgetter
+  levelRange:
+    min: 99
+    max: 99
+
+  fights:
+    - monsters:
+        - monsterId: Sulphros
+
+  completionRewards:
+    - collectibleId: Ashes of Sulphros
+      chance: 100

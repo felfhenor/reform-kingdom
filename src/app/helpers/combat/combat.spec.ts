@@ -653,7 +653,7 @@ describe('combatantTakeTurn targeting', () => {
     available(
       skill('summon', {
         techniques: [
-          ensureEquipmentSkillTechnique({ summonMonsterId: 'wolf' }),
+          ensureEquipmentSkillTechnique({ summonMonsterIds: ['wolf'] }),
         ],
       }),
     );

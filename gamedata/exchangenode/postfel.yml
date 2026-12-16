@@ -15,7 +15,7 @@
   exchanges:
     - kind: Collectible
       output:
-        collectibleId: Sulfur-touched Map
+        collectibleId: Sulphur-touched Map
       costs:
         - itemId: Memory Flux
           required: 10

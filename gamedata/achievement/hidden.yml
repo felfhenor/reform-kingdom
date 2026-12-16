@@ -167,3 +167,15 @@
     type: Reach
     counter: LegendaryFound
     target: 1
+
+- id: 8efbfbdd-62b0-42f3-aa4b-5a791ca8dcd8
+  name: History Preserver
+  steamId: HISTORY_PRESERVER
+  sprite: '0054'
+  description: Defeat the Devourer.
+  hidden: true
+  postFel: true
+  condition:
+    type: Defeat
+    monsterIds:
+      - Sulphros

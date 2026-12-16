@@ -246,7 +246,8 @@
         - behavior: IfNoSummon
       damageScaling: {}
       statusEffects: []
-      summonMonsterId: Fel Demon
+      summonMonsterIds:
+        - Fel Demon
       combatMessage: '**{{ combatant.name }}** remembers **{{ summon.name }}** back into being!'
 
 - id: 1b0835f2-51ca-43e4-a34a-f62d454460fa
@@ -271,7 +272,8 @@
         - behavior: IfNoSummon
       damageScaling: {}
       statusEffects: []
-      summonMonsterId: Frost Golem
+      summonMonsterIds:
+        - Frost Golem
       combatMessage: '**{{ combatant.name }}** remembers **{{ summon.name }}** back into being!'
 
 - id: a1f66f74-7f56-4383-b110-cfd458c5ea4c
@@ -296,5 +298,6 @@
         - behavior: IfNoSummon
       damageScaling: {}
       statusEffects: []
-      summonMonsterId: Banshee
+      summonMonsterIds:
+        - Banshee
       combatMessage: '**{{ combatant.name }}** remembers **{{ summon.name }}** back into being!'

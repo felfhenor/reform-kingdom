@@ -10,7 +10,7 @@
     - CraggledMire
   spawnConditions:
     - kind: OwnCollectible
-      collectibleId: Sulfur-touched Map
+      collectibleId: Sulphur-touched Map
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: ReturnToPool
@@ -69,7 +69,7 @@
     - LarsianDesert
   spawnConditions:
     - kind: OwnCollectible
-      collectibleId: Sulfur-touched Map
+      collectibleId: Sulphur-touched Map
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: ReturnToPool
@@ -128,7 +128,7 @@
     - Carrina
   spawnConditions:
     - kind: OwnCollectible
-      collectibleId: Sulfur-touched Map
+      collectibleId: Sulphur-touched Map
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: ReturnToPool
@@ -187,7 +187,7 @@
     - ErdenWoodland
   spawnConditions:
     - kind: OwnCollectible
-      collectibleId: Sulfur-touched Map
+      collectibleId: Sulphur-touched Map
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: ReturnToPool
@@ -246,7 +246,7 @@
     - Felway
   spawnConditions:
     - kind: OwnCollectible
-      collectibleId: Sulfur-touched Map
+      collectibleId: Sulphur-touched Map
   lifetime: 3600
   onExpire: ReturnToPool
   onResolve: ReturnToPool

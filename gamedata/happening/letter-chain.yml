@@ -402,3 +402,43 @@
       results:
         - weight: 1
           description: The envoy waits patiently.
+
+- id: 16236cc2-1017-4908-8210-18de3605f409
+  name: The Sixth Seal
+  kind: Choice
+  description: The letter has started to glow. Under the wax, a sixth seal is appearing.
+  rarity: Legendary
+  postFel: true
+  spritesheet: item
+  sprite: '0132'
+  maps:
+    - AstralObservatory
+  spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulphur-touched Map
+    - kind: OwnItem
+      itemId: Letter with Five Seals
+      quantity: 1
+  lifetime: 0
+  onExpire: Remove
+  onResolve: ReturnToPool
+  poolCooldown: 600
+  announcement: A mysterious feeling emerges in {{ region }}.
+  hideRewards: true
+  prompt: The five seals have melted into each other, and a sixth has risen under them, showing Fel's signet. Break it open?
+  options:
+    - name: Break the Seal
+      costs:
+        - itemId: Letter with Five Seals
+          required: 1
+      results:
+        - weight: 1
+          description: The letter burns away and leaves a warm stone behind. Fel scratched a note into it, for when even he can't hold it all back.
+          rewards:
+            - collectibleId: Fel Stone
+              chance: 100
+
+    - name: Leave It Sealed
+      results:
+        - weight: 1
+          description: The party stows the letter.

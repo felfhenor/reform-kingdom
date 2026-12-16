@@ -6,7 +6,7 @@ import type { EquipmentItemType } from '@interfaces/equipment';
 import type { HeroEffectSkillModifier } from '@interfaces/hero-effect';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { StatBlock } from '@interfaces/stat';
-import type { HasDescription } from '@interfaces/traits';
+import type { HasDescription, HasPostFel } from '@interfaces/traits';
 
 export type SkillId = Branded<string, 'SkillId'>;
 
@@ -78,8 +78,10 @@ export type EquipmentSkillContentTechnique = {
   statusEffects: EquipmentSkillTechniqueStatusEffectApplication[];
   // Percent chance to hit, rolled alongside the attacker's missChance.
   accuracy: number;
-  // Untyped (not MonsterId) to avoid a circular import.
-  summonMonsterId?: string;
+  // One is picked at random per cast. Untyped (not MonsterId) to avoid a circular import.
+  summonMonsterIds?: string[];
+  // Previews show this instead of the monster's name when the pool has more than one.
+  summonLabel?: string;
   // Added by an Echo modifier, from this skill: picks its own targets and logs under that skill's name.
   echoOf?: EquipmentSkillId;
 
@@ -87,6 +89,7 @@ export type EquipmentSkillContentTechnique = {
 };
 
 export type EquipmentSkillContent = IsContentItem &
+  HasPostFel &
   HasSprite &
   HasDescription &
   HasRarity &

@@ -68,7 +68,8 @@ export function ensureEquipmentSkillTechnique(
       ensureEquipmentSkillTechniqueStatusEffectApplication,
     ),
     accuracy: technique.accuracy ?? 100,
-    summonMonsterId: technique.summonMonsterId,
+    summonMonsterIds: technique.summonMonsterIds,
+    summonLabel: technique.summonLabel,
     combatMessage: technique.combatMessage ?? 'UNKNOWN',
   };
 }
@@ -86,6 +87,7 @@ export function ensureSkill(
     techniques: ensureArray(skill.techniques, ensureEquipmentSkillTechnique),
     usesPerCombat: skill.usesPerCombat ?? -1,
     epCost: skill.epCost ?? 0,
+    postFel: skill.postFel ?? false,
     requiredWeaponTypes: ensureEnumArray(
       skill.requiredWeaponTypes,
       VALID_EQUIPMENT_ITEM_TYPES,

@@ -85,3 +85,22 @@
   onTick:
     - type: TakeDamage
       combatMessage: '**{{ combatant.name }}** takes {{ damageText }} from bleeding {{ combatantStatus }}.'
+
+- id: d2c315ff-8d62-45b1-bcd6-056199d0ee33
+  name: Doom
+  sprite: '0033'
+  postFel: true
+
+  effectType: Debuff
+  elements: []
+  tags: [DamageOverTime]
+
+  trigger: TurnEnd
+
+  useTargetStats: true
+  statScaling:
+    Health: 10
+
+  onUnapply:
+    - type: TakeDamage
+      combatMessage: '**{{ combatant.name }}** meets their doom for {{ damageText }} {{ combatantStatus }}.'

@@ -94,3 +94,16 @@
 
   invisibleUntilCollectibleIdsFound:
     - Founder's Thoughts
+
+- id: 1de6eb1d-1c06-44b5-9de9-f74f1abe955d
+  name: Bright Portal
+  description: A portal of fire and brimstone, hidden behind the light of the Astral Observatory.
+  background: ruins-portal
+
+  invisibleUntilCollectibleIdsFound:
+    - Memory of the Forgetter
+
+- id: 9e68a8cb-3256-40c8-86d2-cfdf05e59a07
+  name: Observiport
+  description: A portal back to the serenity of the Astral Observatory.
+  background: ruins-portal

@@ -18,6 +18,7 @@ import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
 import {
   contentDescription,
   contentNameById,
+  contentNestedText,
 } from '@helpers/i18n/i18n-content';
 import type {
   Combatant,
@@ -53,7 +54,7 @@ export function skillTechniqueKind(
 ): SkillTechniqueKind {
   const scales = skillTechniqueStatScaling(technique).length > 0;
 
-  if (technique.summonMonsterId) return 'Summon';
+  if ((technique.summonMonsterIds ?? []).length > 0) return 'Summon';
   if (techniqueHasAttribute(technique, 'HealsTarget')) return 'Heal';
   if (techniqueHasAttribute(technique, 'RestoresTargetEnergy'))
     return 'Restore';
@@ -131,6 +132,17 @@ function skillTechniqueStatusPreviews(
   }));
 }
 
+function skillTechniqueSummonName(
+  skill: EquipmentSkillContent,
+  technique: EquipmentSkillContentTechnique,
+): string | undefined {
+  const ids = technique.summonMonsterIds ?? [];
+  if (ids.length === 1) return contentNameById(ids[0]);
+  return technique.summonLabel
+    ? contentNestedText(skill, 'summonLabel', technique.summonLabel)
+    : undefined;
+}
+
 function skillTechniquePreview(
   combatant: Combatant,
   skill: EquipmentSkillContent,
@@ -161,9 +173,7 @@ function skillTechniquePreview(
     accuracy: techniqueHasAttribute(technique, 'NeverMisses')
       ? 100
       : technique.accuracy,
-    summonName: technique.summonMonsterId
-      ? contentNameById(technique.summonMonsterId)
-      : undefined,
+    summonName: skillTechniqueSummonName(skill, technique),
   };
 }
 

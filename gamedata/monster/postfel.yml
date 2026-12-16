@@ -1876,16 +1876,19 @@
     Agility: 0.5
 
 - id: 217f2b2a-24b7-4e7d-adf9-64196e6d8e66
-  name: Wraith
-  description: A vengeful spirit that fused with a fire elemental, causing it to gain a fiery vengeance towards the living.
+  name: Fel Remnant
+  description: A memory Fel carried until he fell. It still wears the shape and crown of the lord it belonged to. It still acts like he did. It still does what he did.
 
-  types: [Spirit]
+  types: [Forgetter, Spirit]
   postFel: true
   elementalResistances:
-    Physical: 50
-    Fire: -25
+    Physical: 25
+    Fire: 30
+    Earth: 30
+    Water: -25
+    Air: -25
 
-  sprite: '0340'
+  sprite: '0344'
   frames: 4
 
   targetting: []
@@ -1940,21 +1943,84 @@
       weight: 2
 
   baseStats:
-    Health: 340
+    Health: 450
     Energy: 150
     Luck: 7
-    Intelligence: 58
-    Strength: 12
-    Vitality: 30
-    Resistance: 62
-    Agility: 12
+    Intelligence: 60
+    Strength: 15
+    Vitality: 35
+    Resistance: 70
+    Agility: 10
 
   statsPerLevel:
-    Health: 13
+    Health: 16
     Energy: 5
     Luck: 0.3
-    Intelligence: 1
-    Strength: 0.2
-    Vitality: 0.5
+    Intelligence: 1.2
+    Strength: 0.3
+    Vitality: 0.9
+    Resistance: 1.3
+    Agility: 0.4
+
+- id: 978d8caa-9768-4db3-a041-cf6cee619103
+  name: Sulphros
+  description: No one knows how it got here or why it came. All they learned was that it would eat everything, if they let it. Some worshipped the end. Others followed it, like faithful beasts.
+
+  types: [Devourer]
+  postFel: true
+
+  debuffResistances:
+    Stun: 100
+
+  sprite: '0340'
+  frames: 4
+
+  targetting: []
+
+  rarity: Legendary
+
+  xp:
+    min: 5000
+    max: 5200
+    bonusPerLevel: 2
+
+  drops: []
+
+  skills:
+    - skillId: Attack
+      weight: 1
+
+    - skillId: Fireball IV
+      weight: 3
+
+    - skillId: Broil II
+      weight: 2
+
+    - skillId: Earthshake IV
+      weight: 1
+
+    - skillId: Pronounce Doom
+      weight: 2
+
+    - skillId: Call the Faithful
+      weight: 2
+
+  baseStats:
+    Health: 300000
+    Energy: 600
+    Luck: 15
+    Intelligence: 60
+    Strength: 40
+    Vitality: 60
+    Resistance: 50
+    Agility: 60
+
+  statsPerLevel:
+    Health: 0
+    Energy: 6
+    Luck: 0.35
+    Intelligence: 1.2
+    Strength: 1
+    Vitality: 1.2
     Resistance: 1.1
-    Agility: 0.6
+    Agility: 1

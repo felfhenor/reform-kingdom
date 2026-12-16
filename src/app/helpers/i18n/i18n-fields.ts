@@ -19,6 +19,7 @@ export const I18N_CONTENT_FIELDS: string[] = [
   'prompt',
   'proseName',
   'rescueText',
+  'summonLabel',
   'whisper',
 ];
 

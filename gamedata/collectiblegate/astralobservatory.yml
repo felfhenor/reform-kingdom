@@ -10,3 +10,25 @@
     - Memory of the Land
     - Memory of the Fallen
     - Memory of the Hunters
+
+- id: 8220d7c4-3e0d-4ec0-b7e4-e7eae77a215e
+  name: Devourer's Pathway
+  description: A sealed path at the edge of the Observatory, beyond Fel, beyond reason. Something on the other side is hungry for everything.
+  background: castle-gate
+
+  invisibleUntilCollectibleIdsFound:
+    - Memory of the Forgetter
+
+  requiredCollectibleIds:
+    - Relic of the Forsaken Monastery
+    - Relic of the Sunken Barrow
+    - Relic of the Vampiric Crypt
+    - Relic of the Buried Hive
+    - Relic of the Minotaur's Forest
+    - Relic of the Restless Ossuary
+    - Relic of Wyrmwood Hollow
+    - Relic of the Adjudicator's Eye
+    - Relic of Cinder Town
+    - Relic of the Frozen Foundry
+    - Relic of the Shadow Roost
+    - Fel Stone
