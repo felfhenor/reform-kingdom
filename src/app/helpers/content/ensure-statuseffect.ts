@@ -102,5 +102,6 @@ export function ensureStatusEffect(
     onUnapply: ensureArray(effect.onUnapply, ensureStatusEffectBehavior),
     statScaling: ensureStats(effect.statScaling),
     useTargetStats: effect.useTargetStats ?? false,
+    postFel: effect.postFel ?? false,
   };
 }

@@ -115,11 +115,11 @@ export function combatantForgetSkills(combatant: Combatant): void {
   }
 }
 
-// A fresh pick every fight, from every debuff in content.
+// A fresh pick every fight, from every pre-Fel debuff in content.
 export function combatApplyHaunted(combat: Combat, combatant: Combatant): void {
   const duration = combatantCurseValue(combatant, 'Haunted');
   const debuffs = getEntriesByType<StatusEffectContent>('statuseffect').filter(
-    (effect) => effect.effectType === 'Debuff',
+    (effect) => effect.effectType === 'Debuff' && !effect.postFel,
   );
   if (duration <= 0 || debuffs.length === 0) return;
 

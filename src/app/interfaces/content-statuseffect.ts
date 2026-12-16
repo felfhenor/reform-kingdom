@@ -7,6 +7,7 @@ import type {
 import type { GameElement, ResistanceElement } from '@interfaces/element';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { GameStat, StatBlock } from '@interfaces/stat';
+import type { HasPostFel } from '@interfaces/traits';
 
 export type StatusEffectId = Branded<string, 'StatusEffectId'>;
 
@@ -117,6 +118,7 @@ export type StatusEffectBehavior =
   | StatusEffectTakeResistance;
 
 export type StatusEffectContent = IsContentItem &
+  HasPostFel &
   HasSprite & {
     id: StatusEffectId;
     __type: 'statuseffect';

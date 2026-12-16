@@ -167,4 +167,20 @@ describe('combatApplyHaunted', () => {
       wearer.statusEffects.map((effect) => [effect.id, effect.duration]),
     ).toEqual(expected);
   });
+
+  it('never picks a post-Fel debuff', () => {
+    seedContent([
+      ensureStatusEffect({
+        id: 'doom' as StatusEffectId,
+        name: 'Doom',
+        effectType: 'Debuff',
+        postFel: true,
+      }),
+      ward,
+    ]);
+    const wearer = hero('w', { curses: { Haunted: 3 } });
+    combatApplyHaunted(buildCombat({ heroes: [wearer] }), wearer);
+
+    expect(wearer.statusEffects).toEqual([]);
+  });
 });
