@@ -32,6 +32,7 @@ export type ExchangeItemRow = {
   outputName: string;
   outputContent: ItemContent;
   owned: number;
+  outputOwned: number;
 };
 
 // A collectible or equipment output with no input to show.

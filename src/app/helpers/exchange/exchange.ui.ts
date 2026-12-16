@@ -129,6 +129,7 @@ export function exchangeRows(node: ExchangeNodeContent): ExchangeRow[] {
             exchange,
             canAfford,
             owned: getMaterialQuantity(exchange.input.itemId),
+            outputOwned: getMaterialQuantity(exchange.output.itemId),
           },
         ];
       }

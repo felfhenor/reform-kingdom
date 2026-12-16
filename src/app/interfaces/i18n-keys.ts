@@ -1853,6 +1853,7 @@ export type I18nKey =
   | 'slotMuseumRecipe.source'
   | 'slotMuseumRecipe.unlockFor'
   | 'slotRequirement.owned'
+  | 'slotRequirement.ownedOnly'
   | 'slotStorageItem.quantity'
   | 'stat.info.Agility'
   | 'stat.info.Constitution'

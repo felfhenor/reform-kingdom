@@ -109,12 +109,13 @@
               @let out = itemOutput(row);
               <app-slot-requirement
                 class="exchange-output"
-                [owned]="row.owned"
+                [owned]="row.outputOwned"
                 [content]="out.item"
                 [spritesheet]="'item'"
                 [quantity]="out.quantity"
                 [tooltip]="''"
                 [detailed]="true"
+                [compareOwned]="false"
               />
               <span
                 class="type-entity-name min-w-0 flex-1 text-{{

@@ -43,6 +43,8 @@ export class SlotRequirementComponent {
   public quantity = input.required<number>();
   public tooltip = input.required<string>();
   public detailed = input(false);
+  // Off for an output, where owned is shown but nothing is required.
+  public compareOwned = input(true);
 
   public quantityDisplay = computed(() => {
     const qty = this.quantity();

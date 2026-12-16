@@ -6,7 +6,7 @@
   @if (content(); as entry) {
     <app-slot-rarity-outline [entry]="entry" [spritesheet]="spritesheet()">
       @let have = owned();
-      @if (have === undefined || have >= quantity()) {
+      @if (!compareOwned() || have === undefined || have >= quantity()) {
         <span badge-br>{{ quantityDisplay() }}</span>
       } @else {
         <span badge-br-unmet>{{ quantityDisplay() }}</span>
@@ -20,7 +20,11 @@
 <ng-template #detailTooltip>
   <app-detail-item-preview [display]="previewDisplay()">
     @let ownedCount = owned();
-    @if (ownedCount !== undefined) {
+    @if (ownedCount !== undefined && !compareOwned()) {
+      <div class="type-meta mt-2">
+        {{ 'slotRequirement.ownedOnly' | t: { owned: (ownedCount | number) } }}
+      </div>
+    } @else if (ownedCount !== undefined) {
       <div class="type-meta mt-2">
         {{
           'slotRequirement.owned'

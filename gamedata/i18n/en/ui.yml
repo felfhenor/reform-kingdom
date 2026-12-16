@@ -1703,6 +1703,7 @@ slotMuseumRecipe:
   clickToUnlock: Click to unlock.
 slotRequirement:
   owned: 'Owned: {{ owned }} / {{ quantity }}'
+  ownedOnly: 'Owned: {{ owned }}'
 slotStorageItem:
   quantity: 'Quantity: {{ quantity }}'
 statusEdicts:
