@@ -29,6 +29,7 @@ import { edictEntry } from '@helpers/edict/edict';
 import { formatDuration } from '@helpers/engine/timer';
 import {
   durationPartText,
+  durationText,
   formatDurationDelta,
   ticksToDurationParts,
 } from '@helpers/engine/timer.ui';
@@ -119,9 +120,7 @@ export class RunSummaryComponent {
   });
   public canStartNewRun = computed(() => !isSetup());
 
-  public playTime = computed(() =>
-    ticksToDurationParts(this.run()?.ticks ?? 0),
-  );
+  public playTimeText = computed(() => durationText(this.run()?.ticks ?? 0));
 
   public timedResult = computed(() => {
     const run = this.run();
@@ -233,7 +232,7 @@ export class RunSummaryComponent {
       return {
         name: contentName(seal.region),
         sealedAt: ticksToDurationParts(seal.tick),
-        parDelta: ticksToDurationParts(Math.abs(parDelta)),
+        parDeltaText: durationText(Math.abs(parDelta)),
         isUnderPar: parDelta >= 0,
         points: seal.sealPoints + seal.speedPoints,
       };

@@ -11,13 +11,8 @@
             </h1>
             <p class="type-muted">
               {{ summary.startedAt | date: 'medium' }} -
-              {{ summary.endedAt | date: 'medium' }} &middot;
-              <span class="font-bold tabular-nums">
-                <ng-container
-                  [ngTemplateOutlet]="duration"
-                  [ngTemplateOutletContext]="{ $implicit: playTime() }"
-                />
-              </span>
+              {{ summary.endedAt | date: 'medium' }}
+              <span class="font-bold tabular-nums">({{ playTimeText() }})</span>
             </p>
           </div>
 
@@ -355,19 +350,13 @@
                                 $implicit: seal.sealedAt,
                               }"
                             />
-                            ·
-                            <ng-container
-                              [ngTemplateOutlet]="duration"
-                              [ngTemplateOutletContext]="{
-                                $implicit: seal.parDelta,
-                              }"
-                            />
+                            ({{ seal.parDeltaText }}
                             {{
                               (seal.isUnderPar
                                 ? 'runSummary.underPar'
                                 : 'runSummary.overPar'
                               ) | t
-                            }}
+                            }})
                           </span>
                         </span>
                         <span class="tabular-nums">

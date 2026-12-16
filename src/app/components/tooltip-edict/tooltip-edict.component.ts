@@ -64,7 +64,7 @@ import { TPipe } from '@pipes/t.pipe';
             </ul>
           }
           <p class="type-meta">
-            {{ kindLabel() }} ·
+            {{ kindLabel() }} -
             {{
               cleared()
                 ? ('tooltipEdict.completed' | t)

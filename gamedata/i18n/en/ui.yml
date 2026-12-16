@@ -651,7 +651,7 @@ detailMaterialSources:
   foundIn: 'Found in:'
   sourceCrafting: 'Source: Crafting'
 detailMonsterSummary:
-  killed: '{{ levelLabel }} {{ types }} · {{ kills }} killed'
+  killed: '{{ levelLabel }} {{ types }} - {{ kills }} killed'
   foundIn: 'Found in:'
   xp: 'XP: {{ xp }}'
   source: 'Source:'
@@ -721,7 +721,7 @@ gamePlayWorld:
     tasks: Tasks
     panel: Node
     map: Map
-  tileXY: '{{ loadedMapLabel }} · Tile {{ tileX }}, {{ tileY }} · x: {{ patchX }} y: {{ patchY }}'
+  tileXY: '{{ loadedMapLabel }} | Tile {{ tileX }}, {{ tileY }} | x: {{ patchX }} y: {{ patchY }}'
 labelJob:
   lv: Lv. {{ level }}
 modalAchievements:
@@ -880,11 +880,11 @@ optionWorkerMaterial:
 optionWorkerNode:
   powerLv: Power Lv. {{ requiredPower }}
   lv: Lv. {{ levelRangeLabel }}
-  stamina: '· {{ staminaCost }} stamina'
+  stamina: '- {{ staminaCost }} stamina'
   noXp: No XP
 optionWorkerRecipe:
   lv: Lv. {{ levelRangeLabel }}
-  stamina: '· {{ staminaCost }} stamina'
+  stamina: '- {{ staminaCost }} stamina'
   owned: 'Owned: {{ owned }}'
   noXp: No XP
 optionWorldNode:
@@ -1533,7 +1533,7 @@ playKingdomCommissions:
   towns: Towns
 playKingdomEdicts:
   edicts: Edicts
-  fragmentsScore: '{{ fragmentTotal }} Fragments · score ×{{ scoreMultiplier }}'
+  fragmentsScore: '{{ fragmentTotal }} Fragments - score x{{ scoreMultiplier }}'
   fragments: '{{ fragments }}{{ fragments2 }} Fragments'
   thisRunHasNo: This run has no edicts.
 playKingdomHome:
@@ -1587,7 +1587,7 @@ playKingdomWorkers:
   busy: '{{ busyCount }}/{{ total }} busy'
   thisWorkerIsReady: This worker is ready to level up!
   lv: Lv. {{ level }}
-  left: · {{ left }} left
+  left: '- {{ left }} left'
   noWorkersRescuedYet: No workers rescued yet.
   xp: /{{ maximum }} XP
   stamina: '{{ stamina }} stamina'
@@ -1832,7 +1832,7 @@ runSummary:
   notTrackedForThis: Not tracked for this run
   remembrance: Remembrance
   edicts: Edicts
-  fragmentsScoreX: '{{ fragments }} Fragments · score x{{ multiplier }}'
+  fragmentsScoreX: '{{ fragments }} Fragments - score x{{ multiplier }}'
   unknownEdict: Unknown Edict
   noEdicts: No edicts.
   score: Score

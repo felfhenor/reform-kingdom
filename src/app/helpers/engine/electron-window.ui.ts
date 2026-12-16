@@ -49,7 +49,7 @@ function windowSizePresetChoices(
       height <= state.maxHeight,
   ).map(({ width, height }) => ({
     id: `${width}x${height}`,
-    label: `${width} × ${height}`,
+    label: `${width} x ${height}`,
     width,
     height,
   }));
@@ -77,7 +77,7 @@ export function windowSizeChoices(
 
   const label = state.maximized
     ? 'Maximized'
-    : `Custom (${state.width} × ${state.height})`;
+    : `Custom (${state.width} x ${state.height})`;
   const current = {
     id: currentId,
     label,
