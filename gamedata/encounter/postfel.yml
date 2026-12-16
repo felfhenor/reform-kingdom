@@ -515,7 +515,7 @@
 
 - id: cb458d0e-edcd-4f15-8b0a-b31624d8e55f
   name: Sulphuric Maw
-  description: PLACEHOLDER text
+  description: Here waits the Devourer, hungry and ready.
   background: arena-lava
   manualCombat: true
   spritesheet: monster
