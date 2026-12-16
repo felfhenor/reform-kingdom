@@ -1,5 +1,6 @@
 import { error } from '@felfhenor/core';
 import { achievementsCheckRun } from '@helpers/achievement/achievement-check';
+import { getEntriesByType } from '@helpers/content/content';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { notifyError } from '@helpers/engine/notify';
 import { t } from '@helpers/i18n/i18n';
@@ -12,11 +13,12 @@ import {
 } from '@helpers/legacy/legacy';
 import { isFelDefeated, isRunLost } from '@helpers/lore/outro';
 import { waitForGameloopIdle } from '@helpers/savefile/savefile-load';
-import { updateGamestate } from '@helpers/state-game';
+import { runStatsState, updateGamestate } from '@helpers/state-game';
 import type {
   EdictId,
   GameId,
   HeroRunStats,
+  RegionContent,
   RunAward,
   RunAwardDefinition,
   RunMostUsedSkill,
@@ -31,6 +33,14 @@ import { maxBy, minBy } from 'es-toolkit/compat';
 export function legacyRunOutcome(): RunOutcome {
   if (isFelDefeated()) return 'Completed';
   return isRunLost() ? 'Lost' : 'Abandoned';
+}
+
+export function legacyPostFelUnsealed(): boolean {
+  if (!isFelDefeated()) return false;
+  const seals = runStatsState().seals;
+  return getEntriesByType<RegionContent>('region').some(
+    (region) => !!region.postFel && seals[region.id] === undefined,
+  );
 }
 
 export function legacyRunOutcomeTitle(outcome: RunOutcome): string {

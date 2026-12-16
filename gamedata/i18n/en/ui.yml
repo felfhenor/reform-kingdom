@@ -555,6 +555,7 @@ buttonRunEnd:
   thisRunIsAdded2: This run is added to your Legacy as abandoned, and your savefile is reset. This cannot be undone.
   yesFinishRun: Yes, Finish Run
   yesAbandonRun: Yes, Abandon Run
+  moreOutThere: Fel is gone, but there still exists a ravenous hunger in the world.
 buttonSavefileExport:
   export: Export
 buttonSavefileImport:

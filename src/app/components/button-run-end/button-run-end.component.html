@@ -55,7 +55,8 @@
   "
   [text]="
     finished
-      ? ('buttonRunEnd.thisRunIsAdded' | t)
+      ? ('buttonRunEnd.thisRunIsAdded' | t) +
+        (hasMoreOutThere() ? ' ' + ('buttonRunEnd.moreOutThere' | t) : '')
       : ('buttonRunEnd.thisRunIsAdded2' | t)
   "
   [icon]="finished ? 'question' : 'warning'"

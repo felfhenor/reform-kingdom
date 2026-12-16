@@ -45,6 +45,7 @@ export type I18nKey =
   | 'buttonRunEnd.finishRun'
   | 'buttonRunEnd.finishThisRun'
   | 'buttonRunEnd.finishThisRun2'
+  | 'buttonRunEnd.moreOutThere'
   | 'buttonRunEnd.noKeepPlaying'
   | 'buttonRunEnd.thisRunIsAdded'
   | 'buttonRunEnd.thisRunIsAdded2'
