@@ -15,6 +15,7 @@ import {
   tiledMapGetLayer,
   tiledObjectProperty,
 } from '@helpers/pixi/tiled-map';
+import { isWorldNodeGateOpen } from '@helpers/world-node/world-node-gate';
 import {
   isWorldNodeCollectibleGateMet,
   worldNodeLookup,
@@ -215,7 +216,10 @@ function moveCostMatrixForQuery(
       if (allowedTiles.some((tile) => tile.x === x && tile.y === y)) return;
       if (!blocksPath(entry, nodeRule)) return;
 
-      matrix[y][x] = Math.max(matrix[y][x], nodeCost);
+      const cost = isWorldNodeGateOpen(entry)
+        ? nodeCost
+        : Number.POSITIVE_INFINITY;
+      matrix[y][x] = Math.max(matrix[y][x], cost);
     });
   });
 

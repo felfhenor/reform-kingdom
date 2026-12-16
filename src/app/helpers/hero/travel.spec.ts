@@ -364,6 +364,20 @@ describe('travelStart', () => {
     expect(messages()[0]).toContain('Pathing error');
   });
 
+  it('recalls an auto-mode party instead of stopping at a node its decree did not pick', () => {
+    vi.mocked(travelRouteTo).mockReturnValue({
+      nodeName: 'Signpost',
+      path: [move(1)],
+      blockedBy: 'Signpost',
+    });
+    seedIdle();
+
+    expect(start('Field Ruins', true)).toBe(false);
+
+    expect(worldCurrentLocationState()).toEqual(locationOf(nodes['The Duchy']));
+    expect(messages()[0]).toContain('Pathing error');
+  });
+
   it('just resets travel when no route exists and there is no kingdom to recall to', () => {
     vi.mocked(travelPathTo).mockReturnValue(undefined);
     seedWorldNodes([{ name: 'Field Ruins', type: 'ExploreNode' }]);

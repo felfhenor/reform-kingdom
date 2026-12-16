@@ -1,4 +1,6 @@
+import { ledgerHas } from '@felfhenor/core';
 import { isClearProofReward } from '@helpers/item/loot';
+import { clearedWorldNodesState } from '@helpers/state-game';
 import {
   isRewardDiscovered,
   worldNodeCompletionRewards,
@@ -21,5 +23,13 @@ export function isWorldNodeUncleared(entry: WorldNodeEntry): boolean {
     ENCOUNTER_NODE_TYPES.has(entry.nodeData.type) &&
     isWorldNodeVisible(entry) &&
     !isEncounterNodeCleared(entry)
+  );
+}
+
+// Won at least once, even if nothing dropped; saves from before the clear ledger count by found rewards.
+export function isWorldNodeUnbeaten(entry: WorldNodeEntry): boolean {
+  return (
+    isWorldNodeUncleared(entry) &&
+    !ledgerHas(clearedWorldNodesState(), entry.nodeName)
   );
 }

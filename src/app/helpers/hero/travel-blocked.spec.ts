@@ -71,6 +71,17 @@ describe('travelBlockedLocate', () => {
     expect(worldNodeBlockedPulseRequest()).toEqual({ nodeName: blocker });
   });
 
+  it('pans to an encounter node blocker', () => {
+    seedBlocker('TestMap');
+    const { Gate: gate } = seedWorldNodes([
+      { name: 'Gate', type: 'ExploreNode', x: 6 },
+    ]);
+
+    travelBlockedLocate(gate.nodeName);
+
+    expect(worldNodeBlockedPulseRequest()).toEqual({ nodeName: 'Gate' });
+  });
+
   it('views the map of a blocker on another map', () => {
     const blocker = seedBlocker('OtherMap');
 

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/pathfinding/pathfinding-travel');
 
-import { decreeRouteTo, firstCrossedNode } from '@helpers/decree/decree-route';
+import { decreeRouteTo } from '@helpers/decree/decree-route';
 import {
   travelPathThroughNodesTo,
   travelRouteTo,
@@ -14,79 +14,45 @@ import { seedWorldNodes } from '@/testing/world';
 
 const MAP = 'TestMap';
 
-function move(x: number, mapName = MAP): TravelStep {
-  return { kind: 'Move', mapName, x, y: 0 };
+function move(x: number): TravelStep {
+  return { kind: 'Move', mapName: MAP, x, y: 0 };
 }
 
 let gateway: WorldNodeEntry;
 let target: WorldNodeEntry;
-let farGate: WorldNodeEntry;
 
 beforeEach(() => {
   vi.resetAllMocks();
-  ({
-    Gate: gateway,
-    Target: target,
-    'Far Gate': farGate,
-  } = seedWorldNodes([
+  ({ Gate: gateway, Target: target } = seedWorldNodes([
     { name: 'Gate', type: 'ExploreNode', x: 2 },
     { name: 'Target', type: 'ExploreNode', x: 3 },
-    { name: 'Far Gate', type: 'ExploreNode', mapName: 'Other', x: 0 },
-    { name: 'Slot', type: 'RandomEvent', x: 1 },
   ]));
   seedGamestate();
 });
 
-function onto(entry: WorldNodeEntry): TravelStep {
-  return {
-    kind: 'Move',
-    mapName: entry.mapName,
-    x: entry.x,
-    y: entry.y,
-  };
-}
-
-describe('firstCrossedNode', () => {
-  it('finds the first node tile walked through, past an empty happening slot', () => {
-    expect(firstCrossedNode([move(1), onto(gateway), onto(target)])).toEqual(
-      gateway,
-    );
-  });
-
-  it('ignores the destination tile', () => {
-    expect(firstCrossedNode([move(1), onto(gateway)])).toBeUndefined();
-  });
-
-  it('ignores a teleport node stepped onto right before its jump, and the node it lands on', () => {
-    expect(
-      firstCrossedNode([
-        onto(gateway),
-        { ...onto(farGate), kind: 'Teleport' },
-        move(1, 'Other'),
-        move(2, 'Other'),
-      ]),
-    ).toBeUndefined();
-  });
-});
-
 describe('decreeRouteTo', () => {
-  it('goes straight to a directly reachable target', () => {
+  it('goes straight to a reachable target', () => {
     vi.mocked(travelRouteTo).mockReturnValue({
       nodeName: target.nodeName,
-      path: [move(1), onto(target)],
+      path: [move(1), move(2), move(3)],
     });
 
     expect(decreeRouteTo(target, () => false)).toEqual({
       hop: target,
-      steps: 2,
+      steps: 3,
     });
   });
 
-  it('hops to the gateway when the target is walled in, if the caller can stop there', () => {
+  it('hops to the node blocking the target, counting steps to the target, if the caller can stop there', () => {
+    vi.mocked(travelRouteTo).mockReturnValue({
+      nodeName: gateway.nodeName,
+      path: [move(1), move(2)],
+      blockedBy: gateway.nodeName,
+    });
     vi.mocked(travelPathThroughNodesTo).mockReturnValue([
       move(1),
-      onto(gateway),
-      onto(target),
+      move(2),
+      move(3),
     ]);
     const canStopAt = vi.fn(() => true);
 
@@ -99,13 +65,7 @@ describe('decreeRouteTo', () => {
     expect(decreeRouteTo(target, () => false)).toBeUndefined();
   });
 
-  it('gives up with no route, or a route crossing no node', () => {
-    expect(decreeRouteTo(target, () => true)).toBeUndefined();
-
-    vi.mocked(travelPathThroughNodesTo).mockReturnValue([
-      move(1),
-      onto(target),
-    ]);
+  it('gives up with no route', () => {
     expect(decreeRouteTo(target, () => true)).toBeUndefined();
   });
 });

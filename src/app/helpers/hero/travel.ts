@@ -200,7 +200,8 @@ export function travelStart(
   }
 
   const route = travelRouteTo(destinationNodeName, !isAutoMode);
-  if (!route) {
+  // Auto Mode only stops where its decree chose to, so any other stop counts as no route.
+  if (!route || (isAutoMode && route.blockedBy)) {
     travelRecoverFromPathingFailure(destinationNodeName);
     return false;
   }

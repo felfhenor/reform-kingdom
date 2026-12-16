@@ -5,7 +5,9 @@ vi.mock('@helpers/hero/travel-cost');
 import { ledgerMark } from '@felfhenor/core';
 import { OUTPOST_TELEPORT_LEVEL } from '@helpers/config';
 import { ensureCollectibleGate } from '@helpers/content/ensure-collectiblegate';
+import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureHappening } from '@helpers/content/ensure-happening';
+import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureNodeOverride } from '@helpers/content/ensure-nodeoverride';
 import {
   travelPathTotalTicks,
@@ -22,6 +24,8 @@ import type {
   CollectibleGateId,
   CollectibleId,
   CurrentLocation,
+  EncounterId,
+  GameState,
   HappeningId,
   NodeOverrideId,
   WorldNodeType,
@@ -177,6 +181,113 @@ describe('travelRouteTo', () => {
 
     expect(travelRouteTo('Behind', false)).toBeUndefined();
   });
+
+  it('walks through a node with nothing to clear and stops at the unbeaten one past it', () => {
+    seedWorldNodes(
+      [
+        node('Camp', 'Carrina', 1, 1, 'Trainer'),
+        node('Gate', 'Carrina', 2, 1),
+        node('Behind', 'Carrina', 3, 1),
+      ],
+      [],
+      {
+        Carrina: {
+          width: 4,
+          height: 3,
+          denseTiles: [
+            carrina(1, 0),
+            carrina(1, 2),
+            carrina(2, 0),
+            carrina(2, 2),
+          ],
+        },
+      },
+    );
+    standAt(carrina(0, 1));
+
+    expect(travelRouteTo('Behind')).toEqual({
+      nodeName: 'Gate',
+      path: [carrinaMove(1, 1), carrinaMove(2, 1)],
+      blockedBy: 'Gate',
+    });
+  });
+
+  describe('a hop landing walled in behind an encounter node', () => {
+    const relic = 'relic' as CollectibleId;
+
+    function seedWalledLanding(
+      edit: (state: GameState) => void = () => {},
+    ): void {
+      seedContent([
+        ensureEncounter({
+          id: 'Gate' as EncounterId,
+          name: 'Gate',
+          completionRewards: [
+            ensureDroppedReward({ collectibleId: relic, chance: 100 }),
+          ],
+        }),
+      ]);
+      seedWorldNodes(
+        [
+          teleportOut('Carrina Path', 'Felway', 0, 'to-carrina'),
+          { ...teleportIn('Felway Path', 'Carrina', 0, 'to-carrina'), y: 1 },
+          node('Gate', 'Carrina', 1, 1),
+          node('Behind', 'Carrina', 2, 1),
+        ],
+        [],
+        {
+          Felway: { width: 3, height: 1 },
+          Carrina: {
+            width: 3,
+            height: 3,
+            denseTiles: [carrina(1, 0), carrina(1, 2)],
+          },
+        },
+      );
+      seedGamestate((state) => {
+        state.world.currentLocation = { mapName: 'Felway', x: 2, y: 0 };
+        edit(state);
+      });
+    }
+
+    const toGate = [
+      { kind: 'Move', mapName: 'Felway', x: 1, y: 0 },
+      { kind: 'Move', mapName: 'Felway', x: 0, y: 0 },
+      { kind: 'Teleport', ...carrina(0, 1) },
+      carrinaMove(1, 1),
+    ];
+
+    it.each([
+      [
+        'walks through it once won, even if nothing dropped',
+        (state: GameState) => ledgerMark(state.clearedWorldNodes, 'Gate'),
+      ],
+      [
+        'walks through it once its clear reward is found',
+        (state: GameState) => applyCollectibleGrant(state, relic, 1),
+      ],
+    ])('%s', (_title, edit) => {
+      seedWalledLanding(edit);
+
+      expect(travelRouteTo('Behind')).toEqual({
+        nodeName: 'Behind',
+        path: [...toGate, carrinaMove(2, 1)],
+      });
+    });
+
+    it.each([
+      ['stops at it while unbeaten', true],
+      ['stops at it while unbeaten in Auto Mode', false],
+    ])('%s', (_title, stopAtHappenings) => {
+      seedWalledLanding();
+
+      expect(travelRouteTo('Behind', stopAtHappenings)).toEqual({
+        nodeName: 'Gate',
+        path: toGate,
+        blockedBy: 'Gate',
+      });
+    });
+  });
 });
 
 describe('travelPathTo', () => {
@@ -274,6 +385,12 @@ describe('travelPathTo', () => {
       seedGateMap(requiredIds.slice(0, 1));
 
       expect(travelPathTo('Memory Gateway')).toBeUndefined();
+    });
+
+    it('is never crossed while shut, even as a last resort', () => {
+      seedGateMap(requiredIds.slice(0, 1));
+
+      expect(travelRouteTo('Behind')).toBeUndefined();
     });
 
     it('can be traveled to once every collectible is found', () => {
