@@ -16,6 +16,7 @@
     skillStrikeAgainChance: 15
 
   monsterTypeDamage:
+    Devourer: 5
     Demon: 30
 
   grantedSkillIds:

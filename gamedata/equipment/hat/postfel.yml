@@ -12,5 +12,8 @@
     Health: 163
     Energy: 91
 
+  monsterTypeDamage:
+    Devourer: 5
+
   fixedAffixIds:
     - of Heavy Burdens

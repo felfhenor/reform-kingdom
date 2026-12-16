@@ -13,5 +13,8 @@
     Intelligence: 25.7
     Luck: 15.5
 
+  monsterTypeDamage:
+    Devourer: 5
+
   grantedSkillIds:
     - Founder's Cut

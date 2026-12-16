@@ -363,6 +363,7 @@ export function defaultMonsterTypeDamageBonus(): Record<MonsterType, number> {
     Beast: 0,
     Spirit: 0,
     Forgetter: 0,
+    Devourer: 0,
   };
 }
 

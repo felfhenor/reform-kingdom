@@ -11,6 +11,9 @@
     Strength: 55.4
     Agility: 38.5
 
+  monsterTypeDamage:
+    Devourer: 5
+
   combatStats:
     repeatActionChance: 15
 

@@ -10,6 +10,9 @@
   baseStats:
     Strength: 87.2
 
+  monsterTypeDamage:
+    Devourer: 5
+
   grantedSkillIds:
     - Charged Strike III
 

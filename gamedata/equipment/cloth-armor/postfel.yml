@@ -12,5 +12,8 @@
     Resistance: 82.9
     Energy: 43
 
+  monsterTypeDamage:
+    Devourer: 5
+
   fixedAffixIds:
     - of Backlash

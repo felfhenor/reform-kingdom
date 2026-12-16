@@ -11,6 +11,9 @@
     Strength: 50.4
     Intelligence: 43.5
 
+  monsterTypeDamage:
+    Devourer: 5
+
   combatStats:
     stunChance: 10
 

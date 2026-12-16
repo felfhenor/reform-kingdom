@@ -12,5 +12,8 @@
     Health: 167
     Resistance: 21.7
 
+  monsterTypeDamage:
+    Devourer: 5
+
   fixedAffixIds:
     - of Forgetting

@@ -12,5 +12,8 @@
     Energy: 63
     Vitality: 18.4
 
+  monsterTypeDamage:
+    Devourer: 5
+
   fixedAffixIds:
     - of Haunting

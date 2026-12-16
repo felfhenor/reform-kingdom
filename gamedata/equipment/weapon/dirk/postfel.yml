@@ -12,6 +12,9 @@
     Agility: 35.1
     Intelligence: 21.8
 
+  monsterTypeDamage:
+    Devourer: 5
+
   combatStats:
     damageReflectPercent: 15
     redirectionChance: 10

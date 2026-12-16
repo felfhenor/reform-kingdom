@@ -12,5 +12,8 @@
     Resistance: 43.9
     Strength: 23.4
 
+  monsterTypeDamage:
+    Devourer: 5
+
   grantedSkillIds:
     - Founder's Lash

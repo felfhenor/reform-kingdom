@@ -11,5 +11,8 @@
     Vitality: 90.9
     Resistance: 70.6
 
+  monsterTypeDamage:
+    Devourer: 5
+
   fixedAffixIds:
     - of the Bulwark

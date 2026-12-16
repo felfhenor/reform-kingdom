@@ -99,6 +99,7 @@ export const VALID_MONSTER_TYPES: MonsterType[] = [
   'Insect',
   'Spirit',
   'Forgetter',
+  'Devourer',
 ];
 
 export const VALID_JOB_ABILITY_TYPES: JobAbilityType[] = [

@@ -505,6 +505,7 @@ enum:
     Beast: Beast
     Spirit: Spirit
     Forgetter: Forgetter
+    Devourer: Devourer
   affixPosition:
     Prefix: Prefix
     Suffix: Suffix
@@ -2155,6 +2156,7 @@ monsterType:
     Beast: Beast Damage
     Spirit: Spirit Damage
     Forgetter: Forgetter Damage
+    Devourer: Devourer Damage
 statusEffectTag:
   resistLabel:
     Stun: Stun Resist

@@ -12,6 +12,9 @@
     Vitality: 50.7
     Energy: 51
 
+  monsterTypeDamage:
+    Devourer: 5
+
   combatStats:
     epCostIncreasePercent: -25
 

@@ -125,6 +125,7 @@ export const MonsterTypeDimension: StatDisplayDimension<MonsterType> = {
     'Beast',
     'Spirit',
     'Forgetter',
+    'Devourer',
   ],
   label: i18nLabels('monsterType.damageLabel', [
     'Humanoid',
@@ -134,6 +135,7 @@ export const MonsterTypeDimension: StatDisplayDimension<MonsterType> = {
     'Beast',
     'Spirit',
     'Forgetter',
+    'Devourer',
   ]),
   icon: {
     Humanoid: 'gamePerson',
@@ -143,6 +145,7 @@ export const MonsterTypeDimension: StatDisplayDimension<MonsterType> = {
     Beast: 'gameWolfHead',
     Spirit: 'gameGhost',
     Forgetter: 'gameBrain',
+    Devourer: 'gameFangs',
   },
   color: {
     Humanoid: 'text-pink-400',
@@ -152,6 +155,7 @@ export const MonsterTypeDimension: StatDisplayDimension<MonsterType> = {
     Beast: 'text-red-700',
     Spirit: 'text-purple-700',
     Forgetter: 'text-slate-400',
+    Devourer: 'text-orange-500',
   },
 };
 

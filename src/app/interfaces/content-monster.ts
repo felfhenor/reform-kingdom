@@ -25,7 +25,8 @@ export type MonsterType =
   | 'Insect'
   | 'Beast'
   | 'Spirit'
-  | 'Forgetter';
+  | 'Forgetter'
+  | 'Devourer';
 
 export type MonsterSkill = DropLevelRange & {
   skillId: EquipmentSkillId;
