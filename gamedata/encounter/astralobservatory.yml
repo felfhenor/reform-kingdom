@@ -130,8 +130,6 @@
 
     - monsters:
         - monsterId: Fel Fhenor
-        - monsterId: Gleaming Lootalike
-          chance: 5
       postFightWhisper: It's done. The demons will disappear without him. The Stone is still cracked, but we can work around that. Back to work.
       postFightDelay: 5
 

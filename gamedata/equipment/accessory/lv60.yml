@@ -8,7 +8,7 @@
   slots: 2
   baseStats:
     Luck: 25
-    Strength: 50
-    Intelligence: 50
-    Vitality: 50
-    Resistance: 50
+    Strength: 25
+    Intelligence: 25
+    Vitality: 25
+    Resistance: 25
