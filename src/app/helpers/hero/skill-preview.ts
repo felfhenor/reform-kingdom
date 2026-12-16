@@ -102,6 +102,10 @@ function skillTargetBehaviorCondition(
       return [t('skillPreview.onlyIfItHas', { effectName: effectName() })];
     case 'IfNotStatusEffect':
       return [t('skillPreview.onlyIfItLacks', { effectName: effectName() })];
+    case 'IfNoSideStatusEffect':
+      return [
+        t('skillPreview.onlyIfNoneOnSideHas', { effectName: effectName() }),
+      ];
     case 'IfNoSummon':
       return [t('skillPreview.onlyIfNoSummon')];
     case 'IfNoShield':

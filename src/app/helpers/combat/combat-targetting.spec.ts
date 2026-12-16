@@ -705,6 +705,39 @@ describe('combatSkillHasValidTargetsForMode', () => {
     ).toBe(false);
   });
 
+  it('IfNoSideStatusEffect skips every target while a living ally on their side has the effect', () => {
+    const doom = 'Doom' as StatusEffectId;
+    const caster = buildTestCombatant({ id: 'caster', isEnemy: true });
+    const doomed = buildTestCombatant({
+      id: 'doomed',
+      statusEffects: [buildStatusEffect({ id: doom, duration: 2 })],
+    });
+    const other = buildTestCombatant({ id: 'other' });
+    const combat = buildCombat({
+      heroes: [doomed, other],
+      guardians: [caster],
+    });
+    const skill = buildEquipmentSkill({
+      techniques: [
+        buildTechnique({
+          targetType: 'Enemies',
+          targetBehaviors: [
+            { behavior: 'IfNoSideStatusEffect', statusEffectId: doom },
+          ],
+        }),
+      ],
+    });
+    const targets = () =>
+      combatGetPossibleCombatantTargetsForSkill(combat, caster, skill).map(
+        (target) => target.id,
+      );
+
+    expect(targets()).toEqual([]);
+
+    doomed.hp = 0;
+    expect(targets()).toContain('other');
+  });
+
   it('IfNoSummon filters out a caster whose summon is still alive', () => {
     const caster = buildTestCombatant({ id: 'caster' });
     const summon = buildTestCombatant({ id: 'summon', summonerId: 'caster' });

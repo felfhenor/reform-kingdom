@@ -1,3 +1,4 @@
+import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import {
   elementPool,
   elementPoolCanPay,
@@ -61,6 +62,19 @@ export function combatAvailableSkillsForCombatant(
   );
 }
 
+function combatSideHasLivingStatusEffect(
+  combat: Combat,
+  combatant: Combatant,
+  statusEffectId: string,
+): boolean {
+  return [...combat.heroes, ...combat.helpers, ...combat.guardians].some(
+    (other) =>
+      other.isEnemy === combatant.isEnemy &&
+      !combatantIsDead(other) &&
+      combatantHasActiveStatusEffect(other, statusEffectId),
+  );
+}
+
 function filterCombatantTargetListForSkillTechniqueBehavior(
   combat: Combat,
   combatants: Combatant[],
@@ -85,6 +99,15 @@ function filterCombatantTargetListForSkillTechniqueBehavior(
       list.filter(
         (c) =>
           !combatantHasActiveStatusEffect(c, behaviorData.statusEffectId ?? ''),
+      ),
+    IfNoSideStatusEffect: (list) =>
+      list.filter(
+        (c) =>
+          !combatSideHasLivingStatusEffect(
+            combat,
+            c,
+            behaviorData.statusEffectId ?? '',
+          ),
       ),
     IfNoSummon: (list) =>
       list.filter((c) => !combatantHasLivingSummon(combat, c)),

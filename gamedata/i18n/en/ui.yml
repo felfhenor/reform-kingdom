@@ -19,6 +19,7 @@ combat:
   elementalDamage: '{{ amount }} {{ elements }} damage'
   manualTitle: '{{ location }} ({{ fight }}/{{ fights }})'
   sealFirst: Seal {{ region }} first (clear {{ boss }}).
+  manualOnly: This fight must be fought by you.
   status: '[{{ hp }}/{{ maxHp }} HP] [{{ ep }}/{{ maxEp }} EP]'
   statusShielded: '[{{ hp }}/{{ maxHp }} HP] [{{ shield }} shield] [{{ ep }}/{{ maxEp }} EP]'
   hasBeenDefeated: '**{{ combatant }}** has been defeated!'
@@ -2352,6 +2353,7 @@ skillPreview:
   aStatusEffect: a status effect
   onlyIfItHas: Only if it has {{ effectName }}
   onlyIfItLacks: Only if it lacks {{ effectName }}
+  onlyIfNoneOnSideHas: Only if no one on that side has {{ effectName }}
   onlyIfNoSummon: Only if no summon is active
   onlyIfUnshielded: Only if unshielded
   heroesFirst: Heroes first
@@ -2478,7 +2480,7 @@ outroCrawl:
   paragraph4: The Founding Stone is still cracked. It may never recover from that. But a kingdom was never only a stone - it is roads that lead somewhere, towns that trade, and travelers who explore. The damage may never be fully undone, but together with the Founder, you can mend the scars.
   paragraph5: 'In Carrina, the Founder reads your final report and issues one more decree: the work will continue. You both know the work will never be done.'
   paragraph6: There are still the lost to find, roads to mend, and, as ever, a great deal of paperwork.
-  paragraph7: Once, there was a kingdom - expansive and diverse. Thanks to you, there still is.
+  paragraph7: Once, there was a kingdom - expansive and diverse. Thanks to you, there still is. For now. But there may be more calamities lurking beyond the Astral Observatory...
 timeago:
   justNow: just now
 decreeFarmNode:

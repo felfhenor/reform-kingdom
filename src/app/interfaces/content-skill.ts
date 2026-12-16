@@ -25,6 +25,7 @@ export type EquipmentSkillTargetBehavior =
   | 'NotMaxEnergy'
   | 'IfStatusEffect'
   | 'IfNotStatusEffect'
+  | 'IfNoSideStatusEffect'
   | 'IfNoSummon'
   | 'IfNoShield'
   | 'PreferHeroes';

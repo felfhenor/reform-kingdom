@@ -1795,6 +1795,7 @@ export type I18nKey =
   | 'skillPreview.onlyIfItLacks'
   | 'skillPreview.onlyIfMissingEp'
   | 'skillPreview.onlyIfNoSummon'
+  | 'skillPreview.onlyIfNoneOnSideHas'
   | 'skillPreview.onlyIfUnshielded'
   | 'skillPreview.onlyIfWounded'
   | 'skillPreview.unknownEffect'

@@ -69,6 +69,7 @@ export const VALID_SKILL_TARGET_BEHAVIORS: EquipmentSkillTargetBehavior[] = [
   'NotMaxEnergy',
   'IfStatusEffect',
   'IfNotStatusEffect',
+  'IfNoSideStatusEffect',
   'IfNoSummon',
   'IfNoShield',
   'PreferHeroes',
