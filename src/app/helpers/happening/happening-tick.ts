@@ -14,6 +14,7 @@ import {
   isHappeningTriggered,
 } from '@helpers/happening/happening-content';
 import {
+  happeningMayUseSlot,
   happeningPlaceableMaps,
   happeningRarityWeight,
   happeningSlotPick,
@@ -31,7 +32,12 @@ import { rngChoiceWeighted } from '@helpers/rng';
 import { rngRun } from '@helpers/rng-run';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import { isPartyAtNode } from '@helpers/world';
-import type { HappeningContent, HappeningId } from '@interfaces';
+import { worldNodesOfType } from '@helpers/world-node/world-nodes';
+import type {
+  HappeningContent,
+  HappeningId,
+  WorldNodeEntry,
+} from '@interfaces';
 
 // Held while the party fights there, is headed there or stands there, so nothing vanishes mid-visit.
 function isHappeningHeld(slotName: string): boolean {
@@ -93,12 +99,53 @@ function happeningCandidates(
   );
 }
 
+function isSlotEvictable(
+  happening: HappeningContent,
+  entry: WorldNodeEntry,
+  blocked: Set<string>,
+): boolean {
+  const { happenings, discoveredMaps } = gamestate();
+  const active = happenings.active[entry.nodeName];
+  const occupant = active
+    ? getEntry<HappeningContent>(active.happeningId)
+    : undefined;
+  return (
+    !!occupant &&
+    isHappeningTimed(occupant) &&
+    occupant.lifetime > 0 &&
+    happening.maps.includes(entry.mapName) &&
+    ledgerHas(discoveredMaps, entry.mapName) &&
+    happeningMayUseSlot(happening, entry) &&
+    !blocked.has(entry.nodeName) &&
+    !isHappeningHeld(entry.nodeName)
+  );
+}
+
+// A full map sends a timed pool happening back to the pool, so a triggered one never waits on a slot.
+function happeningEvictFor(
+  happening: HappeningContent,
+  blocked: Set<string>,
+): WorldNodeEntry | undefined {
+  if (happening.spawnInPlace) return undefined;
+  const slot = rngChoiceWeighted(
+    worldNodesOfType('RandomEvent').filter((entry) =>
+      isSlotEvictable(happening, entry, blocked),
+    ),
+    () => 1,
+    rngRun('happening'),
+  );
+  if (slot) happeningFreeSlot(slot.nodeName, false);
+  return slot;
+}
+
 function happeningsSpawnTriggered(skip: Set<HappeningId>): void {
   const blocked = happeningBlockedSlots();
   happeningCandidates(skip, isHappeningTriggered).forEach((happening) => {
     if (!happeningConditionsMet(gamestate(), happening.spawnConditions)) return;
 
-    const slot = happeningTriggeredSlotPick(gamestate(), happening, blocked);
+    const slot =
+      happeningTriggeredSlotPick(gamestate(), happening, blocked) ??
+      happeningEvictFor(happening, blocked);
     if (slot) happeningSpawn(happening, slot);
   });
 }

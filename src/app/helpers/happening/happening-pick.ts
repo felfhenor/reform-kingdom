@@ -108,6 +108,16 @@ function preferredSlots(
   return tagged.length > 0 ? tagged : slots;
 }
 
+export function happeningMayUseSlot(
+  happening: HappeningContent,
+  entry: WorldNodeEntry,
+): boolean {
+  return (
+    happening.slotNames.length === 0 ||
+    happening.slotNames.includes(entry.nodeName)
+  );
+}
+
 function freeSlotsFor(
   state: GameState,
   happening: HappeningContent,
@@ -118,8 +128,7 @@ function freeSlotsFor(
     (entry) =>
       !state.happenings.active[entry.nodeName] &&
       !blocked.has(entry.nodeName) &&
-      (happening.slotNames.length === 0 ||
-        happening.slotNames.includes(entry.nodeName)),
+      happeningMayUseSlot(happening, entry),
   );
 }
 

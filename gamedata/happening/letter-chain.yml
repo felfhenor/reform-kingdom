@@ -422,7 +422,7 @@
   lifetime: 0
   onExpire: Remove
   onResolve: ReturnToPool
-  poolCooldown: 600
+  poolCooldown: 60
   announcement: A mysterious feeling emerges in {{ region }}.
   hideRewards: true
   prompt: The five seals have melted into each other, and a sixth has risen under them, showing Fel's signet. Break it open?

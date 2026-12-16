@@ -201,6 +201,56 @@ describe('triggered', () => {
     expect(activeIds()).toContain('trigger');
   });
 
+  function fillSlots(
+    state: GameState,
+    occupants: Record<string, string>,
+  ): void {
+    Object.entries(occupants).forEach(([slot, id]) => {
+      state.happenings.active[slots[slot].nodeName] = {
+        happeningId: id as HappeningId,
+        spawnedAtTick: 990,
+      };
+    });
+  }
+
+  it('sends a pool happening back to the pool when the map is full', () => {
+    seedWorld(3, [
+      trigger,
+      happening('pool', { lifetime: 100, poolCooldown: 500 }),
+    ]);
+    seed(1000, (state) => {
+      state.discoveredMaps['OtherMap'] = { foundAt: 1 };
+      fillSlots(state, { A: 'pool', B: 'pool', C: 'pool' });
+    });
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).toContain('trigger');
+    expect(activeIds().filter((id) => id === 'pool')).toHaveLength(2);
+    expect(happeningsState().cooldownUntil['pool' as HappeningId]).toBe(1500);
+  });
+
+  it('never pushes out a triggered happening, one that stays until resolved, or a held slot', () => {
+    const otherTrigger = happening('otherTrigger', {
+      lifetime: 100,
+      spawnConditions: [{ kind: 'VisitMap', mapName: 'OtherMap' }],
+    });
+    seedWorld(3, [
+      trigger,
+      otherTrigger,
+      happening('choiceFight', { maps: [], lifetime: 0 }),
+      happening('pool', { lifetime: 100 }),
+    ]);
+    seed(1000, (state) => {
+      state.discoveredMaps['OtherMap'] = { foundAt: 1 };
+      fillSlots(state, { A: 'otherTrigger', B: 'choiceFight', C: 'pool' });
+      state.world.combat = { locationName: slots['C'].nodeName } as Combat;
+    });
+    inTick(happeningsProcessTick);
+
+    expect(activeIds()).not.toContain('trigger');
+    expect(activeIds()).toContain('pool');
+  });
+
   it('can run a flag chain again once its follow-up clears the flag', () => {
     const owner = happening('owner', {
       onResolve: 'ReturnToPool',

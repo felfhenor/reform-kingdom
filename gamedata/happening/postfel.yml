@@ -11,9 +11,9 @@
   spawnConditions:
     - kind: OwnCollectible
       collectibleId: Sulphur-touched Map
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
-  onResolve: ReturnToPool
+  onResolve: Remove
   poolCooldown: 3600
   announcement: A shade of Fel in muddy armor guards a glowing memory in {{ region }}.
   leaveMessage: The remnant sinks back into the mire, its vow still kept.
@@ -29,13 +29,15 @@
   maps:
     - LarsianDesert
   spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulphur-touched Map
     - kind: OwnItem
       itemId: Memory of Fel's Vow
       quantity: 1
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 3600
+  poolCooldown: 60
   hideRewards: true
   announcement: An old soldier who remembers Fel waits in {{ region }}.
   leaveMessage: The soldier packs up Fel's armor and walks back into the dunes.
@@ -70,9 +72,9 @@
   spawnConditions:
     - kind: OwnCollectible
       collectibleId: Sulphur-touched Map
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
-  onResolve: ReturnToPool
+  onResolve: Remove
   poolCooldown: 3600
   announcement: A regal figure leaves no footprints on the paths of {{ region }}.
   leaveMessage: The regal figure dissolves into sand.
@@ -88,13 +90,15 @@
   maps:
     - Carrina
   spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulphur-touched Map
     - kind: OwnItem
       itemId: Memory of Fel's Mantle
       quantity: 1
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 3600
+  poolCooldown: 60
   hideRewards: true
   announcement: A tailor asking after Fel has set up shop in {{ region }}.
   leaveMessage: The tailor closes up shop and leaves no calling cards.
@@ -129,9 +133,9 @@
   spawnConditions:
     - kind: OwnCollectible
       collectibleId: Sulphur-touched Map
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
-  onResolve: ReturnToPool
+  onResolve: Remove
   poolCooldown: 3600
   announcement: Something wearing Fel's face walks the old roads of {{ region }}, unable to recall it.
   leaveMessage: The remnant forgets why it came and wanders off.
@@ -147,13 +151,15 @@
   maps:
     - ErdenWoodland
   spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulphur-touched Map
     - kind: OwnItem
       itemId: Memory of Fel's Horn
       quantity: 1
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 3600
+  poolCooldown: 60
   hideRewards: true
   announcement: An elf elder who remembers Fel waits in {{ region }}.
   leaveMessage: The elder returns to the deep woods.
@@ -188,9 +194,9 @@
   spawnConditions:
     - kind: OwnCollectible
       collectibleId: Sulphur-touched Map
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
-  onResolve: ReturnToPool
+  onResolve: Remove
   poolCooldown: 3600
   announcement: A draped shade drags something heavy through the trees of {{ region }}.
   leaveMessage: The remnant carries its weight and vanishes into the woods.
@@ -206,13 +212,15 @@
   maps:
     - Felway
   spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulphur-touched Map
     - kind: OwnItem
       itemId: Memory of Fel's Burden
       quantity: 1
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 3600
+  poolCooldown: 60
   hideRewards: true
   announcement: An unflinching demon waits in {{ region }}.
   leaveMessage: The demon slinks back toward the Felway.
@@ -247,9 +255,9 @@
   spawnConditions:
     - kind: OwnCollectible
       collectibleId: Sulphur-touched Map
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
-  onResolve: ReturnToPool
+  onResolve: Remove
   poolCooldown: 3600
   announcement: A feverish shade of Fel stumbles along {{ region }}, burning everything it touches.
   leaveMessage: The remnant's fever breaks, and it fades into the pale blue light.
@@ -265,13 +273,15 @@
   maps:
     - FelSummit
   spawnConditions:
+    - kind: OwnCollectible
+      collectibleId: Sulphur-touched Map
     - kind: OwnItem
       itemId: Memory of Fel's Affliction
       quantity: 1
-  lifetime: 3600
+  lifetime: 0
   onExpire: ReturnToPool
   onResolve: ReturnToPool
-  poolCooldown: 3600
+  poolCooldown: 60
   hideRewards: true
   announcement: A healer who remembers Fel waits in {{ region }}.
   leaveMessage: The healer leaves to tend someone else.
