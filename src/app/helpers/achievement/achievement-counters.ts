@@ -11,6 +11,7 @@ import {
   bestiaryAnalyzedCount,
   bestiaryMonsters,
 } from '@helpers/kingdom/bestiary';
+import { regionsPreFel } from '@helpers/lore/region-intro';
 import {
   remembranceCategories,
   remembranceTasks,
@@ -38,7 +39,6 @@ import type {
   AchievementProgress,
   EquipmentContent,
   OutpostContent,
-  RegionContent,
   ShrineContent,
   TownContent,
 } from '@interfaces';
@@ -50,10 +50,6 @@ function countOf<T>(
   isDone: (entry: T) => boolean,
 ): AchievementProgress {
   return { current: entries.filter(isDone).length, max: entries.length };
-}
-
-function regions(): RegionContent[] {
-  return getEntriesByType<RegionContent>('region');
 }
 
 function townsAtTier(tier: number): AchievementProgress {
@@ -124,12 +120,12 @@ const ACHIEVEMENT_COUNTERS: Record<
 > = {
   PartyLevel: partyLevel,
   RegionsVisited: () =>
-    countOf(regions(), (region) =>
+    countOf(regionsPreFel(), (region) =>
       ledgerHas(discoveredMapsState(), region.mapName),
     ),
   RegionsSealed: () =>
     countOf(
-      regions(),
+      regionsPreFel(),
       (region) => runStatsState().seals[region.id] !== undefined,
     ),
   WorkersRescued: remembranceWorkers,

@@ -19,5 +19,6 @@ export function ensureRegion(
     skillPool: ensureArray(region.skillPool, ensureMonsterSkill),
     happeningCap: region.happeningCap ?? 5,
     backdropTheme: region.backdropTheme ?? 'Astral',
+    postFel: region.postFel ?? false,
   };
 }

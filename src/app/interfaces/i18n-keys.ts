@@ -1722,6 +1722,7 @@ export type I18nKey =
   | 'runSummary.overPar'
   | 'runSummary.party'
   | 'runSummary.personalBest'
+  | 'runSummary.regionSealedAt'
   | 'runSummary.remembrance'
   | 'runSummary.score'
   | 'runSummary.sealedAt'

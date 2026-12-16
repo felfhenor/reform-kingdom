@@ -1,6 +1,5 @@
-import { getEntriesByType } from '@helpers/content/content';
+import { regionsPreFel } from '@helpers/lore/region-intro';
 import { updateGamestate } from '@helpers/state-game';
-import type { RegionContent } from '@interfaces';
 
 export function debugResetIntroCrawl(): void {
   updateGamestate((state) => {
@@ -36,7 +35,7 @@ export function debugSetRunLost(lost = true): void {
 // Seals every region, so it also unlocks anything gated on those seals.
 export function debugShowDemoEnd(): void {
   updateGamestate((state) => {
-    getEntriesByType<RegionContent>('region').forEach((region) => {
+    regionsPreFel().forEach((region) => {
       state.runStats.seals[region.id] ??= state.clock.numTicks;
     });
     state.meta.demoEndSeen = false;

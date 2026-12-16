@@ -9,7 +9,10 @@ import { TippyDirective } from '@felfhenor/ui';
 import { formatDuration } from '@helpers/engine/timer';
 import { formatDurationDelta } from '@helpers/engine/timer.ui';
 import { isGameloopPaused } from '@helpers/gameloop';
-import { legacyBestTimedRun } from '@helpers/legacy/legacy.ui';
+import {
+  legacyBestTimedRun,
+  legacyRunFinalTicks,
+} from '@helpers/legacy/legacy.ui';
 import { runSplits } from '@helpers/run-stats/run-stats.ui';
 import {
   clockState,
@@ -33,12 +36,14 @@ export class StatusRunTimerComponent {
   public isPaused = isGameloopPaused;
 
   public isShown = computed(() => globalEffectSumsState().showRunTimer);
-  public time = computed(() => formatDuration(clockState().numTicks));
+  public time = computed(() =>
+    formatDuration(runStatsState().felDefeatedTick ?? clockState().numTicks),
+  );
 
   private bestRun = computed(() => legacyBestTimedRun());
   public bestTime = computed(() => {
     const best = this.bestRun();
-    return best ? formatDuration(best.ticks) : undefined;
+    return best ? formatDuration(legacyRunFinalTicks(best)) : undefined;
   });
 
   public splits = computed(() => {

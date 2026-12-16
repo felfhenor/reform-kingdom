@@ -1827,7 +1827,8 @@ runSummary:
   goldFightsAndCrafting: Gold, fights and crafting weren't tracked for this run.
   thisRunBeganBefore: This run began before stats were tracked, so gold, fights and crafting only cover the last
   ofPlay: of play.
-  felDefeatedAt: Fel Defeated at
+  felDefeatedAt: Fel Defeated At
+  regionSealedAt: '{{ region }} Sealed At'
   notTrackedForThis: Not tracked for this run
   remembrance: Remembrance
   edicts: Edicts

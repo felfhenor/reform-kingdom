@@ -6,6 +6,7 @@ import {
   edictsFragmentTotal,
 } from '@helpers/edict/edict';
 import { legacyRunHero } from '@helpers/legacy/legacy-hero';
+import { regionForMap } from '@helpers/lore/region-intro';
 import { modsAffectGameplay } from '@helpers/mod/mod-registry';
 import { remembranceCategories } from '@helpers/remembrance/remembrance';
 import { savefileDiskLegacyWrite } from '@helpers/savefile/savefile-disk';
@@ -223,7 +224,9 @@ function legacyRunStats(): RunRecordStats {
   return {
     kills: sumBy(bestiary, (entry) => entry.kills),
     monstersKilled: bestiary.filter((entry) => entry.kills > 0).length,
-    mapsReached: Object.keys(discoveredMapsState()).length,
+    mapsReached: Object.keys(discoveredMapsState()).filter(
+      (mapName) => !regionForMap(mapName)?.postFel,
+    ).length,
     townsVisited: Object.values(worldTownsState()).filter(
       (town) => town.firstVisitedAtTick !== undefined,
     ).length,

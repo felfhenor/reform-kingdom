@@ -1,11 +1,11 @@
 import { environment } from '@environments/environment';
-import { getEntriesByType } from '@helpers/content/content';
+import { regionsPreFel } from '@helpers/lore/region-intro';
 import {
   findTeleportArrivalByTag,
   teleportNodeProperty,
 } from '@helpers/pathfinding/pathfinding';
 import { runStatsState } from '@helpers/state-game';
-import type { RegionContent, WorldNodeEntry } from '@interfaces';
+import type { WorldNodeEntry } from '@interfaces';
 
 export function isDemoBuild(): boolean {
   return environment.demo;
@@ -21,7 +21,5 @@ export function teleportIsDemoLocked(entry: WorldNodeEntry): boolean {
 
 export function demoRegionsAllSealed(): boolean {
   const seals = runStatsState().seals;
-  return getEntriesByType<RegionContent>('region').every(
-    (region) => seals[region.id] !== undefined,
-  );
+  return regionsPreFel().every((region) => seals[region.id] !== undefined);
 }

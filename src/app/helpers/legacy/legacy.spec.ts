@@ -1,4 +1,5 @@
 import { ensureEdict } from '@helpers/content/ensure-edict';
+import { ensureRegion } from '@helpers/content/ensure-region';
 import {
   defaultLegacy,
   legacy,
@@ -15,6 +16,7 @@ import type {
   GameId,
   JobId,
   MonsterId,
+  RegionId,
   RunRecord,
   TownId,
 } from '@interfaces';
@@ -42,7 +44,15 @@ function bestiaryEntry(kills: number) {
 describe('legacyRunFromGame', () => {
   it('snapshots the run from gamestate', () => {
     const might = ensureEdict({ id: 'might' as EdictId, fragments: 2 });
-    seedContent([might]);
+    seedContent([
+      might,
+      ensureRegion({
+        id: 'bright' as RegionId,
+        name: 'Brightlands',
+        mapName: 'Brightlands',
+        postFel: true,
+      }),
+    ]);
     const state = seedGamestate((draft) => {
       draft.meta.createdAt = 100;
       draft.meta.seed = 'K7QX2MRA';
@@ -56,7 +66,10 @@ describe('legacyRunFromGame', () => {
         ['bat' as MonsterId]: bestiaryEntry(2),
         ['analyzed-only' as MonsterId]: bestiaryEntry(0),
       };
-      draft.discoveredMaps = { Vale: { foundAt: 0 } };
+      draft.discoveredMaps = {
+        Vale: { foundAt: 0 },
+        Brightlands: { foundAt: 0 },
+      };
       draft.world.towns = {
         ['a' as TownId]: buildTownNodeState({ firstVisitedAtTick: 5 }),
         ['b' as TownId]: buildTownNodeState(),

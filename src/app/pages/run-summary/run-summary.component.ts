@@ -41,9 +41,11 @@ import {
   legacyHeroMostUsedSkill,
   legacyHeroStatRows,
   legacyRunAwards,
+  legacyRunFinalTicks,
   legacyRunOutcomeTitle,
 } from '@helpers/legacy/legacy.ui';
 import {
+  legacyPostFelSeals,
   legacyRunScore,
   legacyUnsealedRegions,
 } from '@helpers/legacy/legacy-score.ui';
@@ -126,12 +128,17 @@ export class RunSummaryComponent {
     if (run?.outcome !== 'Completed' || run.timed !== true) return undefined;
 
     const previousBest = legacyBestTimedRun(run.endedAt);
+    const ticks = legacyRunFinalTicks(run);
+    const bestTicks = previousBest
+      ? legacyRunFinalTicks(previousBest)
+      : undefined;
     return {
-      time: formatDuration(run.ticks),
-      isPersonalBest: !previousBest || run.ticks < previousBest.ticks,
-      delta: previousBest
-        ? formatDurationDelta(run.ticks - previousBest.ticks)
-        : undefined,
+      time: formatDuration(ticks),
+      isPersonalBest: bestTicks === undefined || ticks < bestTicks,
+      delta:
+        bestTicks === undefined
+          ? undefined
+          : formatDurationDelta(ticks - bestTicks),
     };
   });
 
@@ -205,6 +212,14 @@ export class RunSummaryComponent {
   public felDefeatedAt = computed(() => {
     const tick = this.run()?.stats.run?.felDefeatedTick;
     return tick === undefined ? undefined : ticksToDurationParts(tick);
+  });
+
+  public postFelSeals = computed(() => {
+    const run = this.run();
+    return (run ? legacyPostFelSeals(run) : []).map((seal) => ({
+      name: contentName(seal.region),
+      parts: ticksToDurationParts(seal.tick),
+    }));
   });
 
   public score = computed(() => {

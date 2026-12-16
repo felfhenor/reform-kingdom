@@ -10,6 +10,13 @@ export function regionForMap(mapName: string): RegionContent | undefined {
   );
 }
 
+// Post-Fel regions sit outside score, achievements and the demo's finish line.
+export function regionsPreFel(): RegionContent[] {
+  return getEntriesByType<RegionContent>('region').filter(
+    (region) => !region.postFel,
+  );
+}
+
 export function regionSealedBy(
   encounterId: EncounterId,
 ): RegionContent | undefined {

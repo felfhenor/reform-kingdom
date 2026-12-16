@@ -6,6 +6,7 @@ import {
 import { ensureEdict } from '@helpers/content/ensure-edict';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
+import { ensureRegion } from '@helpers/content/ensure-region';
 import type {
   CollectibleId,
   DropRarity,
@@ -16,6 +17,7 @@ import type {
   GameId,
   JobId,
   MonsterId,
+  RegionId,
 } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
@@ -33,6 +35,35 @@ describe('achievementProgress', () => {
       achievementProgress({ type: 'Reach', counter: 'PartyLevel', target: 10 }),
     ).toEqual({ current: 10, max: 10 });
   });
+
+  it.each([['RegionsSealed' as const], ['RegionsVisited' as const]])(
+    '%s leaves post-Fel regions out',
+    (counter) => {
+      const mire = ensureRegion({
+        id: 'mire' as RegionId,
+        name: 'Mire',
+        mapName: 'Mire',
+      });
+      const bright = ensureRegion({
+        id: 'bright' as RegionId,
+        name: 'Brightlands',
+        mapName: 'Brightlands',
+        postFel: true,
+      });
+      seedContent([mire, bright]);
+      seedGamestate((state) => {
+        [mire, bright].forEach((region) => {
+          state.runStats.seals[region.id] = 1;
+          state.discoveredMaps[region.mapName] = { foundAt: 1 };
+        });
+      });
+
+      expect(achievementProgress({ type: 'Reach', counter })).toEqual({
+        current: 1,
+        max: 1,
+      });
+    },
+  );
 
   it("counts one hero's jobs at level 50, current job included", () => {
     seedContent([

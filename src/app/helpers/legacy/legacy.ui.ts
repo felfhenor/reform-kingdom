@@ -71,6 +71,11 @@ export function legacyHasCompletedRun(): boolean {
   return legacy().runs.some((run) => run.outcome === 'Completed');
 }
 
+// The clock stops at Fel, so time spent on post-Fel content never costs a best time; older runs fall back to play time.
+export function legacyRunFinalTicks(run: RunRecord): number {
+  return run.stats.run?.felDefeatedTick ?? run.ticks;
+}
+
 // Only runs that ended before `endedBefore`, so a reopened summary compares against the best as it stood then.
 export function legacyBestTimedRun(
   endedBefore = Infinity,
@@ -82,7 +87,7 @@ export function legacyBestTimedRun(
         run.timed === true &&
         run.endedAt < endedBefore,
     ),
-    (run) => run.ticks,
+    legacyRunFinalTicks,
   );
 }
 

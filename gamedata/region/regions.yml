@@ -181,5 +181,6 @@
 - id: 3d2a0986-4a62-48f1-82e1-14b60e28d936
   name: Brightlands
   mapName: Brightlands
+  postFel: true
   backdropTheme: Infernal
   description: A deep, fiery void kept secret from the world. Fel and the Founder did their best to keep it buried, but it grew too strong to hold. Here sits the Devourer, itching to escape. No one knows where it came from, but it's hungry. It always has been.

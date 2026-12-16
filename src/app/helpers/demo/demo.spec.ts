@@ -14,6 +14,11 @@ function seedSeals(sealed: RegionId[]): void {
   seedContent([
     ensureRegion({ id: carrinaId, name: 'Carrina' }),
     ensureRegion({ id: mireId, name: 'Craggled Mire' }),
+    ensureRegion({
+      id: 'brightlands' as RegionId,
+      name: 'Brightlands',
+      postFel: true,
+    }),
   ]);
   seedGamestate((state) =>
     sealed.forEach((id) => (state.runStats.seals[id] = 10)),
@@ -53,7 +58,7 @@ describe('teleportIsDemoLocked', () => {
 });
 
 describe('demoRegionsAllSealed', () => {
-  it('needs every shipped region sealed', () => {
+  it('needs every pre-Fel region sealed, and no post-Fel one', () => {
     seedSeals([carrinaId]);
     expect(demoRegionsAllSealed()).toBe(false);
 

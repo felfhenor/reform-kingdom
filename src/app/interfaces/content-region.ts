@@ -2,7 +2,7 @@ import type { EncounterId } from '@interfaces/content-encounter';
 import type { MonsterSkill } from '@interfaces/content-monster';
 import type { Branded, IsContentItem } from '@interfaces/identifiable';
 import type { BackdropTheme } from '@interfaces/pixi-config';
-import type { HasDescription } from '@interfaces/traits';
+import type { HasDescription, HasPostFel } from '@interfaces/traits';
 
 export type RegionId = Branded<string, 'RegionId'>;
 
@@ -13,7 +13,8 @@ export type RegionSeal = {
 
 // `description` is the intro blurb shown the first time the party arrives on `mapName`.
 export type RegionContent = IsContentItem &
-  HasDescription & {
+  HasDescription &
+  HasPostFel & {
     id: RegionId;
     __type: 'region';
 

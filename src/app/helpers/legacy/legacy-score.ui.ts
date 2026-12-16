@@ -6,6 +6,7 @@ import {
 } from '@helpers/config';
 import { getEntriesByType } from '@helpers/content/content';
 import { enumLabel } from '@helpers/i18n/i18n';
+import { regionsPreFel } from '@helpers/lore/region-intro';
 import type {
   RegionContent,
   RunRecord,
@@ -25,7 +26,7 @@ function legacySealSpeedPoints(tick: number, parTicks: number): number {
 function legacyRunSeals(run: RunRecord): RunScoreSeal[] {
   const seals = run.stats.run?.seals ?? {};
 
-  return getEntriesByType<RegionContent>('region').flatMap((region) => {
+  return regionsPreFel().flatMap((region) => {
     const tick = seals[region.id];
     return tick === undefined
       ? []
@@ -71,12 +72,21 @@ export function legacyRunScore(run: RunRecord): RunScore {
   };
 }
 
+// Shown on the run summary without points, so beating the post-Fel bosses still leaves a mark.
+export function legacyPostFelSeals(
+  run: RunRecord,
+): Pick<RunScoreSeal, 'region' | 'tick'>[] {
+  const seals = run.stats.run?.seals ?? {};
+  return getEntriesByType<RegionContent>('region').flatMap((region) => {
+    const tick = seals[region.id];
+    return region.postFel && tick !== undefined ? [{ region, tick }] : [];
+  });
+}
+
 // Empty when seals weren't tracked, so an old run doesn't look like it sealed nothing.
 export function legacyUnsealedRegions(run: RunRecord): RegionContent[] {
   const seals = run.stats.run?.seals;
   if (!seals) return [];
 
-  return getEntriesByType<RegionContent>('region').filter(
-    (region) => seals[region.id] === undefined,
-  );
+  return regionsPreFel().filter((region) => seals[region.id] === undefined);
 }

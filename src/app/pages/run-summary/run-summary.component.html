@@ -228,6 +228,22 @@
                       </span>
                     </div>
                   }
+
+                  @for (seal of postFelSeals(); track seal.name) {
+                    <div class="flex justify-between gap-2 sm:col-span-2">
+                      <span class="text-lighter">
+                        {{
+                          'runSummary.regionSealedAt' | t: { region: seal.name }
+                        }}
+                      </span>
+                      <span class="tabular-nums text-right">
+                        <ng-container
+                          [ngTemplateOutlet]="duration"
+                          [ngTemplateOutletContext]="{ $implicit: seal.parts }"
+                        />
+                      </span>
+                    </div>
+                  }
                 </div>
               </div>
             </div>
