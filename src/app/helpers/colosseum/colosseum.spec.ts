@@ -14,6 +14,7 @@ vi.mock('@helpers/rng', async (importOriginal) => {
 
 import {
   colosseumCreateFight,
+  colosseumEncounterOptions,
   colosseumGearPool,
   colosseumPartyFromSetup,
 } from '@helpers/colosseum/colosseum';
@@ -62,6 +63,7 @@ import { captureAnalyticsEvents } from '@/testing/analytics';
 import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const warriorId = 'job-warrior' as JobId;
 const rangerId = 'job-ranger' as JobId;
@@ -140,6 +142,33 @@ beforeEach(() => {
   combatLogReset();
   combatSimulationLog.set([]);
   combatantDamageEvents.set([]);
+});
+
+describe('colosseumEncounterOptions', () => {
+  it('leaves out a forced-manual encounter', () => {
+    seedContent([
+      rat,
+      arena,
+      ensureEncounter({
+        id: 'maw' as EncounterId,
+        name: 'Maw',
+        manualCombat: true,
+      }),
+    ]);
+    seedWorldNodes([
+      { name: 'Arena', type: 'ExploreNode' },
+      { name: 'Maw', type: 'ExploreNode' },
+    ]);
+    seedGamestate((state) => {
+      state.world.party = [hero('Ana')];
+      state.visitedWorldNodes['Arena'] = { foundAt: 1 };
+      state.visitedWorldNodes['Maw'] = { foundAt: 1 };
+    });
+
+    expect(
+      colosseumEncounterOptions().map((option) => option.encounter.name),
+    ).toEqual(['Arena']);
+  });
 });
 
 describe('colosseumGearPool', () => {

@@ -92,6 +92,12 @@ describe('encounterTryIntimidate', () => {
     expect(tryAt(encounter(5))).toBe(true);
   });
 
+  it('never intimidates a forced-manual encounter', () => {
+    seed([buildAbilityHero('Warrior', 30)]);
+
+    expect(tryAt({ ...encounter(1), manualCombat: true })).toBe(false);
+  });
+
   it('is never possible without a Warrior', () => {
     seed([]);
 

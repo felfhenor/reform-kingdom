@@ -239,6 +239,16 @@ describe('a node walled in behind another node', () => {
     expect(nearestUnfinishedExploreNode('High')).toBeUndefined();
   });
 
+  it('is skipped when the gateway is a forced-manual fight', () => {
+    walledIn({
+      content: explore('Slimed Waystation', 10, 10, {
+        completionRewards: [],
+        manualCombat: true,
+      }),
+    });
+    expect(nearestUnfinishedExploreNode('High')).toBeUndefined();
+  });
+
   it('is gathered or farmed past a high-risk gateway', () => {
     const nodes = seedDecreeWorld([
       {

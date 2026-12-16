@@ -12,6 +12,7 @@ import {
 import { worldNodeFarmOption } from '@helpers/world-node/world-node-status.ui';
 import {
   worldNodeByName,
+  worldNodeEncounter,
   worldNodeEncounterRandom,
 } from '@helpers/world-node/world-nodes';
 import {
@@ -97,6 +98,7 @@ export function farmNodeRewardOptions(
 
 export function farmableMaterialOptions(): FarmNodeRewardOption[] {
   const options = farmableExploreNodes()
+    .filter((entry) => !worldNodeEncounter(entry)?.manualCombat)
     .flatMap((entry) => farmNodeRewardOptions(entry.nodeName))
     .filter((option) => 'itemId' in option.reward);
   return sortBy(uniqBy(options, 'key'), 'name');

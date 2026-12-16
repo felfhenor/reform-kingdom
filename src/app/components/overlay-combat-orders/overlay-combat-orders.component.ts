@@ -15,7 +15,7 @@ import {
   FFIconHelpComponent,
 } from '@felfhenor/ui';
 import { combatLog } from '@helpers/combat/combat-log';
-import { combatIsManual } from '@helpers/combat/combat-manual';
+import { combatIsManualFor } from '@helpers/combat/combat-manual';
 import {
   combatManualCanFlee,
   combatManualConfirm,
@@ -52,9 +52,10 @@ export class OverlayCombatOrdersComponent {
   public log = combatLog;
   public isPaused = isGameloopPaused;
 
-  public liveCombat = computed(() =>
-    combatIsManual() ? worldCombatState() : undefined,
-  );
+  public liveCombat = computed(() => {
+    const combat = worldCombatState();
+    return !!combat && combatIsManualFor(combat) ? combat : undefined;
+  });
 
   public canFlee = computed(() => {
     const combat = this.liveCombat();

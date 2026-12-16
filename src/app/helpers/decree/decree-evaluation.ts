@@ -1,4 +1,4 @@
-import { combatAutomationAllowedAt } from '@helpers/combat/combat-manual';
+import { combatAutomationAllowedAtNode } from '@helpers/combat/combat-manual';
 import { isXpTrivialAtOverLevel } from '@helpers/combat/monster';
 import {
   CHARACTER_MAX_LEVEL,
@@ -77,7 +77,9 @@ function canStopEnRoute(
   if (worldNodeGathering(entry) || worldNodeEncounterRandom(entry)) {
     return false;
   }
-  if (!worldNodeEncounter(entry)) return true;
+  const encounter = worldNodeEncounter(entry);
+  if (!encounter) return true;
+  if (encounter.manualCombat) return false;
 
   return riskLevelSatisfies(riskLevelOfExploreNode(entry), riskTolerance);
 }
@@ -108,7 +110,7 @@ function nearestReachableNode(
   let nearestSteps = Infinity;
 
   candidates.forEach((candidate) => {
-    if (!combatAutomationAllowedAt(candidate.mapName)) return;
+    if (!combatAutomationAllowedAtNode(candidate)) return;
     const steps = routeTo(candidate, riskTolerance)?.steps;
     if (steps === undefined || steps >= nearestSteps) return;
 
@@ -180,7 +182,7 @@ export function mostChallengingExploreNodeForRisk(
 
   const candidates = worldNodesOfType('ExploreNode')
     .filter((entry) => isWorldNodeVisible(entry))
-    .filter((entry) => combatAutomationAllowedAt(entry.mapName))
+    .filter((entry) => combatAutomationAllowedAtNode(entry))
     .filter((entry) =>
       riskLevelSatisfies(riskLevelOfExploreNode(entry), ceiling),
     )
@@ -239,7 +241,7 @@ function reachableVisibleNode(
 ): WorldNodeEntry | undefined {
   const entry = worldNodeByName(nodeName);
   if (!entry || !isWorldNodeVisible(entry)) return undefined;
-  if (!combatAutomationAllowedAt(entry.mapName)) return undefined;
+  if (!combatAutomationAllowedAtNode(entry)) return undefined;
   return routeTo(entry, riskTolerance) ? entry : undefined;
 }
 

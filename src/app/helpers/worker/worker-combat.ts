@@ -40,7 +40,11 @@ export function workerCombatPower(
 }
 
 export function isWorkerCombatNode(nodeName: string): boolean {
-  return worldNodeByName(nodeName)?.nodeData.type === 'ExploreNode';
+  const entry = worldNodeByName(nodeName);
+  return (
+    entry?.nodeData.type === 'ExploreNode' &&
+    !worldNodeEncounter(entry)?.manualCombat
+  );
 }
 
 // Max of the encounter's range, so one power check covers every fight there.

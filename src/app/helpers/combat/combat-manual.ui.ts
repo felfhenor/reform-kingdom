@@ -5,7 +5,7 @@ import { combatantDisplayName } from '@helpers/combat/combat-create';
 import { skillElementVerdict } from '@helpers/combat/combat-element-verdict';
 import {
   combatAutomationAllowedAt,
-  combatIsManual,
+  combatIsManualFor,
   combatManualAwaitingOrders,
   combatManualSkillUsable,
 } from '@helpers/combat/combat-manual';
@@ -38,6 +38,7 @@ import {
 import { isMonsterAnalyzed } from '@helpers/kingdom/bestiary';
 import { regionForMap, regionProseName } from '@helpers/lore/region-intro';
 import { updateGamestate, worldCombatState } from '@helpers/state-game';
+import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
 import type {
   Combat,
   Combatant,
@@ -56,6 +57,7 @@ import type {
   MonsterId,
   StatusCardBar,
   StatusCardEntry,
+  WorldNodeEntry,
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 
@@ -63,9 +65,8 @@ import { sortBy } from 'es-toolkit/compat';
 export const combatManualOverlayOpen = signal(false);
 
 export function combatManualOverlayVisible(): boolean {
-  return (
-    (!!worldCombatState() && combatIsManual()) || combatManualOverlayOpen()
-  );
+  const combat = worldCombatState();
+  return (!!combat && combatIsManualFor(combat)) || combatManualOverlayOpen();
 }
 
 export function combatAutomationLockedReason(
@@ -78,6 +79,14 @@ export function combatAutomationLockedReason(
     region: region ? regionProseName(region) : '',
     boss: boss ? contentName(boss) : '',
   });
+}
+
+export function combatAutomationNodeLockedReason(
+  entry: WorldNodeEntry,
+): string | undefined {
+  return worldNodeEncounter(entry)?.manualCombat
+    ? t('combat.manualOnly')
+    : combatAutomationLockedReason(entry.mapName);
 }
 
 export function combatManualTitle(combat: Combat): string {

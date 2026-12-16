@@ -1,15 +1,18 @@
 import {
   combatantTakesOrders,
   combatAutomationAllowedAt,
+  combatAutomationAllowedAtNode,
   combatIsManual,
+  combatIsManualFor,
   combatManualAwaitingOrders,
   combatManualEscaped,
   combatManualNeedsOrders,
   combatManualPick,
   regionIsSealed,
 } from '@helpers/combat/combat-manual';
+import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureRegion } from '@helpers/content/ensure-region';
-import type { EquipmentSkillId, RegionId } from '@interfaces';
+import type { EncounterId, EquipmentSkillId, RegionId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -19,8 +22,21 @@ import {
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
+import { seedWorldNodes } from '@/testing/world';
 
 const REGION_ID = 'region-1' as RegionId;
+
+const BOSS_ID = 'boss' as EncounterId;
+const FIELD_ID = 'field' as EncounterId;
+
+function seedForcedManual(): void {
+  seed({ manual: false, sealed: true, auto: true });
+  seedContent([
+    ensureRegion({ id: REGION_ID, name: 'Mire', mapName: 'Mire' }),
+    ensureEncounter({ id: BOSS_ID, name: 'Boss', manualCombat: true }),
+    ensureEncounter({ id: FIELD_ID, name: 'Field' }),
+  ]);
+}
 
 function seed(opts: {
   manual: boolean;
@@ -66,6 +82,38 @@ describe('combat-manual', () => {
     expect(combatIsManual()).toBe(true);
     seed({ manual: false, sealed: false, auto: false });
     expect(combatIsManual()).toBe(false);
+  });
+
+  it.each([
+    ['fights a forced-manual encounter by hand', BOSS_ID, undefined, true],
+    [
+      'leaves an ordinary encounter to the global rule',
+      FIELD_ID,
+      undefined,
+      false,
+    ],
+    [
+      'lets a simulated play-out of a forced-manual encounter run itself',
+      BOSS_ID,
+      { manual: false, quiet: true },
+      false,
+    ],
+  ])('%s', (_title, encounterId, simulation, expected) => {
+    seedForcedManual();
+    expect(combatIsManualFor(buildCombat({ encounterId, simulation }))).toBe(
+      expected,
+    );
+  });
+
+  it('keeps Decree automation off a forced-manual node on an open map', () => {
+    seedForcedManual();
+    const nodes = seedWorldNodes([
+      { name: 'Boss', type: 'ExploreNode', mapName: 'Mire' },
+      { name: 'Field', type: 'ExploreNode', mapName: 'Mire' },
+    ]);
+
+    expect(combatAutomationAllowedAtNode(nodes['Boss'])).toBe(false);
+    expect(combatAutomationAllowedAtNode(nodes['Field'])).toBe(true);
   });
 
   describe('combatManualPick', () => {

@@ -39,7 +39,7 @@ function colosseumEncounterOption(
   if (!node || isRandomEventSlot(node)) return [];
 
   const encounter = worldNodeEncounter(node);
-  if (!encounter) return [];
+  if (!encounter || encounter.manualCombat) return [];
 
   const tier = exploreDifficultyTier(encounter.levelRange, level);
   return [{ encounter, node, tier }];

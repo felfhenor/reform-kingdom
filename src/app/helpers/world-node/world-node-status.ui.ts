@@ -1,5 +1,5 @@
 import { caravanBrandName } from '@helpers/caravan/caravan';
-import { combatAutomationLockedReason } from '@helpers/combat/combat-manual.ui';
+import { combatAutomationNodeLockedReason } from '@helpers/combat/combat-manual.ui';
 import { teleportIsDemoLocked } from '@helpers/demo/demo';
 import {
   exploreDifficultyTier,
@@ -136,7 +136,7 @@ export function worldNodeFarmOption(
   entry: WorldNodeEntry,
 ): ExploreNodeFarmOption {
   const levelRange = worldNodeLevelRange(entry);
-  const lockedReason = combatAutomationLockedReason(entry.mapName);
+  const lockedReason = combatAutomationNodeLockedReason(entry);
   return {
     nodeName: entry.nodeName,
     levelLabel: levelRange ? rangeLabel(levelRange) : '?',

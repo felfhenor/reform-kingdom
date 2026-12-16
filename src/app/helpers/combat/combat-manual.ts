@@ -7,6 +7,7 @@ import {
   combatAvailableSkillsForCombatant,
   combatGetPossibleCombatantTargetsForSkillTechnique,
 } from '@helpers/combat/combat-targetting';
+import { getEntry } from '@helpers/content/content';
 import { autoModeIsEnabled } from '@helpers/decree/auto-mode-state';
 import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
 import { t } from '@helpers/i18n/i18n';
@@ -19,11 +20,14 @@ import {
   runStatsState,
   worldCurrentLocationState,
 } from '@helpers/state-game';
+import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
 import type {
   Combat,
   Combatant,
   CombatOrderPick,
+  EncounterContent,
   EquipmentSkill,
+  WorldNodeEntry,
 } from '@interfaces';
 
 export function regionIsSealed(mapName: string): boolean {
@@ -45,6 +49,13 @@ export function combatAutomationAllowedAt(mapName: string): boolean {
   );
 }
 
+export function combatAutomationAllowedAtNode(entry: WorldNodeEntry): boolean {
+  return (
+    combatAutomationAllowedAt(entry.mapName) &&
+    !worldNodeEncounter(entry)?.manualCombat
+  );
+}
+
 // Only Decree fights on a sealed map play themselves.
 export function combatIsManual(): boolean {
   return (
@@ -56,8 +67,13 @@ export function combatIsManual(): boolean {
   );
 }
 
+// The simulation check comes first, so a simulated play-out never waits on orders.
 export function combatIsManualFor(combat: Combat): boolean {
-  return combat.simulation ? combat.simulation.manual : combatIsManual();
+  if (combat.simulation) return combat.simulation.manual;
+  return (
+    !!getEntry<EncounterContent>(combat.encounterId ?? '')?.manualCombat ||
+    combatIsManual()
+  );
 }
 
 export function combatantTakesOrders(

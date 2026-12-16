@@ -38,6 +38,9 @@ export type EncounterContent = IsContentItem &
     // Skips over-level XP decay and always shows as Hard, so it stays worth hunting at any level.
     alwaysGivesFullXp: boolean;
 
+    // Always fought by hand, for every player, and never by Decree, Colosseum, workers or intimidation.
+    manualCombat: boolean;
+
     fights: EncounterFight[];
 
     completionRewards: DroppedReward[];

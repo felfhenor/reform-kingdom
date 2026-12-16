@@ -44,6 +44,7 @@ export function ensureEncounter(
     description: encounter.description ?? 'UNKNOWN',
     levelRange: encounter.levelRange ?? { min: 1, max: 1 },
     alwaysGivesFullXp: encounter.alwaysGivesFullXp ?? false,
+    manualCombat: encounter.manualCombat ?? false,
     fights: ensureArray(encounter.fights, ensureEncounterFight),
     completionRewards: ensureArray(
       encounter.completionRewards,

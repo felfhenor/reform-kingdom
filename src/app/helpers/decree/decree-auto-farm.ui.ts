@@ -1,4 +1,4 @@
-import { combatAutomationAllowedAt } from '@helpers/combat/combat-manual';
+import { combatAutomationAllowedAtNode } from '@helpers/combat/combat-manual';
 import { autoModeToggle } from '@helpers/decree/auto-mode-state';
 import {
   decreeClauseCreate,
@@ -19,7 +19,7 @@ export function decreeAutoFarmAvailable(entry: WorldNodeEntry): boolean {
   return (
     entry.nodeData.type === 'ExploreNode' &&
     isExploreNodeCleared(entry) &&
-    combatAutomationAllowedAt(entry.mapName) &&
+    combatAutomationAllowedAtNode(entry) &&
     isPartyAtNode(entry.nodeName)
   );
 }

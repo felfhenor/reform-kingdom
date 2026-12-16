@@ -125,6 +125,7 @@ export type I18nKey =
   | 'combat.hasSprungToLife'
   | 'combat.isStunnedAndLoses'
   | 'combat.lostTheirTurn'
+  | 'combat.manualOnly'
   | 'combat.manualTitle'
   | 'combat.round'
   | 'combat.sealFirst'

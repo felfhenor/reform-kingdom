@@ -71,7 +71,7 @@ function fighter(stats: Partial<WorkerStatBlock> = {}) {
   });
 }
 
-function seed(worker = fighter()): void {
+function seed(worker = fighter(), manualCombat = false): void {
   seedContent([
     worker,
     trophy,
@@ -101,6 +101,7 @@ function seed(worker = fighter()): void {
     ensureEncounter({
       id: 'den' as EncounterId,
       name: den,
+      manualCombat,
       levelRange: { min: 15, max: 20 },
       fights: [
         { monsters: [{ monsterId: goblinId }, { monsterId: goblinId }] },
@@ -209,6 +210,11 @@ describe('isWorkerCombatNodeUnlocked', () => {
 
   it('never unlocks a gather node', () => {
     expect(isWorkerCombatNodeUnlocked('Woods')).toBe(false);
+  });
+
+  it('never unlocks a forced-manual encounter', () => {
+    seed(fighter(), true);
+    expect(isWorkerCombatNodeUnlocked(den)).toBe(false);
   });
 });
 

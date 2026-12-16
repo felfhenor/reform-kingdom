@@ -52,7 +52,11 @@ export function encounterTryIntimidate(
   nodeName: string,
 ): boolean {
   const intimidator = jobAbilityHighest('Intimidation');
-  if (!intimidator || encounter.levelRange.max > intimidator.amount) {
+  if (
+    !intimidator ||
+    encounter.manualCombat ||
+    encounter.levelRange.max > intimidator.amount
+  ) {
     return false;
   }
 
