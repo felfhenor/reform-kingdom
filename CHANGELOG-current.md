@@ -1,20 +1,21 @@
 
-## 0.19.1 (2026-12-11)
+# 1.0.0 (2026-12-16)
 
 
 ### Bug Fixes
 
-* **ui:** changelog prominence for easier reading
+* **travel:** pathfinding between maps should work now when traveling out of felway
+* **ui:** exchanges will no longer erroneously show the input owned amount in the output (item exchanges)
+* **ui:** prevent tutorials from sticking, and make it so ESC can close tutorials
 
 
 ### Features
 
-* **armory:** auto sell now has a 'max copies of an item in armory' area to be a little more lenient on auto selling
-* **core:** seeds will now cause a lot of things to work sensibly, so two playthroughs can ostensibly be the same now.
-* **core:** support randomization
-* **edict:** add edict of forgotten chaos, tweaks tbd
-* **legacy:** show edicts, better view in general
-* **town:** be more descriptive about what bonuses you get at a rep level
-* **ui:** add portraits for npcs/some locations
-* **ui:** can now re-assign keybinds!
-* **ui:** improve the ux for the siderail in the kingdom area
+* **combat:** add 'IfNoSideStatusEffect' for powerful status effects
+* **combat:** allow encounters to specify that they must be done manually
+* **combat:** allow some nodes to specify only being fought once
+* **content:** add some post-game content
+* **content:** add the finale
+* **core:** add new monster type, and add it to some items
+* **ui:** allow searching by stat short names in infusion
+* **ui:** edicts on world setup screen should be easier to navigate/find
