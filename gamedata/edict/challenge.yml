@@ -31,7 +31,7 @@
 - id: 3a267cfb-b42d-4b11-8fea-ae17e1041caa
   name: Edict of Skillful Humility
   sprite: '0013'
-  description: Heroes gain no stats from leveling, from their class or their specialization.
+  description: Heroes gain no stats from leveling, from their job or their specialization.
   kind: Challenge
   fragments: 6
   effects:

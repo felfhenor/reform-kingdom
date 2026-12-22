@@ -15,7 +15,7 @@ import { decreeRouteTo } from '@helpers/decree/decree-route';
 import { riskBandForLevelRange } from '@helpers/engine/risk-band';
 import { isRandomEventSlot } from '@helpers/happening/happening-slot';
 import { isPartyAtFullEnergy, isPartyAtFullHealth } from '@helpers/hero/party';
-import { partyMinLevel } from '@helpers/item/gathering';
+import { canEnterGatherNode, partyMinLevel } from '@helpers/item/gathering';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { telegraphedRaidTownIds } from '@helpers/town/raid/town-raid-state';
 import { homeNodeGet, isPlayerAtHome } from '@helpers/town/town-spawn';
@@ -218,7 +218,12 @@ export function mostChallengingExploreNodeForRisk(
 export function nearestGatherNodeFor(
   materialId: MaterialId,
 ): WorldNodeEntry | undefined {
-  return nearestReachableNode(discoveredGatherNodesFor(materialId), 'High');
+  return nearestReachableNode(
+    discoveredGatherNodesFor(materialId).filter((entry) =>
+      canEnterGatherNode(entry.nodeName),
+    ),
+    'High',
+  );
 }
 
 function acceptableRaidTowns(riskTolerance: DecreeRiskLevel): TownContent[] {
@@ -242,6 +247,7 @@ function reachableVisibleNode(
   const entry = worldNodeByName(nodeName);
   if (!entry || !isWorldNodeVisible(entry)) return undefined;
   if (!combatAutomationAllowedAtNode(entry)) return undefined;
+  if (!canEnterGatherNode(nodeName)) return undefined;
   return routeTo(entry, riskTolerance) ? entry : undefined;
 }
 

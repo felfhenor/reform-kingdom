@@ -28,7 +28,7 @@ export const EXPANDED_INPUT: AnalysisInputDef = {
 
 export const CLASS_FILTER_INPUT: AnalysisInputDef = {
   key: 'classFilter',
-  label: 'Class Filter',
+  label: 'Job Filter',
   type: 'jobMultiSelect',
   defaultValue: [],
 };

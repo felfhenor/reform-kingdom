@@ -139,7 +139,7 @@
   jobId: Healer
   level: 20
   row: Divine Might
-  requiredSkillTreeNodeIds: ['Healer: Oath of Judgement']
+  requiredSkillTreeNodeIds: ['Healer: Oath of Judgment']
   effects:
     - kind: GrantSkill
       skillId: 'Holy Smite III'
@@ -510,7 +510,7 @@
       value: 1
 
 - id: 106a2e18-4d0b-4c7a-8fcd-50a400b89b1f
-  name: 'Healer: Oath of Judgement'
+  name: 'Healer: Oath of Judgment'
   jobId: Healer
   level: 10
   row: Divine Might

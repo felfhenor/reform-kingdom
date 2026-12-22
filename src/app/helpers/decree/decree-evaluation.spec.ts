@@ -519,6 +519,23 @@ describe('nearestGatherNodeFor', () => {
     expect(nearestGatherNodeFor(wood)).toEqual(nodes['Grove']);
     expect(nearestGatherNodeFor(bone)).toBeUndefined();
   });
+
+  it('skips a node whose level floor is above the weakest hero', () => {
+    const levelRange = { min: 10, max: 20 };
+    const places = [
+      { content: grove('Deep Grove', [wood], { levelRange }), steps: 1 },
+      { content: grove('Quarry', [stone], { levelRange }), steps: 1 },
+      { content: grove('Grove', [wood]), steps: 2 },
+    ];
+
+    const tooLow = seedDecreeWorld(places, partyAt(9, 30));
+    expect(nearestGatherNodeFor(wood)).toEqual(tooLow['Grove']);
+    expect(nearestGatherNodeFor(stone)).toBeUndefined();
+
+    const atFloor = seedDecreeWorld(places, partyAt(10, 30));
+    expect(nearestGatherNodeFor(wood)).toEqual(atFloor['Deep Grove']);
+    expect(nearestGatherNodeFor(stone)).toEqual(atFloor['Quarry']);
+  });
 });
 
 describe('clauseTargetNode', () => {
@@ -557,6 +574,21 @@ describe('clauseTargetNode', () => {
       expect(clauseTargetNode(gatherAt(name))).toBeUndefined();
       expect(clauseTargetNode(farm(name))).toBeUndefined();
     }
+  });
+
+  it('has no target for a pinned gather node whose level floor is above the weakest hero', () => {
+    const places = [
+      {
+        content: grove('Grove', [wood], { levelRange: { min: 10, max: 20 } }),
+        steps: 1,
+      },
+    ];
+
+    seedDecreeWorld(places, partyAt(9, 30));
+    expect(clauseTargetNode(gatherAt('Grove'))).toBeUndefined();
+
+    const nodes = seedDecreeWorld(places, partyAt(10, 30));
+    expect(clauseTargetNode(gatherAt('Grove'))).toEqual(nodes['Grove']);
   });
 
   it('targets a mystical FarmNode only while its fights are up', () => {

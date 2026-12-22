@@ -244,7 +244,7 @@ export function runHeroStatsAnalysis(
   );
   if (selectedJobs.length === 0) {
     throw new Error(
-      `No classes matched "${params['classFilter']}". Available classes: ${jobs.map((job) => job.name).join(', ')}`,
+      `No jobs matched "${params['classFilter']}". Available jobs: ${jobs.map((job) => job.name).join(', ')}`,
     );
   }
 

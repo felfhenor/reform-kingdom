@@ -338,7 +338,7 @@ globalEffect:
   GlobalWorkersDisabled: Workers cannot be rescued
   GlobalManualCombat: Heroes act only on your orders
   GlobalRequireSealForDecreeAutomation: The Decree only goes to sealed regions
-  GlobalPartySharesClass: Every hero shares one class
+  GlobalPartySharesClass: Every hero shares one job
   GlobalJobAbilitiesStack: Party job abilities stack
   GlobalShowRunTimer: A run timer is shown
   GlobalSkipRegionIntros: Region introductions are skipped
@@ -625,7 +625,7 @@ cardStatusWorkerLevelup:
 cardVictory:
   theKingdomRemembers: The Kingdom Remembers
   youHaveReachedThe: You have reached the end of the story.
-  felIsDefeatedAnd: Fel is defeated, and the kingdom is re-formed!
+  felIsDefeatedAnd: Fel is defeated, and the kingdom can re-form at last!
   yourWorkIsnT: Your work isn't over yet. There's still unfinished business to take care of, and there may be a few surprises waiting beyond the story's end. You can aim for a true 100%. Check your kingdom for a new feature!
   whenYouReReady: When you're ready, finish this run to add it to your Legacy.
   thankYouForPlaying: Thank you for playing!
@@ -709,7 +709,7 @@ gamePlayDecree:
 gamePlayHeroes:
   heroes: Heroes
   optimizeAll: Optimize All
-  optimizingYourEquipmentWill: Optimizing your equipment will automatically equip the best equipment for each hero, based on their class and the stat priorities that class has.
+  optimizingYourEquipmentWill: Optimizing your equipment will automatically equip the best equipment for each hero, based on their job and the stat priorities that job has.
   noHeroesYet: No heroes yet.
   optimizeAllOfYour: Optimize all of your heroes' gear. This cannot be done in combat.
 gamePlayTown:
@@ -761,7 +761,7 @@ playHeroesCombatOrders:
   noHeroSelected: No hero selected.
 modalHeroTeachings:
   sTeachings: "{{ name }}'s Teachings"
-  teachingsApplyNoMatter: Teachings apply no matter which class this hero is.
+  teachingsApplyNoMatter: Teachings apply no matter which job this hero has.
   taughtBy: Taught by {{ trainerDisplayName }}
   for: for
   noTrainerTeachesHeroes: No trainer teaches {{ selectedJob }} heroes yet.
@@ -792,12 +792,12 @@ modalPlayKingdomReclass:
   job: Job
   lv: '{{ shorthand }} (Lv. {{ id }})'
   sRegaliaHasUnsaved: '{{ name }}''s "{{ regaliaName }}" regalia has unsaved changes.'
-  everyHeroMustShare: Every hero must share one class.
+  everyHeroMustShare: Every hero must share one job.
   cost: 'Cost:'
   reclassAll: Reclass All
   reclassAllChangedHeroes: Reclass All Changed Heroes?
-  reclassAllWarning: Any hero whose class you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold.
-  reclassAllWarningUnsavedRegalia: Any hero whose class you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold. Some heroes have unsaved regalia changes.
+  reclassAllWarning: Any hero whose job you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold.
+  reclassAllWarningUnsavedRegalia: Any hero whose job you changed will be reclassed and their equipment will be unequipped. This action will cost {{ cost }} gold. Some heroes have unsaved regalia changes.
   yesReclassThem: Yes, Reclass Them
   noCancel: No, Cancel
 modalRaidDefense:
@@ -988,7 +988,7 @@ panelHeroEquipment:
   xp: /{{ maximum }} XP
   moveEarlierInThe: Move earlier in the party order.
   moveLaterInThe: Move later in the party order.
-  optimizingYourEquipmentWill: Optimizing your equipment will automatically equip the best equipment for this hero, based on their class and the stat priorities that class has.
+  optimizingYourEquipmentWill: Optimizing your equipment will automatically equip the best equipment for this hero, based on their job and the stat priorities that job has.
   optimize: Optimize
   spendSkillPointsOn: Spend skill points on skills, abilities and a specialization.
   skillTree: Skill Tree
@@ -1762,7 +1762,7 @@ gameSetupWorld:
   heroName: Hero Name
   job: Job
   emptySeat: Empty Seat
-  yourEdictsRequireEvery: Your edicts require every hero to share one class.
+  yourEdictsRequireEvery: Your edicts require every hero to share one job.
   itLooksLikeThis: It looks like this is your first playthrough of re:Form Kingdom. It's not recommended to choose Edicts until you've had the core game experience first!
   chooseYourEdicts: Choose Your Edicts
   noEdictsAreAvailable: No edicts are available yet.
@@ -2480,7 +2480,7 @@ titleCrawl:
   paragraph7: Now, the Founder has issued a decree. You have a party of heroes, the Founder's authority, and a great deal of paperwork. You must help find the lost, rebuild what is broken, and re-form the kingdom.
 outroCrawl:
   paragraph1: Fel, the Forgetter, has fallen.
-  paragraph2: Without him, his demons scatter back toward the Pale. The Astral Observatory collapses and the land he forgot begins, slowly, to remember itself.
+  paragraph2: Without him, his demons scatter back toward the Pale. The Astral Observatory falls silent, and the land he forgot begins, slowly, to remember itself.
   paragraph3: The memories he devoured will slowly find their way home. The sands of Larsia recall the soil beneath them. The Erden trees recall how to grow. The mire, the mountains and the frozen summit each recall their own shape.
   paragraph4: The Founding Stone is still cracked. It may never recover from that. But a kingdom was never only a stone - it is roads that lead somewhere, towns that trade, and travelers who explore. The damage may never be fully undone, but together with the Founder, you can mend the scars.
   paragraph5: 'In Carrina, the Founder reads your final report and issues one more decree: the work will continue. You both know the work will never be done.'
