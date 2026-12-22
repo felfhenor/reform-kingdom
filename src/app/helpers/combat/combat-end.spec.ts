@@ -15,6 +15,7 @@ vi.mock('@helpers/achievement/achievement-moment');
 vi.mock('@helpers/hero/luck');
 
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
+import { combatDoCombatIteration } from '@helpers/combat/combat';
 import {
   combatCheckIfOver,
   combatResolveAutoWin,
@@ -40,6 +41,7 @@ import {
   autoModeRecordNodeSuccess,
   autoModeResetNodeFailureCounts,
 } from '@helpers/decree/auto-mode-state';
+import { defaultCombatStats, defaultStats } from '@helpers/defaults';
 import { encounterStartFight } from '@helpers/encounter/encounter';
 import {
   encounterRandomHandleVictory,
@@ -77,6 +79,7 @@ import {
   buildCombat,
   buildHeroCombatant,
   buildMonsterCombatant,
+  buildTestCombatant,
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
@@ -172,6 +175,79 @@ describe('isCombatOver', () => {
         }),
       ),
     ).toBe(false);
+  });
+});
+
+describe('a side wiped mid-round in a manual fight', () => {
+  const standing = { hp: 100 };
+  const fallen = (reviveChance: number) => ({
+    hp: 0,
+    combatStats: { ...defaultCombatStats(), reviveChance },
+  });
+
+  function seedManualFight(
+    heroOverrides: Partial<Combatant>,
+    foeOverrides: Partial<Combatant>,
+    order: string[],
+  ): void {
+    const combat = fight({
+      heroes: [buildTestCombatant({ id: 'hero', ...heroOverrides })],
+      guardians: [
+        buildMonsterCombatant(goblin, {
+          id: 'foe',
+          skillIds: [],
+          totalStats: { ...defaultStats(), Health: 100 },
+          ...foeOverrides,
+        }),
+      ],
+      turnQueue: order.map((combatantId) => ({ combatantId })),
+    });
+    seedGamestate((state) => {
+      state.globalEffectSums.manualCombat = true;
+      state.world.combat = combat;
+    });
+  }
+
+  it.each([
+    [
+      'fights on when the last enemy revives',
+      { hero: standing, foe: fallen(100), order: ['hero', 'foe'] },
+    ],
+    [
+      'fights on when the last hero revives',
+      { hero: fallen(100), foe: standing, order: ['foe', 'hero'] },
+    ],
+  ])('%s', (_title, { hero, foe, order }) => {
+    seedManualFight(hero, foe, order);
+
+    // One tick for each queued turn, then one to open the next round.
+    for (let i = 0; i < 3; i++) inTick(combatDoCombatIteration);
+
+    expect(gamestate().world.combat).toMatchObject({
+      heroes: [{ hp: 100 }],
+      guardians: [{ hp: 100 }],
+      turnQueue: [{}, {}],
+    });
+  });
+
+  it('ends on the next tick when no revive roll is coming', () => {
+    seedManualFight(standing, fallen(0), ['hero', 'foe']);
+
+    inTick(combatDoCombatIteration);
+
+    expect(gamestate().world.combat).toBeUndefined();
+    expect(gamestate().runStats.fightsWon).toBe(1);
+  });
+
+  it('ends as a defeat once the revive roll fails', () => {
+    seedManualFight(fallen(Number.MIN_VALUE), standing, ['hero']);
+
+    inTick(combatDoCombatIteration);
+    expect(gamestate().world.combat).toBeDefined();
+
+    inTick(combatDoCombatIteration);
+    expect(gamestate().world.combat).toBeUndefined();
+    expect(travelBeginDeathsDoor).toHaveBeenCalled();
   });
 });
 

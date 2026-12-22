@@ -43,7 +43,11 @@ import {
   ensureSkill,
 } from '@helpers/content/ensure-skill';
 import { ensureSkillTreeNode } from '@helpers/content/ensure-skilltreenode';
-import { defaultEquipment, defaultStats } from '@helpers/defaults';
+import {
+  defaultCombatStats,
+  defaultEquipment,
+  defaultStats,
+} from '@helpers/defaults';
 import { legacy } from '@helpers/legacy/legacy';
 import { rngNumberRange } from '@helpers/rng';
 import { gamestate } from '@helpers/state-game';
@@ -60,7 +64,12 @@ import type {
 } from '@interfaces';
 
 import { captureAnalyticsEvents } from '@/testing/analytics';
-import { buildCharacter, buildEquipmentItem } from '@/testing/builders';
+import {
+  buildCharacter,
+  buildCombat,
+  buildEquipmentItem,
+  buildTestCombatant,
+} from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { seedGamestate } from '@/testing/gamestate';
 import { seedWorldNodes } from '@/testing/world';
@@ -300,6 +309,25 @@ describe('colosseum runs', () => {
         ? colosseumFightOutcome({ ...combat, rounds: COLOSSEUM_MAX_ROUNDS })
         : undefined,
     ).toBe('Stalemate');
+  });
+
+  it('holds the outcome while a wiped side still has a revive roll queued', () => {
+    const combat = buildCombat({
+      heroes: [buildTestCombatant({ id: 'hero' })],
+      guardians: [
+        buildTestCombatant({
+          id: 'foe',
+          hp: 0,
+          combatStats: { ...defaultCombatStats(), reviveChance: 100 },
+        }),
+      ],
+      turnQueue: [{ combatantId: 'foe' }],
+    });
+
+    expect(colosseumFightOutcome(combat)).toBeUndefined();
+    expect(colosseumFightOutcome({ ...combat, turnQueue: undefined })).toBe(
+      'Won',
+    );
   });
 
   it('plays whole encounters without touching the game, the adventure log, Legacy or analytics', async () => {

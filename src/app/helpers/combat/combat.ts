@@ -17,6 +17,7 @@ import {
   combatManualEscaped,
   combatManualNeedsOrders,
   combatManualPick,
+  combatRevivePending,
 } from '@helpers/combat/combat-manual';
 import { pickSkillFromCombatOrders } from '@helpers/combat/combat-order-evaluation';
 import { combatantTickSkillCooldowns } from '@helpers/combat/combat-skill-cooldown';
@@ -261,7 +262,7 @@ export function combatDoCombatIteration(): void {
   if (!current) return;
   if (combatWaitStartDelay(current)) return;
 
-  if (combatCheckIfOver(current)) return;
+  if (!combatRevivePending(current) && combatCheckIfOver(current)) return;
   if (combatManualAwaitingOrders(current)) return;
 
   // The engine mutates combatants in place and committed state is frozen, so each step works on its own copy.

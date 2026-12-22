@@ -8,10 +8,12 @@ import {
   combatManualEscaped,
   combatManualNeedsOrders,
   combatManualPick,
+  combatRevivePending,
   regionIsSealed,
 } from '@helpers/combat/combat-manual';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureRegion } from '@helpers/content/ensure-region';
+import { defaultCombatStats } from '@helpers/defaults';
 import type { EncounterId, EquipmentSkillId, RegionId } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
@@ -114,6 +116,79 @@ describe('combat-manual', () => {
 
     expect(combatAutomationAllowedAtNode(nodes['Boss'])).toBe(false);
     expect(combatAutomationAllowedAtNode(nodes['Field'])).toBe(true);
+  });
+
+  describe('combatRevivePending', () => {
+    const fighter = (id: string, hp: number, reviveChance = 0) =>
+      buildTestCombatant({
+        id,
+        hp,
+        combatStats: { ...defaultCombatStats(), reviveChance },
+      });
+    const queue = (...ids: string[]) =>
+      ids.map((combatantId) => ({ combatantId }));
+
+    const hero = fighter('hero', 100);
+    const foe = fighter('foe', 100);
+    const deadHero = fighter('hero', 0, 5);
+    const deadFoe = fighter('foe', 0, 5);
+
+    it.each([
+      [
+        'waits for a wiped enemy side with a roll behind another turn',
+        {
+          heroes: [hero],
+          guardians: [deadFoe],
+          turnQueue: queue('hero', 'foe'),
+        },
+        true,
+      ],
+      [
+        'waits for a wiped party with a roll still queued',
+        { heroes: [deadHero], guardians: [foe], turnQueue: queue('hero') },
+        true,
+      ],
+      [
+        'does not wait once the turn has been played',
+        { heroes: [hero], guardians: [deadFoe], turnQueue: queue('hero') },
+        false,
+      ],
+      [
+        'does not wait between rounds',
+        { heroes: [hero], guardians: [deadFoe] },
+        false,
+      ],
+      [
+        'does not wait for the dead without revive chance',
+        {
+          heroes: [hero],
+          guardians: [fighter('foe', 0)],
+          turnQueue: queue('foe'),
+        },
+        false,
+      ],
+      [
+        'ignores a queued revive on a side that still stands',
+        {
+          heroes: [hero],
+          guardians: [deadFoe, fighter('foe-2', 100)],
+          turnQueue: queue('foe'),
+        },
+        false,
+      ],
+      [
+        'ignores a dead helper, who cannot save a wiped party',
+        {
+          heroes: [fighter('hero', 0)],
+          helpers: [fighter('helper', 0, 5)],
+          guardians: [foe],
+          turnQueue: queue('hero', 'helper'),
+        },
+        false,
+      ],
+    ])('%s', (_title, combat, expected) => {
+      expect(combatRevivePending(buildCombat(combat))).toBe(expected);
+    });
   });
 
   describe('combatManualPick', () => {

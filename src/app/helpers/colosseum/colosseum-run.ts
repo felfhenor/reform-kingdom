@@ -2,6 +2,7 @@ import { colosseumCreateFight } from '@helpers/colosseum/colosseum';
 import { combatStep } from '@helpers/combat/combat';
 import { didHeroesWin, isCombatOver } from '@helpers/combat/combat-end';
 import { combatEventScopeRun } from '@helpers/combat/combat-event-scope';
+import { combatRevivePending } from '@helpers/combat/combat-manual';
 import { COLOSSEUM_MAX_ROUNDS } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import { defaultHeroRunStats } from '@helpers/defaults';
@@ -39,6 +40,7 @@ export const COLOSSEUM_QUIET_EVENT_SCOPE: CombatEventScope = {
 export function colosseumFightOutcome(
   combat: Combat,
 ): ColosseumFightOutcome | undefined {
+  if (combatRevivePending(combat)) return undefined;
   if (isCombatOver(combat)) return didHeroesWin(combat) ? 'Won' : 'Lost';
   return combat.rounds >= COLOSSEUM_MAX_ROUNDS ? 'Stalemate' : undefined;
 }

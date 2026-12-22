@@ -1,3 +1,4 @@
+import { combatantIsDead } from '@helpers/combat/combat-combatant-hp';
 import {
   combatantMessageToken,
   combatMessageLog,
@@ -128,6 +129,18 @@ export function combatManualAwaitingOrders(combat: Combat): boolean {
     !combat.manualAction &&
     !combat.manualFlee &&
     combatIsManualFor(combat)
+  );
+}
+
+// Only a half-played round has turns left; a fight checked at round end never waits.
+export function combatRevivePending(combat: Combat): boolean {
+  const wiped = [combat.heroes, combat.guardians]
+    .filter((side) => side.every((c) => combatantIsDead(c)))
+    .flat();
+  return (combat.turnQueue ?? []).some((turn) =>
+    wiped.some(
+      (c) => c.id === turn.combatantId && c.combatStats.reviveChance > 0,
+    ),
   );
 }
 
