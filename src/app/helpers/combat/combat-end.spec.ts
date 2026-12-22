@@ -33,6 +33,7 @@ import { ensureDroppedReward } from '@helpers/content/ensure-helpers-drops';
 import { ensureItem } from '@helpers/content/ensure-item';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureRegion } from '@helpers/content/ensure-region';
+import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import { ensureTown } from '@helpers/content/ensure-town';
 import {
   autoModeRecordClauseFailure,
@@ -66,6 +67,7 @@ import type {
   EncounterContent,
   EncounterId,
   EncounterRandomId,
+  EquipmentSkillId,
   GatheringId,
   ItemId,
   MonsterId,
@@ -77,6 +79,7 @@ import { captureAnalyticsEvents } from '@/testing/analytics';
 import {
   buildCharacter,
   buildCombat,
+  buildEquipmentSkill,
   buildHeroCombatant,
   buildMonsterCombatant,
   buildTestCombatant,
@@ -228,6 +231,41 @@ describe('a side wiped mid-round in a manual fight', () => {
       guardians: [{ hp: 100 }],
       turnQueue: [{}, {}],
     });
+  });
+
+  it('passes a hero with a usable skill quietly while the revive roll is pending', () => {
+    const selfSkill = buildEquipmentSkill({
+      id: 'brace' as EquipmentSkillId,
+      name: 'Brace',
+      epCost: 5,
+      techniques: [
+        ensureEquipmentSkillTechnique({
+          targetType: 'Self',
+          targetBehaviors: [{ behavior: 'Always' }],
+        }),
+      ],
+    });
+    seedManualFight(
+      { ...standing, ep: 10, skillRefs: [selfSkill] },
+      fallen(100),
+      ['hero', 'foe'],
+    );
+    const logBefore = logMessages();
+
+    inTick(combatDoCombatIteration);
+
+    expect(gamestate().world.combat?.turnQueue).toEqual([
+      { combatantId: 'foe' },
+    ]);
+    expect(logMessages()).toEqual(logBefore);
+
+    inTick(combatDoCombatIteration);
+
+    expect(gamestate().world.combat).toMatchObject({
+      heroes: [{ ep: 10 }],
+      guardians: [{ hp: 100 }],
+    });
+    expect(gamestate().world.combat?.heroes[0].skillUses).toEqual({});
   });
 
   it('ends on the next tick when no revive roll is coming', () => {

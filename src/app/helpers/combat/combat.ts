@@ -3,7 +3,7 @@ import {
   combatCombatantTakeDamage,
 } from '@helpers/combat/combat-combatant-hp';
 import { combatApplyBacklash } from '@helpers/combat/combat-curse';
-import { combatCheckIfOver } from '@helpers/combat/combat-end';
+import { combatCheckIfOver, isCombatOver } from '@helpers/combat/combat-end';
 import {
   beginCombatLogCommits,
   combatantMessageToken,
@@ -389,6 +389,10 @@ function combatPlayTurn(
 
   const start = combatantStartTurn(combat, combatant);
   if (start === 'over') return {};
+  // Nobody is left to act on, so the hero passes instead of being asked.
+  if (isCombatOver(combat) && combatantTakesOrders(combat, combatant)) {
+    return combatantFinishTurn(combat, combatant, false);
+  }
   if (start === 'ready' && combatManualNeedsOrders(combat, combatant)) {
     turn.awaitingOrders = true;
     return 'waiting';
