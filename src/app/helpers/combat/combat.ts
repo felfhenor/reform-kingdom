@@ -46,6 +46,7 @@ import {
   combatRoundQueue,
   combatTurnCombatant,
 } from '@helpers/combat/combat-turn-queue';
+import { syncPartyHpFromCombat } from '@helpers/hero/character-progress';
 import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { rngSucceedsChance } from '@helpers/rng';
@@ -278,6 +279,7 @@ export function combatDoCombatIteration(): void {
       undefined,
       'escaped',
     );
+    syncPartyHpFromCombat(combat.heroes);
   }
   gamestateFreezeSubtree(combat);
   updateGamestate((state) => {

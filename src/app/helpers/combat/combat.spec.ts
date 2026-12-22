@@ -60,7 +60,11 @@ import {
 } from '@helpers/content/ensure-skill';
 import { defaultStats } from '@helpers/defaults';
 import { rngChoiceWeighted, rngSucceedsChance } from '@helpers/rng';
-import { updateGamestate, worldCombatState } from '@helpers/state-game';
+import {
+  updateGamestate,
+  worldCombatState,
+  worldPartyState,
+} from '@helpers/state-game';
 import type {
   Combat,
   Combatant,
@@ -74,7 +78,11 @@ import type {
 } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
 
-import { buildCombat, buildMonsterCombatant } from '@/testing/builders';
+import {
+  buildCharacter,
+  buildCombat,
+  buildMonsterCombatant,
+} from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
@@ -289,6 +297,40 @@ describe('combatDoCombatIteration', () => {
       expect(combatLog().map(({ message }) => message)).toContain(
         'The party escaped!',
       );
+    });
+
+    it('keeps the HP and EP the fight left each hero with after an escape', () => {
+      const stats = { ...defaultStats(), Health: 40, Energy: 15 };
+      const hurt = buildCharacter({ stats, hp: 40, ep: 15 });
+      const dead = buildCharacter({ stats, hp: 40, ep: 15 });
+      vi.mocked(combatantIsDead).mockImplementation((c) => c.hp <= 0);
+      vi.mocked(combatGetTargetsForTechnique).mockReturnValue([target]);
+      vi.mocked(combatApplySkillToTarget).mockImplementationOnce((combat) => {
+        combat.heroes[0].hp = 12;
+      });
+      manualFight({
+        heroes: [
+          caster({ id: hurt.id, hp: 30, ep: 4 }),
+          caster({ id: dead.id, hp: 0, ep: 6 }),
+        ],
+        guardians: [foe('foe')],
+        turnQueue: [{ combatantId: 'foe' }],
+        manualFlee: true,
+      });
+      inTick(() =>
+        updateGamestate((state) => {
+          state.world.party = [hurt, dead];
+          return state;
+        }),
+      );
+
+      inTick(combatDoCombatIteration);
+
+      expect(worldCombatState()).toBeUndefined();
+      expect(worldPartyState()).toMatchObject([
+        { id: hurt.id, hp: 12, ep: 4 },
+        { id: dead.id, hp: 0, ep: 6 },
+      ]);
     });
   });
 
