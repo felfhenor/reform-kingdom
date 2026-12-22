@@ -1015,7 +1015,7 @@
 
 - id: 585e997e-f48d-4bb3-9e93-4b445949d9fa
   name: Mud Golem
-  description: After a heavy rain, these creatures form when a water elemental comes across dirt and impart magical power into it.
+  description: After a heavy rain, these creatures form when a water elemental comes across dirt and imparts magical power into it.
 
   types: [Amalgamation]
   postFel: true

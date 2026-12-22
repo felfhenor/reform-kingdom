@@ -33,7 +33,7 @@
   onResolve: ReturnToPool
   poolCooldown: 1800
   announcement: A large spawn of toads has crept out of the swamps of {{ region }}.
-  leaveMessage: The spawn of toads have retreated back into the swamps.
+  leaveMessage: The spawn of toads has retreated back into the swamps.
 
 - id: 1dc25907-a9ea-4c04-9a4f-c2b7519b7a6d
   name: Sinking Wagon
@@ -272,7 +272,7 @@
 - id: 886d0132-5ef4-4277-9a2d-3523e3cb2e8a
   name: Parcilyte Pilgrims
   kind: Choice
-  description: A pack of pilgrims are making a pilgrimage to the Shrine of Parcilyte.
+  description: A pack of pilgrims is making a pilgrimage to the Shrine of Parcilyte.
   rarity: Uncommon
   spritesheet: monster
   sprite: '0044'
