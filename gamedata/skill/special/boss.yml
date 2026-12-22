@@ -119,7 +119,7 @@
   techniques:
     - elements: [Air]
       attributes:
-        [DamagesTarget, AllowPlink, AllowLuckDodge, CanBeReflected, NeverMisses]
+        [DamagesTarget, AllowPlink, CanBeReflected, NeverMisses]
       targets: 4
       targetType: Enemies
       targetBehaviors:
@@ -133,7 +133,7 @@
 
     - elements: [Air]
       attributes:
-        [DamagesTarget, AllowPlink, AllowLuckDodge, CanBeReflected, NeverMisses]
+        [DamagesTarget, AllowPlink, CanBeReflected, NeverMisses]
       targets: 4
       targetType: Enemies
       targetBehaviors:
@@ -166,7 +166,7 @@
 
   techniques:
     - elements: [Earth]
-      attributes: [DamagesTarget, AllowPlink, BypassDefense, CanBeReflected]
+      attributes: [DamagesTarget, AllowPlink, BypassDefense, CanBeReflected, NeverMisses]
       targets: 1
       targetType: Enemies
       targetBehaviors:

@@ -64,7 +64,7 @@
 - id: 77319f61-ffb4-4524-b066-8aa547631776
   name: Analyze III
   family: Analyze
-  description: Analyze an enemy, dealing {{ value }} damage, inflicting Weakspot, and learning its strengths and weaknesses.
+  description: Analyze 2 enemies, dealing {{ value }} damage, inflicting Weakspot, and learning their strengths and weaknesses.
 
   sprite: '0006'
 
@@ -77,7 +77,7 @@
   techniques:
     - attributes: [DamagesTarget, AllowPlink, AllowLuckDodge, Debuff, CanBeReflected, Analyzes]
       elements: []
-      targets: 1
+      targets: 2
       targetType: Enemies
       targetBehaviors:
         - behavior: NotZeroHealth

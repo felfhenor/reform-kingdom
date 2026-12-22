@@ -10,7 +10,7 @@
     - kind: Item
       input:
         itemId: Gold Coin
-        required: 10000
+        required: 2500
 
       output:
         itemId: Crimson Lucre
@@ -23,7 +23,7 @@
     - kind: Item
       input:
         itemId: Gold Coin
-        required: 100000
+        required: 25000
 
       output:
         itemId: Crimson Lucre
@@ -36,7 +36,7 @@
     - kind: Item
       input:
         itemId: Gold Coin
-        required: 1000000
+        required: 250000
 
       output:
         itemId: Crimson Lucre

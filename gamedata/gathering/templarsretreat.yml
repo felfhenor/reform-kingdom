@@ -27,7 +27,7 @@
     - developTime: 600
       costs:
         - itemId: Gold Coin
-          required: 15000
+          required: 150000
 
         - itemId: Copper Ingot
           required: 75

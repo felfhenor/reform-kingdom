@@ -77,7 +77,7 @@
 - id: ff693004-9958-418d-b18c-fabf5da27417
   name: Safe Passage
   family: Safe Passage
-  description: Slow every enemy and give regeneration to allies.
+  description: Slow up to 4 enemies and give regeneration to allies.
 
   sprite: '0065'
 
@@ -127,7 +127,7 @@
 - id: e2619b6c-6c34-4bd1-8d9a-be929c69c6e2
   name: Judgment
   family: Judgment
-  description: Pass judgment on every enemy for {{ value }} damage, then heal every ally.
+  description: Pass judgment on up to 4 enemies for {{ value }} damage, then heal every ally.
 
   sprite: '0066'
 
@@ -176,7 +176,7 @@
 - id: afe6578a-2c95-4b6e-aa57-67276c588a2d
   name: Lady Luck
   family: Lady Luck
-  description: Smile on every ally with great fortune, and blind every enemy.
+  description: Smile on every ally with great fortune, and blind up to 4 enemies.
 
   sprite: '0069'
 
@@ -226,7 +226,7 @@
 - id: d6442074-f2af-4f68-9fef-d4b0073c9cf6
   name: Cave-In
   family: Cave-In
-  description: Bring the ceiling down on every enemy for {{ value }} earth damage, stunning them and inflicting Gravity on them.
+  description: Bring the ceiling down on up to 4 enemies for {{ value }} earth damage, stunning them and inflicting Gravity on them.
 
   sprite: '0067'
 
@@ -416,7 +416,7 @@
 - id: 3136d6f9-44aa-4a43-a3ac-93bd52e3fe41
   name: Arcane Drain
   family: Arcane Drain
-  description: Siphon up to {{ value }} EP from every enemy.
+  description: Siphon up to {{ value }} EP from up to 4 enemies.
 
   sprite: '0070'
 

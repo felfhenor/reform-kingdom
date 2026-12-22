@@ -33,7 +33,7 @@
 - id: ccd73692-7cb7-41ae-9ca8-580c93a4d68d
   name: Pickpocketed by Goblins
   sprite: '0026'
-  description: Goblins lightened and cut the partys coin sack.
+  description: Goblins lightened and cut the party's coin sack.
   effects:
     - effectType: GlobalGoldGainMultiplier
       value: -0.1

@@ -34,7 +34,7 @@
   rarity: Mystical
   type: Shield
   sprite: '0196'
-  slots: 3
+  slots: 1
   baseStats:
     Vitality: 14.1
     Resistance: 9.6

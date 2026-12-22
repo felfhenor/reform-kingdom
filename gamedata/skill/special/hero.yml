@@ -1,7 +1,7 @@
 - id: ef34cc15-c137-4d75-b21d-0da30f4c1ab6
   name: Inferno
   family: Inferno
-  description: Engulf every enemy in a blazing heat for {{ value }} fire damage, inflicting them all with Burning.
+  description: Engulf up to 4 enemies in a blazing heat for {{ value }} fire damage, inflicting them all with Burning.
 
   sprite: '0052'
 
@@ -71,7 +71,7 @@
 - id: ff5b2a3e-9f70-4b66-b542-a3ab86f07c6f
   name: Landslide
   family: Landslide
-  description: Bury every enemy for {{ value }} earth damage, with a 60% chance of leaving them Trembling.
+  description: Bury up to 4 enemies for {{ value }} earth damage, with a 60% chance of leaving them Trembling.
 
   sprite: '0054'
 

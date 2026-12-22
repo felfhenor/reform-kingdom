@@ -1,6 +1,6 @@
 - id: 5678d150-8c04-46dd-93e3-095887179be3
   name: Larsian Breastplate
-  description: A breastplate made of petrifiwood. It protects the water well, and keeps them cool in the desert.
+  description: A breastplate made of petrifiwood. It protects the wearer well, and keeps them cool in the desert.
   levelRequirement: 24
   rarity: Common
   type: Metal Armor
@@ -18,7 +18,7 @@
 
 - id: 852f6203-63bc-4a63-8506-635486803d35
   name: Crimson Breastplate
-  description: A breastplate made of crimson. It does a good job of keeping the wearers blood on the inside!
+  description: A breastplate made of crimson. It does a good job of keeping the wearer's blood on the inside!
   levelRequirement: 28
   rarity: Common
   type: Metal Armor

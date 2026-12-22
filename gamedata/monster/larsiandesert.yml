@@ -235,7 +235,7 @@
 
 - id: 41f5ce8c-0379-4554-a05d-4ad51bea6d93
   name: Brightwisp
-  description: A magical wisp that lights up the night with it's blinding bright glow.
+  description: A magical wisp that lights up the night with its blinding bright glow.
 
   types: [Spirit]
   elementalResistances:

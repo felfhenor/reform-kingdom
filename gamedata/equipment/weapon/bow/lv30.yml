@@ -38,7 +38,7 @@
   rarity: Mystical
   type: Bow
   sprite: '0193'
-  slots: 4
+  slots: 3
   baseStats:
     Strength: 19.4
     Agility: 13.4

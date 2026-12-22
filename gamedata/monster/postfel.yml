@@ -492,24 +492,24 @@
       weight: 2
 
   baseStats:
-    Health: 2970
+    Health: 3960
     Energy: 154
-    Luck: 12.7
-    Intelligence: 27.2
-    Strength: 94.4
-    Vitality: 127.1
-    Resistance: 72.6
-    Agility: 14.5
+    Luck: 16.9
+    Intelligence: 36.3
+    Strength: 125.8
+    Vitality: 169.4
+    Resistance: 96.8
+    Agility: 19.4
 
   statsPerLevel:
-    Health: 64.8
+    Health: 86.4
     Energy: 6.3
-    Luck: 0.45
-    Intelligence: 0.45
-    Strength: 1.34
-    Vitality: 1.78
-    Resistance: 1.49
-    Agility: 0.74
+    Luck: 0.59
+    Intelligence: 0.59
+    Strength: 1.78
+    Vitality: 2.38
+    Resistance: 1.98
+    Agility: 0.99
 
 - id: bb496ac7-2461-417d-bf40-0ad5106e358d
   name: Air Elemental
@@ -1260,24 +1260,24 @@
       weight: 2
 
   baseStats:
-    Health: 1188
+    Health: 3564
     Energy: 154
-    Luck: 5.1
-    Intelligence: 10.9
-    Strength: 37.8
-    Vitality: 50.8
-    Resistance: 29
-    Agility: 5.8
+    Luck: 15.2
+    Intelligence: 32.7
+    Strength: 113.3
+    Vitality: 152.5
+    Resistance: 87.1
+    Agility: 17.4
 
   statsPerLevel:
-    Health: 25.92
+    Health: 77.76
     Energy: 6.3
-    Luck: 0.18
-    Intelligence: 0.18
-    Strength: 0.53
-    Vitality: 0.71
-    Resistance: 0.59
-    Agility: 0.3
+    Luck: 0.53
+    Intelligence: 0.53
+    Strength: 1.6
+    Vitality: 2.14
+    Resistance: 1.78
+    Agility: 0.89
 
 - id: 972b5db8-42cc-4bf5-876e-efd825bfea00
   name: Mummy

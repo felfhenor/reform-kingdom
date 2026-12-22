@@ -61,7 +61,7 @@
 
 - id: 6bf11f29-73af-4713-852d-65720ddb173b
   name: Darkbat
-  description: A highly intelligent species of bat often utilized by elves for it's survivability and offensive capabilities.
+  description: A highly intelligent species of bat often utilized by elves for its survivability and offensive capabilities.
 
   types: [Beast]
   elementalResistances:

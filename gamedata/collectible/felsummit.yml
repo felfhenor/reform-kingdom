@@ -18,8 +18,8 @@
 
   effects:
     - effectType: GainCombatStat
-      stat: debuffIgnoreChance
-      value: 0.01
+      combatStat: debuffIgnoreChance
+      value: 1
 
 - id: 84caa11b-306d-4663-9d1b-864028c09231
   name: Failed Frostcores

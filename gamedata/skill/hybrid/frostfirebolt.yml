@@ -47,7 +47,7 @@
 - id: bdac8f1a-bd99-4994-9653-4d449652f3bf
   name: Frostfire Bolt II
   family: Frostfire Bolt
-  description: Blast a single enemy with an intense shock, dealing {{ value }} damage with a chance of inflicting Burning and Chilled on the enemy.
+  description: Blast a single enemy with frost and fire, dealing {{ value }} damage with a chance of inflicting Burning and Chilled on the enemy.
 
   sprite: '0019'
 
@@ -93,7 +93,7 @@
 - id: 7509c07d-4357-46cb-9435-5e6d953a5d39
   name: Frostfire Bolt III
   family: Frostfire Bolt
-  description: Blast a single enemy with an intense shock, dealing {{ value }} damage with a chance of inflicting Burning and Chilled on the enemy.
+  description: Blast a single enemy with frost and fire, dealing {{ value }} damage with a chance of inflicting Burning and Chilled on the enemy.
 
   sprite: '0019'
 

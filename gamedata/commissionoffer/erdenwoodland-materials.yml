@@ -24,11 +24,11 @@
   description: The trader needs a lot of refined metals for crafting.
 
   requirements:
-    - itemId: Crimson Ore
+    - itemId: Crimson Ingot
       quantityMin: 50
       quantityMax: 50
 
-    - itemId: Gold Ore
+    - itemId: Gold Ingot
       quantityMin: 50
       quantityMax: 50
 

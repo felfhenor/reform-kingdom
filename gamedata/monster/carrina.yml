@@ -1,6 +1,6 @@
 - id: 46aac966-48c0-4b4c-84ed-a371bb65acba
   name: Goblin
-  description: The most common monster. It's mischevious and likes to steal things from adventurers.
+  description: The most common monster. It's mischievous and likes to steal things from adventurers.
 
   types: [Humanoid]
 
@@ -484,7 +484,7 @@
 
 - id: 1fa12b10-2274-4952-af26-359e2c89aae5
   name: Spiderling
-  description: A baby spider. While it is tiny in stature, it's predatory instincts make it vicious.
+  description: A baby spider. While it is tiny in stature, its predatory instincts make it vicious.
 
   types: [Insect]
   elementalResistances:
@@ -541,7 +541,7 @@
 
 - id: 3852487a-63e2-4c83-aeae-3e59aa1d5115
   name: Spider
-  description: An adult spider. While it is tiny in stature, it's predatory instincts make it vicious.
+  description: An adult spider. While it is tiny in stature, its predatory instincts make it vicious.
 
   types: [Insect]
   elementalResistances:
@@ -1061,7 +1061,7 @@
 
 - id: 870cb550-2f9b-466f-b95c-183583dca9ab
   name: Hawk
-  description: A hawk that's often found near an elf it designated as it's companion.
+  description: A hawk that's often found near an elf it designated as its companion.
 
   types: [Beast]
   elementalResistances:

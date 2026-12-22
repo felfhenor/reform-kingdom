@@ -42,7 +42,7 @@
   rarity: Mystical
   type: Mace
   sprite: '0195'
-  slots: 3
+  slots: 1
   baseStats:
     Strength: 18.2
     Intelligence: 16.6

@@ -69,7 +69,7 @@
 
 - id: 0148e305-80ae-4da7-9409-7a15fbb132b7
   name: Banshee
-  description: An elder spirit that has refined it's screech to a point of causing terror in a large radius around itself.
+  description: An elder spirit that has refined its screech to a point of causing terror in a large radius around itself.
 
   types: [Spirit]
   elementalResistances:
@@ -139,7 +139,7 @@
 
 - id: d430f23e-4731-45bc-87e4-5404a09a89eb
   name: Poison Dartfrog
-  description: A small green frog known for it's venomous spit that stings like a dart.
+  description: A small green frog known for its venomous spit that stings like a dart.
 
   types: [Beast]
   elementalResistances:

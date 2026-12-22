@@ -4,6 +4,7 @@
 
   types: [Amalgamation]
   elementalResistances:
+    Earth: 100
     Fire: 25
     Water: -15
     Physical: 25

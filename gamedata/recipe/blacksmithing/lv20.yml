@@ -35,7 +35,7 @@
 
   requirements:
     - itemId: Gold Coin
-      quantity: 25000
+      quantity: 2500
 
   tradeskillId: Blacksmithing
   minTradeskillLevel: 20

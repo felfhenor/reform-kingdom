@@ -91,7 +91,7 @@
 - id: d6d3c453-9a96-48a8-80f7-e32bc49dc9cd
   name: Fireball IV
   family: Fireball
-  description: Burst 4 enemies for {{ value }} fire damage, with a 40% chance of inflicting Burning.
+  description: Burst 4 enemies for {{ value }} fire damage, with a 50% chance of inflicting Burning.
 
   sprite: '0003'
 

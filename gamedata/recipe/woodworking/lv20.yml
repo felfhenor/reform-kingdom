@@ -95,7 +95,7 @@
   minTradeskillLevel: 21
   maxTradeskillLevel: 24
   tradeskillXP: 131
-  craftTime: 30
+  craftTime: 330
 
 - id: 612b9981-d2e4-4cd2-9dec-c6adcda65fe7
   name: 'Weapon: Angelf Crossbow'

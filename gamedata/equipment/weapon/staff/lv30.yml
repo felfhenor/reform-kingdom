@@ -37,7 +37,7 @@
   rarity: Mystical
   type: Staff
   sprite: '0190'
-  slots: 1
+  slots: 3
   baseStats:
     Intelligence: 26.1
     Vitality: 19.8

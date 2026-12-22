@@ -37,13 +37,13 @@
 - id: d2365a22-26df-465f-8e3d-cc67382d2ad0
   name: 'Portrait: Audrey Hall'
   faction: Elfheim
-  description: Hello, humans. I have some wonderful things for sale that my father found for me. Please buy them so I can support my father's mercantile activites!
+  description: Hello, humans. I have some wonderful things for sale that my father found for me. Please buy them so I can support my father's mercantile activities!
   sprite: '0006'
 
 - id: 3a1f3cc1-3dfe-4569-8565-441c9ccbede0
   name: 'Portrait: Alger Hall'
   faction: Elfheim
-  description: Hello, humans. I have some wonderful things for sale that I found on the side of the road. Please buy them so I can support my father's mercantile activites!
+  description: Hello, humans. I have some wonderful things for sale that I found on the side of the road. Please buy them so I can support my father's mercantile activities!
   sprite: '0007'
 
 - id: b656c3a7-9e79-4c61-b894-36d888fadb2e

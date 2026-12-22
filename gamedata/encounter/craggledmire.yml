@@ -403,7 +403,7 @@
 
 - id: 83a4a6c1-5f0d-4a52-b903-67476a319dd6
   name: Grave Exorcism
-  description: An exorcism of is in grave need of happening!
+  description: An exorcism is in grave need of happening!
   background: arena-graveyard
 
   levelRange:

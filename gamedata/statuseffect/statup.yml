@@ -145,20 +145,20 @@
 
   onApply:
     - type: AddDamageToStat
-      combatMessage: '**{{ combatant.name }}** is covered in protective slime (-{{ damage }} Resistance)!'
+      combatMessage: '**{{ combatant.name }}** is covered in protective slime (+{{ damage }} Resistance)!'
       modifyStat: Resistance
 
     - type: AddDamageToStat
-      combatMessage: '**{{ combatant.name }}** is covered in protective slime (-{{ damage }} Vitality)!'
+      combatMessage: '**{{ combatant.name }}** is covered in protective slime (+{{ damage }} Vitality)!'
       modifyStat: Vitality
 
   onUnapply:
     - type: TakeDamageFromStat
-      combatMessage: '**{{ combatant.name }}** is no longer covered in protective slime (+{{ damage }} Resistance)!'
+      combatMessage: '**{{ combatant.name }}** is no longer covered in protective slime (-{{ damage }} Resistance)!'
       modifyStat: Resistance
 
     - type: TakeDamageFromStat
-      combatMessage: '**{{ combatant.name }}** is no longer covered in protective slime (+{{ damage }} Vitality)!'
+      combatMessage: '**{{ combatant.name }}** is no longer covered in protective slime (-{{ damage }} Vitality)!'
       modifyStat: Vitality
 
 - id: 9bdca754-a92b-417e-bc21-9e2d6bc2e53c

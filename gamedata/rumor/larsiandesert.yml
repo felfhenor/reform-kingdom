@@ -19,7 +19,7 @@
 - id: dfaf96fc-c952-4705-a1fe-cc5bf21f4a11
   name: Rumor of a Lost Satchel
   rarity: Uncommon
-  description: An elf lost a satchel in the Rolling Sands. Whatever is inside will help you remember the way into the elven woods.
+  description: An elf lost a satchel at the Ghostmirage Wreck. Whatever is inside will help you remember the way into the elven woods.
   requireMapVisit: LarsianDesert
   subject:
     kind: Collectible

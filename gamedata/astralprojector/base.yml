@@ -207,7 +207,7 @@
 
   requiredMaterials:
     - itemId: Gold Coin
-      quantity: 15000
+      quantity: 8000
 
     - itemId: Fel Essence
       quantity: 3

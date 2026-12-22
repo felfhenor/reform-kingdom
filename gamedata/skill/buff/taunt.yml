@@ -1,7 +1,7 @@
 - id: b8c9f249-69a2-4b0c-b14f-758726b2780b
   name: Taunt I
   family: Taunt
-  description: Increase the chance of enemies targetting the caster.
+  description: Increase the chance of enemies targeting the caster.
 
   sprite: '0032'
 

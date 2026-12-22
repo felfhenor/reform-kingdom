@@ -1,7 +1,7 @@
 - id: 60745a4c-c647-4111-aafd-89798d806ac7
   name: Hex I
   family: Hex
-  description: Curse an enemy, lowering their Strength, Vitality, Intelligence, Agility, Resistance, and Luck by 20%.
+  description: Curse an enemy, lowering their Strength, Vitality, Intelligence, Agility, Resistance, and Luck by 20% of the caster's Intelligence.
 
   sprite: '0037'
 

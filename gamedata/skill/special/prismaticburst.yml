@@ -1,7 +1,7 @@
 - id: 2347454d-3320-48c3-ae65-f75d22bf64b4
   name: Prismatic Burst I
   family: Prismatic Burst
-  description: Gather every element and then unleash them on every enemy for {{ value }} damage each.
+  description: Gather every element and then unleash them on up to 4 enemies for {{ value }} damage each.
 
   sprite: '0056'
 
@@ -77,7 +77,7 @@
 - id: 679ab000-8a76-41b8-9afb-b0b7fff8a916
   name: Prismatic Burst II
   family: Prismatic Burst
-  description: Gather every element and then unleash them on every enemy for {{ value }} damage each.
+  description: Gather every element and then unleash them on up to 4 enemies for {{ value }} damage each.
 
   sprite: '0056'
 
@@ -153,7 +153,7 @@
 - id: 14c253a3-ff0b-40ae-aa54-7a521c42cf00
   name: Prismatic Burst III
   family: Prismatic Burst
-  description: Gather every element and then unleash them on every enemy for {{ value }} damage each.
+  description: Gather every element and then unleash them on up to 4 enemies for {{ value }} damage each.
 
   sprite: '0056'
 
@@ -229,7 +229,7 @@
 - id: bf81da64-09eb-4fba-a5d0-d63f84a9d0fb
   name: Prismatic Burst IV
   family: Prismatic Burst
-  description: Gather every element and then unleash them on every enemy for {{ value }} damage each.
+  description: Gather every element and then unleash them on up to 4 enemies for {{ value }} damage each.
 
   sprite: '0056'
 
@@ -305,7 +305,7 @@
 - id: 8e8b9bbd-7963-4770-98a7-1bbf851cf602
   name: Prismatic Burst V
   family: Prismatic Burst
-  description: Gather every element and then unleash them on every enemy for {{ value }} damage each.
+  description: Gather every element and then unleash them on up to 4 enemies for {{ value }} damage each.
 
   sprite: '0056'
 

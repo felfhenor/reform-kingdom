@@ -1,7 +1,7 @@
 - id: 9978f2db-d5bd-4e2d-bd41-76db96771488
   name: Purify Evil I
   family: Purify Evil
-  description: Envelop and burn an enemy with holy light, stunning them for 2 turns.
+  description: Envelop 2 enemies with holy light, stunning them for 1 turn.
 
   sprite: '0074'
 

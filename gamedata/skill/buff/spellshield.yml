@@ -1,7 +1,7 @@
 - id: ef5b9d77-c3d7-46dc-9e70-6e622a8cbb60
   name: Spellshield I
   family: Spellshield
-  description: Ward an unshielded ally with a shield for 15% of the caster's max HP.
+  description: Ward an unshielded ally with a shield for 15% of their max HP.
 
   sprite: '0073'
 
@@ -29,7 +29,7 @@
 - id: 8a98b78e-a056-4e90-b245-39ac94f350fc
   name: Spellshield II
   family: Spellshield
-  description: Ward an unshielded ally with a shield for 25% of the caster's max HP.
+  description: Ward an unshielded ally with a shield for 25% of their max HP.
 
   sprite: '0073'
 

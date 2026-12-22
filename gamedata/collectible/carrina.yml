@@ -19,7 +19,7 @@
 - id: 1f38356d-89b7-4ba7-be26-4d927e307a56
   name: Slime Chunks
   rarity: Common
-  description: A rock encased entirely in viscious slime.
+  description: A rock encased entirely in viscous slime.
   sprite: '0004'
 
   effects:
@@ -35,7 +35,7 @@
   effects:
     - effectType: GainCombatStat
       combatStat: debuffIgnoreChance
-      value: 0.01
+      value: 1
 
 - id: 6a67b594-4bf3-4345-a09b-9798a7abc460
   name: Jelly Flower
@@ -46,7 +46,7 @@
 - id: cfe5aa1b-b5c3-4fa4-892f-946f938d9bf7
   name: Gobslime Flower
   rarity: Uncommon
-  description: A flower named after the Gobslime Shrine, the only place it grows.
+  description: A flower named after the Gobslime Temple, the only place it grows.
   sprite: '0012'
 
   effects:
