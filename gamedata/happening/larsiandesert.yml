@@ -533,4 +533,4 @@
   onResolve: ReturnToPool
   poolCooldown: 3600
   announcement: Lootalikes have been spotted floundering across {{ region }}.
-  leaveMessage: The  Lootalikes burrow into the sand and vanish.
+  leaveMessage: The Lootalikes burrow into the sand and vanish.

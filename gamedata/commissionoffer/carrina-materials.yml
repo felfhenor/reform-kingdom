@@ -143,7 +143,7 @@
 
 - id: 8d4a4b6c-4d9c-4e3c-9c5a-3c4d5e6f7a8b
   name: Commission - Set of Purple Slime Cores
-  description: The trader wants purple slime cores collected from local wildlife to help citizens with.
+  description: The trader wants purple slime cores collected from local wildlife to help citizens.
 
   requirements:
     - itemId: Purple Slime Core
@@ -158,7 +158,7 @@
 
 - id: 68360476-328b-4c8a-9e8e-99b29d49159b
   name: Commission - Set of Red Slime Cores
-  description: The trader wants red slime cores collected from local wildlife to help citizens with.
+  description: The trader wants red slime cores collected from local wildlife to help citizens.
 
   requirements:
     - itemId: Red Slime Core
@@ -173,7 +173,7 @@
 
 - id: 39af6d3c-4833-44ac-a677-96aa2ed033da
   name: Commission - Set of Green Slime Cores
-  description: The trader wants green slime cores collected from local wildlife to help citizens with.
+  description: The trader wants green slime cores collected from local wildlife to help citizens.
 
   requirements:
     - itemId: Green Slime Core
@@ -188,7 +188,7 @@
 
 - id: 7a2ca5f8-b6cd-402b-8f16-5c0e9288bd8f
   name: Commission - Spools of Weak Spider Silk
-  description: The trader wants weak spider silk collected from local wildlife to help citizens with.
+  description: The trader wants weak spider silk collected from local wildlife to help citizens.
 
   requirements:
     - itemId: Weak Spider Silk

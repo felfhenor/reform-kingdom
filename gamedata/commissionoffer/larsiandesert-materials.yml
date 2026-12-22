@@ -85,7 +85,7 @@
 
 - id: e3efd3f0-f9c3-4eb5-ac47-ad9209e76a23
   name: Commission - Case of Ambers
-  description: The trader needs a lot of strongreed for jewelcrafting.
+  description: The trader needs a lot of amber for jewelcrafting.
 
   requirements:
     - itemId: Amber

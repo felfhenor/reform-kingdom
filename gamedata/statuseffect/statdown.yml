@@ -65,7 +65,7 @@
 
   onApply:
     - type: TakeDamageFromStat
-      combatMessage: '**{{ combatant.name }}** has been slowed (-{{ damage }} Agility)!'
+      combatMessage: '**{{ combatant.name }}** has been chilled (-{{ damage }} Agility)!'
       modifyStat: Agility
 
     - type: AddCombatStatNumber
@@ -74,7 +74,7 @@
 
   onUnapply:
     - type: AddDamageToStat
-      combatMessage: '**{{ combatant.name }}** has shaken off the slow (+{{ damage }} Agility)!'
+      combatMessage: '**{{ combatant.name }}** has shaken off the chill (+{{ damage }} Agility)!'
       modifyStat: Agility
 
     - type: TakeCombatStatNumber

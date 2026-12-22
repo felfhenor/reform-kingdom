@@ -44,7 +44,7 @@ mods:
   useLanguage: Use Language
   languageInUse: In Use
   languageOnly: The demo only supports translation mods.
-  languageNotForRuns: Translation mods are picked as a language in Options.
+  languageNotForRuns: Translation mods are picked as a language in Settings.
   mods: Mods
   importZip: Import Zip
   openModsFolder: Open Mods Folder
@@ -666,7 +666,7 @@ gamePlayDecree:
   decree: Decree
   autoMode: Auto Mode
   enableAutoMode: Enable Auto Mode
-  autoModeWillExecute: Auto mode will execute your Decree (seen below). This lets you automate certain aspects of gameplay. By default, it will only go to your kingdom and heal you. You can make it do more by adding Clauses to your Decree.
+  autoModeWillExecute: Auto Mode will execute your Decree (seen below). This lets you automate certain aspects of gameplay. By default, it will only go to your kingdom and heal you. You can make it do more by adding Clauses to your Decree.
   waitForFullHealth: Wait for Full Health Before Combat
   waitForFullEnergy: Wait for Full Energy Before Combat
   clauseType: Clause Type
@@ -785,7 +785,7 @@ modalLootFilters:
 modalOutpostTeleport:
   teleport: Teleport
   travelInstantlyBetweenOutposts: Travel instantly between outposts developed to +{{ teleportLevel }}.
-  youAreHere: You are here
+  youAreHere: You Are Here
   developToToTeleport: Develop to +{{ teleportLevel }} to teleport here
 modalPlayKingdomReclass:
   reclassHeroes: Reclass Heroes
@@ -855,7 +855,7 @@ navbar:
   heroes: Heroes
   adventureLog: Adventure Log
   decree: Decree
-  rightClickToToggle: Right click to toggle auto-mode
+  rightClickToToggle: Right click to toggle Auto Mode
   noActiveClauses: No active clauses.
   demo: Demo
   enterTown: Enter Town
@@ -2451,7 +2451,7 @@ tutorial:
     hereYouCanReforge: Here you can reforge your gear by spending gold and Duskhall Flux to reroll the affixes on a piece of equipment!
   decree:
     name: Decree
-    theDecreeAllowsYou: The Decree allows you to tell your hero party how to explore the world, what items to gather, and what dungeons to farm for loot. There are other orders you can specify too, so be sure to check them out! For the decree to be active, you must turn auto mode ON!
+    theDecreeAllowsYou: The Decree allows you to tell your hero party how to explore the world, what items to gather, and what dungeons to farm for loot. There are other orders you can specify too, so be sure to check them out! For the decree to be active, you must turn Auto Mode ON!
   combatOrders:
     name: Combat Orders
     eachHeroHasA: Each hero has a set of combat orders that you can use to loosely guide their actions in combat.
