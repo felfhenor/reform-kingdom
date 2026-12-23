@@ -393,6 +393,7 @@
       @for (clause of clauses(); track clause.id) {
         <li
           cdkDrag
+          [cdkDragScale]="uiScale()"
           ffListReflowDrag
           ffReorderItem
           ffFocusRow
