@@ -361,6 +361,12 @@
               class="zoom-inline"
             />
             {{ nav.commissions.label }}
+            @let readyCommissions = fulfillableCommissionCount();
+            @if (readyCommissions > 0) {
+              <span class="badge badge-sm badge-attention">
+                {{ readyCommissions | number }}
+              </span>
+            }
           </button>
         }
 
