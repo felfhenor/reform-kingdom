@@ -5,6 +5,7 @@ import {
   computed,
   inject,
   LOCALE_ID,
+  viewChild,
 } from '@angular/core';
 import { DetailCollectibleEffectsComponent } from '@components/detail-collectible-effects/detail-collectible-effects.component';
 import { RowCostSlotsComponent } from '@components/row-cost-slots/row-cost-slots.component';
@@ -44,6 +45,8 @@ import type { ExchangeItemRow, ExchangeRow, ItemContent } from '@interfaces';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
 import { AnimationService } from '@services/animation.service';
+import type { SwalComponent } from '@sweetalert2/ngx-sweetalert2';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 
 @Component({
   selector: 'app-modal-exchange-node',
@@ -65,12 +68,15 @@ import { AnimationService } from '@services/animation.service';
     TooltipItemPreviewComponent,
     FFIconComponent,
     SlotRequirementComponent,
+    SweetAlert2Module,
   ],
   templateUrl: './modal-exchange-node.component.html',
 })
 export class ModalExchangeNodeComponent {
   private locale = inject(LOCALE_ID);
   private anim = inject(AnimationService);
+
+  private gemsSwal = viewChild<SwalComponent>('gemsSwal');
 
   public entry = activeExchangeNode;
 
@@ -137,9 +143,14 @@ export class ModalExchangeNodeComponent {
     return `${row.inputName} (${owned}/${quantity})`;
   }
 
-  public perform(row: ExchangeRow, rowEl: HTMLElement): void {
+  public async perform(row: ExchangeRow, rowEl: HTMLElement): Promise<void> {
     const entry = activeExchangeNode();
     if (!entry || !this.isAtNode() || !row.canAfford) return;
+
+    if (row.kind === 'Equipment' && row.losesGems) {
+      const result = await this.gemsSwal()?.fire();
+      if (!result?.isConfirmed) return;
+    }
 
     const burst = this.captureBurst(row, rowEl);
     void this.performRow(entry.nodeName, row).then((ok) => {

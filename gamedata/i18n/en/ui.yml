@@ -813,7 +813,10 @@ modalChangelog:
 modalCredits:
   credits: Credits
 modalExchangeNode:
-  gemsInExtraSockets: Gems in extra sockets will be lost.
+  gemsInExtraSockets: Infusions in extra sockets will be lost.
+  exchangeThisItem: Exchange This Item?
+  yesExchangeIt: Yes, Exchange It
+  noCancel: No, Cancel
   accepts: 'Accepts:'
   someOfYourHeroes: Some of your heroes are wearing gear that could be exchanged here. Unequip it first.
   exchange: Exchange
@@ -1165,12 +1168,12 @@ panelKingdomWorkshopReforge:
   affixes: Affixes
   noAffixesRolled: No affixes rolled.
   commonGearCannotBe: Common gear cannot be reforged.
-  reforgingMayDestroyGems: Reforging may destroy gems in sockets added by affixes.
+  reforgingMayDestroyGems: Reforging may destroy infusions in sockets added by affixes.
   youCannotAffordThis: You cannot afford this reforge.
   reforgeThisItem: Reforge This Item?
   yesReforgeIt: Yes, Reforge It
   equippedGearCannotBe: Equipped gear cannot be reforged in combat.
-  rerollDestroysGems: Its affixes will be rerolled and the current ones lost. Gems in sockets added by affixes may be destroyed; other infusions are kept.
+  rerollDestroysGems: Its affixes will be rerolled and the current ones lost. Infusions in sockets added by affixes may be destroyed; other infusions are kept.
   rerollKeepsInfusions: Its affixes will be rerolled and the current ones lost. Infusions are kept.
   noCancel: No, Cancel
 panelMapNode:
