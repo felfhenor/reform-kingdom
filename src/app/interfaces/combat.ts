@@ -76,7 +76,7 @@ export type CombatTargetModeContext = {
   matchingCombatants?: Combatant[];
 };
 
-// Keeps the cast's Combat Order target override; matched combatants can't survive the per-round clone.
+// Keeps the cast's target override; matched combatants can't survive the per-round clone, so a manual pick keeps their ids.
 export type CombatantDelayedSkill = Omit<
   CombatOrderPick,
   'matchingCombatants'
@@ -84,6 +84,7 @@ export type CombatantDelayedSkill = Omit<
   turnsRemaining: number;
   // Optional so mid-combat saves still load.
   id?: string;
+  matchingCombatantIds?: string[];
 };
 
 export type Combatant = HasAnimation & {

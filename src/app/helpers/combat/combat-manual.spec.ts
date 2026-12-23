@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+import { combatantFinishTurn } from '@helpers/combat/combat';
 import {
   combatantTakesOrders,
   combatAutomationAllowedAt,
@@ -11,10 +13,18 @@ import {
   combatRevivePending,
   regionIsSealed,
 } from '@helpers/combat/combat-manual';
+import { combatantFireDelayedSkills } from '@helpers/combat/combat-skill-use';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureRegion } from '@helpers/content/ensure-region';
-import { defaultCombatStats } from '@helpers/defaults';
-import type { EncounterId, EquipmentSkillId, RegionId } from '@interfaces';
+import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
+import { defaultCombatStats, defaultStats } from '@helpers/defaults';
+import type {
+  Combat,
+  CombatOrderClauseId,
+  EncounterId,
+  EquipmentSkillId,
+  RegionId,
+} from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -263,6 +273,108 @@ describe('combat-manual', () => {
       expect(pick?.targetMode).toBe('MatchingEnemies');
       expect(pick?.matchingCombatants?.[0]).toBe(enemyB);
       expect(pick?.matchingCombatants).toHaveLength(4);
+    });
+
+    describe('with a charged skill', () => {
+      const charge = (targets: number, delay: number) =>
+        buildEquipmentSkill({
+          id: skill.id,
+          family: 'Charge',
+          delay,
+          techniques: [
+            ensureEquipmentSkillTechnique({
+              targets,
+              attributes: ['DamagesTarget'],
+              targetBehaviors: [{ behavior: 'NotZeroHealth' }],
+              damageScaling: { ...defaultStats(), Strength: 1 },
+            }),
+          ],
+        });
+
+      // The hero's own targetting goes for a; both the player and the Combat Order go for b.
+      function cast(manual: boolean, targets = 1, delay = 1): Combat {
+        seed({ manual, sealed: false, auto: false });
+        const caster = buildTestCombatant({
+          id: 'hero',
+          skillRefs: [charge(targets, delay)],
+          targetting: [{ type: 'Strongest' }],
+          totalStats: { ...defaultStats(), Health: 100, Strength: 10 },
+          combatOrders: [
+            {
+              id: 'clause' as CombatOrderClauseId,
+              enabled: true,
+              condition: {
+                type: 'EnemyCountHealthPercent',
+                comparator: 'GreaterThanOrEqual',
+                count: 1,
+                healthDirection: 'Below',
+                healthPercent: 60,
+              },
+              action: {
+                type: 'CastSkillFamily',
+                family: 'Charge',
+                targetMode: 'MatchingEnemies',
+              },
+            },
+          ],
+        });
+        const combat = {
+          ...combatWith('b'),
+          heroes: [caster],
+          guardians: [enemyA, { ...enemyB, hp: 50 }],
+        };
+        combatantFinishTurn(combat, caster, true);
+        return structuredClone(combat);
+      }
+
+      function idsHitOnFire(combat: Combat): string[] {
+        const before = combat.guardians.map((c) => c.hp);
+        combatantFireDelayedSkills(combat, combat.heroes[0]);
+        return combat.guardians
+          .filter((c, i) => c.hp !== before[i])
+          .map((c) => c.id);
+      }
+
+      it('fires on the chosen target once its delay runs out', () => {
+        const combat = cast(true, 1, 2);
+        expect(idsHitOnFire(combat)).toEqual([]);
+        expect(idsHitOnFire(structuredClone(combat))).toEqual(['b']);
+      });
+
+      it('still fires on the chosen target when the fight turns automatic mid-charge', () => {
+        const combat = cast(true);
+        seed({ manual: false, sealed: false, auto: false });
+        expect(idsHitOnFire(combat)).toEqual(['b']);
+      });
+
+      it('fires on another living enemy when the chosen one died', () => {
+        const combat = cast(true);
+        combat.guardians[1].hp = 0;
+        expect(idsHitOnFire(combat)).toEqual(['a']);
+      });
+
+      it('reaches an enemy summoned mid-charge when it has targets to spare', () => {
+        const combat = cast(true, 3);
+        combat.guardians.push(
+          buildTestCombatant({ id: 'late', isEnemy: true }),
+        );
+        expect(idsHitOnFire(combat)).toEqual(['a', 'b', 'late']);
+      });
+
+      it("drops a Combat Order's Matching* override for the hero's own targetting", () => {
+        const combat = cast(false);
+        const [entry] = combat.heroes[0].delayedSkills ?? [];
+        expect(entry.targetMode).toBeUndefined();
+        expect(idsHitOnFire(combat)).toEqual(['a']);
+      });
+
+      it("fires a charge saved without match ids by the hero's own targetting", () => {
+        const combat = cast(true);
+        combat.heroes[0].delayedSkills = [
+          { skill: charge(1, 1), turnsRemaining: 1 },
+        ];
+        expect(idsHitOnFire(combat)).toEqual(['a']);
+      });
     });
 
     it('skips every order while fleeing', () => {

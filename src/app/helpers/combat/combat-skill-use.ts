@@ -29,10 +29,12 @@ import { rngRun } from '@helpers/rng-run';
 import type {
   Combat,
   Combatant,
+  CombatantDelayedSkill,
   CombatOrderPick,
   EquipmentSkill,
   EquipmentSkillContentTechnique,
 } from '@interfaces';
+import { compact, union } from 'es-toolkit/compat';
 
 function combatTechniqueMisses(
   combatant: Combatant,
@@ -173,6 +175,18 @@ export function combatantUseSkill(
   });
 }
 
+// A manual pick matches everyone, so anyone summoned mid-charge joins the end.
+function delayedSkillMatches(
+  combat: Combat,
+  entry: CombatantDelayedSkill,
+): Combatant[] {
+  const everyone = [...combat.heroes, ...combat.helpers, ...combat.guardians];
+  const matches = (entry.matchingCombatantIds ?? []).map((id) =>
+    everyone.find((c) => c.id === id),
+  );
+  return union(compact(matches), everyone);
+}
+
 // A ready batch stops once the caster dies mid-batch (e.g. from reflect).
 export function combatantFireDelayedSkills(
   combat: Combat,
@@ -192,7 +206,10 @@ export function combatantFireDelayedSkills(
         skill: contentName(skill),
       }),
     );
-    combatantUseSkill(combat, combatant, skill, entry);
+    combatantUseSkill(combat, combatant, skill, {
+      ...entry,
+      matchingCombatants: delayedSkillMatches(combat, entry),
+    });
   });
 
   return ready.length > 0;

@@ -6,15 +6,17 @@ import type {
   EquipmentSkill,
 } from '@interfaces';
 
-// Matching* overrides can't be replayed without their cast-time matches.
+// Only manual picks keep their matches; a Combat Order's Matching* override is dropped.
 export function combatantQueueDelayedSkill(
   combatant: Combatant,
   skill: EquipmentSkill,
   combatOrderPick?: CombatOrderPick,
+  isManualPick = false,
 ): void {
   const targetMode = combatOrderPick?.targetMode;
   const keepsTargetMode =
-    targetMode !== 'MatchingAllies' && targetMode !== 'MatchingEnemies';
+    isManualPick ||
+    (targetMode !== 'MatchingAllies' && targetMode !== 'MatchingEnemies');
 
   combatant.delayedSkills ??= [];
   combatant.delayedSkills.push({
@@ -23,6 +25,9 @@ export function combatantQueueDelayedSkill(
     turnsRemaining: skill.delay,
     targetMode: keepsTargetMode ? targetMode : undefined,
     targetCharacterId: combatOrderPick?.targetCharacterId,
+    matchingCombatantIds: isManualPick
+      ? combatOrderPick?.matchingCombatants?.map((c) => c.id)
+      : undefined,
   });
 }
 

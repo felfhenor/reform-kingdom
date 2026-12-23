@@ -164,7 +164,12 @@ function combatantAct(combat: Combat, combatant: Combatant): boolean {
   combatantPaySkillCast(combat, combatant, chosenSkill);
 
   if (chosenSkill.delay > 0) {
-    combatantQueueDelayedSkill(combatant, chosenSkill, combatOrderPick);
+    combatantQueueDelayedSkill(
+      combatant,
+      chosenSkill,
+      combatOrderPick,
+      takesOrders,
+    );
     return true;
   }
 
