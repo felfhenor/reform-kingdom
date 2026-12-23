@@ -9,6 +9,7 @@ import {
 } from '@helpers/combat/combat-targetting';
 import { ensureEquipmentSkillTechnique } from '@helpers/content/ensure-skill';
 import { defaultCombatStats } from '@helpers/defaults';
+import { rngRunReset } from '@helpers/rng-run';
 import type {
   CharacterId,
   CombatTargetModeContext,
@@ -17,7 +18,7 @@ import type {
   JobId,
   StatusEffectId,
 } from '@interfaces';
-import { sortBy } from 'es-toolkit/compat';
+import { range, sortBy, uniq } from 'es-toolkit/compat';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -26,6 +27,7 @@ import {
   buildStatusEffect,
   buildTestCombatant,
 } from '@/testing/builders';
+import { seedGamestate } from '@/testing/gamestate';
 
 function buildTechnique(
   overrides: Partial<EquipmentSkillContentTechnique> = {},
@@ -442,6 +444,75 @@ describe('combatGetTargetsFromListBasedOnType', () => {
       expect(result).toEqual([sneak]);
     },
   );
+});
+
+describe('combatGetTargetsFromListBasedOnType Random', () => {
+  const context: CombatTargetModeContext = {
+    combatant: buildTestCombatant({ id: 'monster', isEnemy: true }),
+  };
+  const heroes = range(8).map((i) => buildTestCombatant({ id: `hero-${i}` }));
+  const taunters = [20, 10].map((agroValue) =>
+    buildTestCombatant({
+      id: `taunter-${agroValue}`,
+      combatStats: { ...defaultCombatStats(), agroValue },
+    }),
+  );
+
+  function picksForSeed(seed: string): string[] {
+    seedGamestate((state) => {
+      state.meta.seed = seed;
+    });
+    rngRunReset();
+
+    return range(5).map(() =>
+      combatGetTargetsFromListBasedOnType(heroes, 'Random', 3, context)
+        .map((c) => c.id)
+        .join(),
+    );
+  }
+
+  it('repeats its picks for the same run seed', () => {
+    expect(picksForSeed('SEED')).toEqual(picksForSeed('SEED'));
+  });
+
+  it('varies its picks within a run and between run seeds', () => {
+    const picks = picksForSeed('SEED');
+
+    expect(uniq(picks).length).toBeGreaterThan(1);
+    expect(picksForSeed('OTHER')).not.toEqual(picks);
+  });
+
+  it('keeps list order when it takes everyone', () => {
+    expect(
+      combatGetTargetsFromListBasedOnType(heroes, 'Random', 8, context),
+    ).toEqual(heroes);
+  });
+
+  it.each([
+    ['takes only the top taunter with fewer slots than taunters', 1],
+    ['takes only taunters when they fill every slot', 2],
+  ])('%s', (_title, select) => {
+    expect(
+      combatGetTargetsFromListBasedOnType(
+        [...heroes, ...taunters],
+        'Random',
+        select,
+        context,
+      ),
+    ).toEqual(taunters.slice(0, select));
+  });
+
+  it('fills the slots left after taunters from everyone else', () => {
+    const targets = combatGetTargetsFromListBasedOnType(
+      [...heroes, ...taunters],
+      'Random',
+      4,
+      context,
+    );
+
+    expect(targets.slice(0, 2)).toEqual(taunters);
+    expect(uniq(targets)).toHaveLength(4);
+  });
 });
 
 describe('combatGetTargetsFromPriorityList', () => {

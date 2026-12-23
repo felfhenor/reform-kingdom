@@ -18,6 +18,8 @@ import {
   skillUses,
 } from '@helpers/hero/skill';
 import { skillOwnTechniques } from '@helpers/hero/skill-modifier';
+import { rngShuffle } from '@helpers/rng';
+import { rngRun } from '@helpers/rng-run';
 import type {
   Combat,
   Combatant,
@@ -31,13 +33,7 @@ import type {
   EquipmentSkillTargetType,
   TargettingPriorityEntry,
 } from '@interfaces';
-import {
-  intersection,
-  partition,
-  sampleSize,
-  sortBy,
-  union,
-} from 'es-toolkit/compat';
+import { intersection, partition, sortBy, union } from 'es-toolkit/compat';
 
 export function combatantSkills(combatant: Combatant): EquipmentSkill[] {
   return [
@@ -243,13 +239,19 @@ export function combatGetTargetsFromListBasedOnType(
   const matchesIn = (pool: Combatant[]) =>
     intersection(context?.matchingCombatants ?? [], pool);
 
+  // Taking the whole pool keeps its order, so skills that hit everyone resolve in list order.
+  const randomFrom = (pool: Combatant[], count: number) =>
+    count >= pool.length
+      ? pool
+      : rngShuffle(pool, rngRun('combat')).slice(0, Math.max(0, count));
+
   const targettingActions: Record<CombatantTargettingType, () => Combatant[]> =
     {
       Random: () =>
         [
           ...targetsWithAgro,
-          ...sampleSize(targetsWithoutAgro, select - targetsWithAgro.length),
-          ...sampleSize(targetsHidden, select),
+          ...randomFrom(targetsWithoutAgro, select - targetsWithAgro.length),
+          ...randomFrom(targetsHidden, select),
         ].slice(0, select),
       Strongest: () =>
         [
