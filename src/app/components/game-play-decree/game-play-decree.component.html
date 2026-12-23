@@ -294,9 +294,7 @@
             min="1"
             class="input input-bordered input-sm w-28"
             [value]="draftTargetQuantity()"
-            (change)="
-              draftTargetQuantity.set($any($event.target).valueAsNumber)
-            "
+            (change)="draftTargetQuantity.set(numberInputCommit($event))"
           />
         }
 

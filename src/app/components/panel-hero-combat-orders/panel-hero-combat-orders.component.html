@@ -51,7 +51,7 @@
           max="100"
           class="input input-bordered input-sm w-24"
           [value]="draftValue()"
-          (change)="draftValue.set($any($event.target).valueAsNumber)"
+          (change)="draftValue.set(numberInputCommit($event))"
         />
         <span class="type-meta">%</span>
       }
@@ -76,7 +76,7 @@
           max="100"
           class="input input-bordered input-sm w-20"
           [value]="draftHealthPercent()"
-          (change)="draftHealthPercent.set($any($event.target).valueAsNumber)"
+          (change)="draftHealthPercent.set(numberInputCommit($event))"
         />
         <span class="type-meta">{{ 'panelHeroCombatOrders.hp' | t }}</span>
 
@@ -97,7 +97,7 @@
           min="0"
           class="input input-bordered input-sm w-20"
           [value]="draftCount()"
-          (change)="draftCount.set($any($event.target).valueAsNumber)"
+          (change)="draftCount.set(numberInputCommit($event))"
         />
       }
 
@@ -154,7 +154,7 @@
           max="100"
           class="input input-bordered input-sm w-24"
           [value]="draftValue()"
-          (change)="draftValue.set($any($event.target).valueAsNumber)"
+          (change)="draftValue.set(numberInputCommit($event))"
         />
         <span class="type-meta">%</span>
       }
@@ -177,7 +177,7 @@
           min="0"
           class="input input-bordered input-sm w-20"
           [value]="draftCount()"
-          (change)="draftCount.set($any($event.target).valueAsNumber)"
+          (change)="draftCount.set(numberInputCommit($event))"
         />
       }
 
@@ -233,7 +233,7 @@
           [max]="maxElementCharges"
           class="input input-bordered input-sm w-20"
           [value]="draftCount()"
-          (change)="draftCount.set($any($event.target).valueAsNumber)"
+          (change)="draftCount.set(numberInputCommit($event))"
         />
       }
     </div>

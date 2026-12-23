@@ -43,6 +43,7 @@ import {
   COMBAT_ORDER_ROW_CAP,
 } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
+import { numberInputCommit } from '@helpers/engine/number.ui';
 import { characterSkills } from '@helpers/hero/job';
 import { skillFamilyText } from '@helpers/hero/skill';
 import { characterSkillPreviewContext } from '@helpers/hero/skill-modifier.ui';
@@ -300,6 +301,7 @@ export class PanelHeroCombatOrdersComponent {
   public readonly elementOptions = ELEMENT_OPTIONS;
   public readonly maxElementCharges = COMBAT_ELEMENT_CHARGES_PER_ELEMENT;
   public readonly alwaysRandomClause = COMBAT_ORDER_ALWAYS_RANDOM_CLAUSE;
+  public readonly numberInputCommit = numberInputCommit;
   public editingClauseId = signal<CombatOrderClauseId | undefined>(undefined);
 
   public draftConditionType = signal<CombatOrderCondition['type']>('Always');

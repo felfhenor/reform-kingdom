@@ -71,6 +71,7 @@ import {
   farmNodeRewardOptions,
 } from '@helpers/decree/decree-farm-node.ui';
 import { RISK_BAND_DIFFICULTY } from '@helpers/engine/difficulty-tier';
+import { numberInputCommit } from '@helpers/engine/number.ui';
 import { uiScaleCurrent } from '@helpers/engine/ui-scale.ui';
 import { t } from '@helpers/i18n/i18n';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
@@ -289,6 +290,7 @@ export class GamePlayDecreeComponent {
     'label',
   );
   public readonly riskToleranceOptions = RISK_TOLERANCE_OPTIONS;
+  public readonly numberInputCommit = numberInputCommit;
 
   public draftFormType = signal<ClauseFormType>(
     this.clauseTypeOptions.some((option) => option.value === 'GatherMaterial')

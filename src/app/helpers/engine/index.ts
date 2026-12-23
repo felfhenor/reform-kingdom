@@ -25,6 +25,7 @@ export * from './loading.ui';
 export * from './motion';
 export * from './notify';
 export * from './number';
+export * from './number.ui';
 export * from './presence';
 export * from './risk-band';
 export * from './sfx';
