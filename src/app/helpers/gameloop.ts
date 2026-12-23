@@ -24,7 +24,6 @@ import {
   gamestateTickEnd,
   gamestateTickStart,
   isGameStateReady,
-  saveGameState,
   updateGamestate,
   worldCombatState,
 } from '@helpers/state-game';
@@ -150,13 +149,11 @@ export async function gameloop(totalTicks: number): Promise<void> {
     const nextSaveTick = timerLastSaveTick() + getOption('autosaveInterval');
     // A story screen holds the loop, so whatever opened it (Fel's fall) would otherwise wait unsaved behind it.
     if (currentTick >= nextSaveTick || isStoryScreenPending()) {
-      updateGamestate((state) => {
+      // The tick has ended, so this update also writes the save.
+      await updateGamestate((state) => {
         state.clock.lastSaveTick = currentTick;
         return state;
       });
-
-      await schedulerYield();
-      saveGameState();
       debug('Gameloop:Save', `Saving @ tick ${currentTick}`);
     }
   } catch (e) {

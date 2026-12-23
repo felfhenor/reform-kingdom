@@ -67,7 +67,7 @@ import type { CollectibleId, GameOptions } from '@interfaces';
 
 import { buildCombat } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
-import { seedGamestate } from '@/testing/gamestate';
+import { seedGamestate, storedSave } from '@/testing/gamestate';
 
 const subsystems: Mock[] = [
   travelProcessTick,
@@ -140,7 +140,7 @@ describe('gameloop', () => {
     expect(combatDoCombatIteration).toHaveBeenCalledTimes(2);
   });
 
-  it('stops the batch on the tick a story screen opens', async () => {
+  it('stops the batch and saves on the tick a story screen opens', async () => {
     const forgetterId = 'memory-of-the-forgetter' as CollectibleId;
     seedContent([
       ensureCollectible({ id: forgetterId, name: 'Memory of the Forgetter' }),
@@ -159,6 +159,8 @@ describe('gameloop', () => {
     await gameloop(5);
 
     expect(numTicks()).toBe(1);
+    expect(storedSave.set).toHaveBeenCalledTimes(1);
+    expect(storedSave().clock.lastSaveTick).toBe(1);
   });
 
   it('scales the batch by the tick multiplier, between 1 and 3600 ticks', async () => {
@@ -262,6 +264,15 @@ describe('gameloop', () => {
 
     await gameloop(1);
     expect(lastSaveTick()).toBe(5);
+  });
+
+  it('writes the save once per autosave, with the new save tick in it', async () => {
+    useOptions({ autosaveInterval: 5 });
+
+    await gameloop(5);
+
+    expect(storedSave.set).toHaveBeenCalledTimes(1);
+    expect(storedSave().clock.lastSaveTick).toBe(5);
   });
 
   it('ignores a call landing while a batch is suspended at a yield', async () => {
