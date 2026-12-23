@@ -10,11 +10,31 @@
       }
     },
     {
-      "name": "assets",
+      "name": "data",
+      "installMode": "prefetch",
+      "resources": {
+        "files": ["/json/all*.json", "/json/i18n/**", "/mapdata/**"]
+      },
+      "cacheQueryOptions": {
+        "ignoreSearch": true
+      }
+    },
+    {
+      "name": "media",
       "installMode": "lazy",
       "updateMode": "prefetch",
       "resources": {
-        "files": ["/assets/**", "/*.(svg|jpg|jpeg|png|webp|woff|woff2|ttf)"]
+        "files": [
+          "/art/**",
+          "/asset/**",
+          "/audio/**",
+          "/favicon/**",
+          "/ff/**",
+          "/media/**"
+        ]
+      },
+      "cacheQueryOptions": {
+        "ignoreSearch": true
       }
     }
   ]
