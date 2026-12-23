@@ -629,6 +629,10 @@ buttonSavefileExport:
 buttonSavefileImport:
   import: Import
   couldNotReadThat: Could not read that file.
+  importSavefile: Import Savefile?
+  yourCurrentSavefileWill: Your current savefile will be backed up first, then replaced with the imported one.
+  yesImportIt: Yes, Import It
+  noCancel: No, Cancel
 buttonSavefileImportDemo:
   importDemoSave: Import Demo Save
 buttonSettings:

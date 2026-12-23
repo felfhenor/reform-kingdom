@@ -13,3 +13,12 @@
   accept=".rek"
   (change)="importSavefile($event)"
 />
+
+<swal
+  #replaceSwal
+  [title]="'buttonSavefileImport.importSavefile' | t"
+  [text]="'buttonSavefileImport.yourCurrentSavefileWill' | t"
+  icon="warning"
+  [confirmButtonText]="'buttonSavefileImport.yesImportIt' | t"
+  [cancelButtonText]="'buttonSavefileImport.noCancel' | t"
+></swal>
