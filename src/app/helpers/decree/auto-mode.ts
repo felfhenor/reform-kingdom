@@ -25,12 +25,13 @@ import {
   removeGlobalEffect,
 } from '@helpers/hero/global-effects';
 import { isPartyAtFullHealth } from '@helpers/hero/party';
-import { travelStart } from '@helpers/hero/travel';
+import { travelRelocateTo, travelStart } from '@helpers/hero/travel';
 import { gatheringStop, isGathering } from '@helpers/item/gathering';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import {
   worldAutoModeState,
   worldCombatState,
+  worldCurrentLocationState,
   worldGatheringState,
   worldTravelState,
 } from '@helpers/state-game';
@@ -190,6 +191,17 @@ function isPeriodicRecheckDue(): boolean {
   );
 }
 
+function isActiveClauseEnabled(): boolean {
+  const { activeClauseId, clauses } = worldAutoModeState();
+  return clauses.some(({ id, enabled }) => id === activeClauseId && enabled);
+}
+
+// Halts on the current tile without arriving anywhere, so the idle path decides between going home and resting.
+function abandonTravel(): void {
+  travelRelocateTo(worldCurrentLocationState());
+  autoModeSetActiveClause(undefined);
+}
+
 // Preempts an in-progress clause on a decree edit, or when a higher-priority clause becomes actionable mid-gather; combat can't be redirected mid-fight.
 function interruptForPriorityChange(): boolean {
   if (worldCombatState()) return false;
@@ -206,6 +218,11 @@ function interruptForPriorityChange(): boolean {
   lastCheckedDecreeClauses = clauses;
 
   const nextClause = pickTopPriorityClause(clauses);
+  const canRedirect = !!nextClause && isClauseSatisfiable(nextClause);
+  if (!canRedirect && !isActiveClauseEnabled()) {
+    abandonTravel();
+    return false;
+  }
   if (!nextClause) return false;
 
   // Without an edit, only a higher clause counts - not the active clause's own target drifting as the party moves.

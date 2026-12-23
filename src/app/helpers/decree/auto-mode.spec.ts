@@ -8,12 +8,16 @@ vi.mock('@helpers/town/raid/town-raid-combat');
 import { DECREE_PRIORITY_RECHECK_INTERVAL_TICKS } from '@helpers/config';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { autoModeProcessTick } from '@helpers/decree/auto-mode';
+import { decreeClauseSetEnabled } from '@helpers/decree/decree';
+import { decreeClauseRemove } from '@helpers/decree/decree.ui';
 import { applyGlobalEffectAdd } from '@helpers/hero/global-effect-state';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
-import { travelStart } from '@helpers/hero/travel';
+import type * as Travel from '@helpers/hero/travel';
+import { travelRelocateTo, travelStart } from '@helpers/hero/travel';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import { gamestate, updateGamestate } from '@helpers/state-game';
 import { raidEngageCombat } from '@helpers/town/raid/town-raid-combat';
+import { isPartyAtNode } from '@helpers/world';
 import type {
   DecreeClause,
   DecreeClauseId,
@@ -573,6 +577,84 @@ describe('a decree edit mid-action', () => {
 
     expect(travelStart).not.toHaveBeenCalled();
     expect(autoMode().activeClauseId).toBe(gatherWood.id);
+  });
+});
+
+describe('losing the active clause mid-travel', () => {
+  const remove = () => decreeClauseRemove(farmJelly.id);
+  const disable = () => decreeClauseSetEnabled(farmJelly.id, false);
+
+  beforeEach(async () => {
+    const travel = await vi.importActual<typeof Travel>('@helpers/hero/travel');
+    vi.mocked(travelRelocateTo).mockImplementation(travel.travelRelocateTo);
+  });
+
+  // The first tick sees the decree as it was, so only the edit under test counts as one.
+  function editMidTravel(
+    others: DecreeClause[],
+    decreeEdit: () => void,
+    edit?: (state: GameState) => void,
+  ): void {
+    seedAutoMode([farmJelly, ...others], {
+      active: farmJelly,
+      travelingTo: 'Jelly Fields',
+      edit,
+    });
+    tick();
+    inTick(decreeEdit);
+    tick();
+  }
+
+  it.each([
+    ['heads home once its only clause is removed', remove],
+    ['heads home once its only clause is disabled', disable],
+  ])('%s', (_title, decreeEdit) => {
+    editMidTravel([], decreeEdit);
+
+    expect(travelStart).toHaveBeenCalledExactlyOnceWith('Kingdom', true);
+    expect(autoMode().activeClauseId).toBeUndefined();
+  });
+
+  it.each([
+    ['redirects to the next clause once its own is removed', remove],
+    ['redirects to the next clause once its own is disabled', disable],
+  ])('%s', (_title, decreeEdit) => {
+    editMidTravel([gatherOre], decreeEdit);
+
+    expect(travelStart).toHaveBeenCalledExactlyOnceWith('Copper Mines', true);
+    expect(autoMode().activeClauseId).toBe(gatherOre.id);
+  });
+
+  it('halts where it is when the removal happens before leaving the home tile', () => {
+    editMidTravel([], remove, standingAt('Kingdom'));
+
+    expect(gamestate().world.travel.status).toBe('Idle');
+    expect(travelStart).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['halts to heal when removal leaves a clause waiting on health', remove],
+    ['halts to heal when disabling leaves a clause waiting on health', disable],
+  ])('%s', (_title, decreeEdit) => {
+    editMidTravel(
+      [finishAreas],
+      decreeEdit,
+      withEdits(hurtAndWaiting, standingAt('Vesper')),
+    );
+    tick();
+
+    expect(gamestate().world.travel.status).toBe('Idle');
+    expect(isPartyAtNode('Vesper')).toBe(true);
+    expect(travelStart).not.toHaveBeenCalled();
+    expect(autoMode().activeClauseId).toBeUndefined();
+  });
+
+  it('keeps the trip when the edit leaves the active clause enabled', () => {
+    editMidTravel([gatherOre], () => decreeClauseRemove(gatherOre.id));
+
+    expect(gamestate().world.travel.destinationNodeName).toBe('Jelly Fields');
+    expect(travelStart).not.toHaveBeenCalled();
+    expect(autoMode().activeClauseId).toBe(farmJelly.id);
   });
 });
 

@@ -66,7 +66,11 @@ export function decreeClauseRemove(clauseId: DecreeClauseId): void {
     state.world.autoMode.clauses = state.world.autoMode.clauses.filter(
       (clause) => clause.id !== clauseId,
     );
-    if (state.world.autoMode.activeClauseId === clauseId) {
+    // Mid-travel the id stays, so the next tick can tell this trip lost its clause.
+    if (
+      state.world.autoMode.activeClauseId === clauseId &&
+      state.world.travel.status !== 'Traveling'
+    ) {
       state.world.autoMode.activeClauseId = undefined;
     }
     return state;
