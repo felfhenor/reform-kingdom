@@ -668,6 +668,7 @@ export class GamePlayWorldComponent implements OnDestroy {
 
     if (!isFirstLoad) {
       await this.fadeOut();
+      if (this.isDestroyed) return;
       this.teardownPixi();
     }
 
@@ -723,8 +724,12 @@ export class GamePlayWorldComponent implements OnDestroy {
 
     this.resizeObserver?.disconnect();
     this.mapContainer?.removeChildren();
-    this.playerIndicatorContainer?.removeChildren();
-    this.workerIndicatorContainer?.removeChildren();
+    this.playerIndicatorContainer
+      ?.removeChildren()
+      .forEach((child) => child.destroy());
+    this.workerIndicatorContainer
+      ?.removeChildren()
+      .forEach((child) => child.destroy({ children: true }));
     this.gatherProgressContainer?.removeChildren();
     this.encounterProgressContainer?.removeChildren();
     this.nodeSelectionContainer?.removeChildren();
@@ -805,6 +810,11 @@ export class GamePlayWorldComponent implements OnDestroy {
       height: element.clientHeight,
       antialias: false,
     });
+    if (this.isDestroyed) {
+      this.teardownPixi();
+      return;
+    }
+
     // The mapZoom/FPS effects can't apply these themselves - `this.app` didn't exist when they last ran.
     this.app.stage.scale.set(getOption('mapZoom'));
     this.app.ticker.maxFPS = pixiMapMaxFps();
@@ -845,6 +855,8 @@ export class GamePlayWorldComponent implements OnDestroy {
     });
 
     const textures = await pixiTiledMapTexturesLoad(map);
+    if (this.isDestroyed) return;
+
     const renderedMap = pixiTiledMapRender(
       this.app.renderer,
       map,
@@ -901,6 +913,7 @@ export class GamePlayWorldComponent implements OnDestroy {
 
     if (this.partyTokenJobKey !== this.currentPartyJobKey()) {
       await this.reloadPartyTokenTextures();
+      if (this.isDestroyed) return;
     }
 
     this.isShowingAtLocationIndicator = isPlayerAtLocation();
@@ -1310,7 +1323,9 @@ export class GamePlayWorldComponent implements OnDestroy {
       this.app.ticker.remove(this.playerIndicatorTicker);
       this.playerIndicatorTicker = undefined;
     }
-    this.playerIndicatorContainer.removeChildren();
+    this.playerIndicatorContainer
+      .removeChildren()
+      .forEach((child) => child.destroy());
 
     if (this.isShowingAtLocationIndicator) {
       const { graphics, ticker } = pixiIndicatorPlayerAtLocationCreate(
