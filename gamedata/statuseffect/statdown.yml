@@ -325,11 +325,6 @@
 
   trigger: TurnEnd
 
-  useTargetStats: true
-
-  statScaling:
-    Agility: 0.5
-
   onApply:
     - type: AddCombatStatNumber
       combatStat: healingIgnorePercent

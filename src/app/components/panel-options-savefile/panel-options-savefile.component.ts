@@ -33,7 +33,6 @@ import { notifyError } from '@helpers/engine/notify';
 import { timerTicksElapsed } from '@helpers/engine/timer';
 import { durationText } from '@helpers/engine/timer.ui';
 import { closeAllMenus } from '@helpers/engine/ui';
-import { gameReset } from '@helpers/game-init';
 import { t } from '@helpers/i18n/i18n';
 import { savefileBackupsRead } from '@helpers/savefile/savefile-backup-storage';
 import {
@@ -53,7 +52,6 @@ import {
 } from '@helpers/savefile/savefile-load.ui';
 import { isSetup } from '@helpers/setup';
 import { gamestate } from '@helpers/state-game';
-import { setOption } from '@helpers/state-options';
 import type { SavefileBackup, SavefileBackupReason } from '@interfaces';
 import { NgSelectComponent } from '@ng-select/ng-select';
 import { I18nDatePipe } from '@pipes/i18n-date.pipe';
@@ -237,14 +235,5 @@ export class PanelOptionsSavefileComponent
     if (data === undefined) return;
 
     savefileExportDownload(data, `unloadable-${Date.now()}.rek`);
-  }
-
-  async deleteSavefile() {
-    await this.router.navigate(['/']);
-
-    gameReset();
-
-    setOption('gameloopPaused', false);
-    closeAllMenus();
   }
 }

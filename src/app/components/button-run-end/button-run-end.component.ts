@@ -62,7 +62,7 @@ export class ButtonRunEndComponent {
       }
 
       closeAllMenus();
-      // Leave the game first so nothing on it renders the reset state, as Delete Savefile does.
+      // Leave the game first so nothing on it renders the reset state.
       if (!(await this.router.navigate(['/summary', id]))) {
         setOption('gameloopPaused', wasPaused);
         return;

@@ -119,34 +119,6 @@
     }
   </div>
 
-  <!--
-    <div class="flex-1 flex flex-col gap-4">
-      <div class="card shadow-sm">
-        <div class="card-body p-3 gap-2 min-h-48">
-          <div class="type-section-title">Delete Savefile</div>
-
-          <p class="mb-3">
-            Deleting your savefile is permanent, irreversible, and most
-            certainly should be done with caution!
-          </p>
-
-          <div class="card-actions">
-            <button
-              class="btn btn-error btn-outline"
-              (click)="$event.shiftKey || deleteSwal.fire()"
-              (click.shift)="deleteSavefile()"
-              appAnalyticsClick="Savefile:Delete"
-              ffButton="ui-error"
-            >
-              Delete
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  -->
-
   <div>
     <ff-card-section>
       <span title>{{ 'panelOptionsSavefile.autosave' | t }}</span>
@@ -305,16 +277,6 @@
       }
     </ff-card-section>
   </div>
-
-  <swal
-    #deleteSwal
-    [title]="'panelOptionsSavefile.deleteSavefile' | t"
-    [text]="'panelOptionsSavefile.thisCannotBeUndone' | t"
-    icon="warning"
-    [confirmButtonText]="'panelOptionsSavefile.yesDeleteIt' | t"
-    [cancelButtonText]="'panelOptionsSavefile.noKeepIt' | t"
-    (confirm)="deleteSavefile()"
-  ></swal>
 
   <swal
     #resetBackupsSwal

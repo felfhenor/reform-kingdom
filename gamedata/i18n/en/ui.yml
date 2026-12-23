@@ -1265,8 +1265,6 @@ panelOptionsSavefile:
   reason: Reason
   playTime: Play Time
   restore: Restore
-  deleteSavefile: Delete Savefile?
-  thisCannotBeUndone: This cannot be undone. You really want to make sure you want to do this. You will not be able to get this back!
   resetUnreadableBackups2: Reset Unreadable Backups?
   backupsThatCanT: Backups that can't be read will be permanently cleared so new ones can be made. Backups that can still be read are kept.
   restoreBackup: Restore Backup?
@@ -1279,8 +1277,6 @@ panelOptionsSavefile:
   beforeRestoring: Before Restoring
   duringPlay: During Play
   beforeModChanges: Before Mod Changes
-  yesDeleteIt: Yes, Delete It
-  noKeepIt: No, Keep It
   yesResetThem: Yes, Reset Them
   yesRestoreIt: Yes, Restore It
   noCancel: No, Cancel
