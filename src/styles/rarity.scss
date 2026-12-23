@@ -13,9 +13,9 @@
   --color-legendary: #facc15;
   --color-legendary-dark: #a16207;
 
-  // Tailwind's green-600/red-600; literal since theme vars are only emitted when used.
+  // Tailwind's green-600/red-400; literal since theme vars are only emitted when used.
   --value-positive: oklch(62.7% 0.194 149.214);
-  --value-negative: oklch(57.7% 0.245 27.325);
+  --value-negative: oklch(70.4% 0.191 22.216);
 
   // Tailwind's green-400/yellow-400/rose-400.
   --health-high: oklch(79.2% 0.209 151.711);
