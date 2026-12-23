@@ -8,8 +8,14 @@
  */
 
 import { unfurlContent } from '@helpers/content/content';
+import { i18nLayersApply } from '@helpers/i18n/i18n';
 import { setAllMaps, setBaseTilesets } from '@helpers/maps';
-import type { GameMap, IsContentItem, TiledTileset } from '@interfaces';
+import type {
+  GameMap,
+  I18nLanguageData,
+  IsContentItem,
+  TiledTileset,
+} from '@interfaces';
 import fs from 'fs-extra';
 import path from 'path';
 
@@ -29,6 +35,13 @@ function requireJson(filePath: string, description: string): unknown {
 }
 
 export function loadCompiledContentFromDisk(): void {
+  i18nLayersApply([
+    requireJson(
+      path.join(JSON_DIR, 'i18n/en.json'),
+      'the compiled English text (i18n/en.json)',
+    ) as I18nLanguageData,
+  ]);
+
   const assets = requireJson(
     path.join(JSON_DIR, 'all.json'),
     'compiled content (all.json)',

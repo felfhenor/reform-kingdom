@@ -27,7 +27,7 @@ export function modLanguageApply(): string | undefined {
   languageEnglishOnlyApply();
   const mod = modsInstalled().find((m) => m.manifest?.id === choice.modId);
   return mod
-    ? mod.errors.join(' ')
+    ? mod.errors.map((error) => error()).join(' ')
     : t('savefileMods.missingMod', { ref: choice.modId });
 }
 

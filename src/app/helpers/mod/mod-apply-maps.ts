@@ -1,3 +1,4 @@
+import { t } from '@helpers/i18n/i18n';
 import { allMaps, setAllMaps } from '@helpers/maps';
 import { tiledMapWalkabilityMatrix } from '@helpers/pathfinding/pathfinding';
 import { tiledMapGetLayer } from '@helpers/pixi/tiled-map';
@@ -25,14 +26,15 @@ function modMapObjectError(
   object: TiledObject,
   takenNames: Set<string>,
 ): string | undefined {
-  if (!object.name) return 'a map object has no name.';
+  if (!object.name) return t('modValidation.mapObjectWithoutName');
   if (takenNames.has(object.name)) {
-    return `node "${object.name}" already exists on another map.`;
+    return t('modValidation.mapNodeTaken', { name: object.name });
   }
 
   const { x, y } = tiledObjectTilePosition(map, object);
   const blocked = tiledMapWalkabilityMatrix(map)[y]?.[x];
-  if (blocked !== 0) return `node "${object.name}" is not on a walkable tile.`;
+  if (blocked !== 0)
+    return t('modValidation.mapNodeBlocked', { name: object.name });
   return undefined;
 }
 
@@ -54,7 +56,12 @@ function modMapPatchErrors(
 ): string[] {
   const base = maps.get(patch.map)?.data as TiledMap | undefined;
   if (!base || !tiledMapGetLayer(base, NODE_LAYER_NAME)) {
-    return [`Map patch: "${patch.map}" has no ${NODE_LAYER_NAME} layer.`];
+    return [
+      t('modValidation.mapPatchWithoutLayer', {
+        map: patch.map,
+        layer: NODE_LAYER_NAME,
+      }),
+    ];
   }
 
   const takenNames = modMapNodeNames(maps);
@@ -89,7 +96,7 @@ function modApplyNewMaps(
 ): void {
   Object.entries(bundle.maps).forEach(([name, data]) => {
     if (maps.has(name)) {
-      errors.push(`${name}: a map with this name exists; use a map patch.`);
+      errors.push(t('modValidation.mapExists', { map: name }));
       return;
     }
 
@@ -99,7 +106,7 @@ function modApplyNewMaps(
     ).find((nodeName) => takenNames.has(nodeName));
 
     if (clash)
-      errors.push(`${name}: node "${clash}" already exists elsewhere.`);
+      errors.push(t('modValidation.mapNodeClash', { map: name, name: clash }));
     else maps.set(name, { name, data });
   });
 }

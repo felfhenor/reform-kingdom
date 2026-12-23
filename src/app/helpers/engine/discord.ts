@@ -9,7 +9,11 @@ import {
 import { activeTownNode, gamePlayView } from '@helpers/engine/ui';
 import { isGlobalEffectActive } from '@helpers/hero/global-effects';
 import { t } from '@helpers/i18n/i18n';
-import { contentNameById, slotDisplayName } from '@helpers/i18n/i18n-content';
+import {
+  contentName,
+  contentNameById,
+  nodeNameText,
+} from '@helpers/i18n/i18n-content';
 import { isStoryScreenPending } from '@helpers/lore/outro';
 import { isTitleCrawlPending } from '@helpers/lore/title-crawl';
 import {
@@ -52,7 +56,7 @@ function discordCombatState(): PresenceActivity | undefined {
   return combat
     ? {
         kind: 'Exploring',
-        name: slotDisplayName(combat.locationName) ?? combat.locationName,
+        name: nodeNameText(combat.locationName),
       }
     : undefined;
 }
@@ -63,8 +67,10 @@ function discordTravelState(): PresenceActivity | undefined {
     return undefined;
   }
 
-  const name = travel.destinationNodeName;
-  return { kind: 'TravelingTo', name: slotDisplayName(name) ?? name };
+  return {
+    kind: 'TravelingTo',
+    name: nodeNameText(travel.destinationNodeName),
+  };
 }
 
 function discordGatherState(): PresenceActivity | undefined {
@@ -73,7 +79,7 @@ function discordGatherState(): PresenceActivity | undefined {
     return undefined;
   }
 
-  return { kind: 'Gathering', name: gathering.nodeName };
+  return { kind: 'Gathering', name: nodeNameText(gathering.nodeName) };
 }
 
 function discordCaravanTraderName(entry: WorldNodeEntry): string | undefined {
@@ -89,7 +95,7 @@ function discordCaravanTraderName(entry: WorldNodeEntry): string | undefined {
 function discordLocationDisplayName(entry: WorldNodeEntry): string {
   return entry.nodeData.type === 'CaravanNode'
     ? caravanBrandName(entry.nodeName)
-    : entry.nodeName;
+    : nodeNameText(entry.nodeName);
 }
 
 function discordTownState(): PresenceActivity | undefined {
@@ -97,7 +103,7 @@ function discordTownState(): PresenceActivity | undefined {
 
   const entry = activeTownNode();
   const town = entry ? worldNodeTown(entry) : undefined;
-  return town ? { kind: 'Visiting', name: town.name } : undefined;
+  return town ? { kind: 'Visiting', name: contentName(town) } : undefined;
 }
 
 function isPartyRecovering(): boolean {
@@ -137,11 +143,17 @@ function discordPartyDetails(): string {
   const heroes = party
     .map((character) => {
       const job = getEntry<JobContent>(character.jobId);
-      return `${job?.name ?? 'Adventurer'} Lv${character.level}`;
+      return t('presence.partyMember', {
+        job: job ? contentName(job) : t('presence.unknownJob'),
+        level: character.level,
+      });
     })
     .join(', ');
 
-  return `${heroes} · Avg. Lv. ${discordPartyAverageLevel()}`;
+  return t('presence.partyDetails', {
+    heroes,
+    level: discordPartyAverageLevel(),
+  });
 }
 
 function discordPartyAverageLevel(): number | undefined {

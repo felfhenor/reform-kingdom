@@ -1,3 +1,4 @@
+import { t } from '@helpers/i18n/i18n';
 import {
   i18nHasForbiddenText,
   i18nIsNameField,
@@ -9,6 +10,7 @@ import type {
   I18nContentTranslations,
   I18nFlatStrings,
   I18nLanguageInfo,
+  I18nLazyText,
   I18nParseResult,
 } from '@interfaces';
 
@@ -30,17 +32,17 @@ export function i18nCanonicalLocale(locale: string): string | undefined {
 
 export function i18nLanguageInfoParse(
   raw: unknown,
-  errors: string[],
+  errors: I18nLazyText[],
 ): I18nLanguageInfo | undefined {
   const data = asRecord(raw) ?? {};
   const locale = i18nCanonicalLocale(String(data['locale'] ?? ''));
   if (!locale) {
-    errors.push('language.yml needs a valid `locale`, e.g. "fr" or "pt-BR".');
+    errors.push(() => t('modValidation.languageLocale'));
     return undefined;
   }
 
   if (!data['languageName']) {
-    errors.push('language.yml needs a `languageName`, e.g. "Français".');
+    errors.push(() => t('modValidation.languageName'));
     return undefined;
   }
 
@@ -50,18 +52,27 @@ export function i18nLanguageInfoParse(
 function i18nTextCheck(
   where: string,
   text: string,
-  errors: string[],
+  errors: I18nLazyText[],
   isName = false,
 ): boolean {
   if (!i18nIsValidTemplate(text)) {
-    errors.push(`${where}: has a broken {{ }} placeholder.`);
+    errors.push(() =>
+      t('modValidation.brokenPlaceholder', { where, braces: '{{ }}' }),
+    );
     return false;
   }
   if (!i18nHasForbiddenText(text, isName)) return true;
-  errors.push(
-    isName
-      ? `${where}: names cannot contain HTML tags, ** or @@.`
-      : `${where}: text cannot contain HTML tags or @@, and ** must come in pairs.`,
+  errors.push(() =>
+    t(
+      isName
+        ? 'modValidation.forbiddenInName'
+        : 'modValidation.forbiddenInText',
+      {
+        where,
+        bold: '**',
+        icon: '@@',
+      },
+    ),
   );
   return false;
 }
@@ -88,7 +99,7 @@ function i18nSourcesParse(raw: unknown): I18nFlatStrings {
 export function i18nFlatten(
   raw: unknown,
   file: string,
-  errors: string[],
+  errors: I18nLazyText[],
   prefix = '',
   out: I18nFlatStrings = {},
 ): I18nFlatStrings {
@@ -102,7 +113,9 @@ export function i18nFlatten(
       i18nFlatten(value, file, errors, path, out);
       return;
     }
-    errors.push(`${file} ${path}: expected text or a group of keys.`);
+    errors.push(() =>
+      t('modValidation.expectedTextOrGroup', { where: `${file} ${path}` }),
+    );
   });
   return out;
 }
@@ -119,7 +132,7 @@ export function i18nPluralKeys(raw: unknown, prefix = ''): string[] {
 function i18nEntryParse(
   where: string,
   raw: unknown,
-  errors: string[],
+  errors: I18nLazyText[],
 ): { fields: I18nContentFields; sources: I18nContentFields } {
   const fields: I18nContentFields = {};
   const sources: I18nContentFields = {};
@@ -129,7 +142,9 @@ function i18nEntryParse(
       return;
     }
     if (typeof value !== 'string') {
-      errors.push(`${where} ${path}: expected text.`);
+      errors.push(() =>
+        t('modValidation.expectedText', { where: `${where} ${path}` }),
+      );
       return;
     }
     const isName = i18nIsNameField(path);
@@ -143,7 +158,7 @@ function i18nEntryParse(
 function i18nContentParse(
   docs: Record<string, unknown>,
   contentTypes: string[],
-  errors: string[],
+  errors: I18nLazyText[],
 ): { content: I18nContentTranslations; sources: I18nContentTranslations } {
   const content: I18nContentTranslations = {};
   const sources: I18nContentTranslations = {};
@@ -151,7 +166,7 @@ function i18nContentParse(
     const type = /^content\/([^/]+)\.ya?ml$/.exec(file)?.[1];
     if (!type) return;
     if (!contentTypes.includes(type)) {
-      errors.push(`${file}: "${type}" is not a content type.`);
+      errors.push(() => t('modValidation.notContentType', { file, type }));
       return;
     }
 
@@ -166,11 +181,13 @@ function i18nContentParse(
   return { content, sources };
 }
 
-function i18nNodesParse(raw: unknown, errors: string[]): I18nFlatStrings {
+function i18nNodesParse(raw: unknown, errors: I18nLazyText[]): I18nFlatStrings {
   const nodes: I18nFlatStrings = {};
   Object.entries(asRecord(raw) ?? {}).forEach(([name, text]) => {
     if (typeof text !== 'string') {
-      errors.push(`nodes.yml "${name}": expected text.`);
+      errors.push(() =>
+        t('modValidation.expectedText', { where: `nodes.yml "${name}"` }),
+      );
       return;
     }
     if (i18nTextCheck(`nodes.yml "${name}"`, text, errors, true)) {
@@ -187,9 +204,9 @@ export function i18nLanguageParse(
   contentTypes: string[],
   given?: I18nLanguageInfo,
 ): I18nParseResult {
-  const errors: string[] = [];
+  const errors: I18nLazyText[] = [];
   if (!given && !('language.yml' in docs))
-    return { errors: ['Missing language.yml.'] };
+    return { errors: [() => t('modValidation.missingLanguageFile')] };
 
   const info = given ?? i18nLanguageInfoParse(docs['language.yml'], errors);
   if (!info) return { errors };

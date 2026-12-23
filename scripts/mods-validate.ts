@@ -59,9 +59,9 @@ const validateTranslations = (
 
 const validate = async (name: string): Promise<string[]> => {
   const parsed = modBundleParse(await modDirFiles(name), io);
-  (parsed.warnings ?? []).forEach((warning) => console.log(`  ~ ${warning}`));
+  (parsed.warnings ?? []).forEach((warning) => console.log(`  ~ ${warning()}`));
   const { bundle, errors } = parsed;
-  if (!bundle || errors.length > 0) return errors;
+  if (!bundle || errors.length > 0) return errors.map((error) => error());
   if (bundle.translations) return validateTranslations(bundle.translations);
   const applyErrors = modsApplyErrors(modsApply([bundle]));
   if (applyErrors.length > 0) return applyErrors;

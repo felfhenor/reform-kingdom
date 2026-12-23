@@ -6,6 +6,7 @@ import {
 } from '@helpers/content/content';
 import { contentTypeList } from '@helpers/content/content-initializers';
 import { contentRefsRewrite } from '@helpers/content/content-refs';
+import { t } from '@helpers/i18n/i18n';
 import type {
   ContentRefResolve,
   ContentType,
@@ -40,7 +41,7 @@ function modResolver(
     const loaded = contentById.get(id);
     const isOwn = Object.values(own[type] ?? {}).includes(id);
     if (!isOwn && loaded?.__type !== type) {
-      errors.push(`"${name}" is not a known ${type}.`);
+      errors.push(t('modValidation.unknownReference', { name, type }));
     }
     return id;
   };
@@ -72,9 +73,11 @@ function modContentValidate(
   const contentById = allContentById();
   Object.entries(content).forEach(([type, entries]) => {
     entries.forEach((entry) => {
-      if (!entry.id) errors.push(`An entry in ${type}/ has no id.`);
+      if (!entry.id) errors.push(t('modValidation.entryWithoutId', { type }));
       else if (!contentById.has(entry.id) && !entry.name) {
-        errors.push(`New ${type} "${entry.id}" has no name.`);
+        errors.push(
+          t('modValidation.entryWithoutName', { type, id: entry.id }),
+        );
       }
     });
   });

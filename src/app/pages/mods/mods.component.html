@@ -218,7 +218,7 @@
                       <span class="type-muted">{{ description }}</span>
                     }
                     @for (problem of row.mod.errors; track $index) {
-                      <span class="type-blocker">{{ problem }}</span>
+                      <span class="type-blocker">{{ problem() }}</span>
                     }
                   </div>
 

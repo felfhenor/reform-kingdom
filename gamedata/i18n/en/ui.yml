@@ -90,6 +90,55 @@ mods:
   notInstalledOrHasErrors: That mod is not installed or has errors.
   downloadFailed: Download failed ({{ status }}).
   modioResponded: mod.io responded {{ status }}.
+modValidation:
+  missingManifest: Missing mod.yml.
+  manifestId: mod.yml needs an `id` of lowercase letters, numbers and dashes.
+  manifestNameVersion: mod.yml needs a `name` and a `version`.
+  couldNotReadMod: 'Could not read mod: {{ error }}'
+  notContentType: '{{ file }}: "{{ type }}" is not a content type.'
+  expectedEntries: '{{ file }}: expected a list of entries.'
+  entryWithoutFields: '{{ file }}: entry {{ entry }} has no fields.'
+  expectedMapObjects: '{{ file }}: expected a list of map objects.'
+  spriteWidth: '{{ file }}: width must be a multiple of {{ size }}.'
+  tilesetNotFound: '{{ file }}: tileset "{{ path }}" not found.'
+  tilesetImageNotFound: '{{ file }}: tileset image "{{ path }}" not found.'
+  skippedOutsideLocale: "{{ file }}: skipped; a mod's translations go in {{ layout }}, like i18n/fr/content/item.yml."
+  skippedEnglish: '{{ file }}: skipped; English comes from the entries.'
+  skippedNotLocale: '{{ file }}: skipped; "{{ folder }}" isn''t a locale folder (like fr or pt-BR).'
+  skippedLanguageFile: "{{ file }}: skipped; the folder's name says which language it is."
+  skippedUiFile: "{{ file }}: skipped; a content mod can't change the game's interface text."
+  unknownReference: '"{{ name }}" is not a known {{ type }}.'
+  entryWithoutId: An entry in {{ type }}/ has no id.
+  entryWithoutName: New {{ type }} "{{ id }}" has no name.
+  duplicateName: '"{{ name }}/{{ id }}" is a duplicate name to "{{ otherId }}". Skipping...'
+  duplicateId: '"{{ name }}/{{ id }}" is a duplicate id to "{{ otherName }}/{{ otherId }}". Skipping...'
+  noInitializer: Content type {{ type }} has no initializer
+  patchWithoutEntry: Patch "{{ id }}" matches no existing entry.
+  patchWrongType: Patch "{{ id }}" is in {{ type }}/ but patches a {{ actualType }}.
+  patchNameTaken: Patch "{{ id }}" renames to "{{ name }}", which is taken.
+  mapObjectWithoutName: a map object has no name.
+  mapNodeTaken: node "{{ name }}" already exists on another map.
+  mapNodeBlocked: node "{{ name }}" is not on a walkable tile.
+  mapPatchWithoutLayer: 'Map patch: "{{ map }}" has no {{ layer }} layer.'
+  mapExists: '{{ map }}: a map with this name exists; use a map patch.'
+  mapNodeClash: '{{ map }}: node "{{ name }}" already exists elsewhere.'
+  unknownBackground: '{{ type }} "{{ name }}": background "{{ background }}" doesn''t exist.'
+  spriteFrames: "{{ file }} is {{ width }}px wide, but it's drawn with {{ frames }} frames, which needs {{ needed }}px."
+  missingLanguageFile: Missing language.yml.
+  languageLocale: language.yml needs a valid `locale`, e.g. "fr" or "pt-BR".
+  languageName: language.yml needs a `languageName`, e.g. "Français".
+  brokenPlaceholder: '{{ where }}: has a broken {{ braces }} placeholder.'
+  forbiddenInName: '{{ where }}: names cannot contain HTML tags, {{ bold }} or {{ icon }}.'
+  forbiddenInText: '{{ where }}: text cannot contain HTML tags or {{ icon }}, and {{ bold }} must come in pairs.'
+  expectedText: '{{ where }}: expected text.'
+  expectedTextOrGroup: '{{ where }}: expected text or a group of keys.'
+  unknownUiKey: '{{ where }}: not a key in the game.'
+  englishChanged: '{{ where }}: the English text has changed since this was translated.'
+  placeholdersDiffer: '{{ where }}: {{ braces }} placeholders differ from English.'
+  notTranslatable: '{{ where }}: not translatable text.'
+  unknownEntry: '{{ where }}: no {{ type }} has this name.'
+  unknownNode: '{{ where }}: no map node has this name.'
+  sourceOnlyLines: '{{ file }}: {{ count }} lines match their _en text but the English has changed, so they show the new English until translated. If your _en holds translated text instead of the English you translated from, put the English back.'
 duration:
   shortHours: '{{ count }}h'
   shortMinutes: '{{ count }}m'
@@ -249,6 +298,9 @@ element:
   generatesCharge: Generates a {{ element }} charge
 presence:
   paused: Paused · {{ text }}
+  partyMember: '{{ job }} Lv{{ level }}'
+  partyDetails: '{{ heroes }} · Avg. Lv. {{ level }}'
+  unknownJob: Adventurer
   MainMenu: In Main Menu
   NewGame: Starting a new game...
   NewAdventure: Starting a grand adventure

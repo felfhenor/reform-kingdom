@@ -102,7 +102,9 @@ describe('modBundleParse', () => {
   });
 
   it('rejects a missing or bad manifest', () => {
-    expect(modBundleParse([], io).errors).toEqual(['Missing mod.yml.']);
+    expect(modBundleParse([], io).errors.map((error) => error())).toEqual([
+      'Missing mod.yml.',
+    ]);
     expect(
       modBundleParse([text('mod.yml', 'id: Bad Id')], io).bundle,
     ).toBeUndefined();
@@ -134,7 +136,9 @@ describe('modBundleParse', () => {
       io,
     );
 
-    expect(errors).toEqual(['content/item/x.yml: entry 2 has no fields.']);
+    expect(errors.map((error) => error())).toEqual([
+      'content/item/x.yml: entry 2 has no fields.',
+    ]);
   });
 
   it('takes node backgrounds at any width', () => {
@@ -155,7 +159,7 @@ describe('modBundleParse', () => {
       [MANIFEST, text('wrap/maps/M.json', '{not json')],
       io,
     );
-    expect(errors[0]).toContain('Could not read mod');
+    expect(errors[0]()).toContain('Could not read mod');
   });
 });
 
@@ -200,7 +204,9 @@ describe('modBundleParse translations', () => {
   it('requires language.yml', () => {
     const { errors } = modBundleParse([I18N_MANIFEST], io);
 
-    expect(errors).toEqual(['i18n: Missing language.yml.']);
+    expect(errors.map((error) => error())).toEqual([
+      'i18n: Missing language.yml.',
+    ]);
   });
 
   it('ignores an i18n folder in a content mod', () => {
@@ -253,7 +259,7 @@ describe('content mod translations', () => {
 
     expect(errors).toEqual([]);
     expect(bundle?.localeTranslations).toEqual({});
-    expect(warnings).toEqual([
+    expect(warnings?.map((warning) => warning())).toEqual([
       expect.stringContaining('i18n/language.yml: skipped'),
       'i18n/content/: skipped; "content" isn\'t a locale folder (like fr or pt-BR).',
       'i18n/pt-br/: skipped; "pt-br" isn\'t a locale folder (like fr or pt-BR).',
@@ -268,7 +274,9 @@ describe('content mod translations', () => {
       io,
     );
 
-    expect(errors).toEqual([expect.stringMatching(/^i18n\/fr: /)]);
+    expect(errors.map((error) => error())).toEqual([
+      expect.stringMatching(/^i18n\/fr: /),
+    ]);
   });
 });
 

@@ -1,9 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { i18nLayersApply } from '@helpers/i18n/i18n';
 import {
   i18nContentFields,
   i18nTiledObjectNames,
 } from '@helpers/i18n/i18n-fields';
-import { i18nLanguageParse, i18nPluralKeys } from '@helpers/i18n/i18n-parse';
+import {
+  i18nFlatten,
+  i18nLanguageParse,
+  i18nPluralKeys,
+} from '@helpers/i18n/i18n-parse';
 import { i18nValidate } from '@helpers/i18n/i18n-validate';
 import type { I18nLanguageData, I18nLanguageInfo } from '@interfaces';
 import { sortBy } from 'es-toolkit/compat';
@@ -66,6 +71,20 @@ const writeKeysFile = (uiDoc: unknown, ui: Record<string, string>) => {
   fs.writeFileSync(KEYS_FILE, body);
 };
 
+// The parser's own errors are translated text, so English has to be readable before anything is parsed.
+const applyEnglishText = (uiDoc: unknown) =>
+  i18nLayersApply([
+    {
+      locale: BASE_LOCALE,
+      languageName: 'English',
+      ui: i18nFlatten(uiDoc, 'ui.yml', []),
+      content: {},
+      nodes: {},
+      sources: {},
+      uiSources: {},
+    },
+  ]);
+
 const parseLanguage = (
   locale: string,
   docs: Record<string, unknown>,
@@ -73,10 +92,12 @@ const parseLanguage = (
 ): I18nLanguageData => {
   const { language, errors } = i18nLanguageParse(docs, contentTypes);
   if (language && language.locale !== locale) {
-    errors.push(`folder name must match its locale "${language.locale}".`);
+    errors.push(
+      () => `folder name must match its locale "${language.locale}".`,
+    );
   }
   if (!language || errors.length > 0) {
-    errors.forEach((error) => console.error(`i18n/${locale}: ${error}`));
+    errors.forEach((error) => console.error(`i18n/${locale}: ${error()}`));
     process.exit(1);
   }
   return language;
@@ -119,6 +140,7 @@ export const buildI18n = async (
     ),
   );
 
+  applyEnglishText(docsByLocale[locales.indexOf(BASE_LOCALE)]?.['ui.yml']);
   const languages = locales.map((locale, i) =>
     parseLanguage(locale, docsByLocale[i], contentTypes),
   );

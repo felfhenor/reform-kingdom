@@ -1,4 +1,5 @@
 import { contentTypeList } from '@helpers/content/content-initializers';
+import { t } from '@helpers/i18n/i18n';
 import {
   modLocaleTranslationsParse,
   modTranslationsParse,
@@ -10,6 +11,7 @@ import {
 } from '@helpers/mod/mod-sprites';
 import { tiledTilesetInline } from '@helpers/pixi/tiled-map-inline';
 import type {
+  I18nLazyText,
   IsContentItem,
   ModBundle,
   ModBundleParseIO,
@@ -46,19 +48,17 @@ export function modFilesNormalize(files: ModFile[]): ModFile[] {
 
 export function modManifestParse(
   raw: unknown,
-  errors: string[],
+  errors: I18nLazyText[],
 ): ModManifest | undefined {
   const data = (raw ?? {}) as Record<string, unknown>;
   const id = String(data['id'] ?? '');
   if (!MOD_ID_PATTERN.test(id)) {
-    errors.push(
-      'mod.yml needs an `id` of lowercase letters, numbers and dashes.',
-    );
+    errors.push(() => t('modValidation.manifestId'));
     return undefined;
   }
 
   if (!data['name'] || data['version'] === undefined) {
-    errors.push('mod.yml needs a `name` and a `version`.');
+    errors.push(() => t('modValidation.manifestNameVersion'));
     return undefined;
   }
 
@@ -80,7 +80,7 @@ function modContentParse(
   files: ModFile[],
   contentTypes: string[],
   io: ModBundleParseIO,
-  errors: string[],
+  errors: I18nLazyText[],
 ): Record<string, IsContentItem[]> {
   const content: Record<string, IsContentItem[]> = {};
   files.forEach((file) => {
@@ -89,13 +89,17 @@ function modContentParse(
 
     const type = match[1];
     if (!contentTypes.includes(type)) {
-      errors.push(`${file.path}: "${type}" is not a content type.`);
+      errors.push(() =>
+        t('modValidation.notContentType', { file: file.path, type }),
+      );
       return;
     }
 
     const entries = modParseData(file, io);
     if (!Array.isArray(entries)) {
-      errors.push(`${file.path}: expected a list of entries.`);
+      errors.push(() =>
+        t('modValidation.expectedEntries', { file: file.path }),
+      );
       return;
     }
 
@@ -103,7 +107,12 @@ function modContentParse(
       if (entry && typeof entry === 'object') {
         (content[type] ??= []).push(entry as IsContentItem);
       } else {
-        errors.push(`${file.path}: entry ${index + 1} has no fields.`);
+        errors.push(() =>
+          t('modValidation.entryWithoutFields', {
+            file: file.path,
+            entry: index + 1,
+          }),
+        );
       }
     });
   });
@@ -122,7 +131,7 @@ export function modPngWidth(file: ModFile): number {
 function modSpritesParse(
   files: ModFile[],
   io: ModBundleParseIO,
-  errors: string[],
+  errors: I18nLazyText[],
 ): ModSprite[] {
   return files.flatMap((file) => {
     const match = /^sprites\/([^/]+)\/([^/]+)\.png$/.exec(file.path);
@@ -131,8 +140,11 @@ function modSpritesParse(
     const width = modPngWidth(file);
     const isGrid = match[1] !== MOD_BACKGROUND_SHEET;
     if (width === 0 || (isGrid && width % MOD_SPRITE_SIZE !== 0)) {
-      errors.push(
-        `${file.path}: width must be a multiple of ${MOD_SPRITE_SIZE}.`,
+      errors.push(() =>
+        t('modValidation.spriteWidth', {
+          file: file.path,
+          size: MOD_SPRITE_SIZE,
+        }),
       );
       return [];
     }
@@ -192,16 +204,20 @@ function modImagePather(
 function modMapTilesetIO(
   files: ModFile[],
   io: ModBundleParseIO,
-  errors: string[],
+  errors: I18nLazyText[],
   mapPath: string,
 ): TiledTilesetInlineIO {
   const byPath = new Map(files.map((file) => [file.path, file]));
   return {
     readTsj: modTsjReader(byPath, io, (path) =>
-      errors.push(`${mapPath}: tileset "${path}" not found.`),
+      errors.push(() =>
+        t('modValidation.tilesetNotFound', { file: mapPath, path }),
+      ),
     ),
     imagePath: modImagePather(byPath, io, (path) =>
-      errors.push(`${mapPath}: tileset image "${path}" not found.`),
+      errors.push(() =>
+        t('modValidation.tilesetImageNotFound', { file: mapPath, path }),
+      ),
     ),
   };
 }
@@ -210,7 +226,7 @@ function modMapParse(
   file: ModFile,
   files: ModFile[],
   io: ModBundleParseIO,
-  errors: string[],
+  errors: I18nLazyText[],
 ): TiledMap | undefined {
   const map = JSON.parse(modFileText(file)) as TiledMap;
   const tilesetIO = modMapTilesetIO(files, io, errors, file.path);
@@ -229,7 +245,7 @@ function modMapParse(
 function modMapsParse(
   files: ModFile[],
   io: ModBundleParseIO,
-  errors: string[],
+  errors: I18nLazyText[],
 ): Record<string, TiledMap> {
   const maps: Record<string, TiledMap> = Object.create(null);
   files.forEach((file) => {
@@ -245,7 +261,7 @@ function modMapsParse(
 function modMapPatchesParse(
   files: ModFile[],
   io: ModBundleParseIO,
-  errors: string[],
+  errors: I18nLazyText[],
 ): ModMapPatch[] {
   return files.flatMap((file) => {
     const map = /^maps\/([^/]+)\.patch\.(ya?ml|json)$/.exec(file.path)?.[1];
@@ -253,7 +269,9 @@ function modMapPatchesParse(
 
     const objects = modParseData(file, io);
     if (!Array.isArray(objects)) {
-      errors.push(`${file.path}: expected a list of map objects.`);
+      errors.push(() =>
+        t('modValidation.expectedMapObjects', { file: file.path }),
+      );
       return [];
     }
 
@@ -266,8 +284,8 @@ function modBundleBuild(
   files: ModFile[],
   contentTypes: string[],
   io: ModBundleParseIO,
-  errors: string[],
-  warnings: string[],
+  errors: I18nLazyText[],
+  warnings: I18nLazyText[],
 ): ModBundle {
   return {
     manifest,
@@ -291,11 +309,12 @@ export function modBundleParse(
   io: ModBundleParseIO,
 ): ModBundleParseResult {
   const contentTypes: string[] = contentTypeList();
-  const errors: string[] = [];
-  const warnings: string[] = [];
+  const errors: I18nLazyText[] = [];
+  const warnings: I18nLazyText[] = [];
   const files = modFilesNormalize(rawFiles);
   const manifestFile = files.find((file) => /^mod\.ya?ml$/.test(file.path));
-  if (!manifestFile) return { errors: ['Missing mod.yml.'] };
+  if (!manifestFile)
+    return { errors: [() => t('modValidation.missingManifest')] };
 
   try {
     const manifest = modManifestParse(modParseData(manifestFile, io), errors);
@@ -311,7 +330,9 @@ export function modBundleParse(
     );
     return { bundle, errors, warnings };
   } catch (err) {
-    errors.push(`Could not read mod: ${(err as Error).message}`);
+    errors.push(() =>
+      t('modValidation.couldNotReadMod', { error: (err as Error).message }),
+    );
     return { errors };
   }
 }

@@ -1,3 +1,4 @@
+import { t } from '@helpers/i18n/i18n';
 import {
   I18N_CONTENT_FIELDS,
   I18N_TYPE_FIELDS,
@@ -11,9 +12,6 @@ import type {
   I18nLanguageData,
   I18nValidateResult,
 } from '@interfaces';
-
-export const I18N_CHANGED_WARNING =
-  'the English text has changed since this was translated.';
 
 export const I18N_PLURAL_FORM = /\.(zero|one|two|few|many|other)$/;
 
@@ -35,17 +33,18 @@ function i18nValidateUi(
   result: I18nValidateResult,
 ): void {
   Object.entries(ui).forEach(([key, text]) => {
+    const where = `ui.yml ${key}`;
     const english = i18nEnglishUiText(key, englishUi);
     if (english === undefined) {
-      result.warnings.push(`ui.yml ${key}: not a key in the game.`);
+      result.warnings.push(t('modValidation.unknownUiKey', { where }));
       return;
     }
     if (uiSources[key] !== undefined && uiSources[key] !== english) {
-      result.warnings.push(`ui.yml ${key}: ${I18N_CHANGED_WARNING}`);
+      result.warnings.push(t('modValidation.englishChanged', { where }));
     }
     if (!i18nPlaceholdersMatch(english, text)) {
       result.errors.push(
-        `ui.yml ${key}: {{ }} placeholders differ from English.`,
+        t('modValidation.placeholdersDiffer', { where, braces: '{{ }}' }),
       );
     }
   });
@@ -65,16 +64,23 @@ function i18nValidateEntry(
     const isField =
       I18N_CONTENT_FIELDS.includes(field) || path === I18N_TYPE_FIELDS[type];
     if (english === undefined || !isField) {
-      result.warnings.push(`${where} ${path}: not translatable text.`);
+      result.warnings.push(
+        t('modValidation.notTranslatable', { where: `${where} ${path}` }),
+      );
       return;
     }
     if (!i18nPlaceholdersMatch(english, text)) {
       result.errors.push(
-        `${where} ${path}: {{ }} placeholders differ from English.`,
+        t('modValidation.placeholdersDiffer', {
+          where: `${where} ${path}`,
+          braces: '{{ }}',
+        }),
       );
     }
     if (sources[path] !== undefined && sources[path] !== english) {
-      result.warnings.push(`${where} ${path}: ${I18N_CHANGED_WARNING}`);
+      result.warnings.push(
+        t('modValidation.englishChanged', { where: `${where} ${path}` }),
+      );
     }
   });
 }
@@ -93,7 +99,7 @@ export function i18nValidate(
       const where = `content/${type}.yml "${name}"`;
       const entry = englishContent(type, name);
       if (!entry) {
-        result.warnings.push(`${where}: no ${type} has this name.`);
+        result.warnings.push(t('modValidation.unknownEntry', { where, type }));
         return;
       }
       const sources = language.sources[type]?.[name] ?? {};
@@ -104,7 +110,9 @@ export function i18nValidate(
   Object.keys(language.nodes)
     .filter((name) => !englishNodes.includes(name))
     .forEach((name) =>
-      result.warnings.push(`nodes.yml "${name}": no map node has this name.`),
+      result.warnings.push(
+        t('modValidation.unknownNode', { where: `nodes.yml "${name}"` }),
+      ),
     );
 
   return result;

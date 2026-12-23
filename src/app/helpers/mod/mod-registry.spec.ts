@@ -1,5 +1,6 @@
 import '@/testing/reset';
 
+import { i18nLayersApply } from '@helpers/i18n/i18n';
 import {
   modGameVersionMismatch,
   modsDedupe,
@@ -7,10 +8,16 @@ import {
   modsRunOutdated,
   setModsInstalled,
 } from '@helpers/mod/mod-registry';
-import type { ModBundle, ModInstalled } from '@interfaces';
-import { describe, expect, it } from 'vitest';
+import type { I18nLazyText, ModBundle, ModInstalled } from '@interfaces';
+import { afterEach, describe, expect, it } from 'vitest';
 
-function mod(key: string, id: string, errors: string[] = []): ModInstalled {
+import { i18nLanguageLayer, i18nResetToEnglish } from '@/testing/i18n';
+
+function mod(
+  key: string,
+  id: string,
+  errors: I18nLazyText[] = [],
+): ModInstalled {
   const manifest = { id, name: id, version: '1', kind: 'content' as const };
   const bundle: ModBundle = {
     manifest,
@@ -23,6 +30,8 @@ function mod(key: string, id: string, errors: string[] = []): ModInstalled {
 }
 
 describe('modsDedupe', () => {
+  afterEach(i18nResetToEnglish);
+
   it('keeps the first copy of an id and flags the rest', () => {
     const [first, second] = modsDedupe([mod('a', 'x'), mod('b', 'x')]);
 
@@ -30,11 +39,20 @@ describe('modsDedupe', () => {
     expect(second.bundle).toBeUndefined();
     expect(second.errors).toHaveLength(1);
   });
+
+  it('shows its error in a language applied after the mods load', () => {
+    const [, second] = modsDedupe([mod('a', 'x'), mod('b', 'x')]);
+    i18nLayersApply([
+      i18nLanguageLayer({ ui: { 'mods.duplicateId': 'Doublon : {{ id }}' } }),
+    ]);
+
+    expect(second.errors[0]()).toBe('Doublon : x');
+  });
 });
 
 describe('modsFindBundles', () => {
   it('treats mods with errors as missing', () => {
-    setModsInstalled([mod('a', 'ok'), mod('b', 'broken', ['bad'])]);
+    setModsInstalled([mod('a', 'ok'), mod('b', 'broken', [() => 'bad'])]);
     const ref = { name: '', version: '1', kind: 'content' as const };
 
     const { bundles, missing } = modsFindBundles([
@@ -50,7 +68,7 @@ describe('modsFindBundles', () => {
 
 describe('modsRunOutdated', () => {
   it('flags a run mod only when a usable install has another version', () => {
-    setModsInstalled([mod('a', 'ok'), mod('b', 'broken', ['bad'])]);
+    setModsInstalled([mod('a', 'ok'), mod('b', 'broken', [() => 'bad'])]);
     const ref = { name: '', kind: 'content' as const };
 
     expect(modsRunOutdated([{ ...ref, id: 'ok', version: '1' }])).toBe(false);

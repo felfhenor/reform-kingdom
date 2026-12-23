@@ -1,8 +1,5 @@
-import {
-  I18N_CHANGED_WARNING,
-  I18N_PLURAL_FORM,
-  i18nValidate,
-} from '@helpers/i18n/i18n-validate';
+import { t } from '@helpers/i18n/i18n';
+import { I18N_PLURAL_FORM, i18nValidate } from '@helpers/i18n/i18n-validate';
 import type {
   I18nCoverageLine,
   I18nCoverageReport,
@@ -56,9 +53,8 @@ function i18nCoverageSort(
 function i18nCoverageSourceProblems(report: I18nCoverageReport): string[] {
   return Object.entries(report.files)
     .filter(([, counts]) => counts.sourceOnly > 0)
-    .map(
-      ([file, counts]) =>
-        `${file}: ${counts.sourceOnly} lines match their _en text but the English has changed, so they show the new English until translated. If your _en holds translated text instead of the English you translated from, put the English back.`,
+    .map(([file, counts]) =>
+      t('modValidation.sourceOnlyLines', { file, count: counts.sourceOnly }),
     );
 }
 
@@ -104,22 +100,19 @@ function i18nCoverageNodes(
   });
 }
 
-// Changed English gets its own list with the old text, so the validator's copy of it is dropped.
+// Changed English gets its own list with the old text, so the validator isn't given the old text to compare.
 function i18nCoverageProblems(
   language: I18nLanguageData,
   english: I18nEnglishSnapshot,
   englishContent: I18nEnglishContentLookup,
 ): string[] {
   const { errors, warnings } = i18nValidate(
-    language,
+    { ...language, sources: {}, uiSources: {} },
     english.ui,
     englishContent,
     english.nodes,
   );
-  return [
-    ...errors,
-    ...warnings.filter((warning) => !warning.endsWith(I18N_CHANGED_WARNING)),
-  ];
+  return [...errors, ...warnings];
 }
 
 export function i18nCoverage(

@@ -2,6 +2,9 @@ import type { FFI18nParams } from '@felfhenor/ui/core';
 
 export type I18nParams = FFI18nParams;
 
+// Rendered on read, for text made before the player's language is applied.
+export type I18nLazyText = () => string;
+
 export type I18nListType = 'and' | 'or';
 
 export type I18nDateStyle = 'date' | 'dateTime';
@@ -55,7 +58,7 @@ export type I18nLanguageData = I18nLanguageInfo & {
 
 export type I18nParseResult = {
   language?: I18nLanguageData;
-  errors: string[];
+  errors: I18nLazyText[];
 };
 
 export type I18nValidateResult = {

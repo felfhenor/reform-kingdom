@@ -51,7 +51,7 @@ async function modLoadSafely(
       source,
       key,
       modioId,
-      errors: [t('mods.couldNotRead', { error: String(e) })],
+      errors: [() => t('mods.couldNotRead', { error: String(e) })],
     };
   }
 }

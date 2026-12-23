@@ -72,7 +72,7 @@ export function modsDedupe(mods: ModInstalled[]): ModInstalled[] {
     return {
       ...mod,
       bundle: undefined,
-      errors: [...mod.errors, t('mods.duplicateId', { id })],
+      errors: [...mod.errors, () => t('mods.duplicateId', { id })],
     };
   });
 }

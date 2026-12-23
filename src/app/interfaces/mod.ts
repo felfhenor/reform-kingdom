@@ -1,5 +1,5 @@
 import type { FFSpriteFrame } from '@felfhenor/ui/core';
-import type { I18nLanguageData } from '@interfaces/i18n';
+import type { I18nLanguageData, I18nLazyText } from '@interfaces/i18n';
 import type { IsContentItem } from '@interfaces/identifiable';
 import type { GameState } from '@interfaces/state-game';
 import type {
@@ -60,9 +60,9 @@ export type ModBundle = {
 
 export type ModBundleParseResult = {
   bundle?: ModBundle;
-  errors: string[];
+  errors: I18nLazyText[];
   // Files the game skips; the mod still loads.
-  warnings?: string[];
+  warnings?: I18nLazyText[];
 };
 
 export type ModBundleParseIO = {
@@ -108,7 +108,7 @@ export type ModInstalled = {
   source: ModSource;
   manifest?: ModManifest;
   bundle?: ModBundle;
-  errors: string[];
+  errors: I18nLazyText[];
   key: string;
   modioId?: number;
   logoUrl?: string;

@@ -4,6 +4,7 @@ import {
   ensureContent,
   hasContentInitializer,
 } from '@helpers/content/content-initializers';
+import { t } from '@helpers/i18n/i18n';
 import type {
   AtlasedImage,
   ContentType,
@@ -67,7 +68,11 @@ export function unfurlContent(
 
       if (idsByNameAssets.has(entry.name)) {
         onWarn?.(
-          `"${entry.name}/${entry.id}" is a duplicate name to "${idsByNameAssets.get(entry.name)}". Skipping...`,
+          t('modValidation.duplicateName', {
+            name: entry.name,
+            id: entry.id,
+            otherId: idsByNameAssets.get(entry.name),
+          }),
         );
         return;
       }
@@ -75,13 +80,18 @@ export function unfurlContent(
       const dupe = entriesByIdAssets.get(entry.id);
       if (dupe) {
         onWarn?.(
-          `"${entry.name}/${entry.id}" is a duplicate id to "${dupe.name}/${dupe.id}". Skipping...`,
+          t('modValidation.duplicateId', {
+            name: entry.name,
+            id: entry.id,
+            otherName: dupe.name,
+            otherId: dupe.id,
+          }),
         );
         return;
       }
 
       if (!hasContentInitializer(entry)) {
-        onWarn?.(`Content type ${entry.__type} has no initializer`);
+        onWarn?.(t('modValidation.noInitializer', { type: entry.__type }));
         return;
       }
 
@@ -151,16 +161,23 @@ export function contentPatch(
   type: ContentType,
 ): string | undefined {
   const base = allContentById().get(patch.id);
-  if (!base) return `Patch "${patch.id}" matches no existing entry.`;
+  if (!base) return t('modValidation.patchWithoutEntry', { id: patch.id });
   if (base.__type !== type) {
-    return `Patch "${patch.id}" is in ${type}/ but patches a ${base.__type}.`;
+    return t('modValidation.patchWrongType', {
+      id: patch.id,
+      type,
+      actualType: base.__type,
+    });
   }
 
   const patched = contentPatchMerge(base, patch);
   const idsByName = new Map(allIdsByName());
   const nameOwner = idsByName.get(patched.name);
   if (nameOwner && nameOwner !== patched.id) {
-    return `Patch "${patch.id}" renames to "${patched.name}", which is taken.`;
+    return t('modValidation.patchNameTaken', {
+      id: patch.id,
+      name: patched.name,
+    });
   }
 
   idsByName.delete(base.name);

@@ -2,6 +2,13 @@ import { MOD_MAX_UNPACKED_BYTES } from '@helpers/config';
 import { t } from '@helpers/i18n/i18n';
 import type { ModFile } from '@interfaces';
 
+// A getter, since a mod can fail to load before the player's language is applied.
+class ModTooLargeError extends Error {
+  override get message(): string {
+    return t('mods.tooLarge');
+  }
+}
+
 // Lazy so the zip library only downloads for players who use mods.
 export async function modZipFiles(data: Blob): Promise<ModFile[]> {
   const { BlobReader, Uint8ArrayWriter, ZipReader } =
@@ -12,7 +19,7 @@ export async function modZipFiles(data: Blob): Promise<ModFile[]> {
   class CappedWriter extends Uint8ArrayWriter {
     override async writeUint8Array(array: Uint8Array): Promise<void> {
       remaining -= array.length;
-      if (remaining < 0) throw new Error(t('mods.tooLarge'));
+      if (remaining < 0) throw new ModTooLargeError();
       return super.writeUint8Array(array);
     }
   }

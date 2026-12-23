@@ -62,14 +62,20 @@ export async function i18nCoverageCheckZip(
       return {
         errors:
           parsed.errors.length > 0
-            ? parsed.errors
+            ? parsed.errors.map((error) => error())
             : [t('mods.notATranslation')],
       };
     }
     const english = i18nEnglishSnapshot();
     const report = i18nCoverage(language, english, i18nEnglishEntry);
     return {
-      report: { ...report, problems: [...parsed.errors, ...report.problems] },
+      report: {
+        ...report,
+        problems: [
+          ...parsed.errors.map((error) => error()),
+          ...report.problems,
+        ],
+      },
       errors: [],
     };
   } catch (e) {

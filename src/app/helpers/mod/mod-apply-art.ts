@@ -1,4 +1,5 @@
 import { getEntriesByType } from '@helpers/content/content';
+import { t } from '@helpers/i18n/i18n';
 import {
   MOD_BACKGROUND_SHEET,
   MOD_SPRITE_SIZE,
@@ -23,7 +24,11 @@ function modBackgroundErrors(bundle: ModBundle, known: Set<string>): string[] {
       const background = (entry as { background?: unknown }).background;
       if (typeof background !== 'string' || known.has(background)) return [];
       return [
-        `${type} "${entry.name ?? entry.id}": background "${background}" doesn't exist.`,
+        t('modValidation.unknownBackground', {
+          type,
+          name: entry.name ?? entry.id,
+          background,
+        }),
       ];
     }),
   );
@@ -41,7 +46,12 @@ function modFramesErrors(art: ModSprite): string[] {
     return [];
   }
   return [
-    `sprites/${art.sheet}/${art.sprite}.png is ${art.width}px wide, but it's drawn with ${frames} frames, which needs ${frames * MOD_SPRITE_SIZE}px.`,
+    t('modValidation.spriteFrames', {
+      file: `sprites/${art.sheet}/${art.sprite}.png`,
+      width: art.width,
+      frames,
+      needed: frames * MOD_SPRITE_SIZE,
+    }),
   ];
 }
 

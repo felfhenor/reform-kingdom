@@ -40,12 +40,13 @@ export async function modsImportZip(
     const parsed = await modLoadFiles('local', 'import', files, modioId);
     const isRefused =
       isDemoBuild() && !!parsed.manifest && parsed.manifest.kind !== 'i18n';
+    const parseErrors = parsed.errors.map((error) => error());
     const errors =
       parsed.bundle && !isRefused
-        ? [...parsed.errors, ...modImportApplyErrors(parsed.bundle)]
-        : parsed.errors;
+        ? [...parseErrors, ...modImportApplyErrors(parsed.bundle)]
+        : parseErrors;
     modsRevokeUnused([parsed]);
-    if (!parsed.manifest) return parsed.errors;
+    if (!parsed.manifest) return parseErrors;
     if (isRefused) return [t('mods.languageOnly')];
     if (errors.length > 0) return errors;
 

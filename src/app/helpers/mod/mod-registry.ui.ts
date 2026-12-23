@@ -14,7 +14,7 @@ export function modsDemoRestrict(mods: ModInstalled[]): ModInstalled[] {
       : {
           ...mod,
           bundle: undefined,
-          errors: [...mod.errors, t('mods.languageOnly')],
+          errors: [...mod.errors, () => t('mods.languageOnly')],
         },
   );
 }

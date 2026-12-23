@@ -3,13 +3,16 @@ import {
   i18nLanguageParse,
   i18nPluralKeys,
 } from '@helpers/i18n/i18n-parse';
+import type { I18nLazyText } from '@interfaces';
 import { describe, expect, it } from 'vitest';
 
 const LANGUAGE = { locale: 'fr', languageName: 'Français' };
 
 describe('i18nLanguageParse', () => {
   it('needs language.yml', () => {
-    expect(i18nLanguageParse({}, []).errors).toEqual(['Missing language.yml.']);
+    expect(i18nLanguageParse({}, []).errors.map((error) => error())).toEqual([
+      'Missing language.yml.',
+    ]);
   });
 
   it('rejects a malformed locale and canonicalizes a valid one', () => {
@@ -119,13 +122,15 @@ describe('i18nLanguageParse', () => {
       ['skill'],
     );
 
-    expect(errors).toEqual(['content/nope.yml: "nope" is not a content type.']);
+    expect(errors.map((error) => error())).toEqual([
+      'content/nope.yml: "nope" is not a content type.',
+    ]);
   });
 });
 
 describe('i18nFlatten', () => {
   it('turns nesting and plural blocks into dotted keys', () => {
-    const errors: string[] = [];
+    const errors: I18nLazyText[] = [];
     expect(
       i18nFlatten(
         { a: { b: 'x', items: { one: '1 item', other: 'items' } } },
