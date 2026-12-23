@@ -89,6 +89,13 @@ export function i18nNumber(value: number): string {
   return value.toLocaleString(_i18nLocale());
 }
 
+export function i18nNumberSymbols(): { decimal: string; group: string } {
+  const parts = new Intl.NumberFormat(_i18nLocale()).formatToParts(1234567.8);
+  const symbol = (type: Intl.NumberFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value;
+  return { decimal: symbol('decimal') ?? '.', group: symbol('group') ?? ',' };
+}
+
 export function tPlural(
   key: I18nPluralKey,
   count: number,

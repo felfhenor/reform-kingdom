@@ -1,9 +1,19 @@
+import { registerLocaleData } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
+import localeEn from '@angular/common/locales/en';
 import type { WritableSignal } from '@angular/core';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import {
+  computed,
+  effect,
+  inject,
+  Injectable,
+  ɵLocaleDataIndex as LocaleDataIndex,
+  signal,
+} from '@angular/core';
 import { ffInjectTooltipLoader } from '@felfhenor/ui';
 import { LOADING_PRELOAD_FONTS, LOADING_PRELOAD_IMAGES } from '@helpers/config';
 import { contentSnapshotBase, unfurlContent } from '@helpers/content/content';
+import { i18nNumberSymbols } from '@helpers/i18n/i18n';
 import {
   I18N_BASE_LOCALE,
   languageChoice,
@@ -77,6 +87,18 @@ export class ContentService {
       this.hasLoadedAtlases() &&
       this.hasLoadedMaps(),
   );
+
+  // The number pipe stays on en-US data (other locales would need theirs bundled) with the game language's separators.
+  constructor() {
+    effect(() => {
+      const { decimal, group } = i18nNumberSymbols();
+      const data = [...localeEn];
+      const symbols = [...(data[LocaleDataIndex.NumberSymbols] as string[])];
+      symbols.splice(0, 2, decimal, group);
+      data[LocaleDataIndex.NumberSymbols] = symbols;
+      registerLocaleData(data, 'en-US');
+    });
+  }
 
   async init() {
     // Every content URL is versioned; building them before the version lands makes the preloads miss what's displayed later.

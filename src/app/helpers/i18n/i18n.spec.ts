@@ -4,6 +4,7 @@ import {
   i18nLayersApply,
   i18nLocale,
   i18nNumber,
+  i18nNumberSymbols,
   t,
   tPlural,
 } from '@helpers/i18n/i18n';
@@ -92,6 +93,17 @@ describe('i18nNumber', () => {
     i18nLayersApply([i18nLanguageLayer({ locale: 'de' })]);
 
     expect(i18nNumber(1234567.5)).toBe('1.234.567,5');
+  });
+});
+
+describe('i18nNumberSymbols', () => {
+  it.each([
+    ['English', { locale: 'en', expected: { decimal: '.', group: ',' } }],
+    ['German', { locale: 'de', expected: { decimal: ',', group: '.' } }],
+  ])('%s', (_title, { locale, expected }) => {
+    i18nLayersApply([i18nLanguageLayer({ locale })]);
+
+    expect(i18nNumberSymbols()).toEqual(expected);
   });
 });
 
