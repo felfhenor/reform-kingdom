@@ -26,6 +26,19 @@ describe('achievementsMoment', () => {
     expect(legacy().achievements?.[trade.id]?.runId).toBe(gameId);
   });
 
+  it('unlocks nothing in a save with gameplay mods', () => {
+    seedContent([trade]);
+    seedGamestate((state) => {
+      state.meta.mods = [
+        { id: 'mod', name: 'Mod', version: '1.0.0', kind: 'content' },
+      ];
+    });
+
+    achievementsMoment('CaravanTrade');
+
+    expect(legacy().achievements?.[trade.id]).toBeUndefined();
+  });
+
   it('leaves achievements waiting on other conditions alone', () => {
     const level = ensureAchievement({
       id: 'level' as AchievementId,
