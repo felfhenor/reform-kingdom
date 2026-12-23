@@ -61,8 +61,8 @@ import {
   trainerVisitOpen,
   worldMapView,
 } from '@helpers/engine/ui';
-import { canPartyTravel, travelStart } from '@helpers/hero/travel';
-import { travelCanStartTo } from '@helpers/hero/travel.ui';
+import { travelStart } from '@helpers/hero/travel';
+import { travelBlockedReason } from '@helpers/hero/travel.ui';
 import { travelTicksRemaining } from '@helpers/hero/travel-progress';
 import { t } from '@helpers/i18n/i18n';
 import { contentName, nodeNameText } from '@helpers/i18n/i18n-content';
@@ -84,7 +84,6 @@ import {
   worldNodeCaravanVisitedTraderName,
 } from '@helpers/world-node/world-node-caravan.ui';
 import { worldNodeDescription } from '@helpers/world-node/world-node-content.ui';
-import { worldNodeExploreRandomIsAvailable } from '@helpers/world-node/world-node-encounter';
 import { worldNodeGatherMaterialIds } from '@helpers/world-node/world-node-gathering-discovery';
 import { worldNodeLevel } from '@helpers/world-node/world-node-level';
 import { worldNodeOutpostLevel } from '@helpers/world-node/world-node-outpost';
@@ -365,21 +364,9 @@ export class PanelMapNodeComponent {
       this.travelPath()?.length === 0 && this.travelState().status === 'Idle',
   );
 
-  public canReExplore = computed(() => {
+  public travelBlocked = computed(() => {
     const entry = this.node();
-    if (!entry || !this.isAtNode() || !canPartyTravel()) return false;
-
-    if (worldNodeEncounter(entry)) return true;
-
-    return (
-      !!worldNodeEncounterRandom(entry) &&
-      worldNodeExploreRandomIsAvailable(entry)
-    );
-  });
-
-  public canTravelHere = computed(() => {
-    const entry = this.node();
-    return entry ? travelCanStartTo(entry) : false;
+    return entry ? travelBlockedReason(entry) : undefined;
   });
 
   public viewArrival = computed(() => {

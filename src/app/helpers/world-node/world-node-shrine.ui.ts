@@ -32,13 +32,19 @@ import type {
   ShrineLevel,
 } from '@interfaces';
 
+export function shrinePrayBlockedReason(nodeName: string): string | undefined {
+  if (!isPartyAtNode(nodeName)) return t('travel.notHere');
+  return shrinePrayerCooldownRemaining() > 0
+    ? t('worldNodeShrine.prayedRecently')
+    : undefined;
+}
+
 // Every isShrineBuff effect is removed first (not just this shrine's), so re-praying refreshes rather than duplicates.
 // Awaited and re-checked in the update so a double-click inside the deferral can't pray twice.
 export async function shrinePray(nodeName: string): Promise<boolean> {
   const node = worldNodeByName(nodeName);
   const shrine = node ? worldNodeShrine(node) : undefined;
-  if (!shrine || !isPartyAtNode(nodeName)) return false;
-  if (shrinePrayerCooldownRemaining() > 0) return false;
+  if (!shrine || shrinePrayBlockedReason(nodeName)) return false;
 
   const tier = worldNodeShrineCurrentTier(shrine, nodeName);
   if (!tier) return false;

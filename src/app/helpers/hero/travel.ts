@@ -22,12 +22,10 @@ import {
   mapNodeAutoShowOnArrival,
 } from '@helpers/engine/ui';
 import { happeningAtSlot } from '@helpers/happening/happening-slot';
-import {
-  addGlobalEffect,
-  isGlobalEffectActive,
-} from '@helpers/hero/global-effects';
+import { addGlobalEffect } from '@helpers/hero/global-effects';
 import { regionBuffsSync } from '@helpers/hero/region-buffs';
 import { travelReportBlocked } from '@helpers/hero/travel-blocked';
+import { travelPartyBlockedReason } from '@helpers/hero/travel-party-blocked';
 import {
   travelStepUnitsCost,
   travelTicksRemaining,
@@ -43,7 +41,6 @@ import { travelRouteTo } from '@helpers/pathfinding/pathfinding-travel';
 import {
   globalEffectSumsState,
   updateGamestate,
-  worldCombatState,
   worldCurrentLocationState,
   worldTravelState,
 } from '@helpers/state-game';
@@ -92,14 +89,8 @@ export function travelEtaSecondsTo(nodeName: string): number | undefined {
   );
 }
 
-// Deaths Door/Healing/active combat are the only true blockers - being mid-Travel is not,
-// so the party can redirect to a new destination without arriving first.
 export function canPartyTravel(): boolean {
-  return (
-    !isGlobalEffectActive('Deaths Door' as GlobalEffectId) &&
-    !isGlobalEffectActive('Healing' as GlobalEffectId) &&
-    !worldCombatState()
-  );
+  return travelPartyBlockedReason() === undefined;
 }
 
 // Settles the party as arrived without moving - used when a redirect targets the tile they're already on.

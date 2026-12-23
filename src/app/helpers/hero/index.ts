@@ -38,5 +38,6 @@ export * from './travel';
 export * from './travel-blocked';
 export * from './travel-cost';
 export * from './travel-cost-base';
+export * from './travel-party-blocked';
 export * from './travel-progress';
 export * from './travel.ui';

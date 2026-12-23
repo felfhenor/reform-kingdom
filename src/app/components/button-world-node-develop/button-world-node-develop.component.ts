@@ -9,14 +9,15 @@ import type { FFGamepadAction } from '@felfhenor/ui';
 import { FFButtonComponent } from '@felfhenor/ui';
 import { formatDuration } from '@helpers/engine/timer';
 import { i18nLabels } from '@helpers/i18n/i18n';
-import { isPartyAtNode } from '@helpers/world';
-import { worldNodeCanAffordCost } from '@helpers/world-node/world-node-cost';
 import {
   worldNodeDevelopmentIsMaxLevel,
   worldNodeDevelopmentLevelUpCost,
   worldNodeDevelopmentTime,
 } from '@helpers/world-node/world-node-development';
-import { worldNodeDevelopStart } from '@helpers/world-node/world-node-development.ui';
+import {
+  worldNodeDevelopBlockedReason,
+  worldNodeDevelopStart,
+} from '@helpers/world-node/world-node-development.ui';
 import {
   worldNodeDevelopable,
   worldNodeDevelopmentLevel,
@@ -76,12 +77,15 @@ export class ButtonWorldNodeDevelopComponent {
     worldNodeDevelopmentTimerText(this.entry().nodeName),
   );
 
+  public blockedReason = computed(() =>
+    worldNodeDevelopBlockedReason(this.entry().nodeName, this.cost()),
+  );
+
   public canDevelop = computed(
     () =>
       !this.isMaxLevel() &&
       this.remainingText() === undefined &&
-      isPartyAtNode(this.entry().nodeName) &&
-      worldNodeCanAffordCost(this.cost()),
+      this.blockedReason() === undefined,
   );
 
   public develop(): void {

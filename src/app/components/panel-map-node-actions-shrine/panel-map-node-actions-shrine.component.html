@@ -9,29 +9,28 @@
   @if (buff) {
     <app-tooltip-global-effect #buffTooltip [effect]="buff" />
 
-    <!-- Tooltip sits on a wrapper: a disabled button fires no hover events. -->
-    <span class="flex flex-col" [tp]="buffTooltip.template()">
-      <button
-        type="button"
-        class="btn btn-sm btn-neutral"
-        [disabled]="!canPray()"
-        (click)="doPray()"
-        ffButton="ui-success"
-        ffPadAction="context"
-        [ffPadLabel]="'panelMapNodeActionsShrine.pray' | t"
-      >
-        {{ 'panelMapNodeActionsShrine.prayFor' | t }}
-        <ff-atlas-image
-          class="zoom-inline"
-          spritesheet="globaleffect"
-          [assetName]="buff.sprite"
-        />
-        {{ buff | contentName }}
-        @if (cooldownLabel(); as label) {
-          ({{ label }})
-        }
-      </button>
-    </span>
+    <button
+      type="button"
+      class="btn btn-sm btn-neutral"
+      [disabled]="!!prayBlocked()"
+      [ffTooltip]="buffTooltip.template()"
+      [ffTooltipDisabled]="prayBlocked()"
+      (click)="doPray()"
+      ffButton="ui-success"
+      ffPadAction="context"
+      [ffPadLabel]="'panelMapNodeActionsShrine.pray' | t"
+    >
+      {{ 'panelMapNodeActionsShrine.prayFor' | t }}
+      <ff-atlas-image
+        class="zoom-inline"
+        spritesheet="globaleffect"
+        [assetName]="buff.sprite"
+      />
+      {{ buff | contentName }}
+      @if (cooldownLabel(); as label) {
+        ({{ label }})
+      }
+    </button>
   } @else {
     <button type="button" class="btn btn-sm btn-neutral" [disabled]="true">
       {{ 'panelMapNodeActionsShrine.developToPrayHere' | t }}

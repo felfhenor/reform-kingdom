@@ -7,11 +7,23 @@ import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import { isPartyAtNode } from '@helpers/world';
+import { worldNodeCanAffordCost } from '@helpers/world-node/world-node-cost';
 import {
   worldNodeDevelopable,
   worldNodeDevelopmentBegin,
 } from '@helpers/world-node/world-node-development-state';
+import type { CostItem } from '@interfaces';
 import { WORLD_NODE_TYPE_BY_CONTENT_TYPE } from '@interfaces';
+
+export function worldNodeDevelopBlockedReason(
+  nodeName: string,
+  costs: CostItem[],
+): string | undefined {
+  if (!isPartyAtNode(nodeName)) return t('travel.notHere');
+  return worldNodeCanAffordCost(costs)
+    ? undefined
+    : t('worldNodeDevelopment.notEnoughMaterials');
+}
 
 // Re-validated inside the callback so a double-click can't pay twice.
 export async function worldNodeDevelopStart(

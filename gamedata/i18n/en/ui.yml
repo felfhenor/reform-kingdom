@@ -1201,6 +1201,7 @@ panelMapNodeActionsExchange:
   open: Open
 panelMapNodeActionsExplore:
   exploreAgain: Explore Again
+  noMonstersRemain: No monsters remain here.
 panelMapNodeActionsOutpost:
   whileThisIsYour: While this is your home, Deaths Door and Healing are {{ reduction }}% shorter.
   eachDevelopmentAfterBuilding: Each development after building shortens Deaths Door and Healing by {{ reductionPerLevelPercent }}% while this is your home. When this outpost is fully developed, it will also function as a teleport hub to other fully developed outposts.
@@ -2080,6 +2081,15 @@ travel:
   thePathIsBlocked: The way to {{ destinationNodeName }} is blocked by {{ blockedBy }}.
   thePartyChangedCourse: The party changed course for {{ destinationNodeName }}.
   thePartyLeftFor: The party left for {{ destinationNodeName }}.
+  noRoute: There is no route from here.
+  gateClosed: This gate remains closed until all of its memories are found.
+  alreadyHere: The party is already here.
+  alreadyOnTheWay: The party is already on the way.
+  notHere: The party is not here.
+  inCombat: The party is in combat.
+  atDeathsDoor: The party is at Deaths Door.
+  healing: The party is healing.
+  heroesNeedLevel: Every hero must be at least Lv. {{ level }} to gather here.
   awaitsRevival: The fallen party awaits revival.
   awaitsRecall: The fallen party awaits recall home.
   pathingErrorRecalled: 'Pathing error: no route to {{ destinationNodeName }} could be found from {{ mapName }} ({{ x }}, {{ y }}). The party was recalled to the kingdom.'
@@ -2213,6 +2223,7 @@ worldNodeDiscovery:
 worldNodeOutpost:
   thePartyTeleportedFrom: The party teleported from {{ nodeName }} to {{ nodeName2 }}.
 worldNodeShrine:
+  prayedRecently: The party has prayed too recently.
   thePartyHasPrayed: The party has prayed at **{{ name }}**, gaining **{{ name2 }}**.
 worldNodes:
   youDiscovered: You discovered **{{ nodeName }}**!
@@ -2518,6 +2529,7 @@ worldNodeDevelopmentTick:
   hasBeenDevelopedTo: '{{ name }} has been developed to +{{ level }}.'
   developmentFinished: Development Finished
 worldNodeDevelopment:
+  notEnoughMaterials: Not enough materials.
   thePartyHasBegun: The party has begun building **{{ name }}**.
   thePartyHasBegun2: The party has begun developing **{{ name }}** to +{{ targetLevel }}.
 worldNodeStatus:

@@ -30,6 +30,7 @@
       type="button"
       class="btn btn-sm btn-primary"
       [disabled]="!canOpenTeleport()"
+      [ffTooltipDisabled]="'travel.notHere' | t"
       (click)="teleport.emit()"
       ffButton="ui-click"
       ffPadAction="context"
@@ -54,6 +55,9 @@
     type="button"
     class="btn btn-sm btn-neutral"
     [disabled]="!canSetHome()"
+    [ffTooltipDisabled]="
+      isHome() || !built ? undefined : ('travel.notHere' | t)
+    "
     (click)="setHome.emit()"
     ffButton="ui-success"
     ffPadAction="details"

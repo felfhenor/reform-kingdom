@@ -4,10 +4,13 @@ import {
   monstersFromFights,
 } from '@helpers/combat/monster';
 import { encounterRandomState } from '@helpers/encounter/encounter-random';
+import { travelPartyBlockedReason } from '@helpers/hero/travel-party-blocked';
+import { t } from '@helpers/i18n/i18n';
 import { worldCombatState } from '@helpers/state-game';
 import {
   worldNodeEncounterCount,
   worldNodeExploreRandomFights,
+  worldNodeExploreRandomIsAvailable,
 } from '@helpers/world-node/world-node-encounter';
 import {
   worldNodeEncounter,
@@ -61,6 +64,15 @@ export function worldNodeExploreRandomIsCompleted(
   if (!content) return false;
 
   return !!encounterRandomState(content.id)?.completedThisCycle;
+}
+
+export function worldNodeReExploreBlockedReason(
+  entry: WorldNodeEntry,
+): string | undefined {
+  return worldNodeEncounterRandom(entry) &&
+    !worldNodeExploreRandomIsAvailable(entry)
+    ? t('panelMapNodeActionsExplore.noMonstersRemain')
+    : travelPartyBlockedReason();
 }
 
 export function worldNodeMonsters(entry: WorldNodeEntry): MonsterContent[] {

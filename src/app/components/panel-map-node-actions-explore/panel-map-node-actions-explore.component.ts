@@ -6,9 +6,7 @@ import {
   output,
 } from '@angular/core';
 import { FFButtonComponent } from '@felfhenor/ui';
-import { worldCombatState } from '@helpers/state-game';
-import { worldNodeExploreRandomIsAvailable } from '@helpers/world-node/world-node-encounter';
-import { worldNodeEncounterRandom } from '@helpers/world-node/world-nodes';
+import { worldNodeReExploreBlockedReason } from '@helpers/world-node/world-node-encounter.ui';
 import type { WorldNodeEntry } from '@interfaces';
 import { TPipe } from '@pipes/t.pipe';
 
@@ -21,17 +19,10 @@ import { TPipe } from '@pipes/t.pipe';
 })
 export class PanelMapNodeActionsExploreComponent {
   public entry = input.required<WorldNodeEntry>();
-  public canReExplore = input.required<boolean>();
 
   public reExplore = output<void>();
 
-  public isExploreRandomCleared = computed(() => {
-    const entry = this.entry();
-    return (
-      !!worldNodeEncounterRandom(entry) &&
-      !worldNodeExploreRandomIsAvailable(entry)
-    );
-  });
-
-  public isInCombat = computed(() => !!worldCombatState());
+  public blockedReason = computed(() =>
+    worldNodeReExploreBlockedReason(this.entry()),
+  );
 }

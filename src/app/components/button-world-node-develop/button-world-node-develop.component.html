@@ -4,6 +4,7 @@
   type="button"
   class="btn btn-sm btn-primary tabular-nums"
   [disabled]="!canDevelop()"
+  [ffTooltipDisabled]="isMaxLevel() || remaining ? undefined : blockedReason()"
   (click)="develop()"
   ffButton="ui-click"
   [ffPadAction]="padAction()"
