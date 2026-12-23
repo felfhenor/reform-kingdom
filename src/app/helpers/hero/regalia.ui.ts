@@ -14,12 +14,15 @@ import { canModifyEquipment } from '@helpers/item/equipment';
 import { rngUuid } from '@helpers/rng';
 import { updateGamestate } from '@helpers/state-game';
 import type {
+  Character,
   CharacterId,
   GameState,
   IsContentItem,
   JobId,
+  Regalia,
   RegaliaId,
 } from '@interfaces';
+import { isEqual } from 'es-toolkit/compat';
 
 function sendRegaliaAnalytics(action: string, jobId?: JobId): void {
   const jobName = jobId ? getEntry<IsContentItem>(jobId)?.name : undefined;
@@ -53,6 +56,24 @@ export async function regaliaCreate(
     stateRegaliaCreate(state, characterId, id),
   );
   return jobId ? id : undefined;
+}
+
+export function regaliaEquipLosesLiveOrders(
+  regalias: Regalia[],
+  character: Pick<Character, 'id' | 'combatOrders' | 'burstSkills'>,
+  regalia: Regalia,
+): boolean {
+  const orders = character.combatOrders[regalia.jobId] ?? [];
+  const bursts = character.burstSkills[regalia.jobId] ?? [];
+  if (orders.length === 0 && bursts.length === 0) return false;
+
+  return !regalias.some(
+    (entry) =>
+      entry.characterId === character.id &&
+      entry.jobId === regalia.jobId &&
+      isEqual(entry.combatOrders, orders) &&
+      isEqual(entry.burstSkillIds, bursts),
+  );
 }
 
 export async function regaliaEquip(

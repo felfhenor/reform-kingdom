@@ -1471,6 +1471,8 @@ playHeroesRegalia:
   renameRegalia: Rename Regalia
   cancel: Cancel
   replaceThisSkillTree: Replace This Skill Tree?
+  replaceTheseCombatOrders: Replace These Combat Orders?
+  sCurrentCombatOrders: '{{ name }}''s current combat orders and burst skill aren''t saved in any regalia. Equipping "{{ name2 }}" replaces them.'
   removeThisRegalia: Remove This Regalia?
   gearTheHeroIs: Gear the hero is wearing stays equipped. Stored gear only this regalia uses returns to the armory.
   yesRemoveIt: Yes, Remove It

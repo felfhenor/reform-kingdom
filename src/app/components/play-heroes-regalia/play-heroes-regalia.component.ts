@@ -49,6 +49,7 @@ import {
 import {
   regaliaCreate,
   regaliaEquip,
+  regaliaEquipLosesLiveOrders,
   regaliaRemove,
   regaliaRename,
 } from '@helpers/hero/regalia.ui';
@@ -283,15 +284,21 @@ export class PlayHeroesRegaliaComponent {
     if (!character || !regalia) return;
 
     const swal = this.equipSwal();
-    if (
-      swal &&
-      regaliaEquipLosesLiveTree(regaliasState().entries, character, regalia)
-    ) {
+    const entries = regaliasState().entries;
+    const names = { name: character.name, name2: regalia.name };
+    const losesTree = regaliaEquipLosesLiveTree(entries, character, regalia);
+    const warnings = [
+      ...(losesTree ? [t('playHeroesRegalia.sCurrentSkillTree', names)] : []),
+      ...(regaliaEquipLosesLiveOrders(entries, character, regalia)
+        ? [t('playHeroesRegalia.sCurrentCombatOrders', names)]
+        : []),
+    ];
+    if (swal && warnings.length > 0) {
       swal.swalOptions = {
-        text: t('playHeroesRegalia.sCurrentSkillTree', {
-          name: character.name,
-          name2: regalia.name,
-        }),
+        title: losesTree
+          ? t('playHeroesRegalia.replaceThisSkillTree')
+          : t('playHeroesRegalia.replaceTheseCombatOrders'),
+        text: warnings.join(' '),
       };
       const result = await swal.fire();
       if (!result.isConfirmed) return;
