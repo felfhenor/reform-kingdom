@@ -382,7 +382,7 @@ export function migrateGameState() {
   recomputeGlobalEffectSums(newState);
   syncArmoryGlobalEffects(newState);
 
-  setGameState(newState);
+  setGameState(newState, false);
   rngRunReset();
   gamestateTickStart();
   gamestateTickEnd();

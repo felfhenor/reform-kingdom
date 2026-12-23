@@ -1,6 +1,6 @@
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
 import { t } from '@helpers/i18n/i18n';
-import { saveGameState, updateGamestate } from '@helpers/state-game';
+import { updateGamestate } from '@helpers/state-game';
 
 const OUTRO_CRAWL_PARAGRAPHS_KEYS = [
   'outroCrawl.paragraph1',
@@ -21,9 +21,6 @@ export async function outroCrawlFinish(wasSkipped: boolean): Promise<void> {
     state.meta.outroCrawlSeen = true;
     return state;
   });
-
-  // The gameloop's autosave is held through the crawl, so Fel's defeat isn't on disk yet.
-  void saveGameState();
 
   analyticsSendDesignEvent(
     wasSkipped ? 'Lore:OutroCrawl:Skipped' : 'Lore:OutroCrawl:Watched',
