@@ -39,6 +39,7 @@ import {
 } from '@helpers/item/equipment';
 import { applyMaterialDelta } from '@helpers/item/materials';
 import { pruneInvalidArmoryItems } from '@helpers/kingdom/armory';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import { pruneInvalidActiveAstralProjectorSpells } from '@helpers/kingdom/astral-projector';
 import {
   repairInvalidBestiaryLevels,
@@ -379,6 +380,7 @@ export function migrateGameState() {
   // Always recomputed fresh on load - guards against saves predating this field, and
   // against authored effects changing on content the save already owns/has active.
   recomputeGlobalEffectSums(newState);
+  syncArmoryGlobalEffects(newState);
 
   setGameState(newState);
   rngRunReset();

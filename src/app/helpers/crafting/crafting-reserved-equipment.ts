@@ -1,6 +1,7 @@
 import { recipeKingdomRequirements } from '@helpers/crafting/recipe-requirements';
 import { newEquipmentItem } from '@helpers/item/equipment';
 import { applyMaterialDelta } from '@helpers/item/materials';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import type {
   CraftQueueEntry,
   EquipmentId,
@@ -39,6 +40,7 @@ export function consumeRequirement(
     removed.push(item);
     return false;
   });
+  syncArmoryGlobalEffects(state);
   return removed;
 }
 
@@ -89,6 +91,7 @@ export function refundQueueEntry(
   recipe?: RecipeContent,
 ): void {
   state.armory.push(...entry.reservedEquipment);
+  syncArmoryGlobalEffects(state);
 
   const remaining = entry.quantityTotal - entry.quantityCompleted;
   if (!recipe || remaining <= 0) return;

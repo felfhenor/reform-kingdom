@@ -51,7 +51,7 @@ export function armoryWarningTier(
   return undefined;
 }
 
-// Call whenever the armory changes (add or remove) - folds into the caller's own state mutation, atomic whether or not that happens inside a tick.
+// Call whenever the armory (add or remove) or its cap changes - folds into the caller's own state mutation, atomic whether or not that happens inside a tick.
 export function syncArmoryGlobalEffects(state: GameState): void {
   const activeTier = armoryWarningTier(
     state.armory.length,

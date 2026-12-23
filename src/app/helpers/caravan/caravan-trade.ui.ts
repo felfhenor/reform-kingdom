@@ -37,6 +37,7 @@ import {
   tradeRumorLogPart,
 } from '@helpers/item/trade';
 import { addArmoryItems, armoryHasRoomForState } from '@helpers/kingdom/armory';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import { rumorRevealNodeName } from '@helpers/rumor/rumor';
 import { taskEventCollectibleGained } from '@helpers/task/task-events';
 import { worldNodeDiscoverAnnounce } from '@helpers/world-node/world-node-discovery';
@@ -137,6 +138,7 @@ function takeCaravanPayment(
       }
       return true;
     });
+    syncArmoryGlobalEffects(state);
   }
 }
 

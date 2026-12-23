@@ -18,6 +18,7 @@ import {
   slotsHoldingEquipment,
 } from '@helpers/item/equipment';
 import { armoryGet } from '@helpers/kingdom/armory';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import { updateGamestate, worldPartyState } from '@helpers/state-game';
 import type {
   Character,
@@ -96,6 +97,7 @@ export function characterUnequipToArmory(
 
   updateGamestate((state) => {
     state.armory = [...state.armory, previousItem];
+    syncArmoryGlobalEffects(state);
 
     state.world.party = state.world.party.map((c) => {
       if (c.id !== characterId) return c;

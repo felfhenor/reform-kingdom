@@ -5,6 +5,7 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { recomputeGlobalEffectSums } from '@helpers/hero/global-effect-state';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import { runStatsRecordFelDefeat } from '@helpers/run-stats/run-stats';
 import { collectiblesState, updateGamestate } from '@helpers/state-game';
 import { taskEventCollectibleGained } from '@helpers/task/task-events';
@@ -41,6 +42,7 @@ export function applyCollectibleGrant(
     foundAt: existing?.foundAt ?? Date.now(),
   };
   recomputeGlobalEffectSums(state);
+  syncArmoryGlobalEffects(state);
 }
 
 // Only clearing Forgetter's Fane awards it, so owning it means Fel has fallen at least once.

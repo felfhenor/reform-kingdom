@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/task/task-events');
 
+import { ARMORY_CAP } from '@helpers/config';
+import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureEquipment, ensureItem } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
 import { defaultEquipment, defaultStats } from '@helpers/defaults';
@@ -14,9 +16,11 @@ import {
 } from '@helpers/hero/character-equipment';
 import { infusionMaterialCost } from '@helpers/item/infusion';
 import { applyMaterialDelta } from '@helpers/item/materials';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import {
   armoryState,
   gamestate,
+  globalEffectsState,
   materialsState,
   updateGamestate,
   worldPartyState,
@@ -31,6 +35,7 @@ import type {
   EquipmentItem,
   EquipmentItemId,
   GameState,
+  GlobalEffectId,
   ItemId,
   JobId,
 } from '@interfaces';
@@ -87,6 +92,11 @@ const gem = ensureItem({
   id: 'ruby' as ItemId,
   name: 'Ruby',
   infusionStats: { ...defaultStats(), Strength: 2 },
+});
+
+const overburdened = ensureGlobalEffect({
+  id: 'overburdened' as GlobalEffectId,
+  name: 'Overburdened',
 });
 
 const heroId = 'jala' as CharacterId;
@@ -147,6 +157,7 @@ beforeEach(() => {
     shield,
     bow,
     gem,
+    overburdened,
     ensureItem({ id: goldId, name: 'Gold Coin' }),
   ]);
 });
@@ -189,6 +200,20 @@ describe('characterEquipFromArmory', () => {
       Offhand: offhand,
     });
     expect(armoryState()).toEqual([twoHander]);
+  });
+
+  it('clears the Overburdened warning once the equipped item drops it below the cap', () => {
+    const armory = Array.from({ length: ARMORY_CAP }, () =>
+      buildEquipmentItem(helmet.id),
+    );
+    seedHero({}, armory, syncArmoryGlobalEffects);
+    expect(globalEffectsState().map((effect) => effect.id)).toEqual([
+      overburdened.id,
+    ]);
+
+    equip(armory[0]);
+
+    expect(globalEffectsState()).toEqual([]);
   });
 
   it('refuses mid-combat, for gear the hero cannot use, or for an item not in the armory', () => {

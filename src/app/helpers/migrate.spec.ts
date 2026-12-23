@@ -861,6 +861,22 @@ describe('migrateGameState', () => {
     expect(migrated.globalEffectSums.goldGainMultiplierBonus).toBe(10);
   });
 
+  it('drops an armory warning the save no longer has the gear for', () => {
+    const overburdened = ensureGlobalEffect({
+      id: 'overburdened' as GlobalEffectId,
+      name: 'Overburdened',
+    });
+    seedContent([overburdened]);
+
+    const migrated = migrate((save) => {
+      save.globalEffects = [
+        { ...overburdened, startTick: 0, expiresAtTick: 1000 },
+      ];
+    });
+
+    expect(migrated.globalEffects).toEqual([]);
+  });
+
   it('drops world state tied to content that no longer exists', () => {
     const caravan = ensureCaravan({
       id: 'caravan' as CaravanId,

@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@helpers/task/task-events');
 
+import { ARMORY_CAP } from '@helpers/config';
+import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureCollectible } from '@helpers/content/ensure-item';
 import { defaultGameState } from '@helpers/defaults';
 import {
@@ -12,16 +14,22 @@ import {
   grantFoundingStoneIfMissing,
   isCollectibleDiscovered,
 } from '@helpers/item/collectibles';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import { gamestate } from '@helpers/state-game';
 import { taskEventCollectibleGained } from '@helpers/task/task-events';
-import type { CollectibleId } from '@interfaces';
+import type { CollectibleId, EquipmentId, GlobalEffectId } from '@interfaces';
 
 import { captureAnalyticsEvents } from '@/testing/analytics';
+import { buildEquipmentItem } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
 import { inTick, seedGamestate } from '@/testing/gamestate';
 
 const stoneId = 'founding-stone' as CollectibleId;
 const chestId = 'big-chest' as CollectibleId;
+const overburdened = ensureGlobalEffect({
+  id: 'overburdened' as GlobalEffectId,
+  name: 'Overburdened',
+});
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -33,6 +41,7 @@ beforeEach(() => {
       name: 'Big Chest',
       effects: [{ effectType: 'GlobalArmorySizeBoost', value: 10 }],
     }),
+    overburdened,
   ]);
 });
 
@@ -78,6 +87,21 @@ describe('applyCollectibleGrant', () => {
     applyCollectibleGrant(state, chestId, 1);
 
     expect(state.globalEffectSums.armorySizeBoost).toBe(10);
+  });
+
+  it('clears the Overburdened warning once the granted space lifts the cap past it', () => {
+    const state = defaultGameState();
+    state.armory = Array.from({ length: ARMORY_CAP }, () =>
+      buildEquipmentItem('gear' as EquipmentId),
+    );
+    syncArmoryGlobalEffects(state);
+    expect(state.globalEffects.map((effect) => effect.id)).toEqual([
+      overburdened.id,
+    ]);
+
+    applyCollectibleGrant(state, chestId, 1);
+
+    expect(state.globalEffects).toEqual([]);
   });
 });
 

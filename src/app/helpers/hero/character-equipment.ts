@@ -20,6 +20,7 @@ import {
 } from '@helpers/item/infusion';
 import { applyMaterialDelta, spendGold } from '@helpers/item/materials';
 import { armoryGet } from '@helpers/kingdom/armory';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import {
   gamestate,
   updateGamestate,
@@ -85,6 +86,7 @@ export function stateEquipFromArmory(
     ...state.armory.filter((item) => item.id !== armoryItem.id),
     ...displacedItems,
   ];
+  syncArmoryGlobalEffects(state);
   state.world.party = state.world.party.map((c) =>
     c.id === characterId ? characterRecalculateStats({ ...c, equipment }) : c,
   );

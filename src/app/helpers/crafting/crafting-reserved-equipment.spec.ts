@@ -1,11 +1,15 @@
+import { ARMORY_CAP } from '@helpers/config';
+import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureRecipe } from '@helpers/content/ensure-recipe';
 import {
   backfillReservedEquipment,
+  consumeRequirement,
   refundQueueEntry,
   reservedEquipmentIdsFor,
   splitReservedEquipment,
 } from '@helpers/crafting/crafting-reserved-equipment';
 import { defaultGameState } from '@helpers/defaults';
+import { syncArmoryGlobalEffects } from '@helpers/kingdom/armory-global-effects';
 import type {
   AffixId,
   CraftQueueEntry,
@@ -13,6 +17,7 @@ import type {
   EquipmentId,
   EquipmentItemId,
   GameState,
+  GlobalEffectId,
   ItemId,
   RecipeId,
   TradeskillId,
@@ -20,6 +25,7 @@ import type {
 import { describe, expect, it } from 'vitest';
 
 import { buildCraftQueueEntry, buildEquipmentItem } from '@/testing/builders';
+import { seedContent } from '@/testing/content';
 
 const infusedDagger = buildEquipmentItem('dagger' as EquipmentId, {
   id: 'dagger-1' as EquipmentItemId,
@@ -44,6 +50,11 @@ const upgradeRecipe = ensureRecipe({
   tradeskillId: 'blacksmithing-id' as TradeskillId,
 });
 
+const overburdened = ensureGlobalEffect({
+  id: 'overburdened' as GlobalEffectId,
+  name: 'Overburdened',
+});
+
 function buildQueueEntry(
   overrides: Partial<CraftQueueEntry> = {},
 ): CraftQueueEntry {
@@ -60,7 +71,44 @@ function buildState(armory: GameState['armory'] = []): GameState {
   return state;
 }
 
+function activeEffectIds(state: GameState): GlobalEffectId[] {
+  return state.globalEffects.map((effect) => effect.id);
+}
+
+describe('consumeRequirement', () => {
+  it('clears the Overburdened warning once consumed gear drops it below the cap', () => {
+    seedContent([overburdened]);
+    const state = buildState(
+      Array.from({ length: ARMORY_CAP }, () =>
+        buildEquipmentItem(plainDagger.equipmentId),
+      ),
+    );
+    syncArmoryGlobalEffects(state);
+    expect(activeEffectIds(state)).toEqual([overburdened.id]);
+
+    consumeRequirement(state, { equipmentId: plainDagger.equipmentId }, 1);
+
+    expect(activeEffectIds(state)).toEqual([]);
+  });
+});
+
 describe('refundQueueEntry', () => {
+  it('shows the armory warning once returned gear fills it to the cap', () => {
+    seedContent([overburdened]);
+    const state = buildState(
+      Array.from({ length: ARMORY_CAP - 1 }, () =>
+        buildEquipmentItem(sword.equipmentId),
+      ),
+    );
+
+    refundQueueEntry(
+      state,
+      buildQueueEntry({ reservedEquipment: [plainDagger] }),
+    );
+
+    expect(activeEffectIds(state)).toEqual([overburdened.id]);
+  });
+
   it('returns the reserved instances untouched plus unspent materials', () => {
     const state = buildState([sword]);
 
