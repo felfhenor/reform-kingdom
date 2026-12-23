@@ -7,6 +7,7 @@ import {
   rngShuffle,
   rngSucceedsChance,
 } from '@helpers/rng';
+import { range, sortBy } from 'es-toolkit/compat';
 import type { PRNG } from 'seedrandom';
 import { describe, expect, it } from 'vitest';
 
@@ -107,6 +108,20 @@ describe('RNG Helper Functions', () => {
       const original = [...choices];
       rngShuffle(choices, rngSeeded('test-seed'));
       expect(choices).toEqual(original);
+    });
+
+    it('keeps every copy of a duplicated value', () => {
+      const result = rngShuffle(['a', 'a', 'b', 'b', 'c'], rngSeeded('seed-1'));
+      expect(sortBy(result)).toEqual(['a', 'a', 'b', 'b', 'c']);
+    });
+
+    // Pinned so existing seeds keep replaying the same way.
+    it.each([
+      ['seed-1', [2, 4, 3, 5, 7, 9, 8, 6, 0, 1]],
+      ['seed-2', [4, 9, 2, 6, 5, 0, 7, 1, 3, 8]],
+      ['seed-3', [8, 1, 5, 3, 7, 0, 9, 2, 6, 4]],
+    ])('keeps the order %s has always given', (seed, expected) => {
+      expect(rngShuffle(range(10), rngSeeded(seed))).toEqual(expected);
     });
   });
 });

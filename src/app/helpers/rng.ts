@@ -1,6 +1,6 @@
 import { RUN_SEED_LENGTH } from '@helpers/config';
 import type { Identifiable } from '@interfaces';
-import { pull, sumBy } from 'es-toolkit/compat';
+import { sumBy } from 'es-toolkit/compat';
 import seedrandom, { type PRNG } from 'seedrandom';
 import { v4 as uuid4 } from 'uuid';
 
@@ -53,9 +53,7 @@ export function rngShuffle<T>(choices: T[], rng = rngDefault()): T[] {
   const shuffled = [];
 
   for (let i = 0; i < choices.length; i++) {
-    const chosen = rngChoice(baseArray, rng);
-    shuffled.push(chosen);
-    pull(baseArray, chosen);
+    shuffled.push(...baseArray.splice(rngNumber(baseArray.length, rng), 1));
   }
 
   return shuffled;

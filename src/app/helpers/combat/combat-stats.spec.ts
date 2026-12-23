@@ -107,6 +107,15 @@ describe('combatCombatantSkillEpCost', () => {
     ).toBe(6);
   });
 
+  it('is free, never a refund, when the discount passes 100%', () => {
+    expect(
+      combatCombatantSkillEpCost(
+        withIncrease(-150),
+        buildEquipmentSkill({ epCost: 10 }),
+      ),
+    ).toBe(0);
+  });
+
   it('falls back to the base cost for combatants saved without the stat', () => {
     const legacy = buildTestCombatant();
     delete (legacy.combatStats as Partial<typeof legacy.combatStats>)

@@ -97,7 +97,8 @@ function combatRestorativeAmount(
       target,
       'healingIgnorePercent',
     );
-    amount *= 1 - reduction / 100;
+    // Capped only above: negative values boost healing.
+    amount *= 1 - Math.min(100, reduction) / 100;
     amount = -Math.abs(Math.min(amount, target.totalStats.Health - target.hp));
   }
 

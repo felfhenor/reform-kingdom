@@ -59,5 +59,5 @@ export function combatCombatantSkillEpCost(
   const baseCost = skillEpCost(skill);
   if (!isNumber(increase)) return baseCost;
 
-  return Math.ceil((baseCost * (100 + increase)) / 100);
+  return Math.max(0, Math.ceil((baseCost * (100 + increase)) / 100));
 }

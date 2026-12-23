@@ -266,6 +266,37 @@ describe('status effect ticking and expiry', () => {
     expect(combatant.statusEffects[0].duration).toBe(2);
   });
 
+  it('does not heal a combatant killed by an earlier tick in the same phase', () => {
+    const buildTicking = (
+      id: string,
+      type: 'TakeDamage' | 'HealDamage',
+    ): StatusEffect => ({
+      ...ensureStatusEffect({
+        id: id as StatusEffectId,
+        onTick: [{ type }],
+        statScaling: { ...defaultStats(), Strength: 1 },
+      }),
+      duration: 2,
+      creatorStats: { ...defaultStats(), Strength: 10 },
+      targetStats: defaultStats(),
+    });
+    const combatant = buildCombatant({ hp: 5 });
+    combatApplyStatusEffectToTarget(
+      combat,
+      combatant,
+      buildTicking('poison', 'TakeDamage'),
+    );
+    combatApplyStatusEffectToTarget(
+      combat,
+      combatant,
+      buildTicking('regen', 'HealDamage'),
+    );
+
+    combatTickCombatantStatusEffects(combat, combatant, 'TurnStart');
+
+    expect(combatant.hp).toBe(0);
+  });
+
   it('replaces an effect in its final turn instead of refusing the reapplication', () => {
     const combatant = buildCombatant();
     combatApplyStatusEffectToTarget(combat, combatant, buildStunned(1));

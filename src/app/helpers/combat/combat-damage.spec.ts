@@ -103,6 +103,30 @@ describe('combatApplySkillToTarget healing', () => {
     // baseDamage = Strength(100) * 1 = 100, reduced by 20% -> heals for 80.
     expect(target.hp).toBe(80);
   });
+
+  it('heals nothing once healingIgnorePercent passes 100', () => {
+    const attacker = buildCombatant({
+      totalStats: { ...defaultStats(), Health: 100, Strength: 100 },
+    });
+    const target = buildCombatant({
+      hp: 10,
+      totalStats: { ...defaultStats(), Health: 10000 },
+      combatStats: { ...defaultCombatStats(), healingIgnorePercent: 150 },
+    });
+
+    combatApplySkillToTarget(
+      buildCombat({ heroes: [attacker], guardians: [target] }),
+      attacker,
+      target,
+      buildSkill(),
+      buildTechnique({
+        damageScaling: { ...defaultStats(), Strength: 1 },
+        attributes: ['HealsTarget', 'NeverMisses', 'BypassDefense'],
+      }),
+    );
+
+    expect(target.hp).toBe(10);
+  });
 });
 
 describe('combatApplySkillToTarget bulwark', () => {

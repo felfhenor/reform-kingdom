@@ -227,8 +227,12 @@ function combatHandleStatusEffectBehaviors(
   behavior: StatusEffectBehavior,
   suppressMessages = false,
 ): void {
-  // A fallen combatant can't run off, so a kill still counts as one.
-  if (behavior.type === 'Flee' && combatantIsDead(combatant)) return;
+  // A fallen combatant can't run off or regenerate, so a kill still counts as one.
+  if (
+    (behavior.type === 'Flee' || behavior.type === 'HealDamage') &&
+    combatantIsDead(combatant)
+  )
+    return;
 
   const templateData = {
     damage: 0,
