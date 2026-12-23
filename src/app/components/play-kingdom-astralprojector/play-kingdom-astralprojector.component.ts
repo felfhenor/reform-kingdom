@@ -17,6 +17,7 @@ import {
   FFButtonComponent,
   FFCardPageComponent,
   FFFocusRowDirective,
+  TippyDirective,
 } from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
 import { notifySuccess } from '@helpers/engine/notify';
@@ -36,6 +37,7 @@ import {
 import {
   astralProjectorCast,
   astralProjectorMaterialEntries,
+  astralProjectorTicksRemaining,
   unlockedAstralProjectorEntries,
 } from '@helpers/kingdom/astral-projector.ui';
 import type {
@@ -58,6 +60,7 @@ type AstralProjectorRowViewModel = {
   materialEntries: AstralProjectorMaterialEntry[];
   castable: boolean;
   durationLabel: string;
+  activeTime?: string;
 };
 
 @Component({
@@ -75,6 +78,7 @@ type AstralProjectorRowViewModel = {
     FFCardPageComponent,
     SweetAlert2Module,
     SlotRarityOutlineComponent,
+    TippyDirective,
   ],
   templateUrl: './play-kingdom-astralprojector.component.html',
 })
@@ -89,6 +93,7 @@ export class PlayKingdomAstralProjectorComponent {
   public rows = computed<AstralProjectorRowViewModel[]>(() =>
     unlockedAstralProjectorEntries().map((content) => {
       const effect = getEntry<GlobalEffectContent>(content.globalEffectId);
+      const ticksRemaining = astralProjectorTicksRemaining(content.id);
       return {
         content,
         effect: { rarity: content.rarity, sprite: '', ...(effect ?? {}) },
@@ -104,6 +109,10 @@ export class PlayKingdomAstralProjectorComponent {
         materialEntries: astralProjectorMaterialEntries(content),
         castable: isAstralProjectorCastable(content),
         durationLabel: formatDuration(astralProjectorDuration(content)),
+        activeTime:
+          ticksRemaining === undefined
+            ? undefined
+            : formatDuration(ticksRemaining),
       };
     }),
   );

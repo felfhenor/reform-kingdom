@@ -13,6 +13,7 @@ import {
   isMaterialDiscovered,
 } from '@helpers/item/materials';
 import {
+  activeAstralProjectorSpells,
   astralProjectorDuration,
   astralProjectorEntries,
   astralProjectorRequiredMaterials,
@@ -32,6 +33,15 @@ import type {
 
 export function unlockedAstralProjectorEntries(): AstralProjectorContent[] {
   return astralProjectorEntries().filter(isAstralProjectorCollectiblesMet);
+}
+
+export function astralProjectorTicksRemaining(
+  id: AstralProjectorId,
+): number | undefined {
+  const spell = activeAstralProjectorSpells().find(
+    (active) => active.astralProjectorId === id,
+  );
+  return spell ? spell.expiresAtTick - timerTicksElapsed() : undefined;
 }
 
 export function astralProjectorMaterialEntries(

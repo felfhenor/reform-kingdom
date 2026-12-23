@@ -1532,6 +1532,7 @@ export type I18nKey =
   | 'playKingdomArmory.shiftClickToSelect'
   | 'playKingdomArmory.thisCannotBeDone'
   | 'playKingdomArmory.yesSellThem'
+  | 'playKingdomAstralprojector.active'
   | 'playKingdomAstralprojector.astralProjector'
   | 'playKingdomAstralprojector.cast'
   | 'playKingdomAstralprojector.castingThisWillEnd'

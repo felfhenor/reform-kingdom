@@ -1525,6 +1525,7 @@ playKingdomArmory:
 playKingdomAstralprojector:
   undiscoveredMaterial: A material yet to be discovered.
   astralProjector: Astral Projector
+  active: Active {{ time }}
   cast: Cast
   noSpellsHaveBeen: No spells have been unlocked yet.
   overwriteActiveSpell: Overwrite Active Spell?
