@@ -1,4 +1,5 @@
 import { resolvedDropLogPart } from '@helpers/combat/combat-rewards';
+import { WORKER_MAX_LEVEL } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
 import {
   analyticsSafeSegment,
@@ -72,6 +73,17 @@ export function workersIdleStatusEntries(): WorkerIdleStatusEntry[] {
         }
       : undefined;
   });
+}
+
+export function workerLevelUpBlockedReason(
+  worker: WorkerState,
+): string | undefined {
+  if (workerIsReadyToLevelUp(worker)) return undefined;
+  if (worker.level >= WORKER_MAX_LEVEL)
+    return t('playKingdomWorkers.atMaxLevel');
+  return workerXpIsFull(worker)
+    ? t('slotCommission.notEnoughGold')
+    : t('playKingdomWorkers.needsMoreXp');
 }
 
 function workerLevelUpLog(

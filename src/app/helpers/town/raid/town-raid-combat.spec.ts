@@ -3,8 +3,12 @@ import { combatLog } from '@helpers/combat/combat-log';
 import { ensureGlobalEffect } from '@helpers/content/ensure-globaleffect';
 import { ensureMonster } from '@helpers/content/ensure-monster';
 import { ensureTown } from '@helpers/content/ensure-town';
+import { t } from '@helpers/i18n/i18n';
 import { worldCombatState, worldTownsState } from '@helpers/state-game';
-import { raidEngageCombat } from '@helpers/town/raid/town-raid-combat';
+import {
+  raidEngageBlockedReason,
+  raidEngageCombat,
+} from '@helpers/town/raid/town-raid-combat';
 import type {
   GameState,
   GlobalEffectId,
@@ -80,6 +84,45 @@ function seedRaid(
 
 beforeEach(() => {
   seedContent([town, moth, guard]);
+});
+
+describe('raidEngageBlockedReason', () => {
+  const fighting = (state: GameState) => {
+    state.world.combat = buildCombat();
+  };
+
+  it.each([
+    ['has no reason at a threatened town', town.name, () => {}, undefined],
+    [
+      'names a passed engage window',
+      town.name,
+      (state: GameState) => {
+        state.clock.numTicks = 500;
+      },
+      'townRaidCombat.tooLateToEngage',
+    ],
+    [
+      'names being elsewhere before combat',
+      'Field',
+      fighting,
+      'travel.notHere',
+    ],
+    [
+      'names combat over a window that passed mid-fight',
+      town.name,
+      (state: GameState) => {
+        fighting(state);
+        state.clock.numTicks = 500;
+      },
+      'travel.inCombat',
+    ],
+  ] as const)('%s', (_title, standingAt, edit, expected) => {
+    seedRaid(telegraphed, { standingAt, edit });
+
+    expect(raidEngageBlockedReason(town)).toBe(
+      expected ? t(expected) : undefined,
+    );
+  });
 });
 
 describe('raidEngageCombat', () => {

@@ -754,6 +754,8 @@ gamePlayDecree:
   remove: Remove
   yourPartyWillExplore: Your party will explore locations that match the specified difficulty. If they fail enough times, they will go to an easier location. They will do this until they get to the easiest location that still gives them XP. If there are none, this clause will be skipped.
   theDecreeAlreadyHas: The Decree already has a clause like this.
+  theDecreeIsFull: The Decree is full.
+  clauseIncomplete: This clause is not filled out yet.
   pinnedToTheTop: Pinned to the top until the party leaves.
   returnHomeAndHeal: Return home ({{ homeDisplayName }}) and heal
   removeThisClause: Remove This Clause?
@@ -867,6 +869,7 @@ modalPlayKingdomReclass:
   lv: '{{ shorthand }} (Lv. {{ id }})'
   sRegaliaHasUnsaved: '{{ name }}''s "{{ regaliaName }}" regalia has unsaved changes.'
   everyHeroMustShare: Every hero must share one job.
+  noJobsChanged: No jobs have been changed.
   cost: 'Cost:'
   reclassAll: Reclass All
   reclassAllChangedHeroes: Reclass All Changed Heroes?
@@ -1163,6 +1166,8 @@ panelKingdomWorkshopInfuse:
   yesInfuseIt: Yes, Infuse It
   thisSlotIsAlready: '{{ base }} This slot is already infused. Doing this will replace it, and the existing items will not be refunded.'
   equippedGearCannotBe: Equipped gear cannot be infused in combat.
+  noSlotSelected: No infusion slot is selected.
+  noMaterialSelected: No material is selected.
   selectASlotTo: Select a slot to choose what to infuse into it.
   infuseForCost: Infuse {{ material }} for {{ cost }}g?
   thisMaterial: this material
@@ -1421,6 +1426,9 @@ panelPlayKingdomTradeskill:
   noKeepIt: No, Keep It
   notConsumed: '{{ name }} (not consumed)'
   chanceToGainTradeskill: '{{ xpChanceTier }} - {{ xpChance }}% chance to gain tradeskill XP. This will reduce in probability as your tradeskill level gets higher.'
+  requirementsNotMet: The requirements for this recipe are not met.
+  canOnlyCraftOnce: This can only be crafted once.
+  queueFull: The crafting queue is full.
   youCanTCraft: You can't craft this until {{ tradeskill }} Lv. {{ minTradeskillLevel }}.
 panelTownCrafting:
   tradeskillLevels: Tradeskill Levels
@@ -1511,6 +1519,7 @@ playHeroesSkillTree:
   yesResetIt: Yes, Reset It
   resetSSkillTree: Reset {{ name }}'s {{ name2 }} skill tree?
   thereIsNothingTo: There is nothing to reset.
+  notEnoughMemoryFlux: Not enough Memory Flux.
   noCancel: No, Cancel
 playKingdomArmory:
   armory: Armory
@@ -1684,6 +1693,8 @@ playKingdomWorkers:
   stamina: '{{ stamina }} stamina'
   levelUp: Level Up
   noWorkerSelected: No worker selected.
+  needsMoreXp: This worker needs more XP.
+  atMaxLevel: This worker is at the maximum level.
   atTheDuchy: At the Duchy
   travelingToRemaining: Traveling to {{ nodeName }} ({{ remaining }} remaining)
   returningToTheDuchy: Returning to the Duchy ({{ remaining }} remaining)
@@ -1766,6 +1777,7 @@ slotCommission:
   reputation: +{{ reputationReward }} Reputation
   turnIn: Turn In
   turnInCommission: Turn In Commission
+  requirementsNotMet: The requirements for this commission are not met.
   reroll: Reroll
   notEnoughGold: Not enough gold.
   rerollThisCommission: Reroll This Commission?
@@ -1857,6 +1869,7 @@ gameSetupWorld:
   job: Job
   emptySeat: Empty Seat
   yourEdictsRequireEvery: Your edicts require every hero to share one job.
+  everyHeroNeedsName: Every hero needs a name!
   itLooksLikeThis: It looks like this is your first playthrough of re:Form Kingdom. It's not recommended to choose Edicts until you've had the core game experience first!
   chooseYourEdicts: Choose Your Edicts
   noEdictsAreAvailable: No edicts are available yet.
@@ -2177,6 +2190,7 @@ taskComplete:
   taskComplete2: 'Task complete: **{{ name }}**'
   taskComplete3: Task Complete
 townRaidCombat:
+  tooLateToEngage: It's too late to engage this raid.
   theRaidOnBegins: The raid on {{ name }} begins!
 townRaidResolve:
   lostTheFollowingItems: '{{ townName }} lost the following items: {{ stolenItems }}'

@@ -21,7 +21,7 @@ import {
   raidBuyoffOptions,
 } from '@helpers/town/raid/town-raid-buyoff.ui';
 import {
-  raidCanEngage,
+  raidEngageBlockedReason,
   raidEngageCombat,
 } from '@helpers/town/raid/town-raid-combat';
 import {
@@ -63,7 +63,7 @@ export class PanelTownRaidComponent {
 
   public raidTelegraph = computed(() => townRaidTelegraph(this.town().id));
 
-  public canEngage = computed(() => raidCanEngage(this.town()));
+  public engageBlocked = computed(() => raidEngageBlockedReason(this.town()));
 
   public raidCountdown = computed(() => {
     const telegraph = this.raidTelegraph();

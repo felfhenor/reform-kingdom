@@ -145,6 +145,7 @@
         @let quantity = displayQuantity(entry.recipe.id, entry.maxQueueable);
         @let uncraftable = entry.maxCraftable === 0;
         @let full = isQueueFullForRecipe(entry.recipe.id);
+        @let craftBlocked = craftBlockedReason(entry);
 
         <div
           ffFocusRow
@@ -371,7 +372,8 @@
 
               <button
                 class="btn btn-xs btn-primary"
-                [disabled]="uncraftable || full"
+                [disabled]="!!craftBlocked"
+                [ffTooltipDisabled]="craftBlocked"
                 (click)="craft(entry.recipe.id, entry.maxQueueable, recipeIcon)"
                 ffButton="ui-success"
                 [ffSoundOffset]="$index"

@@ -19,5 +19,5 @@ export type TownRaidBuyoffOption = {
   kind: TownRaidBuyoffKind;
   label: string;
   requirementEntries: CostItem[];
-  canBuyoff: boolean;
+  blockedReason?: string;
 };

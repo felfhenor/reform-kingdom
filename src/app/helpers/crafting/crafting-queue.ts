@@ -99,7 +99,7 @@ function recipeResultCollectibleId(recipe: RecipeContent) {
 // A recipe that crafts a collectible can only ever be crafted once - blocked
 // once the collectible is already owned, or already sitting in the queue
 // (so a batch can't queue two before the first even finishes).
-function isUniqueCollectibleResultBlocked(
+export function isUniqueCollectibleResultBlocked(
   recipe: RecipeContent,
   tradeskill: Tradeskill,
 ): boolean {

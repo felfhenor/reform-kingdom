@@ -19,6 +19,7 @@ import {
 import { townReputationGainAndRefresh } from '@helpers/town/reputation/town-reputation-grant';
 import { isPartyAtTown } from '@helpers/town/town-visit';
 import type {
+  CommissionRequirement,
   CostItem,
   TownContent,
   TownId,
@@ -40,10 +41,20 @@ const RAID_BUYOFF_LOG_MESSAGES: Record<
     t('townRaidBuyoff.youFortifiedLeadingTo', { townName }),
 };
 
-export function raidBuyoffOptions(town: TownContent): TownRaidBuyoffOption[] {
-  const isPartyHere = isPartyAtTown(town.id);
-  const isFighting = worldCombatState()?.raidTownId === town.id;
+function raidBuyoffBlockedReason(
+  town: TownContent,
+  kind: TownRaidBuyoffKind,
+  cost: CommissionRequirement[],
+): string | undefined {
+  if (!isPartyAtTown(town.id)) return t('travel.notHere');
+  if (worldCombatState()?.raidTownId === town.id) return t('travel.inCombat');
+  if (commissionRequirementsSatisfied(cost)) return undefined;
+  return kind === 'Tribute'
+    ? t('slotCommission.notEnoughGold')
+    : t('worldNodeDevelopment.notEnoughMaterials');
+}
 
+export function raidBuyoffOptions(town: TownContent): TownRaidBuyoffOption[] {
   return (Object.keys(RAID_BUYOFF_LABELS) as TownRaidBuyoffKind[])
     .map((kind) => ({ kind, cost: raidBuyoffCost(town, kind) }))
     .filter(({ cost }) => cost.length > 0)
@@ -56,8 +67,7 @@ export function raidBuyoffOptions(town: TownContent): TownRaidBuyoffOption[] {
           required: req.quantity,
         }),
       ) as CostItem[],
-      canBuyoff:
-        isPartyHere && !isFighting && commissionRequirementsSatisfied(cost),
+      blockedReason: raidBuyoffBlockedReason(town, kind, cost),
     }));
 }
 

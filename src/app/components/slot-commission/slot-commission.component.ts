@@ -20,6 +20,7 @@ import { getEntry } from '@helpers/content';
 import { recipesProducing } from '@helpers/crafting/recipes';
 import { kingdomSubviewShow } from '@helpers/engine';
 import { playSFX } from '@helpers/engine/sfx';
+import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { goldCoinId } from '@helpers/item/materials';
 import { bestiaryDropQuantityLabel } from '@helpers/kingdom/bestiary.ui';
@@ -83,6 +84,12 @@ export class SlotCommissionComponent {
   public rarityLabel = computed(() =>
     commissionRarity(this.row().requirementEntries),
   );
+
+  public turnInBlocked = computed(() => {
+    const { isPartyHere, canFulfill } = this.row();
+    if (!isPartyHere) return t('travel.notHere');
+    return canFulfill ? undefined : t('slotCommission.requirementsNotMet');
+  });
 
   public requirementTooltip(entry: CommissionRequirementEntry): string {
     const name = entry.content ? contentName(entry.content) : '???';

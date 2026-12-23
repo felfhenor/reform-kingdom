@@ -99,7 +99,8 @@
         <button
           type="button"
           class="btn btn-xs btn-primary"
-          [disabled]="!r.canFulfill || !r.isPartyHere"
+          [disabled]="!!turnInBlocked()"
+          [ffTooltipDisabled]="turnInBlocked()"
           (click)="doTurnIn()"
           ffButton="ui-click"
           [ffSoundOffset]="1"

@@ -37,6 +37,7 @@ import { getCraftableRecipeEntries } from '@helpers/crafting/crafting';
 import {
   craftQueueStart,
   findStackableEntryIndex,
+  isUniqueCollectibleResultBlocked,
 } from '@helpers/crafting/crafting-queue';
 import { craftQueueRemove } from '@helpers/crafting/crafting-queue.ui';
 import { recipeCraftTime } from '@helpers/crafting/recipe-craft-time';
@@ -272,6 +273,17 @@ export class PanelPlayKingdomTradeskillComponent {
       tradeskill: this.tradeskillName(),
       minTradeskillLevel: entry.recipe.minTradeskillLevel,
     });
+  }
+
+  public craftBlockedReason(entry: CraftRecipeEntry): string | undefined {
+    if (entry.levelLocked) return this.levelLockedTooltip(entry);
+    if (isUniqueCollectibleResultBlocked(entry.recipe, this.tradeskill()))
+      return t('panelPlayKingdomTradeskill.canOnlyCraftOnce');
+    if (entry.maxCraftable === 0)
+      return t('panelPlayKingdomTradeskill.requirementsNotMet');
+    return this.isQueueFullForRecipe(entry.recipe.id)
+      ? t('panelPlayKingdomTradeskill.queueFull')
+      : undefined;
   }
 
   public craft(

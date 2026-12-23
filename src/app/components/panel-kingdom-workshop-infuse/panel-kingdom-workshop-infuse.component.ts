@@ -144,6 +144,21 @@ export class PanelKingdomWorkshopInfuseComponent {
     ];
   });
 
+  public infuseBlocked = computed(() => {
+    if (!this.modifiable())
+      return t('panelKingdomWorkshopInfuse.equippedGearCannotBe');
+    if (this.slotCount() === 0)
+      return t('panelKingdomWorkshopInfuse.thisItemHasNo');
+    if (this.selectedSlotIndex() === undefined)
+      return t('panelKingdomWorkshopInfuse.noSlotSelected');
+
+    const selected = this.visibleSelectedInfusion();
+    if (!selected) return t('panelKingdomWorkshopInfuse.noMaterialSelected');
+    return this.canAffordMaterial(selected.item.id)
+      ? undefined
+      : t('slotCommission.notEnoughGold');
+  });
+
   public onSearchInput(event: Event): void {
     this.searchText.set((event.target as HTMLInputElement).value);
   }

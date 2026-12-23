@@ -224,7 +224,8 @@
 
       <button
         class="btn btn-primary"
-        [disabled]="partyForm().invalid() || partyBreaksSharedClass()"
+        [disabled]="!!startBlocked()"
+        [ffTooltipDisabled]="startBlocked()"
         (click)="createWorld()"
         ffButton="ui-click"
         ffPadAction="menu"

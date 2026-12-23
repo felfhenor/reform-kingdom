@@ -50,6 +50,7 @@ import { globalEffectSumsOf } from '@helpers/hero/global-effect-state';
 import { heroNamesPick } from '@helpers/hero/hero-names.ui';
 import { getUnlockedJobs, jobIdsShared } from '@helpers/hero/job';
 import { createCharacter, setParty } from '@helpers/hero/party';
+import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import {
   legacyClearedEdictIds,
@@ -207,6 +208,14 @@ export class GameSetupWorldComponent implements OnInit {
       !jobIdsShared(this.seatedHeroes().map((hero) => hero.jobId)),
   );
 
+  public startBlocked = computed(() => {
+    if (this.partyForm().invalid())
+      return t('gameSetupWorld.everyHeroNeedsName');
+    return this.partyBreaksSharedClass()
+      ? t('gameSetupWorld.yourEdictsRequireEvery')
+      : undefined;
+  });
+
   constructor() {
     // Job content loads asynchronously; backfill the starting job once it arrives.
     effect(() => {
@@ -292,7 +301,7 @@ export class GameSetupWorldComponent implements OnInit {
   }
 
   public async createWorld() {
-    if (this.partyForm().invalid() || this.partyBreaksSharedClass()) return;
+    if (this.startBlocked()) return;
 
     // Starting a game without answering the consent prompt counts as declining it.
     setOption('analyticsOptInDismissed', true);

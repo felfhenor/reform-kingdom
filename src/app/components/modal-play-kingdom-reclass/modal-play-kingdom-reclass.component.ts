@@ -37,6 +37,7 @@ import {
   characterCurrentRegalia,
   regaliaMatchesCharacter,
 } from '@helpers/hero/regalia';
+import { t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { goldCoinId, hasGold } from '@helpers/item/materials';
 import {
@@ -148,6 +149,15 @@ export class ModalPlayKingdomReclassComponent {
       globalEffectSumsState().partySharesClass &&
       !jobIdsShared(this.picksModel().map((pick) => pick.jobId)),
   );
+
+  public reclassBlocked = computed(() => {
+    if (this.breaksSharedClass())
+      return t('modalPlayKingdomReclass.everyHeroMustShare');
+    if (!this.hasChanges()) return t('modalPlayKingdomReclass.noJobsChanged');
+    return this.canAffordReclass()
+      ? undefined
+      : t('slotCommission.notEnoughGold');
+  });
 
   constructor() {
     // Reseed the pickers from the live party each time the modal is opened.

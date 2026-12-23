@@ -87,7 +87,8 @@
 
     <button
       class="btn btn-sm btn-primary"
-      [disabled]="!hasChanges() || !canAffordReclass() || breaksSharedClass()"
+      [disabled]="!!reclassBlocked()"
+      [ffTooltipDisabled]="reclassBlocked()"
       (click)="$event.shiftKey || reclassAllSwal.fire()"
       (click.shift)="applyReclassAll()"
       ffButton="ui-click"

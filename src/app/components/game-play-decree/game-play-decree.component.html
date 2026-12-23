@@ -352,7 +352,8 @@
 
         <button
           class="btn btn-sm btn-primary"
-          [disabled]="!canAddClause()"
+          [disabled]="!!clauseBlocked()"
+          [ffTooltipDisabled]="clauseBlocked()"
           (click)="submitClause()"
           ffButton="ui-click"
         >

@@ -37,7 +37,9 @@
       class="btn btn-error btn-outline btn-sm"
       [disabled]="flux === 0 || !hasLearned()"
       [ffTooltipDisabled]="
-        hasLearned() ? undefined : ('playHeroesSkillTree.thereIsNothingTo' | t)
+        hasLearned()
+          ? ('playHeroesSkillTree.notEnoughMemoryFlux' | t)
+          : ('playHeroesSkillTree.thereIsNothingTo' | t)
       "
       (click)="requestReset()"
       ffButton="ui-error"

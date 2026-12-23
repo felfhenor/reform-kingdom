@@ -39,11 +39,13 @@ import {
 } from '@helpers/worker/worker-crafting.ui';
 import {
   kingdomWorkerStatsForLevel,
-  workerIsReadyToLevelUp,
   workerLevelUpCost,
   workerStatsForLevel,
 } from '@helpers/worker/worker-progression';
-import { workerLevelUp } from '@helpers/worker/worker-progression.ui';
+import {
+  workerLevelUp,
+  workerLevelUpBlockedReason,
+} from '@helpers/worker/worker-progression.ui';
 import {
   kingdomNodeGet,
   worldNodeByName,
@@ -192,9 +194,9 @@ export class PlayKingdomWorkersComponent {
     return entry ? workerLevelUpCost(entry.state.level) : 0;
   });
 
-  public canLevelUp = computed(() => {
+  public levelUpBlocked = computed(() => {
     const entry = this.selectedEntry();
-    return !!entry && workerIsReadyToLevelUp(entry.state);
+    return entry ? workerLevelUpBlockedReason(entry.state) : undefined;
   });
 
   public missingMaterials = computed(() => {

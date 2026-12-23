@@ -458,17 +458,21 @@ export class GamePlayDecreeComponent {
     return !!action && decreeClauseConflicts(action, this.otherClauses());
   });
 
-  public canAddClause = computed(() => {
+  public clauseBlocked = computed(() => {
+    if (!this.isEditing() && this.isClauseCapReached())
+      return t('gamePlayDecree.theDecreeIsFull');
+
     const action = this.draftAction();
-    if (!action) return false;
+    if (!action) return t('gamePlayDecree.clauseIncomplete');
     if (
       (action.type === 'GatherMaterial' || action.type === 'FarmNode') &&
       this.draftTargetQuantity() <= 0
     ) {
-      return false;
+      return t('gamePlayDecree.clauseIncomplete');
     }
-    if (!this.isEditing() && this.isClauseCapReached()) return false;
-    return !this.isDuplicateDraft();
+    return this.isDuplicateDraft()
+      ? t('gamePlayDecree.theDecreeAlreadyHas')
+      : undefined;
   });
 
   public toggleAutoMode(): void {
@@ -625,7 +629,7 @@ export class GamePlayDecreeComponent {
 
   public submitClause(): void {
     const action = this.draftAction();
-    if (!action || !this.canAddClause()) return;
+    if (!action || this.clauseBlocked()) return;
 
     const editingClauseId = this.editingClauseId();
     const succeeded = editingClauseId

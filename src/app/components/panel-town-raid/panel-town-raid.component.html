@@ -60,7 +60,8 @@
       <button
         type="button"
         class="btn btn-sm btn-primary"
-        [disabled]="!canEngage()"
+        [disabled]="!!engageBlocked()"
+        [ffTooltipDisabled]="engageBlocked()"
         (click)="engageRaid()"
         ffButton="ui-click"
       >
@@ -72,7 +73,8 @@
           <button
             type="button"
             class="btn btn-sm btn-block btn-neutral shrink-0"
-            [disabled]="!option.canBuyoff || isBuyoffPending()"
+            [disabled]="!!option.blockedReason || isBuyoffPending()"
+            [ffTooltipDisabled]="option.blockedReason"
             (click)="buyoff(option.kind)"
             ffButton="ui-click"
           >
