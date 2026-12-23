@@ -40,6 +40,7 @@ export function combatSummonMonster(
       summoner.level,
       combatSummonIndex(combat),
       summoner.isEnemy,
+      combat.simulation?.mapName,
     ),
     summonerId: summoner.id,
   };

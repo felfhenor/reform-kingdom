@@ -206,6 +206,8 @@ export type CombatSimulation = {
   manual: boolean;
   // Batch runs skip logging and status-card events entirely.
   quiet: boolean;
+  // The encounter's map, which is not where the party stands.
+  mapName?: string;
 };
 
 export type CombatTurn = {

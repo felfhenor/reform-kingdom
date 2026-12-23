@@ -47,19 +47,18 @@ export function monsterStatsForRun(
   );
 }
 
-// Extra skills come from the region the party is fighting in, never one the monster already has.
+// Extra skills come from the fight's region, never one the monster already has.
 export function monsterSkillsForRun(
   monster: MonsterContent,
   level: number,
+  mapName = worldCurrentLocationState().mapName,
 ): MonsterSkill[] {
   const skills = monsterSkillsAtLevel(monster, level);
   const extra = globalEffectSumsState().enemyExtraSkills;
   if (extra <= 0) return skills;
 
   const known = skills.map((skill) => skill.skillId);
-  const pool = (
-    regionForMap(worldCurrentLocationState().mapName)?.skillPool ?? []
-  ).filter(
+  const pool = (regionForMap(mapName)?.skillPool ?? []).filter(
     (skill) =>
       skill.minLevel <= level &&
       skill.maxLevel >= level &&

@@ -21,6 +21,7 @@ import type {
   ColosseumSetup,
   Combat,
   CombatSimulation,
+  EncounterContent,
   EncounterId,
   EquipmentBlock,
   EquipmentContent,
@@ -182,18 +183,22 @@ export function colosseumCreateFight(
   level?: number,
 ): Combat | undefined {
   const name = contentNameById(encounterId) ?? 'Colosseum';
+  // Nodes are keyed by the untranslated name.
+  const nodeName = getEntry<EncounterContent>(encounterId)?.name ?? '';
+  const mapName = worldNodeByName(nodeName)?.mapName;
   const created = encounterCreateFightCombat(
     encounterId,
     fightIndex,
     name,
     party,
     level,
+    mapName,
   );
   if (!created) return undefined;
 
   return structuredClone({
     ...created,
     ambushedBy: combatRollAmbush(party),
-    simulation,
+    simulation: { ...simulation, mapName },
   });
 }

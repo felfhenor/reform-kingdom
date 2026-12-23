@@ -33,11 +33,16 @@ import {
   combatLogReset,
   combatSimulationLog,
 } from '@helpers/combat/combat-log';
+import { combatSummonMonster } from '@helpers/combat/combat-summon';
 import { COLOSSEUM_MAX_ROUNDS } from '@helpers/config';
 import { ensureEncounter } from '@helpers/content/ensure-encounternode';
 import { ensureEquipment } from '@helpers/content/ensure-item';
 import { ensureJob } from '@helpers/content/ensure-job';
-import { ensureMonster } from '@helpers/content/ensure-monster';
+import {
+  ensureMonster,
+  ensureMonsterSkill,
+} from '@helpers/content/ensure-monster';
+import { ensureRegion } from '@helpers/content/ensure-region';
 import {
   ensureEquipmentSkillTechnique,
   ensureSkill,
@@ -48,6 +53,7 @@ import {
   defaultEquipment,
   defaultStats,
 } from '@helpers/defaults';
+import { encounterCreateFightCombat } from '@helpers/encounter/encounter';
 import { legacy } from '@helpers/legacy/legacy';
 import { rngNumberRange } from '@helpers/rng';
 import { gamestate } from '@helpers/state-game';
@@ -60,6 +66,7 @@ import type {
   EquipmentSkillId,
   JobId,
   MonsterId,
+  RegionId,
   SkillTreeNodeId,
 } from '@interfaces';
 
@@ -364,6 +371,72 @@ describe('colosseum runs', () => {
       .mocked(rngNumberRange)
       .mock.calls.filter(([min, max]) => min === 2 && max === 3);
     expect(levelRolls).toHaveLength(1);
+  });
+});
+
+describe('edict extra skills', () => {
+  const region = (mapName: string, skillId: string) =>
+    ensureRegion({
+      id: mapName as RegionId,
+      mapName,
+      skillPool: [
+        ensureMonsterSkill({
+          skillId: skillId as EquipmentSkillId,
+          minLevel: 1,
+          maxLevel: 50,
+        }),
+      ],
+    });
+
+  function standInHomeland(extra: number): void {
+    seedContent([
+      rat,
+      arena,
+      region('Homeland', 'home-skill'),
+      region('Farland', 'far-skill'),
+    ]);
+    seedWorldNodes([
+      { name: 'Arena', type: 'ExploreNode', mapName: 'Farland' },
+    ]);
+    seedGamestate((state) => {
+      state.world.currentLocation.mapName = 'Homeland';
+      state.globalEffectSums.enemyExtraSkills = extra;
+    });
+  }
+
+  const simulate = () =>
+    colosseumCreateFight([], arena.id, 0, { manual: false, quiet: true })!;
+
+  it.each([
+    [
+      "gives simulated monsters skills from the encounter's region",
+      { extra: 1, expected: ['far-skill'] },
+    ],
+    [
+      'gives simulated monsters nothing extra without the effect',
+      { extra: 0, expected: [] },
+    ],
+  ])('%s', (_title, { extra, expected }) => {
+    standInHomeland(extra);
+
+    expect(simulate().guardians[0].skillIds).toEqual(expected);
+  });
+
+  it("gives a simulated enemy's summon skills from the encounter's region", () => {
+    standInHomeland(1);
+    const combat = simulate();
+
+    const summon = combatSummonMonster(combat, combat.guardians[0], rat.id);
+
+    expect(summon?.skillIds).toEqual(['far-skill']);
+  });
+
+  it("gives a real fight's monsters skills from the party's region", () => {
+    standInHomeland(1);
+
+    const combat = encounterCreateFightCombat(arena.id, 0, 'Arena', []);
+
+    expect(combat?.guardians[0].skillIds).toEqual(['home-skill']);
   });
 });
 

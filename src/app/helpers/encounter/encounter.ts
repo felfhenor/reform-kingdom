@@ -23,6 +23,7 @@ export function encounterCreateFightCombat(
   locationName: string,
   party: Character[] = worldPartyState(),
   level?: number,
+  mapName?: string,
 ): Combat | undefined {
   const encounter = getEntry<EncounterContent>(encounterId);
   if (!encounter) return undefined;
@@ -49,7 +50,14 @@ export function encounterCreateFightCombat(
     );
 
   return {
-    ...combatCreateForEncounter(party, monsters, encounterLevel, locationName),
+    ...combatCreateForEncounter(
+      party,
+      monsters,
+      encounterLevel,
+      locationName,
+      undefined,
+      mapName,
+    ),
     encounterId,
     fightIndex,
     encounterLevel,

@@ -215,6 +215,7 @@ export function combatantFromMonster(
   level: number,
   index: number,
   isEnemy = true,
+  mapName?: string,
 ): Combatant {
   const scaled = isEnemy
     ? monsterStatsForRun(monster, level)
@@ -226,7 +227,7 @@ export function combatantFromMonster(
     Energy: Math.floor(scaled.Energy),
   };
   const skills = isEnemy
-    ? monsterSkillsForRun(monster, level)
+    ? monsterSkillsForRun(monster, level, mapName)
     : monsterSkillsAtLevel(monster, level);
 
   return {
@@ -311,6 +312,7 @@ export function combatCreateForEncounter(
   encounterLevel: number,
   locationName = 'Unknown',
   helpers: Combatant[] = [],
+  mapName?: string,
 ): Combat {
   const heroes: Combatant[] = party.map((character) =>
     combatantFromCharacter(character),
@@ -318,7 +320,7 @@ export function combatCreateForEncounter(
   heroes.forEach(combatantForgetSkills);
 
   const guardians: Combatant[] = monsters.map((monster, i) =>
-    combatantFromMonster(monster, encounterLevel, i),
+    combatantFromMonster(monster, encounterLevel, i, true, mapName),
   );
   guardians.forEach((guardian) =>
     combatantApplyInitiativeBonus(guardian, heroes),
