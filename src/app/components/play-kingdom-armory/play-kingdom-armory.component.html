@@ -55,11 +55,9 @@
         [title]="'playKingdomArmory.sellItems' | t"
         [text]="
           'playKingdomArmory.sellConfirm'
-            | t
-              : {
-                  count: (selectedCount() | number),
-                  gold: (selectedGoldTotal() | number),
-                }
+            | tPlural
+              : selectedCount()
+              : { gold: (selectedGoldTotal() | number) }
         "
         icon="warning"
         [confirmButtonText]="'playKingdomArmory.yesSellThem' | t"

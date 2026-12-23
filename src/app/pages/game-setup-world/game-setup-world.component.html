@@ -191,10 +191,7 @@
     <div class="card-body flex-row items-center justify-between gap-4 p-4">
       <span class="tabular-nums flex gap-2">
         <span class="badge badge-data">
-          {{
-            'gameSetupWorld.fragments'
-              | t: { fragmentTotal: (fragmentTotal() | number) }
-          }}
+          {{ 'gameSetupWorld.fragments' | tPlural: fragmentTotal() }}
         </span>
 
         <span class="badge badge-data">

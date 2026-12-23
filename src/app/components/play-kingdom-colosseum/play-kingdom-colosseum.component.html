@@ -232,10 +232,7 @@
                       </span>
                     }
                     <span class="badge badge-sm badge-data tabular-nums">
-                      {{
-                        'playKingdomColosseum.runs'
-                          | t: { runs: (result.runs | number) }
-                      }}
+                      {{ 'playKingdomColosseum.runs' | tPlural: result.runs }}
                     </span>
                   </h2>
                 </div>
@@ -274,10 +271,7 @@
                       [value]="losses"
                       [max]="result.runs"
                     >
-                      {{
-                        'playKingdomColosseum.losses'
-                          | t: { losses: (losses | number) }
-                      }}
+                      {{ 'playKingdomColosseum.losses' | tPlural: losses }}
                     </ff-bar-progress>
                   </div>
                 }

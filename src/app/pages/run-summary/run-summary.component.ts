@@ -60,6 +60,7 @@ import { isSetup } from '@helpers/setup';
 import type { GameId, JobContent } from '@interfaces';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 
 function withSkill<T extends { skillFamily: string }>(used?: T) {
   return used
@@ -77,6 +78,7 @@ function withSkill<T extends { skillFamily: string }>(used?: T) {
   imports: [
     FFAllowFocusDirective,
     TPipe,
+    TPluralPipe,
     ContentNamePipe,
     FFAtlasImageComponent,
     FFBarProgressComponent,

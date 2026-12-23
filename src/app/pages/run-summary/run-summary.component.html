@@ -282,9 +282,9 @@
                   <span class="badge badge-data tabular-nums">
                     {{
                       'runSummary.fragmentsScoreX'
-                        | t
+                        | tPlural
+                          : summary.fragments
                           : {
-                              fragments: (summary.fragments | number),
                               multiplier:
                                 (summary.multiplier | number: '1.0-2'),
                             }

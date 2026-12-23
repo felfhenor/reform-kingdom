@@ -21,6 +21,7 @@ import { worldNodeEncounter } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 
 @Component({
   selector: 'app-panel-map-node-badges-explore',
@@ -28,6 +29,7 @@ import { TPipe } from '@pipes/t.pipe';
   imports: [
     FFAllowFocusDirective,
     TPipe,
+    TPluralPipe,
     ContentNamePipe,
     DetailMonsterSummaryComponent,
     TippyDirective,

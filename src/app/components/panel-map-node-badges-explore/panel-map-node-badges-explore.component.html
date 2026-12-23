@@ -50,7 +50,7 @@
 
 @if (encounters) {
   <div class="badge badge-data">
-    {{ 'panelMapNodeBadgesExplore.encounters' | t: { encounters: encounters } }}
+    {{ 'panelMapNodeBadgesExplore.encounters' | tPlural: encounters }}
   </div>
 }
 
@@ -61,10 +61,7 @@
     [tp]="monstersTooltip"
     [tpPlacement]="'top'"
   >
-    {{
-      'panelMapNodeBadgesExplore.monsters'
-        | t: { monsterCountValue: monsterCountValue }
-    }}
+    {{ 'panelMapNodeBadgesExplore.monsters' | tPlural: monsterCountValue }}
   </div>
 }
 

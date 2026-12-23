@@ -77,6 +77,7 @@ import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { ContentShorthandPipe } from '@pipes/content-shorthand.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { AnimationService } from '@services/animation.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { sortBy, uniq } from 'es-toolkit/compat';
@@ -98,6 +99,7 @@ const heroPickSchema = schema<HeroPick>((hero) => {
 @Component({
   imports: [
     TPipe,
+    TPluralPipe,
     ContentNamePipe,
     ContentShorthandPipe,
     ContentDescriptionPipe,

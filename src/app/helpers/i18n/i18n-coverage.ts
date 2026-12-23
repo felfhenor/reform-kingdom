@@ -1,4 +1,4 @@
-import { t } from '@helpers/i18n/i18n';
+import { tPlural } from '@helpers/i18n/i18n';
 import { I18N_PLURAL_FORM, i18nValidate } from '@helpers/i18n/i18n-validate';
 import type {
   I18nCoverageLine,
@@ -54,7 +54,7 @@ function i18nCoverageSourceProblems(report: I18nCoverageReport): string[] {
   return Object.entries(report.files)
     .filter(([, counts]) => counts.sourceOnly > 0)
     .map(([file, counts]) =>
-      t('modValidation.sourceOnlyLines', { file, count: counts.sourceOnly }),
+      tPlural('modValidation.sourceOnlyLines', counts.sourceOnly, { file }),
     );
 }
 

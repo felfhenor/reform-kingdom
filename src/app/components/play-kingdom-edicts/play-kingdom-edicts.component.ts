@@ -19,6 +19,7 @@ import type { EdictKind } from '@interfaces';
 import { ContentDescriptionPipe } from '@pipes/content-description.pipe';
 import { ContentNamePipe } from '@pipes/content-name.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 
 @Component({
   selector: 'app-play-kingdom-edicts',
@@ -27,6 +28,7 @@ import { TPipe } from '@pipes/t.pipe';
     ContentDescriptionPipe,
     ContentNamePipe,
     TPipe,
+    TPluralPipe,
     FFBlankSlateComponent,
     ButtonKingdomBackComponent,
     FFCardPageComponent,
@@ -47,11 +49,9 @@ import { TPipe } from '@pipes/t.pipe';
         <span pageactionssecondary class="badge badge-data tabular-nums">
           {{
             'playKingdomEdicts.fragmentsScore'
-              | t
-                : {
-                    fragmentTotal: (fragmentTotal() | number),
-                    scoreMultiplier: (scoreMultiplier() | number: '1.0-2'),
-                  }
+              | tPlural
+                : fragmentTotal()
+                : { scoreMultiplier: (scoreMultiplier() | number: '1.0-2') }
           }}
         </span>
       }
@@ -78,11 +78,9 @@ import { TPipe } from '@pipes/t.pipe';
               <span class="badge badge-sm badge-data tabular-nums">
                 {{
                   'playKingdomEdicts.fragments'
-                    | t
-                      : {
-                          fragments: edict.fragments > 0 ? '+' : '',
-                          fragments2: (edict.fragments | number),
-                        }
+                    | tPlural
+                      : edict.fragments
+                      : { sign: edict.fragments > 0 ? '+' : '' }
                 }}
               </span>
               <span class="type-meta">{{ kindLabel(edict.kind) }}</span>

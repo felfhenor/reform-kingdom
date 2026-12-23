@@ -20,7 +20,7 @@ import {
   kingdomSubviewShow,
   uiClockTick,
 } from '@helpers/engine/ui';
-import { t } from '@helpers/i18n/i18n';
+import { t, tPlural } from '@helpers/i18n/i18n';
 import { armoryCap, armoryGet } from '@helpers/kingdom/armory';
 import { armoryStatusDotClass } from '@helpers/kingdom/armory.ui';
 import { kingdomNavSections } from '@helpers/kingdom/kingdom-nav.ui';
@@ -116,15 +116,11 @@ export class PanelKingdomNavComponent {
     if (building.queue.length === 0)
       return t('panelKingdomNav.lvIdle', { label, level });
 
-    const units = formatNumber(
-      craftQueueUnitsRemaining(tradeskill),
-      this.locale,
-    );
+    const units = craftQueueUnitsRemaining(tradeskill);
     const remaining = formatDuration(craftQueueTicksRemaining(tradeskill));
-    return t('panelKingdomNav.lvItemsCraftingRemaining', {
+    return tPlural('panelKingdomNav.lvItemsCraftingRemaining', units, {
       label,
       level,
-      units,
       remaining,
     });
   }

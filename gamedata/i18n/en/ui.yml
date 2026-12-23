@@ -138,7 +138,9 @@ modValidation:
   notTranslatable: '{{ where }}: not translatable text.'
   unknownEntry: '{{ where }}: no {{ type }} has this name.'
   unknownNode: '{{ where }}: no map node has this name.'
-  sourceOnlyLines: '{{ file }}: {{ count }} lines match their _en text but the English has changed, so they show the new English until translated. If your _en holds translated text instead of the English you translated from, put the English back.'
+  sourceOnlyLines:
+    one: '{{ file }}: {{ count }} line matches its _en text but the English has changed, so it shows the new English until translated. If your _en holds translated text instead of the English you translated from, put the English back.'
+    other: '{{ file }}: {{ count }} lines match their _en text but the English has changed, so they show the new English until translated. If your _en holds translated text instead of the English you translated from, put the English back.'
 duration:
   shortHours: '{{ count }}h'
   shortMinutes: '{{ count }}m'
@@ -1110,7 +1112,9 @@ panelHeroesSkillTreeGrid:
 panelKingdomNav:
   kingdomNavigation: Kingdom Navigation
   kingdom: Kingdom
-  lvItemsCraftingRemaining: '{{ label }} Lv. {{ level }} ({{ units }} items crafting, {{ remaining }} remaining)'
+  lvItemsCraftingRemaining:
+    one: '{{ label }} Lv. {{ level }} ({{ count }} item crafting, {{ remaining }} remaining)'
+    other: '{{ label }} Lv. {{ level }} ({{ count }} items crafting, {{ remaining }} remaining)'
   idleWorkers: '{{ label }} ({{ idle }} idle)'
   lvIdle: '{{ label }} Lv. {{ level }} (idle)'
 panelKingdomWorkersOrder:
@@ -1217,8 +1221,12 @@ panelMapNodeBadgesExplore:
   theMemoryOfHas: The memory of {{ sealRegionValue }} has been sealed! It took {{ sealTicksTime }} to seal it.
   theFirstTimeThis: The first time this location is cleared, it seals the memory of {{ sealRegionValue }}. The sooner it's sealed, the more it scores at the end of the run.
   decreeNeedsSeal: Under the Taskmaster's Intervention, the Decree can only fight here once {{ sealRegionValue }} is sealed.
-  encounters: '{{ encounters }} Encounters'
-  monsters: '{{ monsterCountValue }} Monsters'
+  encounters:
+    one: '{{ count }} Encounter'
+    other: '{{ count }} Encounters'
+  monsters:
+    one: '{{ count }} Monster'
+    other: '{{ count }} Monsters'
   rewards: '{{ obtained }}/{{ total }} Rewards'
   sealed: Sealed
   seal: Seal
@@ -1509,7 +1517,9 @@ playKingdomArmory:
   thisCannotBeDone: This cannot be done in combat.
   searchByNameOr: Search by name or description...
   noEquipmentFound: No equipment found.
-  sellConfirm: Are you sure you want to sell {{ count }} items for {{ gold }} gold?
+  sellConfirm:
+    one: Are you sure you want to sell {{ count }} item for {{ gold }} gold?
+    other: Are you sure you want to sell {{ count }} items for {{ gold }} gold?
   yesSellThem: Yes, Sell Them
   noCancel: No, Cancel
 playKingdomAstralprojector:
@@ -1543,10 +1553,14 @@ playKingdomColosseum:
   cancel: Cancel
   simulateFightsToSee: Simulate fights to see results here.
   lv: Lv. {{ min }}-{{ max }}
-  runs: '{{ runs }} runs'
+  runs:
+    one: '{{ count }} run'
+    other: '{{ count }} runs'
   winRate: '{{ winRate }} win rate'
   fight: Fight {{ index }}
-  losses: '{{ losses }} losses'
+  losses:
+    one: '{{ count }} loss'
+    other: '{{ count }} losses'
   avgDamage: Avg. Damage
   avgHealing: Avg. Healing
   avgKills: Avg. Kills
@@ -1595,8 +1609,12 @@ playKingdomCommissions:
   towns: Towns
 playKingdomEdicts:
   edicts: Edicts
-  fragmentsScore: '{{ fragmentTotal }} Fragments - score x{{ scoreMultiplier }}'
-  fragments: '{{ fragments }}{{ fragments2 }} Fragments'
+  fragmentsScore:
+    one: '{{ count }} Fragment - score x{{ scoreMultiplier }}'
+    other: '{{ count }} Fragments - score x{{ scoreMultiplier }}'
+  fragments:
+    one: '{{ sign }}{{ count }} Fragment'
+    other: '{{ sign }}{{ count }} Fragments'
   thisRunHasNo: This run has no edicts.
 playKingdomHome:
   kingdom: Kingdom
@@ -1833,7 +1851,9 @@ gameSetupWorld:
   noEdictsAreAvailable: No edicts are available yet.
   yourEdicts: Your Edicts
   noEdictsPickedThis: No edicts picked. This is the standard experience.
-  fragments: '{{ fragmentTotal }} Fragments'
+  fragments:
+    one: '{{ count }} Fragment'
+    other: '{{ count }} Fragments'
   scoreX: Score x{{ scoreMultiplier }}
   startGame: Start Game
   seed: Seed
@@ -1899,7 +1919,9 @@ runSummary:
   notTrackedForThis: Not tracked for this run
   remembrance: Remembrance
   edicts: Edicts
-  fragmentsScoreX: '{{ fragments }} Fragments - score x{{ multiplier }}'
+  fragmentsScoreX:
+    one: '{{ count }} Fragment - score x{{ multiplier }}'
+    other: '{{ count }} Fragments - score x{{ multiplier }}'
   unknownEdict: Unknown Edict
   noEdicts: No edicts.
   score: Score
