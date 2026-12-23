@@ -660,6 +660,12 @@ describe('travelPathFrom', () => {
     ]);
   });
 
+  it('still walks to a node on the same map when teleports are disallowed', () => {
+    expect(travelPathFrom(carrina(1, 0), 'Field Ruins', false)).toEqual([
+      carrinaMove(2, 0),
+    ]);
+  });
+
   it('returns undefined when the destination node does not exist', () => {
     expect(travelPathFrom(carrina(0, 0), 'Nowhere')).toBeUndefined();
   });

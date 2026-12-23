@@ -255,6 +255,14 @@ export function travelPathFrom(
   nodeRule: PathNodeRule = 'AvoidExceptHappenings',
   outpostRouting: OutpostRouting = 'Unlocked',
 ): TravelStep[] | undefined {
+  // Idle town workers ask about every node each tick, so other maps are ruled out before the cache checks.
+  if (
+    !allowTeleport &&
+    worldNodeByName(destinationNodeName)?.mapName !== location.mapName
+  ) {
+    return undefined;
+  }
+
   const currentMaps = allMaps();
   const currentDiscoveredCollectibleCount = discoveredCollectibleCount();
   const currentOutpostTeleportKey = outpostsWithTeleportUnlocked()
