@@ -191,6 +191,11 @@ export function combatantStartTurn(
       combatCombatantTakeDamage(combatant, -combatant.totalStats.Health);
 
       combatUnapplyAllStatusEffects(combat, combatant);
+
+      // Set directly, since a second heal would float another number.
+      if (!combatantIsDead(combatant)) {
+        combatant.hp = combatant.totalStats.Health;
+      }
     } else {
       return 'over';
     }

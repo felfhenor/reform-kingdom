@@ -15,13 +15,17 @@ vi.mock('@helpers/achievement/achievement-moment');
 vi.mock('@helpers/hero/luck');
 
 import { achievementsMoment } from '@helpers/achievement/achievement-moment';
-import { combatDoCombatIteration } from '@helpers/combat/combat';
+import {
+  combatantStartTurn,
+  combatDoCombatIteration,
+} from '@helpers/combat/combat';
 import {
   combatCheckIfOver,
   combatResolveAutoWin,
   isCombatOver,
 } from '@helpers/combat/combat-end';
 import { combatantMessageToken, combatLog } from '@helpers/combat/combat-log';
+import { combatApplyStatusEffectToTarget } from '@helpers/combat/combat-statuseffects';
 import { monsterXpReward, xpForOverLevel } from '@helpers/combat/monster';
 import { commissionRecordMonsterKill } from '@helpers/commission/commission-kill-progress';
 import {
@@ -82,6 +86,7 @@ import {
   buildEquipmentSkill,
   buildHeroCombatant,
   buildMonsterCombatant,
+  buildStatusEffect,
   buildTestCombatant,
 } from '@/testing/builders';
 import { seedContent } from '@/testing/content';
@@ -287,6 +292,78 @@ describe('a side wiped mid-round in a manual fight', () => {
     expect(gamestate().world.combat).toBeUndefined();
     expect(travelBeginDeathsDoor).toHaveBeenCalled();
   });
+});
+
+describe('reviving under an effect that changes max Health', () => {
+  it.each([
+    [
+      'comes back at the restored max when the effect had lowered it',
+      {
+        apply: 'TakeDamageFromStat',
+        unapply: 'AddDamageToStat',
+        maxAtDeath: 60,
+      },
+    ],
+    [
+      'comes back at the unboosted max when the effect had raised it',
+      {
+        apply: 'AddDamageToStat',
+        unapply: 'TakeDamageFromStat',
+        maxAtDeath: 140,
+      },
+    ],
+  ] as const)('%s', (_title, { apply, unapply, maxAtDeath }) => {
+    const combatant = buildTestCombatant({
+      combatStats: { ...defaultCombatStats(), reviveChance: 100 },
+    });
+    const combat = fight({ heroes: [combatant] });
+    combatApplyStatusEffectToTarget(
+      combat,
+      combatant,
+      buildStatusEffect({
+        statScaling: { ...defaultStats(), Health: 0.4 },
+        creatorStats: { ...defaultStats(), Health: 100 },
+        onApply: [{ type: apply, modifyStat: 'Health' }],
+        onUnapply: [{ type: unapply, modifyStat: 'Health' }],
+      }),
+    );
+    expect(combatant.totalStats.Health).toBe(maxAtDeath);
+    combatant.hp = 0;
+
+    combatantStartTurn(combat, combatant);
+
+    expect(combatant).toMatchObject({
+      hp: 100,
+      totalStats: { Health: 100 },
+      statusEffects: [],
+    });
+  });
+});
+
+it('still dies to an effect that deals lethal damage as the revive removes it', () => {
+  const combatant = buildTestCombatant({
+    combatStats: { ...defaultCombatStats(), reviveChance: 100 },
+  });
+  const combat = fight({ heroes: [combatant] });
+  combatApplyStatusEffectToTarget(
+    combat,
+    combatant,
+    buildStatusEffect({
+      statScaling: { ...defaultStats(), Health: 10 },
+      creatorStats: { ...defaultStats(), Health: 100 },
+      onUnapply: [{ type: 'TakeDamage' }],
+    }),
+  );
+  combatant.hp = 0;
+
+  expect(combatantStartTurn(combat, combatant)).toBe('over');
+
+  expect(combatant).toMatchObject({ hp: 0, statusEffects: [] });
+  expect(logMessages()[0]).toContain(
+    t('combat.hasBeenDefeated', {
+      combatant: combatantMessageToken(combatant),
+    }),
+  );
 });
 
 describe('combatCheckIfOver', () => {
