@@ -9,6 +9,7 @@ import {
 } from '@helpers/config';
 import { uiTextFontFamily, uiTextLetterSpacing } from '@helpers/engine/font.ui';
 import { isMotionReduced } from '@helpers/engine/motion';
+import { i18nNumber } from '@helpers/i18n/i18n';
 import { easeOutBack } from '@helpers/pixi/pixi-node-reveal';
 import type { GatherVfxEvent } from '@interfaces';
 import { clamp } from 'es-toolkit/compat';
@@ -88,7 +89,7 @@ export function pixiFloatingTextCreate(
     event.quantity === undefined
       ? undefined
       : pixiFloatingTextLabelCreate(
-          `+${event.quantity.toLocaleString()}`,
+          `+${i18nNumber(event.quantity)}`,
           0x4ade80,
           14,
         );

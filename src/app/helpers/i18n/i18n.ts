@@ -85,6 +85,10 @@ function i18nPluralRules(): Intl.PluralRules {
   return rules;
 }
 
+export function i18nNumber(value: number): string {
+  return value.toLocaleString(_i18nLocale());
+}
+
 export function tPlural(
   key: I18nPluralKey,
   count: number,
@@ -94,7 +98,7 @@ export function tPlural(
   const form = i18nPluralRules().select(count);
   const template = ui[`${key}.${form}`] ?? ui[`${key}.other`] ?? key;
   return ffFillPlaceholders(template, {
-    count: count.toLocaleString(),
+    count: i18nNumber(count),
     ...params,
   });
 }

@@ -1,5 +1,5 @@
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
-import { enumLabel, i18nLocale, tPlural } from '@helpers/i18n/i18n';
+import { enumLabel, tPlural } from '@helpers/i18n/i18n';
 import {
   contentDescription,
   contentNameById,
@@ -104,9 +104,7 @@ function armorySoldLogPart(
     return tradeEquipmentItemLogPart(entries[0].item);
   }
   return {
-    html: tPlural('armory.piecesOfEquipment', entries.length, {
-      count: entries.length.toLocaleString(i18nLocale()),
-    }),
+    html: tPlural('armory.piecesOfEquipment', entries.length),
   };
 }
 

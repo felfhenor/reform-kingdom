@@ -7,7 +7,7 @@ import {
 } from '@helpers/engine/analytics';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
 import { rangeLabel } from '@helpers/engine/leveled-range';
-import { i18nLocale, t } from '@helpers/i18n/i18n';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentName, contentNameById } from '@helpers/i18n/i18n-content';
 import { gamestate, updateGamestate, workersState } from '@helpers/state-game';
 import { workerNodeBlockReasonText } from '@helpers/worker/worker-assignment.ui';
@@ -135,7 +135,7 @@ function workerCraftSlot(
   const params = {
     name: contentName(worker),
     name2: contentName(item),
-    left: remaining?.toLocaleString(i18nLocale()),
+    left: remaining === undefined ? undefined : i18nNumber(remaining),
   };
   const key =
     remaining === undefined

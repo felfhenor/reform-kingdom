@@ -48,6 +48,7 @@ import { encounterStartFight } from '@helpers/encounter/encounter';
 import { encounterRandomStartFight } from '@helpers/encounter/encounter-random-combat';
 import { rangeLabel } from '@helpers/engine/leveled-range';
 import { notifySuccess } from '@helpers/engine/notify';
+import { formatDuration } from '@helpers/engine/timer';
 import {
   caravanTradeOpen,
   exchangeNodeOpen,
@@ -348,11 +349,13 @@ export class PanelMapNodeComponent {
     return entry ? travelRouteTo(entry.nodeName)?.path : undefined;
   });
 
-  public travelSeconds = computed(() => {
+  public travelTime = computed(() => {
     const path = this.travelPath();
     if (!path) return undefined;
 
-    return travelTicksRemaining(path, worldCurrentLocationState());
+    return formatDuration(
+      travelTicksRemaining(path, worldCurrentLocationState()),
+    );
   });
 
   private travelState = computed(() => worldTravelState());

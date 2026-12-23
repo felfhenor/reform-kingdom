@@ -1217,7 +1217,7 @@ export type I18nKey =
   | 'panelMapNode.noInformationAvailableYet'
   | 'panelMapNode.noTradersAreAvailable'
   | 'panelMapNode.travel'
-  | 'panelMapNode.travelS'
+  | 'panelMapNode.travelTime'
   | 'panelMapNode.viewMap'
   | 'panelMapNode.visit'
   | 'panelMapNode.youPrayAtThe'

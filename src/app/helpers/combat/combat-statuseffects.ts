@@ -16,7 +16,7 @@ import {
 import { combatCombatantCombatStatSucceedsChance } from '@helpers/combat/combat-stats';
 import { STATUS_EFFECT_DEBUFF_MIN_AMOUNT } from '@helpers/config';
 import { getEntry } from '@helpers/content/content';
-import { t } from '@helpers/i18n/i18n';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
 import { runStatsRecordHit } from '@helpers/run-stats/run-stats-combat';
 import type { Combat, Combatant, CombatStatBlock } from '@interfaces/combat';
@@ -345,9 +345,9 @@ function combatHandleStatusEffectBehaviors(
     // Spread here, not in templateData, so combatant keeps the damage/healing applied above.
     const renderData = {
       ...templateData,
-      damage: templateData.damage.toLocaleString(),
-      healing: templateData.healing.toLocaleString(),
-      absdamage: templateData.absdamage.toLocaleString(),
+      damage: i18nNumber(templateData.damage),
+      healing: i18nNumber(templateData.healing),
+      absdamage: i18nNumber(templateData.absdamage),
       combatant: { ...combatant, name: combatantMessageToken(combatant) },
       combatantStatus: combatantStatusText(combatant),
     };

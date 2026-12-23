@@ -6,7 +6,7 @@ import {
 import { resolvedDropLogPart } from '@helpers/combat/combat-rewards';
 import { getEntry } from '@helpers/content/content';
 import { notifyError } from '@helpers/engine/notify';
-import { i18nLabels, t } from '@helpers/i18n/i18n';
+import { i18nLabels, i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { equipmentItemDisplayName } from '@helpers/item/affix';
 import { armoryHasRoom } from '@helpers/kingdom/armory';
@@ -82,7 +82,7 @@ export function tradeGoodsLogPart(
   const part = drop ? resolvedDropLogPart(drop) : undefined;
   if (!part || drop?.kind === 'Item' || quantity === 1) return part;
 
-  return { ...part, html: `${quantity.toLocaleString()}x ${part.html}` };
+  return { ...part, html: `${i18nNumber(quantity)}x ${part.html}` };
 }
 
 // A specific rolled instance, so its affixes show in the name.

@@ -35,7 +35,7 @@ import {
   skillTechniqueDamageScalingStat,
   skillTechniqueWithStatBonuses,
 } from '@helpers/hero/skill';
-import { t } from '@helpers/i18n/i18n';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentName, contentNestedText } from '@helpers/i18n/i18n-content';
 import { rngRun } from '@helpers/rng-run';
 import { runStatsRecordHit } from '@helpers/run-stats/run-stats-combat';
@@ -172,7 +172,7 @@ function combatApplyBulwark(
     t('combatCurse.bulwark', {
       combatant: combatantMessageToken(bearer),
       target: combatantMessageToken(target),
-      damage: applied.dealt.toLocaleString(),
+      damage: i18nNumber(applied.dealt),
       combatant2: combatantStatusText(bearer),
     }),
     bearer,
@@ -270,8 +270,8 @@ function combatLogTechniqueMessage(
     combat,
     skill: { ...skill, name: contentName(skill) },
     technique,
-    damage: outcome.damage.toLocaleString(),
-    absdamage: Math.abs(outcome.damage).toLocaleString(),
+    damage: i18nNumber(outcome.damage),
+    absdamage: i18nNumber(Math.abs(outcome.damage)),
     damageText: outcome.damageText,
     combatant: { ...combatant, name: combatantMessageToken(combatant) },
     target: { ...target, name: combatantMessageToken(target) },
@@ -302,7 +302,7 @@ function combatApplyRetaliation(
     combat,
     t('combatDamage.tookDamageInRetaliation', {
       combatant: combatantMessageToken(combatant),
-      damage: damage.toLocaleString(),
+      damage: i18nNumber(damage),
       combatant2: combatantStatusText(combatant),
     }),
     combatant,

@@ -19,7 +19,7 @@ import {
 } from '@helpers/exchange/exchange';
 import { happeningAtSlot } from '@helpers/happening/happening-slot';
 import { happeningLeaveAfterTrade } from '@helpers/happening/happening-spawn';
-import { i18nLabels, t } from '@helpers/i18n/i18n';
+import { i18nLabels, i18nNumber, t } from '@helpers/i18n/i18n';
 import {
   contentName,
   contentNameById,
@@ -321,9 +321,9 @@ export async function exchangePerformItem(
   miscellaneousMessageLog(
     t('exchange.xBecameX', {
       action: exchangeVerb(node),
-      required: exchange.input.required.toLocaleString(),
+      required: i18nNumber(exchange.input.required),
       inputName,
-      quantity: exchange.output.quantity.toLocaleString(),
+      quantity: i18nNumber(exchange.output.quantity),
       outputName,
     }),
   );

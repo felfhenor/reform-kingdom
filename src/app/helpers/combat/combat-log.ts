@@ -7,7 +7,13 @@ import {
 import { recipeStylizedName } from '@helpers/crafting/recipes';
 import { localStorageSignal } from '@helpers/engine/signal';
 import { timerTicksElapsed } from '@helpers/engine/timer';
-import { enumLabel, i18nNodes, t, tPlural } from '@helpers/i18n/i18n';
+import {
+  enumLabel,
+  i18nNodes,
+  i18nNumber,
+  t,
+  tPlural,
+} from '@helpers/i18n/i18n';
 import {
   contentName,
   contentNameById,
@@ -142,13 +148,13 @@ export const COMBATANT_STATUS_MARK = '⁣';
 
 export function combatantStatusText(combatant: Combatant): string {
   const shield = combatant.shield ?? 0;
-  const whole = (value: number) => Math.floor(value).toLocaleString();
+  const whole = (value: number) => i18nNumber(Math.floor(value));
   const params = {
     hp: whole(combatant.hp),
     maxHp: whole(combatant.totalStats.Health),
     ep: whole(combatant.ep),
     maxEp: whole(combatant.totalStats.Energy),
-    shield: shield.toLocaleString(),
+    shield: i18nNumber(shield),
   };
   const text = t(
     shield > 0 ? 'combat.statusShielded' : 'combat.status',

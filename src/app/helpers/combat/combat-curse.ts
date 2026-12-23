@@ -12,7 +12,7 @@ import {
   combatCanTakeTurn,
 } from '@helpers/combat/combat-statuseffects';
 import { getEntriesByType } from '@helpers/content/content';
-import { t } from '@helpers/i18n/i18n';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import { rngChoice } from '@helpers/rng';
 import { rngRun } from '@helpers/rng-run';
 import { runStatsRecordHit } from '@helpers/run-stats/run-stats-combat';
@@ -86,7 +86,7 @@ export function combatApplyBacklash(
     combat,
     t('combatCurse.backlash', {
       combatant: combatantMessageToken(combatant),
-      damage: damage.toLocaleString(),
+      damage: i18nNumber(damage),
       combatant2: combatantStatusText(combatant),
     }),
     combatant,

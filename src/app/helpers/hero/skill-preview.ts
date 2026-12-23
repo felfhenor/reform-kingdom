@@ -14,7 +14,7 @@ import {
   skillTechniqueStatusEffectDuration,
   skillTechniqueWithStatBonuses,
 } from '@helpers/hero/skill';
-import { enumLabel, t, tPlural } from '@helpers/i18n/i18n';
+import { enumLabel, i18nNumber, t, tPlural } from '@helpers/i18n/i18n';
 import {
   contentDescription,
   contentNameById,
@@ -215,7 +215,7 @@ export function skillDescriptionWithPreview(
   if (skill.techniques.length === 0) return description;
 
   return combatFormatMessage(description, {
-    value: skillDescriptionValue(combatant, skill).toLocaleString(),
+    value: i18nNumber(skillDescriptionValue(combatant, skill)),
   });
 }
 

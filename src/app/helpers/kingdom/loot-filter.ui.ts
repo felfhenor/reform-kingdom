@@ -1,6 +1,12 @@
 import { LOOT_FILTER_DEFAULT_MIN_ITEM_LEVEL } from '@helpers/config';
 import { getEntriesByType, getEntry } from '@helpers/content/content';
-import { enumLabel, i18nList, t, tPlural } from '@helpers/i18n/i18n';
+import {
+  enumLabel,
+  i18nList,
+  i18nNumber,
+  t,
+  tPlural,
+} from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { isEquipmentDiscovered } from '@helpers/kingdom/armory';
 import { lootFiltersState, updateGamestate } from '@helpers/state-game';
@@ -52,7 +58,7 @@ function lootFilterSoldRules(filters: LootFilterSettings): string[] {
       ? [t('lootFilter.ruleTypes', { types: i18nList(types, 'and') })]
       : []),
     ...(level > LOOT_FILTER_DEFAULT_MIN_ITEM_LEVEL
-      ? [t('lootFilter.ruleBelowLevel', { level: level.toLocaleString() })]
+      ? [t('lootFilter.ruleBelowLevel', { level: i18nNumber(level) })]
       : []),
     ...(rarities.length > 0
       ? [t('lootFilter.ruleRarities', { rarities: i18nList(rarities, 'or') })]

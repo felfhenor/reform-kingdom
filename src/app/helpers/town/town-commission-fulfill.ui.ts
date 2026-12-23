@@ -9,7 +9,7 @@ import {
   analyticsSendDesignEvent,
 } from '@helpers/engine/analytics';
 import { canPartyTravel, travelEtaSecondsTo } from '@helpers/hero/travel';
-import { t } from '@helpers/i18n/i18n';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentName } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import { townReputationGainAndRefresh } from '@helpers/town/reputation/town-reputation-grant';
@@ -134,7 +134,7 @@ export async function townCommissionFulfill(
           ? [
               {
                 html: t('townCommissionFulfill.reputationWith', {
-                  gained: gained.toLocaleString(),
+                  gained: i18nNumber(gained),
                   name: contentName(townData),
                 }),
               },

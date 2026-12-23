@@ -3,6 +3,7 @@ import {
   i18nLabels,
   i18nLayersApply,
   i18nLocale,
+  i18nNumber,
   t,
   tPlural,
 } from '@helpers/i18n/i18n';
@@ -75,6 +76,22 @@ describe('tPlural', () => {
     ]);
 
     expect(tPlural(pluralKey('x'), 1)).toBe('many');
+  });
+});
+
+describe('i18nNumber', () => {
+  it.each([
+    ['groups thousands', { value: 1234567, expected: '1,234,567' }],
+    ['keeps up to three decimals', { value: 18.4567, expected: '18.457' }],
+    ['keeps the sign', { value: -1234.5, expected: '-1,234.5' }],
+  ])('%s', (_title, { value, expected }) => {
+    expect(i18nNumber(value)).toBe(expected);
+  });
+
+  it('follows the game language', () => {
+    i18nLayersApply([i18nLanguageLayer({ locale: 'de' })]);
+
+    expect(i18nNumber(1234567.5)).toBe('1.234.567,5');
   });
 });
 

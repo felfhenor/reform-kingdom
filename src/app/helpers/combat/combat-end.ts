@@ -37,7 +37,7 @@ import {
   syncPartyHpFromCombat,
 } from '@helpers/hero/character-progress';
 import { travelBeginDeathsDoor } from '@helpers/hero/travel';
-import { t } from '@helpers/i18n/i18n';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import {
   contentName,
   contentNameById,
@@ -172,7 +172,7 @@ function logVictoryXp(combat: Combat, gains: CharacterXpGain[]): void {
   if (gains.length === combat.heroes.length && amounts.size === 1) {
     combatMessageLog(
       combat,
-      t('combatEnd.thePartyGainedXp', { xp: gains[0].xp.toLocaleString() }),
+      t('combatEnd.thePartyGainedXp', { xp: i18nNumber(gains[0].xp) }),
     );
     return;
   }
@@ -183,7 +183,10 @@ function logVictoryXp(combat: Combat, gains: CharacterXpGain[]): void {
 
     combatMessageLog(
       combat,
-      t('combatEnd.gainedXp', { hero: combatantMessageToken(hero), xp }),
+      t('combatEnd.gainedXp', {
+        hero: combatantMessageToken(hero),
+        xp: i18nNumber(xp),
+      }),
     );
   });
 }

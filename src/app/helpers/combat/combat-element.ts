@@ -3,7 +3,7 @@ import {
   ELEMENT_RESISTANCE_MIN,
   PHYSICAL_RESISTANCE_HERO_MAX,
 } from '@helpers/config';
-import { enumLabel, t } from '@helpers/i18n/i18n';
+import { enumLabel, i18nNumber, t } from '@helpers/i18n/i18n';
 import type {
   Combatant,
   ElementBlock,
@@ -140,7 +140,7 @@ export function elementalDamageText(
   damage: number,
   elements: GameElement[],
 ): string {
-  const amount = damage.toLocaleString();
+  const amount = i18nNumber(damage);
   return elements.length > 0
     ? t('combat.elementalDamage', { amount, elements: elementsLabel(elements) })
     : t('combat.damage', { amount });

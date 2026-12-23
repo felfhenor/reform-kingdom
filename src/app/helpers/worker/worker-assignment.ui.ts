@@ -1,7 +1,7 @@
 import { WORKER_MAX_LEVEL } from '@helpers/config';
 import { gatherDifficultyTier } from '@helpers/engine/difficulty-tier';
 import { rangeLabel } from '@helpers/engine/leveled-range';
-import { i18nLocale, t } from '@helpers/i18n/i18n';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import {
   getMaterialQuantity,
   isMaterialDiscovered,
@@ -167,10 +167,6 @@ function workerAssignmentItemIds(
   return node ? worldNodeGatherMaterialIds(node) : [];
 }
 
-function localeNumber(value?: number): string | undefined {
-  return value?.toLocaleString(i18nLocale());
-}
-
 export function workerNodeBlockReasonText(
   reason: WorkerNodeBlockReason,
 ): string {
@@ -179,19 +175,19 @@ export function workerNodeBlockReasonText(
       return t('workerAssignment.cannotFight');
     case 'Power':
       return t('workerAssignment.needsPower', {
-        need: localeNumber(reason.need),
-        have: localeNumber(reason.have),
+        need: i18nNumber(reason.need),
+        have: i18nNumber(reason.have),
       });
     case 'Level':
       return t('workerAssignment.needsLevel', {
-        need: localeNumber(reason.need),
+        need: i18nNumber(reason.need),
       });
     case 'NoRoute':
       return t('workerAssignment.noRoute');
     case 'Stamina':
       return t('workerAssignment.needsStamina', {
-        need: localeNumber(reason.need),
-        have: localeNumber(reason.have),
+        need: i18nNumber(reason.need),
+        have: i18nNumber(reason.have),
       });
   }
 }

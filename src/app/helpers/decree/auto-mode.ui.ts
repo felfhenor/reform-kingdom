@@ -4,7 +4,7 @@ import {
 } from '@helpers/decree/decree';
 import { farmNodeRewardQuantity } from '@helpers/decree/decree-farm-node';
 import { isPartyAtFullEnergy, isPartyAtFullHealth } from '@helpers/hero/party';
-import { enumLabel, t } from '@helpers/i18n/i18n';
+import { enumLabel, i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentNameById, nodeNameText } from '@helpers/i18n/i18n-content';
 import { getMaterialQuantity } from '@helpers/item/materials';
 import { worldAutoModeState } from '@helpers/state-game';
@@ -16,16 +16,16 @@ function clauseStatusLabel(clause: DecreeClause): string {
     case 'GatherMaterial':
       return t('autoMode.gathering', {
         item: contentNameById(clause.materialId) ?? t('decree.someMaterials'),
-        current: getMaterialQuantity(clause.materialId).toLocaleString(),
-        target: clause.targetQuantity.toLocaleString(),
+        current: i18nNumber(getMaterialQuantity(clause.materialId)),
+        target: i18nNumber(clause.targetQuantity),
       });
     case 'FarmNode':
       return t('autoMode.farmingFor', {
         node: nodeNameText(clause.nodeName),
         reward:
           rewardContentInfo(clause.reward)?.name ?? t('decree.someReward'),
-        current: farmNodeRewardQuantity(clause.reward).toLocaleString(),
-        target: clause.targetQuantity.toLocaleString(),
+        current: i18nNumber(farmNodeRewardQuantity(clause.reward)),
+        target: i18nNumber(clause.targetQuantity),
       });
     case 'FinishUnfinishedAreas':
       return t('autoMode.seekingAreas');

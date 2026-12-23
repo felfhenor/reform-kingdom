@@ -1,6 +1,6 @@
 import { decreeClauseConflicts, decreeClauses } from '@helpers/decree/decree';
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
-import { enumLabel, t } from '@helpers/i18n/i18n';
+import { enumLabel, i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentNameById, nodeNameText } from '@helpers/i18n/i18n-content';
 import { updateGamestate, worldAutoModeState } from '@helpers/state-game';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
@@ -93,7 +93,7 @@ export function decreeClauseSummary(clause: DecreeClause): string {
     case 'GatherMaterial': {
       const item =
         contentNameById(clause.materialId) ?? t('decree.someMaterials');
-      const params = { item, node, quantity: quantity.toLocaleString() };
+      const params = { item, node, quantity: i18nNumber(quantity) };
       return clause.nodeName
         ? t('decree.gatherFrom', params)
         : t('decree.gather', params);
@@ -101,7 +101,7 @@ export function decreeClauseSummary(clause: DecreeClause): string {
     case 'FarmNode':
       return t('decree.farmUntil', {
         node,
-        quantity: quantity.toLocaleString(),
+        quantity: i18nNumber(quantity),
         reward:
           rewardContentInfo(clause.reward)?.name ?? t('decree.someReward'),
       });
