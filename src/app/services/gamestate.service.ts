@@ -152,8 +152,8 @@ export class GamestateService {
     const applicationRef = this.applicationRef;
 
     // `gameloop` mutates signals from a background RxJS interval, untracked in this zoneless app - force a tick so stale UI (health bars, timers) refreshes.
-    async function runLoop(numTicks: number) {
-      lastRunTime = Date.now();
+    async function runLoop(numTicks: number, ranAt = Date.now()) {
+      lastRunTime = ranAt;
       isRunning = true;
       try {
         await gameloop(numTicks);
@@ -177,8 +177,12 @@ export class GamestateService {
         }
 
         const secondsElapsed = Math.round((Date.now() - lastRunTime) / 1000);
+        if (secondsElapsed === 0) return;
 
-        void runLoop(secondsElapsed);
+        // Only the whole seconds run are counted, so the rounded-off part carries over. A clock set backwards restarts from now.
+        const ranAt =
+          secondsElapsed < 0 ? Date.now() : lastRunTime + secondsElapsed * 1000;
+        void runLoop(secondsElapsed, ranAt);
       });
   }
 }
