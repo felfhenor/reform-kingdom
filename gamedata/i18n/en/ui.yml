@@ -84,6 +84,12 @@ mods:
   actions: Actions
   viewOnModIo: View on mod.io
   noKeepIt: No, Keep It
+  couldNotRead: 'Could not read: {{ error }}'
+  tooLarge: Mod is too large once unpacked.
+  duplicateId: Another installed mod already uses the id "{{ id }}".
+  notInstalledOrHasErrors: That mod is not installed or has errors.
+  downloadFailed: Download failed ({{ status }}).
+  modioResponded: mod.io responded {{ status }}.
 duration:
   shortHours: '{{ count }}h'
   shortMinutes: '{{ count }}m'
@@ -378,6 +384,13 @@ globalEffect:
   GlobalTradeskillQueueSizeBoost: '{{ tradeskill }} Queue Size: +{{ value }}'
   anyStat: stats
   unknownTradeskill: Unknown Tradeskill
+townReputation:
+  tierName:
+    Neutral: Neutral
+    Friendly: Friendly
+    Honored: Honored
+    Distinguished: Distinguished
+    Renowned: Renowned
 townReputationPerk:
   commissionSlots: 'Commission Slots: {{ signed }}'
   craftQueue: 'Craft Queue: {{ signed }}'
@@ -1598,6 +1611,10 @@ playKingdomWorkers:
   waitingForMaterials2: Waiting for materials ({{ name }})
   gatheringAt: At {{ nodeName }} ({{ gathered }}/{{ capacity }} {{ item }})
   craftingRemaining: Crafting {{ name }} ({{ remaining }} remaining)
+  traveling: Traveling... ({{ remaining }})
+  fighting: Fighting... ({{ gathered }}/{{ capacity }})
+  gathering: Gathering... ({{ gathered }}/{{ capacity }})
+  returning: Returning... ({{ remaining }})
 playKingdomWorkshop:
   workshop: Workshop
   commonGearCannotBe: Common gear cannot be reforged
@@ -2053,6 +2070,8 @@ savefileLoad:
       invalid: Your savefile was imported, but its Legacy couldn't be read.
       unsaved: Your savefile was imported, but its Legacy couldn't be saved. Free up storage and try again.
   noBackupsFound: No backups were found to recover from.
+  attemptFailed: 'Attempt {{ attempt }}: {{ error }}'
+  couldNotBackUpCurrent: Could not back up your current savefile, so it was kept. If backups are unreadable, reset them in Settings > Savefile.
 stateGame:
   yourSavefileCouldNot: Your savefile could not be read from browser storage, so the copy on disk was loaded.
   yourGameCouldNot: Your game could not be saved to storage.

@@ -1,5 +1,6 @@
 import type { Signal } from '@angular/core';
 import { signal } from '@angular/core';
+import { t } from '@helpers/i18n/i18n';
 import type { ModBundle, ModInstalled, ModRef, ModsFound } from '@interfaces';
 
 const _modsInstalled = signal<ModInstalled[]>([]);
@@ -71,10 +72,7 @@ export function modsDedupe(mods: ModInstalled[]): ModInstalled[] {
     return {
       ...mod,
       bundle: undefined,
-      errors: [
-        ...mod.errors,
-        `Another installed mod already uses the id "${id}".`,
-      ],
+      errors: [...mod.errors, t('mods.duplicateId', { id })],
     };
   });
 }

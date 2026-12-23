@@ -1,4 +1,5 @@
 import { MOD_MAX_UNPACKED_BYTES } from '@helpers/config';
+import { t } from '@helpers/i18n/i18n';
 import type { ModFile } from '@interfaces';
 
 // Lazy so the zip library only downloads for players who use mods.
@@ -11,7 +12,7 @@ export async function modZipFiles(data: Blob): Promise<ModFile[]> {
   class CappedWriter extends Uint8ArrayWriter {
     override async writeUint8Array(array: Uint8Array): Promise<void> {
       remaining -= array.length;
-      if (remaining < 0) throw new Error('Mod is too large once unpacked.');
+      if (remaining < 0) throw new Error(t('mods.tooLarge'));
       return super.writeUint8Array(array);
     }
   }

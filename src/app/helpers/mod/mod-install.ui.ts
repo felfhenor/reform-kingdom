@@ -54,7 +54,7 @@ export async function modsImportZip(
     analyticsSendDesignEvent('Mods:Import');
     return [];
   } catch (e) {
-    return [`Could not read that zip: ${String(e)}`];
+    return [t('mods.couldNotReadZip', { error: String(e) })];
   }
 }
 
@@ -110,7 +110,7 @@ export async function modsRefreshRun(force = false): Promise<string[]> {
 // A full save swap, so the add gets the idle wait, a backup and a rollback.
 export async function modsAddToRun(id: string): Promise<string[]> {
   const bundle = modUsableBundle(id);
-  if (!bundle) return ['That mod is not installed or has errors.'];
+  if (!bundle) return [t('mods.notInstalledOrHasErrors')];
   if (bundle.manifest.kind === 'i18n') return [t('mods.languageNotForRuns')];
 
   const state = gamestate();

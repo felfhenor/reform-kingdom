@@ -1,8 +1,10 @@
 import { analyticsSendDesignEvent } from '@helpers/engine/analytics';
+import { t } from '@helpers/i18n/i18n';
 import { updateGamestate, worldTownsState } from '@helpers/state-game';
 import { taskEventTownReputationTier } from '@helpers/task/task-events';
 import type {
   GameState,
+  I18nKey,
   TownId,
   TownReputationGainResult,
   TownReputationGainSource,
@@ -20,12 +22,12 @@ export const TOWN_REPUTATION_THRESHOLDS: Record<number, number> = {
 
 export const TOWN_REPUTATION_MAX = TOWN_REPUTATION_THRESHOLDS[4];
 
-export const TOWN_REPUTATION_TIER_NAMES: Record<number, string> = {
-  0: 'Neutral',
-  1: 'Friendly',
-  2: 'Honored',
-  3: 'Distinguished',
-  4: 'Renowned',
+export const TOWN_REPUTATION_TIER_NAME_KEYS: Record<number, I18nKey> = {
+  0: 'townReputation.tierName.Neutral',
+  1: 'townReputation.tierName.Friendly',
+  2: 'townReputation.tierName.Honored',
+  3: 'townReputation.tierName.Distinguished',
+  4: 'townReputation.tierName.Renowned',
 };
 
 const TIERS_DESCENDING = [4, 3, 2, 1, 0];
@@ -39,7 +41,9 @@ export function townReputationTierForAmount(reputation: number): number {
 }
 
 export function townReputationTierName(tier: number): string {
-  return TOWN_REPUTATION_TIER_NAMES[tier] ?? 'Neutral';
+  return t(
+    TOWN_REPUTATION_TIER_NAME_KEYS[tier] ?? TOWN_REPUTATION_TIER_NAME_KEYS[0],
+  );
 }
 
 // Pass `state` from inside an updateGamestate callback - the selector can be stale there.

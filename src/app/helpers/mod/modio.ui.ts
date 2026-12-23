@@ -1,6 +1,7 @@
 import { environment } from '@environments/environment';
 import { isDemoBuild } from '@helpers/demo/demo';
 import { localStorageSignal } from '@helpers/engine/signal';
+import { t } from '@helpers/i18n/i18n';
 import { modsImportZip } from '@helpers/mod/mod-install.ui';
 import type {
   ModioAuth,
@@ -56,7 +57,8 @@ async function modioFetch<T>(
   const response = await fetch(modioUrl(path, params), { ...init, headers });
   // A revoked token would otherwise fail every later request, sign-in included.
   if (response.status === 401) modioSignOut();
-  if (!response.ok) throw new Error(`mod.io responded ${response.status}.`);
+  if (!response.ok)
+    throw new Error(t('mods.modioResponded', { status: response.status }));
   return response.status === 204 ? (undefined as T) : response.json();
 }
 
@@ -121,7 +123,8 @@ export async function modioInstall(mod: ModioMod): Promise<string[]> {
     `/games/${environment.modio.gameId}/mods/${mod.id}`,
   );
   const response = await fetch(fresh.modfile.download.binary_url);
-  if (!response.ok) return [`Download failed (${response.status}).`];
+  if (!response.ok)
+    return [t('mods.downloadFailed', { status: response.status })];
 
   const errors = await modsImportZip(await response.blob(), {
     modioId: mod.id,

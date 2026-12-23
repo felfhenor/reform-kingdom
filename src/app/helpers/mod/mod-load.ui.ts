@@ -1,4 +1,5 @@
 import { error } from '@felfhenor/core';
+import { t } from '@helpers/i18n/i18n';
 import { allMaps, baseTilesetGet } from '@helpers/maps';
 import { modBundleParse } from '@helpers/mod/mod-bundle';
 import { modsDiskList, modsDiskRead } from '@helpers/mod/mod-disk';
@@ -46,7 +47,12 @@ async function modLoadSafely(
     return await modLoadFiles(source, key, await read(), modioId);
   } catch (e) {
     error('Mods:Load', `Could not load mod ${key}.`, e);
-    return { source, key, modioId, errors: [`Could not read: ${String(e)}`] };
+    return {
+      source,
+      key,
+      modioId,
+      errors: [t('mods.couldNotRead', { error: String(e) })],
+    };
   }
 }
 

@@ -232,7 +232,9 @@ export class PlayKingdomWorkersComponent {
           status.ticksIntoStep,
         );
         return {
-          label: `Traveling... (${formatDuration(remaining)})`,
+          label: t('playKingdomWorkers.traveling', {
+            remaining: formatDuration(remaining),
+          }),
           locationEntry: worldNodeByName(status.nodeName),
         };
       }
@@ -241,11 +243,16 @@ export class PlayKingdomWorkersComponent {
           entry.content,
           entry.state.level,
         ).capacity;
-        const verb = isWorkerCombatNode(status.nodeName)
-          ? 'Fighting'
-          : 'Gathering';
         return {
-          label: `${verb}... (${status.itemsGathered}/${Math.floor(capacity)})`,
+          label: t(
+            isWorkerCombatNode(status.nodeName)
+              ? 'playKingdomWorkers.fighting'
+              : 'playKingdomWorkers.gathering',
+            {
+              gathered: status.itemsGathered,
+              capacity: Math.floor(capacity),
+            },
+          ),
           locationEntry: worldNodeByName(status.nodeName),
         };
       }
@@ -256,7 +263,9 @@ export class PlayKingdomWorkersComponent {
           status.ticksIntoStep,
         );
         return {
-          label: `Returning... (${formatDuration(remaining)})`,
+          label: t('playKingdomWorkers.returning', {
+            remaining: formatDuration(remaining),
+          }),
           locationEntry: kingdomNodeGet(),
         };
       }

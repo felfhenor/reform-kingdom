@@ -77,7 +77,9 @@ export async function savefileMigrateWithRetry(
       return [];
     } catch (e) {
       error('Savefile:Migrate', `Migration attempt ${attempt} failed.`, e);
-      failures.push(`Attempt ${attempt}: ${errorMessage(e)}`);
+      failures.push(
+        t('savefileLoad.attemptFailed', { attempt, error: errorMessage(e) }),
+      );
       if (attempt < SAVEFILE_MIGRATE_ATTEMPTS) {
         await delay(SAVEFILE_RETRY_DELAY_MS);
       }
@@ -187,9 +189,7 @@ async function savefileReplaceIdle(
   if (previousStatus.state === 'ok' && reason) {
     const backedUp = await savefileBackupStore(previous, reason);
     if (!backedUp) {
-      return rollback([
-        'Could not back up your current savefile, so it was kept. If backups are unreadable, reset them in Settings > Savefile.',
-      ]);
+      return rollback([t('savefileLoad.couldNotBackUpCurrent')]);
     }
   }
 
