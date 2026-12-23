@@ -21,7 +21,10 @@ import { isDemoBuild } from '@helpers/demo/demo';
 import { discordSetStatus } from '@helpers/engine/discord';
 import { gameReset } from '@helpers/game-init';
 import { legacy } from '@helpers/legacy/legacy';
-import { legacyHasUnfinishedBackup } from '@helpers/legacy/legacy.ui';
+import {
+  legacyEndRun,
+  legacyHasUnfinishedBackup,
+} from '@helpers/legacy/legacy.ui';
 import { savefileBackupsRead } from '@helpers/savefile/savefile-backup-storage';
 import {
   savefileFailureMessage,
@@ -150,6 +153,8 @@ export class HomeComponent implements OnInit {
       if (!res) return;
 
       if (res.isConfirmed) {
+        if (!(await legacyEndRun())) return;
+
         gameReset();
         this.router.navigate(['/setup']);
       }

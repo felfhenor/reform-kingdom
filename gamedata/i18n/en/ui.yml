@@ -1886,6 +1886,7 @@ home:
   analyticsOn: 'Analytics: On'
   analyticsOff: 'Analytics: Off'
   resetYourGame: Reset Your Game?
+  thisRunIsAdded: This run will be added to your Legacy, and your savefile will be reset. This cannot be undone.
   yesResetGame: Yes, Reset Game
   noCancel: No, Cancel
   replaceYourSavefile: Replace Your Savefile?

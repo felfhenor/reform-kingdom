@@ -638,6 +638,7 @@ export type I18nKey =
   | 'home.resetYourGame'
   | 'home.restoreABackup'
   | 'home.resumeGame'
+  | 'home.thisRunIsAdded'
   | 'home.version'
   | 'home.yesResetGame'
   | 'home.yesStartANew'
