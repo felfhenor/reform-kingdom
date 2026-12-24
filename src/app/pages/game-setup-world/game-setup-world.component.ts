@@ -210,8 +210,12 @@ export class GameSetupWorldComponent implements OnInit {
   );
 
   public startBlocked = computed(() => {
-    if (this.partyForm().invalid())
+    if (
+      this.partyForm().invalid() ||
+      this.seatedHeroes().some((hero) => hero.name.trim().length === 0)
+    ) {
       return t('gameSetupWorld.everyHeroNeedsName');
+    }
     return this.partyBreaksSharedClass()
       ? t('gameSetupWorld.yourEdictsRequireEvery')
       : undefined;
@@ -314,7 +318,7 @@ export class GameSetupWorldComponent implements OnInit {
     await edictsSet(this.pickedEdictIds());
     await legacyClearedEdictsCopyToRun();
     const party = this.seatedHeroes().map((hero) =>
-      createCharacter(hero.name, hero.jobId),
+      createCharacter(hero.name.trim(), hero.jobId),
     );
     setParty(party);
     await titleCrawlQueue();
