@@ -24,6 +24,7 @@
     class="relative w-[64px] h-[64px] transition-opacity cursor-pointer select-none ff-focus-outset"
     [class.opacity-50]="!selected()"
     [ffTileSelected]="selected()"
+    [attr.aria-label]="display().name"
     [ffTooltip]="preview.template()"
     [ffTooltipPlacement]="'top'"
     (click)="toggleSelect.emit($event.shiftKey)"
@@ -37,6 +38,8 @@
 } @else {
   <div
     ffAllowFocus
+    role="img"
+    [attr.aria-label]="display().name"
     class="relative w-[64px] h-[64px] cursor-default transition-opacity"
     [tp]="preview.template()"
     [tpPlacement]="'top'"

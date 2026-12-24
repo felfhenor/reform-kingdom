@@ -1923,6 +1923,7 @@ export type I18nKey =
   | 'slotCompletionReward.undiscoveredRecipe'
   | 'slotEquipment.occupies'
   | 'slotEquipment.rightClickToUnequip'
+  | 'slotEquipment.slotAndItem'
   | 'slotGatherMaterial.aMaterialYetTo'
   | 'slotGatherMaterial.quantity'
   | 'slotMuseumCollectible.found'

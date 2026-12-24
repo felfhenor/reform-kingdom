@@ -6,6 +6,7 @@
     content ? 'outline-' + content.rarity : 'outline-gray-500'
   }}"
   [ffTileSelected]="isSelected()"
+  [attr.aria-label]="ariaLabel()"
   (click)="slotClick.emit()"
   ffButton="ui-click"
 >

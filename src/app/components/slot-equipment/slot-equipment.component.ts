@@ -105,6 +105,16 @@ export class SlotEquipmentComponent {
     return undefined;
   });
 
+  public ariaLabel = computed(() => {
+    const item = this.display()?.name;
+    return item
+      ? t('slotEquipment.slotAndItem', {
+          slot: enumLabel('equipmentSlot', this.slot()),
+          item,
+        })
+      : undefined;
+  });
+
   // The paperdoll slots this piece of gear occupies (e.g. a two-handed
   // weapon occupies both Weapon + Offhand).
   public occupiedPaperdollSlots = computed<EquipmentSlot[]>(() => {
