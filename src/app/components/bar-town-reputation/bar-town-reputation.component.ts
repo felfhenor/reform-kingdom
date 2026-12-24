@@ -6,6 +6,7 @@ import {
   input,
 } from '@angular/core';
 import {
+  FFAllowFocusDirective,
   FFBarProgressComponent,
   FFTextNumberTweenComponent,
   TippyDirective,
@@ -20,6 +21,7 @@ import type { TownId } from '@interfaces';
   selector: 'app-bar-town-reputation',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     FFBarProgressComponent,
     DecimalPipe,
     FFTextNumberTweenComponent,
@@ -41,6 +43,7 @@ import type { TownId } from '@interfaces';
       <ff-bar-progress
         [tp]="perksTooltip"
         [tpIsEnabled]="perks().length > 0"
+        [ffAllowFocus]="perks().length > 0"
         color="text-reputation"
         [value]="repDisplay.reputation"
         [max]="repDisplay.nextThreshold ?? repDisplay.reputation"

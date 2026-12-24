@@ -9,6 +9,7 @@ import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot
 import { TooltipJobAbilityComponent } from '@components/tooltip-job-ability/tooltip-job-ability.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import {
+  FFAllowFocusDirective,
   FFBlankSlateComponent,
   FFButtonComponent,
   FFButtonGlowDirective,
@@ -44,6 +45,7 @@ import { TPipe } from '@pipes/t.pipe';
   selector: 'app-panel-hero-equipment-skills',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     FFButtonComponent,
     TPipe,
     ContentNamePipe,

@@ -9,6 +9,7 @@ import {
 import { IconDimensionComponent } from '@components/icon-dimension/icon-dimension.component';
 import { RowElementChargesComponent } from '@components/row-element-charges/row-element-charges.component';
 import {
+  FFAllowFocusDirective,
   ffInjectTweenedNumber,
   FFSignedNumberPipe,
   TippyDirective,
@@ -51,6 +52,7 @@ import { TPipe } from '@pipes/t.pipe';
   selector: 'app-panel-hero-equipment-stats',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     DecimalPipe,
     FFSignedNumberPipe,

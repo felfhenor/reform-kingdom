@@ -17,6 +17,7 @@ import { RowHeroSummaryComponent } from '@components/row-hero-summary/row-hero-s
 import { SlotRarityOutlineComponent } from '@components/slot-rarity-outline/slot-rarity-outline.component';
 import { TooltipSkillPreviewComponent } from '@components/tooltip-skill-preview/tooltip-skill-preview.component';
 import {
+  FFAllowFocusDirective,
   FFBlankSlateComponent,
   FFButtonComponent,
   FFCardPageComponent,
@@ -86,6 +87,7 @@ import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
   selector: 'app-play-heroes-regalia',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    FFAllowFocusDirective,
     TPipe,
     ContentNamePipe,
     FFFocusOnChangeDirective,

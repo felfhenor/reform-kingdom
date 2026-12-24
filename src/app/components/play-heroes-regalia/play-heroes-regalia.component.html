@@ -163,6 +163,7 @@
             <div
               class="flex items-center gap-2"
               [class.opacity-50]="!!reason"
+              [ffAllowFocus]="!!reason"
               [tp]="missingTooltip(reason)"
               [tpIsEnabled]="!!reason"
             >
@@ -207,6 +208,7 @@
 
             <div
               class="flex items-center gap-2 self-start"
+              ffAllowFocus
               [tp]="burstPreview.template()"
               [tpPlacement]="'right'"
             >
@@ -289,6 +291,7 @@
 
                   <div
                     class="relative overflow-hidden w-8 h-8 bg-base-200"
+                    ffAllowFocus
                     [tp]="nodePreview.template()"
                   >
                     <ng-container
@@ -299,6 +302,7 @@
                 } @else {
                   <div
                     class="relative overflow-hidden w-8 h-8 bg-base-200"
+                    ffAllowFocus
                     [tp]="entry.name"
                   >
                     <ng-container
