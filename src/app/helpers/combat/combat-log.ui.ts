@@ -8,6 +8,8 @@ import {
   ADVENTURE_LOG_OVERLAY_LIFETIME_TICKS,
   ADVENTURE_LOG_OVERLAY_MAX_LINES,
 } from '@helpers/config';
+import { enumLabel } from '@helpers/i18n/i18n';
+import { filterBySearchWords } from '@helpers/item/item-search';
 import type {
   AdventureLogEntryKind,
   AtlasedImage,
@@ -102,6 +104,23 @@ export function adventureLogMessageParts(
   if (tail || parts.length === 0) parts.push({ kind: 'text', html: tail });
 
   return parts;
+}
+
+// Combatant names live in `@@id@@` tokens, not the message text.
+function adventureLogEntrySearchText(entry: CombatLog): string {
+  return [
+    entry.message,
+    entry.locationName,
+    enumLabel('adventureLogKind', entry.kind),
+    ...(entry.combatants ?? []).map((combatant) => combatant.name),
+  ].join(' ');
+}
+
+export function adventureLogFilterBySearch(
+  entries: CombatLog[],
+  searchText: string,
+): CombatLog[] {
+  return filterBySearchWords(entries, searchText, adventureLogEntrySearchText);
 }
 
 export function adventureLogTimestampTooltip(timestamp: number): string {

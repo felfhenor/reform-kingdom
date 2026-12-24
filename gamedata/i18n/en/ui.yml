@@ -1474,7 +1474,7 @@ panelTownWorkers:
   noWorkersHaveBeen: No workers have been assigned yet.
 playAdventurelog:
   adventureLog: Adventure Log
-  searchByTagOr: Search by tag or message...
+  searchByKindLocation: Search by kind, location, or message...
   nothingHasHappenedYet: Nothing has happened yet.
 playHeroesRegalia:
   regalias: Regalias

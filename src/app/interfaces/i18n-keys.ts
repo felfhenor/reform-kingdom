@@ -1483,7 +1483,7 @@ export type I18nKey =
   | 'panelTownWorkers.workers'
   | 'playAdventurelog.adventureLog'
   | 'playAdventurelog.nothingHasHappenedYet'
-  | 'playAdventurelog.searchByTagOr'
+  | 'playAdventurelog.searchByKindLocation'
   | 'playHeroesCombatOrders.combatOrders'
   | 'playHeroesCombatOrders.noHeroSelected'
   | 'playHeroesCombatOrders.underTaskmasterSIntervention'

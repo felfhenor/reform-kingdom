@@ -18,7 +18,10 @@ import {
   TippyDirective,
 } from '@felfhenor/ui';
 import { combatLog } from '@helpers/combat/combat-log';
-import { adventureLogTimestampTooltip } from '@helpers/combat/combat-log.ui';
+import {
+  adventureLogFilterBySearch,
+  adventureLogTimestampTooltip,
+} from '@helpers/combat/combat-log.ui';
 import {
   ADVENTURE_LOG_LOAD_MORE_THRESHOLD_PX,
   ADVENTURE_LOG_PAGE_SIZE,
@@ -67,16 +70,9 @@ export class PlayAdventureLogComponent {
     combatLog().filter((entry) => entry.message.trim() !== ''),
   );
 
-  public visibleEntries = computed(() => {
-    const search = this.searchText().toLowerCase();
-    return this.entries().filter(
-      (e) =>
-        e.message.toLowerCase().includes(search) ||
-        e.locationName.toLowerCase().includes(search) ||
-        // Combatant names live in `@@id@@` tokens, not the message text.
-        !!e.combatants?.some((c) => c.name.toLowerCase().includes(search)),
-    );
-  });
+  public visibleEntries = computed(() =>
+    adventureLogFilterBySearch(this.entries(), this.searchText()),
+  );
 
   // Resets to one page whenever the search changes, since the old depth is meaningless for new results.
   private renderLimit = linkedSignal({
