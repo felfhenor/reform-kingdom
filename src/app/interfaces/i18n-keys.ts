@@ -904,6 +904,7 @@ export type I18nKey =
   | 'modalTradeQuantity.noCancel'
   | 'modalTradeQuantity.sellMax'
   | 'modalTradeQuantity.sellOneFor'
+  | 'modalTradeQuantity.total'
   | 'modalTradeQuantity.yesBuyIt'
   | 'modalTradeQuantity.yesSellIt'
   | 'modalTrainerVisit.hero'

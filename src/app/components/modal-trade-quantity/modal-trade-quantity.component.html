@@ -1,11 +1,10 @@
-<ng-template #promptText>
-  <span [textContent]="textBefore()"></span>
+<ng-template #cost let-gold="gold" let-scrip="scrip">
   <app-currency-cost
     class="align-text-bottom"
     [type]="goldItemId"
-    [amount]="price()"
+    [amount]="gold"
   />
-  @if (tokenPrice(); as scrip) {
+  @if (scrip) {
     <span class="mx-1" [textContent]="'modalTradeQuantity.and' | t"></span>
     <app-currency-cost
       class="align-text-bottom"
@@ -13,6 +12,14 @@
       [amount]="scrip"
     />
   }
+</ng-template>
+
+<ng-template #promptText>
+  <span [textContent]="textBefore()"></span>
+  <ng-container
+    [ngTemplateOutlet]="cost"
+    [ngTemplateOutletContext]="{ gold: price(), scrip: tokenPrice() }"
+  />
   <span [textContent]="textAfter()"></span>
 </ng-template>
 
@@ -37,8 +44,19 @@
     denyButton: 'btn btn-primary btn-outline',
     cancelButton: 'btn btn-neutral btn-outline',
   }"
+  (didOpen)="watchQuantity($event.modalElement)"
 >
   <ng-container *swalPortal="swalTargets.content">
     <ng-container [ngTemplateOutlet]="promptText" />
+    <div class="mt-2 tabular-nums">
+      <span class="me-1" [textContent]="'modalTradeQuantity.total' | t"></span>
+      <ng-container
+        [ngTemplateOutlet]="cost"
+        [ngTemplateOutletContext]="{
+          gold: totalPrice(),
+          scrip: totalTokenPrice(),
+        }"
+      />
+    </div>
   </ng-container>
 </swal>

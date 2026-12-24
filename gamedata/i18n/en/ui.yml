@@ -920,6 +920,7 @@ modalTradeQuantity:
   howManySell: How many {{ name }} would you like to sell? ({{ price }} each)
   buyOneFor: Buy {{ name }} for {{ price }}?
   sellOneFor: Sell {{ name }} for {{ price }}?
+  total: 'Total:'
   buyMax: Buy Max ({{ count }})
   sellMax: Sell Max ({{ count }})
   yesBuyIt: Yes, Buy It
