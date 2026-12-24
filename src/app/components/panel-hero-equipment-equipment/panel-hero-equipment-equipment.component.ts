@@ -14,6 +14,7 @@ import {
   FFBlankSlateComponent,
   FFButtonComponent,
   FFFocusOnChangeDirective,
+  FFKeyboardDirective,
   TippyDirective,
 } from '@felfhenor/ui';
 import { getEntry } from '@helpers/content/content';
@@ -25,6 +26,7 @@ import {
   isSlotAvailableForJob,
 } from '@helpers/item/equipment';
 import { equipmentAvailableForSlot } from '@helpers/item/equipment.ui';
+import { filterArmoryEntries } from '@helpers/kingdom/armory.ui';
 import {
   type Character,
   type EquipmentArmoryEntry,
@@ -53,6 +55,7 @@ const PAPERDOLL_ROWS: EquipmentSlot[][] = [
     TPipe,
     EnumLabelPipe,
     FFFocusOnChangeDirective,
+    FFKeyboardDirective,
     FFBlankSlateComponent,
     SlotEquipmentComponent,
     CardEquipmentItemComponent,
@@ -75,12 +78,13 @@ export class PanelHeroEquipmentEquipmentComponent {
   public paperdollRows = PAPERDOLL_ROWS;
 
   public selectedSlot = signal<EquipmentSlot | undefined>(undefined);
+  public searchText = signal('');
 
   // Gear can't be swapped mid-fight; drives disabling the picker/unequip UI and the header warning icon.
   public equipmentModifiable = computed(() => canModifyEquipment());
 
   // Ineligible items are filtered out, not shown disabled. One entry per owned instance (not deduped) so distinct copies stay pickable.
-  public pickerItems = computed<EquipmentArmoryEntry[]>(() => {
+  public slotItems = computed<EquipmentArmoryEntry[]>(() => {
     const slot = this.selectedSlot();
     if (!slot) return [];
 
@@ -94,6 +98,10 @@ export class PanelHeroEquipmentEquipmentComponent {
       [(item) => -item.content.levelRequirement, (item) => item.content.name],
     );
   });
+
+  public pickerItems = computed(() =>
+    filterArmoryEntries(this.slotItems(), this.searchText()),
+  );
 
   public selectedSlotContent = computed<EquipmentContent | undefined>(() => {
     const slot = this.selectedSlot();
@@ -127,6 +135,11 @@ export class PanelHeroEquipmentEquipmentComponent {
 
   public selectSlot(slot: EquipmentSlot): void {
     this.selectedSlot.set(this.selectedSlot() === slot ? undefined : slot);
+    this.searchText.set('');
+  }
+
+  public onSearchInput(event: Event): void {
+    this.searchText.set((event.target as HTMLInputElement).value);
   }
 
   public equip(equipmentItemId: EquipmentItemId, sourceEl: HTMLElement): void {

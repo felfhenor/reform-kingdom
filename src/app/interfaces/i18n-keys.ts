@@ -1132,6 +1132,8 @@ export type I18nKey =
   | 'panelHeroEquipmentEquipment.equipThisItemTo'
   | 'panelHeroEquipmentEquipment.gear'
   | 'panelHeroEquipmentEquipment.noEquippableItemsAvailable'
+  | 'panelHeroEquipmentEquipment.noGearMatchesYour'
+  | 'panelHeroEquipmentEquipment.searchByNameOr'
   | 'panelHeroEquipmentEquipment.selectASlotTo'
   | 'panelHeroEquipmentEquipment.unequip'
   | 'panelHeroEquipmentEquipment.unequipThisItemFrom'

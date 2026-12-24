@@ -1086,6 +1086,8 @@ panelHeroEquipmentEquipment:
   gear: Gear
   unequip: Unequip
   noEquippableItemsAvailable: No equippable items available for this slot.
+  searchByNameOr: Search by name or description...
+  noGearMatchesYour: No gear matches your search.
   selectASlotTo: Select a slot to see available gear.
   unequipThisItemFrom: Unequip this item from this hero. This cannot be done in combat.
   equipThisItemTo: Equip this item to this hero. This cannot be done in combat.

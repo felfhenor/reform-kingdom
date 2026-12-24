@@ -1,6 +1,7 @@
 @let selected = selectedSlot();
 @let selectedContent = selectedSlotContent();
 @let items = pickerItems();
+@let hasSlotItems = slotItems().length > 0;
 @let modifiable = equipmentModifiable();
 
 <div class="flex flex-col gap-4 ps-2 overflow-y-auto">
@@ -52,6 +53,17 @@
       }
     </div>
 
+    @if (hasSlotItems) {
+      <input
+        ffKeyboard
+        type="text"
+        [placeholder]="'panelHeroEquipmentEquipment.searchByNameOr' | t"
+        class="input input-xs input-bordered w-full shrink-0"
+        [value]="searchText()"
+        (input)="onSearchInput($event)"
+      />
+    }
+
     <div
       class="flex flex-1 h-full !overflow-x-hidden mb-4 gap-2 flex-col"
       [ffFocusOnChange]="selected"
@@ -74,7 +86,12 @@
         </span>
       } @empty {
         <ff-blank-slate>
-          {{ 'panelHeroEquipmentEquipment.noEquippableItemsAvailable' | t }}
+          {{
+            (hasSlotItems
+              ? 'panelHeroEquipmentEquipment.noGearMatchesYour'
+              : 'panelHeroEquipmentEquipment.noEquippableItemsAvailable'
+            ) | t
+          }}
         </ff-blank-slate>
       }
     </div>
