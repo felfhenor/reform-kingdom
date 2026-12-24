@@ -257,6 +257,10 @@ legacy:
     fights: Fights
 skillTree:
   oath: Oath
+  blockedByOath: This is locked by the chosen oath.
+  blockedByLevel: This needs level {{ level }}.
+  blockedByRequirements: The required skills are not learned yet.
+  blockedBySp: You have no SP remaining.
   pendingDiscarded:
     one: Your {{ count }} unconfirmed change will be discarded.
     other: Your {{ count }} unconfirmed changes will be discarded.

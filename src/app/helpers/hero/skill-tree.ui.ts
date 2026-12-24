@@ -13,6 +13,7 @@ import {
   skillTreePrune,
 } from '@helpers/hero/skill-tree';
 import {
+  skillTreeIsOath,
   skillTreeJobNodes,
   skillTreeNodeLevel,
   skillTreeOptionOath,
@@ -21,6 +22,7 @@ import {
   stateSkillTreeConfirm,
   stateSkillTreeReset,
 } from '@helpers/hero/skill-tree-state';
+import { i18nNumber, t } from '@helpers/i18n/i18n';
 import { contentShortName } from '@helpers/i18n/i18n-content';
 import { updateGamestate } from '@helpers/state-game';
 import type {
@@ -131,6 +133,37 @@ function skillTreeNodeCanStage(
   );
 }
 
+function skillTreeNodeOffersLearn(
+  node: SkillTreeNodeContent,
+  context: SkillTreeStageContext,
+): boolean {
+  return (
+    !skillTreeIsOath(node) &&
+    skillTreeNodeRank(context.chosen, node.id) < node.maxRank
+  );
+}
+
+// Why one more rank can't be staged; nothing for an oath or a maxed node.
+function skillTreeNodeStageBlockedReason(
+  node: SkillTreeNodeContent,
+  context: SkillTreeStageContext,
+): string | undefined {
+  if (!skillTreeNodeOffersLearn(node, context)) return undefined;
+  if (context.excluded.has(node.id)) return t('skillTree.blockedByOath');
+
+  const level = skillTreeNodeLevel(context.nodes, node);
+  if (level > context.level) {
+    return t('skillTree.blockedByLevel', { level: i18nNumber(level) });
+  }
+
+  const { nodes, chosen } = context;
+  if (!skillTreeNodeIsLearnable(nodes, chosen, node, context.level)) {
+    return t('skillTree.blockedByRequirements');
+  }
+
+  return context.freeSp > 0 ? undefined : t('skillTree.blockedBySp');
+}
+
 // A node with any staged rank reads as pending, even over ranks already learned.
 function skillTreeNodeStateOf(
   node: SkillTreeNodeContent,
@@ -173,6 +206,7 @@ export function characterSkillTreeNodeRanks(
         learnedRank: skillTreeNodeRank(context.learned, node.id),
         maxRank: node.maxRank,
         canLearn: skillTreeNodeCanStage(node, context),
+        blockedReason: skillTreeNodeStageBlockedReason(node, context),
       },
     ]),
   );

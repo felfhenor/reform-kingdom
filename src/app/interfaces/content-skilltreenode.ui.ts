@@ -85,6 +85,7 @@ export type SkillTreeNodeRank = {
   learnedRank: number;
   maxRank: number;
   canLearn: boolean;
+  blockedReason?: string;
 };
 
 // The current job's tree with staged picks on top; chosen repeats an id once per rank.

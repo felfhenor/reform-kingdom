@@ -170,6 +170,16 @@
       </button>
     }
 
+    @if (nodeRank?.blockedReason; as blockedReason) {
+      <span
+        class="type-meta"
+        (animate.enter)="onEnter($event)"
+        (animate.leave)="onLeave($event)"
+      >
+        {{ blockedReason }}
+      </span>
+    }
+
     @if (nodeState === 'pending') {
       <button
         type="button"
