@@ -35,6 +35,9 @@
         class="btn btn-primary cursor-pointer"
         (click)="close()"
         ffButton="ui-click"
+        ffPadAction="back"
+        [ffPadPriority]="closePriority"
+        [ffPadLabel]="'overlayCombatOrders.close' | t"
       >
         {{ 'overlayCombatOrders.close' | t }}
       </button>

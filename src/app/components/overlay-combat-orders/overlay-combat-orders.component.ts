@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { PanelCombatSceneComponent } from '@components/panel-combat-scene/panel-combat-scene.component';
 import {
+  FF_GAMEPAD_PRIORITY,
   FFButtonComponent,
   ffGamepadBlockBehindOverlay,
   ffHotkeysBlockOutside,
@@ -48,6 +49,9 @@ export class OverlayCombatOrdersComponent {
   private anim = inject(AnimationService);
 
   private scene = viewChild.required(PanelCombatSceneComponent);
+
+  // Above the overlay's own block on Back.
+  protected readonly closePriority = FF_GAMEPAD_PRIORITY.overlay + 1;
 
   public log = combatLog;
   public isPaused = isGameloopPaused;
