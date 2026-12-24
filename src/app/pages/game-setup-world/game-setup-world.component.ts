@@ -142,6 +142,7 @@ export class GameSetupWorldComponent implements OnInit {
   public pickedEdictIds = signal<EdictId[]>([]);
   public edictTab = signal<EdictKind | undefined>(undefined);
   public seed = signal(rngSeedCode());
+  public starting = signal(false);
   public readonly seedMaxLength = RUN_SEED_MAX_LENGTH;
 
   public partyForm = form(this.heroesModel, (heroes) => {
@@ -301,7 +302,8 @@ export class GameSetupWorldComponent implements OnInit {
   }
 
   public async createWorld() {
-    if (this.startBlocked()) return;
+    if (this.startBlocked() || this.starting()) return;
+    this.starting.set(true);
 
     // Starting a game without answering the consent prompt counts as declining it.
     setOption('analyticsOptInDismissed', true);
