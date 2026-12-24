@@ -77,7 +77,11 @@
                 <div
                   class="turn-slot shrink-0 border"
                   [class.turn-slot-leader]="first"
-                  [class.border-error]="slot.isEnemy"
+                  [class.border-transparent]="slot.isEnemy"
+                  [class.outline-2]="slot.isEnemy"
+                  [class.outline-dashed]="slot.isEnemy"
+                  [class.outline-error]="slot.isEnemy"
+                  [class.-outline-offset-1]="slot.isEnemy"
                   [class.border-base-content/40]="!slot.isEnemy"
                   [class.ring-2]="hoveredId() === slot.id"
                   [class.ring-warning]="hoveredId() === slot.id"
