@@ -38,6 +38,7 @@ import {
 } from '@interfaces';
 import { EnumLabelPipe } from '@pipes/enum-label.pipe';
 import { TPipe } from '@pipes/t.pipe';
+import { TPluralPipe } from '@pipes/t-plural.pipe';
 import { AnimationService } from '@services/animation.service';
 import { sortBy } from 'es-toolkit/compat';
 
@@ -53,6 +54,7 @@ const PAPERDOLL_ROWS: EquipmentSlot[][] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     TPipe,
+    TPluralPipe,
     EnumLabelPipe,
     FFFocusOnChangeDirective,
     FFKeyboardDirective,
@@ -83,21 +85,29 @@ export class PanelHeroEquipmentEquipmentComponent {
   // Gear can't be swapped mid-fight; drives disabling the picker/unequip UI and the header warning icon.
   public equipmentModifiable = computed(() => canModifyEquipment());
 
-  // Ineligible items are filtered out, not shown disabled. One entry per owned instance (not deduped) so distinct copies stay pickable.
-  public slotItems = computed<EquipmentArmoryEntry[]>(() => {
+  public slotEntries = computed<EquipmentArmoryEntry[]>(() => {
     const slot = this.selectedSlot();
     if (!slot) return [];
 
+    return equipmentAvailableForSlot(slot).filter(
+      (entry) => EquipmentTypeToSlot[entry.content.type][0] === slot,
+    );
+  });
+
+  // Ineligible items are filtered out, not shown disabled. One entry per owned instance (not deduped) so distinct copies stay pickable.
+  public slotItems = computed<EquipmentArmoryEntry[]>(() => {
     const character = this.character();
     return sortBy(
-      equipmentAvailableForSlot(slot).filter(
-        (entry) =>
-          canEquipItem(character, entry.content) &&
-          EquipmentTypeToSlot[entry.content.type][0] === slot,
+      this.slotEntries().filter((entry) =>
+        canEquipItem(character, entry.content),
       ),
       [(item) => -item.content.levelRequirement, (item) => item.content.name],
     );
   });
+
+  public hiddenItemCount = computed(
+    () => this.slotEntries().length - this.slotItems().length,
+  );
 
   public pickerItems = computed(() =>
     filterArmoryEntries(this.slotItems(), this.searchText()),

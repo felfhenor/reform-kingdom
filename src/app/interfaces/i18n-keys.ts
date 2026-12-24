@@ -2192,6 +2192,7 @@ export type I18nPluralKey =
   | 'lootFilter.ruleOverArmoryLimit'
   | 'lootFilter.summaryExcept'
   | 'modValidation.sourceOnlyLines'
+  | 'panelHeroEquipmentEquipment.hiddenGear'
   | 'panelKingdomNav.lvItemsCraftingRemaining'
   | 'panelMapNodeBadgesExplore.encounters'
   | 'panelMapNodeBadgesExplore.monsters'
