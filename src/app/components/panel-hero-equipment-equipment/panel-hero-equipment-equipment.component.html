@@ -2,6 +2,7 @@
 @let selectedContent = selectedSlotContent();
 @let items = pickerItems();
 @let hasSlotItems = slotItems().length > 0;
+@let hiddenCount = hiddenItemCount();
 @let modifiable = equipmentModifiable();
 
 <div class="flex flex-col gap-4 ps-2 overflow-y-auto">
@@ -92,6 +93,16 @@
               : 'panelHeroEquipmentEquipment.noEquippableItemsAvailable'
             ) | t
           }}
+
+          <br />
+
+          @if (hiddenCount > 0) {
+            <span class="shrink-0">
+              {{
+                'panelHeroEquipmentEquipment.hiddenGear' | tPlural: hiddenCount
+              }}
+            </span>
+          }
         </ff-blank-slate>
       }
     </div>
