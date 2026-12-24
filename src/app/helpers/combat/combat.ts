@@ -4,6 +4,7 @@ import {
 } from '@helpers/combat/combat-combatant-hp';
 import { combatApplyBacklash } from '@helpers/combat/combat-curse';
 import { combatCheckIfOver, isCombatOver } from '@helpers/combat/combat-end';
+import { combatantRegenEp } from '@helpers/combat/combat-ep-regen';
 import {
   beginCombatLogCommits,
   combatantMessageToken,
@@ -79,15 +80,13 @@ type CombatTurnResult = {
 function combatantMarkSkillUse(
   combatant: Combatant,
   skill: EquipmentSkill,
-): void {
+): number {
   combatant.skillUses[skill.id] ??= 0;
   combatant.skillUses[skill.id] += 1;
 
-  combatant.ep = clamp(
-    combatant.ep - combatCombatantSkillEpCost(combatant, skill),
-    0,
-    combatant.totalStats.Energy,
-  );
+  const epCost = combatCombatantSkillEpCost(combatant, skill);
+  combatant.ep = clamp(combatant.ep - epCost, 0, combatant.totalStats.Energy);
+  return epCost;
 }
 
 function combatantLogIfDefeated(combat: Combat, combatant: Combatant): boolean {
@@ -133,8 +132,11 @@ function combatantCanAct(combat: Combat, combatant: Combatant): boolean {
   return true;
 }
 
-// Returns whether the combatant actually acted, which gates an extra turn.
-function combatantAct(combat: Combat, combatant: Combatant): boolean {
+// Returns the EP paid, or undefined when the combatant didn't act.
+function combatantAct(
+  combat: Combat,
+  combatant: Combatant,
+): number | undefined {
   const skills = combatAvailableSkillsForCombatant(combat, combatant).filter(
     (s) =>
       combatGetPossibleCombatantTargetsForSkill(combat, combatant, s).length >
@@ -148,13 +150,13 @@ function combatantAct(combat: Combat, combatant: Combatant): boolean {
     : !combatant.isEnemy && combatant.combatOrders.length > 0
       ? pickSkillFromCombatOrders(combat, combatant, skills)
       : undefined;
-  if (takesOrders && !combatOrderPick) return false;
+  if (takesOrders && !combatOrderPick) return undefined;
 
   const chosenSkill =
     combatOrderPick?.skill ?? combatantPickSkill(combatant, skills);
-  if (!chosenSkill) return false;
+  if (!chosenSkill) return undefined;
 
-  combatantMarkSkillUse(combatant, chosenSkill);
+  const epPaid = combatantMarkSkillUse(combatant, chosenSkill);
   runStatsRecordSkillUse(combat, combatant, chosenSkill.family);
   combatantSkillCastEventEmit(
     combatant.id,
@@ -170,11 +172,11 @@ function combatantAct(combat: Combat, combatant: Combatant): boolean {
       combatOrderPick,
       takesOrders,
     );
-    return true;
+    return epPaid;
   }
 
   combatantUseSkill(combat, combatant, chosenSkill, combatOrderPick);
-  return true;
+  return epPaid;
 }
 
 export function combatantStartTurn(
@@ -223,7 +225,10 @@ export function combatantFinishTurn(
   combatant: Combatant,
   canAct: boolean,
 ): CombatTurnResult {
-  const acted = canAct && combatantAct(combat, combatant);
+  const epPaid = canAct ? combatantAct(combat, combatant) : undefined;
+  const acted = epPaid !== undefined;
+  const idleTurn = canAct && !epPaid && !combat.manualFlee;
+  if (idleTurn && !isCombatOver(combat)) combatantRegenEp(combatant);
 
   combatTickCombatantStatusEffects(combat, combatant, 'TurnEnd');
   combatExpireCombatantStatusEffects(combat, combatant);

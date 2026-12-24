@@ -16,6 +16,7 @@ export * from './combat-element-pool';
 export * from './combat-element-pool.ui';
 export * from './combat-element-verdict';
 export * from './combat-end';
+export * from './combat-ep-regen';
 export * from './combat-event-scope';
 export * from './combat-log';
 export * from './combat-log.ui';

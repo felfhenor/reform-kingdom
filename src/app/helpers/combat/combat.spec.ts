@@ -7,6 +7,7 @@ vi.mock('@helpers/combat/combat-cover');
 vi.mock('@helpers/combat/combat-damage');
 vi.mock('@helpers/combat/combat-damage-amount');
 vi.mock('@helpers/combat/combat-end');
+vi.mock('@helpers/combat/combat-ep-regen');
 vi.mock('@helpers/combat/combat-order-evaluation');
 vi.mock('@helpers/combat/combat-statuseffects');
 vi.mock('@helpers/combat/combat-stats');
@@ -32,7 +33,8 @@ import {
 import { combatApplySkillToTarget } from '@helpers/combat/combat-damage';
 import { techniqueHasAttribute } from '@helpers/combat/combat-damage-amount';
 import { combatantDamageEvents } from '@helpers/combat/combat-damage-events';
-import { combatCheckIfOver } from '@helpers/combat/combat-end';
+import { combatCheckIfOver, isCombatOver } from '@helpers/combat/combat-end';
+import { combatantRegenEp } from '@helpers/combat/combat-ep-regen';
 import { combatLog } from '@helpers/combat/combat-log';
 import { pickSkillFromCombatOrders } from '@helpers/combat/combat-order-evaluation';
 import { combatantSkillCastEvents } from '@helpers/combat/combat-skill-events';
@@ -133,6 +135,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   vi.mocked(combatantIsDead).mockReturnValue(false);
   vi.mocked(combatCanTakeTurn).mockReturnValue(true);
+  vi.mocked(isCombatOver).mockReturnValue(false);
   vi.mocked(rngSucceedsChance).mockReturnValue(false);
   vi.mocked(combatCombatantCombatStatSucceedsChance).mockReturnValue(false);
   vi.mocked(combatCombatantSkillEpCost).mockReturnValue(0);
@@ -457,6 +460,84 @@ describe('combatantTakeTurn skill selection', () => {
     combatantTakeTurn(buildCombat(), combatant);
 
     expect(combatant.ep).toBe(0);
+  });
+
+  it.each([
+    [
+      'regens EP after a free skill',
+      {
+        skills: [skill('free')],
+        epCost: 0,
+        canAct: true,
+        flee: false,
+        over: false,
+        regens: 1,
+      },
+    ],
+    [
+      'regens EP with nothing to use',
+      {
+        skills: [] as EquipmentSkill[],
+        epCost: 0,
+        canAct: true,
+        flee: false,
+        over: false,
+        regens: 1,
+      },
+    ],
+    [
+      'does not regen after a paid skill',
+      {
+        skills: [skill('paid')],
+        epCost: 5,
+        canAct: true,
+        flee: false,
+        over: false,
+        regens: 0,
+      },
+    ],
+    [
+      'does not regen on a lost turn',
+      {
+        skills: [skill('free')],
+        epCost: 0,
+        canAct: false,
+        flee: false,
+        over: false,
+        regens: 0,
+      },
+    ],
+    [
+      'does not regen while the party flees',
+      {
+        skills: [skill('free')],
+        epCost: 0,
+        canAct: true,
+        flee: true,
+        over: false,
+        regens: 0,
+      },
+    ],
+    [
+      'does not regen once the fight is decided',
+      {
+        skills: [] as EquipmentSkill[],
+        epCost: 0,
+        canAct: true,
+        flee: false,
+        over: true,
+        regens: 0,
+      },
+    ],
+  ])('%s', (_title, { skills, epCost, canAct, flee, over, regens }) => {
+    available(...skills);
+    vi.mocked(combatCombatantSkillEpCost).mockReturnValue(epCost);
+    vi.mocked(combatCanTakeTurn).mockReturnValue(canAct);
+    vi.mocked(isCombatOver).mockReturnValue(over);
+
+    combatantTakeTurn(buildCombat({ manualFlee: flee }), caster());
+
+    expect(combatantRegenEp).toHaveBeenCalledTimes(regens);
   });
 
   it('uses the Combat Orders pick when the hero has configured orders', () => {

@@ -2309,7 +2309,7 @@ stat:
     Luck: Luck is used to mitigate incoming damage, debuffs, get critical hits, and rarely contributes to damage scaling for some skills.
     Resistance: Resistance is used to mitigate incoming magical damage.
     Vitality: Vitality is used to mitigate incoming physical damage.
-    Spirit: Spirit is used to regenerate Energy faster when out of combat.
+    Spirit: Spirit is used to regenerate Energy faster when out of combat. In combat, a turn that spends no Energy restores Energy equal to Spirit.
     Constitution: Constitution is used to regenerate Health faster when out of combat.
   label:
     Intelligence: Intelligence
