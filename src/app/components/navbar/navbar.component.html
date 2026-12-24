@@ -88,6 +88,7 @@
             [checked]="autoModeEnabled()"
             (change)="toggleAutoMode()"
             class="checkbox checkbox-xs"
+            [attr.aria-label]="'gamePlayDecree.autoMode' | t"
           />
 
           {{ 'navbar.decree' | t }}

@@ -20,6 +20,7 @@
             type="button"
             class="flex-1 btn btn-neutral btn-sm justify-start gap-2"
             [class.btn-outline]="!filters().sellFromSources[source]"
+            [attr.aria-pressed]="filters().sellFromSources[source]"
             (click)="toggleSource(source)"
             ffButton="ui-click"
           >
@@ -28,6 +29,7 @@
               [checked]="filters().sellFromSources[source]"
               class="checkbox"
               ffDisallowFocus
+              aria-hidden="true"
             />
             {{ source | enumLabel: 'lootSource' }}
           </button>
@@ -45,6 +47,7 @@
             type="button"
             class="flex-1 btn btn-sm justify-start gap-2 bg-{{ rarity }}"
             [class.btn-outline]="filters().keepRarities[rarity]"
+            [attr.aria-pressed]="!filters().keepRarities[rarity]"
             (click)="toggleRarity(rarity)"
             ffButton="ui-click"
           >
@@ -53,6 +56,7 @@
               [checked]="!filters().keepRarities[rarity]"
               class="checkbox"
               ffDisallowFocus
+              aria-hidden="true"
             />
 
             {{ rarity | enumLabel: 'rarity' }}
@@ -103,6 +107,7 @@
             type="button"
             class="btn btn-neutral btn-sm justify-start gap-2"
             [class.btn-outline]="filters().keepEquipmentTypes[type]"
+            [attr.aria-pressed]="!filters().keepEquipmentTypes[type]"
             (click)="toggleType(type)"
             ffButton="ui-click"
           >
@@ -111,6 +116,7 @@
               [checked]="!filters().keepEquipmentTypes[type]"
               class="checkbox"
               ffDisallowFocus
+              aria-hidden="true"
             />
             {{ type | enumLabel: 'equipmentType' }}
           </button>

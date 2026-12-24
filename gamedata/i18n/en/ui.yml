@@ -1734,12 +1734,14 @@ rowCombatOrderClause:
   dependsOnEquippedGear: Depends on equipped gear.
   thisSkillCanNever: This skill can never hit a valid target with this targeting.
   toggle: Toggle
+  enabled: Enabled
   edit: Edit
   remove: Remove
 rowDecreeClause:
   youHave: (you have {{ owned }})
   yourPartyWillExplore: Your party will explore locations that match the specified difficulty. If they fail enough times, they will go to an easier location. They will do this until they get to the easiest location that still gives them XP. If there are none, this clause will be skipped.
   toggle: Toggle
+  enabled: Enabled
   edit: Edit
   remove: Remove
   removeThisClause: Remove This Clause?
