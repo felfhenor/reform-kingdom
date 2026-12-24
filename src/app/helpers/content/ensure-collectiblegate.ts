@@ -18,5 +18,6 @@ export function ensureCollectibleGate(
     invisibleUntilCollectibleIdsFound:
       gate.invisibleUntilCollectibleIdsFound ?? [],
     requiredCollectibleIds: gate.requiredCollectibleIds ?? [],
+    blockedBy: gate.blockedBy ?? [],
   };
 }

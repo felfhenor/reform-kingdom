@@ -84,6 +84,7 @@ import {
   worldNodeCaravanVisitedTraderName,
 } from '@helpers/world-node/world-node-caravan.ui';
 import { worldNodeDescription } from '@helpers/world-node/world-node-content.ui';
+import { worldNodeGateBlockedDescriptions } from '@helpers/world-node/world-node-gate.ui';
 import { worldNodeGatherMaterialIds } from '@helpers/world-node/world-node-gathering-discovery';
 import { worldNodeLevel } from '@helpers/world-node/world-node-level';
 import { worldNodeOutpostLevel } from '@helpers/world-node/world-node-outpost';
@@ -311,6 +312,11 @@ export class PanelMapNodeComponent {
   public isGateNode = computed(() => {
     const entry = this.node();
     return !!entry && !!worldNodeCollectibleGate(entry);
+  });
+
+  public gateBlockedDescriptions = computed(() => {
+    const entry = this.node();
+    return entry ? worldNodeGateBlockedDescriptions(entry) : [];
   });
 
   public isKingdomNode = computed(

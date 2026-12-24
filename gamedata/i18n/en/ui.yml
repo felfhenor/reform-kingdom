@@ -1252,6 +1252,8 @@ panelMapNodeBadgesGate:
   collectibles: '{{ obtained }}/{{ total }} Collectibles'
   andMore: '...and {{ hiddenCount }} more'
   sourceUnknown: Source Unknown
+  blocked: Blocked
+  lost: Lost, This Time
 panelMapNodeBadgesGather:
   gatherTimeS: Gather Time {{ gatherSeconds }}s
 panelMapNodeBadgesTown:
@@ -2237,6 +2239,9 @@ workerTripKingdom:
 worldNodeCollectibleGate:
   isNowAccessible: '**{{ nodeName }}** is now accessible.'
   isNowAccessible2: '{{ nodeName }} is now accessible.'
+  blocked: '**{{ nodeName }}**: {{ description }}'
+  blocked2: '{{ nodeName }}: {{ description }}'
+  unobtainable: This run's edicts make this path inaccessible.
 worldNodeDiscovery:
   youDiscovered: You discovered {{ nodeName }}!
 worldNodeOutpost:

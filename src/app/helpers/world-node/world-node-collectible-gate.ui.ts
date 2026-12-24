@@ -1,20 +1,48 @@
 import { miscellaneousMessageLog } from '@helpers/combat/combat-log';
 import { gatherVfxEmit } from '@helpers/engine/gather-vfx';
-import { notifySuccess } from '@helpers/engine/notify';
+import { notifySuccess, notifyWarning } from '@helpers/engine/notify';
 import { t } from '@helpers/i18n/i18n';
 import { nodeNameText } from '@helpers/i18n/i18n-content';
 import {
   isWorldNodeDiscovered,
   worldNodeDiscover,
 } from '@helpers/world-node/world-node-discovery';
+import { worldNodeGateBlockedDescriptions } from '@helpers/world-node/world-node-gate.ui';
+import { worldNodeGateBlockers } from '@helpers/world-node/world-node-gate-blocked';
 import { isPostFelNode } from '@helpers/world-node/world-node-post-fel';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import {
   isWorldNodeCollectibleGateMet,
   isWorldNodeHidden,
   worldNodeCollectibleGateIds,
+  worldNodesOfType,
 } from '@helpers/world-node/world-nodes';
 import type { WorldNodeEntry } from '@interfaces';
+
+function worldNodeGateBlockedNotify(entry: WorldNodeEntry): void {
+  const nodeName = nodeNameText(entry.nodeName);
+  worldNodeGateBlockedDescriptions(entry).forEach((description) => {
+    miscellaneousMessageLog(
+      t('worldNodeCollectibleGate.blocked', { nodeName, description }),
+    );
+    notifyWarning(
+      t('worldNodeCollectibleGate.blocked2', { nodeName, description }),
+    );
+  });
+}
+
+// Only gates already on the map; one still out of sight stays unannounced.
+export function worldNodeGatesBlockedNotifyForFlags(flags: string[]): void {
+  if (flags.length === 0) return;
+
+  worldNodesOfType('CollectibleGate')
+    .filter(
+      (entry) =>
+        isWorldNodeCollectibleGateMet(entry) &&
+        worldNodeGateBlockers(entry).some(({ flag }) => flags.includes(flag)),
+    )
+    .forEach(worldNodeGateBlockedNotify);
+}
 
 // Split out of world-nodes.ts so its pure lookups stay free of combat-log/notify.
 // Reuses the discovery ledger to dedupe; skipped when also `hidden` so a click still owns the reveal.

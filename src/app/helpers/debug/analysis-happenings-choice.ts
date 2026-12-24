@@ -1,8 +1,9 @@
-import { getEntry } from '@helpers/content/content';
+import { getEntriesByType, getEntry } from '@helpers/content/content';
 import { analysisFail, analysisWarn } from '@helpers/debug/analysis-utils';
 import { happeningsAll } from '@helpers/happening/happening-content';
 import type {
   AnalysisIssue,
+  CollectibleGateContent,
   DroppedReward,
   GlobalEffectContent,
   HappeningChoiceResult,
@@ -144,13 +145,20 @@ export function choiceProblems(happening: HappeningContent): string[] {
   ].filter((problem) => problem !== undefined);
 }
 
+function gateFlagsRead(): string[] {
+  return getEntriesByType<CollectibleGateContent>('collectiblegate').flatMap(
+    (gate) => (gate.blockedBy ?? []).map(({ flag }) => flag),
+  );
+}
+
 function flagsRead(): string[] {
-  return happeningsAll().flatMap((happening) =>
+  const happeningFlags = happeningsAll().flatMap((happening) =>
     [...happening.unlockConditions, ...happening.spawnConditions].flatMap(
       (condition) =>
         condition.kind === 'HappeningFlag' ? [condition.flag] : [],
     ),
   );
+  return [...happeningFlags, ...gateFlagsRead()];
 }
 
 export function choiceWorldIssues(): AnalysisIssue[] {

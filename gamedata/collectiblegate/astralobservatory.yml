@@ -32,3 +32,8 @@
     - Relic of the Frozen Foundry
     - Relic of the Shadow Roost
     - Fel Stone
+
+  blockedBy:
+    - flag: fel-letter-traded
+      collectibleId: Fel Stone
+      description: The Founder's letter never reached Fel, so this path is blocked.

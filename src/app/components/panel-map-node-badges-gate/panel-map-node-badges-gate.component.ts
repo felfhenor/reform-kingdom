@@ -9,8 +9,10 @@ import { FFAllowFocusDirective, TippyDirective } from '@felfhenor/ui';
 import { museumCollectibleSourceLabel } from '@helpers/kingdom/museum.ui';
 import { worldNodeGateProgress } from '@helpers/world-node/world-node-gate';
 import { worldNodeGateMissingCollectibleEntries } from '@helpers/world-node/world-node-gate.ui';
+import { worldNodeGateLostCollectibleIds } from '@helpers/world-node/world-node-gate-blocked';
 import type { WorldNodeEntry } from '@interfaces';
 import { TPipe } from '@pipes/t.pipe';
+import { sortBy } from 'es-toolkit/compat';
 
 // Keeps the tooltip from growing taller than the screen on a gate with dozens of requirements.
 const MAX_TOOLTIP_ROWS = 5;
@@ -31,14 +33,22 @@ export class PanelMapNodeBadgesGateComponent {
     worldNodeGateMissingCollectibleEntries(this.entry()),
   );
 
-  public rows = computed(() =>
-    this.missingEntries()
-      .slice(0, MAX_TOOLTIP_ROWS)
-      .map((entry) => ({
-        entry,
-        sourceLabel: museumCollectibleSourceLabel(entry),
-      })),
+  private lostIds = computed(() =>
+    worldNodeGateLostCollectibleIds(this.entry()),
   );
+
+  public isBlocked = computed(() => this.lostIds().length > 0);
+
+  // Lost rows sort first so the row cap never hides them.
+  public rows = computed(() => {
+    const lostIds = this.lostIds();
+    const rows = this.missingEntries().map((entry) => ({
+      entry,
+      lost: lostIds.includes(entry.collectible.id),
+      sourceLabel: museumCollectibleSourceLabel(entry),
+    }));
+    return sortBy(rows, [(row) => !row.lost]).slice(0, MAX_TOOLTIP_ROWS);
+  });
 
   public hiddenCount = computed(
     () => this.missingEntries().length - this.rows().length,

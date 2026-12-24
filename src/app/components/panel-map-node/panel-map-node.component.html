@@ -102,6 +102,10 @@
           {{ description() ?? ('panelMapNode.noInformationAvailableYet' | t) }}
         </p>
 
+        @for (blocked of gateBlockedDescriptions(); track $index) {
+          <p class="text-sm text-warning">{{ blocked }}</p>
+        }
+
         @if (isShrineNode()) {
           <app-panel-map-node-legend-shrine [entry]="entry" />
         }

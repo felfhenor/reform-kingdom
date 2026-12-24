@@ -11,6 +11,7 @@ import type {
   AnalysisCheck,
   AnalysisRunResult,
   CollectibleContent,
+  CollectibleGateBlocker,
   CollectibleGateContent,
   CollectibleId,
   HappeningContent,
@@ -36,6 +37,20 @@ function requiredCollectibleProblem(
   return undefined;
 }
 
+function blockerProblems(
+  gate: CollectibleGateContent,
+  blocker: CollectibleGateBlocker,
+): (string | undefined)[] {
+  return [
+    gate.requiredCollectibleIds.includes(blocker.collectibleId)
+      ? undefined
+      : `blocker "${blocker.flag}" names a collectible the gate does not require`,
+    blocker.description
+      ? undefined
+      : `blocker "${blocker.flag}" has no description`,
+  ];
+}
+
 function gateProblems(gate: CollectibleGateContent): string[] {
   const node = worldNodeByName(gate.name);
   const placementProblem = !node
@@ -54,6 +69,9 @@ function gateProblems(gate: CollectibleGateContent): string[] {
       ? `lists ${duplicateCount} collectible(s) more than once`
       : undefined,
     ...requiredIds.map(requiredCollectibleProblem),
+    ...(gate.blockedBy ?? []).flatMap((blocker) =>
+      blockerProblems(gate, blocker),
+    ),
   ].filter((problem): problem is string => !!problem);
 }
 

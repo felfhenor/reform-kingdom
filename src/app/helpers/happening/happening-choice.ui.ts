@@ -34,6 +34,7 @@ import {
   taskEventWorkerRescued,
 } from '@helpers/task/task-events';
 import { isPartyAtNode } from '@helpers/world';
+import { worldNodeGatesBlockedNotifyForFlags } from '@helpers/world-node/world-node-collectible-gate.ui';
 import { stateCanAffordCost } from '@helpers/world-node/world-node-cost';
 import { rewardContentInfo } from '@helpers/world-node/world-node-rewards';
 import { worldNodeByName } from '@helpers/world-node/world-nodes';
@@ -168,6 +169,7 @@ export async function happeningChoose(
     `World:Happening:Choice:${analyticsSafeSegment(happening.name)}:${optionIndex}`,
   );
   happeningChoiceLogSpawn(applied, slotName);
+  worldNodeGatesBlockedNotifyForFlags(applied.result?.setFlags ?? []);
   happeningChoiceStartFight(applied, slotName);
   return applied;
 }
