@@ -390,7 +390,7 @@
 
 - id: 3dd5e36a-cfb9-4163-8441-cf5089af2c3b
   name: Demon Berserker
-  description: One of the first demons forgotten. They are uncontrollable, unsatisfiable, and bloodthirsty. They will stop at nothing for the thrill of battle, even if it means fighting their own.
+  description: One of the first demons to be forgotten. They love to fight, and will fight each other if nobody else is around.
 
   types: [Humanoid, Demon]
   elementalResistances:

@@ -1,7 +1,7 @@
 - id: 7bfb1c25-a60e-41ad-ac46-95a4ea1aaf2e
   name: Venom Spit I
   family: Venom Spit
-  description: Spit at an enemy for {{ value }} damage, inflicting Venom on them sometimes.
+  description: Spit at an enemy for {{ value }} damage, with a 50% chance of inflicting Venom.
 
   sprite: '0025'
 
@@ -34,7 +34,7 @@
 - id: 35c5adc6-4565-4d59-92fc-4b81e1a73101
   name: Venom Spit II
   family: Venom Spit
-  description: Spit at an enemy for {{ value }} damage, inflicting Venom on them sometimes.
+  description: Spit at an enemy for {{ value }} damage, with a 50% chance of inflicting Venom.
 
   sprite: '0025'
 

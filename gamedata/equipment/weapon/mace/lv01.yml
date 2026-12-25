@@ -15,7 +15,7 @@
 
 - id: bee7634d-3f06-40c7-b58d-8aecafebff19
   name: Copper Greatmace
-  description: A Duchy-made greatmace, composed primarily of copper, built more for intimidation than finesse.
+  description: A Duchy-made greatmace, mostly copper. It looks scarier than it is.
   levelRequirement: 4
   rarity: Uncommon
   type: Mace

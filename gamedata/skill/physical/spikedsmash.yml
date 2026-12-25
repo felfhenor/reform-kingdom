@@ -1,7 +1,7 @@
 - id: acb6692e-c647-4346-9ea7-651ec0c33fc1
   name: Spiked Smash I
   family: Spiked Smash
-  description: Smash the spikes of your mace into an enemy, dealing {{ value }} damage and having a chance to inflict Stunned on them.
+  description: Smash the spikes of your mace into an enemy for {{ value }} damage, with a 25% chance of inflicting Stunned.
 
   rarity: Common
   sprite: '0028'
@@ -32,7 +32,7 @@
 - id: 5877438e-89c9-44f7-b9b2-d811e4c63640
   name: Spiked Smash II
   family: Spiked Smash
-  description: Smash the spikes of your mace into an enemy, dealing {{ value }} damage and having a chance to inflict Stunned on them.
+  description: Smash the spikes of your mace into an enemy for {{ value }} damage, with a 50% chance of inflicting Stunned.
 
   rarity: Uncommon
   sprite: '0028'

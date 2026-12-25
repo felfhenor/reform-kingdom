@@ -22,7 +22,7 @@
 - id: e997a21f-72c5-46da-a70e-9521a7a833f2
   name: Brother Figurine
   rarity: Rare
-  description: A figurine gifted from a sister to a brother. He walks the path set forth for him.
+  description: A figurine gifted from a sister to a brother. He always does what he's told.
   sprite: '0057'
 
   effects:
@@ -32,7 +32,7 @@
 - id: ebcc384d-4c93-48d6-8093-b9628e2c4904
   name: Sister Figurine
   rarity: Rare
-  description: A figurine gifted from a brother to a sister. She travels an unconventional path.
+  description: A figurine gifted from a brother to a sister. She never does what she's told.
   sprite: '0056'
 
   effects:

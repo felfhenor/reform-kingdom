@@ -15,7 +15,7 @@
 
 - id: aad5a526-3aa2-4b4d-aa6a-942d29df3c7a
   name: Purified Spellfocus
-  description: A purified demon staff containing the power of the elements.
+  description: A purified demon staff. It gets hot, cold, and windy, sometimes all at once.
   levelRequirement: 46
   rarity: Rare
   type: Staff

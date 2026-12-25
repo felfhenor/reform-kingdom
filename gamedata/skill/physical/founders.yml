@@ -33,7 +33,7 @@
 - id: e07aecb9-6a72-443f-b820-76768175ba71
   name: Founder's Lash
   family: Founder's Lash
-  description: Lash 3 enemies, dealing {{ value }} damage and having a chance to inflict Slowed on them.
+  description: Lash 3 enemies for {{ value }} damage, with a 75% chance of inflicting Slowed.
 
   sprite: '0102'
 

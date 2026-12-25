@@ -15,7 +15,7 @@
 
 - id: ad44fc7e-ad54-480d-8405-466852132602
   name: Crimson Bangle
-  description: A bangle made of crimson that ensures the wearer is more alert.
+  description: A bangle made of crimson. It's hard to fall asleep with it on.
   levelRequirement: 36
   rarity: Common
   type: Charm
@@ -32,7 +32,7 @@
 
 - id: 2f5529e5-3ec0-4bc4-9555-467c34ab1b2b
   name: Fel Casting Gloves
-  description: A pair of gloves worn by demon casters to improve their aim and output.
+  description: A pair of gloves worn by demon casters.
   levelRequirement: 38
   rarity: Common
   type: Charm

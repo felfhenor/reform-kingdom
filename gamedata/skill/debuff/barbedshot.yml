@@ -1,7 +1,7 @@
 - id: 5872b64a-1d8e-4197-9eed-c292a3f27624
   name: Barbed Shot I
   family: Barbed Shot
-  description: Fire a barbed arrow at an enemy for {{ value }} damage, with a chance of inflicting Bleed on them.
+  description: Fire a barbed arrow at an enemy for {{ value }} damage, with a 50% chance of inflicting Bleeding.
 
   rarity: Common
   sprite: '0038'
@@ -35,7 +35,7 @@
 - id: beb8da82-9ccb-46a5-b55f-eab82a85eecc
   name: Barbed Shot II
   family: Barbed Shot
-  description: Fire a barbed arrow at an enemy for {{ value }} damage, with a chance of inflicting Bleed on them.
+  description: Fire a barbed arrow at an enemy for {{ value }} damage, with a 65% chance of inflicting Bleeding.
 
   rarity: Uncommon
   sprite: '0038'

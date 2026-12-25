@@ -68,7 +68,7 @@
   onResolve: ReturnToPool
   poolCooldown: 3600
   announcement: A still, glowing pool has formed in {{ region }}, and memories are sinking into it.
-  leaveMessage: The pool drains away and forgets itself.
+  leaveMessage: The pool drains away.
   prompt: The pool offers to take whatever the party no longer wants to carry. What should the party do?
   options:
     - name: Drink to Forget

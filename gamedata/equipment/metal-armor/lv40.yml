@@ -16,7 +16,7 @@
 
 - id: 4c5d22f5-f7e6-49c6-bb7f-067e6b488579
   name: Purified Platemail
-  description: A purified demon platemail. It's incredibly magically resistant!
+  description: A purified demon platemail. Spells slide right off of it.
   levelRequirement: 46
   rarity: Rare
   type: Metal Armor

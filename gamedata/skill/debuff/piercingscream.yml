@@ -1,7 +1,7 @@
 - id: aa028fb4-d643-48ef-820e-1baf3c3928ad
   name: Piercing Scream I
   family: Piercing Scream
-  description: Scream at a foe, dealing {{ value }} magical damage and potentially stunning them.
+  description: Scream at a foe for {{ value }} magical damage, with a 25% chance of inflicting Stunned.
 
   sprite: '0024'
 
@@ -33,7 +33,7 @@
 - id: d14e8d16-e000-47fd-9da4-95ac36a479ad
   name: Piercing Scream II
   family: Piercing Scream
-  description: Scream at 2 foes, dealing {{ value }} magical damage and potentially stunning them.
+  description: Scream at 2 foes for {{ value }} magical damage, with a 50% chance of inflicting Stunned.
 
   sprite: '0024'
 

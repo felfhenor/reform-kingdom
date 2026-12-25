@@ -170,7 +170,7 @@
 
 - id: 21167fe6-97b8-4723-bf96-2670c31fd816
   name: Sulphros Cultist
-  description: A twisted travesty of a human being. All it knows anymore is to worship the dust.
+  description: This used to be a human. All it knows anymore is to worship the dust.
 
   types: [Humanoid]
   postFel: true
@@ -251,7 +251,7 @@
 
 - id: 49704269-ac51-4282-999c-b0b1320cd9ff
   name: Green Dragon
-  description: An inspiration for Fel. Its venom knows no bounds. The toxicity that it exudes while it lords over a town is enough to decimate a populace.
+  description: An inspiration for Fel. It likes to move in near a town, and its venom is toxic enough to kill most of the people in it.
 
   types: [Beast]
   postFel: true
@@ -419,7 +419,7 @@
 
 - id: cc45a9e2-b148-4f89-8faa-2c894f7dd435
   name: Shadow Dragon
-  description: An inspiration for Fel. The shadow in the darkness, it creeps up on unsuspecting foes. By the time they realize, it's already too late.
+  description: An inspiration for Fel. It hides in the dark and creeps up on its foes. Most of them don't notice until it bites them.
 
   types: [Beast, Spirit]
   postFel: true
@@ -1191,7 +1191,7 @@
 
 - id: 62ca65ce-823f-423d-a9b9-fcb97472c627
   name: Minotaur
-  description: A giant half-human that wanders the lands with a big axe in search of its quarry. Some say they'll search until the end of time.
+  description: A giant half-human that wanders the lands with a big axe, looking for its quarry. It hasn't found it yet.
 
   types: [Beast]
   postFel: true
@@ -1539,7 +1539,7 @@
 
 - id: 46664572-05eb-4a6e-9dfb-1e9dd6f46682
   name: Skeleton Warrior
-  description: A pile of bones held together by forgotten memories and the unending desire to wield a sword.
+  description: A pile of bones that doesn't remember who it was. It really wants to swing a sword.
 
   types: [Spirit]
   postFel: true
@@ -1877,7 +1877,7 @@
 
 - id: 217f2b2a-24b7-4e7d-adf9-64196e6d8e66
   name: Fel Remnant
-  description: A memory Fel carried until he fell. It still wears the shape and crown of the lord it belonged to. It still acts like he did. It still does what he did.
+  description: A memory Fel carried until he fell. It looks like the lord it belonged to, crown and all, and it acts like him too.
 
   types: [Forgetter, Spirit]
   postFel: true
@@ -1964,7 +1964,7 @@
 
 - id: 978d8caa-9768-4db3-a041-cf6cee619103
   name: Sulphros
-  description: No one knows how it got here or why it came. All they learned was that it would eat everything, if they let it. Some worshipped the end. Others followed it, like faithful beasts.
+  description: No one knows how it got here or why it came. It will eat everything if you let it. Some people worship it anyway.
 
   types: [Devourer]
   postFel: true

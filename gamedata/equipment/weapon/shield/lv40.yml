@@ -15,7 +15,7 @@
 
 - id: 63c8fe20-b121-439e-af7a-1443588663c0
   name: Purified Defender
-  description: A purified demon shield containing the power of elven thorns.
+  description: A purified demon shield. Thorns grow on the front of it now.
   levelRequirement: 46
   rarity: Rare
   type: Shield

@@ -16,7 +16,7 @@
 
 - id: 7f9e27b2-6331-4461-a09c-ab9a7e8f76d3
   name: Frostsoul Pendant
-  description: A diamond pendant on a thread chain, cradling a frostsoul. The frostsoul will hold on for new life.
+  description: A diamond pendant on a thread chain, holding a frostsoul. It's waiting for a new body.
   levelRequirement: 54
   rarity: Rare
   type: Charm
@@ -53,7 +53,7 @@
 
 - id: 50ff3f76-aab8-49e6-bf62-b539847090dd
   name: Soulshield Talisman
-  description: A talisman holding a spirit that was harvested in the Frostsoul Forest. It helps defend its wearer.
+  description: A talisman holding a spirit that was harvested in the Frostsoul Forest. It seems to like you.
   levelRequirement: 55
   rarity: Rare
   type: Charm

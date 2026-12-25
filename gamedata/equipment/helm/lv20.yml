@@ -15,7 +15,7 @@
 
 - id: c932b40f-5bc5-4c45-b1a7-5e973206949c
   name: Crimson Helm
-  description: A helm crafted from crimson, it massively increases the lifespan of the wearer.
+  description: A helm crafted from crimson. People who wear one tend to live a long time.
   levelRequirement: 28
   rarity: Common
   type: Helm

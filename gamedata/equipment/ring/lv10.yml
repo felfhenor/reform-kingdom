@@ -28,7 +28,7 @@
 
 - id: 49c95b1d-5971-4f7b-9ae0-599db8bc1edc
   name: Golden Miremetal Peridot Ring
-  description: A ring forged from miremetal, and alchemized to be golden. Set with a peridot that represents physical power.
+  description: A ring forged from miremetal, alchemized to be golden, and set with a peridot.
   levelRequirement: 15
   rarity: Common
   type: Ring
@@ -44,7 +44,7 @@
 
 - id: a63ac9fe-29f3-4cf9-9b80-12c288803f57
   name: Golden Miremetal Ghost Peridot Ring
-  description: A ring forged from miremetal, and alchemized to be golden. Set with a ghost peridot that represents magical prowess.
+  description: A ring forged from miremetal, alchemized to be golden, and set with a ghost peridot.
   levelRequirement: 16
   rarity: Common
   type: Ring

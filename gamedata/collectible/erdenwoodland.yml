@@ -34,7 +34,7 @@
 - id: 256c0b78-f2bd-4b98-9e74-1ea93cd7ecb2
   name: Darkway Torch
   rarity: Common
-  description: A torch taken from the walls of a demonic cave. It lights the way forward into the unknown.
+  description: A torch taken from the walls of a demonic cave. It's bright enough to see where you're going.
   sprite: '0052'
 
 - id: fd1cdfb2-393f-4a24-a90c-10a343af0b1a

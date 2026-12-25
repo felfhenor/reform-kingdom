@@ -1,6 +1,6 @@
 - id: 9b19e62b-cb3a-42d5-8ae6-67f853a42e97
   name: Forgetter of the Peaks
-  description: A fragment of Fel, charged with the slow forgetting of the ancient valley where the demons now reside.
+  description: A fragment of Fel. Its job is to slowly forget the ancient valley where the demons live now.
 
   types: [Humanoid, Spirit]
   elementalResistances:
@@ -75,7 +75,7 @@
 
 - id: e4fd6686-8d2a-40c8-a71a-bfbe4297bae7
   name: Forgetter of the Frost
-  description: A fragment of Fel, charged with the slow forgetting of the ancient land of the Zelks.
+  description: A fragment of Fel. Its job is to slowly forget the ancient land of the Zelks.
 
   types: [Amalgamation, Insect]
   elementalResistances:
@@ -149,7 +149,7 @@
 
 - id: 3e4ef347-b30b-419c-8df2-4f7c99cd761d
   name: Forgetter of the Sands
-  description: A fragment of Fel, charged with the slow forgetting of the desert and the ancient Cimmerians who manage to be remembered still.
+  description: A fragment of Fel. Its job is to slowly forget the desert and the ancient Cimmerians. It's having trouble with the Cimmerians.
 
   types: [Beast, Humanoid]
   elementalResistances:
@@ -223,7 +223,7 @@
 
 - id: 03e33bc6-cb0c-4384-a7e3-c5481f0cb3c3
   name: Forgetter of the Mire
-  description: A fragment of Fel, charged with the slow forgetting of the bog and the orcs that live within.
+  description: A fragment of Fel. Its job is to slowly forget the bog and the orcs that live there.
 
   types: [Spirit, Amalgamation]
   elementalResistances:
@@ -300,7 +300,7 @@
 
 - id: f1ab7785-afdc-4166-92d5-36f5ea021ad4
   name: Forgetter of the Forest
-  description: A fragment of Fel, charged with the slow forgetting of the forest of the elves.
+  description: A fragment of Fel. Its job is to slowly forget the forest of the elves.
 
   types: [Insect, Beast]
   elementalResistances:
@@ -381,7 +381,7 @@
 
 - id: 80aac97f-ea40-4dd3-ba95-957ed6c77778
   name: Fragment of Fel
-  description: The sixth fragment, the uniter. An otherwise ethereal entity that sleeps and gives power to the rest. Only by defeating the other five fragments can it be sought out.
+  description: The sixth fragment of Fel. It sleeps and gives power to the other five, and you can't find it until you've beaten them all.
 
   types: [Forgetter]
   elementalResistances:
@@ -532,7 +532,7 @@
 
 - id: 37ade470-fa2e-42a6-a9e4-c84dd7b00fdc
   name: Fel Fhenor
-  description: Not much is known about the Chronovore. By the time you find out about him, it's too late. If you haven't forgotten yourself, you've certainly forgotten him.
+  description: Not much is known about the Chronovore. Everyone who meets him forgets him, and some of them forget themselves too.
 
   types: [Forgetter]
 

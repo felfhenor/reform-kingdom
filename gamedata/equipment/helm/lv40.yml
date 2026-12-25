@@ -15,7 +15,7 @@
 
 - id: 5eb12fbd-f067-4406-80f8-346e4b392712
   name: Purified Helm
-  description: A purified demonic helm. In this form, it's gained tremendous magical power.
+  description: A purified demonic helm. It hums when you put it on.
   levelRequirement: 46
   rarity: Rare
   type: Helm

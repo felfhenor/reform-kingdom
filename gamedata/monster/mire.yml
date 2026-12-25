@@ -261,7 +261,7 @@
 
 - id: f9b1c79e-0167-4b2b-bbcc-09c0098e07e5
   name: Ancient Mummy
-  description: An ancient ruler of their domain. They led with the power of the undead, and paid the price for it. Their end was fitting, yet, they seek vengeance.
+  description: An ancient ruler who used the power of the undead, and ended up as one of them. They're still mad about it.
 
   types: [Humanoid, Spirit]
   elementalResistances:

@@ -147,14 +147,14 @@
     - name: Press On
       results:
         - weight: 5
-          description: Pushing forward, the party finds fel essence pooled where memories run thin.
+          description: Pushing forward, the party finds fel essence pooled on the ground.
           rewards:
             - itemId: Fel Essence
               min: 8
               max: 20
               chance: 100
         - weight: 3
-          description: The party pushes on and forgets more than the road.
+          description: The party pushes on and forgets a few other things, too.
           globalEffects:
             - globalEffectId: Forgetful
               duration: 1800

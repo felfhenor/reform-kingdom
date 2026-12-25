@@ -1,6 +1,6 @@
 - id: 981ece26-bff9-4df7-a79c-8baec42e8f26
   name: Demonic Arrow
-  description: An arrow made from refined fel copper. Its piercing capabilities are incomparable.
+  description: An arrow made from refined fel copper. It goes in one side and out the other.
   levelRequirement: 42
   rarity: Uncommon
   type: Arrow
@@ -15,7 +15,7 @@
 
 - id: 88e540db-c0dc-4742-91a3-4fb20922f0bc
   name: Purified Piercer
-  description: A purified demon arrow. It possesses incredible demon-slaying capabilities.
+  description: A purified demon arrow. Demons don't like being near it.
   levelRequirement: 46
   rarity: Rare
   type: Arrow

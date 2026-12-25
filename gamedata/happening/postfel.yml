@@ -16,7 +16,7 @@
   onResolve: Remove
   poolCooldown: 3600
   announcement: A shade of Fel in muddy armor guards a glowing memory in {{ region }}.
-  leaveMessage: The remnant sinks back into the mire, its vow still kept.
+  leaveMessage: The remnant sinks back into the mire.
 
 - id: 49d5ae10-1081-4a29-95e2-5bea9d84e3e2
   name: Keeper of Fel's Unwavering Support

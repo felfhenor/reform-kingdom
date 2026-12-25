@@ -1,7 +1,7 @@
 - id: 50606c8d-af2d-4de6-9602-2b0c9e44c122
   name: Memory of the Fallen
   rarity: Mystical
-  description: 'A vivid memory of a nameless orc. He wields an axe not for combat, but to chop down trees. He builds a home, surrounded by crystal clear waters. He inspires many more to follow in his footsteps.'
+  description: A vivid memory of a nameless orc. He carries an axe, but only to chop down trees. He builds a home next to some crystal clear water. Other orcs start doing the same.
   sprite: '0074'
 
 - id: 6bab521d-0423-48fc-acac-c0642e2817fe
@@ -13,13 +13,13 @@
 - id: a769abad-65d9-495f-8b30-a2d494b60b0c
   name: Memory of the Hungry
   rarity: Mystical
-  description: 'A vivid memory of a nameless artisan. Unparalleled in acuity, unrivaled in practice, she creates machines of wonder. She powers them with a mysterious force called "magic". She tirelessly creates to achieve her dream.'
+  description: A vivid memory of a nameless artisan. She builds better machines than anyone, and powers them with something called "magic". She never takes a day off.
   sprite: '0076'
 
 - id: 00652973-1b92-4682-9be8-6a82e9e7808e
   name: Memory of the Ritualists
   rarity: Mystical
-  description: 'A vivid memory of a nameless ascetic. By dawn, they pray. By evening, they feast. A secluded temple in the mountains is where they call home. They lead many like them.'
+  description: A vivid memory of a nameless ascetic. They pray at dawn and feast in the evening. They live in a secluded temple in the mountains, and lead many others like them.
   sprite: '0077'
 
 - id: 503dd877-ccd9-4a3e-bb55-a969b05a3151
@@ -31,5 +31,5 @@
 - id: 78a7e3a8-2f6c-46d9-8f9c-f4d212ecdb4a
   name: Memory of the Forgetter
   rarity: Legendary
-  description: 'A vivid memory of a nameless chronovore. He traveled through time and space. He devoured so many memories. He covets all, he consumes all. His end is fitting: he will be remembered as the Forgetter.'
+  description: A vivid memory of a nameless chronovore. He traveled through time and space and ate every memory he could find. He'll be remembered as the Forgetter.
   sprite: '0079'

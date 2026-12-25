@@ -16,7 +16,7 @@
 
 - id: d5e491bd-6d8a-48be-9190-ff024287c58e
   name: Purified Slashslicer
-  description: A purified demon whip that allows for the rapid slashing of nature itself.
+  description: A purified demon whip. It leaves marks on the trees.
   levelRequirement: 46
   rarity: Rare
   type: Whip

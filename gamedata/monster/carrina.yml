@@ -1192,7 +1192,7 @@
 
 - id: 602daccb-f671-4a51-8ad6-988165ac0bfb
   name: Bridge Troll
-  description: One of the forgotten creatures of the Duchy. He was charged with ensuring bandits never became highwaymen. When they stopped trying, his protection was forgotten.
+  description: One of the forgotten creatures of the Duchy. He was charged with keeping bandits off the road. The bandits stopped coming, and everyone forgot he was there.
 
   types: [Humanoid]
   elementalResistances:

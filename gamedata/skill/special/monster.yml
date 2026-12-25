@@ -1,7 +1,7 @@
 - id: b4650253-1b7b-4f3e-b6b0-f425eef09972
   name: Silk Snare
   family: Silk Snare
-  description: Spit sticky silk for {{ value }} damage, with a chance to inflict slow.
+  description: Spit sticky silk at an enemy for {{ value }} damage, with a 30% chance of inflicting Slowed.
 
   sprite: '0057'
 
@@ -94,7 +94,7 @@
 - id: 49f18926-58c0-43ae-9348-a8ed78bd0761
   name: Pocket Sand
   family: Pocket Sand
-  description: Throw arid sand at the target, dealing {{ value }} damage and potentially inflicting blindness on the target.
+  description: Throw arid sand at an enemy for {{ value }} damage, with a 50% chance of inflicting Blind.
 
   sprite: '0060'
 

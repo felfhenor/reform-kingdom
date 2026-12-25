@@ -94,7 +94,7 @@
 
 - id: 5e04df76-6317-42b9-874c-038f7bd5855c
   name: Resistant
-  description: Grants a bonus to multiple stats.
+  description: Grants a bonus to Vitality and Resistance.
   rarity: Common
   family: HybridStat
   position: Prefix
@@ -110,7 +110,7 @@
 
 - id: 788f0157-6e19-4430-8071-1513758bc1c2
   name: Rabbit's
-  description: Grants a bonus to multiple stats.
+  description: Grants a bonus to Strength and Agility.
   rarity: Uncommon
   family: HybridStat
   position: Prefix

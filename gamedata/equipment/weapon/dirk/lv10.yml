@@ -3,7 +3,7 @@
 
 - id: 53105ffc-709e-4f62-9369-dc76eac96d27
   name: Elvenwood Axe
-  description: A beautifully carved handaxe made of elven wood, light enough to throw, sharp enough not to need to.
+  description: A beautifully carved handaxe made of elven wood. It's light enough to throw, but then you'd have to go get it.
   levelRequirement: 12
   rarity: Uncommon
   type: Dirk
@@ -16,7 +16,7 @@
 
 - id: f2f885cf-3f15-4bdc-b8c3-3061e1e2daae
   name: Miremetal Dirk
-  description: A dirk made of miremetal. It's excellent for blocking and parrying.
+  description: A dirk made of miremetal, with a wide guard.
   levelRequirement: 15
   rarity: Uncommon
   type: Dirk

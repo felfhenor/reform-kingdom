@@ -261,10 +261,10 @@ describe('content mod translations', () => {
     expect(bundle?.localeTranslations).toEqual({});
     expect(warnings?.map((warning) => warning())).toEqual([
       expect.stringContaining('i18n/language.yml: skipped'),
-      'i18n/content/: skipped; "content" isn\'t a locale folder (like fr or pt-BR).',
-      'i18n/pt-br/: skipped; "pt-br" isn\'t a locale folder (like fr or pt-BR).',
-      'i18n/en/: skipped; English comes from the entries.',
-      expect.stringContaining("i18n/fr/ui.yml: skipped; a content mod can't"),
+      'i18n/content/: skipped. "content" isn\'t a locale folder (like fr or pt-BR).',
+      'i18n/pt-br/: skipped. "pt-br" isn\'t a locale folder (like fr or pt-BR).',
+      'i18n/en/: skipped. English comes from the entries.',
+      expect.stringContaining("i18n/fr/ui.yml: skipped. A content mod can't"),
     ]);
   });
 

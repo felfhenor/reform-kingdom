@@ -15,7 +15,7 @@
 
 - id: fbd41fa5-0b0d-44bd-9d91-574f19580174
   name: Purified Greatbow
-  description: A purified demon bow that contains the power of the elven wind.
+  description: A purified demon bow. The wind picks up when you draw it.
   levelRequirement: 46
   rarity: Rare
   type: Bow

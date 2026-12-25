@@ -1,7 +1,7 @@
 - id: 6a635fa1-76b3-4d5f-8faf-d5c49dc34433
   name: Zephyr I
   family: Zephyr
-  description: Increase the Agility and repeat action chance of all allies.
+  description: Increase the Agility of all allies by 40% of the caster's Agility, and their Skill Repeat Chance by 10%, for 3 turns.
 
   sprite: '0029'
 
@@ -30,7 +30,7 @@
 - id: 75e1dc38-0535-4ce2-a033-051f7a5173c2
   name: Zephyr II
   family: Zephyr
-  description: Increase the Agility and repeat action chance of all allies.
+  description: Increase the Agility of all allies by 60% of the caster's Agility, and their Skill Repeat Chance by 20%, for 3 turns.
 
   sprite: '0029'
 

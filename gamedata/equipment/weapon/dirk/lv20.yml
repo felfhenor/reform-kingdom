@@ -3,7 +3,7 @@
 
 - id: ce5f2296-d1d3-413d-af70-e28801c651f3
   name: Ghostcopper Dirk
-  description: A copper dirk enhanced with ghostcopper ore. It's excellent at resisting spiritual attacks.
+  description: A copper dirk enhanced with ghostcopper ore. Ghosts can't pass through it.
   levelRequirement: 20
   rarity: Rare
   type: Dirk
@@ -15,7 +15,7 @@
 
 - id: 1c20e326-28f8-4baa-8af6-f185a60d5b47
   name: Larsian Dirk
-  description: A dirk made in the Larsian style. It allows for excellent maneuverability in combat.
+  description: A dirk made in the Larsian style. It's light and easy to swing.
   levelRequirement: 24
   rarity: Common
   type: Dirk

@@ -17,7 +17,7 @@
 - id: 492db028-b34f-4347-9cdc-7bfc7c6b5d18
   name: Mystical Mirror
   rarity: Uncommon
-  description: A hand mirror, often used for self reflection in the Cimmerian Temple area. Those who use it slowly see through themselves.
+  description: A hand mirror, often used for self reflection in the Cimmerian Temple area. If you look into it long enough, you start to see the wall behind you.
   sprite: '0042'
 
   effects:
@@ -64,6 +64,6 @@
 
 - id: 0d7427ca-17d3-4068-b3b0-b15a18c9b786
   name: Memory of the Cimmerians
-  description: A memory of those who realize their place in the world and embrace it fully.
+  description: A memory of the Cimmerians, who knew where they belonged and were happy about it.
   rarity: Mystical
   sprite: '0114'

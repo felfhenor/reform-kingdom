@@ -15,7 +15,7 @@
 
 - id: 19eaadac-c120-4bd9-82f5-13450e801d09
   name: Felshaped Crown
-  description: A crown that fixes itself to the wearer, granting them powerful regenerative capabilities.
+  description: A crown that fixes itself to the wearer. It does not come off easily.
   levelRequirement: 46
   rarity: Rare
   type: Artifact

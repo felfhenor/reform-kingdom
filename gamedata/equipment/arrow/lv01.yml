@@ -11,7 +11,7 @@
 
 - id: 9634c558-f662-4482-b8e2-fb978646c33a
   name: Wooden Arrow (Sharp)
-  description: A sharpened wooden arrow, used as ammunition for bows. The extra edge makes all the difference.
+  description: A sharpened wooden arrow, used as ammunition for bows. It's pointier than the regular one.
   levelRequirement: 3
   rarity: Common
   type: Arrow

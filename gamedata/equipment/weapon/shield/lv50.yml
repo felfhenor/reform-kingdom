@@ -16,7 +16,7 @@
 
 - id: 2b5aec8c-822c-4c8b-b8f2-10ef5f6be25f
   name: Froststeel Tomb
-  description: A towering slab of fel steel sealed in frostskin. It helps support weakened party members.
+  description: A towering slab of fel steel sealed in frostskin. There's room for two people behind it.
   levelRequirement: 54
   rarity: Rare
   type: Shield

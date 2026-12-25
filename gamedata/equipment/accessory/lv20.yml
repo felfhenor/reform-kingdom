@@ -17,7 +17,7 @@
 
 - id: 082063f9-59d0-4a57-8e29-e14a195def01
   name: Cimmerian Bracer
-  description: A bracer made in the Cimmerian style. It helps the wearer resist the darkest of magic.
+  description: A bracer made in the Cimmerian style.
   rarity: Uncommon
   levelRequirement: 27
   type: Accessory
@@ -35,7 +35,7 @@
 
 - id: b8a9ff31-9336-498b-88e4-02de6247202d
   name: Cactspine Bracers
-  description: Spiky bracers worn by Akroki. They help them damage their attackers, making defense and offense interchangeable.
+  description: Spiky bracers worn by Akroki. Punching someone who has them on is a bad idea.
   levelRequirement: 27
   rarity: Mystical
   type: Accessory

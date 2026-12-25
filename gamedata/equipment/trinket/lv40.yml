@@ -1,6 +1,6 @@
 - id: b27ba265-7122-4a07-a676-bd9266439206
   name: Fel Luckgem
-  description: A gem that grants great luck to those who hold it.
+  description: A gem that demons keep around for good luck.
   levelRequirement: 42
   rarity: Uncommon
   type: Trinket
@@ -20,7 +20,7 @@
 
 - id: 1cf15722-4b19-4120-b127-68b462c85383
   name: Felshaped Gatherer's Gloves
-  description: A pair of gloves that allows for more effective gathering.
+  description: A pair of felshaped gloves, worn for gathering.
   levelRequirement: 46
   rarity: Rare
   type: Trinket

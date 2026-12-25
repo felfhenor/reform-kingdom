@@ -88,7 +88,7 @@
 
 - id: e999e12e-e21d-4760-9b5f-6c4f02db2ab4
   name: Arbor Oblitus
-  description: A forgotten forest, rebuilt through Fel's memory of the woodland. Here, the trees forget being cut down. They forget growing. Soon, Fel will try to make them forget sprouting, too.
+  description: A forgotten forest, rebuilt through Fel's memory of the woodland. The trees here forgot how to grow. Soon, Fel will try to make them forget how to sprout, too.
   background: forest-magic
   frames: 4
   backgroundFilter: Astral

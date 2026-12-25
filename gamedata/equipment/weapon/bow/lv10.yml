@@ -31,7 +31,7 @@
 
 - id: 4b9d7e65-bcd4-424a-b363-c71803e26a4b
   name: Ghostwood Bow
-  description: An ethereal bow made of finely-crafted ghostwood, said to hum with the whispers of the departed.
+  description: An ethereal bow made of finely-crafted ghostwood. It hums, and sometimes it sounds like someone talking.
   levelRequirement: 19
   rarity: Uncommon
   type: Bow

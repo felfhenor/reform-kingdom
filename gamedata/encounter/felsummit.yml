@@ -86,7 +86,7 @@
 
 - id: 97e1d2bd-8254-4290-b4e8-7b50a55f1965
   name: Chillswept Snowfield
-  description: A beautiful expanse, twinkling as far as the eye can see. The snow looks tame, but the horrors are hidden beneath.
+  description: A beautiful, twinkling field of snow that goes on as far as the eye can see. There are things hiding under it.
   background: arena-snow
   levelRange:
     min: 54
@@ -369,7 +369,7 @@
 
 - id: dacbf863-e437-41b7-accf-2e6b0d3fc1fc
   name: Chests in the Snow
-  description: Frost-laden chests slide across the snow, glittering in the snow.
+  description: Frost-laden chests slide across the snow, glittering as they go.
   background: arena-snow
 
   levelRange:

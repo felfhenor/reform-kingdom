@@ -1,7 +1,7 @@
 - id: e81fd1bd-05ed-49c9-8208-1547f6ea2c74
   name: Sonic Screech I
   family: Sonic Screech
-  description: Screech at a foe, dealing {{ value }} damage and potentially stunning them.
+  description: Screech at a foe for {{ value }} damage, with a 25% chance of inflicting Stunned.
 
   sprite: '0040'
 

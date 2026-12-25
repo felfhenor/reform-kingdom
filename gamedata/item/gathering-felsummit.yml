@@ -14,7 +14,7 @@
 
 - id: 24dac2fb-e9ea-498f-821d-40a7409f1f02
   name: Felfrost
-  description: Crystallized frost formed in the harshest possible environment. It's used to refine materials to make them harder, stronger, and more resilient.
+  description: Crystallized frost formed in the harshest possible environment. It's used to refine materials so they don't break as easily.
   rarity: Common
 
   sprite: '0106'

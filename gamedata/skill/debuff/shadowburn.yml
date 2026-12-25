@@ -1,7 +1,7 @@
 - id: c0c62d38-611b-4367-9ac2-2bd26ee27e5c
   name: Shadowburn I
   family: Shadowburn
-  description: Scorch an enemy with dark fire for {{ value }} damage, with a chance to inflict Burning and Blind.
+  description: Scorch an enemy with dark fire for {{ value }} damage, with a 50% chance of inflicting Burning and a 75% chance of inflicting Blind.
 
   sprite: '0036'
 
@@ -36,7 +36,7 @@
 - id: 81cf0f17-f649-473b-8d54-c1885d1ec831
   name: Shadowburn II
   family: Shadowburn
-  description: Scorch an enemy with dark fire for {{ value }} damage, with a chance to inflict Burning and Blind.
+  description: Scorch an enemy with dark fire for {{ value }} damage, with a 60% chance of inflicting Burning and a 75% chance of inflicting Blind.
 
   sprite: '0036'
 

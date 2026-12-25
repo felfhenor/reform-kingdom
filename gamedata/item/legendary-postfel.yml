@@ -7,7 +7,7 @@
 
 - id: 10384cdb-d75f-49d3-b592-e2a72d906244
   name: Founder's Fletching
-  description: A feather saddled with the weight of a deity. Enemies facing an arrow fletched with it feel an immense pressure with each shot.
+  description: A feather that weighs a lot more than it should. Enemies can feel an arrow fletched with it before it hits them.
   rarity: Legendary
   postFel: true
   sprite: '0149'

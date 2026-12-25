@@ -1,7 +1,7 @@
 - id: 97a5da3d-5784-40cc-a47e-7dd55c28491d
   name: Toxic Breath
   family: Toxic Breath
-  description: Breathe toxicity at 3 foes for {{ value }} damage, and inflicting them with Disgusted.
+  description: Breathe toxicity at 3 foes for {{ value }} damage, inflicting Disgusted.
 
   sprite: '0027'
 

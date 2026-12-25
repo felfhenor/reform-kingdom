@@ -1,6 +1,6 @@
 - id: cb556b72-0452-45ce-a98b-b236fc0e94e8
   name: Angelf Bracer
-  description: A beautiful bracer made of elven wood. It allows the wearer's gathering potential to shine.
+  description: A beautiful bracer made of elven wood.
   levelRequirement: 32
   rarity: Uncommon
   type: Trinket
@@ -26,7 +26,7 @@
 
 - id: 9a480edc-7b72-4928-a531-302e52467bc0
   name: Demongold Gauntlets
-  description: A pair of gauntlets emitting demonic and crimson energies. It seems to be made of corrupted crimson. It improves the wearer's fine-movement dexterity substantially.
+  description: A pair of gauntlets emitting demonic and crimson energies. It seems to be made of corrupted crimson.
   levelRequirement: 35
   rarity: Rare
   type: Trinket

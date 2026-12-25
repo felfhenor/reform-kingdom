@@ -1,6 +1,6 @@
 - id: a119da0d-2f95-42f1-9251-e1786fa71bba
   name: Memory of Fel's Vow
-  description: A crystallized reflection of Fel's vow to the Founder. Fel set this aside to embody the villain.
+  description: A crystal that holds Fel's vow to the Founder. He set it aside so he could play the villain.
   rarity: Legendary
   keyItem: true
   postFel: true
@@ -10,7 +10,7 @@
 - id: 2866648f-cb33-4945-8746-6bb0e99472a4
   name: Memory of Fel's Mantle
   demoStrip: true
-  description: A crystallized reflection of Fel's regal nature. Fel set this aside to lead the demons with ferocity, rather than nobility.
+  description: A crystal that holds Fel's regal side. He set it aside because the demons needed someone fierce.
   rarity: Legendary
   keyItem: true
   postFel: true
@@ -19,7 +19,7 @@
 
 - id: 2a79510a-864e-4335-b1d7-1cc205ff50df
   name: Memory of Fel's Horn
-  description: A crystallized reflection of Fel's horn. Fel set this aside along with his own name, so he could carry everyone else's.
+  description: A crystal that holds Fel's horn. He set it aside along with his own name, so he could carry everyone else's.
   rarity: Legendary
   keyItem: true
   postFel: true
@@ -28,7 +28,7 @@
 
 - id: 565d9eb7-498a-4784-91b1-97e43070c3e9
   name: Memory of Fel's Burden
-  description: A crystallized reflection of Fel's burden. Fel set this aside so he could move forward.
+  description: A crystal that holds Fel's burden. He set it aside so he could keep moving.
   rarity: Legendary
   keyItem: true
   postFel: true
@@ -37,7 +37,7 @@
 
 - id: 7b13192e-bc1c-4dcb-9b27-12ae3b0a8a8e
   name: Memory of Fel's Affliction
-  description: A crystallized reflection of Fel's affliction. Without this, Fel could be a demon instead of a human plagued with disease.
+  description: A crystal that holds Fel's sickness. He set it aside so he could be a demon instead of a sick man.
   rarity: Legendary
   keyItem: true
   postFel: true

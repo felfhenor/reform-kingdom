@@ -10,7 +10,7 @@
 
 - id: 5660902c-513e-4b4f-b141-95dd85c446ed
   name: Cimmerian Fire Charm
-  description: A small fire charm held by ancient Cimmerians to intensify their combat capabilities.
+  description: A small fire charm held by ancient Cimmerians when they went into combat.
   rarity: Rare
 
   sprite: '0048'
@@ -20,7 +20,7 @@
 
 - id: 87ac56ad-32d1-4dc3-aad6-0eede3e06514
   name: Cimmerian Water Charm
-  description: A small water drop charm held by ancient Cimmerians to reflect the world around them.
+  description: A small water drop charm held by ancient Cimmerians. You can see yourself in it.
   rarity: Rare
 
   sprite: '0049'

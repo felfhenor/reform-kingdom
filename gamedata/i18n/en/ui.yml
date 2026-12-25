@@ -102,11 +102,11 @@ modValidation:
   spriteWidth: '{{ file }}: width must be a multiple of {{ size }}.'
   tilesetNotFound: '{{ file }}: tileset "{{ path }}" not found.'
   tilesetImageNotFound: '{{ file }}: tileset image "{{ path }}" not found.'
-  skippedOutsideLocale: "{{ file }}: skipped; a mod's translations go in {{ layout }}, like i18n/fr/content/item.yml."
-  skippedEnglish: '{{ file }}: skipped; English comes from the entries.'
-  skippedNotLocale: '{{ file }}: skipped; "{{ folder }}" isn''t a locale folder (like fr or pt-BR).'
-  skippedLanguageFile: "{{ file }}: skipped; the folder's name says which language it is."
-  skippedUiFile: "{{ file }}: skipped; a content mod can't change the game's interface text."
+  skippedOutsideLocale: "{{ file }}: skipped. A mod's translations go in {{ layout }}, like i18n/fr/content/item.yml."
+  skippedEnglish: '{{ file }}: skipped. English comes from the entries.'
+  skippedNotLocale: '{{ file }}: skipped. "{{ folder }}" isn''t a locale folder (like fr or pt-BR).'
+  skippedLanguageFile: "{{ file }}: skipped. The folder's name says which language it is."
+  skippedUiFile: "{{ file }}: skipped. A content mod can't change the game's interface text."
   unknownReference: '"{{ name }}" is not a known {{ type }}.'
   entryWithoutId: An entry in {{ type }}/ has no id.
   entryWithoutName: New {{ type }} "{{ id }}" has no name.
@@ -120,7 +120,7 @@ modValidation:
   mapNodeTaken: node "{{ name }}" already exists on another map.
   mapNodeBlocked: node "{{ name }}" is not on a walkable tile.
   mapPatchWithoutLayer: 'Map patch: "{{ map }}" has no {{ layer }} layer.'
-  mapExists: '{{ map }}: a map with this name exists; use a map patch.'
+  mapExists: '{{ map }}: a map with this name exists. Use a map patch.'
   mapNodeClash: '{{ map }}: node "{{ name }}" already exists elsewhere.'
   unknownBackground: '{{ type }} "{{ name }}": background "{{ background }}" doesn''t exist.'
   spriteFrames: "{{ file }} is {{ width }}px wide, but it's drawn with {{ frames }} frames, which needs {{ needed }}px."
@@ -627,7 +627,7 @@ buttonRunEnd:
   thisRunIsAdded2: This run is added to your Legacy as abandoned, and your savefile is reset. This cannot be undone.
   yesFinishRun: Yes, Finish Run
   yesAbandonRun: Yes, Abandon Run
-  moreOutThere: Fel is gone, but there still exists a ravenous hunger in the world.
+  moreOutThere: Fel is gone, but there's still something hungry out there.
 buttonSavefileExport:
   export: Export
 buttonSavefileImport:
@@ -665,7 +665,7 @@ cardDemoEnd:
   theEdgeOfMemory: The Edge of Memory
   youHaveReachedThe: You have reached the end of the demo.
   carrinaAndTheCraggled: Carrina and the Craggled Mire are sealed, and their memories are set in stone.
-  theRestOfThe: 'The rest of the forgotten world that exists beyond the Duchy: desert sands, elven woods, and the Fel themselves. Those roads will open to you in the full release of the game.'
+  theRestOfThe: "There's more of the world beyond the Duchy: desert sands, elven woods, and the Fel themselves. You can go there in the full release of the game."
   youCanKeepPlaying: You can keep playing this run as long as you like, or start a new one with different Edicts. I definitely recommend trying out different ways to play. There are so many fun combinations! If you haven't tried Edict of the Taskmaster's Intervention, it's a completely different playstyle, too.
   thankYouForPlaying: Thank you for playing!
   keepPlaying: Keep Playing
@@ -1192,7 +1192,7 @@ panelKingdomWorkshopReforge:
   reforgeThisItem: Reforge This Item?
   yesReforgeIt: Yes, Reforge It
   equippedGearCannotBe: Equipped gear cannot be reforged in combat.
-  rerollDestroysGems: Its affixes will be rerolled and the current ones lost. Infusions in sockets added by affixes may be destroyed; other infusions are kept.
+  rerollDestroysGems: Its affixes will be rerolled and the current ones lost. Infusions in sockets added by affixes may be destroyed. Other infusions are kept.
   rerollKeepsInfusions: Its affixes will be rerolled and the current ones lost. Infusions are kept.
   noCancel: No, Cancel
 panelMapNode:
@@ -2291,7 +2291,7 @@ combatStat:
     reviveChance: Chance each turn to come back at full HP after being defeated.
     stunChance: Chance to lose turn.
     epCostIncreasePercent: Skills cost this much more EP.
-    agroValue: Positive aggro causes the target to be first in line for attacks; negative aggro causes the target to be last in line for any attacks.
+    agroValue: Positive aggro puts the target first in line for attacks. Negative aggro puts the target last in line.
     coverThreshold: Steps in to take hits for an ally whose HP percent is below this.
 monsterType:
   damageLabel:
@@ -2510,7 +2510,7 @@ skillPreview:
   unknownEffect: Unknown Effect
 skillTreeLayout:
   willForgetEverySkill: '{{ name }} will forget every {{ name2 }} skill, ability and bonus they learned and get all {{ refund }} SP back.'
-  theirRegaliaIsReset: Their regalia "{{ name }}" is reset too; other regalias keep their builds.
+  theirRegaliaIsReset: Their regalia "{{ name }}" is reset too. Other regalias keep their builds.
   thisUses1Memory: This uses 1 Memory Flux (you have {{ fluxOwned }}).
   combatOrdersTurnedOff: Combat Orders that use a forgotten skill will be turned off.
   willForgetEverySkillSpec: '{{ name }} will forget every {{ name2 }} skill, ability and bonus they learned, including their {{ spec }} specialization, and get all {{ refund }} SP back.'
@@ -2618,14 +2618,14 @@ titleCrawl:
   paragraph1: Once, there was a kingdom.
   paragraph2: The Founder formed it from nothing, setting a single stone at its heart. While the Founding Stone stood firm, the paths, towers, rivers and forests stayed within sight. Thus, the kingdom came to life.
   paragraph3: Then came the Sundering. The Founding Stone cracked, and slowly, the kingdom became fractured.
-  paragraph4: The land began to forget itself. Paths became lost, towers vanished, rivers ran dry, and forests thinned. Those who left the kingdom never found their way back.
+  paragraph4: The land began to forget itself. Paths and towers vanished, and the rivers and forests dried up. Those who left the kingdom never found their way back.
   paragraph5: Beyond the Felway lies Fel, the Demon of Forgetting. The Sundering was his doing, and his wish is for everything to be forgotten.
-  paragraph6: 'Only the Duchy of Carrina remembered. There, beside the fractured Founding Stone, the Founder still rules: unseen, but not unheard.'
+  paragraph6: Only the Duchy of Carrina remembered. The Founder still rules there, next to the fractured Founding Stone. Nobody sees them, but everyone hears them.
   paragraph7: Now, the Founder has issued a decree. You have a party of heroes, the Founder's authority, and a great deal of paperwork. You must help find the lost, rebuild what is broken, and re-form the kingdom.
 outroCrawl:
   paragraph1: Fel, the Forgetter, has fallen.
   paragraph2: Without him, his demons scatter back toward the Pale. The Astral Observatory falls silent, and the land he forgot begins, slowly, to remember itself.
-  paragraph3: The memories he devoured will slowly find their way home. The sands of Larsia recall the soil beneath them. The Erden trees recall how to grow. The mire, the mountains and the frozen summit each recall their own shape.
+  paragraph3: The memories he devoured will slowly find their way home. The sands of Larsia will remember the soil beneath them, and the Erden trees will remember how to grow. The mire, the mountains and the frozen summit will go back to how they were.
   paragraph4: The Founding Stone is still cracked. It may never recover from that. But a kingdom was never only a stone - it is roads that lead somewhere, towns that trade, and travelers who explore. The damage may never be fully undone, but together with the Founder, you can mend the scars.
   paragraph5: 'In Carrina, the Founder reads your final report and issues one more decree: the work will continue. You both know the work will never be done.'
   paragraph6: There are still the lost to find, roads to mend, and, as ever, a great deal of paperwork.
@@ -2643,7 +2643,7 @@ panelModsTranslationCheck:
   translated: '{{ translated }}/{{ total }} lines translated'
   upToDate: Every line is translated
   downloadPatch: Download Patch
-  downloadPatchTip: A zip with only the missing and out-of-date lines, in English with their _en source. Each file and key matches your i18n/ folder; merge the lines into place and translate them.
+  downloadPatchTip: A zip with only the missing and out-of-date lines, in English with their _en source. Each file and key matches your i18n/ folder. Merge the lines into place and translate them.
   close: Close
   problems: Problems ({{ count }})
   files: Files ({{ count }})

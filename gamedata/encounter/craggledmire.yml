@@ -125,7 +125,7 @@
 
 - id: 7e651b41-48d6-434f-87ea-bab973915b14
   name: Ghostyard
-  description: A massive graveyard with tombstones in every orientation, due to the mire being excessively marshy. A haunting chill lingers in the air.
+  description: A massive graveyard with tombstones in every orientation, due to the mire being excessively marshy. It's always cold here.
   background: arena-graveyard
 
   levelRange:
@@ -206,7 +206,7 @@
 
 - id: 13c57fcf-4c15-48c3-bd84-b85af7edccf8
   name: Forgotten Grotto
-  description: A cave filled with shallow graves. Here, the dead yearn for life.
+  description: A cave filled with shallow graves. The dead here would like to be alive again.
   background: cave-crystal-red
   backgroundFilter: Faded
 

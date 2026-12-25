@@ -1,7 +1,7 @@
 - id: 448c145b-e099-40f9-871a-94bceec46098
   name: Enslime
   family: Enslime
-  description: Cover 2 allies with slimy skin, increasing their VIT and RES.
+  description: Cover 2 allies with slimy skin, increasing their Vitality and Resistance by 30% of the caster's for 3 turns.
 
   sprite: '0026'
 

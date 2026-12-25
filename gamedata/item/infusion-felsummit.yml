@@ -55,7 +55,7 @@
 
 - id: e9d4daa7-350c-4ed3-8f01-e77e50ecd554
   name: Mourning Flower
-  description: A pale flower that only blooms on the graves of the Frigid Graveyard. It remembers the dead as long as it can.
+  description: A pale flower that only blooms on the graves of the Frigid Graveyard.
   rarity: Rare
 
   sprite: '0123'
@@ -66,7 +66,7 @@
 
 - id: 9b301d49-400e-4e2e-a425-5b41d0ef7c38
   name: Diamond Dust
-  description: Diamond ground finer than snow and lighter than the breeze.
+  description: Diamond ground finer than snow. It blows away if you breathe on it.
   rarity: Rare
 
   sprite: '0124'

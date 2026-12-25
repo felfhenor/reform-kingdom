@@ -287,7 +287,7 @@
 
 - id: 991d9267-6df3-4d5a-99c1-12859c820016
   name: Cinder Town
-  description: A town that burned and never stopped burning. The dangers within were forgotten, but the blazes never were.
+  description: A town that caught fire and never stopped burning. Everyone forgot about the dangers inside.
   background: lava-falls
   invisibleUntilCollectibleIdsFound:
     - Sulphur-touched Map
@@ -359,7 +359,7 @@
 
 - id: 8e634628-752d-4e4f-8dc0-e76f06e5b108
   name: Shadow Roost
-  description: A temple in the sky swallowed by darkness, where the stealthy predator seeks its prey.
+  description: A temple in the sky with no light inside. Something in there is hunting, and it's very quiet.
   background: sky-temple
   invisibleUntilCollectibleIdsFound:
     - Sulphur-touched Map
@@ -397,7 +397,7 @@
 - id: 7279ee73-e19f-4b22-8f02-95711fc7c361
   name: Remnant of Fel's Vow Encounter
   demoStrip: true
-  description: The vow Fel made to the Founder, set aside so he could play the villain. It's held together by mud and grave promises, and it won't let itself be taken so easily.
+  description: The vow Fel made to the Founder, set aside so he could play the villain. It's held together by mud, and it won't go quietly.
   background: ruins-portal
   levelRange:
     min: 78
@@ -421,7 +421,7 @@
 - id: d65f12c6-649a-402b-8cc6-6ac769971a36
   name: Remnant of Fel's Mantle Encounter
   demoStrip: true
-  description: The nobility Fel stripped off to lead the demons, buried in sand. It still carries itself like a lord, although it was lost to time.
+  description: The noble part of Fel, buried in sand. He stripped it off to lead the demons, but it still acts like a lord.
   background: ruins-portal
   levelRange:
     min: 80
@@ -445,7 +445,7 @@
 - id: 14a8a5f7-396a-489d-8fe5-3b621c291453
   name: Remnant of Fel's Horn Encounter
   demoStrip: true
-  description: The part of Fel that forgot itself, raised from bone. It doesn't know why it's there, but it does know what it must do.
+  description: The part of Fel that forgot itself, raised from bone. It doesn't know why it's here, but it's going to fight you anyway.
   background: ruins-portal
   levelRange:
     min: 81
@@ -469,7 +469,7 @@
 - id: 8c2785b5-77ba-480e-8da0-067a650223b7
   name: Remnant of Fel's Burden Encounter
   demoStrip: true
-  description: The weight Fel set down so he could keep moving. A dragon made its home atop it.
+  description: A burden Fel put down so he could keep moving. A dragon lives on top of it now.
   background: ruins-portal
   levelRange:
     min: 83
@@ -492,7 +492,7 @@
 - id: c29a2631-4eb7-4ddb-8512-8998d171cbee
   name: Remnant of Fel's Affliction Encounter
   demoStrip: true
-  description: The sickness Fel carried as a man, burning hot enough to invoke the fire around it.
+  description: The sickness Fel had when he was a man. It has a bad fever, and things near it catch fire.
   background: ruins-portal
   levelRange:
     min: 85

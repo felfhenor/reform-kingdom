@@ -24,7 +24,7 @@
 
 - id: 9d9f3fee-1752-4419-a44a-b7243b7dd6d5
   name: Mysterious Die
-  description: A strange die that improves the luck of its holder, though no one agrees on how many sides it has.
+  description: A strange die. No one agrees on how many sides it has.
   levelRequirement: 9
   rarity: Uncommon
   type: Trinket
